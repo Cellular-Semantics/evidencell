@@ -30,7 +30,7 @@ full audit runs against the live corpus.
 ## Prerequisites
 
 - Taxonomy DB built and fresh: `just build-taxonomy-db CCN20230722`
-- Anat closure built: `just fetch-mba-ontology && just build-anat-closure CCN20230722`
+- Anat closure built: `just fetch-anat-ontology MBA && just build-anat-closure CCN20230722`
 - MapMyCells stats file present: `just fetch-mapmycells CCN20230722`
   (atlas expression loads from it on demand into the DB cache, #189;
   optionally pre-load with `just warm-expression-cache CCN20230722`)
