@@ -20,7 +20,10 @@
   "251021326_867de772": {
     "text": "To cross-reference our snRNA-seq dataset of the mouse midline thalamus, we performed integration using RPCA together with the recently published ThalamoSeq RNA-Seq atlas (thalamoseq.janelia. org), which contains single-cell sequenced thalamic cells that project to either motor, auditory, visual, somatosensory, or prefrontal cortices (PFC) (Figure 5, Figure 5-figure supplement 1; Phillips et al., 2019;Hao et al., 2021). Upon clustering analysis and plotting the UMAP of the integrated dataset with all midline-thalamic and BSTpr neurons, we found that our midline-thalamic dataset and the Thal-amoSeq dataset contained mostly non-overlapping transcriptomes (Figure 5-figure supplement 1). Next, we performed integration of the ThalamoSeq dataset and PVT neurons specifically (Figure 5a-b). By mapping the integrated dataset based on cortical projection location from the ThalamoSeq cells or their original cluster identity (either PVT1-5 or ThalamoSeq), we could observe the cluster relationship between ThalamoSeq cortical projection location and our five PVT molecular subtypes (Figure 5c-e). DGE analysis on the integrated dataset revealed that our original PVT subtypes (PVT1-5) could be mapped onto clusters 0, 1, 3, 5, and 4, respectively, of the integrated dataset (Supplementary file 1, Figure 5a and c). Following this, comparing the proportion of cortical-projectors in the integrated dataset showed that the clusters representing PVT1 P and PVT2 edge contained overlap with PFCprojectors, whereas, unexpectedly, the cluster representing PVT4 AM had a small amount of overlap with auditory and visual projectors (Figure 5b). The clusters representing PVT3 AL and PVT5 pan exhibited a small degree of overlap with prefrontal and visual cortical projectors, respectively (Figure 5b).",
     "section": "Paraventricular and other midline glutamatergic neurons",
-    "claims": [],
+    "claims": [
+      "anatomical_location",
+      "notes"
+    ],
     "source_method": "ASTA_REPORT",
     "status": "pending",
     "added_by": "20261111_thalamus_report_ingest"
@@ -48,7 +51,9 @@
   "251021326_17100715": {
     "text": "We identified a total of five distinct PVT clusters: PVT1, PVT2, PVT3, PVT4, and PVT5 (Figure 1E and F). A total of 178 genes were found to be differentially expressed across the five PVT clusters (Supplementary file 1)",
     "section": "projection neurons",
-    "claims": [],
+    "claims": [
+      "definition_references"
+    ],
     "source_method": "ASTA_REPORT",
     "status": "pending",
     "added_by": "20261114_thalamus_pvt_report_ingest"
@@ -56,7 +61,10 @@
   "251021326_6e3c6191": {
     "text": "we selected a set of 29 genes that were sufficiently specific and robustly represented across all clusters in our sequencing data (Figure 2A, Supplementary file 2). Multiplex fluorescent in situ hybridization (ISH) for each of the selected transcripts allowed us to identify three genes enriched in each cluster, except for PVT5, for which we identified only one highly selective gene (Figure 2B–F). These include Esr1, Col12a1, and Npffr1 for PVT1; Hcrtr1, Drd3, and Cxcl14 for PVT2; Npffr1, Hs6st3, and Rxfp1 for PVT3; Drd3, Cbln2, and Tesc for PVT4; and Thy1 for PVT5",
     "section": "projection neurons",
-    "claims": [],
+    "claims": [
+      "defining_markers",
+      "colocated_types"
+    ],
     "source_method": "ASTA_REPORT",
     "status": "pending",
     "added_by": "20261114_thalamus_pvt_report_ingest"
@@ -76,7 +84,9 @@
     "text": "the three most anteriorly represented clusters were PVT4, PVT2, and PVT5, as evidenced by the expression of Drd3, Hcrtr1, and Thy1, respectively. Conversely, PVT1 was strongly represented in posterior levels by expression of Esr1. Notably, PVT3 did not show an anterior or posterior bias, but rather had a concentrated representation within the middle AP PVT",
     "section": "projection neurons",
     "claims": [
-      "anatomical_location"
+      "anatomical_location",
+      "defining_markers",
+      "colocated_types"
     ],
     "source_method": "ASTA_REPORT",
     "status": "pending",
@@ -87,7 +97,9 @@
     "section": "projection neurons",
     "claims": [
       "neuropeptides",
-      "anatomical_location"
+      "anatomical_location",
+      "defining_markers",
+      "colocated_types"
     ],
     "source_method": "ASTA_REPORT",
     "status": "pending",
@@ -96,7 +108,11 @@
   "251021326_19d51130": {
     "text": "In our own data, genes such as Drd3, Tesc, Hcrtr1, and Cbln2 enriched in anterior PVT clusters were all strongly correlated with cortical projection patterns shared by genes enriched in the PVT2 and PVT4 subtypes. In turn, genes such as Col12a1, Esr1, and Hs6st3 enriched in posterior PVT clusters were strongly correlated with cortical projection patterns shared by genes enriched in the PVT1 and PVT3 subtypes",
     "section": "projection neurons",
-    "claims": [],
+    "claims": [
+      "defining_markers",
+      "anatomical_location",
+      "notes"
+    ],
     "source_method": "ASTA_REPORT",
     "status": "pending",
     "added_by": "20261114_thalamus_pvt_report_ingest"
@@ -105,7 +121,8 @@
     "text": "PVT1 and PVT3 are associated with preferential cortical innervation of temporal association areas, perirhinal, auditory, and entorhinal cortex, while PVT2 and PVT4 show preferential innervation of prelimbic, infralimbic, orbital, gustatory, and insular areas. All PVT subtypes displayed lower but significant correlations with projection patterns to visual and somatosensory areas.",
     "section": "projection neurons",
     "claims": [
-      "morphology"
+      "morphology",
+      "anatomical_location"
     ],
     "source_method": "ASTA_REPORT",
     "status": "pending",

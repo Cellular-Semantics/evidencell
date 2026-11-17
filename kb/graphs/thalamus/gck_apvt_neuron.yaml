@@ -1,0 +1,110 @@
+# Gck-positive anterior PVT (GckaPVT) neuron — thalamus
+# Source: ASTA deep research report — inputs/deepsearch/PVT_Glut.pdf
+# Ingestion date: 2026-11-17
+# Status: DRAFT — node metadata from ASTA report, pending primary verification
+# Property assertions reference quotes in references/thalamus/
+# Proposed by: asta-report-ingest
+
+name: "Gck-Positive Anterior PVT (GckaPVT) Neuron"
+description: >
+  Evidence graph component for Gck-positive anterior PVT (GckaPVT) neuron,
+  proposed from the ASTA deep research report PVT_Glut.pdf.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+  id: NCBITaxon:10090
+  label: "Mus musculus"
+  name_in_source: "mouse"
+creation_date: "2026-11-17"
+nodes:
+  - id: gck_apvt_neuron
+    name: "Gck-positive anterior PVT neuron"
+    definition_basis: CLASSICAL_NEUROCHEMICAL
+    species:
+      id: NCBITaxon:10090
+      label: "Mus musculus"
+      name_in_source: "mouse"
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: "thalamic excitatory neuron"
+        name_in_source: "Gck-positive anterior PVT neuron"
+      mapping_type: BROAD
+      mapping_notes: >
+        OLS4 searches found no PVT- or Gck-specific CL term. Glutamatergic
+        identity is inferred by the report from the PVT principal-cell class,
+        not stated by the source; thalamic excitatory neuron is the closest
+        ancestor, so BROAD.
+    synonyms:
+      - term: "GckaPVT"
+        synonym_type: ABBREVIATION
+        sources:
+          - ref: "PMID:35303367"
+            method: "defined in abstract as abbreviation, primary label throughout"
+            scope: "adult mouse anterior PVT, Gck transgenic model"
+            quote_key: "247548117_93d5fc5f"
+    anatomical_location:
+      - id: UBERON:0000434
+        label: "anterior paraventricular nucleus of thalamus"
+        name_in_source: "anterior PVT (aPVT)"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:35303367"
+            method: "Gck genetically modified mouse model + viral tracing"
+            scope: "adult mouse anterior PVT"
+            quote_key: "247548117_93d5fc5f"
+    defining_markers:
+      - symbol: "Gck"
+        ncbi_gene_id: null
+        sources:
+          - marker_type: TRANSGENE_REPORTER
+            ref: "PMID:35303367"
+            method: "genetically modified Gck mouse model used to label and trace the population (allele not named in quote)"
+            scope: "adult mouse anterior PVT"
+            quote_key: "247548117_93d5fc5f"
+          - marker_type: TRANSCRIPT
+            ref: "PMID:35303367"
+            method: "transcriptomic analysis of Gck-expressing neurons"
+            scope: "adult mouse anterior PVT"
+            quote_key: "247548117_93d5fc5f"
+    nt_type:
+      name_in_source: "glutamate"
+      cl_terms:
+        - id: CL:0000679
+          label: "glutamatergic neuron"
+          name_in_source: "glutamate"
+      sources:
+        - ref: "PMID:33584216"
+          method: "inferred from broader class: review statement that PVT projection neurons primarily use glutamate; not shown for Gck+ aPVT neurons specifically"
+          scope: "rodent PVT (whole nucleus)"
+          quote_key: "231597608_cf2b3bf6"
+          support: PARTIAL
+        - ref: "PMID:34220458"
+          method: "inferred from broader class: vGLUT2 mRNA highly expressed in PVT, GABAergic neurons lacking; not shown for Gck+ aPVT neurons specifically"
+          scope: "rodent PVT (whole nucleus)"
+          quote_key: "235466185_0d1595b7"
+          support: PARTIAL
+    morphology:
+      description: >
+        Projection neuron whose axons innervate several nuclei throughout the
+        brain axis, with strongest connections to forebrain areas associated
+        with reward and stress and to hypothalamic structures involved in
+        energy balance and feeding regulation (anterograde viral tracing).
+        Soma and dendritic features not described.
+      sources:
+        - ref: "PMID:35303367"
+          method: "anterograde viral tracing in Gck genetically modified mice"
+          scope: "adult mouse anterior PVT"
+          quote_key: "247548117_93d5fc5f"
+    definition_references:
+      - "PMID:35303367"
+    notes: >
+      Glutamatergic identity is inferred from the PVT principal-cell class;
+      Gaspari et al. 2022 do not state the transmitter for Gck+ aPVT neurons.
+      Relation to the Gao et al. 2023 transcriptomic subtypes (e.g.
+      anterior-enriched PVT2/PVT4/PVT5) and to aPVT CRF neurons is unresolved.
+      Single-source node: all properties rest on one study's abstract.
+edges: []

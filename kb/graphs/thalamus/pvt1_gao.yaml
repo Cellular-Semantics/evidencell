@@ -1,0 +1,213 @@
+# PVT1 (Gao et al. 2023 PVT glutamatergic transcriptomic subtype) — thalamus
+# Source: ASTA deep research report — inputs/deepsearch/PVT_Glut.pdf
+# Ingestion date: 2026-11-17
+# Status: DRAFT — node metadata from ASTA report, pending primary verification
+# Property assertions reference quotes in references/thalamus/
+# Proposed by: asta-report-ingest
+
+name: "PVT1 (Gao et al. 2023)"
+description: >
+  Evidence graph component for PVT1, a glutamatergic PVT transcriptomic
+  subtype from Gao et al. (2023), proposed from the ASTA deep research report
+  PVT_Glut.pdf.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+  id: NCBITaxon:10090
+  label: "Mus musculus"
+  name_in_source: "mouse"
+creation_date: "2026-11-17"
+nodes:
+  - id: pvt1_gao
+    name: "PVT1"
+    definition_basis: PRIOR_TRANSCRIPTOMIC
+    species:
+      id: NCBITaxon:10090
+      label: "Mus musculus"
+      name_in_source: "mouse"
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: "thalamic excitatory neuron"
+        name_in_source: "PVT1"
+      mapping_type: BROAD
+      mapping_notes: >
+        OLS4 searches found no CL term for a PVT transcriptomic cluster (only
+        PCL entries for the Allen atlas, not the Gao et al. 2023 clusters).
+        Cluster defined among Slc17a6/Slc17a7+ PVT neurons; thalamic excitatory
+        neuron is the closest ancestor, so BROAD.
+    anatomical_location:
+      - id: UBERON:0000433
+        label: "posterior paraventricular nucleus of thalamus"
+        name_in_source: "posterior levels [of the PVT]"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:36867023"
+            method: "multiplex fluorescent ISH (Esr1) mapped along the antero-posterior axis"
+            scope: "adult mouse PVT — PVT1 strongly represented at posterior levels (enrichment, not exclusive)"
+            quote_key: "251021326_3d4954d5"
+          - ref: "PMID:36867023"
+            method: "multiplex fluorescent ISH (Col12a1)"
+            scope: "adult mouse PVT — Col12a1-enriched cells located medially at middle and posterior AP levels"
+            quote_key: "251021326_5ed06f40"
+          - ref: "PMID:36867023"
+            method: "snRNA-seq gene enrichment by AP position"
+            scope: "adult mouse PVT — Col12a1/Esr1 enriched in posterior PVT clusters"
+            quote_key: "251021326_19d51130"
+      - id: UBERON:0001920
+        label: "paraventricular nucleus of thalamus"
+        name_in_source: "PVT (medial, middle and posterior AP levels)"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:36867023"
+            method: "multiplex fluorescent ISH (Col12a1)"
+            scope: "adult mouse PVT — Col12a1-enriched cells medial at middle and posterior AP levels"
+            quote_key: "251021326_5ed06f40"
+      - id: UBERON:0006083
+        label: "perirhinal cortex"
+        name_in_source: "perirhinal"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq integrated with ThalamoSeq projection atlas (correlation of subtype genes with cortical projection patterns)"
+            scope: "adult mouse PVT — PVT1/PVT3 preferential innervation of temporal association, perirhinal, auditory and entorhinal cortex (inferred, not traced)"
+            quote_key: "251021326_6820b736"
+            support: WEAK
+      - id: UBERON:0001393
+        label: "auditory cortex"
+        name_in_source: "auditory"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq integrated with ThalamoSeq projection atlas (correlation of subtype genes with cortical projection patterns)"
+            scope: "adult mouse PVT — PVT1/PVT3 (inferred, not traced)"
+            quote_key: "251021326_6820b736"
+            support: WEAK
+      - id: UBERON:0002728
+        label: "entorhinal cortex"
+        name_in_source: "entorhinal cortex"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq integrated with ThalamoSeq projection atlas (correlation of subtype genes with cortical projection patterns)"
+            scope: "adult mouse PVT — PVT1/PVT3 (inferred, not traced)"
+            quote_key: "251021326_6820b736"
+            support: WEAK
+      - id: UBERON:0000451
+        label: "prefrontal cortex"
+        name_in_source: "PFC"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:36867023"
+            method: "RPCA integration with ThalamoSeq; overlap of PVT1-representing cluster with PFC-projector cells"
+            scope: "adult mouse PVT — cluster representing PVT1 overlaps PFC projectors (inferred, not traced)"
+            quote_key: "251021326_867de772"
+            support: WEAK
+    colocated_types:
+      - neighboring_type: "pvt3_gao"
+        spatial_relationship: PROXIMAL
+        notes: >
+          Gao et al. 2023 (PMID:36867023): Col12a1 (PVT1) and Hs6st3 (PVT3)
+          enriched cells both lie medially at middle and posterior AP levels of
+          the PVT (quote_key 251021326_5ed06f40); PVT3 is concentrated mid-AP
+          whereas PVT1 is posterior-biased (251021326_3d4954d5).
+    defining_markers:
+      - symbol: Esr1
+        modifier: ENRICHED
+        ncbi_gene_id: null
+        sources:
+          - marker_type: TRANSCRIPT
+            ref: "PMID:36867023"
+            method: "snRNA-seq + multiplex fluorescent ISH"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_6e3c6191"
+          - marker_type: TRANSCRIPT
+            ref: "PMID:36867023"
+            method: "multiplex fluorescent ISH"
+            scope: "adult mouse PVT — Esr1 marks posterior PVT1"
+            quote_key: "251021326_3d4954d5"
+      - symbol: Col12a1
+        modifier: ENRICHED
+        ncbi_gene_id: null
+        sources:
+          - marker_type: TRANSCRIPT
+            ref: "PMID:36867023"
+            method: "snRNA-seq + multiplex fluorescent ISH"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_6e3c6191"
+          - marker_type: TRANSCRIPT
+            ref: "PMID:36867023"
+            method: "multiplex fluorescent ISH"
+            scope: "adult mouse PVT — medial, middle and posterior AP levels"
+            quote_key: "251021326_5ed06f40"
+      - symbol: Npffr1
+        modifier: ENRICHED
+        ncbi_gene_id: null
+        sources:
+          - marker_type: TRANSCRIPT
+            ref: "PMID:36867023"
+            method: "snRNA-seq + multiplex fluorescent ISH"
+            scope: "adult mouse PVT — also listed for PVT3, not PVT1-exclusive"
+            quote_key: "251021326_6e3c6191"
+      - symbol: Slc17a6
+        ncbi_gene_id: null
+        sources:
+          - marker_type: TRANSCRIPT
+            ref: "PMID:36867023"
+            method: "snRNA-seq (inclusion criterion for all PVT1-5 clusters)"
+            scope: "adult mouse midline thalamus — class-level marker shared by PVT1-5"
+            quote_key: "251021326_815dcc71"
+      - symbol: Slc17a7
+        ncbi_gene_id: null
+        sources:
+          - marker_type: TRANSCRIPT
+            ref: "PMID:36867023"
+            method: "snRNA-seq (inclusion criterion for all PVT1-5 clusters)"
+            scope: "adult mouse midline thalamus — class-level marker shared by PVT1-5"
+            quote_key: "251021326_815dcc71"
+    negative_markers:
+      - symbol: Gad1
+        modifier: ABSENT
+        ncbi_gene_id: null
+        sources:
+          - marker_type: TRANSCRIPT
+            ref: "PMID:36867023"
+            method: "snRNA-seq (exclusion criterion applied before clustering)"
+            scope: "adult mouse midline thalamus — class-level"
+            quote_key: "251021326_815dcc71"
+      - symbol: Gad2
+        modifier: ABSENT
+        ncbi_gene_id: null
+        sources:
+          - marker_type: TRANSCRIPT
+            ref: "PMID:36867023"
+            method: "snRNA-seq (exclusion criterion applied before clustering)"
+            scope: "adult mouse midline thalamus — class-level"
+            quote_key: "251021326_815dcc71"
+    nt_type:
+      name_in_source: "glutamate (Slc17a6/Slc17a7+, Gad1/Gad2-)"
+      cl_terms:
+        - id: CL:0000679
+          label: "glutamatergic neuron"
+          name_in_source: "Slc17a6/Slc17a7-expressing"
+      sources:
+        - ref: "PMID:36867023"
+          method: "scRNA-seq (snRNA-seq; Slc17a6/Slc17a7 expression, Gad1/Gad2 absence used as selection criterion) — NT identity inferred from VGLUT transcripts, not shown by release"
+          scope: "adult mouse PVT"
+          quote_key: "251021326_815dcc71"
+    definition_references:
+      - "PMID:36867023"
+    notes: >
+      Single-study type (Gao et al. 2023, mouse snRNA-seq + multiplex FISH);
+      not yet independently replicated. "PVT1" is the source's cluster label,
+      not the gene Pvt1. Posterior localisation is an enrichment ("strongly
+      represented in posterior levels"), not exclusive. Npffr1 is shared with
+      PVT3, so only Esr1/Col12a1 discriminate PVT1. Cortical projection targets
+      are inferred from transcriptomic correlation with the ThalamoSeq atlas,
+      not from tracing of PVT1 cells, and are reported jointly for PVT1 and
+      PVT3. Glutamatergic identity and Gad1/Gad2 absence reflect the study's
+      pre-clustering selection criterion rather than a PVT1-specific finding.
+edges: []

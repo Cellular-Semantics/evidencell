@@ -1,0 +1,104 @@
+# Posterior PVT to central amygdala (pPVT-CeA) glutamatergic projection neuron — thalamus
+# Source: ASTA deep research report — inputs/deepsearch/PVT_Glut.pdf
+# Ingestion date: 2026-11-17
+# Status: DRAFT — node metadata from ASTA report, pending primary verification
+# Property assertions reference quotes in references/thalamus/
+# Proposed by: asta-report-ingest
+
+name: "pPVT-CeA Glutamatergic Projection Neuron"
+description: >
+  Evidence graph component for posterior PVT to central amygdala (pPVT-CeA)
+  glutamatergic projection neuron, proposed from the ASTA deep research report
+  PVT_Glut.pdf.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+  id: NCBITaxon:10116
+  label: "Rattus norvegicus"
+  name_in_source: "rats"
+creation_date: "2026-11-17"
+nodes:
+  - id: ppvt_cea_projection_neuron
+    name: "pPVT-CeA projection neuron"
+    definition_basis: CLASSICAL_ANATOMICAL
+    species:
+      id: NCBITaxon:10116
+      label: "Rattus norvegicus"
+      name_in_source: "rats"
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: "thalamic excitatory neuron"
+        name_in_source: "pPVT-CeA projection neuron"
+      mapping_type: BROAD
+      mapping_notes: >
+        OLS4 searches found no PVT- or CeA-projecting thalamic CL term.
+        Glutamatergic phenotype is stated (pPVTGlu+); thalamic excitatory
+        neuron is the closest ancestor, so BROAD.
+    synonyms:
+      - term: "pPVT-central amygdala (CeA) projection neurons"
+        sources:
+          - ref: "PMID:32958568"
+            method: "primary label for the recorded projection population"
+            scope: "male rat posterior PVT, spared nerve injury model"
+            quote_key: "221841412_405f324a"
+      - term: "pPVTGlu+"
+        synonym_type: ABBREVIATION
+        sources:
+          - ref: "PMID:32958568"
+            method: "circuit label (pPVTGlu+-CeA-vlPAGGlu+) in summary"
+            scope: "male rat posterior PVT"
+            quote_key: "221841412_9b66a251"
+    anatomical_location:
+      - id: UBERON:0000433
+        label: "posterior paraventricular nucleus of thalamus"
+        name_in_source: "posterior portion of the PVT (pPVT)"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:32958568"
+            method: "projection-defined targeting + slice electrophysiology + optogenetics"
+            scope: "adult male rat posterior PVT, spared nerve injury model"
+            quote_key: "221841412_8ca731a8"
+          - ref: "PMID:32958568"
+            method: "projection-defined population (pPVT-CeA projection neurons)"
+            scope: "adult male rat posterior PVT"
+            quote_key: "221841412_405f324a"
+      - id: UBERON:0002883
+        label: "central amygdaloid nucleus"
+        name_in_source: "central amygdala (CeA)"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:32958568"
+            method: "projection-defined population (pPVT-CeA projection neurons)"
+            scope: "adult male rat; CeA as projection target of posterior PVT neurons"
+            quote_key: "221841412_405f324a"
+          - ref: "PMID:32958568"
+            method: "circuit-level summary (pPVTGlu+-CeA-vlPAGGlu+)"
+            scope: "adult male rat"
+            quote_key: "221841412_9b66a251"
+    nt_type:
+      name_in_source: "Glu+"
+      cl_terms:
+        - id: CL:0000679
+          label: "glutamatergic neuron"
+          name_in_source: "pPVTGlu+"
+      sources:
+        - ref: "PMID:32958568"
+          method: "glutamatergic identity stated in circuit label (pPVTGlu+); assay not named in quote"
+          scope: "adult male rat posterior PVT"
+          quote_key: "221841412_9b66a251"
+    definition_references:
+      - "PMID:32958568"
+    notes: >
+      Single-study type (Liang et al. 2020, male rat only); no defining
+      molecular marker beyond glutamatergic phenotype is given in the sources.
+      The report groups this population with CeL-projecting PVT neurons
+      (Penzo et al. 2015, mouse, not restricted to posterior PVT) and the
+      posterior PVT-to-CE projection of Pliota et al. 2018 (mouse) as one
+      PVT-central amygdala pathway, but those studies define their populations
+      differently (species, A-P extent, CeA subdivision), so whether they are
+      the same cell type is unresolved.
+edges: []

@@ -1,0 +1,198 @@
+# Posterior PVT (pPVT) glutamatergic neuron — thalamus
+# Source: ASTA deep research report — inputs/deepsearch/PVT_Glut.pdf
+# Ingestion date: 2026-11-17
+# Status: DRAFT — node metadata from ASTA report, pending primary verification
+# Property assertions reference quotes in references/thalamus/
+# Proposed by: asta-report-ingest
+
+name: "Posterior PVT (pPVT) Glutamatergic Neuron"
+description: >
+  Evidence graph component for Posterior PVT (pPVT) glutamatergic neuron,
+  proposed from the ASTA deep research report PVT_Glut.pdf.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+  id: NCBITaxon:10090
+  label: "Mus musculus"
+  name_in_source: "mouse"
+creation_date: "2026-11-17"
+nodes:
+  - id: posterior_pvt_glutamatergic_neuron
+    name: "Posterior PVT (pPVT) glutamatergic neuron"
+    definition_basis: CLASSICAL_ANATOMICAL
+    species:
+      id: NCBITaxon:10090
+      label: "Mus musculus"
+      name_in_source: "mouse"
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: "thalamic excitatory neuron"
+        name_in_source: "Posterior PVT (pPVT) glutamatergic neuron"
+      mapping_type: BROAD
+      mapping_notes: >
+        OLS4 searches (paraventricular thalamic nucleus neuron; glutamatergic
+        neuron of the thalamus) found no PVT-specific CL term. Closest ancestor
+        is thalamic excitatory neuron; this node is a nucleus-restricted
+        subtype (posterior pole of PVT), so BROAD.
+    synonyms:
+      - term: "pPVT"
+        synonym_type: ABBREVIATION
+        sources:
+          - ref: "PMID:32958568"
+            method: "defined in text as abbreviation for neurons of the posterior PVT"
+            scope: "male rat posterior PVT"
+            quote_key: "221841412_8ca731a8"
+    anatomical_location:
+      - id: UBERON:0000433
+        label: "posterior paraventricular nucleus of thalamus"
+        name_in_source: "posterior portion of the PVT (pPVT)"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:32958568"
+            method: "retrograde/projection-defined targeting + slice electrophysiology + optogenetics"
+            scope: "adult male rat posterior PVT"
+            quote_key: "221841412_8ca731a8"
+          - ref: "PMID:37862168"
+            method: "scRNA-seq + histology + axon projection mapping"
+            scope: "adult mouse PVT; posterior pole of a continuous anterior-posterior transcriptomic axis"
+            quote_key: "264359607_d839d41e"
+          - ref: "PMID:36867023"
+            method: "snRNA-seq + multiplex fluorescent ISH"
+            scope: "adult mouse PVT; PVT1 (Esr1+) cluster strongly represented at posterior levels"
+            quote_key: "251021326_3d4954d5"
+      - id: UBERON:0002883
+        label: "central amygdaloid nucleus"
+        name_in_source: "central amygdala (CE / CeA)"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:29904149"
+            method: "site-specific lesions + optogenetic manipulation of PVT-to-CE projections"
+            scope: "adult mouse posterior PVT"
+            quote_key: "49208529_0485207c"
+          - ref: "PMID:32958568"
+            method: "projection-defined (pPVT-CeA) neurons, slice electrophysiology"
+            scope: "adult male rat; pPVT-CeA projection neurons (a projection-defined subset)"
+            quote_key: "221841412_405f324a"
+    colocated_types:
+      - neighboring_type: "intermediate (middle-PVT) glutamatergic population (PVT3-like)"
+        spatial_relationship: ADJACENT
+        notes: >
+          Shima et al. 2022 (PMID:37862168; quote_key 264359607_d839d41e) describe
+          anterior and posterior PVT subpopulations as poles of a transcriptomic
+          continuum, with an intermediate population showing intermediate
+          projection patterns; posterior cells grade into it without a sharp
+          boundary.
+    nt_type:
+      name_in_source: "Glu"
+      cl_terms:
+        - id: CL:0000679
+          label: "glutamatergic neuron"
+          name_in_source: "glutamatergic"
+      sources:
+        - ref: "PMID:32958568"
+          method: "pPVT neurons identified as glutamatergic (pPVTGlu+) in a circuit-tracing/optogenetic study"
+          scope: "adult male rat posterior PVT"
+          quote_key: "221841412_9b66a251"
+        - ref: "PMID:36867023"
+          method: "snRNA-seq selection (Slc17a6/Slc17a7+, Gad1/Gad2-)"
+          scope: "adult mouse PVT; applies to all PVT clusters including posterior-enriched PVT1"
+          quote_key: "251021326_815dcc71"
+        - ref: "PMID:33584216"
+          method: "review statement"
+          scope: "PVT projection neurons generally (broader class)"
+          quote_key: "231597608_cf2b3bf6"
+    defining_markers:
+      - symbol: "Esr1"
+        ncbi_gene_id: null
+        modifier: ENRICHED
+        sources:
+          - ref: "PMID:36867023"
+            marker_type: TRANSCRIPT
+            method: "snRNA-seq + multiplex fluorescent ISH"
+            scope: "adult mouse PVT; marks PVT1 cluster, strongly represented at posterior levels"
+            quote_key: "251021326_3d4954d5"
+          - ref: "PMID:36867023"
+            marker_type: TRANSCRIPT
+            method: "snRNA-seq; posterior-cluster-enriched gene"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_19d51130"
+      - symbol: "Col12a1"
+        ncbi_gene_id: null
+        modifier: ENRICHED
+        sources:
+          - ref: "PMID:36867023"
+            marker_type: TRANSCRIPT
+            method: "snRNA-seq; posterior-cluster-enriched gene"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_19d51130"
+          - ref: "PMID:36867023"
+            marker_type: TRANSCRIPT
+            method: "multiplex fluorescent ISH"
+            scope: "adult mouse PVT; Col12a1-enriched cells medial at middle and posterior AP levels"
+            quote_key: "251021326_5ed06f40"
+      - symbol: "Hs6st3"
+        ncbi_gene_id: null
+        modifier: ENRICHED
+        sources:
+          - ref: "PMID:36867023"
+            marker_type: TRANSCRIPT
+            method: "snRNA-seq; posterior-cluster-enriched gene"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_19d51130"
+          - ref: "PMID:36867023"
+            marker_type: TRANSCRIPT
+            method: "multiplex fluorescent ISH"
+            scope: "adult mouse PVT; Hs6st3-enriched cells medial at middle and posterior AP levels"
+            quote_key: "251021326_5ed06f40"
+    negative_markers:
+      - symbol: "Gad1"
+        ncbi_gene_id: null
+        modifier: ABSENT
+        sources:
+          - ref: "PMID:36867023"
+            marker_type: TRANSCRIPT
+            method: "snRNA-seq selection criterion (Gad1/Gad2-negative neurons retained)"
+            scope: "adult mouse PVT; applies to all PVT clusters (broader class)"
+            quote_key: "251021326_815dcc71"
+      - symbol: "Gad2"
+        ncbi_gene_id: null
+        modifier: ABSENT
+        sources:
+          - ref: "PMID:36867023"
+            marker_type: TRANSCRIPT
+            method: "snRNA-seq selection criterion (Gad1/Gad2-negative neurons retained)"
+            scope: "adult mouse PVT; applies to all PVT clusters (broader class)"
+            quote_key: "251021326_815dcc71"
+    electrophysiology:
+      description: >
+        No intrinsic firing profile reported in the sources. Excitability of
+        projection-defined pPVT-CeA neurons is significantly increased after
+        spared nerve injury (state-dependent plasticity, not a baseline e-type).
+      sources:
+        - ref: "PMID:32958568"
+          method: "patch-clamp, acute slice"
+          scope: "adult male rat, pPVT-CeA projection neurons, SNI neuropathic pain model vs sham"
+          quote_key: "221841412_405f324a"
+    definition_references:
+      - "PMID:37862168"
+      - "PMID:36867023"
+      - "PMID:32958568"
+      - "PMID:29904149"
+    notes: >
+      Gradient pole, not a sharply bounded type: the PVT transcriptome varies
+      continuously along the anterior-posterior axis (Shima et al. 2022), and
+      posterior-enriched markers (Esr1, Col12a1, Hs6st3) are enrichments rather
+      than exclusive labels; Col12a1/Hs6st3 also mark medial middle-PVT cells
+      (PVT3-like), so these markers do not by themselves separate posterior from
+      middle PVT. Evidence is pooled across species: projection, excitability and
+      glutamatergic-circuit data come from male rat (Liang et al. 2020), while
+      transcriptomic markers come from mouse (Gao et al. 2023; Shima et al. 2022).
+      The CeA axon target is established for projection-defined subsets
+      (pPVT-CeA neurons); whether all posterior PVT glutamatergic neurons project
+      to CeA is not shown. NT type for pPVT specifically rests on the pPVTGlu+
+      designation (rat) and on mouse snRNA-seq selection of glutamatergic cells.
+edges: []

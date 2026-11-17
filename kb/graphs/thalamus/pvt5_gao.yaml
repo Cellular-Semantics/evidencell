@@ -1,0 +1,141 @@
+# PVT5 (Gao et al. 2023 PVT glutamatergic transcriptomic subtype) — thalamus
+# Source: ASTA deep research report — inputs/deepsearch/PVT_Glut.pdf
+# Ingestion date: 2026-11-17
+# Status: DRAFT — node metadata from ASTA report, pending primary verification
+# Property assertions reference quotes in references/thalamus/
+# Proposed by: asta-report-ingest
+
+name: "PVT5 (Gao et al. 2023)"
+description: >
+  Evidence graph component for PVT5, a glutamatergic PVT transcriptomic
+  subtype from Gao et al. (2023), proposed from the ASTA deep research report
+  PVT_Glut.pdf.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+  id: NCBITaxon:10090
+  label: "Mus musculus"
+  name_in_source: "mouse"
+creation_date: "2026-11-17"
+nodes:
+  - id: pvt5_gao
+    name: "PVT5"
+    definition_basis: PRIOR_TRANSCRIPTOMIC
+    species:
+      id: NCBITaxon:10090
+      label: "Mus musculus"
+      name_in_source: "mouse"
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: "thalamic excitatory neuron"
+        name_in_source: "PVT5"
+      mapping_type: BROAD
+      mapping_notes: >
+        OLS4 searches found no CL term for a PVT transcriptomic cluster (only
+        PCL entries for the Allen atlas, not the Gao et al. 2023 clusters).
+        Cluster defined among Slc17a6/Slc17a7+ PVT neurons; thalamic excitatory
+        neuron is the closest ancestor, so BROAD.
+    anatomical_location:
+      - id: UBERON:0000434
+        label: "anterior paraventricular nucleus of thalamus"
+        name_in_source: "anteriorly represented [PVT clusters]"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:36867023"
+            method: "multiplex fluorescent ISH (Thy1) mapped along the antero-posterior axis"
+            scope: "adult mouse PVT — PVT5 is one of the three most anteriorly represented clusters (enrichment, not exclusive)"
+            quote_key: "251021326_3d4954d5"
+    colocated_types:
+      - neighboring_type: "pvt2_gao"
+        spatial_relationship: PROXIMAL
+        notes: >
+          Gao et al. 2023 (PMID:36867023): PVT5 is, with PVT2 and PVT4, one of
+          the three most anteriorly represented PVT clusters (quote_key
+          251021326_3d4954d5).
+      - neighboring_type: "pvt4_gao"
+        spatial_relationship: PROXIMAL
+        notes: >
+          Gao et al. 2023 (PMID:36867023): PVT5 is, with PVT2 and PVT4, one of
+          the three most anteriorly represented PVT clusters (quote_key
+          251021326_3d4954d5).
+    defining_markers:
+      - symbol: Thy1
+        modifier: ENRICHED
+        ncbi_gene_id: null
+        sources:
+          - marker_type: TRANSCRIPT
+            ref: "PMID:36867023"
+            method: "snRNA-seq + multiplex fluorescent ISH"
+            scope: "adult mouse PVT — the only highly selective gene identified for PVT5 in the 29-gene ISH panel"
+            quote_key: "251021326_6e3c6191"
+          - marker_type: TRANSCRIPT
+            ref: "PMID:36867023"
+            method: "multiplex fluorescent ISH"
+            scope: "adult mouse PVT — Thy1 marks anteriorly represented PVT5"
+            quote_key: "251021326_3d4954d5"
+      - symbol: Slc17a6
+        ncbi_gene_id: null
+        sources:
+          - marker_type: TRANSCRIPT
+            ref: "PMID:36867023"
+            method: "snRNA-seq (inclusion criterion for all PVT1-5 clusters)"
+            scope: "adult mouse midline thalamus — class-level marker shared by PVT1-5"
+            quote_key: "251021326_815dcc71"
+      - symbol: Slc17a7
+        ncbi_gene_id: null
+        sources:
+          - marker_type: TRANSCRIPT
+            ref: "PMID:36867023"
+            method: "snRNA-seq (inclusion criterion for all PVT1-5 clusters)"
+            scope: "adult mouse midline thalamus — class-level marker shared by PVT1-5"
+            quote_key: "251021326_815dcc71"
+    negative_markers:
+      - symbol: Gad1
+        modifier: ABSENT
+        ncbi_gene_id: null
+        sources:
+          - marker_type: TRANSCRIPT
+            ref: "PMID:36867023"
+            method: "snRNA-seq (exclusion criterion applied before clustering)"
+            scope: "adult mouse midline thalamus — class-level"
+            quote_key: "251021326_815dcc71"
+      - symbol: Gad2
+        modifier: ABSENT
+        ncbi_gene_id: null
+        sources:
+          - marker_type: TRANSCRIPT
+            ref: "PMID:36867023"
+            method: "snRNA-seq (exclusion criterion applied before clustering)"
+            scope: "adult mouse midline thalamus — class-level"
+            quote_key: "251021326_815dcc71"
+    nt_type:
+      name_in_source: "glutamate (Slc17a6/Slc17a7+, Gad1/Gad2-)"
+      cl_terms:
+        - id: CL:0000679
+          label: "glutamatergic neuron"
+          name_in_source: "Slc17a6/Slc17a7-expressing"
+      sources:
+        - ref: "PMID:36867023"
+          method: "snRNA-seq (Slc17a6/Slc17a7 expression, Gad1/Gad2 absence used as selection criterion) — NT identity inferred from VGLUT transcripts, not shown by release"
+          scope: "adult mouse PVT"
+          quote_key: "251021326_815dcc71"
+    definition_references:
+      - "PMID:36867023"
+    notes: >
+      Single-study type (Gao et al. 2023, mouse snRNA-seq + multiplex FISH);
+      not yet independently replicated, and the least characterised of the
+      five Gao clusters: only one selective marker (Thy1) was identified,
+      versus three for PVT1-4, so discrimination from other clusters rests on
+      a single gene; its selectivity is established only within the PVT
+      ISH panel. "PVT5" is the source's cluster
+      label. Anterior localisation is an enrichment ("most anteriorly
+      represented"), not exclusive, and is shared with PVT2 and PVT4. The
+      sources give no subtype-specific projection targets, physiology or
+      morphology for PVT5. Glutamatergic identity and Gad1/Gad2 absence
+      reflect the study's pre-clustering selection criterion rather than a
+      PVT5-specific finding.
+edges: []

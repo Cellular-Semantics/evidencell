@@ -1,0 +1,116 @@
+# Anterior PVT CRF-expressing (aPVTCRF) neuron — thalamus
+# Source: ASTA deep research report — inputs/deepsearch/PVT_Glut.pdf
+# Ingestion date: 2026-11-17
+# Status: DRAFT — node metadata from ASTA report, pending primary verification
+# Property assertions reference quotes in references/thalamus/
+# Proposed by: asta-report-ingest
+
+name: "Anterior PVT CRF-Expressing (aPVTCRF) Neuron"
+description: >
+  Evidence graph component for anterior PVT CRF-expressing (aPVTCRF) neuron,
+  proposed from the ASTA deep research report PVT_Glut.pdf.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+  id: NCBITaxon:10116
+  label: "Rattus norvegicus"
+  name_in_source: "rats"
+creation_date: "2026-11-17"
+nodes:
+  - id: apvt_crf_neuron
+    name: "aPVT CRF neuron"
+    definition_basis: CLASSICAL_NEUROCHEMICAL
+    species:
+      id: NCBITaxon:10116
+      label: "Rattus norvegicus"
+      name_in_source: "rats"
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: "thalamic excitatory neuron"
+        name_in_source: "aPVT CRF neuron"
+      mapping_type: BROAD
+      mapping_notes: >
+        OLS4 searches found no PVT- or CRF-specific CL term. Glutamatergic
+        identity is not stated in the source quote and is inferred from the
+        PVT principal-cell class; thalamic excitatory neuron is the closest
+        ancestor, so BROAD.
+    synonyms:
+      - term: "aPVTCRF neurons"
+        synonym_type: ABBREVIATION
+        sources:
+          - ref: "PMID:33947849"
+            method: "primary label throughout abstract"
+            scope: "rat anterior PVT"
+            quote_key: "233741825_efb846f2"
+      - term: "CRF positive neurons in the paraventricular thalamus"
+        sources:
+          - ref: "PMID:33947849"
+            method: "descriptive name used in summary"
+            scope: "rat PVT, NAc-projecting"
+            quote_key: "233741825_efb846f2"
+    anatomical_location:
+      - id: UBERON:0000434
+        label: "anterior paraventricular nucleus of thalamus"
+        name_in_source: "anterior portion of the paraventricular thalamic nucleus (aPVT)"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:33947849"
+            method: "CRF-expressing aPVT subpopulation identified and manipulated during approach-avoidance conflict"
+            scope: "adult rat anterior PVT"
+            quote_key: "233741825_efb846f2"
+      - id: UBERON:0001882
+        label: "nucleus accumbens"
+        name_in_source: "nucleus accumbens (NAc)"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:33947849"
+            method: "projection mapping and pathway-specific manipulation (aPVTCRF-NAc)"
+            scope: "adult rat aPVT CRF neurons; dense NAc projection"
+            quote_key: "233741825_efb846f2"
+    defining_markers:
+      - symbol: "Crh"
+        ncbi_gene_id: null
+        sources:
+          - ref: "PMID:33947849"
+            marker_type: NOT_STATED
+            method: "abstract statement that the aPVT subpopulation expresses CRF; assay not named in the quote"
+            scope: "adult rat anterior PVT"
+            quote_key: "233741825_efb846f2"
+    neuropeptides:
+      - symbol: "Crh"
+        ncbi_gene_id: null
+        sources:
+          - ref: "PMID:33947849"
+            marker_type: NOT_STATED
+            method: "corticotrophin-releasing factor (CRF) expression stated; assay not named in the quote"
+            scope: "adult rat anterior PVT"
+            quote_key: "233741825_efb846f2"
+    nt_type:
+      name_in_source: "glutamate"
+      cl_terms:
+        - id: CL:0000679
+          label: "glutamatergic neuron"
+          name_in_source: "glutamate"
+      sources:
+        - ref: "PMID:33584216"
+          method: "review; inferred for aPVT CRF neurons from the PVT principal (projection) neuron class, not shown for this subpopulation"
+          scope: "PVT projection neurons generally"
+          quote_key: "231597608_cf2b3bf6"
+        - ref: "PMID:34220458"
+          method: "review (vGLUT2 mRNA highly expressed in PVT); inferred for aPVT CRF neurons, not shown for this subpopulation"
+          scope: "PVT generally"
+          quote_key: "235466185_0d1595b7"
+    definition_references:
+      - "PMID:33947849"
+    notes: >
+      Characterised by a single rat study (Engelke et al., 2021); not yet
+      replicated in mouse or tied to a transcriptomic cluster. Glutamatergic
+      identity is inferred from the PVT principal-cell class and is not stated
+      for this subpopulation in the source. The fraction of aPVT neurons that
+      express CRF, and whether all aPVT CRF neurons project to NAc, are not
+      stated in the cited quote.
+edges: []
