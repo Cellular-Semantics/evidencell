@@ -983,7 +983,7 @@ class HasMarkerType(ConfiguredBaseModel):
 class PropertySource(ConfiguredBaseModel):
     """
     Evidence source for a single property assertion on a node. Used as the nested sources list on property objects: NeurotransmitterType.sources, ElectrophysiologyProfile.sources, MorphologyProfile.sources, AnatomicalLocation.sources. For marker assertions use MarkerSource (extends PropertySource with the controlled marker_type field).
-    Leave sources lists empty on ATLAS_TRANSCRIPTOMIC nodes — provenance is implicit from atlas + cell_set_accession (see header convention).
+    Leave sources lists empty on ATLAS_TRANSCRIPTOMIC nodes whose property was assayed or computed by the source atlas — provenance is implicit from atlas + cell_set_accession (see header convention). A property that ingest *inferred* rather than read (e.g. an nt_type derived from the cluster label for a taxonomy that assays no NT, as HMBA BG consensus CCN20250428) is not covered by that implicit provenance and MUST carry a PropertySource stating the inference (method), its scope and a support level, so it never reads as if it had atlas standing.
     Property-specific guidance for LLM population:
     NeurotransmitterType.sources — method should describe how NT type was
       established: \"IHC (GABA/glutamate antibody)\",
@@ -1215,7 +1215,7 @@ class NeurotransmitterType(ConfiguredBaseModel):
       CL:0000700  dopaminergic neuron
       CL:0000561  serotonergic neuron (Note: verify in current CL release)
     For types not covered by a single CL term, record the closest available and note the limitation in sources[].scope or a node-level notes field.
-    On ATLAS_TRANSCRIPTOMIC nodes: set name_in_source to the verbatim atlas label; cl_terms recommended but optional (atlas naming is primary). Leave sources empty — provenance is implicit from atlas + cell_set_accession.
+    On ATLAS_TRANSCRIPTOMIC nodes: set name_in_source to the verbatim atlas label; cl_terms recommended but optional (atlas naming is primary). Leave sources empty when the atlas itself assigned the NT (WMBv1 nt_type_label) — provenance is implicit from atlas + cell_set_accession. When the NT was inferred at ingest (from the cluster label or a derived KG column, as for HMBA BG consensus which carries no NT property), sources MUST hold one PropertySource qualifying the inference; the taxonomy ingest stamps it from taxonomy_meta.yaml:nt_provenance.
 
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://bican.org/schema/celltype-evidence/v0.5'})
@@ -1229,7 +1229,7 @@ class NeurotransmitterType(ConfiguredBaseModel):
                        'obligation_level': 'REQUIRED',
                        'range': 'CLClassTerm'}],
          'domain_of': ['NeurotransmitterType']} })
-    sources: Optional[list[PropertySource]] = Field(default=None, description="""Evidence sources establishing this NT type. One or more PropertySource entries with ref, method, scope, snippet. method should describe how NT type was established, e.g. \"IHC (GABA antibody)\", \"scRNA-seq (Gad2/Slc17a6 co-expression)\", \"electrophysiology (inhibitory PSPs recorded)\". scope is important — NT type can differ across species or developmental stage. Leave empty on ATLAS_TRANSCRIPTOMIC nodes (provenance implicit).
+    sources: Optional[list[PropertySource]] = Field(default=None, description="""Evidence sources establishing this NT type. One or more PropertySource entries with ref, method, scope, snippet. method should describe how NT type was established, e.g. \"IHC (GABA antibody)\", \"scRNA-seq (Gad2/Slc17a6 co-expression)\", \"electrophysiology (inhibitory PSPs recorded)\". scope is important — NT type can differ across species or developmental stage. Leave empty on ATLAS_TRANSCRIPTOMIC nodes whose NT the atlas assayed (provenance implicit); required when the NT was inferred at ingest — see the class description.
 """, json_schema_extra = { "linkml_meta": {'domain_of': ['AnatomicalLocation',
                        'GeneDescriptor',
                        'TypeSynonym',
