@@ -1073,6 +1073,35 @@ classes:
       notes:
         description: Free-text context or citation supporting this colocation claim
 
+  SubtypeAssertion:
+    description: >
+      DRAFT (#183). States that the owning type is defined as a subset of
+      `parent`: every cell of the owning type is a cell of the parent, picked
+      out by additional criteria (a nucleus, a marker, a projection target, a
+      gradient pole). Semantics are rdfs:subClassOf. Makes no claim that
+      sibling subtypes are disjoint or that together they cover the parent;
+      say so in notes where it matters.
+
+      Not for empirical correspondences between independently defined types,
+      e.g. a transgene-defined or clustering-defined population later found to
+      fall within a classical type. Record those as MappingEdges.
+    attributes:
+      parent:
+        required: true
+        range: CellTypeNode
+        description: >
+          id of the parent literature type: a canonical node (not a stub, not
+          an atlas node) defined in any kb/graphs file.
+      sources:
+        range: PropertySource
+        multivalued: true
+        inlined_as_list: true
+        description: Quote-keyed sources stating or implying the subset relation.
+      notes:
+        description: >
+          Caveats on this assertion: gradient pole, single study, subset claim
+          inferred from a structural subdivision, and similar.
+
   # ── Property provenance ─────────────────────────────────────────
   #
   # ANATOMICAL LOCATION ONTOLOGY PREFERENCE:
@@ -1561,6 +1590,22 @@ classes:
             What kind of evidence defines this type in the sources: anatomy or
             morphology, electrophysiology, neurochemistry, prior transcriptomic
             clustering, or several of these together?
+      subtype_of:
+        range: SubtypeAssertion
+        multivalued: true
+        inlined_as_list: true
+        description: >
+          DRAFT (#183). Literature types this type is defined as a subset of
+          (its genus, in CL terms). Recorded on the child; a node's children
+          are computed from the KB index.
+        annotations:
+          ingest_question: >-
+            Is this type defined as part of another literature cell type, that
+            type narrowed by an extra criterion such as a nucleus, a marker, a
+            projection target or one end of a gradient? If so, which type? It
+            may be proposed in this run or already in the KB. If the sources
+            instead define the two types independently and report that one
+            falls within the other, that is a mapping, not a subtype.
       species:
         range: OntologyTerm
         bindings:
