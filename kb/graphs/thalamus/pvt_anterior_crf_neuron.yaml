@@ -1,0 +1,120 @@
+# CRF-expressing anterior PVT neuron — thalamus
+# Source: ASTA deep research report — inputs/deepsearch/PVT_Glut.pdf
+# Ingestion date: 2026-11-18
+# Status: DRAFT — node metadata from ASTA report, pending primary verification
+# Property assertions reference quotes in references/thalamus/
+# Proposed by: asta-report-ingest
+
+name: "CRF-expressing anterior PVT neuron"
+description: >
+  Evidence graph component for the corticotrophin-releasing factor
+  (CRF)-expressing neuron of the anterior paraventricular thalamic nucleus,
+  which projects densely to the nucleus accumbens, proposed from the ASTA deep
+  research report PVT_Glut.pdf.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+  id: NCBITaxon:10116
+  label: "Rattus norvegicus"
+  name_in_source: "rats"
+creation_date: "2026-11-18"
+nodes:
+  - id: pvt_anterior_crf_neuron
+    name: "aPVT CRF neuron"
+    definition_basis: CLASSICAL_NEUROCHEMICAL
+    species:
+      id: NCBITaxon:10116
+      label: "Rattus norvegicus"
+      name_in_source: "rats"
+    synonyms:
+      - term: "aPVTCRF neuron"
+        synonym_type: ABBREVIATION
+        sources:
+          - ref: "PMID:33947849"
+            quote_key: "233741825_efb846f2"
+            method: "primary label in abstract"
+      - term: "CRF positive neuron in the paraventricular thalamus"
+        synonym_type: INFORMAL
+        sources:
+          - ref: "PMID:33947849"
+            quote_key: "233741825_efb846f2"
+            method: "used in lay summary for the NAc-projecting population"
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: "thalamic excitatory neuron"
+        name_in_source: "aPVT CRF neuron"
+      mapping_type: BROAD
+      mapping_notes: >
+        Searched CL for "thalamic excitatory neuron" and "paraventricular
+        thalamic neuron"; no PVT-specific or CRF-expressing thalamic term
+        exists. CL:4023068 (excitatory neuron with soma in the dorsal plus
+        ventral thalamus) is the most specific term the node satisfies
+        (PVT principal neurons are glutamatergic projection neurons). Not
+        EXACT: the CL term is not nucleus- or neuropeptide-specific.
+    defining_markers:
+      - symbol: "Crh"
+        ncbi_gene_id: null
+        sources:
+          - ref: "PMID:33947849"
+            quote_key: "233741825_efb846f2"
+            marker_type: NOT_STATED
+            method: "abstract statement; assay not named in quote"
+            scope: "adult rat anterior PVT — CRF-expressing subpopulation"
+    neuropeptides:
+      - symbol: "Crh"
+        ncbi_gene_id: null
+        sources:
+          - ref: "PMID:33947849"
+            quote_key: "233741825_efb846f2"
+            marker_type: NOT_STATED
+            method: "abstract statement; assay not named in quote"
+            scope: "adult rat anterior PVT — neurons express corticotrophin-releasing factor (CRF)"
+    anatomical_location:
+      - id: UBERON:0000434
+        label: "anterior paraventricular nucleus of thalamus"
+        name_in_source: "anterior portion of the paraventricular thalamic nucleus (aPVT)"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:33947849"
+            quote_key: "233741825_efb846f2"
+            method: "approach-avoid conflict behaviour + circuit manipulation"
+            scope: "adult rat aPVT"
+      - id: UBERON:0001882
+        label: "nucleus accumbens"
+        name_in_source: "nucleus accumbens (NAc)"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:33947849"
+            quote_key: "233741825_efb846f2"
+            method: "projection mapping + pathway-specific manipulation"
+            scope: "adult rat — aPVTCRF neurons project densely to NAc"
+    nt_type:
+      name_in_source: "glutamate"
+      cl_terms:
+        - id: CL:0000679
+          label: "glutamatergic neuron"
+          name_in_source: "glutamate"
+      sources:
+        - ref: "PMID:33584216"
+          quote_key: "231597608_cf2b3bf6"
+          method: "inferred from broader class: review statement that PVT projection neurons are glutamatergic; not shown for CRF+ aPVT neurons"
+          scope: "rodent PVT"
+        - ref: "PMID:23690833"
+          quote_key: "3920351_308036ba"
+          method: "inferred from broader class: PVT projections to nucleus accumbens are predominantly glutamatergic (review statement)"
+          scope: "rodent PVT -> NAc pathway"
+    definition_references:
+      - "PMID:33947849"
+      - "PMID:33584216"
+      - "PMID:23690833"
+    notes: >
+      Thinly characterised: all node-specific properties come from a single
+      rat study (Engelke et al. 2021, abstract-level quote). Glutamatergic
+      identity is inferred from the PVT principal-cell class, not shown for
+      CRF+ aPVT neurons; whether these cells co-release CRF with glutamate is
+      not stated in the sources. Not yet reported in mouse.
+edges: []

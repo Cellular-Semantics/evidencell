@@ -1,0 +1,110 @@
+# Posterior PVT central-amygdala-projecting glutamatergic neuron — thalamus
+# Source: ASTA deep research report — inputs/deepsearch/PVT_Glut.pdf
+# Ingestion date: 2026-11-18
+# Status: DRAFT — node metadata from ASTA report, pending primary verification
+# Property assertions reference quotes in references/thalamus/
+# Proposed by: asta-report-ingest
+
+name: "Posterior PVT CeA-projecting glutamatergic neuron"
+description: >
+  Evidence graph component for the glutamatergic neuron of the posterior
+  paraventricular thalamic nucleus that projects to the central amygdala,
+  proposed from the ASTA deep research report PVT_Glut.pdf.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+  id: NCBITaxon:10116
+  label: "Rattus norvegicus"
+  name_in_source: "rats"
+creation_date: "2026-11-18"
+nodes:
+  - id: pvt_posterior_cea_projecting_neuron
+    name: "pPVT-CeA projection neuron"
+    definition_basis: CLASSICAL_ANATOMICAL
+    species:
+      id: NCBITaxon:10116
+      label: "Rattus norvegicus"
+      name_in_source: "rats"
+    synonyms:
+      - term: "pPVTGlu+ neuron"
+        synonym_type: ABBREVIATION
+        sources:
+          - ref: "PMID:32958568"
+            quote_key: "221841412_9b66a251"
+            method: "label for the glutamatergic pPVT element of the pPVTGlu+-CeA-vlPAGGlu+ circuit"
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: "thalamic excitatory neuron"
+        name_in_source: "pPVT-CeA projection neuron"
+      mapping_type: BROAD
+      mapping_notes: >
+        Searched CL for "thalamic excitatory neuron" and "paraventricular
+        thalamic neuron"; no PVT-specific or amygdala-projecting thalamic
+        term exists. CL:4023068 (excitatory neuron with soma in the dorsal
+        plus ventral thalamus) contains this glutamatergic pPVT neuron in
+        full. Not EXACT: the CL term is not nucleus- or target-specific.
+    anatomical_location:
+      - id: UBERON:0000433
+        label: "posterior paraventricular nucleus of thalamus"
+        name_in_source: "posterior portion of the PVT (pPVT)"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:32958568"
+            quote_key: "221841412_8ca731a8"
+            method: "pathway-specific tracing and manipulation of pPVT neurons"
+            scope: "adult male rat"
+          - ref: "PMID:32958568"
+            quote_key: "221841412_405f324a"
+            method: "excitability recording of identified pPVT-CeA projection neurons"
+            scope: "adult male rat, spared nerve injury model and controls"
+      - id: UBERON:0002883
+        label: "central amygdaloid nucleus"
+        name_in_source: "central amygdala (CeA)"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:32958568"
+            quote_key: "221841412_405f324a"
+            method: "projection-defined population (pPVT-CeA projection neurons)"
+            scope: "adult male rat"
+    nt_type:
+      name_in_source: "Glu+"
+      cl_terms:
+        - id: CL:0000679
+          label: "glutamatergic neuron"
+          name_in_source: "pPVTGlu+"
+      sources:
+        - ref: "PMID:32958568"
+          quote_key: "221841412_9b66a251"
+          method: "stated by the study (pPVTGlu+ label for this circuit element); assay not named in the quote"
+          scope: "adult male rat posterior PVT"
+        - ref: "PMID:33584216"
+          quote_key: "231597608_cf2b3bf6"
+          method: "review statement for the broader class (PVT projection neurons primarily glutamatergic)"
+          scope: "rodent PVT"
+    electrophysiology:
+      description: >
+        Intrinsic excitability of pPVT-CeA projection neurons is significantly
+        increased after spared nerve injury (neuropathic pain model) relative to
+        controls. No baseline firing pattern or e-type is reported in the sources.
+      sources:
+        - ref: "PMID:32958568"
+          quote_key: "221841412_405f324a"
+          method: "excitability recording of identified pPVT-CeA projection neurons (recording method not named in the quote)"
+          scope: "adult male rat, spared nerve injury (SNI) model vs controls"
+    definition_references:
+      - "PMID:32958568"
+    notes: >
+      Single-study population: defined only by Liang et al. 2020 (PMID:32958568),
+      in male rats; no data for females or other species. No molecular marker
+      beyond glutamatergic identity is reported. Related pathway-level work in
+      mouse describes CeL-projecting PVT neurons (Penzo et al. 2015, PMID:25600269)
+      and a posterior PVT-to-CE pathway (Pliota et al. 2018, PMID:29904149); these
+      were not merged and may or may not be the same population. Li et al. 2021
+      (PMID:34032911) report that CeL-projecting PVT neurons are intermixed
+      throughout the PVT and collateralise to NAcSh and BSTDL, so restriction to
+      posterior PVT and target specificity to CeA are not established.
+edges: []

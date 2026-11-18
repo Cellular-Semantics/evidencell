@@ -22,6 +22,16 @@ nodes:
   - id: pvt_glutamatergic_neuron
     name: "Paraventricular thalamic nucleus (PVT) glutamatergic projection neuron"
     definition_basis: CLASSICAL_MULTIMODAL
+    synonyms:
+      - term: "PVT neuron"
+        synonym_type: INFORMAL
+        sources:
+          - ref: "PMID:37862168"
+            quote_key: "264359607_d839d41e"
+            method: "primary label for the PVT neuronal population profiled by scRNA-seq"
+          - ref: "PMID:34032911"
+            quote_key: "235203924_e162d4d9"
+            method: "primary label for PVT projection neurons in tracing study"
     species:       # To be confirmed from primary literature — mouse and human sources pooled
     anatomical_location:
       - id: UBERON:0001920
@@ -41,6 +51,14 @@ nodes:
             method: "snRNA-seq + spatial transcriptomic deconvolution"
             scope: "human PVT — ExN_CALB cells localised to paraventricular thalamus"
             quote_key: "284543245_ca2bf035"
+          - ref: "PMID:33584216"
+            method: "review"
+            scope: "rodent PVT — principal neurons are glutamatergic projection neurons"
+            quote_key: "231597608_cf2b3bf6"
+          - ref: "PMID:40925677"
+            method: "transgenic input tracing + calretinin immunostaining"
+            scope: "adult mouse PVT — densely packed CR+ core versus PVT-MD transition zone"
+            quote_key: "281243341_d0491f90"
       - id: UBERON:0002705
         label: "midline nuclear group"
         name_in_source: "midline thalamus"
@@ -54,6 +72,71 @@ nodes:
             method: "juxtacellular recording and labelling"
             scope: "adult mouse midline thalamic nuclei (not PVT-restricted)"
             quote_key: "18133281_85d006d7"
+          - ref: "PMID:33584216"
+            method: "review"
+            scope: "rodent — PVT is the dorsal-most midline thalamic nucleus"
+            quote_key: "231597608_3024ae53"
+          - ref: "PMID:23690833"
+            method: "review (introduction)"
+            scope: "rodent — PVT as a component of the dorsal midline thalamic group"
+            quote_key: "3920351_308036ba"
+      - id: UBERON:0012171
+        label: "shell of nucleus accumbens"
+        name_in_source: "shell of the nucleus accumbens (NAcSh; dmNAcSh and vmNAcSh)"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:34032911"
+            method: "triple retrograde CTb + intersectional viral anterograde tracing"
+            scope: "rat PVT — densest forebrain target; collateralized projections"
+            quote_key: "235203924_e162d4d9"
+          - ref: "PMID:35838792"
+            method: "review of tracing studies"
+            scope: "rodent PVT — dense projections via highly collateralized axons"
+            quote_key: "247109407_f5b6e106"
+      - id: UBERON:0001880
+        label: "bed nucleus of stria terminalis"
+        name_in_source: "dorsolateral bed nucleus of the stria terminalis (BSTDL)"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:34032911"
+            method: "triple retrograde CTb + intersectional viral anterograde tracing"
+            scope: "rat PVT — dorsolateral BST is a dense target"
+            quote_key: "235203924_e162d4d9"
+          - ref: "PMID:35838792"
+            method: "review of tracing studies"
+            scope: "rodent PVT"
+            quote_key: "247109407_f5b6e106"
+      - id: UBERON:0002883
+        label: "central amygdaloid nucleus"
+        name_in_source: "lateral-capsular division of the central nucleus of the amygdala (CeL)"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:34032911"
+            method: "triple retrograde CTb + intersectional viral anterograde tracing"
+            scope: "rat PVT — CeL is a dense target (lateral/capsular subdivision)"
+            quote_key: "235203924_e162d4d9"
+          - ref: "PMID:35838792"
+            method: "review of tracing studies"
+            scope: "rodent PVT"
+            quote_key: "247109407_f5b6e106"
+      - id: UBERON:0001934
+        label: "dorsomedial nucleus of hypothalamus"
+        name_in_source: "DMH"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:23661182"
+            method: "Fluoro-gold retrograde tracing + VGLUT mRNA ISH"
+            scope: "rat — DMH-projecting PVT cells co-localise vesicular glutamate transporter mRNA"
+            quote_key: "17237721_87fea274"
+      - id: UBERON:0001930
+        label: "paraventricular nucleus of hypothalamus"
+        name_in_source: "PVN"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:22593735"
+            method: "review"
+            scope: "rodent — PVT listed among glutamatergic afferents to the hypothalamic PVN"
+            quote_key: "8197728_fdfc1a5a"
     nt_type:
       name_in_source: "glutamatergic"
       cl_terms:
@@ -73,6 +156,18 @@ nodes:
           method: "snRNA-seq"
           scope: "human thalamic excitatory neurons predominantly SLC17A6"
           quote_key: "284543245_f2cc3213"
+        - ref: "PMID:36867023"
+          method: "snRNA-seq (Slc17a6/Slc17a7+, Gad1/Gad2- selection of PVT neurons)"
+          scope: "adult mouse PVT — glutamatergic identity used as the inclusion criterion"
+          quote_key: "251021326_815dcc71"
+        - ref: "PMID:23661182"
+          method: "retrograde tracing + VGLUT mRNA ISH (direct)"
+          scope: "rat — DMH-projecting PVT neurons express vesicular glutamate transporter mRNA"
+          quote_key: "17237721_87fea274"
+        - ref: "PMID:34220458"
+          method: "review (vGLUT2 mRNA expression; absence of GABAergic neurons)"
+          scope: "rodent PVT"
+          quote_key: "235466185_0d1595b7"
     defining_markers:
       - symbol: Calb1
         ncbi_gene_id:
@@ -95,6 +190,11 @@ nodes:
             scope: "adult mouse midline thalamus — CR+ subpopulation, physiologically distinct"
             quote_key: "18133281_85d006d7"
             marker_type: PROTEIN
+          - ref: "PMID:40925677"
+            method: "calretinin immunostaining"
+            scope: "adult mouse PVT — CR+ neurons densely packed in the PVT core; marks a spatial compartment, not all PVT neurons"
+            quote_key: "281243341_d0491f90"
+            marker_type: PROTEIN
       - symbol: Slc17a6
         ncbi_gene_id:
         sources:
@@ -102,6 +202,83 @@ nodes:
             method: "snRNA-seq"
             scope: "human thalamic excitatory neurons (ExN_Tha), including PVT"
             quote_key: "284543245_f2cc3213"
+            marker_type: TRANSCRIPT
+          - ref: "PMID:36867023"
+            method: "snRNA-seq"
+            scope: "adult mouse PVT — inclusion criterion for PVT neurons"
+            quote_key: "251021326_815dcc71"
+            marker_type: TRANSCRIPT
+          - ref: "PMID:34220458"
+            method: "review (vGLUT2 mRNA highly expressed in PVT)"
+            scope: "rodent PVT"
+            quote_key: "235466185_0d1595b7"
+            marker_type: TRANSCRIPT
+      - symbol: Slc17a7
+        ncbi_gene_id:
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq"
+            scope: "adult mouse PVT — co-used with Slc17a6 as inclusion criterion for PVT neurons"
+            quote_key: "251021326_815dcc71"
+            marker_type: TRANSCRIPT
+      - symbol: Drd3
+        ncbi_gene_id:
+        sources:
+          - ref: "PMID:34220458"
+            method: "review"
+            scope: "rodent — D3 is the most abundant dopamine receptor in PVT"
+            quote_key: "235466185_0d1595b7"
+            marker_type: TRANSCRIPT
+          - ref: "PMID:23690833"
+            method: "review (D3 mRNA-expressing PVT neurons)"
+            scope: "rodent PVT"
+            quote_key: "3920351_308036ba"
+            marker_type: TRANSCRIPT
+          - ref: "PMID:36867023"
+            method: "snRNA-seq + multiplex FISH"
+            scope: "adult mouse PVT — anterior-enriched gradient marker (PVT2/PVT4), not pan-PVT"
+            quote_key: "251021326_ecb498e7"
+            marker_type: TRANSCRIPT
+    negative_markers:
+      - symbol: Gad1
+        ncbi_gene_id:
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq (Gad1-/Gad2- used as inclusion criterion)"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_815dcc71"
+            marker_type: TRANSCRIPT
+          - ref: "PMID:34220458"
+            method: "review (GABAergic neurons lacking within PVT)"
+            scope: "rodent PVT"
+            quote_key: "235466185_0d1595b7"
+            marker_type: TRANSCRIPT
+      - symbol: Gad2
+        ncbi_gene_id:
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq (Gad1-/Gad2- used as inclusion criterion)"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_815dcc71"
+            marker_type: TRANSCRIPT
+          - ref: "PMID:34220458"
+            method: "review (GABAergic neurons lacking within PVT)"
+            scope: "rodent PVT"
+            quote_key: "235466185_0d1595b7"
+            marker_type: TRANSCRIPT
+    neuropeptides:
+      - symbol: Gal
+        ncbi_gene_id:
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq + multiplex FISH"
+            scope: "adult mouse PVT — medio-lateral gradient marker; Gal-enriched cells mainly dorsolateral PVT"
+            quote_key: "251021326_ecb498e7"
+            marker_type: TRANSCRIPT
+          - ref: "PMID:36867023"
+            method: "multiplex FISH"
+            scope: "adult mouse PVT — Gal-enriched cells primarily in dorsolateral PVT"
+            quote_key: "251021326_5ed06f40"
             marker_type: TRANSCRIPT
     morphology:
       description: >
@@ -111,7 +288,21 @@ nodes:
         The axon arises from the soma with little or no local branching.
         Anterior and posterior PVT subpopulations have nearly non-overlapping
         axonal projection patterns, with an intermediate population.
+        PVT axons are highly collateralized: neurons projecting to dmNAcSh,
+        vmNAcSh, BSTDL and CeL are intermixed throughout PVT rather than
+        forming localized subpopulations, and most collateralize to a common
+        set of forebrain regions, so target-defined classes are not
+        dedicated single-target channels (Li et al., 2021; Kirouac et al.,
+        2022).
       sources:
+        - ref: "PMID:34032911"
+          method: "triple retrograde CTb + intersectional viral anterograde tracing"
+          scope: "rat PVT — axon collateralization"
+          quote_key: "235203924_e162d4d9"
+        - ref: "PMID:35838792"
+          method: "review of tracing studies"
+          scope: "rodent PVT — highly collateralized axons"
+          quote_key: "247109407_f5b6e106"
         - ref: "PMID:27411890"
           method: "juxtacellular labelling, somatodendritic reconstruction"
           scope: "adult mouse midline thalamus"
@@ -175,4 +366,28 @@ nodes:
 
       Member of the thalamic_glutamatergic_projection_neuron family (tertiary
       end of the trans-thalamic transcriptional gradient).
+
+      CALCIUM-BINDING PROTEINS: as a higher-order, matrix-like nucleus, PVT
+      shows weaker parvalbumin and calbindin expression than first-order
+      nuclei, though positive cells occur (Clasca et al., 2012;
+      PMID:22606998). Calb1 as a defining marker therefore rests on human
+      transcript data and should not be read as a pan-PVT protein marker in
+      rodent. Calretinin marks the densely packed PVT core rather than all
+      PVT neurons (Biro et al., 2025; PMID:40925677).
+
+      SUBTYPE-BIASED MARKERS: Drd3 and Gal are gradient markers (Drd3
+      anterior-enriched, Gal dorsolateral) rather than markers of every PVT
+      neuron (Gao et al., 2023; PMID:36867023). Gad1/Gad2 absence in Gao et
+      al. is an inclusion criterion of the analysis, supported by reviews
+      reporting a lack of GABAergic neurons in PVT (PMID:34220458).
+
+      SPECIES: neurotransmitter-receptor and neuropeptide/neuromodulator
+      receptor genes along the MD-PVT gradient are largely concordant
+      between human and mouse, but some are discordant or species-specific
+      (Schulmann et al., 2024; PMID:39282422), so mouse fine-subtype markers
+      may not transfer to human. Neuropeptide content in PVT also differs
+      between mouse and rat (Curtis et al., 2021; PMID:33584216).
+
+      AXON TARGETS: axon-target entries pool rat and mouse tracing; the DMH
+      and hypothalamic PVN targets rest on single sources.
 edges: []

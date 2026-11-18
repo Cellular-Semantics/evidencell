@@ -1,0 +1,161 @@
+# PVT5 (Gao et al. 2023 PVT glutamatergic transcriptomic subtype) — thalamus
+# Source: ASTA deep research report — inputs/deepsearch/PVT_Glut.pdf
+# Ingestion date: 2026-11-18
+# Status: DRAFT — node metadata from ASTA report, pending primary verification
+# Property assertions reference quotes in references/thalamus/
+# Proposed by: asta-report-ingest
+
+name: "PVT5"
+description: >
+  Evidence graph component for PVT5, one of five snRNA-seq-defined
+  glutamatergic neuron subtypes of the mouse paraventricular thalamic nucleus
+  (Gao et al. 2023), proposed from the ASTA deep research report PVT_Glut.pdf.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+  id: NCBITaxon:10090
+  label: "Mus musculus"
+  name_in_source: "mouse"
+creation_date: "2026-11-18"
+nodes:
+  - id: pvt5_gao
+    name: "PVT5"
+    definition_basis: PRIOR_TRANSCRIPTOMIC
+    species:
+      id: NCBITaxon:10090
+      label: "Mus musculus"
+      name_in_source: "mouse"
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: "thalamic excitatory neuron"
+        name_in_source: "PVT5"
+      mapping_type: BROAD
+      mapping_notes: >
+        Searched CL for "thalamic excitatory neuron" and "paraventricular
+        thalamic neuron"; no PVT-specific or transcriptomic-cluster term
+        exists. CL:4023068 (excitatory neuron with soma in the dorsal plus
+        ventral thalamus) contains this Slc17a6+/Slc17a7+ PVT cluster in
+        full. Not EXACT: the term is not nucleus- or cluster-specific.
+    anatomical_location:
+      - id: MBA:149
+        label: "Paraventricular nucleus of the thalamus"
+        name_in_source: "anterior PVT (one of the three most anteriorly represented clusters)"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq + multiplex fluorescent ISH (Thy1)"
+            scope: "adult mouse PVT — PVT5 among the three most anteriorly represented clusters, evidenced by Thy1 expression"
+            quote_key: "251021326_3d4954d5"
+      - id: MBA:669
+        label: "Visual areas"
+        name_in_source: "visual cortical projectors"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:36867023"
+            method: "inferred: integration of snRNA-seq with the ThalamoSeq projection-labelled atlas (overlap of the integrated cluster representing PVT5 with visual-cortex projectors), not direct tracing"
+            scope: "adult mouse PVT — the cluster representing 'PVT5 pan' showed a small degree of overlap with visual cortical projectors"
+            quote_key: "251021326_867de772"
+          - ref: "PMID:36867023"
+            method: "inferred: correlation of subtype-enriched genes with ThalamoSeq cortical projection patterns, not direct tracing"
+            scope: "adult mouse PVT — all PVT subtypes showed lower but significant correlations with visual projection patterns"
+            quote_key: "251021326_6820b736"
+      - id: MBA:453
+        label: "Somatosensory areas"
+        name_in_source: "somatosensory areas"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:36867023"
+            method: "inferred: correlation of subtype-enriched genes with ThalamoSeq cortical projection patterns, not direct tracing"
+            scope: "adult mouse PVT — all PVT subtypes showed lower but significant correlations with somatosensory projection patterns"
+            quote_key: "251021326_6820b736"
+    nt_type:
+      name_in_source: "glutamatergic (Slc17a6+/Slc17a7+, Gad1-/Gad2-)"
+      cl_terms:
+        - id: CL:0000679
+          label: "glutamatergic neuron"
+          name_in_source: "Slc17a6 and Slc17a7"
+      sources:
+        - ref: "PMID:36867023"
+          method: "snRNA-seq (Slc17a6/Slc17a7 expression, absence of Gad1/Gad2 used as inclusion criterion before clustering)"
+          scope: "adult mouse PVT — applies to all five Gao 2023 clusters including PVT5"
+          quote_key: "251021326_815dcc71"
+        - ref: "PMID:33584216"
+          method: "review (broader class: PVT projection neurons are glutamatergic)"
+          scope: "rodent PVT"
+          quote_key: "231597608_cf2b3bf6"
+        - ref: "PMID:34220458"
+          method: "review (broader class: vGLUT2 mRNA highly expressed in PVT; GABAergic neurons lacking)"
+          scope: "rodent PVT"
+          quote_key: "235466185_0d1595b7"
+    defining_markers:
+      - symbol: Thy1
+        ncbi_gene_id: null
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq + multiplex fluorescent ISH"
+            scope: "adult mouse PVT — the only highly selective ISH-validated PVT5 gene"
+            quote_key: "251021326_6e3c6191"
+            marker_type: TRANSCRIPT
+          - ref: "PMID:36867023"
+            method: "multiplex fluorescent ISH"
+            scope: "adult mouse PVT — Thy1 expression marks PVT5 representation at anterior levels"
+            quote_key: "251021326_3d4954d5"
+            marker_type: TRANSCRIPT
+      - symbol: Slc17a6
+        ncbi_gene_id: null
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq (inclusion criterion)"
+            scope: "adult mouse PVT — broader-class marker shared by all PVT clusters"
+            quote_key: "251021326_815dcc71"
+            marker_type: TRANSCRIPT
+      - symbol: Slc17a7
+        ncbi_gene_id: null
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq (inclusion criterion)"
+            scope: "adult mouse PVT — broader-class marker shared by all PVT clusters"
+            quote_key: "251021326_815dcc71"
+            marker_type: TRANSCRIPT
+    negative_markers:
+      - symbol: Gad1
+        modifier: ABSENT
+        ncbi_gene_id: null
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq (exclusion criterion)"
+            scope: "adult mouse PVT — Gad1-expressing nuclei excluded before clustering"
+            quote_key: "251021326_815dcc71"
+            marker_type: TRANSCRIPT
+      - symbol: Gad2
+        modifier: ABSENT
+        ncbi_gene_id: null
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq (exclusion criterion)"
+            scope: "adult mouse PVT — Gad2-expressing nuclei excluded before clustering"
+            quote_key: "251021326_815dcc71"
+            marker_type: TRANSCRIPT
+    definition_references:
+      - "PMID:36867023"
+    notes: >
+      Single-study cluster (Gao 2023, mouse snRNA-seq) and the least characterised
+      of the five: only one selective gene (Thy1) was ISH-validated, against three
+      for each other cluster, so PVT5 identity rests on a single marker. Shima 2022
+      (PMID:37862168, quote 264359607_d839d41e) finds PVT transcriptomes form a
+      continuum along the antero-posterior axis, so the PVT5 boundary may not be
+      discrete. Location is ambiguous within Gao 2023 itself: ISH places PVT5 among
+      the anteriorly represented clusters (quote 251021326_3d4954d5), but in the
+      ThalamoSeq integration its cluster is labelled "PVT5 pan" (quote
+      251021326_867de772), suggesting a pan-PVT distribution; the label is not
+      defined. The visual and somatosensory axon targets are inferred from
+      integration with the ThalamoSeq atlas, not traced; the visual overlap is
+      described as small, and the somatosensory correlation applies to all PVT
+      subtypes. Gad1/Gad2 absence and Slc17a6/Slc17a7 presence are selection
+      criteria applied to all PVT nuclei, not PVT5-specific findings; glutamatergic
+      identity is not shown separately for PVT5.
+edges: []

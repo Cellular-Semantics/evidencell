@@ -1,0 +1,239 @@
+run_id: 20261118_thalamus_report_ingest
+types:
+  - node_id: pvt_glutamatergic_neuron
+    action: ENRICH
+    file: kb/graphs/thalamus/pvt_glutamatergic_neuron.yaml
+    report_sections:
+      - Introduction
+      - Structure, location, and cytoarchitecture of PVT glutamatergic projection neurons
+      - Connectivity: afferents, efferents, and pathway organization
+      - Neurotransmitters, neuropeptides, and markers of PVT glutamatergic projection neurons
+      - Transcriptomics and heterogeneity of PVT glutamatergic projection neurons
+    reconciliation_note: >
+      The report's subject, "PVT glutamatergic projection neuron", is the same
+      population as the existing pvt_glutamatergic_neuron (same nucleus, same
+      glutamatergic projection-neuron identity, same Gao 2023 / Shima 2022
+      transcriptomic sources); the names are interchangeable. Considered and
+      rejected thalamic_glutamatergic_projection_neuron (the broader
+      trans-thalamic family that contains PVT). The report adds new evidence
+      (Curtis 2021, Iglesias 2021, Biro 2025, Kirouac 2022, Li 2021 and
+      others) for Step 5, so ENRICH rather than DUPLICATE. Identity edit: added
+      INFORMAL synonym "PVT neuron" (Shima 2022; Li 2021). Species was left
+      null: the existing node pools mouse and human sources on purpose (see
+      its notes), and this report adds mouse and rat but not a single defining
+      species.
+    subtype_hypotheses:
+      - parent: thalamic_glutamatergic_projection_neuron
+        kind: DEFINITIONAL
+        quote_keys: [231597608_cf2b3bf6, 272427114_ef30d7d7]
+        note: >
+          PVT principal neurons are thalamic glutamatergic projection neurons
+          restricted to one nucleus (Curtis 2021). Schulmann 2024 places PVT at
+          the tertiary end of the MD-PVT excitatory gradient. The existing node
+          already says this in notes; it is recorded here because the schema
+          has no field for it (#183).
+    identity_conflicts: []
+    unplaced:
+      - finding: >
+          Shima 2022 reports that PVT neuron transcriptomes form a continuum
+          along the anterior-posterior axis. Its four clusters are continuous,
+          not discrete, with anterior, intermediate and posterior groups. No
+          Shima cluster labels are given, so no Shima types were proposed. The
+          aPVT / pPVT poles were not proposed as separate nodes either: the
+          report treats them as gradient domains.
+        quote_keys: [264359607_d839d41e]
+      - finding: >
+          Calretinin-positive core versus PVT-MD transition zone (Biro 2025).
+          The report says CR marks a spatial compartment containing many
+          glutamatergic neurons, "rather than uniquely defining one projection
+          class", so it was not proposed as a type.
+        quote_keys: [281243341_d0491f90]
+      - finding: >
+          Projection-target classes (dmNAcSh-, vmNAcSh-, BSTDL-, CeL-,
+          DMH-projecting PVT neurons) are intermixed and heavily collateralized
+          (Li 2021; Kirouac 2022). The report says they are not dedicated
+          single-target channels, so none was proposed apart from the pPVT-CeA
+          and aPVT CRF populations, which the report characterises
+          specifically.
+        quote_keys: [235203924_e162d4d9, 247109407_f5b6e106, 17237721_87fea274]
+
+  - node_id: pvt1_gao
+    action: NEW
+    file: kb/graphs/thalamus/pvt1_gao.yaml
+    report_sections:
+      - Neurotransmitters, neuropeptides, and markers of PVT glutamatergic projection neurons
+      - Transcriptomics and heterogeneity of PVT glutamatergic projection neurons
+      - Subtype-specific profiles of characterized PVT glutamatergic projection neurons
+    reconciliation_note: >
+      An snRNA-seq cluster (Gao 2023) with markers Esr1/Col12a1/Npffr1 that is
+      enriched in posterior PVT. It is a narrower population inside
+      pvt_glutamatergic_neuron, so NEW, not ENRICH. No existing thalamus node
+      describes a PVT transcriptomic subtype. The id follows the KB convention
+      for prior-transcriptomic clusters (cluster label plus first author, cf.
+      mli1_kozareva). The name "PVT1" is the source label. Note that it is
+      also a human gene symbol (PVT1 lncRNA), which reviewers should keep in
+      mind when searching.
+    subtype_hypotheses:
+      - parent: pvt_glutamatergic_neuron
+        kind: EMPIRICAL
+        quote_keys: [251021326_815dcc71, 251021326_17100715]
+        note: >
+          Defined by clustering of Slc17a6+/Slc17a7+, Gad1-/Gad2- PVT nuclei
+          (single study, mouse). Shima 2022 argues PVT subtypes sit on a
+          continuum, so the cluster boundaries may not be discrete.
+    identity_conflicts: []
+    unplaced: []
+
+  - node_id: pvt2_gao
+    action: NEW
+    file: kb/graphs/thalamus/pvt2_gao.yaml
+    report_sections:
+      - Neurotransmitters, neuropeptides, and markers of PVT glutamatergic projection neurons
+      - Transcriptomics and heterogeneity of PVT glutamatergic projection neurons
+      - Subtype-specific profiles of characterized PVT glutamatergic projection neurons
+    reconciliation_note: >
+      Gao 2023 cluster with markers Hcrtr1/Drd3/Cxcl14, enriched in anterior
+      PVT. A narrower population inside pvt_glutamatergic_neuron, so NEW. Same
+      id convention as pvt1_gao.
+    subtype_hypotheses:
+      - parent: pvt_glutamatergic_neuron
+        kind: EMPIRICAL
+        quote_keys: [251021326_815dcc71, 251021326_17100715]
+        note: Clustering-defined, single study (mouse); continuum caveat (Shima 2022).
+    identity_conflicts: []
+    unplaced: []
+
+  - node_id: pvt3_gao
+    action: NEW
+    file: kb/graphs/thalamus/pvt3_gao.yaml
+    report_sections:
+      - Neurotransmitters, neuropeptides, and markers of PVT glutamatergic projection neurons
+      - Transcriptomics and heterogeneity of PVT glutamatergic projection neurons
+      - Subtype-specific profiles of characterized PVT glutamatergic projection neurons
+    reconciliation_note: >
+      Gao 2023 cluster with markers Npffr1/Hs6st3/Rxfp1, concentrated in middle
+      PVT. A narrower population inside pvt_glutamatergic_neuron, so NEW.
+    subtype_hypotheses:
+      - parent: pvt_glutamatergic_neuron
+        kind: EMPIRICAL
+        quote_keys: [251021326_815dcc71, 251021326_17100715]
+        note: >
+          Clustering-defined, single study (mouse). The report likens it to
+          Shima's intermediate population; that link is the report's inference
+          and is not recorded as a relation.
+    identity_conflicts: []
+    unplaced: []
+
+  - node_id: pvt4_gao
+    action: NEW
+    file: kb/graphs/thalamus/pvt4_gao.yaml
+    report_sections:
+      - Neurotransmitters, neuropeptides, and markers of PVT glutamatergic projection neurons
+      - Transcriptomics and heterogeneity of PVT glutamatergic projection neurons
+      - Subtype-specific profiles of characterized PVT glutamatergic projection neurons
+    reconciliation_note: >
+      Gao 2023 cluster with markers Drd3/Cbln2/Tesc, enriched in anterior PVT.
+      A narrower population inside pvt_glutamatergic_neuron, so NEW.
+    subtype_hypotheses:
+      - parent: pvt_glutamatergic_neuron
+        kind: EMPIRICAL
+        quote_keys: [251021326_815dcc71, 251021326_17100715]
+        note: Clustering-defined, single study (mouse); continuum caveat (Shima 2022).
+    identity_conflicts: []
+    unplaced: []
+
+  - node_id: pvt5_gao
+    action: NEW
+    file: kb/graphs/thalamus/pvt5_gao.yaml
+    report_sections:
+      - Neurotransmitters, neuropeptides, and markers of PVT glutamatergic projection neurons
+      - Transcriptomics and heterogeneity of PVT glutamatergic projection neurons
+      - Subtype-specific profiles of characterized PVT glutamatergic projection neurons
+    reconciliation_note: >
+      Gao 2023 cluster with a single selective marker (Thy1), represented
+      anteriorly. A narrower population inside pvt_glutamatergic_neuron, so
+      NEW. It is the least characterised of the five (one marker; no
+      projection detail).
+    subtype_hypotheses:
+      - parent: pvt_glutamatergic_neuron
+        kind: EMPIRICAL
+        quote_keys: [251021326_815dcc71, 251021326_17100715]
+        note: Clustering-defined, single study (mouse); only one validated marker.
+    identity_conflicts: []
+    unplaced: []
+
+  - node_id: pvt_anterior_gck_neuron
+    action: NEW
+    file: kb/graphs/thalamus/pvt_anterior_gck_neuron.yaml
+    report_sections:
+      - Connectivity: afferents, efferents, and pathway organization
+      - Neurotransmitters, neuropeptides, and markers of PVT glutamatergic projection neurons
+      - Subtype-specific profiles of characterized PVT glutamatergic projection neurons
+    reconciliation_note: >
+      A subpopulation of anterior PVT neurons defined by glucokinase (Gck)
+      expression in a transgenic mouse model (Gaspari 2022). It is narrower
+      than pvt_glutamatergic_neuron, so NEW. No existing node is defined by
+      Gck. Its relation to the Gao clusters (PVT2/4/5, also anterior) is not
+      reported and is not asserted.
+    subtype_hypotheses:
+      - parent: pvt_glutamatergic_neuron
+        kind: DEFINITIONAL
+        quote_keys: [247548117_93d5fc5f]
+        note: >
+          Defined as PVT neurons narrowed by a marker (Gck) and a subregion
+          (anterior PVT). Gaspari's quoted text calls them "a subpopulation of
+          PVT neurons"; glutamatergic identity is inferred by the report from
+          the PVT-wide principal-cell claim, not shown in the Gaspari quote.
+          Single study.
+    identity_conflicts: []
+    unplaced: []
+
+  - node_id: pvt_anterior_crf_neuron
+    action: NEW
+    file: kb/graphs/thalamus/pvt_anterior_crf_neuron.yaml
+    report_sections:
+      - Connectivity: afferents, efferents, and pathway organization
+    reconciliation_note: >
+      A CRF-expressing subpopulation of anterior PVT neurons in rat that
+      projects densely to NAc and receives VMH input (Engelke 2021). It is
+      narrower than pvt_glutamatergic_neuron, so NEW. Other CRF nodes in the
+      KB were considered and rejected because they are in other regions
+      (cea_crf_neuron, bnst_crf_neuron,
+      anterior_bnst_crf_glutamatergic_neuron, bnstalg_type_iii_crf_neuron,
+      pvn_crfr1_neuron). The report gives this population a name, a marker, a
+      location and a projection target, but discusses it only in the
+      Connectivity section, not in the subtype-profile section. Review may
+      decide it is too thinly characterised.
+    subtype_hypotheses:
+      - parent: pvt_glutamatergic_neuron
+        kind: DEFINITIONAL
+        quote_keys: [233741825_efb846f2]
+        note: >
+          PVT neurons narrowed by a marker (CRF) and a subregion (aPVT). The
+          quote does not state glutamatergic identity; that is inferred from
+          the PVT principal-cell claim. Single study, rat.
+    identity_conflicts: []
+    unplaced: []
+
+  - node_id: pvt_posterior_cea_projecting_neuron
+    action: NEW
+    file: kb/graphs/thalamus/pvt_posterior_cea_projecting_neuron.yaml
+    report_sections:
+      - Connectivity: afferents, efferents, and pathway organization
+      - Subtype-specific profiles of characterized PVT glutamatergic projection neurons
+    reconciliation_note: >
+      A projection-defined population: glutamatergic posterior PVT neurons
+      that project to the central amygdala (Liang 2020, male rats). It is
+      narrower than pvt_glutamatergic_neuron, so NEW. The broader CeL-projecting
+      PVT neurons of mouse (Penzo 2015) and the pPVT-to-CE pathway (Pliota 2018)
+      were considered and not merged in. Both are pathway-level descriptions
+      with no subregion-plus-species match. Review may merge them.
+    subtype_hypotheses:
+      - parent: pvt_glutamatergic_neuron
+        kind: DEFINITIONAL
+        quote_keys: [221841412_405f324a, 221841412_9b66a251]
+        note: >
+          PVT glutamatergic neurons narrowed by a subregion (posterior PVT)
+          and a projection target (CeA). Single study, male rats.
+    identity_conflicts: []
+    unplaced: []
