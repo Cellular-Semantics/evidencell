@@ -432,6 +432,7 @@ INPUT FILES:
 - {output_dir}/schema_subset.yaml     the schema for a node file: each field's
                                       description, shape, allowed values and
                                       ingest_phase
+- schema/workflow_schema.yaml         IngestPlan: the schema for ingest_plan.yaml
 - .claude/skills/term-grounding.md    how to find and write species terms
 
 ## Part A: Identify
@@ -518,17 +519,20 @@ INPUT FILES:
    value. If the report contradicts an existing identity value, leave the file
    unchanged and record the conflict in identity_conflicts.
 
-8. Write {output_dir}/ingest_plan.yaml, one entry per proposed type:
+8. Write {output_dir}/ingest_plan.yaml with the Write tool, one entry per
+   proposed type. Its shape and field meanings are the IngestPlan class in
+   workflow_schema.yaml; the pre-edit hook validates the file against it and
+   checks every quote key against the reference store. Outline:
 
    run_id: {run_id}
    types:
      - node_id: <id; for ENRICH/DUPLICATE the existing id>
        action: NEW | ENRICH | DUPLICATE
-       file: kb/graphs/{region}/<id>.yaml      # null for DUPLICATE
+       file: kb/graphs/{region}/<id>.yaml      # omit for DUPLICATE
        report_sections: [<report section headers that characterise this type>]
        reconciliation_note: <why this action; name the existing nodes considered>
        identity_conflicts: [<ENRICH only: report value vs existing value>]
-       unplaced: [{finding: ..., quote_keys: [...]}]   # identity findings with no field
+       unplaced: [{finding: ..., quote_keys: [...], closest_field: ...}]   # identity findings with no field
 
 9. If the pre-edit hook blocks a write, fix the reported problem and retry.
    Never write through a shell command — `cp`, `cat >` and `sed -i` are not
@@ -641,6 +645,7 @@ INPUT FILES:
 - {output_dir}/schema_subset.yaml     the schema for a node file: each field's
                                       description, shape, allowed values and
                                       ingest_phase
+- schema/workflow_schema.yaml         UnplacedFindings: the schema for unplaced files
 - .claude/skills/term-grounding.md    how to find and write anatomy and
                                       transmitter terms
 - .claude/skills/gene-id-curation/SKILL.md
@@ -692,11 +697,15 @@ INPUT FILES:
    - definition_references: the 3-5 most informative resolved refs.
 
 5. notes: caveats only, as the notes description says. A finding that fits no
-   field goes to {output_dir}/unplaced/{node_id}.yaml:
+   field goes to {output_dir}/unplaced/{node_id}.yaml, written with the Write
+   tool. Its shape is the UnplacedFindings class in workflow_schema.yaml, and
+   the pre-edit hook validates it:
 
-   - finding: <what the sources say>
-     quote_keys: [...]
-     closest_field: <field it nearly fits, or null>
+   node_id: {node_id}
+   findings:
+     - finding: ...
+       quote_keys: [...]
+       closest_field: ...
 
 6. If the pre-edit hook blocks a write, fix the reported problem and retry.
    Never write through a shell command — `cp`, `cat >` and `sed -i` are not
@@ -832,6 +841,10 @@ concurrently in a separate session.
   `evidence-extraction` after primary verification.
 - **No edges at ingest.** Subtype relations go in `subtype_of` on the child
   node.
+- **Run files that hold KB-pending content are validated too.**
+  `ingest_plan.yaml` and `unplaced/*.yaml` have schema classes in
+  `schema/workflow_schema.yaml` (`IngestPlan`, `UnplacedFindings`), and the
+  pre-edit hook checks them and their quote keys like a KB file (#236).
 - **Nodes are DRAFT until verified.** Property assertions come from ASTA report
   quotes, which are paraphrase until `survey` / `evidence-extraction` confirms
   them against primary text. Say so in the node header comment.
