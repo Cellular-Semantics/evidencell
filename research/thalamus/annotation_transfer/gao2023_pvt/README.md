@@ -36,30 +36,71 @@ MapMyCells output was opened.
 
 ## Quote verification (important for the PVT nodes)
 
-The quote store held 12 ASTA-extracted Gao 2023 quotes (status `pending`).
-Against the eLife version of record (Europe PMC full text, PMC10014079,
-same 7 authors as the store's paper record):
+**Pass of 2026-11-29: every quote cited by the five existing PVT nodes.**
+The nodes are `pvt_glutamatergic_neuron`, `apvt_glutamatergic_neuron`,
+`ppvt_glutamatergic_neuron`, `apvt_crh_neuron` and `apvt_gck_neuron`;
+together they cite 36 quotes. All were extracted from ASTA reports and
+stored as `pending`. Each was checked against the cited paper in Europe PMC
+(open-access full-text XML, otherwise the abstract), as follows:
 
-- **Verbatim (2):** 251021326_f573a2e9 and 251021326_36b93bd8 (abstract).
-- **Paraphrase (2), with ~60–70% of 8-word windows matching:**
-  251021326_1e273142 and 251021326_867de772.
-- **Not in the paper (8; no 8-word window matches):**
-  251021326_815dcc71, _17100715, _6e3c6191, _ecb498e7, _3d4954d5, _5ed06f40,
-  _19d51130 and _6820b736. They also contradict the paper's own data:
-  - Thy1, Cxcl14, Cbln2 and Tesc are not PVT DEGs in Supplementary
-    file 1c. None is in the Methods RNAscope probe list (Esr1, Col12a1,
-    Insrr, Hcrtr1, Drd2, Npffr1, Npsr1, Pde3a) or in the Figure 3 ISH,
-    which adds Drd3.
-  - The quoted AP assignment ("PVT4, PVT2, and PVT5" anterior; PVT3
-    middle) is the opposite of the paper's: PVT1/PVT2 posterior,
-    PVT3/PVT4 anterior, PVT5 pan-PVT.
-  The bioRxiv preprint (10.1101/2022.07.19.500649) could not be fetched
-  (Cloudflare block). It has the same abstract and dataset, but a preprint
-  origin cannot be ruled out entirely.
+- **Exact match:** the quote, lower-cased with everything but letters and
+  digits removed, is a substring of the source treated the same way.
+- **Partial match:** otherwise, the share of the quote's 8-word windows that
+  appear in the source.
+- **Paper identity:** every paper record's title matched the Europe PMC
+  record for its PMID.
 
-The 8 quotes feed the existing aPVT / pPVT / umbrella nodes (#253) and the
-content note's PVT1–5 table. Corrections are proposed in the PR, not made
-here.
+Script: `scripts/verify_pvt_quotes.py`. Per-quote results:
+`derived/pvt_quote_verification.tsv`.
+
+| Outcome | n | Keys |
+|---|---|---|
+| Verbatim → `verified` | 20 | see TSV |
+| Formatting differences only → `verified` | 6 | 207218608_40dbc14a (hyphenation, from the author manuscript); 235466185_0d1595b7, 247109407_f5b6e106 and 3920351_308036ba (citation style); 284543245_c5367a6e (prose runs across a figure legend); 284543245_ca2bf035 (cut off mid-word) |
+| Not in the source → left `pending` | 7 | Gao 251021326_815dcc71, _6e3c6191, _ecb498e7, _3d4954d5, _5ed06f40, _19d51130, _6820b736 |
+| Version mismatch → left `pending` | 2 | Shima 264359607_8626b44b, _d839d41e |
+| Cannot be checked → left `pending` | 1 | 23594973_c1b76e2f (Clascá 2012, EJN): no open-access full text; the passage is not in the abstract |
+
+Two quotes that no node cites were also checked:
+
+- Gao 251021326_867de772 and 251021326_36b93bd8 are verbatim and were set
+  to `verified`. Including them, the pass sets 28 quotes to `verified`.
+- Gao 251021326_17100715 is not in the source, like the 7 above.
+- Shima 264359607_fa44530f has the same version mismatch as the two Shima
+  quotes above.
+
+**Gao 2023: 8 quotes not in the paper.** No 8-word window from any of
+the eight occurs in the eLife version of record (PMC10014079), and they
+contradict the paper's own data:
+
+- Thy1, Cxcl14, Cbln2 and Tesc are not PVT DEGs in Supplementary file 1c.
+  None is in the Methods RNAscope probe list (Esr1, Col12a1, Insrr,
+  Hcrtr1, Drd2, Npffr1, Npsr1, Pde3a) or in the Figure 3 ISH, which adds
+  Drd3.
+- The quoted AP assignment ("PVT4, PVT2, and PVT5" anterior; PVT3 middle)
+  is the opposite of the paper's: PVT1/PVT2 posterior, PVT3/PVT4 anterior,
+  PVT5 pan-PVT.
+
+The bioRxiv preprint (10.1101/2022.07.19.500649, v1 only) has no full text
+in Europe PMC (PPR521315). bioRxiv's own site blocks scripted fetches, so a
+preprint origin cannot be ruled out entirely. Even so, the eight quotes
+contradict the data of the dataset that both versions share. An earlier
+note here called 251021326_1e273142 and _867de772 paraphrases; that was an
+artefact of citation formatting, as both are verbatim.
+
+**Shima 2023.** The three stored Shima quotes are verbatim in the bioRxiv
+preprint abstract (Europe PMC PPR453294, doi:10.1101/2022.02.13.480207).
+They are not in the Cell Reports abstract indexed by PMID:37862168, which
+is the citation the nodes carry. The AP-axis-as-largest-variance and
+continuity points are the same in both versions, but the type count differs:
+the preprint says **four** types, the published paper **five**.
+264359607_d839d41e, cited on the aPVT and pPVT nodes, carries the preprint's
+"four types". One fix is to re-cite the nodes to the verified
+Cell Reports quote 264359607_bd93f8db.
+
+The 8 Gao quotes feed the existing aPVT, pPVT and umbrella nodes (#253) and
+the content note's PVT1–5 table. Corrections are proposed in the PR, not
+made here.
 
 Verified replacements (status `verified`, source EUROPEPMC_FULLTEXT):
 
@@ -79,6 +120,3 @@ Verified replacements (status `verified`, source EUROPEPMC_FULLTEXT):
 | 251021326_c48ad581 | 7,501 female nuclei added in revision (20,503 total) |
 | 264359607_bd93f8db | Shima et al. 2023 (Cell Reports abstract): AP axis is a major variance; continuity among five types |
 
-The three Shima quotes already in the store (264359607_8626b44b, _fa44530f
-and _d839d41e) match the bioRxiv abstract, not the Cell Reports abstract
-that PMID:37862168 indexes. They remain `pending`.
