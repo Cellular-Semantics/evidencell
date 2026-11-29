@@ -65,4 +65,60 @@ nodes:
           the two are disjoint and together cover POm is not stated. Overlap
           with the projection-defined siblings po_s1_projecting_neuron and
           po_m1_projecting_neuron is not resolved by the sources.
+    anatomical_location:
+      - id: MBA:1020
+        label: "Posterior complex of the thalamus"
+        name_in_source: "rostral part of the posterior medial (POm) thalamus"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:32620835"
+            method: "statement of finding in source (abstract; assay not given in quote)"
+            scope: "mouse POm — rostral part, innervated by spinal trigeminal nucleus"
+            quote_key: "220314164_f4436905"
+          - ref: "PMID:23825316"
+            method: "vGluT2 immunolabelling of brainstem terminal fields in POm"
+            scope: "rat and mouse POm — dense brainstem terminals in rostral POm, roughly one quarter to one third of the nucleus"
+            quote_key: "12787804_4485f4b9"
+            notes: >
+              Maps afferent terminal fields, not labelled somata; used here to
+              delimit the rostral POm sector in which the type's somata lie.
+              MBA has no term for rostral POm, so the whole posterior complex
+              is given.
+      - id: MBA:1035
+        label: "Supplemental somatosensory area, layer 4"
+        name_in_source: "layer 4 secondary somatosensory cortex"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:32620835"
+            method: "statement of finding in source (abstract; assay not given in quote)"
+            scope: "mouse rostral POm — innervates layer 4 of S2"
+            quote_key: "220314164_f4436905"
+    nt_type:
+      name_in_source: "glutamatergic"
+      cl_terms:
+        - id: CL:0000679
+          label: "glutamatergic neuron"
+          name_in_source: "excitatory glutamatergic"
+      sources:
+        - ref: "PMID:32620835"
+          method: "inferred: review statement that thalamus provides excitatory glutamatergic input to cortex; not shown for rostral POm"
+          scope: "thalamic projection to cortex generally (broader class)"
+          quote_key: "220314164_7dd67c33"
+        - ref: "PMID:28250409"
+          method: "inferred: most rodent thalamic nuclei (other than LGN and TRN) contain exclusively excitatory neurons"
+          scope: "rodent thalamus (broader class)"
+          quote_key: "3213892_24d83860"
+    definition_references:
+      - "PMID:32620835"
+      - "PMID:23825316"
+    notes: >
+      Evidence for this subpopulation is thin: one summary statement (Boustani
+      et al., 2020; quote 220314164_f4436905) defines it, and the anatomical
+      support (Groh et al., 2013; quote 12787804_4485f4b9) concerns brainstem
+      terminal fields rather than labelled neurons, pooled across rat and mouse.
+      The rostral sector has no atlas boundary; its soma location is recorded
+      as the whole posterior complex. Glutamatergic identity is inferred from
+      the pan-thalamic rule, not shown for rostral POm. No markers are reported
+      for this subpopulation; the molecular heterogeneity of POm is mentioned
+      only in passing (quote 220314164_e8483c58).
 edges: []
