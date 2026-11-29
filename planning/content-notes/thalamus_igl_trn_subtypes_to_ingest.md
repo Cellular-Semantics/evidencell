@@ -77,6 +77,19 @@ class itself.
    **Recommendation: (c), then likely (b).** The source that is verified and quantitative is
    the Li 2020 gradient. The SOM/CB results come from Cre lines with a documented
    developmental labelling artefact, and the two SOM papers disagree on the PO target.
+
+   **Update 2026-11-29.**
+   - *Curator ruling:* splitting a gradient into two discrete types is acceptable, because
+     the KB maps to categorical atlas types. The node's notes must say clearly that it is a
+     gradient pole. This settles gate reason 1 as far as type vs gradient is concerned.
+   - *Atlas check (c) done:* `research/thalamus/20261114_thalamus_trn_report_ingest/atlas_marker_check_20261129.md`.
+     In WMBv1, the Spp1 core is a single cluster (1604). Calb1 is highest in Ecel1+ shell-side
+     clusters, not in the core. Sst splits the shell-side clusters into Sst-high (Gaba_3,
+     Gaba_5, most of Gaba_2) and Sst-low (Gaba_1, 1590), and the core is intermediate. PV-only
+     (Pvalb+ Sst-low) clusters are shell-side.
+   - Option (b) is therefore **not supported**. SOM+/SOM− is a second axis that cuts across the
+     core/shell axis, not the same split under other markers. Option (a), or deferral, remains.
+     Row 3 (CB core) is not supported as stated by Martinez-Garcia.
 2. **Sectors (rows 4–8).** Options:
    - (a) Create the visual and somatosensory sector nodes now; defer auditory, limbic and
      motor.
