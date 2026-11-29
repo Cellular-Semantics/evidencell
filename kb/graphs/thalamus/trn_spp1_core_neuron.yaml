@@ -201,12 +201,24 @@ nodes:
       between the poles are not covered by this node. Atlas mapping should
       expect a gradient, not a 1:1 cluster.
 
-      POSSIBLE PV OVERLAP (not asserted): this population may overlap the PV+
-      rhythmogenic, first-order-projecting TRN population (Clemente-Perez et
-      al., 2017, PMID:28591583). Neither the report nor the quotes state this
-      correspondence, so Pvalb is not asserted. Gad1 and Pvalb are reported
-      for TRN neurons generally (see trn_gabaergic_neuron), not for this
-      pole specifically.
+      PV-ONLY / CALBINDIN NOT ASSERTED (deferred 2026-11-29): this population
+      was thought to overlap the PV+ SOM- rhythmogenic, first-order-projecting
+      TRN population (Clemente-Perez et al., 2017, PMID:28591583) and the CB+
+      central cells of Martinez-Garcia et al. 2020 (not yet in references),
+      which project to VPM. No source states either correspondence. In WMBv1
+      the core is a single cluster (1604, Spp1-high, Ecel1-low, Kcnc3-high).
+      Its Sst is intermediate and its Calb1 only moderate. The Pvalb+ Sst-low
+      and Calb1-high clusters are all Ecel1+ Spp1- (shell side). See
+      research/thalamus/20261114_thalamus_trn_report_ingest/atlas_marker_check_20261129.md.
+      ASSAY: Martinez-Garcia's CB-centre result is both IHC and Calb1 RNAscope,
+      in somatosensory TRN only. Their CB-to-VPM projection was traced through
+      Calb1-Cre. So the mismatch with the atlas is not a protein-vs-transcript
+      difference. Sector restriction and cluster averaging are the likelier
+      explanations. Clemente-Perez's PV-only cells are PV antibody plus PV-Cre,
+      with SOM excluded by SOM-Cre lineage, which over-labels (Martinez-Garcia).
+      Gad1 and Pvalb are reported for TRN neurons generally (see
+      trn_gabaergic_neuron), not for this pole specifically. Details:
+      planning/content-notes/thalamus_igl_trn_subtypes_to_ingest.md.
 
       MORPHOLOGY CAVEAT: the larger-soma / larger-dendrite description comes
       from a review (Flores et al., 2026) of "core (inner)" neurons. The

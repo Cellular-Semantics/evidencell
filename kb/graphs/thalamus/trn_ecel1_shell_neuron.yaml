@@ -189,10 +189,26 @@ nodes:
       between the poles are not covered by this node. Atlas mapping should
       expect a gradient, not a 1:1 cluster.
 
-      POSSIBLE SOM OVERLAP (not asserted): this population may overlap the
-      SOM+ limbic, higher-order-projecting TRN population (Clemente-Perez et
-      al., 2017, PMID:28591583). Neither the report nor the quotes state this
-      correspondence, so Sst is not asserted.
+      SOM / CALBINDIN NOT ASSERTED (deferred 2026-11-29): this population was
+      thought to overlap the SOM+ limbic, higher-order-projecting TRN
+      population (Clemente-Perez et al., 2017, PMID:28591583) and the SOM+
+      edge cells of Martinez-Garcia et al. 2020 (not yet in references). No
+      source states this correspondence, and an atlas check argues against a
+      simple one. In WMBv1, Sst splits the Ecel1+ Spp1- clusters of subclass
+      RT-ZI Gnb3 Gaba into Sst-high clusters (Gaba_3, Gaba_5, most of Gaba_2)
+      and Sst-low clusters (Gaba_1, cluster 1590). The Spp1+ core cluster is
+      intermediate. Calb1 is highest in Ecel1+ clusters, although
+      Martinez-Garcia place CB cells in the centre of somatosensory TRN. See
+      research/thalamus/20261114_thalamus_trn_report_ingest/atlas_marker_check_20261129.md.
+      ASSAY: the SOM side of Clemente-Perez 2017 is SOM-Cre lineage only
+      (no SOM protein or mRNA in mouse). Martinez-Garcia show SOM-Cre over-labels
+      central cells compared with adult Sst mRNA (54.7% vs 15.3%), and they
+      could not find a usable SOM antibody. Martinez-Garcia's Sst and Calb1 results are
+      mRNA (RNAscope) as well as IHC for CB, so the conflict with the atlas
+      is transcript against transcript, not protein against transcript. Sector
+      (they examined somatosensory TRN only) and cluster averaging are the
+      likelier explanations. Sst and Calb1 are therefore not asserted here.
+      Details: planning/content-notes/thalamus_igl_trn_subtypes_to_ingest.md.
 
       MORPHOLOGY CAVEAT: the report says shell/edge neurons have smaller
       somata and less extensive dendrites than core neurons. That is only an

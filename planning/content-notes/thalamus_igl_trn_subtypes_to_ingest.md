@@ -90,6 +90,56 @@ class itself.
    - Option (b) is therefore **not supported**. SOM+/SOM− is a second axis that cuts across the
      core/shell axis, not the same split under other markers. Option (a), or deferral, remains.
      Row 3 (CB core) is not supported as stated by Martinez-Garcia.
+   - **Curator decision: defer rows 1–3.** The pole nodes' notes now record this deferral and
+     the reasons. Sst and Calb1 are not asserted on either pole.
+
+   **Assay modality behind each claim.** The curator's concern was extrapolating protein
+   results to transcripts. These modalities come from the full texts, read by a subagent on
+   2026-11-29. Its verbatim sentences still need verifying before ingest.
+
+   | claim | source | modality |
+   |---|---|---|
+   | CB cells central in somatosensory TRN, ~48% CB+ | Martinez-Garcia 2020 | CB IHC (Swant CB-38a / clone 300) **and** Calb1 RNAscope; somatosensory sector only. There are no marker data for visual TRN |
+   | SOM cells at the edges | Martinez-Garcia 2020 | SOM-Cre × tdT lineage **and** Sst RNAscope **and** adult Cre-dependent AAV. They found no SOM antibody that works in TRN, so **no SOM protein** |
+   | SOM-Cre over-labels central cells | Martinez-Garcia 2020 | Lineage vs mRNA: 54.7% of central cells SOM-Cre+ vs 15.3% Sst mRNA+. Adult Cre matches the mRNA |
+   | CB → VPM, SOM edge → POm | Martinez-Garcia 2020 | Cre-dependent ChR2 in Calb1-Cre / SOM-Cre (3 and 5 mice) |
+   | PV in 99.1% | Martinez-Garcia 2020 | Pvalb RNAscope (tdT probe as proxy in 2 of 6 mice). PV IHC vs PV-Cre gives 98.66% |
+   | PV vs SOM distinct, 10–20% co-express | Clemente-Perez 2017 | PV antibody + **SOM-Cre lineage only**. There is no SOM protein or mRNA in mouse; human SOM is IHC |
+   | PV → VPM/VPL/PO; SOM → PF/IL (VPL, VM) | Clemente-Perez 2017 | Cre-dependent eYFP/ChR2 in PV-Cre / SOM-Cre |
+   | PV bursts, SOM weak | Clemente-Perez 2017 | Cells identified by Cre × Ai32 |
+   | Nearly all TRN neurons Pvalb+ | Li 2020 | Pvalb/Gad2 RNAscope + snRNA-seq. Tissue was dissected by Pvalb-tdTomato, which biases toward Pvalb+ cells |
+   | Spp1 core / Ecel1 shell, repeated per sector | Li 2020 | snRNA-seq + RNAscope; projections by RetroBeads + RNAscope |
+   | Sst / Calb1 relative to Spp1/Ecel1 | Li 2020 | Sst RNAscope appears in the methods, but no result is reported. Calb1 is never mentioned |
+   | Most TRN neurons SOM-immunoreactive | Graybiel & Elde 1983 | SOM protein (IHC), cat and monkey |
+   | PV in ~70% of TRN cells | Flores 2026 review (285258741_478ed0bb), citing Klimczak 2024 (PMID:39448557) | **Not found in Klimczak 2024.** That paper is PV IHC with no proportion or denominator, so this is probably a citation error. Unchecked alternative: Alcaide, Gramuntell, Klimczak et al. 2024, PMID:39173845 |
+
+   Does the conflict cut across protein vs transcript? **Mostly no.**
+   - *Atlas Calb1 vs Martinez-Garcia CB centre:* both have mRNA, since Martinez-Garcia also
+     used Calb1 RNAscope. The likelier causes are that they examined only the somatosensory
+     sector while atlas clusters span all sectors, and that cluster means hide per-cell patterns.
+   - *Atlas Sst vs SOM edge:* Martinez-Garcia's edge pattern is Sst mRNA too, so this is
+     transcript vs transcript, with the same sector and averaging caveats.
+   - *Clemente-Perez vs Martinez-Garcia (PO target, SOM fraction):* the axis here is Cre lineage
+     vs adult expression, not protein vs transcript. Clemente-Perez's SOM population rests
+     entirely on SOM-Cre, which Martinez-Garcia show over-labels.
+   - *Sst, species:* this is the one conflict that does cross modality. Cat and monkey data are
+     SOM protein (majority of cells); rodent data are lineage or mRNA (subset), and rodent SOM
+     protein was not assayable. Species and modality are confounded. Human SOM IHC
+     (Clemente-Perez) shows a SOM+ PV− subset.
+   - *Pvalb coverage:* there is no modality conflict. mRNA (Li; Martinez-Garcia 99.1%) and IHC
+     (Martinez-Garcia 98.66%) agree on near-universal coverage. The ~70% figure looks like a
+     citation error (see table).
+
+   **For the parent node (not edited in this PR; the brief keeps `trn_gabaergic_neuron`
+   read-only).**
+   - The "CONTRADICTION (Pvalb coverage)" paragraph leans on the unsupported ~70% figure.
+   - The Sst source methods say "SOM-IRES-Cre reporter lines + SOM immunohistochemistry
+     (rodent)". The accessible text of Clemente-Perez 2017 has no rodent SOM IHC; Supplemental
+     Methods were not read.
+   - The "PROTEIN by assumption" marker_type on Sst from Clemente-Perez should be lineage
+     (transgene), not protein.
+
+   Fix these in a follow-up that may edit the parent.
 2. **Sectors (rows 4–8).** Options:
    - (a) Create the visual and somatosensory sector nodes now; defer auditory, limbic and
      motor.
