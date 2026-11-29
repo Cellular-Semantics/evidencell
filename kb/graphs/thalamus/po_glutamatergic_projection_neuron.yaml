@@ -25,6 +25,19 @@ nodes:
   - id: po_glutamatergic_projection_neuron
     name: "Posterior thalamic nucleus (PO/POm) glutamatergic projection neuron"
     definition_basis: CLASSICAL_ANATOMICAL
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: thalamic excitatory neuron
+        name_in_source: "Posterior thalamic nucleus (PO/POm) glutamatergic projection neuron"
+      mapping_type: BROAD
+      mapping_notes: >
+        Searched CL for thalamic/thalamocortical/relay/posterior nucleus terms; the only thalamic
+        neuron terms are CL:4023068 (thalamic excitatory neuron: an excitatory neuron with soma in
+        the thalamic complex) and unrelated cortical corticothalamic-projecting terms. No CL term
+        is restricted to the posterior thalamic nucleus, so the node is narrower than any existing
+        term. PO/POm neurons are glutamatergic neurons with soma in the thalamic complex and
+        satisfy the definition in full. EXACT would need a CL term for PO/POm excitatory neurons.
     species:
       id: NCBITaxon:10090
       label: "Mus musculus"

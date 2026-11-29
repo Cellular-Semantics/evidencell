@@ -25,6 +25,17 @@ nodes:
   - id: rostral_pom_trigeminal_recipient_neuron
     name: "Rostral POm trigeminal-recipient projection neuron"
     definition_basis: CLASSICAL_ANATOMICAL
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: thalamic excitatory neuron
+        name_in_source: "Rostral POm trigeminal-recipient projection neuron"
+      mapping_type: BROAD
+      mapping_notes: >
+        Searched CL for thalamic, posterior nucleus and relay neuron terms; only CL:4023068
+        (thalamic excitatory neuron) contains this population. Shares the BROAD term of its parent
+        po_glutamatergic_projection_neuron; no CL term is restricted to rostral POm or to
+        trigeminal-recipient cells. EXACT would need a dedicated CL term.
     species:
       id: NCBITaxon:10090
       label: "Mus musculus"

@@ -24,6 +24,18 @@ nodes:
   - id: po_s1_projecting_neuron
     name: "S1-projecting PO thalamocortical neuron"
     definition_basis: CLASSICAL_ANATOMICAL
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: thalamic excitatory neuron
+        name_in_source: "S1-projecting PO thalamocortical neuron"
+      mapping_type: BROAD
+      mapping_notes: >
+        Searched CL for thalamocortical, thalamic projection and relay neuron terms; CL has no
+        thalamocortical neuron term by target cortical area. CL:4023068 (thalamic excitatory
+        neuron) contains this population. Shares the BROAD term of its parent
+        po_glutamatergic_projection_neuron. EXACT would need a dedicated CL term for
+        S1-projecting PO neurons.
     species:
       id: NCBITaxon:10090
       label: "Mus musculus"
