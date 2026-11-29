@@ -89,34 +89,6 @@ nodes:
           scope: "cat somatosensory TRN — GAD-immunoreactive axon terminals and presynaptic dendrites"
           quote_key: "11351142_bb87302f"
     defining_markers:
-      - name_in_source: Spp1
-        symbol: Spp1
-        ncbi_gene_id: "NCBIGene:20750"
-        sources:
-          - ref: "PMID:32699411"
-            method: "scRNA-seq"
-            scope: "adult mouse TRN — marker of one gradient extreme, mutually exclusive with Ecel1; not pan-TRN"
-            quote_key: "220696191_0d9ab57d"
-            marker_type: TRANSCRIPT
-          - ref: "PMID:39630580"
-            method: "scRNA-seq (summary of Li et al., 2020)"
-            scope: "mouse TRN — one of the two most differentially expressed genes of the gradient; core pole only"
-            quote_key: "274495776_ea6ec372"
-            marker_type: TRANSCRIPT
-      - name_in_source: Ecel1
-        symbol: Ecel1
-        ncbi_gene_id: "NCBIGene:13599"
-        sources:
-          - ref: "PMID:32699411"
-            method: "scRNA-seq"
-            scope: "adult mouse TRN — marker of the opposite gradient extreme, mutually exclusive with Spp1; not pan-TRN"
-            quote_key: "220696191_0d9ab57d"
-            marker_type: TRANSCRIPT
-          - ref: "PMID:39630580"
-            method: "scRNA-seq (summary of Li et al., 2020)"
-            scope: "mouse TRN — one of the two most differentially expressed genes of the gradient; shell pole only"
-            quote_key: "274495776_ea6ec372"
-            marker_type: TRANSCRIPT
       - name_in_source: Pvalb
         symbol: Pvalb
         ncbi_gene_id: "NCBIGene:19293"
@@ -386,6 +358,15 @@ nodes:
       et al. 2024 (PMID:39630580, quote 274495776_ea6ec372) restate the
       Spp1-core/high-burst/first-order vs Ecel1-shell/low-burst/higher-order
       split. Pvalb and Sst are now asserted from other quotes — see below.]
+      [2026-11-29: Spp1 and Ecel1 removed from this node's defining_markers.
+      They came in with the first ASTA ingest (2026-11-11) and were not
+      removed when the core/shell split was made. Their own sources
+      (220696191_0d9ab57d, 274495776_ea6ec372) give each as a marker of one
+      gradient pole only, so neither is a pan-TRN marker. As umbrella
+      defining markers they biased atlas mapping toward whichever pole a
+      candidate sits on (map-cell-type 2026-11-29: Spp1-null supertype 0431,
+      mostly RT, fell out of the top-5). They remain on trn_spp1_core_neuron
+      and trn_ecel1_shell_neuron.]
 
       ATLAS CONTEXT: in the ABC atlas, RT neurons fall in class 12 HY GABA,
       shared with zona incerta, LGv and hypothalamus (Turner et al., 2025) —
@@ -489,21 +470,21 @@ nodes:
     definition_basis: ATLAS_TRANSCRIPTOMIC
     taxonomy_id: CCN20230722
     cell_set_accession: CS20230722_CLUS_5274
+  - id: CS20230722_CLUS_1584
+    name: 1584 RT-ZI Gnb3 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1584
+  - id: CS20230722_CLUS_1586
+    name: 1586 RT-ZI Gnb3 Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1586
   - id: CS20230722_CLUS_1593
     name: 1593 RT-ZI Gnb3 Gaba_3
     definition_basis: ATLAS_TRANSCRIPTOMIC
     taxonomy_id: CCN20230722
     cell_set_accession: CS20230722_CLUS_1593
-  - id: CS20230722_CLUS_1601
-    name: 1601 RT-ZI Gnb3 Gaba_5
-    definition_basis: ATLAS_TRANSCRIPTOMIC
-    taxonomy_id: CCN20230722
-    cell_set_accession: CS20230722_CLUS_1601
-  - id: CS20230722_CLUS_1592
-    name: 1592 RT-ZI Gnb3 Gaba_3
-    definition_basis: ATLAS_TRANSCRIPTOMIC
-    taxonomy_id: CCN20230722
-    cell_set_accession: CS20230722_CLUS_1592
   - id: CS20230722_SUPT_0435
     name: 0435 RT-ZI Gnb3 Gaba_5
     definition_basis: ATLAS_TRANSCRIPTOMIC
@@ -514,11 +495,6 @@ nodes:
     definition_basis: ATLAS_TRANSCRIPTOMIC
     taxonomy_id: CCN20230722
     cell_set_accession: CS20230722_SUPT_0433
-  - id: CS20230722_SUPT_0434
-    name: 0434 RT-ZI Gnb3 Gaba_4
-    definition_basis: ATLAS_TRANSCRIPTOMIC
-    taxonomy_id: CCN20230722
-    cell_set_accession: CS20230722_SUPT_0434
   - id: CS20230722_SUPT_0432
     name: 0432 RT-ZI Gnb3 Gaba_2
     definition_basis: ATLAS_TRANSCRIPTOMIC
@@ -529,6 +505,11 @@ nodes:
     definition_basis: ATLAS_TRANSCRIPTOMIC
     taxonomy_id: CCN20230722
     cell_set_accession: CS20230722_SUPT_0442
+  - id: CS20230722_SUPT_0434
+    name: 0434 RT-ZI Gnb3 Gaba_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0434
 edges:
   - id: edge_trn_gabaergic_neuron_to_CS20230722_CLUS_1604
     lit_type: trn_gabaergic_neuron
@@ -598,16 +579,6 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=3586 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=3517 [painted]; lateral forebrain bundle system [MBA:983] count_100um=2533 [painted]
         alignment: CONSISTENT
         notes: 'region_fraction_100um: 0.976; strict region_fraction: 0.904; region_evidence: SELF'
-      - property: marker_Spp1
-        node_a_value: Spp1 — defining marker
-        node_b_value: 'Spp1: 7.60; cohort_pct 0.994; atlas category: DEFINING_SCOPED'
-        alignment: CONSISTENT
-        notes: val=7.60; cohort percentile 0.994; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Ecel1
-        node_a_value: Ecel1 — defining marker
-        node_b_value: 'Ecel1: 0.88; cohort_pct 0.400'
-        alignment: APPROXIMATE
-        notes: val=0.88; cohort percentile 0.400; atlas expression from precomputed_stats_ABC_revision_230821.h5
       - property: marker_Pvalb
         node_a_value: Pvalb — defining marker
         node_b_value: 'Pvalb: 11.17; cohort_pct 0.994'
@@ -652,10 +623,10 @@ edges:
       - caveat_type: AMBIGUOUS_MAPPING
         description: 'DISCORDANT property comparison(s): negative_marker_Gabra4, negative_marker_Gabrd. Mapping has unresolved counter-evidence.'
     discovery_score:
-      score: 13
+      score: 10
       rank_in_cohort: 1
       cohort_size: 5
-      next_best_score: 10
+      next_best_score: 8
       rank: 0
       contexts:
         - id: cohort
@@ -666,24 +637,6 @@ edges:
             - region=MBA:262
             - nt_type=GABAergic
       expression_detail:
-        - gene: Spp1
-          val: 7.60359404955467
-          reliable: true
-          raw_tier: 2
-          applied_score: 2.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.994
-        - gene: Ecel1
-          val: 0.884114799118346
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.4
         - gene: Pvalb
           val: 11.1711146035693
           reliable: true
@@ -806,16 +759,6 @@ edges:
         node_b_value: lateral forebrain bundle system [MBA:983] count_100um=773 [painted]; medial forebrain bundle system [MBA:991] count_100um=563 [painted]; cerebrum related [MBA:768] count_100um=509 [painted]
         alignment: DISCORDANT
         notes: 'region_fraction_100um: 0.029; strict region_fraction: 0.007; region_evidence: SELF'
-      - property: marker_Spp1
-        node_a_value: Spp1 — defining marker
-        node_b_value: 'Spp1: 0.17; cohort_pct 0.926'
-        alignment: CONSISTENT
-        notes: 'val=0.17; cohort percentile 0.926; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
-      - property: marker_Ecel1
-        node_a_value: Ecel1 — defining marker
-        node_b_value: 'Ecel1: 0.16; cohort_pct 0.160'
-        alignment: APPROXIMATE
-        notes: val=0.16; cohort percentile 0.160; atlas expression from precomputed_stats_ABC_revision_230821.h5
       - property: marker_Pvalb
         node_a_value: Pvalb — defining marker
         node_b_value: 'Pvalb: 0.73; cohort_pct 0.709'
@@ -860,10 +803,10 @@ edges:
       - caveat_type: AMBIGUOUS_MAPPING
         description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
     discovery_score:
-      score: 10
+      score: 8
       rank_in_cohort: 2
       cohort_size: 5
-      next_best_score: 10
+      next_best_score: 8
       rank: 0
       contexts:
         - id: cohort
@@ -874,24 +817,6 @@ edges:
             - region=MBA:262
             - nt_type=GABAergic
       expression_detail:
-        - gene: Spp1
-          val: 0.165560499814658
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.926
-        - gene: Ecel1
-          val: 0.156251242632399
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.16
         - gene: Pvalb
           val: 0.728990055048028
           reliable: true
@@ -957,6 +882,381 @@ edges:
               pct: 0.0
       region_fraction: 0.007
       region_fraction_100um: 0.029
+      region_evidence: SELF
+  - id: edge_trn_gabaergic_neuron_to_CS20230722_CLUS_1584
+    lit_type: trn_gabaergic_neuron
+    taxonomy_type: CS20230722_CLUS_1584
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1584 RT-ZI Gnb3 Gaba_1; region_fraction_100um=0.654; strict region_fraction=0.480.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE145273
+        source_cluster_label: TRN Pvalb+
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics), log2CPM query normalization
+        explanation: 'AT transfer of TRN Pvalb+ to CS20230722_CLUS_1584 — best F1 1.000 at class level; per-level metrics populated programmatically from at_results.yaml. CAVEAT: the query was mapped as pre-normalised log2(CPM+1), not raw counts — typically a full-length (Smart-seq/TPM) dataset published without counts. TPM is gene-length normalised while the reference taxonomy is not, which biases the marker-wise correlation MapMyCells optimises, and the integer-count input check does not apply to such a run. Weigh these F1 values as indicative rather than on a par with a counts-based run.'
+        query_normalization: log2CPM
+        correspondence: PARTIAL
+        run_ref: at_run_20261117_li2020_trn_pvalb_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 12 HY GABA
+            best_target_accession: CS20230722_CLAS_12
+            coverage: 1.0
+            purity: 1.0
+            f1_score: 1.0
+            n_cells_mapped: 648
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 093 RT-ZI Gnb3 Gaba
+            best_target_accession: CS20230722_SUBC_093
+            coverage: 0.9955223880597015
+            purity: 1.0
+            f1_score: 0.9977561705310396
+            n_cells_mapped: 667
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0431 RT-ZI Gnb3 Gaba_1
+            best_target_accession: CS20230722_SUPT_0431
+            coverage: 0.014492753623188406
+            purity: 1.0
+            f1_score: 0.02857142857142857
+            n_cells_mapped: 9
+            median_bootstrap: 0.99
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: thalamic reticular nucleus [UBERON:0001903]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=50 [painted]; Zona incerta [MBA:797] count_100um=49 [painted]; Thalamus [MBA:549] count_100um=37 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.654; strict region_fraction: 0.480; region_evidence: SELF'
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 0.50; cohort_pct 0.629'
+        alignment: CONSISTENT
+        notes: val=0.50; cohort percentile 0.629; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gad1
+        node_a_value: Gad1 — defining marker
+        node_b_value: 'Gad1: 9.01; cohort_pct 0.726'
+        alignment: CONSISTENT
+        notes: val=9.01; cohort percentile 0.726; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gad2
+        node_a_value: Gad2 — defining marker
+        node_b_value: 'Gad2: 10.13; cohort_pct 0.383'
+        alignment: APPROXIMATE
+        notes: val=10.13; cohort percentile 0.383; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 0.29; cohort_pct 0.137'
+        alignment: APPROXIMATE
+        notes: val=0.29; cohort percentile 0.137; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Gabra4
+        node_a_value: Gabra4 — ABSENT (classical negative marker)
+        node_b_value: 'Gabra4: 5.40; cohort_pct 0.789'
+        alignment: DISCORDANT
+        notes: val=5.40; cohort percentile 0.789; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Gabrd
+        node_a_value: Gabrd — ABSENT (classical negative marker)
+        node_b_value: 'Gabrd: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Penk
+        node_a_value: Penk — ABSENT (classical negative marker)
+        node_b_value: 'Penk: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_Sst
+        node_a_value: Sst — neuropeptide (classical)
+        node_b_value: 'Sst: 0.29; cohort_pct 0.137'
+        alignment: APPROXIMATE
+        notes: val=0.29; cohort percentile 0.137; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Gabra4. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 8
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 8
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:262
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Pvalb
+          val: 0.497694409314478
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.629
+        - gene: Gad1
+          val: 9.01254222246189
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.726
+        - gene: Gad2
+          val: 10.1251085467777
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.383
+        - gene: Sst
+          val: 0.288368996161764
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.137
+        - gene: -Gabra4
+          val: 5.39605351086236
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.789
+        - gene: -Gabrd
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Penk
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.48
+      region_fraction_100um: 0.654
+      region_evidence: SELF
+  - id: edge_trn_gabaergic_neuron_to_CS20230722_CLUS_1586
+    lit_type: trn_gabaergic_neuron
+    taxonomy_type: CS20230722_CLUS_1586
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1586 RT-ZI Gnb3 Gaba_2; region_fraction_100um=0.981; strict region_fraction=0.913.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE145273
+        source_cluster_label: TRN Pvalb+
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics), log2CPM query normalization
+        explanation: 'AT transfer of TRN Pvalb+ to CS20230722_CLUS_1586 — best F1 1.000 at class level; per-level metrics populated programmatically from at_results.yaml. CAVEAT: the query was mapped as pre-normalised log2(CPM+1), not raw counts — typically a full-length (Smart-seq/TPM) dataset published without counts. TPM is gene-length normalised while the reference taxonomy is not, which biases the marker-wise correlation MapMyCells optimises, and the integer-count input check does not apply to such a run. Weigh these F1 values as indicative rather than on a par with a counts-based run.'
+        query_normalization: log2CPM
+        correspondence: PARTIAL
+        run_ref: at_run_20261117_li2020_trn_pvalb_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 12 HY GABA
+            best_target_accession: CS20230722_CLAS_12
+            coverage: 1.0
+            purity: 1.0
+            f1_score: 1.0
+            n_cells_mapped: 648
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 093 RT-ZI Gnb3 Gaba
+            best_target_accession: CS20230722_SUBC_093
+            coverage: 0.9955223880597015
+            purity: 1.0
+            f1_score: 0.9977561705310396
+            n_cells_mapped: 667
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0432 RT-ZI Gnb3 Gaba_2
+            best_target_accession: CS20230722_SUPT_0432
+            coverage: 0.03542673107890499
+            purity: 1.0
+            f1_score: 0.06842923794712286
+            n_cells_mapped: 22
+            median_bootstrap: 0.995
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 1586 RT-ZI Gnb3 Gaba_2
+            best_target_accession: CS20230722_CLUS_1586
+            coverage: 0.008
+            purity: 1.0
+            f1_score: 0.015873015873015872
+            n_cells_mapped: 4
+            median_bootstrap: 0.97
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: thalamic reticular nucleus [UBERON:0001903]
+        node_b_value: Thalamus [MBA:549] count_100um=104 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=102 [painted]; Anteromedial nucleus [MBA:127] count_100um=82 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.981; strict region_fraction: 0.913; region_evidence: SELF'
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 10.78; cohort_pct 0.971'
+        alignment: CONSISTENT
+        notes: val=10.78; cohort percentile 0.971; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gad1
+        node_a_value: Gad1 — defining marker
+        node_b_value: 'Gad1: 9.33; cohort_pct 0.840'
+        alignment: CONSISTENT
+        notes: val=9.33; cohort percentile 0.840; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gad2
+        node_a_value: Gad2 — defining marker
+        node_b_value: 'Gad2: 10.89; cohort_pct 0.880'
+        alignment: CONSISTENT
+        notes: val=10.89; cohort percentile 0.880; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 9.85; cohort_pct 0.971; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=9.85; cohort percentile 0.971; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Gabra4
+        node_a_value: Gabra4 — ABSENT (classical negative marker)
+        node_b_value: 'Gabra4: 5.48; cohort_pct 0.811'
+        alignment: DISCORDANT
+        notes: val=5.48; cohort percentile 0.811; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Gabrd
+        node_a_value: Gabrd — ABSENT (classical negative marker)
+        node_b_value: 'Gabrd: 0.47; cohort_pct 0.731'
+        alignment: DISCORDANT
+        notes: val=0.47; cohort percentile 0.731; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Penk
+        node_a_value: Penk — ABSENT (classical negative marker)
+        node_b_value: 'Penk: 0.08; cohort_pct 0.126'
+        alignment: CONSISTENT
+        notes: val=0.08; below MIN_DETECTABLE (0.1); cohort percentile 0.126; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_Sst
+        node_a_value: Sst — neuropeptide (classical)
+        node_b_value: 'Sst: 9.85; cohort_pct 0.971; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=9.85; cohort percentile 0.971; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Gabra4, negative_marker_Gabrd. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 8
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 8
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:262
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Pvalb
+          val: 10.7814861748041
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.971
+        - gene: Gad1
+          val: 9.32966745179589
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.84
+        - gene: Gad2
+          val: 10.8930714562235
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.88
+        - gene: Sst
+          val: 9.85377104610596
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.971
+        - gene: -Gabra4
+          val: 5.4751040909332
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.811
+        - gene: -Gabrd
+          val: 0.469273629778589
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.731
+        - gene: -Penk
+          val: 0.0791169210176023
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.126
+      region_fraction: 0.913
+      region_fraction_100um: 0.981
       region_evidence: SELF
   - id: edge_trn_gabaergic_neuron_to_CS20230722_CLUS_1593
     lit_type: trn_gabaergic_neuron
@@ -1026,16 +1326,6 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=872 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=870 [painted]; lateral forebrain bundle system [MBA:983] count_100um=295 [painted]
         alignment: CONSISTENT
         notes: 'region_fraction_100um: 0.986; strict region_fraction: 0.880; region_evidence: SELF'
-      - property: marker_Spp1
-        node_a_value: Spp1 — defining marker
-        node_b_value: 'Spp1: 0.14; cohort_pct 0.914'
-        alignment: CONSISTENT
-        notes: val=0.14; cohort percentile 0.914; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Ecel1
-        node_a_value: Ecel1 — defining marker
-        node_b_value: 'Ecel1: 5.21; cohort_pct 0.657'
-        alignment: CONSISTENT
-        notes: val=5.21; cohort percentile 0.657; atlas expression from precomputed_stats_ABC_revision_230821.h5
       - property: marker_Pvalb
         node_a_value: Pvalb — defining marker
         node_b_value: 'Pvalb: 10.44; cohort_pct 0.954; atlas category: DEFINING'
@@ -1080,10 +1370,10 @@ edges:
       - caveat_type: AMBIGUOUS_MAPPING
         description: 'DISCORDANT property comparison(s): negative_marker_Gabra4, negative_marker_Gabrd. Mapping has unresolved counter-evidence.'
     discovery_score:
-      score: 10
-      rank_in_cohort: 3
+      score: 8
+      rank_in_cohort: 5
       cohort_size: 5
-      next_best_score: 10
+      next_best_score: 8
       rank: 0
       contexts:
         - id: cohort
@@ -1094,24 +1384,6 @@ edges:
             - region=MBA:262
             - nt_type=GABAergic
       expression_detail:
-        - gene: Spp1
-          val: 0.135441879311907
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.914
-        - gene: Ecel1
-          val: 5.20756123949814
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.657
         - gene: Pvalb
           val: 10.437399534297
           reliable: true
@@ -1178,446 +1450,6 @@ edges:
       region_fraction: 0.88
       region_fraction_100um: 0.986
       region_evidence: SELF
-  - id: edge_trn_gabaergic_neuron_to_CS20230722_CLUS_1601
-    lit_type: trn_gabaergic_neuron
-    taxonomy_type: CS20230722_CLUS_1601
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
-    evidence:
-      - evidence_type: ATLAS_METADATA
-        supports: PARTIAL
-        explanation: Atlas node 1601 RT-ZI Gnb3 Gaba_5; region_fraction_100um=0.877; strict region_fraction=0.647.
-      - evidence_type: ANNOTATION_TRANSFER
-        supports: PARTIAL
-        source_dataset_accession: GEO:GSE145273
-        source_cluster_label: TRN Pvalb+
-        target_atlas: WMBv1
-        method: MapMyCells (via at_metrics.compute_edge_metrics), log2CPM query normalization
-        explanation: 'AT transfer of TRN Pvalb+ to CS20230722_CLUS_1601 — best F1 1.000 at class level; per-level metrics populated programmatically from at_results.yaml. CAVEAT: the query was mapped as pre-normalised log2(CPM+1), not raw counts — typically a full-length (Smart-seq/TPM) dataset published without counts. TPM is gene-length normalised while the reference taxonomy is not, which biases the marker-wise correlation MapMyCells optimises, and the integer-count input check does not apply to such a run. Weigh these F1 values as indicative rather than on a par with a counts-based run.'
-        query_normalization: log2CPM
-        correspondence: PARTIAL
-        run_ref: at_run_20261117_li2020_trn_pvalb_mmc_wmbv1
-        metrics_by_level:
-          - taxonomy_level: CLASS
-            taxonomy_rank: 3
-            best_target_name: 12 HY GABA
-            best_target_accession: CS20230722_CLAS_12
-            coverage: 1.0
-            purity: 1.0
-            f1_score: 1.0
-            n_cells_mapped: 648
-            median_bootstrap: 1.0
-          - taxonomy_level: SUBCLASS
-            taxonomy_rank: 2
-            best_target_name: 093 RT-ZI Gnb3 Gaba
-            best_target_accession: CS20230722_SUBC_093
-            coverage: 0.9955223880597015
-            purity: 1.0
-            f1_score: 0.9977561705310396
-            n_cells_mapped: 667
-            median_bootstrap: 1.0
-          - taxonomy_level: SUPERTYPE
-            taxonomy_rank: 1
-            best_target_name: 0435 RT-ZI Gnb3 Gaba_5
-            best_target_accession: CS20230722_SUPT_0435
-            coverage: 0.8325281803542673
-            purity: 1.0
-            f1_score: 0.9086115992970123
-            n_cells_mapped: 517
-            median_bootstrap: 1.0
-          - taxonomy_level: CLUSTER
-            taxonomy_rank: 0
-            best_target_name: 1601 RT-ZI Gnb3 Gaba_5
-            best_target_accession: CS20230722_CLUS_1601
-            coverage: 0.074
-            purity: 1.0
-            f1_score: 0.1378026070763501
-            n_cells_mapped: 37
-            median_bootstrap: 0.98
-        best_mapping_rank: 3
-    property_comparisons:
-      - property: nt_type
-        node_a_value: "GABAergic"
-        node_b_value: GABA
-        alignment: CONSISTENT
-        notes: Both classical and atlas annotated GABAergic.
-      - property: location
-        node_a_value: thalamic reticular nucleus [UBERON:0001903]
-        node_b_value: Thalamus [MBA:549] count_100um=829 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=765 [painted]; lateral forebrain bundle system [MBA:983] count_100um=670 [painted]
-        alignment: CONSISTENT
-        notes: 'region_fraction_100um: 0.877; strict region_fraction: 0.647; region_evidence: SELF'
-      - property: marker_Spp1
-        node_a_value: Spp1 — defining marker
-        node_b_value: 'Spp1: 1.15; cohort_pct 0.966'
-        alignment: CONSISTENT
-        notes: val=1.15; cohort percentile 0.966; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Ecel1
-        node_a_value: Ecel1 — defining marker
-        node_b_value: 'Ecel1: 5.66; cohort_pct 0.714'
-        alignment: CONSISTENT
-        notes: val=5.66; cohort percentile 0.714; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Pvalb
-        node_a_value: Pvalb — defining marker
-        node_b_value: 'Pvalb: 10.82; cohort_pct 0.977; atlas category: DEFINING_SCOPED'
-        alignment: CONSISTENT
-        notes: val=10.82; cohort percentile 0.977; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Gad1
-        node_a_value: Gad1 — defining marker
-        node_b_value: 'Gad1: 10.95; cohort_pct 0.989'
-        alignment: CONSISTENT
-        notes: val=10.95; cohort percentile 0.989; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Gad2
-        node_a_value: Gad2 — defining marker
-        node_b_value: 'Gad2: 10.79; cohort_pct 0.806'
-        alignment: CONSISTENT
-        notes: val=10.79; cohort percentile 0.806; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Sst
-        node_a_value: Sst — defining marker
-        node_b_value: 'Sst: 8.03; cohort_pct 0.920; atlas category: NEUROPEPTIDE'
-        alignment: CONSISTENT
-        notes: val=8.03; cohort percentile 0.920; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: negative_marker_Gabra4
-        node_a_value: Gabra4 — ABSENT (classical negative marker)
-        node_b_value: 'Gabra4: 1.55; cohort_pct 0.080'
-        alignment: DISCORDANT
-        notes: val=1.55; cohort percentile 0.080; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: negative_marker_Gabrd
-        node_a_value: Gabrd — ABSENT (classical negative marker)
-        node_b_value: 'Gabrd: 1.76; cohort_pct 0.977'
-        alignment: DISCORDANT
-        notes: val=1.76; cohort percentile 0.977; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: negative_marker_Penk
-        node_a_value: Penk — ABSENT (classical negative marker)
-        node_b_value: 'Penk: 0.07; cohort_pct 0.114'
-        alignment: CONSISTENT
-        notes: val=0.07; below MIN_DETECTABLE (0.1); cohort percentile 0.114; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: neuropeptide_Sst
-        node_a_value: Sst — neuropeptide (classical)
-        node_b_value: 'Sst: 8.03; cohort_pct 0.920; atlas category: NEUROPEPTIDE'
-        alignment: CONSISTENT
-        notes: val=8.03; cohort percentile 0.920; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats:
-      - caveat_type: AMBIGUOUS_MAPPING
-        description: 'DISCORDANT property comparison(s): negative_marker_Gabra4, negative_marker_Gabrd. Mapping has unresolved counter-evidence.'
-    discovery_score:
-      score: 10
-      rank_in_cohort: 4
-      cohort_size: 5
-      next_best_score: 10
-      rank: 0
-      contexts:
-        - id: cohort
-          kind: SURVIVAL_COHORT
-          rank: 0
-          n_members: 5
-          filters:
-            - region=MBA:262
-            - nt_type=GABAergic
-      expression_detail:
-        - gene: Spp1
-          val: 1.14644702515924
-          reliable: true
-          raw_tier: 2
-          applied_score: 2.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.966
-        - gene: Ecel1
-          val: 5.6625024781742
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.714
-        - gene: Pvalb
-          val: 10.8219099051363
-          reliable: true
-          raw_tier: 2
-          applied_score: 2.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.977
-        - gene: Gad1
-          val: 10.9450432889406
-          reliable: true
-          raw_tier: 2
-          applied_score: 2.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.989
-        - gene: Gad2
-          val: 10.789839256467
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.806
-        - gene: Sst
-          val: 8.03058501780733
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.92
-        - gene: -Gabra4
-          val: 1.55418428194419
-          reliable: true
-          raw_tier: -1
-          applied_score: -1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.08
-        - gene: -Gabrd
-          val: 1.75972925688172
-          reliable: true
-          raw_tier: -2
-          applied_score: -2.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.977
-        - gene: -Penk
-          val: 0.0689038324807396
-          reliable: false
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.114
-      region_fraction: 0.647
-      region_fraction_100um: 0.877
-      region_evidence: SELF
-  - id: edge_trn_gabaergic_neuron_to_CS20230722_CLUS_1592
-    lit_type: trn_gabaergic_neuron
-    taxonomy_type: CS20230722_CLUS_1592
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
-    evidence:
-      - evidence_type: ATLAS_METADATA
-        supports: PARTIAL
-        explanation: Atlas node 1592 RT-ZI Gnb3 Gaba_3; region_fraction_100um=0.946; strict region_fraction=0.874.
-      - evidence_type: ANNOTATION_TRANSFER
-        supports: PARTIAL
-        source_dataset_accession: GEO:GSE145273
-        source_cluster_label: TRN Pvalb+
-        target_atlas: WMBv1
-        method: MapMyCells (via at_metrics.compute_edge_metrics), log2CPM query normalization
-        explanation: 'AT transfer of TRN Pvalb+ to CS20230722_CLUS_1592 — best F1 1.000 at class level; per-level metrics populated programmatically from at_results.yaml. CAVEAT: the query was mapped as pre-normalised log2(CPM+1), not raw counts — typically a full-length (Smart-seq/TPM) dataset published without counts. TPM is gene-length normalised while the reference taxonomy is not, which biases the marker-wise correlation MapMyCells optimises, and the integer-count input check does not apply to such a run. Weigh these F1 values as indicative rather than on a par with a counts-based run.'
-        query_normalization: log2CPM
-        correspondence: PARTIAL
-        run_ref: at_run_20261117_li2020_trn_pvalb_mmc_wmbv1
-        metrics_by_level:
-          - taxonomy_level: CLASS
-            taxonomy_rank: 3
-            best_target_name: 12 HY GABA
-            best_target_accession: CS20230722_CLAS_12
-            coverage: 1.0
-            purity: 1.0
-            f1_score: 1.0
-            n_cells_mapped: 648
-            median_bootstrap: 1.0
-          - taxonomy_level: SUBCLASS
-            taxonomy_rank: 2
-            best_target_name: 093 RT-ZI Gnb3 Gaba
-            best_target_accession: CS20230722_SUBC_093
-            coverage: 0.9955223880597015
-            purity: 1.0
-            f1_score: 0.9977561705310396
-            n_cells_mapped: 667
-            median_bootstrap: 1.0
-          - taxonomy_level: SUPERTYPE
-            taxonomy_rank: 1
-            best_target_name: 0433 RT-ZI Gnb3 Gaba_3
-            best_target_accession: CS20230722_SUPT_0433
-            coverage: 0.10305958132045089
-            purity: 1.0
-            f1_score: 0.18686131386861313
-            n_cells_mapped: 64
-            median_bootstrap: 0.98
-          - taxonomy_level: CLUSTER
-            taxonomy_rank: 0
-            best_target_name: 1592 RT-ZI Gnb3 Gaba_3
-            best_target_accession: CS20230722_CLUS_1592
-            coverage: 0.012
-            purity: 1.0
-            f1_score: 0.023715415019762848
-            n_cells_mapped: 6
-            median_bootstrap: 1.0
-        best_mapping_rank: 3
-    property_comparisons:
-      - property: nt_type
-        node_a_value: "GABAergic"
-        node_b_value: GABA
-        alignment: CONSISTENT
-        notes: Both classical and atlas annotated GABAergic.
-      - property: location
-        node_a_value: thalamic reticular nucleus [UBERON:0001903]
-        node_b_value: Thalamus [MBA:549] count_100um=510 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=508 [painted]; Ventral anterior-lateral complex of the thalamus [MBA:629] count_100um=202 [painted]
-        alignment: CONSISTENT
-        notes: 'region_fraction_100um: 0.946; strict region_fraction: 0.874; region_evidence: SELF'
-      - property: marker_Spp1
-        node_a_value: Spp1 — defining marker
-        node_b_value: 'Spp1: 0.12; cohort_pct 0.903'
-        alignment: CONSISTENT
-        notes: val=0.12; cohort percentile 0.903; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Ecel1
-        node_a_value: Ecel1 — defining marker
-        node_b_value: 'Ecel1: 5.59; cohort_pct 0.703'
-        alignment: CONSISTENT
-        notes: val=5.59; cohort percentile 0.703; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Pvalb
-        node_a_value: Pvalb — defining marker
-        node_b_value: 'Pvalb: 10.42; cohort_pct 0.949'
-        alignment: CONSISTENT
-        notes: val=10.42; cohort percentile 0.949; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Gad1
-        node_a_value: Gad1 — defining marker
-        node_b_value: 'Gad1: 10.57; cohort_pct 0.971'
-        alignment: CONSISTENT
-        notes: val=10.57; cohort percentile 0.971; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Gad2
-        node_a_value: Gad2 — defining marker
-        node_b_value: 'Gad2: 10.95; cohort_pct 0.926'
-        alignment: CONSISTENT
-        notes: val=10.95; cohort percentile 0.926; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Sst
-        node_a_value: Sst — defining marker
-        node_b_value: 'Sst: 7.80; cohort_pct 0.914; atlas category: NEUROPEPTIDE'
-        alignment: CONSISTENT
-        notes: val=7.80; cohort percentile 0.914; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: negative_marker_Gabra4
-        node_a_value: Gabra4 — ABSENT (classical negative marker)
-        node_b_value: 'Gabra4: 4.77; cohort_pct 0.691'
-        alignment: DISCORDANT
-        notes: val=4.77; cohort percentile 0.691; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: negative_marker_Gabrd
-        node_a_value: Gabrd — ABSENT (classical negative marker)
-        node_b_value: 'Gabrd: 0.65; cohort_pct 0.869'
-        alignment: DISCORDANT
-        notes: val=0.65; cohort percentile 0.869; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: negative_marker_Penk
-        node_a_value: Penk — ABSENT (classical negative marker)
-        node_b_value: 'Penk: 0.00; cohort_pct 0.000'
-        alignment: CONSISTENT
-        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: neuropeptide_Sst
-        node_a_value: Sst — neuropeptide (classical)
-        node_b_value: 'Sst: 7.80; cohort_pct 0.914; atlas category: NEUROPEPTIDE'
-        alignment: CONSISTENT
-        notes: val=7.80; cohort percentile 0.914; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats:
-      - caveat_type: AMBIGUOUS_MAPPING
-        description: 'DISCORDANT property comparison(s): negative_marker_Gabra4, negative_marker_Gabrd. Mapping has unresolved counter-evidence.'
-    discovery_score:
-      score: 9
-      rank_in_cohort: 5
-      cohort_size: 5
-      next_best_score: 10
-      rank: 0
-      contexts:
-        - id: cohort
-          kind: SURVIVAL_COHORT
-          rank: 0
-          n_members: 5
-          filters:
-            - region=MBA:262
-            - nt_type=GABAergic
-      expression_detail:
-        - gene: Spp1
-          val: 0.119941092711307
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.903
-        - gene: Ecel1
-          val: 5.58991977393859
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.703
-        - gene: Pvalb
-          val: 10.4200732126932
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.949
-        - gene: Gad1
-          val: 10.5655509716408
-          reliable: true
-          raw_tier: 2
-          applied_score: 2.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.971
-        - gene: Gad2
-          val: 10.9544489604758
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.926
-        - gene: Sst
-          val: 7.80063037679487
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.914
-        - gene: -Gabra4
-          val: 4.77164760915067
-          reliable: true
-          raw_tier: -1
-          applied_score: -1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.691
-        - gene: -Gabrd
-          val: 0.649054547312362
-          reliable: true
-          raw_tier: -1
-          applied_score: -1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.869
-        - gene: -Penk
-          val: 0.0
-          reliable: false
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.0
-      region_fraction: 0.874
-      region_fraction_100um: 0.946
-      region_evidence: SELF
   - id: edge_trn_gabaergic_neuron_to_CS20230722_SUPT_0435
     lit_type: trn_gabaergic_neuron
     taxonomy_type: CS20230722_SUPT_0435
@@ -1677,16 +1509,6 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=5390 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=5205 [painted]; lateral forebrain bundle system [MBA:983] count_100um=3419 [painted]
         alignment: CONSISTENT
         notes: 'region_fraction_100um: 0.948; strict region_fraction: 0.854; region_evidence: SELF'
-      - property: marker_Spp1
-        node_a_value: Spp1 — defining marker
-        node_b_value: 'Spp1: 1.96; cohort_pct 0.974; child-coverage 0.800'
-        alignment: CONSISTENT
-        notes: val=1.96; cohort percentile 0.974; child-cluster coverage 0.800; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Ecel1
-        node_a_value: Ecel1 — defining marker
-        node_b_value: 'Ecel1: 4.42; cohort_pct 0.740; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=4.42; cohort percentile 0.740; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
       - property: marker_Pvalb
         node_a_value: Pvalb — defining marker
         node_b_value: 'Pvalb: 10.95; cohort_pct 0.987; child-coverage 1.000'
@@ -1731,10 +1553,10 @@ edges:
       - caveat_type: AMBIGUOUS_MAPPING
         description: 'DISCORDANT property comparison(s): negative_marker_Gabra4, negative_marker_Gabrd, negative_marker_Penk. Mapping has unresolved counter-evidence.'
     discovery_score:
-      score: 10
+      score: 8
       rank_in_cohort: 1
       cohort_size: 5
-      next_best_score: 9
+      next_best_score: 8
       rank: 1
       contexts:
         - id: cohort
@@ -1745,26 +1567,6 @@ edges:
             - region=MBA:262
             - nt_type=GABAergic
       expression_detail:
-        - gene: Spp1
-          val: 1.959698287409515
-          reliable: true
-          raw_tier: 2
-          applied_score: 1.789
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.974
-          coverage: 0.8
-        - gene: Ecel1
-          val: 4.418088547434306
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.74
-          coverage: 1.0
         - gene: Pvalb
           val: 10.950375008878241
           reliable: true
@@ -1900,16 +1702,6 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=1439 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=1427 [painted]; lateral forebrain bundle system [MBA:983] count_100um=454 [painted]
         alignment: CONSISTENT
         notes: 'region_fraction_100um: 0.947; strict region_fraction: 0.877; region_evidence: SELF'
-      - property: marker_Spp1
-        node_a_value: Spp1 — defining marker
-        node_b_value: 'Spp1: 0.11; cohort_pct 0.896; child-coverage 0.750'
-        alignment: CONSISTENT
-        notes: val=0.11; cohort percentile 0.896; child-cluster coverage 0.750; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Ecel1
-        node_a_value: Ecel1 — defining marker
-        node_b_value: 'Ecel1: 5.92; cohort_pct 0.818; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=5.92; cohort percentile 0.818; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
       - property: marker_Pvalb
         node_a_value: Pvalb — defining marker
         node_b_value: 'Pvalb: 10.28; cohort_pct 0.974; child-coverage 1.000'
@@ -1954,10 +1746,10 @@ edges:
       - caveat_type: AMBIGUOUS_MAPPING
         description: 'DISCORDANT property comparison(s): negative_marker_Gabra4, negative_marker_Gabrd. Mapping has unresolved counter-evidence.'
     discovery_score:
-      score: 9
+      score: 8
       rank_in_cohort: 2
       cohort_size: 5
-      next_best_score: 9
+      next_best_score: 8
       rank: 1
       contexts:
         - id: cohort
@@ -1968,26 +1760,6 @@ edges:
             - region=MBA:262
             - nt_type=GABAergic
       expression_detail:
-        - gene: Spp1
-          val: 0.10588137291438925
-          reliable: true
-          raw_tier: 1
-          applied_score: 0.866
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.896
-          coverage: 0.75
-        - gene: Ecel1
-          val: 5.922165815088002
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.818
-          coverage: 1.0
         - gene: Pvalb
           val: 10.276251674088583
           reliable: true
@@ -2058,222 +1830,6 @@ edges:
       region_fraction: 0.877
       region_fraction_100um: 0.947
       region_evidence: SELF
-  - id: edge_trn_gabaergic_neuron_to_CS20230722_SUPT_0434
-    lit_type: trn_gabaergic_neuron
-    taxonomy_type: CS20230722_SUPT_0434
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
-    evidence:
-      - evidence_type: ATLAS_METADATA
-        supports: PARTIAL
-        explanation: Atlas node 0434 RT-ZI Gnb3 Gaba_4; region_fraction_100um=0.546; strict region_fraction=0.240.
-      - evidence_type: ANNOTATION_TRANSFER
-        supports: PARTIAL
-        source_dataset_accession: GEO:GSE145273
-        source_cluster_label: TRN Pvalb+
-        target_atlas: WMBv1
-        method: MapMyCells (via at_metrics.compute_edge_metrics), log2CPM query normalization
-        explanation: 'AT transfer of TRN Pvalb+ to CS20230722_SUPT_0434 — best F1 1.000 at class level; per-level metrics populated programmatically from at_results.yaml. CAVEAT: the query was mapped as pre-normalised log2(CPM+1), not raw counts — typically a full-length (Smart-seq/TPM) dataset published without counts. TPM is gene-length normalised while the reference taxonomy is not, which biases the marker-wise correlation MapMyCells optimises, and the integer-count input check does not apply to such a run. Weigh these F1 values as indicative rather than on a par with a counts-based run.'
-        query_normalization: log2CPM
-        correspondence: PARTIAL
-        run_ref: at_run_20261117_li2020_trn_pvalb_mmc_wmbv1
-        metrics_by_level:
-          - taxonomy_level: CLASS
-            taxonomy_rank: 3
-            best_target_name: 12 HY GABA
-            best_target_accession: CS20230722_CLAS_12
-            coverage: 1.0
-            purity: 1.0
-            f1_score: 1.0
-            n_cells_mapped: 648
-            median_bootstrap: 1.0
-          - taxonomy_level: SUBCLASS
-            taxonomy_rank: 2
-            best_target_name: 093 RT-ZI Gnb3 Gaba
-            best_target_accession: CS20230722_SUBC_093
-            coverage: 0.9955223880597015
-            purity: 1.0
-            f1_score: 0.9977561705310396
-            n_cells_mapped: 667
-            median_bootstrap: 1.0
-          - taxonomy_level: SUPERTYPE
-            taxonomy_rank: 1
-            best_target_name: 0434 RT-ZI Gnb3 Gaba_4
-            best_target_accession: CS20230722_SUPT_0434
-            coverage: 0.00966183574879227
-            purity: 1.0
-            f1_score: 0.019138755980861243
-            n_cells_mapped: 6
-            median_bootstrap: 0.995
-        best_mapping_rank: 3
-    property_comparisons:
-      - property: nt_type
-        node_a_value: "GABAergic"
-        node_b_value: not asserted
-        alignment: NOT_ASSESSED
-        notes: NT data missing on one side.
-      - property: location
-        node_a_value: thalamic reticular nucleus [UBERON:0001903]
-        node_b_value: Thalamus [MBA:549] count_100um=265 [painted]; Pallidum [MBA:803] count_100um=255 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=254 [painted]
-        alignment: CONSISTENT
-        notes: 'region_fraction_100um: 0.546; strict region_fraction: 0.240; region_evidence: SELF'
-      - property: marker_Spp1
-        node_a_value: Spp1 — defining marker
-        node_b_value: 'Spp1: 0.01; cohort_pct 0.506'
-        alignment: DISCORDANT
-        notes: val=0.01; below MIN_DETECTABLE (0.1); cohort percentile 0.506; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Ecel1
-        node_a_value: Ecel1 — defining marker
-        node_b_value: 'Ecel1: 7.46; cohort_pct 0.987; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=7.46; cohort percentile 0.987; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Pvalb
-        node_a_value: Pvalb — defining marker
-        node_b_value: 'Pvalb: 4.04; cohort_pct 0.935; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=4.04; cohort percentile 0.935; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Gad1
-        node_a_value: Gad1 — defining marker
-        node_b_value: 'Gad1: 9.11; cohort_pct 0.753; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=9.11; cohort percentile 0.753; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Gad2
-        node_a_value: Gad2 — defining marker
-        node_b_value: 'Gad2: 10.49; cohort_pct 0.766; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=10.49; cohort percentile 0.766; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Sst
-        node_a_value: Sst — defining marker
-        node_b_value: 'Sst: 6.75; cohort_pct 0.909; child-coverage 1.000; atlas category: DEFINING'
-        alignment: CONSISTENT
-        notes: val=6.75; cohort percentile 0.909; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: negative_marker_Gabra4
-        node_a_value: Gabra4 — ABSENT (classical negative marker)
-        node_b_value: 'Gabra4: 4.10; cohort_pct 0.494'
-        alignment: DISCORDANT
-        notes: val=4.10; cohort percentile 0.494; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: negative_marker_Gabrd
-        node_a_value: Gabrd — ABSENT (classical negative marker)
-        node_b_value: 'Gabrd: 0.07; cohort_pct 0.182'
-        alignment: CONSISTENT
-        notes: val=0.07; below MIN_DETECTABLE (0.1); cohort percentile 0.182; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: negative_marker_Penk
-        node_a_value: Penk — ABSENT (classical negative marker)
-        node_b_value: 'Penk: 0.30; cohort_pct 0.260'
-        alignment: DISCORDANT
-        notes: val=0.30; cohort percentile 0.260; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: neuropeptide_Sst
-        node_a_value: Sst — neuropeptide (classical)
-        node_b_value: 'Sst: 6.75; cohort_pct 0.909; child-coverage 1.000; atlas category: DEFINING'
-        alignment: CONSISTENT
-        notes: val=6.75; cohort percentile 0.909; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats:
-      - caveat_type: AMBIGUOUS_MAPPING
-        description: 'DISCORDANT property comparison(s): marker_Spp1, negative_marker_Gabra4, negative_marker_Penk. Mapping has unresolved counter-evidence.'
-    discovery_score:
-      score: 7
-      rank_in_cohort: 3
-      cohort_size: 5
-      next_best_score: 9
-      rank: 1
-      contexts:
-        - id: cohort
-          kind: SURVIVAL_COHORT
-          rank: 1
-          n_members: 5
-          filters:
-            - region=MBA:262
-            - nt_type=GABAergic
-      expression_detail:
-        - gene: Spp1
-          val: 0.01232153690632646
-          reliable: false
-          raw_tier: -1
-          applied_score: -1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.506
-        - gene: Ecel1
-          val: 7.455400142374193
-          reliable: true
-          raw_tier: 2
-          applied_score: 2.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.987
-          coverage: 1.0
-        - gene: Pvalb
-          val: 4.035000877295658
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.935
-          coverage: 1.0
-        - gene: Gad1
-          val: 9.110438391366428
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.753
-          coverage: 1.0
-        - gene: Gad2
-          val: 10.49007732232062
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.766
-          coverage: 1.0
-        - gene: Sst
-          val: 6.754008286961789
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.909
-          coverage: 1.0
-        - gene: -Gabra4
-          val: 4.09574391139867
-          reliable: true
-          raw_tier: -1
-          applied_score: -1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.494
-        - gene: -Gabrd
-          val: 0.06767295351968146
-          reliable: false
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.182
-        - gene: -Penk
-          val: 0.3032607738354924
-          reliable: true
-          raw_tier: -1
-          applied_score: -1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.26
-      region_fraction: 0.24
-      region_fraction_100um: 0.546
-      region_evidence: SELF
   - id: edge_trn_gabaergic_neuron_to_CS20230722_SUPT_0432
     lit_type: trn_gabaergic_neuron
     taxonomy_type: CS20230722_SUPT_0432
@@ -2333,16 +1889,6 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=635 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=564 [painted]; Ventral medial nucleus of the thalamus [MBA:685] count_100um=337 [painted]
         alignment: CONSISTENT
         notes: 'region_fraction_100um: 0.819; strict region_fraction: 0.655; region_evidence: SELF'
-      - property: marker_Spp1
-        node_a_value: Spp1 — defining marker
-        node_b_value: 'Spp1: 0.01; cohort_pct 0.390'
-        alignment: DISCORDANT
-        notes: val=0.01; below MIN_DETECTABLE (0.1); cohort percentile 0.390; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Ecel1
-        node_a_value: Ecel1 — defining marker
-        node_b_value: 'Ecel1: 6.49; cohort_pct 0.870; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=6.49; cohort percentile 0.870; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
       - property: marker_Pvalb
         node_a_value: Pvalb — defining marker
         node_b_value: 'Pvalb: 9.31; cohort_pct 0.961; child-coverage 1.000; atlas category: DEFINING'
@@ -2385,12 +1931,12 @@ edges:
         notes: val=6.93; cohort percentile 0.922; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: AMBIGUOUS_MAPPING
-        description: 'DISCORDANT property comparison(s): marker_Spp1, negative_marker_Gabra4, negative_marker_Gabrd. Mapping has unresolved counter-evidence.'
+        description: 'DISCORDANT property comparison(s): negative_marker_Gabra4, negative_marker_Gabrd. Mapping has unresolved counter-evidence.'
     discovery_score:
       score: 7
-      rank_in_cohort: 4
+      rank_in_cohort: 3
       cohort_size: 5
-      next_best_score: 9
+      next_best_score: 8
       rank: 1
       contexts:
         - id: cohort
@@ -2401,25 +1947,6 @@ edges:
             - region=MBA:262
             - nt_type=GABAergic
       expression_detail:
-        - gene: Spp1
-          val: 0.00745268177172362
-          reliable: false
-          raw_tier: -1
-          applied_score: -1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.39
-        - gene: Ecel1
-          val: 6.492075347652198
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.87
-          coverage: 1.0
         - gene: Pvalb
           val: 9.31028189823214
           reliable: true
@@ -2531,16 +2058,6 @@ edges:
         node_b_value: Hypothalamus [MBA:1097] count_100um=573 [painted]; Paraventricular hypothalamic nucleus, descending division [MBA:63] count_100um=183 [painted]; Anterior hypothalamic nucleus [MBA:88] count_100um=165 [painted]
         alignment: DISCORDANT
         notes: 'region_fraction_100um: 0.046; strict region_fraction: 0.012; region_evidence: SELF'
-      - property: marker_Spp1
-        node_a_value: Spp1 — defining marker
-        node_b_value: 'Spp1: 0.01; cohort_pct 0.584'
-        alignment: DISCORDANT
-        notes: val=0.01; below MIN_DETECTABLE (0.1); cohort percentile 0.584; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Ecel1
-        node_a_value: Ecel1 — defining marker
-        node_b_value: 'Ecel1: 6.82; cohort_pct 0.883; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=6.82; cohort percentile 0.883; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
       - property: marker_Pvalb
         node_a_value: Pvalb — defining marker
         node_b_value: 'Pvalb: 0.18; cohort_pct 0.494; child-coverage 0.429'
@@ -2583,12 +2100,12 @@ edges:
         notes: val=2.64; cohort percentile 0.714; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: AMBIGUOUS_MAPPING
-        description: 'DISCORDANT property comparison(s): location, marker_Spp1, negative_marker_Gabra4. Mapping has unresolved counter-evidence.'
+        description: 'DISCORDANT property comparison(s): location, negative_marker_Gabra4. Mapping has unresolved counter-evidence.'
     discovery_score:
       score: 6
-      rank_in_cohort: 5
+      rank_in_cohort: 4
       cohort_size: 5
-      next_best_score: 9
+      next_best_score: 8
       rank: 1
       contexts:
         - id: cohort
@@ -2599,25 +2116,6 @@ edges:
             - region=MBA:262
             - nt_type=GABAergic
       expression_detail:
-        - gene: Spp1
-          val: 0.014467694230734572
-          reliable: false
-          raw_tier: -1
-          applied_score: -1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.584
-        - gene: Ecel1
-          val: 6.821193020179365
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.883
-          coverage: 1.0
         - gene: Pvalb
           val: 0.17990665946057152
           reliable: true
@@ -2687,4 +2185,191 @@ edges:
               pct: 0.039
       region_fraction: 0.012
       region_fraction_100um: 0.046
+      region_evidence: SELF
+  - id: edge_trn_gabaergic_neuron_to_CS20230722_SUPT_0434
+    lit_type: trn_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0434
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0434 RT-ZI Gnb3 Gaba_4; region_fraction_100um=0.546; strict region_fraction=0.240.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE145273
+        source_cluster_label: TRN Pvalb+
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics), log2CPM query normalization
+        explanation: 'AT transfer of TRN Pvalb+ to CS20230722_SUPT_0434 — best F1 1.000 at class level; per-level metrics populated programmatically from at_results.yaml. CAVEAT: the query was mapped as pre-normalised log2(CPM+1), not raw counts — typically a full-length (Smart-seq/TPM) dataset published without counts. TPM is gene-length normalised while the reference taxonomy is not, which biases the marker-wise correlation MapMyCells optimises, and the integer-count input check does not apply to such a run. Weigh these F1 values as indicative rather than on a par with a counts-based run.'
+        query_normalization: log2CPM
+        correspondence: PARTIAL
+        run_ref: at_run_20261117_li2020_trn_pvalb_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 12 HY GABA
+            best_target_accession: CS20230722_CLAS_12
+            coverage: 1.0
+            purity: 1.0
+            f1_score: 1.0
+            n_cells_mapped: 648
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 093 RT-ZI Gnb3 Gaba
+            best_target_accession: CS20230722_SUBC_093
+            coverage: 0.9955223880597015
+            purity: 1.0
+            f1_score: 0.9977561705310396
+            n_cells_mapped: 667
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0434 RT-ZI Gnb3 Gaba_4
+            best_target_accession: CS20230722_SUPT_0434
+            coverage: 0.00966183574879227
+            purity: 1.0
+            f1_score: 0.019138755980861243
+            n_cells_mapped: 6
+            median_bootstrap: 0.995
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: thalamic reticular nucleus [UBERON:0001903]
+        node_b_value: Thalamus [MBA:549] count_100um=265 [painted]; Pallidum [MBA:803] count_100um=255 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=254 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.546; strict region_fraction: 0.240; region_evidence: SELF'
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 4.04; cohort_pct 0.935; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=4.04; cohort percentile 0.935; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gad1
+        node_a_value: Gad1 — defining marker
+        node_b_value: 'Gad1: 9.11; cohort_pct 0.753; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.11; cohort percentile 0.753; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gad2
+        node_a_value: Gad2 — defining marker
+        node_b_value: 'Gad2: 10.49; cohort_pct 0.766; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=10.49; cohort percentile 0.766; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 6.75; cohort_pct 0.909; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=6.75; cohort percentile 0.909; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Gabra4
+        node_a_value: Gabra4 — ABSENT (classical negative marker)
+        node_b_value: 'Gabra4: 4.10; cohort_pct 0.494'
+        alignment: DISCORDANT
+        notes: val=4.10; cohort percentile 0.494; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Gabrd
+        node_a_value: Gabrd — ABSENT (classical negative marker)
+        node_b_value: 'Gabrd: 0.07; cohort_pct 0.182'
+        alignment: CONSISTENT
+        notes: val=0.07; below MIN_DETECTABLE (0.1); cohort percentile 0.182; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Penk
+        node_a_value: Penk — ABSENT (classical negative marker)
+        node_b_value: 'Penk: 0.30; cohort_pct 0.260'
+        alignment: DISCORDANT
+        notes: val=0.30; cohort percentile 0.260; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_Sst
+        node_a_value: Sst — neuropeptide (classical)
+        node_b_value: 'Sst: 6.75; cohort_pct 0.909; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=6.75; cohort percentile 0.909; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Gabra4, negative_marker_Penk. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 6
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:262
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Pvalb
+          val: 4.035000877295658
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.935
+          coverage: 1.0
+        - gene: Gad1
+          val: 9.110438391366428
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.753
+          coverage: 1.0
+        - gene: Gad2
+          val: 10.49007732232062
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.766
+          coverage: 1.0
+        - gene: Sst
+          val: 6.754008286961789
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.909
+          coverage: 1.0
+        - gene: -Gabra4
+          val: 4.09574391139867
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.494
+        - gene: -Gabrd
+          val: 0.06767295351968146
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.182
+        - gene: -Penk
+          val: 0.3032607738354924
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.26
+      region_fraction: 0.24
+      region_fraction_100um: 0.546
       region_evidence: SELF
