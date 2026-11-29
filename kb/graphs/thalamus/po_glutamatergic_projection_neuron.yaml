@@ -1,0 +1,89 @@
+# Posterior thalamic nucleus (PO/POm) glutamatergic projection neuron — thalamus
+# Source: ASTA deep research report — inputs/deepsearch/PO_excitatory.pdf
+# Ingestion date: 2026-11-29
+# Status: DRAFT — node metadata from ASTA report, pending primary verification
+# Property assertions reference quotes in references/thalamus/
+# Proposed by: asta-report-ingest
+
+name: "Posterior Thalamic Nucleus (PO/POm) Glutamatergic Projection Neuron"
+description: >
+  Evidence graph component for the glutamatergic projection neuron of the
+  posterior thalamic nucleus/complex (PO; POm, its posterior medial part, in
+  rodent whisker work), proposed from the ASTA deep research report
+  PO_excitatory.pdf.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+  id: NCBITaxon:10090
+  label: "Mus musculus"
+  name_in_source: "mouse"
+creation_date: "2026-11-29"
+nodes:
+  - id: po_glutamatergic_projection_neuron
+    name: "Posterior thalamic nucleus (PO/POm) glutamatergic projection neuron"
+    definition_basis: CLASSICAL_ANATOMICAL
+    species:
+      id: NCBITaxon:10090
+      label: "Mus musculus"
+      name_in_source: "mouse"
+    synonyms:
+      - term: "POm neuron"
+        synonym_type: ABBREVIATION
+        sources:
+          - ref: "PMID:27230219"
+            method: "used throughout for recorded posterior medial thalamus neurons"
+            scope: "mouse POm, in vivo"
+            quote_key: "9088545_eb012547"
+          - ref: "PMID:15470158"
+            method: "used in abstract for recorded POm neurons"
+            scope: "rat POm, in vivo"
+            quote_key: "10485940_f4cb237c"
+      - term: "Po cell"
+        synonym_type: ABBREVIATION
+        sources:
+          - ref: "PMID:32054677"
+            method: "used for Po thalamocortical neurons labelled by single-axon transfection"
+            scope: "mouse Po"
+            quote_key: "211114196_382b7b16"
+      - term: "PO neuron"
+        synonym_type: ABBREVIATION
+        sources:
+          - ref: "PMID:41247667"
+            method: "used in introduction for posterior thalamic nucleus neurons"
+            scope: "rodent PO (review of pain literature)"
+            quote_key: "283078841_337ea777"
+      - term: "posterior group cell"
+        synonym_type: HISTORICAL
+        sources:
+          - ref: "PMID:16107636"
+            method: "used in abstract for relay cells of the posterior thalamic nuclear group"
+            scope: "rat posterior group, intracellular recordings and EM"
+            quote_key: "21000840_6b1d1849"
+    subtype_of:
+      - parent: thalamic_glutamatergic_projection_neuron
+        kind: DEFINITIONAL
+        confidence: MODERATE
+        sources:
+          - ref: "PMID:36096667"
+            method: "neuropil marker immunolabelling + axon tracing of all Po inputs"
+            scope: "adult mouse Po — inputs terminate on the thalamic projection cells"
+            quote_key: "252210427_3c5d9923"
+          - ref: "PMID:41247667"
+            method: "review (introduction)"
+            scope: "rodent PO — glutamatergic projections from PO to S1"
+            quote_key: "283078841_337ea777"
+        notes: >
+          The parent's scope (glutamatergic projection neurons of thalamus
+          proper) narrowed to the posterior thalamic nucleus/complex. Casas-
+          Torremocha et al. (2022) call Po cells thalamic projection cells; Jin
+          et al. (2025) describe glutamatergic PO-to-S1 projections. Neither
+          states the whole glutamatergic identity of PO projection neurons as
+          a primary finding, hence MODERATE rather than HIGH. Shi et al. (2017;
+          PMID:28250409, quote 3213892_24d83860) give the general rodent rule
+          that most thalamic nuclei contain exclusively excitatory neurons.
+          PO and POm are treated as one population here, as in the report:
+          POm is the posterior medial part named in rodent whisker work.
+edges: []

@@ -1,0 +1,57 @@
+# Rostral POm trigeminal-recipient projection neuron — thalamus
+# Source: ASTA deep research report — inputs/deepsearch/PO_excitatory.pdf
+# Ingestion date: 2026-11-29
+# Status: DRAFT — node metadata from ASTA report, pending primary verification
+# Property assertions reference quotes in references/thalamus/
+# Proposed by: asta-report-ingest
+
+name: "Rostral POm Trigeminal-recipient Projection Neuron"
+description: >
+  Evidence graph component for the projection neuron of the rostral posterior
+  medial thalamic nucleus (POm) that receives spinal trigeminal (brainstem)
+  input and innervates layer 4 of secondary somatosensory cortex, proposed
+  from the ASTA deep research report PO_excitatory.pdf.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+  id: NCBITaxon:10090
+  label: "Mus musculus"
+  name_in_source: "mouse"
+creation_date: "2026-11-29"
+nodes:
+  - id: rostral_pom_trigeminal_recipient_neuron
+    name: "Rostral POm trigeminal-recipient projection neuron"
+    definition_basis: CLASSICAL_ANATOMICAL
+    species:
+      id: NCBITaxon:10090
+      label: "Mus musculus"
+      name_in_source: "mouse"
+    subtype_of:
+      - parent: po_glutamatergic_projection_neuron
+        kind: DEFINITIONAL
+        confidence: MODERATE
+        sources:
+          - ref: "PMID:32620835"
+            method: "anterograde/retrograde tracing + in vivo recording (summary statement)"
+            scope: "mouse POm — rostral part innervated by spinal trigeminal nucleus, projecting to S2 layer 4"
+            quote_key: "220314164_f4436905"
+          - ref: "PMID:32620835"
+            method: "introduction (review of prior evidence)"
+            scope: "mouse/rat POm — two populations along the rostro-caudal axis"
+            quote_key: "220314164_e8483c58"
+        notes: >
+          Defined as the parent narrowed by subregion (rostral POm) and by
+          its input/output: spinal trigeminal input and projection to S2 layer
+          4. One study states the rostral/caudal split explicitly (Boustani et
+          al., 2020), hence MODERATE. Groh et al. (2013; PMID:23825316, quote
+          12787804_4485f4b9) give the anatomical basis — vGluT2+ brainstem
+          terminals dense in rostral POm (roughly one quarter to one third of
+          the nucleus) and sparse caudally — but describe terminal fields, not
+          neuron populations. Sibling of caudal_pom_projection_neuron; whether
+          the two are disjoint and together cover POm is not stated. Overlap
+          with the projection-defined siblings po_s1_projecting_neuron and
+          po_m1_projecting_neuron is not resolved by the sources.
+edges: []

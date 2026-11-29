@@ -1,0 +1,54 @@
+# Caudal POm projection neuron — thalamus
+# Source: ASTA deep research report — inputs/deepsearch/PO_excitatory.pdf
+# Ingestion date: 2026-11-29
+# Status: DRAFT — node metadata from ASTA report, pending primary verification
+# Property assertions reference quotes in references/thalamus/
+# Proposed by: asta-report-ingest
+
+name: "Caudal POm Projection Neuron"
+description: >
+  Evidence graph component for the projection neuron of the caudal posterior
+  medial thalamic nucleus (POm), which apparently lacks brainstem input and
+  innervates cortical layers 1 and 5A, proposed from the ASTA deep research
+  report PO_excitatory.pdf.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+  id: NCBITaxon:10090
+  label: "Mus musculus"
+  name_in_source: "mouse"
+creation_date: "2026-11-29"
+nodes:
+  - id: caudal_pom_projection_neuron
+    name: "Caudal POm projection neuron"
+    definition_basis: CLASSICAL_ANATOMICAL
+    species:
+      id: NCBITaxon:10090
+      label: "Mus musculus"
+      name_in_source: "mouse"
+    subtype_of:
+      - parent: po_glutamatergic_projection_neuron
+        kind: DEFINITIONAL
+        confidence: MODERATE
+        sources:
+          - ref: "PMID:32620835"
+            method: "anterograde/retrograde tracing + in vivo recording (summary statement)"
+            scope: "mouse POm — caudal part, apparently without brainstem input, innervating layers 1 and 5A"
+            quote_key: "220314164_f4436905"
+          - ref: "PMID:32620835"
+            method: "introduction (review of prior evidence)"
+            scope: "mouse/rat POm — two populations along the rostro-caudal axis"
+            quote_key: "220314164_e8483c58"
+        notes: >
+          Defined as the parent narrowed by subregion (caudal POm) and by
+          laminar target (cortical layers 1 and 5A). One study states the split
+          explicitly (Boustani et al., 2020), hence MODERATE. The absence of
+          brainstem input is qualified in the source ("apparently"); Groh et
+          al. (2013; quote 12787804_4485f4b9) report few or no subcortical
+          terminals over most of POm outside the rostral zone. Sibling of
+          rostral_pom_trigeminal_recipient_neuron; disjointness and coverage
+          are not stated.
+edges: []

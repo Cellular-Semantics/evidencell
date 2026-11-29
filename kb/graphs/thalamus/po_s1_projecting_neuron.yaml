@@ -1,0 +1,66 @@
+# S1-projecting PO thalamocortical neuron — thalamus
+# Source: ASTA deep research report — inputs/deepsearch/PO_excitatory.pdf
+# Ingestion date: 2026-11-29
+# Status: DRAFT — node metadata from ASTA report, pending primary verification
+# Property assertions reference quotes in references/thalamus/
+# Proposed by: asta-report-ingest
+
+name: "S1-projecting PO Thalamocortical Neuron"
+description: >
+  Evidence graph component for the posterior thalamic nucleus (PO/POm)
+  thalamocortical neuron that projects to primary somatosensory cortex (S1),
+  proposed from the ASTA deep research report PO_excitatory.pdf.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+  id: NCBITaxon:10090
+  label: "Mus musculus"
+  name_in_source: "mouse"
+creation_date: "2026-11-29"
+nodes:
+  - id: po_s1_projecting_neuron
+    name: "S1-projecting PO thalamocortical neuron"
+    definition_basis: CLASSICAL_ANATOMICAL
+    species:
+      id: NCBITaxon:10090
+      label: "Mus musculus"
+      name_in_source: "mouse"
+    synonyms:
+      - term: "S1-projecting thalamocortical (TC) neuron"
+        synonym_type: INFORMAL
+        sources:
+          - ref: "PMID:32075900"
+            method: "primary label for retrogradely identified TC neurons in a PO subregion"
+            scope: "mouse PO, forelimb S1 circuit"
+            quote_key: "211213755_0fc5f612"
+      - term: "S1 projector"
+        synonym_type: INFORMAL
+        sources:
+          - ref: "https://doi.org/10.64898/2026.06.25.734453"
+            method: "used in results for retrogradely labelled S1-projecting thalamic cells"
+            scope: "mouse POm/Eth (analysed together)"
+            quote_key: "289677140_2fa5c570"
+    subtype_of:
+      - parent: po_glutamatergic_projection_neuron
+        kind: DEFINITIONAL
+        confidence: MODERATE
+        sources:
+          - ref: "PMID:32075900"
+            method: "retrograde labelling + optogenetic circuit mapping"
+            scope: "mouse PO — S1-projecting TC neurons in PO subregions, in recurrent loops with S1 CT and PT neurons"
+            quote_key: "211213755_0fc5f612"
+        notes: >
+          Defined as the parent narrowed by projection target (S1). Guo et al.
+          (2020) place S1-projecting TC neurons in subregions of PO (forelimb
+          S1). Huth et al. (2026 preprint; quotes 289677140_1014895e,
+          289677140_2fa5c570) find S1 projectors enriched in POm/Eth but count
+          POm and Eth together, so they do not show containment in PO and are
+          not cited here. Overlaps po_m1_projecting_neuron: dual S1/M1
+          projectors are a minority (18.6 +/- 6.6% of S1-labelled POm/Eth
+          cells; quote 289677140_36cac3c8), and single Po axons branch to both
+          S1 and motor cortex (PMID:32054677, quote 211114196_382b7b16).
+          Overlap with the rostral/caudal POm subtypes is not resolved.
+edges: []
