@@ -195,4 +195,1020 @@ nodes:
 
       SPECIES: mouse: the cited primary evidence is mouse. Set from the MeSH organisms of the cited
       primary papers (#216); to be confirmed from primary literature.
-edges: []
+  - id: CS20230722_CLUS_1604
+    name: 1604 RT-ZI Gnb3 Gaba_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1604
+  - id: CS20230722_CLUS_5316
+    name: 5316 DC NN_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_5316
+  - id: CS20230722_CLUS_1601
+    name: 1601 RT-ZI Gnb3 Gaba_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1601
+  - id: CS20230722_CLUS_1602
+    name: 1602 RT-ZI Gnb3 Gaba_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1602
+  - id: CS20230722_CLUS_5212
+    name: 5212 Astro-NT NN_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_5212
+  - id: CS20230722_SUPT_0435
+    name: 0435 RT-ZI Gnb3 Gaba_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0435
+  - id: CS20230722_SUPT_1169
+    name: 1169 Astroependymal NN_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_1169
+  - id: CS20230722_SUPT_0433
+    name: 0433 RT-ZI Gnb3 Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0433
+  - id: CS20230722_SUPT_1197
+    name: 1197 DC NN_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_1197
+  - id: CS20230722_SUPT_1190
+    name: 1190 VLMC NN_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_1190
+edges:
+  - id: edge_trn_spp1_core_neuron_to_CS20230722_CLUS_1604
+    lit_type: trn_spp1_core_neuron
+    taxonomy_type: CS20230722_CLUS_1604
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1604 RT-ZI Gnb3 Gaba_5; region_fraction_100um=0.976; strict region_fraction=0.904.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: SUPPORT
+        source_dataset_accession: GEO:GSE145273
+        source_cluster_label: Spp1+
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics), log2CPM query normalization
+        explanation: 'AT transfer of Spp1+ to CS20230722_CLUS_1604 — best F1 0.859 at cluster level; per-level metrics populated programmatically from at_results.yaml. CAVEAT: the query was mapped as pre-normalised log2(CPM+1), not raw counts — typically a full-length (Smart-seq/TPM) dataset published without counts. TPM is gene-length normalised while the reference taxonomy is not, which biases the marker-wise correlation MapMyCells optimises, and the integer-count input check does not apply to such a run. Weigh these F1 values as indicative rather than on a par with a counts-based run.'
+        query_normalization: log2CPM
+        correspondence: EXACT
+        run_ref: at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 12 HY GABA
+            best_target_accession: CS20230722_CLAS_12
+            coverage: 1.0
+            purity: 0.4027777777777778
+            f1_score: 0.5742574257425743
+            n_cells_mapped: 261
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 093 RT-ZI Gnb3 Gaba
+            best_target_accession: CS20230722_SUBC_093
+            coverage: 1.0
+            purity: 0.39580209895052476
+            f1_score: 0.5671321160042965
+            n_cells_mapped: 264
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0435 RT-ZI Gnb3 Gaba_5
+            best_target_accession: CS20230722_SUPT_0435
+            coverage: 0.9961685823754789
+            purity: 0.5029013539651838
+            f1_score: 0.6683804627249357
+            n_cells_mapped: 260
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 1604 RT-ZI Gnb3 Gaba_5
+            best_target_accession: CS20230722_CLUS_1604
+            coverage: 0.9836065573770492
+            purity: 0.7619047619047619
+            f1_score: 0.8586762075134168
+            n_cells_mapped: 240
+            median_bootstrap: 1.0
+        best_mapping_rank: 0
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: thalamic reticular nucleus [UBERON:0001903]
+        node_b_value: Thalamus [MBA:549] count_100um=3586 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=3517 [painted]; lateral forebrain bundle system [MBA:983] count_100um=2533 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.976; strict region_fraction: 0.904; region_evidence: SELF'
+      - property: marker_Spp1
+        node_a_value: Spp1 — defining marker
+        node_b_value: 'Spp1: 7.60; cohort_pct 0.994; atlas category: DEFINING_SCOPED'
+        alignment: CONSISTENT
+        notes: val=7.60; cohort percentile 0.994; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Ecel1
+        node_a_value: Ecel1 — ABSENT (classical negative marker)
+        node_b_value: 'Ecel1: 0.88; cohort_pct 0.400'
+        alignment: DISCORDANT
+        notes: val=0.88; cohort percentile 0.400; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Ecel1. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 7
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 4
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:262
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Spp1
+          val: 7.60359404955467
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.994
+        - gene: -Ecel1
+          val: 0.884114799118346
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.4
+      region_fraction: 0.904
+      region_fraction_100um: 0.976
+      region_evidence: SELF
+      at_signal:
+        f1: 0.8586762075134168
+        n_cells: 240
+        target_level: cluster
+        target_name: 1604 RT-ZI Gnb3 Gaba_5
+        score: 3
+  - id: edge_trn_spp1_core_neuron_to_CS20230722_CLUS_5316
+    lit_type: trn_spp1_core_neuron
+    taxonomy_type: CS20230722_CLUS_5316
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 5316 DC NN_1; region_fraction_100um=0.018; strict region_fraction=0.022.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: NO_EVIDENCE
+        source_dataset_accession: GEO:GSE145273
+        source_cluster_label: Spp1+
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics), log2CPM query normalization
+        explanation: "Declared AT source 'Spp1+' does not transfer to CS20230722_CLUS_5316 — no metrics rows in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1 reach this target's lineage. CAVEAT: the query was mapped as pre-normalised log2(CPM+1), not raw counts — typically a full-length (Smart-seq/TPM) dataset published without counts. TPM is gene-length normalised while the reference taxonomy is not, which biases the marker-wise correlation MapMyCells optimises, and the integer-count input check does not apply to such a run. Weigh these F1 values as indicative rather than on a par with a counts-based run."
+        query_normalization: log2CPM
+        correspondence: EXACT
+        run_ref: at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: thalamic reticular nucleus [UBERON:0001903]
+        node_b_value: Olfactory areas [MBA:698] count_100um=12 [painted]; Midbrain [MBA:313] count_100um=9 [painted]; lateral ventricle [MBA:81] count_100um=9 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.018; strict region_fraction: 0.022; region_evidence: SELF'
+      - property: marker_Spp1
+        node_a_value: Spp1 — defining marker
+        node_b_value: 'Spp1: 1.09; cohort_pct 0.960'
+        alignment: CONSISTENT
+        notes: val=1.09; cohort percentile 0.960; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Ecel1
+        node_a_value: Ecel1 — ABSENT (classical negative marker)
+        node_b_value: 'Ecel1: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 4
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 4
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:262
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Spp1
+          val: 1.08847862768378
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.96
+        - gene: -Ecel1
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.022
+      region_fraction_100um: 0.018
+      region_evidence: SELF
+  - id: edge_trn_spp1_core_neuron_to_CS20230722_CLUS_1601
+    lit_type: trn_spp1_core_neuron
+    taxonomy_type: CS20230722_CLUS_1601
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1601 RT-ZI Gnb3 Gaba_5; region_fraction_100um=0.877; strict region_fraction=0.647.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE145273
+        source_cluster_label: Spp1+
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics), log2CPM query normalization
+        explanation: 'AT transfer of Spp1+ to CS20230722_CLUS_1601 — best F1 0.668 at supertype level; per-level metrics populated programmatically from at_results.yaml. CAVEAT: the query was mapped as pre-normalised log2(CPM+1), not raw counts — typically a full-length (Smart-seq/TPM) dataset published without counts. TPM is gene-length normalised while the reference taxonomy is not, which biases the marker-wise correlation MapMyCells optimises, and the integer-count input check does not apply to such a run. Weigh these F1 values as indicative rather than on a par with a counts-based run.'
+        query_normalization: log2CPM
+        correspondence: EXACT
+        run_ref: at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 12 HY GABA
+            best_target_accession: CS20230722_CLAS_12
+            coverage: 1.0
+            purity: 0.4027777777777778
+            f1_score: 0.5742574257425743
+            n_cells_mapped: 261
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 093 RT-ZI Gnb3 Gaba
+            best_target_accession: CS20230722_SUBC_093
+            coverage: 1.0
+            purity: 0.39580209895052476
+            f1_score: 0.5671321160042965
+            n_cells_mapped: 264
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0435 RT-ZI Gnb3 Gaba_5
+            best_target_accession: CS20230722_SUPT_0435
+            coverage: 0.9961685823754789
+            purity: 0.5029013539651838
+            f1_score: 0.6683804627249357
+            n_cells_mapped: 260
+            median_bootstrap: 1.0
+        best_mapping_rank: 1
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: thalamic reticular nucleus [UBERON:0001903]
+        node_b_value: Thalamus [MBA:549] count_100um=829 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=765 [painted]; lateral forebrain bundle system [MBA:983] count_100um=670 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.877; strict region_fraction: 0.647; region_evidence: SELF'
+      - property: marker_Spp1
+        node_a_value: Spp1 — defining marker
+        node_b_value: 'Spp1: 1.15; cohort_pct 0.966'
+        alignment: CONSISTENT
+        notes: val=1.15; cohort percentile 0.966; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Ecel1
+        node_a_value: Ecel1 — ABSENT (classical negative marker)
+        node_b_value: 'Ecel1: 5.66; cohort_pct 0.714'
+        alignment: DISCORDANT
+        notes: val=5.66; cohort percentile 0.714; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Ecel1. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 4
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 4
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:262
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Spp1
+          val: 1.14644702515924
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.966
+        - gene: -Ecel1
+          val: 5.6625024781742
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.714
+      region_fraction: 0.647
+      region_fraction_100um: 0.877
+      region_evidence: SELF
+  - id: edge_trn_spp1_core_neuron_to_CS20230722_CLUS_1602
+    lit_type: trn_spp1_core_neuron
+    taxonomy_type: CS20230722_CLUS_1602
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1602 RT-ZI Gnb3 Gaba_5; region_fraction_100um=0.946; strict region_fraction=0.819.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE145273
+        source_cluster_label: Spp1+
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics), log2CPM query normalization
+        explanation: 'AT transfer of Spp1+ to CS20230722_CLUS_1602 — best F1 0.668 at supertype level; per-level metrics populated programmatically from at_results.yaml. CAVEAT: the query was mapped as pre-normalised log2(CPM+1), not raw counts — typically a full-length (Smart-seq/TPM) dataset published without counts. TPM is gene-length normalised while the reference taxonomy is not, which biases the marker-wise correlation MapMyCells optimises, and the integer-count input check does not apply to such a run. Weigh these F1 values as indicative rather than on a par with a counts-based run.'
+        query_normalization: log2CPM
+        correspondence: EXACT
+        run_ref: at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 12 HY GABA
+            best_target_accession: CS20230722_CLAS_12
+            coverage: 1.0
+            purity: 0.4027777777777778
+            f1_score: 0.5742574257425743
+            n_cells_mapped: 261
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 093 RT-ZI Gnb3 Gaba
+            best_target_accession: CS20230722_SUBC_093
+            coverage: 1.0
+            purity: 0.39580209895052476
+            f1_score: 0.5671321160042965
+            n_cells_mapped: 264
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0435 RT-ZI Gnb3 Gaba_5
+            best_target_accession: CS20230722_SUPT_0435
+            coverage: 0.9961685823754789
+            purity: 0.5029013539651838
+            f1_score: 0.6683804627249357
+            n_cells_mapped: 260
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 1602 RT-ZI Gnb3 Gaba_5
+            best_target_accession: CS20230722_CLUS_1602
+            coverage: 0.004098360655737705
+            purity: 0.029411764705882353
+            f1_score: 0.007194244604316548
+            n_cells_mapped: 1
+            median_bootstrap: 0.85
+        best_mapping_rank: 1
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: thalamic reticular nucleus [UBERON:0001903]
+        node_b_value: Thalamus [MBA:549] count_100um=526 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=506 [painted]; lateral forebrain bundle system [MBA:983] count_100um=209 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.946; strict region_fraction: 0.819; region_evidence: SELF'
+      - property: marker_Spp1
+        node_a_value: Spp1 — defining marker
+        node_b_value: 'Spp1: 0.79; cohort_pct 0.954'
+        alignment: CONSISTENT
+        notes: val=0.79; cohort percentile 0.954; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Ecel1
+        node_a_value: Ecel1 — ABSENT (classical negative marker)
+        node_b_value: 'Ecel1: 4.24; cohort_pct 0.617'
+        alignment: DISCORDANT
+        notes: val=4.24; cohort percentile 0.617; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Ecel1. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 4
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 4
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:262
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Spp1
+          val: 0.787620526496267
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.954
+        - gene: -Ecel1
+          val: 4.24161989798209
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.617
+      region_fraction: 0.819
+      region_fraction_100um: 0.946
+      region_evidence: SELF
+  - id: edge_trn_spp1_core_neuron_to_CS20230722_CLUS_5212
+    lit_type: trn_spp1_core_neuron
+    taxonomy_type: CS20230722_CLUS_5212
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 5212 Astro-NT NN_1; region_fraction_100um=0.033; strict region_fraction=0.009.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: NO_EVIDENCE
+        source_dataset_accession: GEO:GSE145273
+        source_cluster_label: Spp1+
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics), log2CPM query normalization
+        explanation: "Declared AT source 'Spp1+' does not transfer to CS20230722_CLUS_5212 — no metrics rows in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1 reach this target's lineage. CAVEAT: the query was mapped as pre-normalised log2(CPM+1), not raw counts — typically a full-length (Smart-seq/TPM) dataset published without counts. TPM is gene-length normalised while the reference taxonomy is not, which biases the marker-wise correlation MapMyCells optimises, and the integer-count input check does not apply to such a run. Weigh these F1 values as indicative rather than on a par with a counts-based run."
+        query_normalization: log2CPM
+        correspondence: EXACT
+        run_ref: at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: thalamic reticular nucleus [UBERON:0001903]
+        node_b_value: Pons [MBA:771] count_100um=3101 [painted]; Medulla [MBA:354] count_100um=3080 [painted]; cerebellum related fiber tracts [MBA:960] count_100um=2407 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.033; strict region_fraction: 0.009; region_evidence: SELF'
+      - property: marker_Spp1
+        node_a_value: Spp1 — defining marker
+        node_b_value: 'Spp1: 0.17; cohort_pct 0.937'
+        alignment: CONSISTENT
+        notes: 'val=0.17; cohort percentile 0.937; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: negative_marker_Ecel1
+        node_a_value: Ecel1 — ABSENT (classical negative marker)
+        node_b_value: 'Ecel1: 0.04; cohort_pct 0.046'
+        alignment: CONSISTENT
+        notes: val=0.04; below MIN_DETECTABLE (0.1); cohort percentile 0.046; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 3
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 4
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:262
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Spp1
+          val: 0.170331437404669
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.937
+        - gene: -Ecel1
+          val: 0.0441180636362741
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.046
+      region_fraction: 0.009
+      region_fraction_100um: 0.033
+      region_evidence: SELF
+  - id: edge_trn_spp1_core_neuron_to_CS20230722_SUPT_0435
+    lit_type: trn_spp1_core_neuron
+    taxonomy_type: CS20230722_SUPT_0435
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0435 RT-ZI Gnb3 Gaba_5; region_fraction_100um=0.948; strict region_fraction=0.854.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: SUPPORT
+        source_dataset_accession: GEO:GSE145273
+        source_cluster_label: Spp1+
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics), log2CPM query normalization
+        explanation: 'AT transfer of Spp1+ to CS20230722_SUPT_0435 — best F1 0.668 at supertype level; per-level metrics populated programmatically from at_results.yaml. CAVEAT: the query was mapped as pre-normalised log2(CPM+1), not raw counts — typically a full-length (Smart-seq/TPM) dataset published without counts. TPM is gene-length normalised while the reference taxonomy is not, which biases the marker-wise correlation MapMyCells optimises, and the integer-count input check does not apply to such a run. Weigh these F1 values as indicative rather than on a par with a counts-based run.'
+        query_normalization: log2CPM
+        correspondence: EXACT
+        run_ref: at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 12 HY GABA
+            best_target_accession: CS20230722_CLAS_12
+            coverage: 1.0
+            purity: 0.4027777777777778
+            f1_score: 0.5742574257425743
+            n_cells_mapped: 261
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 093 RT-ZI Gnb3 Gaba
+            best_target_accession: CS20230722_SUBC_093
+            coverage: 1.0
+            purity: 0.39580209895052476
+            f1_score: 0.5671321160042965
+            n_cells_mapped: 264
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0435 RT-ZI Gnb3 Gaba_5
+            best_target_accession: CS20230722_SUPT_0435
+            coverage: 0.9961685823754789
+            purity: 0.5029013539651838
+            f1_score: 0.6683804627249357
+            n_cells_mapped: 260
+            median_bootstrap: 1.0
+        best_mapping_rank: 1
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: thalamic reticular nucleus [UBERON:0001903]
+        node_b_value: Thalamus [MBA:549] count_100um=5390 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=5205 [painted]; lateral forebrain bundle system [MBA:983] count_100um=3419 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.948; strict region_fraction: 0.854; region_evidence: SELF'
+      - property: marker_Spp1
+        node_a_value: Spp1 — defining marker
+        node_b_value: 'Spp1: 1.96; cohort_pct 0.974; child-coverage 0.800'
+        alignment: CONSISTENT
+        notes: val=1.96; cohort percentile 0.974; child-cluster coverage 0.800; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Ecel1
+        node_a_value: Ecel1 — ABSENT (classical negative marker)
+        node_b_value: 'Ecel1: 4.42; cohort_pct 0.740'
+        alignment: DISCORDANT
+        notes: val=4.42; cohort percentile 0.740; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Ecel1. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 6
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:262
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Spp1
+          val: 1.959698287409515
+          reliable: true
+          raw_tier: 2
+          applied_score: 1.789
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.974
+          coverage: 0.8
+        - gene: -Ecel1
+          val: 4.418088547434306
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.74
+      region_fraction: 0.854
+      region_fraction_100um: 0.948
+      region_evidence: SELF
+      at_signal:
+        f1: 0.6683804627249357
+        n_cells: 260
+        target_level: supertype
+        target_name: 0435 RT-ZI Gnb3 Gaba_5
+        score: 3
+  - id: edge_trn_spp1_core_neuron_to_CS20230722_SUPT_1169
+    lit_type: trn_spp1_core_neuron
+    taxonomy_type: CS20230722_SUPT_1169
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1169 Astroependymal NN_1; region_fraction_100um=0.027; strict region_fraction=0.008.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: NO_EVIDENCE
+        source_dataset_accession: GEO:GSE145273
+        source_cluster_label: Spp1+
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics), log2CPM query normalization
+        explanation: "Declared AT source 'Spp1+' does not transfer to CS20230722_SUPT_1169 — no metrics rows in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1 reach this target's lineage. CAVEAT: the query was mapped as pre-normalised log2(CPM+1), not raw counts — typically a full-length (Smart-seq/TPM) dataset published without counts. TPM is gene-length normalised while the reference taxonomy is not, which biases the marker-wise correlation MapMyCells optimises, and the integer-count input check does not apply to such a run. Weigh these F1 values as indicative rather than on a par with a counts-based run."
+        query_normalization: log2CPM
+        correspondence: EXACT
+        run_ref: at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: thalamic reticular nucleus [UBERON:0001903]
+        node_b_value: Thalamus [MBA:549] count_100um=1820 [painted]; third ventricle [MBA:129] count_100um=1568 [painted]; medial forebrain bundle system [MBA:991] count_100um=1530 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.027; strict region_fraction: 0.008; region_evidence: SELF'
+      - property: marker_Spp1
+        node_a_value: Spp1 — defining marker
+        node_b_value: 'Spp1: 0.17; cohort_pct 0.922; child-coverage 0.667'
+        alignment: CONSISTENT
+        notes: val=0.17; cohort percentile 0.922; child-cluster coverage 0.667; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Ecel1
+        node_a_value: Ecel1 — ABSENT (classical negative marker)
+        node_b_value: 'Ecel1: 0.06; cohort_pct 0.052'
+        alignment: CONSISTENT
+        notes: val=0.06; below MIN_DETECTABLE (0.1); cohort percentile 0.052; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 3
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:262
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Spp1
+          val: 0.16712044703479978
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.816
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.922
+          coverage: 0.667
+        - gene: -Ecel1
+          val: 0.0602109273246162
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.052
+      region_fraction: 0.008
+      region_fraction_100um: 0.027
+      region_evidence: SELF
+  - id: edge_trn_spp1_core_neuron_to_CS20230722_SUPT_0433
+    lit_type: trn_spp1_core_neuron
+    taxonomy_type: CS20230722_SUPT_0433
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0433 RT-ZI Gnb3 Gaba_3; region_fraction_100um=0.947; strict region_fraction=0.877.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE145273
+        source_cluster_label: Spp1+
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics), log2CPM query normalization
+        explanation: 'AT transfer of Spp1+ to CS20230722_SUPT_0433 — best F1 0.574 at class level; per-level metrics populated programmatically from at_results.yaml. CAVEAT: the query was mapped as pre-normalised log2(CPM+1), not raw counts — typically a full-length (Smart-seq/TPM) dataset published without counts. TPM is gene-length normalised while the reference taxonomy is not, which biases the marker-wise correlation MapMyCells optimises, and the integer-count input check does not apply to such a run. Weigh these F1 values as indicative rather than on a par with a counts-based run.'
+        query_normalization: log2CPM
+        correspondence: EXACT
+        run_ref: at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 12 HY GABA
+            best_target_accession: CS20230722_CLAS_12
+            coverage: 1.0
+            purity: 0.4027777777777778
+            f1_score: 0.5742574257425743
+            n_cells_mapped: 261
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 093 RT-ZI Gnb3 Gaba
+            best_target_accession: CS20230722_SUBC_093
+            coverage: 1.0
+            purity: 0.39580209895052476
+            f1_score: 0.5671321160042965
+            n_cells_mapped: 264
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0433 RT-ZI Gnb3 Gaba_3
+            best_target_accession: CS20230722_SUPT_0433
+            coverage: 0.0038314176245210726
+            purity: 0.015625
+            f1_score: 0.006153846153846153
+            n_cells_mapped: 1
+            median_bootstrap: 0.86
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: thalamic reticular nucleus [UBERON:0001903]
+        node_b_value: Thalamus [MBA:549] count_100um=1439 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=1427 [painted]; lateral forebrain bundle system [MBA:983] count_100um=454 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.947; strict region_fraction: 0.877; region_evidence: SELF'
+      - property: marker_Spp1
+        node_a_value: Spp1 — defining marker
+        node_b_value: 'Spp1: 0.11; cohort_pct 0.896; child-coverage 0.750'
+        alignment: CONSISTENT
+        notes: val=0.11; cohort percentile 0.896; child-cluster coverage 0.750; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Ecel1
+        node_a_value: Ecel1 — ABSENT (classical negative marker)
+        node_b_value: 'Ecel1: 5.92; cohort_pct 0.818'
+        alignment: DISCORDANT
+        notes: val=5.92; cohort percentile 0.818; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Ecel1. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 2
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:262
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Spp1
+          val: 0.10588137291438925
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.866
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.896
+          coverage: 0.75
+        - gene: -Ecel1
+          val: 5.922165815088002
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.818
+      region_fraction: 0.877
+      region_fraction_100um: 0.947
+      region_evidence: SELF
+  - id: edge_trn_spp1_core_neuron_to_CS20230722_SUPT_1197
+    lit_type: trn_spp1_core_neuron
+    taxonomy_type: CS20230722_SUPT_1197
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1197 DC NN_1.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: NO_EVIDENCE
+        source_dataset_accession: GEO:GSE145273
+        source_cluster_label: Spp1+
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics), log2CPM query normalization
+        explanation: "Declared AT source 'Spp1+' does not transfer to CS20230722_SUPT_1197 — no metrics rows in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1 reach this target's lineage. CAVEAT: the query was mapped as pre-normalised log2(CPM+1), not raw counts — typically a full-length (Smart-seq/TPM) dataset published without counts. TPM is gene-length normalised while the reference taxonomy is not, which biases the marker-wise correlation MapMyCells optimises, and the integer-count input check does not apply to such a run. Weigh these F1 values as indicative rather than on a par with a counts-based run."
+        query_normalization: log2CPM
+        correspondence: EXACT
+        run_ref: at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: thalamic reticular nucleus [UBERON:0001903]
+        node_b_value: Isocortex [MBA:315] count_100um=207 [painted]; Olfactory areas [MBA:698] count_100um=144 [painted]; Hippocampal formation [MBA:1089] count_100um=128 [painted]
+        alignment: NOT_ASSESSED
+        notes: 'region_evidence: DESCENDANT_ONLY'
+      - property: marker_Spp1
+        node_a_value: Spp1 — defining marker
+        node_b_value: 'Spp1: 0.88; cohort_pct 0.961; child-coverage 0.667'
+        alignment: CONSISTENT
+        notes: val=0.88; cohort percentile 0.961; child-cluster coverage 0.667; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Ecel1
+        node_a_value: Ecel1 — ABSENT (classical negative marker)
+        node_b_value: 'Ecel1: 0.06; cohort_pct 0.065'
+        alignment: CONSISTENT
+        notes: val=0.06; below MIN_DETECTABLE (0.1); cohort percentile 0.065; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 2
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:262
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Spp1
+          val: 0.8823343432427522
+          reliable: true
+          raw_tier: 2
+          applied_score: 1.633
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.961
+          coverage: 0.667
+        - gene: -Ecel1
+          val: 0.06384997265388433
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.065
+      region_evidence: DESCENDANT_ONLY
+  - id: edge_trn_spp1_core_neuron_to_CS20230722_SUPT_1190
+    lit_type: trn_spp1_core_neuron
+    taxonomy_type: CS20230722_SUPT_1190
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1190 VLMC NN_4; region_fraction_100um=0.006; strict region_fraction=0.006.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: NO_EVIDENCE
+        source_dataset_accession: GEO:GSE145273
+        source_cluster_label: Spp1+
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics), log2CPM query normalization
+        explanation: "Declared AT source 'Spp1+' does not transfer to CS20230722_SUPT_1190 — no metrics rows in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1 reach this target's lineage. CAVEAT: the query was mapped as pre-normalised log2(CPM+1), not raw counts — typically a full-length (Smart-seq/TPM) dataset published without counts. TPM is gene-length normalised while the reference taxonomy is not, which biases the marker-wise correlation MapMyCells optimises, and the integer-count input check does not apply to such a run. Weigh these F1 values as indicative rather than on a par with a counts-based run."
+        query_normalization: log2CPM
+        correspondence: EXACT
+        run_ref: at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: thalamic reticular nucleus [UBERON:0001903]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=150 [painted]; Median eminence [MBA:10671] count_100um=133 [painted]; Arcuate hypothalamic nucleus [MBA:223] count_100um=119 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.006; strict region_fraction: 0.006; region_evidence: SELF'
+      - property: marker_Spp1
+        node_a_value: Spp1 — defining marker
+        node_b_value: 'Spp1: 3.29; cohort_pct 0.987; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.29; cohort percentile 0.987; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Ecel1
+        node_a_value: Ecel1 — ABSENT (classical negative marker)
+        node_b_value: 'Ecel1: 0.67; cohort_pct 0.364'
+        alignment: DISCORDANT
+        notes: val=0.67; cohort percentile 0.364; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location, negative_marker_Ecel1. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 2
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:262
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Spp1
+          val: 3.28779556008236
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.987
+          coverage: 1.0
+        - gene: -Ecel1
+          val: 0.673267331170674
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.364
+      region_fraction: 0.006
+      region_fraction_100um: 0.006
+      region_evidence: SELF
