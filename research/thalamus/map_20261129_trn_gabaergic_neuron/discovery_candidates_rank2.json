@@ -1,0 +1,931 @@
+{
+  "classical_node_id": "trn_gabaergic_neuron",
+  "classical_node_name": "Thalamic reticular nucleus (TRN/RT) GABAergic neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 2,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Spp1": {
+      "method": "PINNED_ID",
+      "symbol": "Spp1",
+      "ncbi_gene_id": "NCBIGene:20750"
+    },
+    "Ecel1": {
+      "method": "PINNED_ID",
+      "symbol": "Ecel1",
+      "ncbi_gene_id": "NCBIGene:13599"
+    },
+    "Pvalb": {
+      "method": "PINNED_ID",
+      "symbol": "Pvalb",
+      "ncbi_gene_id": "NCBIGene:19293"
+    },
+    "Gad1": {
+      "method": "PINNED_ID",
+      "symbol": "Gad1",
+      "ncbi_gene_id": "NCBIGene:14415"
+    },
+    "Gad2": {
+      "method": "PINNED_ID",
+      "symbol": "Gad2",
+      "ncbi_gene_id": "NCBIGene:14417"
+    },
+    "Sst": {
+      "method": "PINNED_ID",
+      "symbol": "Sst",
+      "ncbi_gene_id": "NCBIGene:20604"
+    },
+    "Gabra4": {
+      "method": "PINNED_ID",
+      "symbol": "Gabra4",
+      "ncbi_gene_id": "NCBIGene:14397"
+    },
+    "Gabrd": {
+      "method": "PINNED_ID",
+      "symbol": "Gabrd",
+      "ncbi_gene_id": "NCBIGene:14403"
+    },
+    "Penk": {
+      "method": "PINNED_ID",
+      "symbol": "Penk",
+      "ncbi_gene_id": "NCBIGene:18619"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUBC_093",
+      "label": "093 RT-ZI Gnb3 Gaba",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": "GABA",
+      "parent_id": "CS20230722_CLAS_12",
+      "discovery_score": {
+        "score": 9,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 4,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:262",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Spp1",
+            "val": 0.4128355208838153,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.529,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.846
+              }
+            ],
+            "coverage": 0.28
+          },
+          {
+            "gene": "Ecel1",
+            "val": 6.0635353182453535,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.923
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Pvalb",
+            "val": 7.681894815546925,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.962
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Gad1",
+            "val": 9.655747397805857,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.885
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Gad2",
+            "val": 10.713379101110167,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.923
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Sst",
+            "val": 5.751284740957731,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.885
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "-Gabra4",
+            "val": 4.498856433993871,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.654
+              }
+            ]
+          },
+          {
+            "gene": "-Gabrd",
+            "val": 0.7462916706281396,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.846
+              }
+            ]
+          },
+          {
+            "gene": "-Penk",
+            "val": 0.14807888810522535,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.077
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.82,
+        "region_fraction_100um": 0.923,
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.9977561705310396,
+          "n_cells": 667,
+          "target_level": "subclass",
+          "target_name": "093 RT-ZI Gnb3 Gaba",
+          "score": 3
+        }
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "Spp1",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 0.413,
+          "sibling_pct": 0.974
+        },
+        {
+          "gene": "Pvalb",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 7.682,
+          "sibling_pct": 0.974
+        },
+        {
+          "gene": "Gad1",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 9.656,
+          "sibling_pct": 0.974
+        },
+        {
+          "gene": "Gad2",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 10.713,
+          "sibling_pct": 0.974
+        },
+        {
+          "gene": "Sst",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 5.751,
+          "sibling_pct": 0.974
+        },
+        {
+          "gene": "Gabrd",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 0.746,
+          "sibling_pct": 0.974
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUBC_097",
+      "label": "097 PVHd-SBPV Six3 Prox1 Gaba",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": "GABA",
+      "parent_id": "CS20230722_CLAS_12",
+      "discovery_score": {
+        "score": 4,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 4,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:262",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Spp1",
+            "val": 0.018734036595785094,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.462
+              }
+            ]
+          },
+          {
+            "gene": "Ecel1",
+            "val": 4.181422643352081,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.808
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Pvalb",
+            "val": 0.13015718363216294,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.617,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.269
+              }
+            ],
+            "coverage": 0.381
+          },
+          {
+            "gene": "Gad1",
+            "val": 8.228671002820413,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.385
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Gad2",
+            "val": 10.078975242766855,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.577
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Sst",
+            "val": 1.3514997031244351,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.5
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "-Gabra4",
+            "val": 3.8346998924038656,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.385
+              }
+            ]
+          },
+          {
+            "gene": "-Gabrd",
+            "val": 0.025632441536880463,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "-Penk",
+            "val": 0.4767958070839877,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.308
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.005,
+        "region_fraction_100um": 0.024,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUBC_102",
+      "label": "102 DMH-LHA Gsx1 Gaba",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": "GABA",
+      "parent_id": "CS20230722_CLAS_12",
+      "discovery_score": {
+        "score": 3,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 4,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:262",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Spp1",
+            "val": 0.013609889972322535,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.308
+              }
+            ]
+          },
+          {
+            "gene": "Ecel1",
+            "val": 6.083731639966404,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.962
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Pvalb",
+            "val": 0.3745488745416842,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.694,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.538
+              }
+            ],
+            "coverage": 0.481
+          },
+          {
+            "gene": "Gad1",
+            "val": 7.877663204199642,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.231
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Gad2",
+            "val": 9.189802092463415,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.269
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Sst",
+            "val": 0.8427682374618887,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.981,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.308
+              }
+            ],
+            "coverage": 0.963
+          },
+          {
+            "gene": "-Gabra4",
+            "val": 2.973786442763936,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.231
+              }
+            ]
+          },
+          {
+            "gene": "-Gabrd",
+            "val": 0.030097353580292193,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.038
+              }
+            ]
+          },
+          {
+            "gene": "-Penk",
+            "val": 0.9080586442043816,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.423
+              }
+            ]
+          }
+        ],
+        "region_evidence": "DESCENDANT_ONLY"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUBC_109",
+      "label": "109 LGv-ZI Otx2 Gaba",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": "GABA",
+      "parent_id": "CS20230722_CLAS_12",
+      "discovery_score": {
+        "score": 2,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 4,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:262",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Spp1",
+            "val": 0.02684654030063516,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.577
+              }
+            ]
+          },
+          {
+            "gene": "Ecel1",
+            "val": 3.257391928979003,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.939,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.692
+              }
+            ],
+            "coverage": 0.882
+          },
+          {
+            "gene": "Pvalb",
+            "val": 0.6747810669740941,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.97,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.808
+              }
+            ],
+            "coverage": 0.941
+          },
+          {
+            "gene": "Gad1",
+            "val": 8.366034905057502,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.462
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Gad2",
+            "val": 10.104977459356078,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.615
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Sst",
+            "val": 1.828529046965314,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.577
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "-Gabra4",
+            "val": 4.109112011190693,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.462
+              }
+            ]
+          },
+          {
+            "gene": "-Gabrd",
+            "val": 0.4845339964232444,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.769
+              }
+            ]
+          },
+          {
+            "gene": "-Penk",
+            "val": 1.5206773466265175,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.692
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.021,
+        "region_fraction_100um": 0.277,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "Gabrd",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 0.485,
+          "sibling_pct": 0.921
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUBC_057",
+      "label": "057 NDB-SI-MA-STRv Lhx8 Gaba",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": "GABA",
+      "parent_id": "CS20230722_CLAS_08",
+      "discovery_score": {
+        "score": 2,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 4,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:262",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Spp1",
+            "val": 0.013269879706907087,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.269
+              }
+            ]
+          },
+          {
+            "gene": "Ecel1",
+            "val": 0.6534205309438817,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.972,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.346
+              }
+            ],
+            "coverage": 0.945
+          },
+          {
+            "gene": "Pvalb",
+            "val": 0.9125625854756272,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.884,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.846
+              }
+            ],
+            "coverage": 0.782
+          },
+          {
+            "gene": "Gad1",
+            "val": 9.481679690644135,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.846
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Gad2",
+            "val": 10.011261815339711,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.5
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Sst",
+            "val": 2.11754708587681,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.991,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.692
+              }
+            ],
+            "coverage": 0.982
+          },
+          {
+            "gene": "-Gabra4",
+            "val": 3.2565390467902406,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.308
+              }
+            ]
+          },
+          {
+            "gene": "-Gabrd",
+            "val": 0.065378199758062,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.077
+              }
+            ]
+          },
+          {
+            "gene": "-Penk",
+            "val": 1.5983796962571826,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.731
+              }
+            ]
+          }
+        ],
+        "region_evidence": "DESCENDANT_ONLY"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}
