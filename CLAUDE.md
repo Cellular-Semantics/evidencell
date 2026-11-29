@@ -201,7 +201,40 @@ in `src/evidencell/expression_cache.py`.
 | `gene-id-curation` | Gene or protein name as a source writes it + taxon → NCBI Gene ID and official symbol (or why it names no single gene). Generic; how its result goes into the KB is `docs/marker_gene_ids.md`. |
 | `cl-mapping` | Setting, checking or acting on a node's `cl_mapping` (`.claude/skills/cl-mapping.md`): CL term search, EXACT / BROAD / RELATED, what each means for `cl-term-request`. |
 | `term-grounding` | Writing any other ontology term into KB YAML (`.claude/skills/term-grounding.md`): which ontology each field takes, which tool finds it, how to pass the hook. |
+| `cap-tools:cap-degs` (+ `cap-datasets`, `cap-gene-expression`, `cap-feedback`) | Differential expression for atlas cell types hosted on CAP (celltype.info), e.g. WMB or BG — server-side, no h5ad download. From the `cap-tools` plugin; see "Claude Code plugins" below. |
 | `retrieve-dataset` | Downloading and inspecting an expression dataset (h5ad, RDS, loom, mtx). | Any time an orchestrator is added, removed, renamed, or its status changes, update `WORKFLOW.md` in the same commit. The overview table, inputs table, and typical workflow diagram must all reflect the current state. Never leave a stale status entry or a duplicate section.
+### Claude Code plugins (cs-plugin)
+
+External skill plugins are pinned in `plugins.toml` — the only file to edit —
+and managed with [cs-plugin](https://github.com/ubyndr/cs-plugin), a dev
+dependency (tag `pkg-cs-plugin--v0.1.5`). Currently pinned: `cap-tools` 0.4.1
+from [cap_skills](https://github.com/Cellular-Semantics/cap_skills).
+
+`uv run cs-plugin add|remove|upgrade|generate` regenerates
+`.claude/cs-plugin/` (a project-local marketplace, `evidencell-plugins`, each
+entry pinned to a release tag, plus the `evidencell-set` bundle) and the
+marketplace/plugin keys in `.claude/settings.json`; other settings, such as
+the pre-edit hook, are left alone. Commit all three.
+
+After cloning, or pulling a change to `plugins.toml`, run
+`uv run cs-plugin sync` and restart Claude Code. `uv run cs-plugin outdated`
+lists pins with newer releases. Do not install these plugins from the shared
+`cap_skills` marketplace: that install is unpinned and shared across projects.
+
+The `cap-tools` skills call the `cap` CLI through `uvx`, pinned to a
+`cap-client` tag; they need `uv` and GitHub access on first run.
+
+Use case (#277): pulling DEGs for WMB and BG cell types — `cap-datasets` finds
+the dataset URL, `cap degs <url>` fetches the DE. Read the skill's
+interpretation notes before using a result: vs-rest DE describes lineage,
+not sibling-discriminating markers (use `--vs` for siblings); absence from a
+DE list is not absence of expression (check with `cap-gene-expression`); and
+never compare logFC across `method` values. CAP's endpoints are public and
+unauthenticated — do not parallelise calls.
+
+CAP DEGs are a lookup aid. They do not replace `TaxonomyDB.expression()`,
+which stays the only source of atlas expression in Stage B and reports.
+
 ### Provenance
 
 The schema provides `PropertySource` as a general provenance record: `ref`

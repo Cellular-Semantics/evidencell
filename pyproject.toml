@@ -31,11 +31,16 @@ kg = ["neo4j>=5.0"]
 
 [dependency-groups]
 dev = [
+  "cs-plugin",
   "pytest>=8.0",
   "pytest-cov>=5.0",
   "ruff>=0.16.7,<0.17",
   "mypy>=1.10",
 ]
+
+# cs-plugin is not on PyPI yet, so take it from its release tag.
+[tool.uv.sources]
+cs-plugin = { git = "https://github.com/ubyndr/cs-plugin", tag = "pkg-cs-plugin--v0.1.5", subdirectory = "packages/cs-plugin" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
