@@ -519,8 +519,8 @@ edges:
   - id: edge_trn_gabaergic_neuron_to_CS20230722_CLUS_1604
     lit_type: trn_gabaergic_neuron
     taxonomy_type: CS20230722_CLUS_1604
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -625,8 +625,12 @@ edges:
         alignment: CONSISTENT
         notes: val=5.97; cohort percentile 0.840; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: Only 315 of 670 nuclei map to this cluster; the source label mixes core and shell cells.
+      - caveat_type: SINGLE_DATASET
+        description: One source dataset, mapped as pre-normalised log2(CPM+1) expression; F1 is indicative, not counts-grade.
       - caveat_type: AMBIGUOUS_MAPPING
-        description: 'DISCORDANT property comparison(s): negative_marker_Gabra4, negative_marker_Gabrd. Mapping has unresolved counter-evidence.'
+        description: Negative markers Gabra4 and Gabrd are DISCORDANT (Gabrd 2.51 at cohort percentile 0.989).
     discovery_score:
       score: 10
       rank_in_cohort: 1
@@ -714,6 +718,18 @@ edges:
         target_level: cluster
         target_name: 1604 RT-ZI Gnb3 Gaba_5
         score: 3
+    confidence: LOW
+    confidence_score: 0.4
+    rationale: "[tier:NEXT] Annotation transfer (run at_run_20261117_li2020_trn_pvalb_mmc_wmbv1) gives F1=0.77 on this cluster (coverage 0.63, purity 1.0) within its parent CS20230722_SUPT_0435 (F1=0.91), the best cluster-level F1 of the run, with reticular nucleus region_fraction_100um at 0.976 and Pvalb 11.17. Coverage of 0.63 leaves over a third of nuclei elsewhere, and Gabra4 and Gabrd are detectable.\n"
+    reconciliation_note: "Best child within the 0435 RT-ZI Gnb3 Gaba_5 supertype; the pair describes the core pole of TRN, and the broader subclass edge (CS20230722_SUBC_093) carries the whole-population call.\n"
+    mapping_cardinality: "n:1"
+    proposed_experiments:
+      - Reproduce the cluster-level distribution with a counts-based TRN dataset (target F1 of at least 0.75 at cluster level).
+    rationale_generated_at: '2026-11-29T19:51:12+00:00'
+    report_path: reports/thalamus/trn_gabaergic_neuron_summary.md
+    unresolved_questions:
+      - Does the cluster-level distribution reflect core substructure, or the pre-normalisation of the source data?
+    rationale_source_hash: 8cf900a6
   - id: edge_trn_gabaergic_neuron_to_CS20230722_CLUS_5274
     lit_type: trn_gabaergic_neuron
     taxonomy_type: CS20230722_CLUS_5274
@@ -888,6 +904,12 @@ edges:
       region_fraction: 0.007
       region_fraction_100um: 0.029
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.02
+    rationale: "[tier:CUT] Non-neuronal cluster with only 0.029 of its cells near the reticular nucleus and Gad1 at 0.16, so it is not a TRN GABAergic neuron population.\n"
+    rationale_generated_at: '2026-11-29T19:51:12+00:00'
+    report_path: reports/thalamus/trn_gabaergic_neuron_summary.md
+    rationale_source_hash: d051f82f
   - id: edge_trn_gabaergic_neuron_to_CS20230722_CLUS_1584
     lit_type: trn_gabaergic_neuron
     taxonomy_type: CS20230722_CLUS_1584
@@ -1071,6 +1093,12 @@ edges:
       region_fraction: 0.48
       region_fraction_100um: 0.654
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.1
+    rationale: "[tier:CUT] Pvalb (0.50) and Sst (0.29) are near-absent and Gabra4 is high (5.40), and its parent supertype receives almost no Pvalb-tdTomato TRN nuclei (F1=0.03).\n"
+    rationale_generated_at: '2026-11-29T19:51:12+00:00'
+    report_path: reports/thalamus/trn_gabaergic_neuron_summary.md
+    rationale_source_hash: 20459c5e
   - id: edge_trn_gabaergic_neuron_to_CS20230722_CLUS_1586
     lit_type: trn_gabaergic_neuron
     taxonomy_type: CS20230722_CLUS_1586
@@ -1263,6 +1291,12 @@ edges:
       region_fraction: 0.913
       region_fraction_100um: 0.981
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.15
+    rationale: "[tier:CUT] Only 4 Pvalb-tdTomato TRN nuclei map to this cluster (F1=0.02) despite good marker expression and reticular nucleus location, so it is not a main TRN counterpart.\n"
+    rationale_generated_at: '2026-11-29T19:51:12+00:00'
+    report_path: reports/thalamus/trn_gabaergic_neuron_summary.md
+    rationale_source_hash: d107a581
   - id: edge_trn_gabaergic_neuron_to_CS20230722_CLUS_1593
     lit_type: trn_gabaergic_neuron
     taxonomy_type: CS20230722_CLUS_1593
@@ -1455,11 +1489,17 @@ edges:
       region_fraction: 0.88
       region_fraction_100um: 0.986
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] Only 31 Pvalb-tdTomato TRN nuclei map to this cluster (F1=0.12), so the cluster is a minor part of the TRN population despite good markers and location.\n"
+    rationale_generated_at: '2026-11-29T19:51:12+00:00'
+    report_path: reports/thalamus/trn_gabaergic_neuron_summary.md
+    rationale_source_hash: a67f2830
   - id: edge_trn_gabaergic_neuron_to_CS20230722_SUPT_0435
     lit_type: trn_gabaergic_neuron
     taxonomy_type: CS20230722_SUPT_0435
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -1555,8 +1595,12 @@ edges:
         alignment: CONSISTENT
         notes: val=7.39; cohort percentile 0.935; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: Of 517 nuclei mapped to the supertype, 315 land on its best child cluster and the rest are spread over sibling clusters.
+      - caveat_type: SINGLE_DATASET
+        description: One source dataset, mapped as pre-normalised log2(CPM+1) expression; F1 is indicative, not counts-grade.
       - caveat_type: AMBIGUOUS_MAPPING
-        description: 'DISCORDANT property comparison(s): negative_marker_Gabra4, negative_marker_Gabrd, negative_marker_Penk. Mapping has unresolved counter-evidence.'
+        description: Negative markers Gabra4, Gabrd and Penk are DISCORDANT (Gabrd 2.31 at cohort percentile 0.987).
     discovery_score:
       score: 8
       rank_in_cohort: 1
@@ -1648,6 +1692,19 @@ edges:
         target_level: supertype
         target_name: 0435 RT-ZI Gnb3 Gaba_5
         score: 3
+    confidence: MODERATE
+    confidence_score: 0.6
+    rationale: "[tier:STRONGEST] Annotation transfer (run at_run_20261117_li2020_trn_pvalb_mmc_wmbv1) places 517 of 670 Pvalb-tdTomato TRN nuclei on CS20230722_SUPT_0435 with F1=0.91 (coverage 0.833, purity 1.0), with the reticular nucleus region_fraction_100um at 0.948 and Pvalb, Gad1, Gad2 and Sst all expressed. The supertype is the core-dominated part of a TRN population that also includes a shell pole; Gabra4 and Gabrd are detectable.\n"
+    reconciliation_note: "Paired with the subclass-level broader edge (CS20230722_SUBC_093) and with the best child cluster 1604 RT-ZI Gnb3 Gaba_5; the supertype is narrower than the umbrella TRN type, so a narrower predicate is used and not a close match.\n"
+    mapping_cardinality: "n:1"
+    proposed_experiments:
+      - Map an independent counts-based TRN dataset to CCN20230722 (target F1 of at least 0.80 at supertype level) and attach AnnotationTransferEvidence.
+    rationale_generated_at: '2026-11-29T19:51:12+00:00'
+    report_path: reports/thalamus/trn_gabaergic_neuron_summary.md
+    unresolved_questions:
+      - Do the sibling supertypes in the reticular nucleus correspond to the Ecel1 shell population, and how should this umbrella node relate to them?
+      - Does the supertype survive a counts-grade annotation transfer test with the same F1?
+    rationale_source_hash: 87f43e31
   - id: edge_trn_gabaergic_neuron_to_CS20230722_SUPT_0433
     lit_type: trn_gabaergic_neuron
     taxonomy_type: CS20230722_SUPT_0433
@@ -1835,6 +1892,14 @@ edges:
       region_fraction: 0.877
       region_fraction_100um: 0.947
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.25
+    rationale: "[tier:CUT] Reticular-nucleus supertype with strong Pvalb, Gad1 and Sst expression but only 64 Pvalb-tdTomato TRN nuclei transfer to it (F1=0.19), so it is not the main counterpart of the umbrella population.\n"
+    rationale_generated_at: '2026-11-29T19:51:12+00:00'
+    report_path: reports/thalamus/trn_gabaergic_neuron_summary.md
+    unresolved_questions:
+      - Check whether this supertype corresponds to the Ecel1 shell population (see the companion shell node).
+    rationale_source_hash: 09fe8fff
   - id: edge_trn_gabaergic_neuron_to_CS20230722_SUPT_0432
     lit_type: trn_gabaergic_neuron
     taxonomy_type: CS20230722_SUPT_0432
@@ -2022,6 +2087,14 @@ edges:
       region_fraction: 0.655
       region_fraction_100um: 0.819
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] Reticular-nucleus supertype with good marker expression but only 22 Pvalb-tdTomato TRN nuclei transfer to it (F1=0.07), so it is not the main counterpart of the umbrella population.\n"
+    rationale_generated_at: '2026-11-29T19:51:12+00:00'
+    report_path: reports/thalamus/trn_gabaergic_neuron_summary.md
+    unresolved_questions:
+      - Check whether this supertype corresponds to the Ecel1 shell population (see the companion shell node).
+    rationale_source_hash: 6c91787b
   - id: edge_trn_gabaergic_neuron_to_CS20230722_SUPT_0442
     lit_type: trn_gabaergic_neuron
     taxonomy_type: CS20230722_SUPT_0442
@@ -2191,6 +2264,12 @@ edges:
       region_fraction: 0.012
       region_fraction_100um: 0.046
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] Hypothalamic supertype with only 0.046 of its cells near the reticular nucleus and Pvalb expression of 0.18, so it does not correspond to TRN neurons.\n"
+    rationale_generated_at: '2026-11-29T19:51:12+00:00'
+    report_path: reports/thalamus/trn_gabaergic_neuron_summary.md
+    rationale_source_hash: 626b462e
   - id: edge_trn_gabaergic_neuron_to_CS20230722_SUPT_0434
     lit_type: trn_gabaergic_neuron
     taxonomy_type: CS20230722_SUPT_0434
@@ -2378,11 +2457,17 @@ edges:
       region_fraction: 0.24
       region_fraction_100um: 0.546
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.15
+    rationale: "[tier:CUT] Only 0.546 of its cells lie near the reticular nucleus, the rest in other thalamic and pallidal regions, and just 6 Pvalb-tdTomato TRN nuclei transfer to it (F1=0.02).\n"
+    rationale_generated_at: '2026-11-29T19:51:12+00:00'
+    report_path: reports/thalamus/trn_gabaergic_neuron_summary.md
+    rationale_source_hash: a772d44c
   - id: edge_trn_gabaergic_neuron_to_CS20230722_SUBC_093
     lit_type: trn_gabaergic_neuron
     taxonomy_type: CS20230722_SUBC_093
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:broadMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -2469,8 +2554,12 @@ edges:
         alignment: CONSISTENT
         notes: 'val=5.75; cohort percentile 0.885; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.974)'
     caveats:
+      - caveat_type: TAXONOMY_LEVEL_MISMATCH
+        description: Subclass 093 RT-ZI Gnb3 Gaba also contains zona incerta neurons, so the transfer supports TRN to 093 only and not 093 to TRN.
+      - caveat_type: SINGLE_DATASET
+        description: One source dataset, mapped as pre-normalised log2(CPM+1) expression because only ln(TPM+1) was published; F1 is indicative, not counts-grade.
       - caveat_type: AMBIGUOUS_MAPPING
-        description: 'DISCORDANT property comparison(s): negative_marker_Gabra4, negative_marker_Gabrd, negative_marker_Penk. Mapping has unresolved counter-evidence.'
+        description: Gabra4, Gabrd and Penk, recorded as absent on the classical node, are detectable (negative_marker_Gabra4, negative_marker_Gabrd, negative_marker_Penk DISCORDANT).
     discovery_score:
       score: 8
       rank_in_cohort: 1
@@ -2562,3 +2651,17 @@ edges:
         target_level: subclass
         target_name: 093 RT-ZI Gnb3 Gaba
         score: 3
+    confidence: MODERATE
+    confidence_score: 0.6
+    rationale: "[tier:STRONGEST] Annotation transfer (run at_run_20261117_li2020_trn_pvalb_mmc_wmbv1) of Pvalb-tdTomato TRN nuclei lands on this subclass with F1=1.00 (coverage 0.996), and the atlas region data place 0.923 of its cells within 100 um of the reticular nucleus. The subclass is broader than TRN because it also holds zona incerta cells, and the negative markers Gabra4 and Gabrd are detectable.\n"
+    reconciliation_note: "Broader match chosen over a closer predicate because the subclass spans more than the reticular nucleus; the paired supertype and cluster edges (0435 RT-ZI Gnb3 Gaba_5 and its best child cluster) describe the core pole within it.\n"
+    mapping_cardinality: "1:n"
+    proposed_experiments:
+      - Map an independent counts-based TRN dataset to CCN20230722 and attach AnnotationTransferEvidence (target F1 of at least 0.75 at supertype level).
+      - Use spatial expression data to estimate the zona incerta share of subclass 093.
+    rationale_generated_at: '2026-11-29T19:51:12+00:00'
+    report_path: reports/thalamus/trn_gabaergic_neuron_summary.md
+    unresolved_questions:
+      - How much of subclass 093 RT-ZI Gnb3 Gaba is zona incerta, and can the broader mapping be narrowed without losing TRN cells?
+      - Trawl literature for primary evidence on Gabra4, Gabrd and Penk in identified mouse TRN neurons; the detectable expression may be real subpopulation signal or tissue contamination.
+    rationale_source_hash: 2f9fc5a5
