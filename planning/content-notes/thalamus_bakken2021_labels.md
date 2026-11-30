@@ -101,9 +101,10 @@ locate a cluster.
   IGL type per Fig 4C, and IGL lies between dLGN and LGv with no IGL
   dissection of its own, so a dLGN-dissection origin fits.
 - **Correspondence to vLGN nodes.**
-  - `vlgn_gabaergic_neuron`: GABA2, GABA3 and GABA5 are **SUBSET** (each a
+  - `vlgn_gabaergic_neuron`: GABA3 and GABA5 are **SUBSET** (each a
     cluster the paper places in LGv only). GABA4 is **PARTIAL** (IGL + LGv).
-    GABA6 is not declared (IGL).
+    GABA6 is not declared (IGL). GABA2 is not declared (ZI contamination;
+    dropped 2026-11-30, see below).
   - `lgv_igl_gabaergic_neuron` (umbrella, one entry): pooled
     "LGv/IGL GABA (GABA2-6)" is **SUBSET**, from derived run
     `at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1`. It is a subset
@@ -127,9 +128,16 @@ locate a cluster.
     derivatives, which include both LGv and ZI, so it doesn't discriminate.
   - The WMB landing (0465 ZI Pax6 Gaba_7; its clusters 1758/1759/1764 carry
     LGv among their top MERFISH nuclei) leaves ZI identity open.
-  - Declared SUBSET on the paper's word, with this caveat in the entry
-    notes. If the reviewer prefers a stricter rule (declare only where the
-    paper and the dissection agree), drop the GABA2 entry.
+  - Originally declared SUBSET on the paper's word (2026-11-26).
+  - **Decision (2026-11-30, curator, #249/#262): dropped from
+    `vlgn_gabaergic_neuron`.** The dissection does not corroborate the LGv
+    placement (3/26 LGv-dissected), and 24/26 cells land in WMB 0465 ZI
+    Pax6 Gaba_7 (F1 0.96, purity 1.0). Most likely ZI contamination, here
+    meaning ZI cells that came in through the leaky dLGN-core dissection
+    rather than through the LGv one. The node's notes record the omission.
+  - The pooled "LGv/IGL GABA (GABA2-6)" label on `lgv_igl_gabaergic_neuron`
+    still includes GABA2. Whether to rebuild it as GABA3-6 is open (see the
+    PR for this change).
 
 ### Q2. Chrna1/2/3
 
@@ -222,7 +230,7 @@ locate a cluster.
 
 | Node | source_label | Run | Correspondence |
 |---|---|---|---|
-| `vlgn_gabaergic_neuron` | GABA2 | at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 | SUBSET |
+| `vlgn_gabaergic_neuron` | GABA2 | at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 | not declared (ZI contamination); SUBSET entry removed 2026-11-30 |
 | `vlgn_gabaergic_neuron` | GABA3 | same | SUBSET |
 | `vlgn_gabaergic_neuron` | GABA5 | same | SUBSET |
 | `vlgn_gabaergic_neuron` | GABA4 | same | PARTIAL |
