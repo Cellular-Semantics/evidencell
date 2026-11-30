@@ -188,4 +188,737 @@ nodes:
       cited evidence is rat (e.g. PMID:22013412). Each source's species is in its scope. Set from
       the MeSH organisms of the cited primary papers (#216); to be confirmed from primary
       literature.
-edges: []
+  - id: CS20230722_CLUS_2614
+    name: 2614 AD Serpinb7 Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2614
+  - id: CS20230722_CLUS_2613
+    name: 2613 AD Serpinb7 Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2613
+  - id: CS20230722_CLUS_2616
+    name: 2616 AV Col27a1 Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2616
+  - id: CS20230722_CLUS_2615
+    name: 2615 AV Col27a1 Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2615
+  - id: CS20230722_CLUS_2636
+    name: 2636 CM-IAD-CL-PCN Sema5b Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2636
+  - id: CS20230722_SUPT_0641
+    name: 0641 AD Serpinb7 Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0641
+  - id: CS20230722_SUPT_0642
+    name: 0642 AV Col27a1 Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0642
+  - id: CS20230722_SUPT_0662
+    name: 0662 TH Prkcd Grin2c Glut_9
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0662
+  - id: CS20230722_SUPT_0649
+    name: 0649 CM-IAD-CL-PCN Sema5b Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0649
+  - id: CS20230722_SUPT_0501
+    name: 0501 BST-po Iigp1 Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0501
+edges:
+  - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2614
+    lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_CLUS_2614
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2614 AD Serpinb7 Glut_1; region_fraction_100um=0.243; strict region_fraction=0.066.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: anteroventral nucleus of thalamus [UBERON:0002685]
+        node_b_value: Thalamus [MBA:549] count_100um=715 [painted]; Anterodorsal nucleus [MBA:64] count_100um=715 [painted]; medial forebrain bundle system [MBA:991] count_100um=260 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.243; strict region_fraction: 0.066; region_evidence: SELF'
+      - property: marker_C1ql2
+        node_a_value: C1ql2 — defining marker
+        node_b_value: 'C1ql2: 9.09; cohort_pct 0.975'
+        alignment: CONSISTENT
+        notes: val=9.09; cohort percentile 0.975; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Bdnf
+        node_a_value: Bdnf — defining marker
+        node_b_value: 'Bdnf: 6.99; cohort_pct 0.975'
+        alignment: CONSISTENT
+        notes: val=6.99; cohort percentile 0.975; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:255
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: C1ql2
+          val: 9.09496015804148
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.975
+        - gene: Bdnf
+          val: 6.99072980028361
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.975
+      region_fraction: 0.066
+      region_fraction_100um: 0.243
+      region_evidence: SELF
+  - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2613
+    lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_CLUS_2613
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2613 AD Serpinb7 Glut_1; region_fraction_100um=0.332; strict region_fraction=0.179.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: anteroventral nucleus of thalamus [UBERON:0002685]
+        node_b_value: Thalamus [MBA:549] count_100um=678 [painted]; Anterodorsal nucleus [MBA:64] count_100um=571 [painted]; medial forebrain bundle system [MBA:991] count_100um=458 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.332; strict region_fraction: 0.179; region_evidence: SELF'
+      - property: marker_C1ql2
+        node_a_value: C1ql2 — defining marker
+        node_b_value: 'C1ql2: 8.38; cohort_pct 0.950; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=8.38; cohort percentile 0.950; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Bdnf
+        node_a_value: Bdnf — defining marker
+        node_b_value: 'Bdnf: 5.89; cohort_pct 0.925'
+        alignment: CONSISTENT
+        notes: val=5.89; cohort percentile 0.925; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:255
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: C1ql2
+          val: 8.37781651499869
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.95
+        - gene: Bdnf
+          val: 5.89049317815895
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.925
+      region_fraction: 0.179
+      region_fraction_100um: 0.332
+      region_evidence: SELF
+  - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2616
+    lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_CLUS_2616
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2616 AV Col27a1 Glut_1; region_fraction_100um=0.929; strict region_fraction=0.775.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: anteroventral nucleus of thalamus [UBERON:0002685]
+        node_b_value: Thalamus [MBA:549] count_100um=901 [painted]; Anteroventral nucleus of thalamus [MBA:255] count_100um=837 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=235 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.929; strict region_fraction: 0.775; region_evidence: SELF'
+      - property: marker_C1ql2
+        node_a_value: C1ql2 — defining marker
+        node_b_value: 'C1ql2: 1.31; cohort_pct 0.925'
+        alignment: CONSISTENT
+        notes: val=1.31; cohort percentile 0.925; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Bdnf
+        node_a_value: Bdnf — defining marker
+        node_b_value: 'Bdnf: 3.26; cohort_pct 0.525'
+        alignment: CONSISTENT
+        notes: val=3.26; cohort percentile 0.525; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:255
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: C1ql2
+          val: 1.31313198300741
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.925
+        - gene: Bdnf
+          val: 3.25894131064682
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.525
+      region_fraction: 0.775
+      region_fraction_100um: 0.929
+      region_evidence: SELF
+  - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2615
+    lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_CLUS_2615
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2615 AV Col27a1 Glut_1; region_fraction_100um=0.895; strict region_fraction=0.659.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: anteroventral nucleus of thalamus [UBERON:0002685]
+        node_b_value: Thalamus [MBA:549] count_100um=821 [painted]; Anteroventral nucleus of thalamus [MBA:255] count_100um=735 [painted]; Lateral dorsal nucleus of thalamus [MBA:155] count_100um=379 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.895; strict region_fraction: 0.659; region_evidence: SELF'
+      - property: marker_C1ql2
+        node_a_value: C1ql2 — defining marker
+        node_b_value: 'C1ql2: 0.72; cohort_pct 0.900'
+        alignment: CONSISTENT
+        notes: val=0.72; cohort percentile 0.900; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Bdnf
+        node_a_value: Bdnf — defining marker
+        node_b_value: 'Bdnf: 3.76; cohort_pct 0.625'
+        alignment: CONSISTENT
+        notes: val=3.76; cohort percentile 0.625; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:255
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: C1ql2
+          val: 0.715651341339426
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.9
+        - gene: Bdnf
+          val: 3.75863864955459
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.625
+      region_fraction: 0.659
+      region_fraction_100um: 0.895
+      region_evidence: SELF
+  - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2636
+    lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_CLUS_2636
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2636 CM-IAD-CL-PCN Sema5b Glut_1; region_fraction_100um=0.104; strict region_fraction=0.019.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: anteroventral nucleus of thalamus [UBERON:0002685]
+        node_b_value: Thalamus [MBA:549] count_100um=268 [painted]; Mediodorsal nucleus of thalamus [MBA:362] count_100um=183 [painted]; Central medial nucleus of the thalamus [MBA:599] count_100um=158 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.104; strict region_fraction: 0.019; region_evidence: SELF'
+      - property: marker_C1ql2
+        node_a_value: C1ql2 — defining marker
+        node_b_value: 'C1ql2: 0.40; cohort_pct 0.875'
+        alignment: CONSISTENT
+        notes: val=0.40; cohort percentile 0.875; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Bdnf
+        node_a_value: Bdnf — defining marker
+        node_b_value: 'Bdnf: 5.79; cohort_pct 0.900'
+        alignment: CONSISTENT
+        notes: val=5.79; cohort percentile 0.900; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:255
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: C1ql2
+          val: 0.396723165095226
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.875
+        - gene: Bdnf
+          val: 5.79247094158302
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.9
+      region_fraction: 0.019
+      region_fraction_100um: 0.104
+      region_evidence: SELF
+  - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0641
+    lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_SUPT_0641
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0641 AD Serpinb7 Glut_1; region_fraction_100um=0.288; strict region_fraction=0.135.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: anteroventral nucleus of thalamus [UBERON:0002685]
+        node_b_value: Thalamus [MBA:549] count_100um=1189 [painted]; Anterodorsal nucleus [MBA:64] count_100um=1181 [painted]; medial forebrain bundle system [MBA:991] count_100um=633 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.288; strict region_fraction: 0.135; region_evidence: SELF'
+      - property: marker_C1ql2
+        node_a_value: C1ql2 — defining marker
+        node_b_value: 'C1ql2: 8.74; cohort_pct 0.958; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=8.74; cohort percentile 0.958; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Bdnf
+        node_a_value: Bdnf — defining marker
+        node_b_value: 'Bdnf: 6.44; cohort_pct 0.958; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.44; cohort percentile 0.958; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:255
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: C1ql2
+          val: 8.736388336520086
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.958
+          coverage: 1.0
+        - gene: Bdnf
+          val: 6.44061148922128
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.958
+          coverage: 1.0
+      region_fraction: 0.135
+      region_fraction_100um: 0.288
+      region_evidence: SELF
+  - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0642
+    lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_SUPT_0642
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0642 AV Col27a1 Glut_1; region_fraction_100um=0.913; strict region_fraction=0.719.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: anteroventral nucleus of thalamus [UBERON:0002685]
+        node_b_value: Thalamus [MBA:549] count_100um=1722 [painted]; Anteroventral nucleus of thalamus [MBA:255] count_100um=1572 [painted]; Lateral dorsal nucleus of thalamus [MBA:155] count_100um=589 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.913; strict region_fraction: 0.719; region_evidence: SELF'
+      - property: marker_C1ql2
+        node_a_value: C1ql2 — defining marker
+        node_b_value: 'C1ql2: 1.01; cohort_pct 0.917; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=1.01; cohort percentile 0.917; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Bdnf
+        node_a_value: Bdnf — defining marker
+        node_b_value: 'Bdnf: 3.51; cohort_pct 0.542; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.51; cohort percentile 0.542; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:255
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: C1ql2
+          val: 1.014391662173418
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.917
+          coverage: 1.0
+        - gene: Bdnf
+          val: 3.5087899801007048
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.542
+          coverage: 1.0
+      region_fraction: 0.719
+      region_fraction_100um: 0.913
+      region_evidence: SELF
+  - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0662
+    lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_SUPT_0662
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0662 TH Prkcd Grin2c Glut_9; region_fraction_100um=0.182; strict region_fraction=0.070.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: anteroventral nucleus of thalamus [UBERON:0002685]
+        node_b_value: Thalamus [MBA:549] count_100um=1348 [painted]; Anteromedial nucleus [MBA:127] count_100um=1149 [painted]; Anteromedial nucleus, dorsal part [MBA:1096] count_100um=940 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.182; strict region_fraction: 0.070; region_evidence: SELF'
+      - property: marker_C1ql2
+        node_a_value: C1ql2 — defining marker
+        node_b_value: 'C1ql2: 0.11; cohort_pct 0.792; child-coverage 0.667'
+        alignment: CONSISTENT
+        notes: 'val=0.11; cohort percentile 0.792; child-cluster coverage 0.667; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.964)'
+      - property: marker_Bdnf
+        node_a_value: Bdnf — defining marker
+        node_b_value: 'Bdnf: 4.09; cohort_pct 0.708; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=4.09; cohort percentile 0.708; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 3
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:255
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: C1ql2
+          val: 0.1122907911465576
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.816
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.792
+          coverage: 0.667
+        - gene: Bdnf
+          val: 4.094950264504397
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.708
+          coverage: 1.0
+      region_fraction: 0.07
+      region_fraction_100um: 0.182
+      region_evidence: SELF
+  - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0649
+    lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_SUPT_0649
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0649 CM-IAD-CL-PCN Sema5b Glut_1; region_fraction_100um=0.047; strict region_fraction=0.006.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: anteroventral nucleus of thalamus [UBERON:0002685]
+        node_b_value: Thalamus [MBA:549] count_100um=1328 [painted]; Mediodorsal nucleus of thalamus [MBA:362] count_100um=997 [painted]; Central lateral nucleus of the thalamus [MBA:575] count_100um=511 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.047; strict region_fraction: 0.006; region_evidence: SELF'
+      - property: marker_C1ql2
+        node_a_value: C1ql2 — defining marker
+        node_b_value: 'C1ql2: 0.14; cohort_pct 0.833; child-coverage 0.250'
+        alignment: CONSISTENT
+        notes: val=0.14; cohort percentile 0.833; child-cluster coverage 0.250; HIDDEN-1:1 signal — concentrated in a subset of children; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Bdnf
+        node_a_value: Bdnf — defining marker
+        node_b_value: 'Bdnf: 5.41; cohort_pct 0.833; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.41; cohort percentile 0.833; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 3
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:255
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: C1ql2
+          val: 0.14134080918888758
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.5
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.833
+          coverage: 0.25
+        - gene: Bdnf
+          val: 5.406141731006987
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.833
+          coverage: 1.0
+      region_fraction: 0.006
+      region_fraction_100um: 0.047
+      region_evidence: SELF
+  - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0501
+    lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_SUPT_0501
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0501 BST-po Iigp1 Glut_1; region_fraction_100um=0.153; strict region_fraction=0.012.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: anteroventral nucleus of thalamus [UBERON:0002685]
+        node_b_value: Thalamus [MBA:549] count_100um=431 [painted]; medial forebrain bundle system [MBA:991] count_100um=287 [painted]; Pallidum [MBA:803] count_100um=259 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.153; strict region_fraction: 0.012; region_evidence: SELF'
+      - property: marker_C1ql2
+        node_a_value: C1ql2 — defining marker
+        node_b_value: 'C1ql2: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Bdnf
+        node_a_value: Bdnf — defining marker
+        node_b_value: 'Bdnf: 1.21; cohort_pct 0.250; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=1.21; cohort percentile 0.250; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_C1ql2. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 2
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:255
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: C1ql2
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: Bdnf
+          val: 1.21490125574813
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.25
+          coverage: 1.0
+      region_fraction: 0.012
+      region_fraction_100um: 0.153
+      region_evidence: SELF

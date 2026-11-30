@@ -1,0 +1,101 @@
+{
+  "classical_node_id": "trn_ecel1_shell_neuron",
+  "classical_node_name": "TRN Ecel1+ shell (edge) GABAergic neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 2,
+  "n_candidates": 1,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Ecel1": {
+      "method": "PINNED_ID",
+      "symbol": "Ecel1",
+      "ncbi_gene_id": "NCBIGene:13599"
+    },
+    "Spp1": {
+      "method": "PINNED_ID",
+      "symbol": "Spp1",
+      "ncbi_gene_id": "NCBIGene:20750"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUBC_093",
+      "label": "093 RT-ZI Gnb3 Gaba",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": "GABA",
+      "parent_id": "CS20230722_CLAS_12",
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 1,
+        "cohort_size": 22,
+        "next_best_score": 3,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 22,
+            "filters": [
+              "region=MBA:262",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Ecel1",
+            "val": 6.0635353182453535,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.923
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "-Spp1",
+            "val": 0.4128355208838153,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.846
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.82,
+        "region_fraction_100um": 0.923,
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.4823663253697383,
+          "n_cells": 212,
+          "target_level": "subclass",
+          "target_name": "093 RT-ZI Gnb3 Gaba",
+          "score": 2
+        }
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "Spp1",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 0.413,
+          "sibling_pct": 0.974
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ],
+  "notes": "Hypothesis-mode subset of genuine Stage A output (top-60) for AT-best targets absent from the top-5; added for gen-report pairing (workflows/gen-report.md Step 3). 2026-11-29."
+}
