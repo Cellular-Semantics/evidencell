@@ -198,10 +198,25 @@ locate a cluster.
   intermediate cells.
 - Both dissections landing in WMB 2650 matches what the paper reports, a
   continuum within one type. It is not a limit of WMB resolution.
-- Not declared. `dlgn_core_relay_neuron` / `dlgn_shell_relay_neuron` are in
-  open PR #234. Revisit once it merges, using
-  `at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1`, most likely as
-  PARTIAL (dissection-enriched, graded).
+- **Declared 2026-11-27 (PR #265), PARTIAL on both nodes**, from
+  `at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1`:
+  `dlgn_core_relay_neuron` ← `LGd core` (682) and `dlgn_shell_relay_neuron` ←
+  `LGd shell` (330).
+  - Why PARTIAL: the labels are dissection enrichments (the authors call the
+    microdissections imperfect, quote `237389962_7f2e4fd0`), boundaries were
+    drawn against CCFv3 (`237389962_63fa365f`), and core/shell is graded
+    with intermediate Pvalb+Necab1 cells (`237389962_8e66b523`).
+  - Shell: the authors' statement that thin primate K-layer dissections
+    included neighbouring layers (`237389962_dbdd05c3`) is applied to the
+    mouse shell, explicitly marked as an inference.
+  - Negative result, recorded in both entries: core 97.2% and shell 99.7%
+    land in cluster 2650. Purity 0.66 / 0.34 and F1 0.80 / 0.51 (cluster)
+    only reflect the 2:1 cell ratio. Mapping either node to 2650 means
+    "same WMB cluster as its sibling".
+  - Follow-up: a real test needs cells whose core or shell identity is
+    fixed independently of dissection (CCF-registered spatial data, or
+    cells retrogradely labelled from V1 layer 1 for the shell). No further
+    AT from this dataset can resolve it.
 
 ## Declarations made (2026-11-26, branch content/thalamus-at-bakken2021-labels)
 
@@ -213,10 +228,12 @@ locate a cluster.
 | `vlgn_gabaergic_neuron` | GABA4 | same | PARTIAL |
 | `lgv_igl_gabaergic_neuron` | LGv/IGL GABA (GABA2-6) | at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1 | SUBSET |
 | `dlgn_gabaergic_interneuron` | dLGN GABA (Chrna1-3) | at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1 | EXACT (kept; notes and sources revised) |
+| `dlgn_core_relay_neuron` | LGd core | at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1 | PARTIAL (added 2026-11-27, PR #265) |
+| `dlgn_shell_relay_neuron` | LGd shell | same | PARTIAL (added 2026-11-27, PR #265) |
 
 ## Follow-ups
 
-- Once #234 merges, declare core/shell on the new dLGN relay subtype nodes.
+- ~~Once #234 merges, declare core/shell on the new dLGN relay subtype nodes.~~ Done in PR #265 (PARTIAL on both, negative result recorded).
 - Check Sox14 in the deposited counts for GABA4/GABA6. That decides whether
   a PARTIAL entry on `lgv_igl_sox14_gabaergic_neuron` is warranted.
 - IGL-only nodes are out of scope here. GABA6 (and the IGL part of GABA4) is

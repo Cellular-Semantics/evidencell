@@ -1,0 +1,433 @@
+{
+  "classical_node_id": "dlgn_relay_neuron",
+  "classical_node_name": "Dorsal lateral geniculate nucleus (dLGN) principal thalamocortical relay neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 2,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Pvalb": {
+      "method": "PINNED_ID",
+      "symbol": "Pvalb",
+      "ncbi_gene_id": "NCBIGene:19293"
+    },
+    "Calb1": {
+      "method": "PINNED_ID",
+      "symbol": "Calb1",
+      "ncbi_gene_id": "NCBIGene:12307"
+    },
+    "Necab1": {
+      "method": "PINNED_ID",
+      "symbol": "Necab1",
+      "ncbi_gene_id": "NCBIGene:69352"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUBC_151",
+      "label": "151 TH Prkcd Grin2c Glut",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_CLAS_18",
+      "discovery_score": {
+        "score": 7,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 4,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:170",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Pvalb",
+            "val": 1.3953198149433201,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.964,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.833
+              }
+            ],
+            "coverage": 0.929
+          },
+          {
+            "gene": "Calb1",
+            "val": 7.054686959892204,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.833
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Necab1",
+            "val": 7.039068555092012,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.833
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.068,
+        "region_fraction_100um": 0.102,
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.9129454217410915,
+          "n_cells": 1012,
+          "target_level": "subclass",
+          "target_name": "151 TH Prkcd Grin2c Glut",
+          "score": 3
+        }
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUBC_017",
+      "label": "017 CA3 Glut",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_CLAS_01",
+      "discovery_score": {
+        "score": 4,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 4,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:170",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Pvalb",
+            "val": 0.12584922058186568,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.64,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ],
+            "coverage": 0.409
+          },
+          {
+            "gene": "Calb1",
+            "val": 0.5715439157234904,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.977,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.333
+              }
+            ],
+            "coverage": 0.955
+          },
+          {
+            "gene": "Necab1",
+            "val": 1.8210605310980243,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.977,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.167
+              }
+            ],
+            "coverage": 0.955
+          }
+        ],
+        "region_fraction": 0.001,
+        "region_fraction_100um": 0.011,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUBC_110",
+      "label": "110 BST-po Iigp1 Glut",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_CLAS_13",
+      "discovery_score": {
+        "score": 3,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 4,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:170",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Pvalb",
+            "val": 0.348120689967905,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.333
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Calb1",
+            "val": 0.289609176544008,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Necab1",
+            "val": 0.705299647825102,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.0,
+        "region_fraction_100um": 0.02,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUBC_117",
+      "label": "117 LHA Barhl2 Glut",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_CLAS_13",
+      "discovery_score": {
+        "score": 2,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 4,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:170",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Pvalb",
+            "val": 0.3946526591545551,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.845,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.5
+              }
+            ],
+            "coverage": 0.714
+          },
+          {
+            "gene": "Calb1",
+            "val": 2.819974837403531,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.5
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Necab1",
+            "val": 2.5282456161240376,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.333
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_evidence": "DESCENDANT_ONLY"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUBC_168",
+      "label": "168 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_CLAS_19",
+      "discovery_score": {
+        "score": 2,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 4,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:170",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Pvalb",
+            "val": 0.4520928691931113,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.834,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.667
+              }
+            ],
+            "coverage": 0.695
+          },
+          {
+            "gene": "Calb1",
+            "val": 5.388498219867892,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.994,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.667
+              }
+            ],
+            "coverage": 0.988
+          },
+          {
+            "gene": "Necab1",
+            "val": 3.917434358326395,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.667
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_evidence": "DESCENDANT_ONLY"
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "Calb1",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 5.388,
+          "sibling_pct": 0.959
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}
