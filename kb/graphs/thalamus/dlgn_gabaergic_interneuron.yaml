@@ -402,8 +402,8 @@ edges:
   - id: edge_dlgn_gabaergic_interneuron_to_CS20230722_CLUS_3798
     lit_type: dlgn_gabaergic_interneuron
     taxonomy_type: CS20230722_CLUS_3798
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -491,7 +491,11 @@ edges:
         node_b_value: 'Hcn3: 0.36; cohort_pct 0.033'
         alignment: CONSISTENT
         notes: val=0.36; cohort percentile 0.033; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats: []
+    caveats:
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: Only 0.34 of source cells land on this cluster; the three published subtypes are pooled in the source group.
+      - caveat_type: SINGLE_DATASET
+        description: Single source dataset.
     discovery_score:
       score: 12
       rank_in_cohort: 1
@@ -561,6 +565,18 @@ edges:
         target_level: cluster
         target_name: 3798 SCsg Gabrr2 Gaba_1
         score: 3
+    confidence: LOW
+    confidence_score: 0.4
+    rationale: "[tier:NEXT] Best child cluster of CS20230722_SUPT_0872 in annotation transfer (at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1; F1=0.50, Purity 1.00, Coverage 0.34), with 5 of 5 markers CONSISTENT in atlas expression and the strongest thalamic signal among the supertype's children (region_fraction_100um: 0.282). Only about a third of source cells land here, so the cluster is a part of the classical type.\n"
+    reconciliation_note: "Paired with the parent supertype edge (CS20230722_SUPT_0872, broadMatch): the classical type spreads over several child clusters of that supertype, of which this cluster is the leading one by a slim margin.\n"
+    mapping_cardinality: "n:1"
+    proposed_experiments:
+      - Per-subtype annotation transfer (Chrna1, Chrna2, Chrna3) to test whether subtypes resolve to distinct child clusters; target cluster-level F1 >= 0.75.
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_gabaergic_interneuron_summary.md
+    unresolved_questions:
+      - Do the three published dLGN interneuron subtypes correspond to distinct child clusters of the 0872 supertype?
+    rationale_source_hash: a95f13b8
   - id: edge_dlgn_gabaergic_interneuron_to_CS20230722_CLUS_3799
     lit_type: dlgn_gabaergic_interneuron
     taxonomy_type: CS20230722_CLUS_3799
@@ -725,11 +741,17 @@ edges:
         target_level: cluster
         target_name: 3799 SCsg Gabrr2 Gaba_1
         score: 1
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] Minor share of source cells (F1=0.29, Coverage 0.17) on this child cluster of CS20230722_SUPT_0872, with markers concordant but no distinguishing support.\n"
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_gabaergic_interneuron_summary.md
+    rationale_source_hash: cd622abb
   - id: edge_dlgn_gabaergic_interneuron_to_CS20230722_CLUS_3797
     lit_type: dlgn_gabaergic_interneuron
     taxonomy_type: CS20230722_CLUS_3797
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -819,7 +841,9 @@ edges:
         notes: val=0.63; cohort percentile 0.098; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
-        description: AT cluster-level F1 = 0.476 is below the 0.5 threshold — source cells are scattered across multiple atlas clusters rather than concentrated here. Cleaner AT signal may live at a coarser taxonomy level.
+        description: Only 0.31 of source cells land on this cluster.
+      - caveat_type: DISCORDANT_ANATOMY
+        description: region_fraction_100um 0.138 with a mainly collicular location; boundary-level overlap with the dorsal lateral geniculate nucleus.
     discovery_score:
       score: 9
       rank_in_cohort: 3
@@ -889,6 +913,18 @@ edges:
         target_level: cluster
         target_name: 3797 SCsg Gabrr2 Gaba_1
         score: 2
+    confidence: LOW
+    confidence_score: 0.35
+    rationale: "[tier:NEXT] Second-ranked child cluster of CS20230722_SUPT_0872 in annotation transfer (at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1; F1=0.48, Purity 1.00, Coverage 0.31) with 5 of 5 markers CONSISTENT, but located mainly in the superior colliculus (region_fraction_100um: 0.138).\n"
+    reconciliation_note: "Near-tied with the leading child cluster of the same supertype; the classical type spreads over several clusters of CS20230722_SUPT_0872.\n"
+    mapping_cardinality: "n:1"
+    proposed_experiments:
+      - Per-subtype annotation transfer (Chrna1, Chrna2, Chrna3) to test whether subtypes resolve to distinct child clusters; target cluster-level F1 >= 0.75.
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_gabaergic_interneuron_summary.md
+    unresolved_questions:
+      - Which child clusters of the 0872 supertype are LGd-resident?
+    rationale_source_hash: 2b86ca84
   - id: edge_dlgn_gabaergic_interneuron_to_CS20230722_CLUS_3801
     lit_type: dlgn_gabaergic_interneuron
     taxonomy_type: CS20230722_CLUS_3801
@@ -1045,6 +1081,12 @@ edges:
       region_fraction: 0.095
       region_fraction_100um: 0.167
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.1
+    rationale: "[tier:CUT] Almost no source cells land on this child cluster (F1=0.06, Coverage 0.03).\n"
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_gabaergic_interneuron_summary.md
+    rationale_source_hash: 6c335b28
   - id: edge_dlgn_gabaergic_interneuron_to_CS20230722_CLUS_3800
     lit_type: dlgn_gabaergic_interneuron
     taxonomy_type: CS20230722_CLUS_3800
@@ -1203,11 +1245,17 @@ edges:
       region_fraction: 0.023
       region_fraction_100um: 0.022
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.1
+    rationale: "[tier:CUT] Almost no source cells land on this child cluster (F1=0.03, Coverage 0.01) and location is discordant (region_fraction_100um: 0.022).\n"
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_gabaergic_interneuron_summary.md
+    rationale_source_hash: e731079f
   - id: edge_dlgn_gabaergic_interneuron_to_CS20230722_SUPT_0872
     lit_type: dlgn_gabaergic_interneuron
     taxonomy_type: CS20230722_SUPT_0872
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:broadMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -1286,7 +1334,15 @@ edges:
         node_b_value: 'Hcn3: 0.67; cohort_pct 0.048; child-coverage 1.000'
         alignment: CONSISTENT
         notes: val=0.67; cohort percentile 0.048; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats: []
+    caveats:
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: Source cells spread across several child clusters; best child-cluster F1 is well below the supertype F1=1.00.
+      - caveat_type: DISCORDANT_ANATOMY
+        description: region_fraction_100um 0.132 and strict region_fraction 0.108; the supertype is mainly superior colliculus rather than the dorsal lateral geniculate nucleus.
+      - caveat_type: SINGLE_DATASET
+        description: Annotation transfer rests on a single source dataset with a derived pooled label.
+      - caveat_type: TAXONOMY_LEVEL_MISMATCH
+        description: Best mapping is at supertype level rather than cluster.
     discovery_score:
       score: 12
       rank_in_cohort: 1
@@ -1361,6 +1417,20 @@ edges:
         target_level: supertype
         target_name: 0872 SCsg Gabrr2 Gaba_1
         score: 3
+    confidence: MODERATE
+    confidence_score: 0.65
+    rationale: "[tier:STRONGEST] Annotation transfer of the dLGN GABA (Chrna1-3) source group (at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1) lands on CS20230722_SUPT_0872 with F1=1.00 and on its parent subclass with F1=1.00, and 5 of 5 markers CONSISTENT in atlas expression. The supertype is broader than the classical type (it also holds superior colliculus superficial-grey neurons) and region_fraction_100um: 0.132 shows only boundary-level overlap with the dorsal lateral geniculate nucleus, so the supportable call is a broader match.\n"
+    reconciliation_note: "Paired with the best child-cluster edge: the same annotation transfer distributes cells across child clusters (best child-cluster F1 is well below the supertype F1), so the supertype is the resolution at which the mapping is clean.\n"
+    mapping_cardinality: "1:n"
+    proposed_experiments:
+      - Score the Chrna1, Chrna2 and Chrna3 source clusters separately against the taxonomy to test whether subtypes resolve to distinct child clusters.
+      - Repeat annotation transfer with an independent dLGN interneuron dataset; target F1 >= 0.75 at supertype level.
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_gabaergic_interneuron_summary.md
+    unresolved_questions:
+      - Do the three published dLGN interneuron subtypes correspond to distinct child clusters of the 0872 supertype?
+      - Why is Hcn3 low in the atlas for a classical defining marker of this type?
+    rationale_source_hash: eae65cc4
   - id: edge_dlgn_gabaergic_interneuron_to_CS20230722_SUPT_0840
     lit_type: dlgn_gabaergic_interneuron
     taxonomy_type: CS20230722_SUPT_0840
@@ -1497,6 +1567,12 @@ edges:
       region_fraction: 0.009
       region_fraction_100um: 0.095
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.1
+    rationale: "[tier:CUT] Ventral lateral geniculate identity with transfer only at class level (F1=0.86 at class); Sox14 near absent and location discordant (region_fraction_100um: 0.095).\n"
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_gabaergic_interneuron_summary.md
+    rationale_source_hash: f926242c
   - id: edge_dlgn_gabaergic_interneuron_to_CS20230722_SUPT_0838
     lit_type: dlgn_gabaergic_interneuron
     taxonomy_type: CS20230722_SUPT_0838
@@ -1631,6 +1707,12 @@ edges:
       region_fraction: 0.067
       region_fraction_100um: 0.131
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.15
+    rationale: "[tier:CUT] Ventral lateral geniculate identity with transfer only at class level (F1=0.86 at class); Otx2 low relative to the tectal-like candidates.\n"
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_gabaergic_interneuron_summary.md
+    rationale_source_hash: d8271b70
   - id: edge_dlgn_gabaergic_interneuron_to_CS20230722_SUPT_0837
     lit_type: dlgn_gabaergic_interneuron
     taxonomy_type: CS20230722_SUPT_0837
@@ -1765,6 +1847,12 @@ edges:
       region_fraction: 0.171
       region_fraction_100um: 0.351
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.15
+    rationale: "[tier:CUT] Ventral lateral geniculate identity with transfer only at class level (F1=0.86 at class); Gad1 alignment only approximate.\n"
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_gabaergic_interneuron_summary.md
+    rationale_source_hash: 4ad69197
   - id: edge_dlgn_gabaergic_interneuron_to_CS20230722_SUPT_0836
     lit_type: dlgn_gabaergic_interneuron
     taxonomy_type: CS20230722_SUPT_0836
@@ -1899,3 +1987,9 @@ edges:
       region_fraction: 0.134
       region_fraction_100um: 0.28
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.1
+    rationale: "[tier:CUT] Ventral lateral geniculate identity with transfer only at class level (F1=0.86 at class); Otx2 near absent.\n"
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_gabaergic_interneuron_summary.md
+    rationale_source_hash: '28945910'
