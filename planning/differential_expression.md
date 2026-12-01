@@ -40,5 +40,9 @@ how to use DE in a workflow is in that workflow.
   an importer; the run shape stays the same.
 - Cell sets of non-taxonomy datasets are identified by dataset, labelset and
   label. When cell sets become nodes (`planning/at_linking_proposal.md` on
-  #286), DE rows should key on the same cell-set identity as AT rows.
+  #286), a cell-set node references its DE runs directly, validated on
+  write (the run's dataset and the node's label match), as for AT runs.
+  Until then `de_runs.lookup` by cell set and comparator is the route; it
+  stays as the fallback, and is always the route for atlas cell sets,
+  whose taxonomy YAML is flushed on re-ingest.
 - No content yet cites DE from a source study's own dataset.
