@@ -165,20 +165,26 @@ stable they are:
    service, a curated table, …) must state where its truth lives, what key
    it is reached by, how freshness is checked and how a failure is
    reported, before code depends on it.
-3. **Nodes link to stable things; results are indexed by cell set.** A
-   node carries links to stable biology: the dataset, the cell set in it
-   (dataset plus labelset plus label), the publication. It never carries
-   run ids or computed values that change on re-run. Results are indexed
-   by the cell sets their rows are about, not by run:
-   - an annotation-transfer row is keyed by (source cell set, target cell
-     set), so it can be found from either end. A run with many source
-     labels contributes only the rows for the node's cell set; the rest
-     of the run is irrelevant to that node.
-   - a differential expression row is keyed by (cell set, comparator).
+3. **Nodes link to stable things; runs are reached by reference or by key.**
+   A lit node carries links to stable biology: the dataset, the cell set in
+   it (dataset plus labelset plus label), the publication. It never carries
+   run ids or computed values that change on re-run.
+   - *A node that is the analysed cell set* (a cell-set node from an
+     external dataset, once those exist; see
+     `planning/at_linking_proposal.md`) references the runs that analysed
+     it directly. The reference is validated when written: the run exists,
+     and its dataset and the node's label appear in it.
+   - *Everything else is reached by key*, through an index derived from run
+     results. An annotation-transfer row is keyed by (source cell set,
+     target cell set), so it can be found from either end; a run with many
+     source labels contributes only the rows for the node's cell set. A
+     differential expression row is keyed by (cell set, comparator). Atlas
+     nodes are always reached this way, because taxonomy YAML is flushed on
+     re-ingest and an atlas node can be the target of any number of runs.
+   - Until cell-set nodes exist, lookup by key is the only mechanism (AT:
+     `at_source_sets` → `resolve_run_for_source`; DE: `de_runs.lookup`).
+     After that it stays as the fallback and for reverse lookups.
 
-   An atlas node reaches results through its own accession; a lit node
-   reaches them through its correspondence links. Re-running an analysis
-   adds rows to the index and never churns KB YAML.
 4. **Mapping hypotheses consume evidence; they don't own it.** No evidence
    may be reachable only through a mapping hypothesis, a report, a figure
    or a region file. A mapping hypothesis records how two nodes compare and

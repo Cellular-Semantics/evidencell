@@ -149,6 +149,30 @@ candidates have edges.
   `at_source_sets`), and `at_source_sets` is deprecated, not deleted, until
   the KB sweep is done.
 
+### Run references on cell-set nodes (when cell-set nodes exist)
+
+The cell-set node is the analysed cell set, so it references its runs
+directly rather than relying on a lookup by label:
+
+- `run_refs`: one entry per AT run (and, later, DE run) on this cell set,
+  each with its target taxonomy. Several runs are listed explicitly, so
+  choosing between them is visible data rather than "latest wins".
+- Validated on write. The hook's existing `check_run_refs` (the run is in
+  the index) gains a cross-check: the run's source dataset equals the
+  node's `dataset_accession`, and the node's label appears in the run's
+  result rows. A wrong run or a misspelt label fails when written, instead
+  of the run silently not being found.
+- Adding a run means adding a line to the cell-set node: honest
+  provenance, not churn. Lit nodes still never carry run ids.
+- Reverse lookups (which runs land on atlas node X) stay as an index
+  derived from run results; taxonomy YAML is flushed on re-ingest, so
+  atlas nodes cannot hold references.
+
+**Until then**, the current mechanism is the route, and it remains the
+fallback afterwards: `at_source_sets` → `resolve_run_for_source`, matching
+dataset, target taxonomy and source label (with the short-term fixes in
+§3: unreadable runs reported, "label not matched" separated from "no run").
+
 ## 5. Relation to the node-access principles and the LinkML store
 
 - *Any node fact reachable from the node:* AT is reachable from the classical
