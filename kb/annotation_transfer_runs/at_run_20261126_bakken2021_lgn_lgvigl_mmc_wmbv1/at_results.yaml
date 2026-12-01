@@ -1,9 +1,20 @@
 run_id: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1
 taxonomy_id: CCN20230722
 source_csv_relpath: f1_matrix.csv
-generated_at: '2026-12-01T16:57:50+00:00'
+generated_at: '2026-12-01T17:19:19+00:00'
 generator: src/evidencell/at_metrics.py::migrate_csv
 rows:
+- source_label: GABA2 (excluded; likely ZI)
+  taxonomy_level: CLASS
+  taxonomy_rank: 3
+  target_name: 12 HY GABA
+  target_accession: CS20230722_CLAS_12
+  n_cells: 26
+  coverage: 1.0
+  purity: 0.13612565445026178
+  f1: 0.23963133640552994
+  median_bootstrap: 1.0
+  mean_bootstrap: 1.0
 - source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLASS
   taxonomy_rank: 3
@@ -76,9 +87,9 @@ rows:
   target_name: 01 IT-ET Glut
   target_accession: CS20230722_CLAS_01
   n_cells: 15
-  coverage: 0.008130081300813009
+  coverage: 0.008246289169873557
   purity: 1.0
-  f1: 0.01612903225806452
+  f1: 0.016357688113413302
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -86,10 +97,10 @@ rows:
   taxonomy_rank: 3
   target_name: 12 HY GABA
   target_accession: CS20230722_CLAS_12
-  n_cells: 80
-  coverage: 0.04336043360433604
-  purity: 0.418848167539267
-  f1: 0.07858546168958742
+  n_cells: 54
+  coverage: 0.029686641011544807
+  purity: 0.28272251308900526
+  f1: 0.053731343283582096
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -98,9 +109,9 @@ rows:
   target_name: 18 TH Glut
   target_accession: CS20230722_CLAS_18
   n_cells: 1205
-  coverage: 0.6531165311653117
+  coverage: 0.662451896646509
   purity: 1.0
-  f1: 0.7901639344262296
+  f1: 0.796957671957672
   median_bootstrap: 1.0
   mean_bootstrap: 0.9998506224066389
 - source_label: other (non-LGv/IGL GABA)
@@ -109,9 +120,9 @@ rows:
   target_name: 20 MB GABA
   target_accession: CS20230722_CLAS_20
   n_cells: 452
-  coverage: 0.24498644986449863
+  coverage: 0.24848818031885653
   purity: 0.7571189279731994
-  f1: 0.37018837018837014
+  f1: 0.3741721854304636
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -120,11 +131,22 @@ rows:
   target_name: 31 OPC-Oligo
   target_accession: CS20230722_CLAS_31
   n_cells: 93
-  coverage: 0.05040650406504065
+  coverage: 0.05112699285321605
   purity: 1.0
-  f1: 0.09597523219814243
+  f1: 0.09728033472803346
   median_bootstrap: 1.0
   mean_bootstrap: 0.9996774193548387
+- source_label: GABA2 (excluded; likely ZI)
+  taxonomy_level: SUBCLASS
+  taxonomy_rank: 2
+  target_name: 101 ZI Pax6 Gaba
+  target_accession: CS20230722_SUBC_101
+  n_cells: 26
+  coverage: 1.0
+  purity: 0.5652173913043478
+  f1: 0.7222222222222222
+  median_bootstrap: 1.0
+  mean_bootstrap: 0.9996153846153846
 - source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUBCLASS
   taxonomy_rank: 2
@@ -230,9 +252,9 @@ rows:
   target_name: 006 L4/5 IT CTX Glut
   target_accession: CS20230722_SUBC_006
   n_cells: 15
-  coverage: 0.008130081300813009
+  coverage: 0.008246289169873557
   purity: 1.0
-  f1: 0.01612903225806452
+  f1: 0.016357688113413302
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -241,31 +263,20 @@ rows:
   target_name: 093 RT-ZI Gnb3 Gaba
   target_accession: CS20230722_SUBC_093
   n_cells: 54
-  coverage: 0.02926829268292683
+  coverage: 0.029686641011544807
   purity: 1.0
-  f1: 0.05687203791469195
+  f1: 0.05766150560597971
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: other (non-LGv/IGL GABA)
-  taxonomy_level: SUBCLASS
-  taxonomy_rank: 2
-  target_name: 101 ZI Pax6 Gaba
-  target_accession: CS20230722_SUBC_101
-  n_cells: 26
-  coverage: 0.014092140921409214
-  purity: 0.5652173913043478
-  f1: 0.027498677948175572
-  median_bootstrap: 1.0
-  mean_bootstrap: 0.9996153846153846
 - source_label: other (non-LGv/IGL GABA)
   taxonomy_level: SUBCLASS
   taxonomy_rank: 2
   target_name: 151 TH Prkcd Grin2c Glut
   target_accession: CS20230722_SUBC_151
   n_cells: 1205
-  coverage: 0.6531165311653117
+  coverage: 0.662451896646509
   purity: 1.0
-  f1: 0.7901639344262296
+  f1: 0.796957671957672
   median_bootstrap: 1.0
   mean_bootstrap: 0.9998672199170123
 - source_label: other (non-LGv/IGL GABA)
@@ -274,9 +285,9 @@ rows:
   target_name: 213 SCsg Gabrr2 Gaba
   target_accession: CS20230722_SUBC_213
   n_cells: 452
-  coverage: 0.24498644986449863
+  coverage: 0.24848818031885653
   purity: 0.9977924944812362
-  f1: 0.39338555265448216
+  f1: 0.397887323943662
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -285,9 +296,9 @@ rows:
   target_name: 326 OPC NN
   target_accession: CS20230722_SUBC_326
   n_cells: 28
-  coverage: 0.015176151761517615
+  coverage: 0.015393073117097306
   purity: 1.0
-  f1: 0.02989855846235985
+  f1: 0.030319436924742826
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -296,9 +307,31 @@ rows:
   target_name: 327 Oligo NN
   target_accession: CS20230722_SUBC_327
   n_cells: 65
-  coverage: 0.03523035230352303
+  coverage: 0.035733919736118745
   purity: 1.0
-  f1: 0.06806282722513088
+  f1: 0.06900212314225052
+  median_bootstrap: 1.0
+  mean_bootstrap: 1.0
+- source_label: GABA2 (excluded; likely ZI)
+  taxonomy_level: SUPERTYPE
+  taxonomy_rank: 1
+  target_name: 0461 ZI Pax6 Gaba_3
+  target_accession: CS20230722_SUPT_0461
+  n_cells: 2
+  coverage: 0.07692307692307693
+  purity: 0.4
+  f1: 0.12903225806451613
+  median_bootstrap: 1.0
+  mean_bootstrap: 1.0
+- source_label: GABA2 (excluded; likely ZI)
+  taxonomy_level: SUPERTYPE
+  taxonomy_rank: 1
+  target_name: 0465 ZI Pax6 Gaba_7
+  target_accession: CS20230722_SUPT_0465
+  n_cells: 24
+  coverage: 0.9230769230769231
+  purity: 1.0
+  f1: 0.9600000000000001
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: LGv/IGL GABA (GABA3-6)
@@ -560,9 +593,9 @@ rows:
   target_name: 0023 L4/5 IT CTX Glut_1
   target_accession: CS20230722_SUPT_0023
   n_cells: 8
-  coverage: 0.0045351473922902496
+  coverage: 0.004602991944764097
   purity: 1.0
-  f1: 0.009029345372460496
+  f1: 0.009163802978235968
   median_bootstrap: 1.0
   mean_bootstrap: 0.99625
 - source_label: other (non-LGv/IGL GABA)
@@ -571,9 +604,9 @@ rows:
   target_name: 0024 L4/5 IT CTX Glut_2
   target_accession: CS20230722_SUPT_0024
   n_cells: 5
-  coverage: 0.002834467120181406
+  coverage: 0.0028768699654775605
   purity: 1.0
-  f1: 0.005652911249293386
+  f1: 0.005737234652897304
   median_bootstrap: 1.0
   mean_bootstrap: 0.9960000000000001
 - source_label: other (non-LGv/IGL GABA)
@@ -582,31 +615,9 @@ rows:
   target_name: 0435 RT-ZI Gnb3 Gaba_5
   target_accession: CS20230722_SUPT_0435
   n_cells: 54
-  coverage: 0.030612244897959183
+  coverage: 0.031070195627157654
   purity: 1.0
-  f1: 0.05940594059405941
-  median_bootstrap: 1.0
-  mean_bootstrap: 1.0
-- source_label: other (non-LGv/IGL GABA)
-  taxonomy_level: SUPERTYPE
-  taxonomy_rank: 1
-  target_name: 0461 ZI Pax6 Gaba_3
-  target_accession: CS20230722_SUPT_0461
-  n_cells: 2
-  coverage: 0.0011337868480725624
-  purity: 0.4
-  f1: 0.0022611644997173543
-  median_bootstrap: 1.0
-  mean_bootstrap: 1.0
-- source_label: other (non-LGv/IGL GABA)
-  taxonomy_level: SUPERTYPE
-  taxonomy_rank: 1
-  target_name: 0465 ZI Pax6 Gaba_7
-  target_accession: CS20230722_SUPT_0465
-  n_cells: 24
-  coverage: 0.013605442176870748
-  purity: 1.0
-  f1: 0.026845637583892617
+  f1: 0.060267857142857144
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -615,9 +626,9 @@ rows:
   target_name: 0654 TH Prkcd Grin2c Glut_1
   target_accession: CS20230722_SUPT_0654
   n_cells: 3
-  coverage: 0.0017006802721088435
+  coverage: 0.0017261219792865361
   purity: 1.0
-  f1: 0.0033955857385398977
+  f1: 0.003446295232624928
   median_bootstrap: 0.85
   mean_bootstrap: 0.8833333333333333
 - source_label: other (non-LGv/IGL GABA)
@@ -626,9 +637,9 @@ rows:
   target_name: 0655 TH Prkcd Grin2c Glut_2
   target_accession: CS20230722_SUPT_0655
   n_cells: 961
-  coverage: 0.5447845804988662
+  coverage: 0.5529344073647872
   purity: 1.0
-  f1: 0.7053211009174312
+  f1: 0.7121155983697666
   median_bootstrap: 1.0
   mean_bootstrap: 0.9937773152965661
 - source_label: other (non-LGv/IGL GABA)
@@ -637,9 +648,9 @@ rows:
   target_name: 0657 TH Prkcd Grin2c Glut_4
   target_accession: CS20230722_SUPT_0657
   n_cells: 29
-  coverage: 0.016439909297052153
+  coverage: 0.01668584579976985
   purity: 1.0
-  f1: 0.03234802007808142
+  f1: 0.032823995472552346
   median_bootstrap: 1.0
   mean_bootstrap: 0.9955172413793104
 - source_label: other (non-LGv/IGL GABA)
@@ -648,9 +659,9 @@ rows:
   target_name: 0658 TH Prkcd Grin2c Glut_5
   target_accession: CS20230722_SUPT_0658
   n_cells: 16
-  coverage: 0.009070294784580499
+  coverage: 0.009205983889528193
   purity: 1.0
-  f1: 0.017977528089887642
+  f1: 0.018244013683010263
   median_bootstrap: 1.0
   mean_bootstrap: 0.97375
 - source_label: other (non-LGv/IGL GABA)
@@ -659,9 +670,9 @@ rows:
   target_name: 0659 TH Prkcd Grin2c Glut_6
   target_accession: CS20230722_SUPT_0659
   n_cells: 100
-  coverage: 0.05668934240362812
+  coverage: 0.05753739930955121
   purity: 1.0
-  f1: 0.1072961373390558
+  f1: 0.1088139281828074
   median_bootstrap: 1.0
   mean_bootstrap: 0.9838
 - source_label: other (non-LGv/IGL GABA)
@@ -670,9 +681,9 @@ rows:
   target_name: 0660 TH Prkcd Grin2c Glut_7
   target_accession: CS20230722_SUPT_0660
   n_cells: 15
-  coverage: 0.008503401360544218
+  coverage: 0.00863060989643268
   purity: 1.0
-  f1: 0.016863406408094434
+  f1: 0.017113519680547633
   median_bootstrap: 1.0
   mean_bootstrap: 0.9733333333333333
 - source_label: other (non-LGv/IGL GABA)
@@ -681,9 +692,9 @@ rows:
   target_name: 0661 TH Prkcd Grin2c Glut_8
   target_accession: CS20230722_SUPT_0661
   n_cells: 11
-  coverage: 0.006235827664399093
+  coverage: 0.006329113924050633
   purity: 1.0
-  f1: 0.0123943661971831
+  f1: 0.012578616352201257
   median_bootstrap: 1.0
   mean_bootstrap: 0.9972727272727273
 - source_label: other (non-LGv/IGL GABA)
@@ -692,9 +703,9 @@ rows:
   target_name: 0872 SCsg Gabrr2 Gaba_1
   target_accession: CS20230722_SUPT_0872
   n_cells: 443
-  coverage: 0.2511337868480726
+  coverage: 0.25489067894131184
   purity: 0.9977477477477478
-  f1: 0.40126811594202905
+  f1: 0.4060494958753437
   median_bootstrap: 1.0
   mean_bootstrap: 0.9994130925507901
 - source_label: other (non-LGv/IGL GABA)
@@ -703,9 +714,9 @@ rows:
   target_name: 0873 SCsg Gabrr2 Gaba_2
   target_accession: CS20230722_SUPT_0873
   n_cells: 1
-  coverage: 0.0005668934240362812
+  coverage: 0.0005753739930955121
   purity: 1.0
-  f1: 0.0011331444759206798
+  f1: 0.0011500862564692352
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -714,9 +725,9 @@ rows:
   target_name: 1179 OPC NN_1
   target_accession: CS20230722_SUPT_1179
   n_cells: 27
-  coverage: 0.015306122448979591
+  coverage: 0.015535097813578827
   purity: 1.0
-  f1: 0.03015075376884422
+  f1: 0.03059490084985836
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -725,9 +736,9 @@ rows:
   target_name: 1180 OPC NN_2
   target_accession: CS20230722_SUPT_1180
   n_cells: 1
-  coverage: 0.0005668934240362812
+  coverage: 0.0005753739930955121
   purity: 1.0
-  f1: 0.0011331444759206798
+  f1: 0.0011500862564692352
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -736,9 +747,9 @@ rows:
   target_name: 1181 COP NN_1
   target_accession: CS20230722_SUPT_1181
   n_cells: 11
-  coverage: 0.006235827664399093
+  coverage: 0.006329113924050633
   purity: 1.0
-  f1: 0.0123943661971831
+  f1: 0.012578616352201257
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -747,9 +758,9 @@ rows:
   target_name: 1182 NFOL NN_2
   target_accession: CS20230722_SUPT_1182
   n_cells: 1
-  coverage: 0.0005668934240362812
+  coverage: 0.0005753739930955121
   purity: 1.0
-  f1: 0.0011331444759206798
+  f1: 0.0011500862564692352
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -758,9 +769,9 @@ rows:
   target_name: 1183 MFOL NN_3
   target_accession: CS20230722_SUPT_1183
   n_cells: 5
-  coverage: 0.002834467120181406
+  coverage: 0.0028768699654775605
   purity: 1.0
-  f1: 0.005652911249293386
+  f1: 0.005737234652897304
   median_bootstrap: 1.0
   mean_bootstrap: 0.9640000000000001
 - source_label: other (non-LGv/IGL GABA)
@@ -769,11 +780,88 @@ rows:
   target_name: 1184 MOL NN_4
   target_accession: CS20230722_SUPT_1184
   n_cells: 47
-  coverage: 0.026643990929705215
+  coverage: 0.02704257767548907
   purity: 1.0
-  f1: 0.0519050248481502
+  f1: 0.052661064425770315
   median_bootstrap: 1.0
   mean_bootstrap: 0.9995744680851063
+- source_label: GABA2 (excluded; likely ZI)
+  taxonomy_level: CLUSTER
+  taxonomy_rank: 0
+  target_name: 1733 ZI Pax6 Gaba_3
+  target_accession: CS20230722_CLUS_1733
+  n_cells: 1
+  coverage: 0.043478260869565216
+  purity: 0.5
+  f1: 0.08
+  median_bootstrap: 1.0
+  mean_bootstrap: 1.0
+- source_label: GABA2 (excluded; likely ZI)
+  taxonomy_level: CLUSTER
+  taxonomy_rank: 0
+  target_name: 1735 ZI Pax6 Gaba_3
+  target_accession: CS20230722_CLUS_1735
+  n_cells: 1
+  coverage: 0.043478260869565216
+  purity: 1.0
+  f1: 0.08333333333333333
+  median_bootstrap: 1.0
+  mean_bootstrap: 1.0
+- source_label: GABA2 (excluded; likely ZI)
+  taxonomy_level: CLUSTER
+  taxonomy_rank: 0
+  target_name: 1758 ZI Pax6 Gaba_7
+  target_accession: CS20230722_CLUS_1758
+  n_cells: 3
+  coverage: 0.13043478260869565
+  purity: 1.0
+  f1: 0.23076923076923078
+  median_bootstrap: 1.0
+  mean_bootstrap: 0.9700000000000001
+- source_label: GABA2 (excluded; likely ZI)
+  taxonomy_level: CLUSTER
+  taxonomy_rank: 0
+  target_name: 1759 ZI Pax6 Gaba_7
+  target_accession: CS20230722_CLUS_1759
+  n_cells: 4
+  coverage: 0.17391304347826086
+  purity: 1.0
+  f1: 0.29629629629629634
+  median_bootstrap: 0.985
+  mean_bootstrap: 0.9725
+- source_label: GABA2 (excluded; likely ZI)
+  taxonomy_level: CLUSTER
+  taxonomy_rank: 0
+  target_name: 1761 ZI Pax6 Gaba_7
+  target_accession: CS20230722_CLUS_1761
+  n_cells: 1
+  coverage: 0.043478260869565216
+  purity: 1.0
+  f1: 0.08333333333333333
+  median_bootstrap: 1.0
+  mean_bootstrap: 1.0
+- source_label: GABA2 (excluded; likely ZI)
+  taxonomy_level: CLUSTER
+  taxonomy_rank: 0
+  target_name: 1763 ZI Pax6 Gaba_7
+  target_accession: CS20230722_CLUS_1763
+  n_cells: 1
+  coverage: 0.043478260869565216
+  purity: 1.0
+  f1: 0.08333333333333333
+  median_bootstrap: 0.97
+  mean_bootstrap: 0.97
+- source_label: GABA2 (excluded; likely ZI)
+  taxonomy_level: CLUSTER
+  taxonomy_rank: 0
+  target_name: 1764 ZI Pax6 Gaba_7
+  target_accession: CS20230722_CLUS_1764
+  n_cells: 12
+  coverage: 0.5217391304347826
+  purity: 1.0
+  f1: 0.6857142857142856
+  median_bootstrap: 1.0
+  mean_bootstrap: 0.9791666666666666
 - source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
@@ -1374,9 +1462,9 @@ rows:
   target_name: 0071 L4/5 IT CTX Glut_1
   target_accession: CS20230722_CLUS_0071
   n_cells: 7
-  coverage: 0.0043076923076923075
+  coverage: 0.004369538077403246
   purity: 1.0
-  f1: 0.008578431372549019
+  f1: 0.008701056556867622
   median_bootstrap: 1.0
   mean_bootstrap: 0.9814285714285714
 - source_label: other (non-LGv/IGL GABA)
@@ -1385,9 +1473,9 @@ rows:
   target_name: 0079 L4/5 IT CTX Glut_2
   target_accession: CS20230722_CLUS_0079
   n_cells: 2
-  coverage: 0.0012307692307692308
+  coverage: 0.0012484394506866417
   purity: 1.0
-  f1: 0.0024585125998770746
+  f1: 0.0024937655860349127
   median_bootstrap: 0.985
   mean_bootstrap: 0.985
 - source_label: other (non-LGv/IGL GABA)
@@ -1396,9 +1484,9 @@ rows:
   target_name: 0081 L4/5 IT CTX Glut_2
   target_accession: CS20230722_CLUS_0081
   n_cells: 2
-  coverage: 0.0012307692307692308
+  coverage: 0.0012484394506866417
   purity: 1.0
-  f1: 0.0024585125998770746
+  f1: 0.0024937655860349127
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -1407,9 +1495,9 @@ rows:
   target_name: 1600 RT-ZI Gnb3 Gaba_5
   target_accession: CS20230722_CLUS_1600
   n_cells: 3
-  coverage: 0.0018461538461538461
+  coverage: 0.0018726591760299626
   purity: 1.0
-  f1: 0.0036855036855036856
+  f1: 0.0037383177570093464
   median_bootstrap: 0.99
   mean_bootstrap: 0.9633333333333334
 - source_label: other (non-LGv/IGL GABA)
@@ -1418,9 +1506,9 @@ rows:
   target_name: 1601 RT-ZI Gnb3 Gaba_5
   target_accession: CS20230722_CLUS_1601
   n_cells: 15
-  coverage: 0.009230769230769232
+  coverage: 0.009363295880149813
   purity: 1.0
-  f1: 0.01829268292682927
+  f1: 0.01855287569573284
   median_bootstrap: 0.96
   mean_bootstrap: 0.95
 - source_label: other (non-LGv/IGL GABA)
@@ -1429,9 +1517,9 @@ rows:
   target_name: 1602 RT-ZI Gnb3 Gaba_5
   target_accession: CS20230722_CLUS_1602
   n_cells: 21
-  coverage: 0.012923076923076923
+  coverage: 0.013108614232209739
   purity: 1.0
-  f1: 0.02551640340218712
+  f1: 0.025878003696857676
   median_bootstrap: 0.98
   mean_bootstrap: 0.9585714285714285
 - source_label: other (non-LGv/IGL GABA)
@@ -1440,9 +1528,9 @@ rows:
   target_name: 1603 RT-ZI Gnb3 Gaba_5
   target_accession: CS20230722_CLUS_1603
   n_cells: 2
-  coverage: 0.0012307692307692308
+  coverage: 0.0012484394506866417
   purity: 1.0
-  f1: 0.0024585125998770746
+  f1: 0.0024937655860349127
   median_bootstrap: 0.98
   mean_bootstrap: 0.98
 - source_label: other (non-LGv/IGL GABA)
@@ -1451,97 +1539,20 @@ rows:
   target_name: 1604 RT-ZI Gnb3 Gaba_5
   target_accession: CS20230722_CLUS_1604
   n_cells: 1
-  coverage: 0.0006153846153846154
+  coverage: 0.0006242197253433209
   purity: 1.0
-  f1: 0.0012300123001230013
+  f1: 0.0012476606363069247
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: other (non-LGv/IGL GABA)
-  taxonomy_level: CLUSTER
-  taxonomy_rank: 0
-  target_name: 1733 ZI Pax6 Gaba_3
-  target_accession: CS20230722_CLUS_1733
-  n_cells: 1
-  coverage: 0.0006153846153846154
-  purity: 0.5
-  f1: 0.0012292562999385373
-  median_bootstrap: 1.0
-  mean_bootstrap: 1.0
-- source_label: other (non-LGv/IGL GABA)
-  taxonomy_level: CLUSTER
-  taxonomy_rank: 0
-  target_name: 1735 ZI Pax6 Gaba_3
-  target_accession: CS20230722_CLUS_1735
-  n_cells: 1
-  coverage: 0.0006153846153846154
-  purity: 1.0
-  f1: 0.0012300123001230013
-  median_bootstrap: 1.0
-  mean_bootstrap: 1.0
-- source_label: other (non-LGv/IGL GABA)
-  taxonomy_level: CLUSTER
-  taxonomy_rank: 0
-  target_name: 1758 ZI Pax6 Gaba_7
-  target_accession: CS20230722_CLUS_1758
-  n_cells: 3
-  coverage: 0.0018461538461538461
-  purity: 1.0
-  f1: 0.0036855036855036856
-  median_bootstrap: 1.0
-  mean_bootstrap: 0.9700000000000001
-- source_label: other (non-LGv/IGL GABA)
-  taxonomy_level: CLUSTER
-  taxonomy_rank: 0
-  target_name: 1759 ZI Pax6 Gaba_7
-  target_accession: CS20230722_CLUS_1759
-  n_cells: 4
-  coverage: 0.0024615384615384616
-  purity: 1.0
-  f1: 0.004910988336402701
-  median_bootstrap: 0.985
-  mean_bootstrap: 0.9725
-- source_label: other (non-LGv/IGL GABA)
-  taxonomy_level: CLUSTER
-  taxonomy_rank: 0
-  target_name: 1761 ZI Pax6 Gaba_7
-  target_accession: CS20230722_CLUS_1761
-  n_cells: 1
-  coverage: 0.0006153846153846154
-  purity: 1.0
-  f1: 0.0012300123001230013
-  median_bootstrap: 1.0
-  mean_bootstrap: 1.0
-- source_label: other (non-LGv/IGL GABA)
-  taxonomy_level: CLUSTER
-  taxonomy_rank: 0
-  target_name: 1763 ZI Pax6 Gaba_7
-  target_accession: CS20230722_CLUS_1763
-  n_cells: 1
-  coverage: 0.0006153846153846154
-  purity: 1.0
-  f1: 0.0012300123001230013
-  median_bootstrap: 0.97
-  mean_bootstrap: 0.97
-- source_label: other (non-LGv/IGL GABA)
-  taxonomy_level: CLUSTER
-  taxonomy_rank: 0
-  target_name: 1764 ZI Pax6 Gaba_7
-  target_accession: CS20230722_CLUS_1764
-  n_cells: 12
-  coverage: 0.0073846153846153844
-  purity: 1.0
-  f1: 0.014660965180207697
-  median_bootstrap: 1.0
-  mean_bootstrap: 0.9791666666666666
 - source_label: other (non-LGv/IGL GABA)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 2648 TH Prkcd Grin2c Glut_1
   target_accession: CS20230722_CLUS_2648
   n_cells: 2
-  coverage: 0.0012307692307692308
+  coverage: 0.0012484394506866417
   purity: 1.0
-  f1: 0.0024585125998770746
+  f1: 0.0024937655860349127
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -1550,9 +1561,9 @@ rows:
   target_name: 2650 TH Prkcd Grin2c Glut_2
   target_accession: CS20230722_CLUS_2650
   n_cells: 961
-  coverage: 0.5913846153846154
+  coverage: 0.5998751560549314
   purity: 1.0
-  f1: 0.7432327919566899
+  f1: 0.7499024580569645
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -1561,9 +1572,9 @@ rows:
   target_name: 2654 TH Prkcd Grin2c Glut_4
   target_accession: CS20230722_CLUS_2654
   n_cells: 29
-  coverage: 0.017846153846153845
+  coverage: 0.018102372034956304
   purity: 1.0
-  f1: 0.03506650544135429
+  f1: 0.035561005518087066
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -1572,9 +1583,9 @@ rows:
   target_name: 2655 TH Prkcd Grin2c Glut_5
   target_accession: CS20230722_CLUS_2655
   n_cells: 1
-  coverage: 0.0006153846153846154
+  coverage: 0.0006242197253433209
   purity: 1.0
-  f1: 0.0012300123001230013
+  f1: 0.0012476606363069247
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -1583,9 +1594,9 @@ rows:
   target_name: 2656 TH Prkcd Grin2c Glut_5
   target_accession: CS20230722_CLUS_2656
   n_cells: 3
-  coverage: 0.0018461538461538461
+  coverage: 0.0018726591760299626
   purity: 1.0
-  f1: 0.0036855036855036856
+  f1: 0.0037383177570093464
   median_bootstrap: 1.0
   mean_bootstrap: 0.94
 - source_label: other (non-LGv/IGL GABA)
@@ -1594,9 +1605,9 @@ rows:
   target_name: 2657 TH Prkcd Grin2c Glut_5
   target_accession: CS20230722_CLUS_2657
   n_cells: 6
-  coverage: 0.0036923076923076922
+  coverage: 0.003745318352059925
   purity: 1.0
-  f1: 0.007357449417535255
+  f1: 0.007462686567164179
   median_bootstrap: 1.0
   mean_bootstrap: 0.9816666666666668
 - source_label: other (non-LGv/IGL GABA)
@@ -1605,9 +1616,9 @@ rows:
   target_name: 2659 TH Prkcd Grin2c Glut_6
   target_accession: CS20230722_CLUS_2659
   n_cells: 1
-  coverage: 0.0006153846153846154
+  coverage: 0.0006242197253433209
   purity: 1.0
-  f1: 0.0012300123001230013
+  f1: 0.0012476606363069247
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -1616,9 +1627,9 @@ rows:
   target_name: 2660 TH Prkcd Grin2c Glut_6
   target_accession: CS20230722_CLUS_2660
   n_cells: 12
-  coverage: 0.0073846153846153844
+  coverage: 0.00749063670411985
   purity: 1.0
-  f1: 0.014660965180207697
+  f1: 0.01486988847583643
   median_bootstrap: 1.0
   mean_bootstrap: 0.9908333333333333
 - source_label: other (non-LGv/IGL GABA)
@@ -1627,9 +1638,9 @@ rows:
   target_name: 2662 TH Prkcd Grin2c Glut_6
   target_accession: CS20230722_CLUS_2662
   n_cells: 3
-  coverage: 0.0018461538461538461
+  coverage: 0.0018726591760299626
   purity: 1.0
-  f1: 0.0036855036855036856
+  f1: 0.0037383177570093464
   median_bootstrap: 0.93
   mean_bootstrap: 0.9366666666666666
 - source_label: other (non-LGv/IGL GABA)
@@ -1638,9 +1649,9 @@ rows:
   target_name: 2663 TH Prkcd Grin2c Glut_6
   target_accession: CS20230722_CLUS_2663
   n_cells: 1
-  coverage: 0.0006153846153846154
+  coverage: 0.0006242197253433209
   purity: 1.0
-  f1: 0.0012300123001230013
+  f1: 0.0012476606363069247
   median_bootstrap: 0.99
   mean_bootstrap: 0.99
 - source_label: other (non-LGv/IGL GABA)
@@ -1649,9 +1660,9 @@ rows:
   target_name: 2664 TH Prkcd Grin2c Glut_6
   target_accession: CS20230722_CLUS_2664
   n_cells: 68
-  coverage: 0.041846153846153845
+  coverage: 0.04244694132334582
   purity: 1.0
-  f1: 0.08033077377436502
+  f1: 0.08143712574850298
   median_bootstrap: 1.0
   mean_bootstrap: 0.9960294117647059
 - source_label: other (non-LGv/IGL GABA)
@@ -1660,9 +1671,9 @@ rows:
   target_name: 2665 TH Prkcd Grin2c Glut_7
   target_accession: CS20230722_CLUS_2665
   n_cells: 10
-  coverage: 0.006153846153846154
+  coverage: 0.006242197253433208
   purity: 1.0
-  f1: 0.012232415902140673
+  f1: 0.012406947890818858
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -1671,9 +1682,9 @@ rows:
   target_name: 2667 TH Prkcd Grin2c Glut_7
   target_accession: CS20230722_CLUS_2667
   n_cells: 3
-  coverage: 0.0018461538461538461
+  coverage: 0.0018726591760299626
   purity: 1.0
-  f1: 0.0036855036855036856
+  f1: 0.0037383177570093464
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -1682,9 +1693,9 @@ rows:
   target_name: 2671 TH Prkcd Grin2c Glut_8
   target_accession: CS20230722_CLUS_2671
   n_cells: 1
-  coverage: 0.0006153846153846154
+  coverage: 0.0006242197253433209
   purity: 1.0
-  f1: 0.0012300123001230013
+  f1: 0.0012476606363069247
   median_bootstrap: 0.81
   mean_bootstrap: 0.81
 - source_label: other (non-LGv/IGL GABA)
@@ -1693,9 +1704,9 @@ rows:
   target_name: 2672 TH Prkcd Grin2c Glut_8
   target_accession: CS20230722_CLUS_2672
   n_cells: 5
-  coverage: 0.003076923076923077
+  coverage: 0.003121098626716604
   purity: 1.0
-  f1: 0.006134969325153375
+  f1: 0.006222775357809583
   median_bootstrap: 1.0
   mean_bootstrap: 0.992
 - source_label: other (non-LGv/IGL GABA)
@@ -1704,9 +1715,9 @@ rows:
   target_name: 2673 TH Prkcd Grin2c Glut_8
   target_accession: CS20230722_CLUS_2673
   n_cells: 4
-  coverage: 0.0024615384615384616
+  coverage: 0.0024968789013732834
   purity: 1.0
-  f1: 0.004910988336402701
+  f1: 0.0049813200498132005
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -1715,9 +1726,9 @@ rows:
   target_name: 3797 SCsg Gabrr2 Gaba_1
   target_accession: CS20230722_CLUS_3797
   n_cells: 113
-  coverage: 0.06953846153846154
+  coverage: 0.07053682896379526
   purity: 1.0
-  f1: 0.13003452243958571
+  f1: 0.13177842565597667
   median_bootstrap: 1.0
   mean_bootstrap: 0.9778761061946902
 - source_label: other (non-LGv/IGL GABA)
@@ -1726,9 +1737,9 @@ rows:
   target_name: 3798 SCsg Gabrr2 Gaba_1
   target_accession: CS20230722_CLUS_3798
   n_cells: 122
-  coverage: 0.07507692307692308
+  coverage: 0.07615480649188515
   purity: 1.0
-  f1: 0.1396680022896394
+  f1: 0.14153132250580047
   median_bootstrap: 1.0
   mean_bootstrap: 0.9822131147540983
 - source_label: other (non-LGv/IGL GABA)
@@ -1737,9 +1748,9 @@ rows:
   target_name: 3799 SCsg Gabrr2 Gaba_1
   target_accession: CS20230722_CLUS_3799
   n_cells: 62
-  coverage: 0.038153846153846156
+  coverage: 0.03870162297128589
   purity: 1.0
-  f1: 0.07350326022525193
+  f1: 0.07451923076923075
   median_bootstrap: 1.0
   mean_bootstrap: 0.9737096774193548
 - source_label: other (non-LGv/IGL GABA)
@@ -1748,9 +1759,9 @@ rows:
   target_name: 3800 SCsg Gabrr2 Gaba_1
   target_accession: CS20230722_CLUS_3800
   n_cells: 5
-  coverage: 0.003076923076923077
+  coverage: 0.003121098626716604
   purity: 1.0
-  f1: 0.006134969325153375
+  f1: 0.006222775357809583
   median_bootstrap: 0.93
   mean_bootstrap: 0.9339999999999999
 - source_label: other (non-LGv/IGL GABA)
@@ -1759,9 +1770,9 @@ rows:
   target_name: 3801 SCsg Gabrr2 Gaba_1
   target_accession: CS20230722_CLUS_3801
   n_cells: 11
-  coverage: 0.00676923076923077
+  coverage: 0.00686641697877653
   purity: 1.0
-  f1: 0.013447432762836185
+  f1: 0.013639181649101056
   median_bootstrap: 1.0
   mean_bootstrap: 0.989090909090909
 - source_label: other (non-LGv/IGL GABA)
@@ -1770,9 +1781,9 @@ rows:
   target_name: 3802 SCsg Gabrr2 Gaba_1
   target_accession: CS20230722_CLUS_3802
   n_cells: 14
-  coverage: 0.008615384615384615
+  coverage: 0.008739076154806492
   purity: 1.0
-  f1: 0.01708358755338621
+  f1: 0.017326732673267328
   median_bootstrap: 1.0
   mean_bootstrap: 0.9707142857142858
 - source_label: other (non-LGv/IGL GABA)
@@ -1781,9 +1792,9 @@ rows:
   target_name: 3803 SCsg Gabrr2 Gaba_1
   target_accession: CS20230722_CLUS_3803
   n_cells: 9
-  coverage: 0.005538461538461538
+  coverage: 0.0056179775280898875
   purity: 1.0
-  f1: 0.011015911872705017
+  f1: 0.0111731843575419
   median_bootstrap: 0.98
   mean_bootstrap: 0.9600000000000001
 - source_label: other (non-LGv/IGL GABA)
@@ -1792,9 +1803,9 @@ rows:
   target_name: 3804 SCsg Gabrr2 Gaba_1
   target_accession: CS20230722_CLUS_3804
   n_cells: 21
-  coverage: 0.012923076923076923
+  coverage: 0.013108614232209739
   purity: 1.0
-  f1: 0.02551640340218712
+  f1: 0.025878003696857676
   median_bootstrap: 1.0
   mean_bootstrap: 0.9814285714285714
 - source_label: other (non-LGv/IGL GABA)
@@ -1803,9 +1814,9 @@ rows:
   target_name: 3805 SCsg Gabrr2 Gaba_1
   target_accession: CS20230722_CLUS_3805
   n_cells: 3
-  coverage: 0.0018461538461538461
+  coverage: 0.0018726591760299626
   purity: 1.0
-  f1: 0.0036855036855036856
+  f1: 0.0037383177570093464
   median_bootstrap: 1.0
   mean_bootstrap: 0.9933333333333333
 - source_label: other (non-LGv/IGL GABA)
@@ -1814,9 +1825,9 @@ rows:
   target_name: 3807 SCsg Gabrr2 Gaba_1
   target_accession: CS20230722_CLUS_3807
   n_cells: 1
-  coverage: 0.0006153846153846154
+  coverage: 0.0006242197253433209
   purity: 1.0
-  f1: 0.0012300123001230013
+  f1: 0.0012476606363069247
   median_bootstrap: 0.99
   mean_bootstrap: 0.99
 - source_label: other (non-LGv/IGL GABA)
@@ -1825,9 +1836,9 @@ rows:
   target_name: 3809 SCsg Gabrr2 Gaba_2
   target_accession: CS20230722_CLUS_3809
   n_cells: 1
-  coverage: 0.0006153846153846154
+  coverage: 0.0006242197253433209
   purity: 1.0
-  f1: 0.0012300123001230013
+  f1: 0.0012476606363069247
   median_bootstrap: 0.96
   mean_bootstrap: 0.96
 - source_label: other (non-LGv/IGL GABA)
@@ -1836,9 +1847,9 @@ rows:
   target_name: 5269 OPC NN_1
   target_accession: CS20230722_CLUS_5269
   n_cells: 24
-  coverage: 0.014769230769230769
+  coverage: 0.0149812734082397
   purity: 1.0
-  f1: 0.029108550636749542
+  f1: 0.02952029520295203
   median_bootstrap: 1.0
   mean_bootstrap: 0.99625
 - source_label: other (non-LGv/IGL GABA)
@@ -1847,9 +1858,9 @@ rows:
   target_name: 5270 OPC NN_1
   target_accession: CS20230722_CLUS_5270
   n_cells: 1
-  coverage: 0.0006153846153846154
+  coverage: 0.0006242197253433209
   purity: 1.0
-  f1: 0.0012300123001230013
+  f1: 0.0012476606363069247
   median_bootstrap: 0.99
   mean_bootstrap: 0.99
 - source_label: other (non-LGv/IGL GABA)
@@ -1858,9 +1869,9 @@ rows:
   target_name: 5271 OPC NN_2
   target_accession: CS20230722_CLUS_5271
   n_cells: 1
-  coverage: 0.0006153846153846154
+  coverage: 0.0006242197253433209
   purity: 1.0
-  f1: 0.0012300123001230013
+  f1: 0.0012476606363069247
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -1869,9 +1880,9 @@ rows:
   target_name: 5272 COP NN_1
   target_accession: CS20230722_CLUS_5272
   n_cells: 2
-  coverage: 0.0012307692307692308
+  coverage: 0.0012484394506866417
   purity: 1.0
-  f1: 0.0024585125998770746
+  f1: 0.0024937655860349127
   median_bootstrap: 0.995
   mean_bootstrap: 0.995
 - source_label: other (non-LGv/IGL GABA)
@@ -1880,9 +1891,9 @@ rows:
   target_name: 5274 COP NN_1
   target_accession: CS20230722_CLUS_5274
   n_cells: 1
-  coverage: 0.0006153846153846154
+  coverage: 0.0006242197253433209
   purity: 1.0
-  f1: 0.0012300123001230013
+  f1: 0.0012476606363069247
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -1891,9 +1902,9 @@ rows:
   target_name: 5275 COP NN_1
   target_accession: CS20230722_CLUS_5275
   n_cells: 1
-  coverage: 0.0006153846153846154
+  coverage: 0.0006242197253433209
   purity: 1.0
-  f1: 0.0012300123001230013
+  f1: 0.0012476606363069247
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -1902,9 +1913,9 @@ rows:
   target_name: 5276 COP NN_1
   target_accession: CS20230722_CLUS_5276
   n_cells: 2
-  coverage: 0.0012307692307692308
+  coverage: 0.0012484394506866417
   purity: 1.0
-  f1: 0.0024585125998770746
+  f1: 0.0024937655860349127
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -1913,9 +1924,9 @@ rows:
   target_name: 5279 NFOL NN_2
   target_accession: CS20230722_CLUS_5279
   n_cells: 1
-  coverage: 0.0006153846153846154
+  coverage: 0.0006242197253433209
   purity: 1.0
-  f1: 0.0012300123001230013
+  f1: 0.0012476606363069247
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -1924,9 +1935,9 @@ rows:
   target_name: 5282 MFOL NN_3
   target_accession: CS20230722_CLUS_5282
   n_cells: 3
-  coverage: 0.0018461538461538461
+  coverage: 0.0018726591760299626
   purity: 1.0
-  f1: 0.0036855036855036856
+  f1: 0.0037383177570093464
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -1935,9 +1946,9 @@ rows:
   target_name: 5283 MFOL NN_3
   target_accession: CS20230722_CLUS_5283
   n_cells: 1
-  coverage: 0.0006153846153846154
+  coverage: 0.0006242197253433209
   purity: 1.0
-  f1: 0.0012300123001230013
+  f1: 0.0012476606363069247
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -1946,9 +1957,9 @@ rows:
   target_name: 5284 MOL NN_4
   target_accession: CS20230722_CLUS_5284
   n_cells: 7
-  coverage: 0.0043076923076923075
+  coverage: 0.004369538077403246
   purity: 1.0
-  f1: 0.008578431372549019
+  f1: 0.008701056556867622
   median_bootstrap: 1.0
   mean_bootstrap: 0.9457142857142857
 - source_label: other (non-LGv/IGL GABA)
@@ -1957,9 +1968,9 @@ rows:
   target_name: 5285 MOL NN_4
   target_accession: CS20230722_CLUS_5285
   n_cells: 23
-  coverage: 0.014153846153846154
+  coverage: 0.01435705368289638
   purity: 1.0
-  f1: 0.0279126213592233
+  f1: 0.02830769230769231
   median_bootstrap: 1.0
   mean_bootstrap: 0.991304347826087
 - source_label: other (non-LGv/IGL GABA)
@@ -1968,9 +1979,9 @@ rows:
   target_name: 5286 MOL NN_4
   target_accession: CS20230722_CLUS_5286
   n_cells: 4
-  coverage: 0.0024615384615384616
+  coverage: 0.0024968789013732834
   purity: 1.0
-  f1: 0.004910988336402701
+  f1: 0.0049813200498132005
   median_bootstrap: 1.0
   mean_bootstrap: 0.96
 - source_label: other (non-LGv/IGL GABA)
@@ -1979,8 +1990,8 @@ rows:
   target_name: 5287 MOL NN_4
   target_accession: CS20230722_CLUS_5287
   n_cells: 6
-  coverage: 0.0036923076923076922
+  coverage: 0.003745318352059925
   purity: 1.0
-  f1: 0.007357449417535255
+  f1: 0.007462686567164179
   median_bootstrap: 1.0
   mean_bootstrap: 0.9899999999999999

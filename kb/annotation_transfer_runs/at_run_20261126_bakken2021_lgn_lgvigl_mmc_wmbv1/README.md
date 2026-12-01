@@ -13,8 +13,10 @@ h5ad build, mapping).
 "LGv/IGL GABA (GABA2-6)" → "LGv/IGL GABA (GABA3-6)", same run id, re-scored
 from the same `mmc_results.csv`). Only 3 of GABA2's 26 cells came from the
 LGv dissection, and 24/26 land in WMB 0465 ZI Pax6 Gaba_7 (F1 0.96, purity
-1.0), so it is treated as likely zona incerta contamination. It is also not
-declared on `vlgn_gabaergic_neuron`. See `manifest.yaml` caveat (0); the
+1.0), so it is treated as likely zona incerta contamination. Its cells keep their
+own label, "GABA2 (excluded; likely ZI)", so they stay in the purity
+denominator and their row shows the ZI landing. It is also not declared on
+`vlgn_gabaergic_neuron`. See `manifest.yaml` caveat (0); the
 GABA2-6 numbers are in git history.
 
 ## Why this pool
@@ -57,4 +59,12 @@ just register-at-run
 The pool splits mainly across two WMB subclasses (203, 109), each pure within
 this dataset; 20 GABA5 cells land in 101 ZI Pax6 Gaba, alongside the
 excluded GABA2 cells.
+
+| Source label | Level | Best WMB target | Coverage | Purity | F1 | Cells |
+|---|---|---|---|---|---|---|
+| GABA2 (excluded; likely ZI) | subclass | 101 ZI Pax6 Gaba | 1.00 | 0.57 | 0.72 | 26 |
+| | supertype | 0465 ZI Pax6 Gaba_7 | 0.92 | 1.00 | 0.96 | 24 |
+
+Not declared on any node; recorded so the exclusion's evidence stays in
+this run.
 See `manifest.yaml` caveats.

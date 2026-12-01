@@ -10,9 +10,9 @@ source_cluster_label: >
   found in dLGN but are located only in the adjacent thalamic nuclei; IGL,
   LGv, and LP") pooled as "LGv/IGL GABA (GABA3-6)" (269 cells). GABA2 (26)
   is excluded from the pool as likely zona incerta contamination (see
-  caveat 0). Every other non-"Low Quality" cell, GABA2 included, is
-  "other (non-LGv/IGL GABA)" (1,845 cells), so purity is measured against
-  the whole dataset. The pool is chosen from the
+  caveat 0) and carries its own label, "GABA2 (excluded; likely ZI)" (26
+  cells). Every other non-"Low Quality" cell is "other (non-LGv/IGL GABA)"
+  (1,819 cells), so purity is measured against the whole dataset. The pool is chosen from the
   paper's anatomical assignment (Figure 4C, marker genes checked against
   Allen Brain Atlas ISH), not from the WMBv1 mapping; the one exception
   is the GABA2 exclusion (caveat 0), which also used the WMBv1 landing.
@@ -68,7 +68,13 @@ caveats: >
   (203) F1 0.66 -> 0.70; 101 ZI Pax6 Gaba 46 -> 20 cells (GABA5 only);
   0465 ZI Pax6 Gaba_7 no longer receives pool cells; class 12 HY GABA F1
   0.57 -> 0.48. Best targets at every rank unchanged. The GABA2-6 numbers
-  are in git history (commit 371bab9 and earlier).
+  are in git history (commit 371bab9 and earlier). The GABA2 cells keep a
+  label of their own rather than being folded into "other" or dropped:
+  they stay in the purity denominator (dropping them would raise 101 ZI
+  Pax6 Gaba purity to 1.0 by hiding cells that share that target), and
+  their row records the evidence for the exclusion in this run (best
+  supertype 0465 ZI Pax6 Gaba_7, F1 0.96, purity 1.0; subclass 101 ZI Pax6
+  Gaba F1 0.72). Pool rows are identical under either labelling.
   (1) Derived pooled label, declared as the at_source_sets correspondence
   (SUBSET) of lgv_igl_gabaergic_neuron. Per-cluster numbers are in the
   published-label run at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1;
@@ -77,7 +83,7 @@ caveats: >
   (2) The pool spans three WMB subclasses: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2
   Gaba (143 cells, purity 1.0; GABA3, GABA4, GABA6), 109 LGv-ZI Otx2 Gaba
   (90, purity 1.0; GABA5) and 101 ZI Pax6 Gaba (20, purity 0.43 because the
-  excluded GABA2 cells also land there; part of GABA5). They sit in two WMB
+  26 "GABA2 (excluded; likely ZI)" cells also land there; part of GABA5). They sit in two WMB
   classes (20 MB GABA 145, 12 HY GABA 111), so best class F1 is low (0.48
   for 12 HY GABA, 0.34 for 20 MB GABA) and best subclass F1 0.70. Read this
   as LGv/IGL GABAergic neurons spanning several WMB subclasses, not as a

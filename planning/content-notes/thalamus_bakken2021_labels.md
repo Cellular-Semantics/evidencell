@@ -139,7 +139,10 @@ locate a cluster.
   - **Pool rebuilt (2026-12-01, curator, #283):** GABA2 also removed from
     the pooled label on `lgv_igl_gabaergic_neuron`, now "LGv/IGL GABA
     (GABA3-6)" (269 cells). Same run id, amended in place and re-scored from
-    the same `mmc_results.csv`. Best targets unchanged; best subclass (203)
+    the same `mmc_results.csv`. The GABA2 cells carry their own label in
+    that run, "GABA2 (excluded; likely ZI)", rather than "other", so they
+    stay in the purity denominator and the run shows their ZI landing
+    (0465, F1 0.96); it is declared on no node. Best targets unchanged; best subclass (203)
     F1 0.66 → 0.70; 101 ZI Pax6 Gaba 46 → 20 cells (GABA5 only); 0465 no
     longer receives pool cells. GABA2 is now declared on no node. The run's
     `manifest.yaml` caveat (0) and the node's entry notes record this.

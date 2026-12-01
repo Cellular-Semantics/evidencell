@@ -2,9 +2,49 @@ run_id: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1
 taxonomy_id: CCN20230722
 normalisation: best
 source_csv_relpath: f1_matrix_best.csv
-generated_at: '2026-12-01T16:57:50+00:00'
+generated_at: '2026-12-01T17:19:19+00:00'
 generator: src/evidencell/at_metrics.py::migrate_csv
 rows:
+- source_label: GABA2 (excluded; likely ZI)
+  taxonomy_level: CLASS
+  taxonomy_rank: 3
+  target_name: 12 HY GABA
+  target_accession: CS20230722_CLAS_12
+  n_cells: 26
+  coverage: 1.0
+  purity: 0.13612565445026178
+  f1: 0.23963133640552994
+  median_bootstrap: 1.0
+- source_label: GABA2 (excluded; likely ZI)
+  taxonomy_level: SUBCLASS
+  taxonomy_rank: 2
+  target_name: 101 ZI Pax6 Gaba
+  target_accession: CS20230722_SUBC_101
+  n_cells: 26
+  coverage: 1.0
+  purity: 0.5652173913043478
+  f1: 0.7222222222222222
+  median_bootstrap: 1.0
+- source_label: GABA2 (excluded; likely ZI)
+  taxonomy_level: SUPERTYPE
+  taxonomy_rank: 1
+  target_name: 0465 ZI Pax6 Gaba_7
+  target_accession: CS20230722_SUPT_0465
+  n_cells: 24
+  coverage: 0.9230769230769231
+  purity: 1.0
+  f1: 0.9600000000000001
+  median_bootstrap: 1.0
+- source_label: GABA2 (excluded; likely ZI)
+  taxonomy_level: CLUSTER
+  taxonomy_rank: 0
+  target_name: 1764 ZI Pax6 Gaba_7
+  target_accession: CS20230722_CLUS_1764
+  n_cells: 12
+  coverage: 0.5217391304347826
+  purity: 1.0
+  f1: 0.6857142857142856
+  median_bootstrap: 1.0
 - source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLASS
   taxonomy_rank: 3
@@ -51,9 +91,9 @@ rows:
   target_name: 18 TH Glut
   target_accession: CS20230722_CLAS_18
   n_cells: 1205
-  coverage: 0.6531165311653117
+  coverage: 0.662451896646509
   purity: 1.0
-  f1: 0.7901639344262296
+  f1: 0.796957671957672
   median_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
   taxonomy_level: SUBCLASS
@@ -61,9 +101,9 @@ rows:
   target_name: 151 TH Prkcd Grin2c Glut
   target_accession: CS20230722_SUBC_151
   n_cells: 1205
-  coverage: 0.6531165311653117
+  coverage: 0.662451896646509
   purity: 1.0
-  f1: 0.7901639344262296
+  f1: 0.796957671957672
   median_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
   taxonomy_level: SUPERTYPE
@@ -71,9 +111,9 @@ rows:
   target_name: 0655 TH Prkcd Grin2c Glut_2
   target_accession: CS20230722_SUPT_0655
   n_cells: 961
-  coverage: 0.5447845804988662
+  coverage: 0.5529344073647872
   purity: 1.0
-  f1: 0.7053211009174312
+  f1: 0.7121155983697666
   median_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
   taxonomy_level: CLUSTER
@@ -81,7 +121,7 @@ rows:
   target_name: 2650 TH Prkcd Grin2c Glut_2
   target_accession: CS20230722_CLUS_2650
   n_cells: 961
-  coverage: 0.5913846153846154
+  coverage: 0.5998751560549314
   purity: 1.0
-  f1: 0.7432327919566899
+  f1: 0.7499024580569645
   median_bootstrap: 1.0
