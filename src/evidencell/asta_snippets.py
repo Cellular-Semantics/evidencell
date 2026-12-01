@@ -22,9 +22,12 @@ open-access PDF (``--no-pdf`` declines PDFs). Passages carry their source
 method -- ``EUROPEPMC_FULLTEXT``, ``PREPRINT_FULLTEXT`` or ``PDF_FULLTEXT`` --
 because text extracted from a PDF is a weaker oracle for verbatim quotes than
 JATS, and a preprint may differ from the published version. Paragraphs are
-ranked against the node's query by term overlap; the top ``per_paper`` are
-kept within what is left of the token budget, each with the licence the source
-declares. A paper with no reachable text is listed in ``gap_papers`` with the
+ranked against the node's query by BM25 within the paper; the top
+``per_paper`` are kept, taken before the snippets but within at most
+``FULLTEXT_BUDGET_SHARE`` of the token budget, each with the licence the source
+declares. A paper whose only hits are its title or reference list counts as
+silent. A JATS file a person adopted into the paper-access store is used too
+(``ADOPTED_FULLTEXT``). A paper with no reachable text is listed in ``gap_papers`` with the
 reason. Nothing is dropped silently.
 
 The API key is read from ``ASTA_API_KEY`` and only ever sent as a header.
@@ -53,6 +56,9 @@ SNIPPET_URL = "https://api.semanticscholar.org/graph/v1/snippet/search"
 FETCH_LIMIT = 1000
 DEFAULT_PER_PAPER = 5
 DEFAULT_BUDGET_TOKENS = 30_000
+# Full-text passages are taken before snippets (see run()), but never more than
+# this share of the budget, so a run with many silent papers keeps its snippets.
+FULLTEXT_BUDGET_SHARE = 0.5
 MAX_QUERY_CHARS = 300
 # The endpoint takes paperIds as one comma-separated parameter; keep URLs sane.
 PAPER_ID_CHUNK = 100
@@ -62,6 +68,8 @@ SOURCE_ASTA_SNIPPET = "ASTA_SNIPPET"
 SOURCE_EUROPEPMC_FULLTEXT = "EUROPEPMC_FULLTEXT"
 SOURCE_PREPRINT_FULLTEXT = "PREPRINT_FULLTEXT"
 SOURCE_PDF_FULLTEXT = "PDF_FULLTEXT"
+# A file a person supplied with `paper-access adopt`, from wherever they found it.
+SOURCE_ADOPTED_FULLTEXT = "ADOPTED_FULLTEXT"
 _JATS_SOURCE = {
     "europepmc": SOURCE_EUROPEPMC_FULLTEXT,
     "preprint_server": SOURCE_PREPRINT_FULLTEXT,
@@ -119,9 +127,15 @@ Fetcher = Callable[[str, str], Any]
 
 
 def search(query: str, corpus_ids: list[str], *, key: str,
-           limit: int = FETCH_LIMIT, get: Fetcher = _get_json) -> list[dict]:
-    """All snippets matching `query` in `corpus_ids`, highest score first."""
+           limit: int = FETCH_LIMIT, get: Fetcher = _get_json) -> tuple[list[dict], bool]:
+    """Snippets matching `query` in `corpus_ids`, highest score first.
+
+    Also returns whether any request came back full (``limit`` hits): then
+    lower-scoring snippets exist that were not returned. ``limit`` applies per
+    request, so this is judged per chunk, not on the total.
+    """
     out: list[dict] = []
+    truncated = False
     for i in range(0, len(corpus_ids), PAPER_ID_CHUNK):
         chunk = corpus_ids[i:i + PAPER_ID_CHUNK]
         params = urllib.parse.urlencode({
@@ -129,10 +143,11 @@ def search(query: str, corpus_ids: list[str], *, key: str,
             "paperIds": ",".join(f"CorpusId:{c}" for c in chunk),
             "limit": limit,
         })
-        payload = get(f"{SNIPPET_URL}?{params}", key)
-        out.extend(payload.get("data") or [])
+        data = get(f"{SNIPPET_URL}?{params}", key).get("data") or []
+        truncated = truncated or len(data) >= limit
+        out.extend(data)
     out.sort(key=lambda s: -float(s.get("score") or 0))
-    return out
+    return out, truncated
 
 
 # ── what to ask, and of which papers ─────────────────────────────────────────
@@ -141,7 +156,7 @@ def node_query(node: Mapping[str, Any]) -> str:
     """A query from the node's name, synonyms, markers, location and NT type."""
     parts: list[str] = [str(node.get("name") or node.get("id") or "")]
     for syn in node.get("synonyms") or []:
-        parts.append(str(syn.get("name") or "") if isinstance(syn, dict) else str(syn))
+        parts.append(str(syn.get("term") or "") if isinstance(syn, dict) else str(syn))
     for slot in ("defining_markers", "neuropeptides"):
         for m in node.get(slot) or []:
             if isinstance(m, dict):
@@ -173,7 +188,8 @@ def _walk(obj: Any) -> Iterable[tuple[str, Any]]:
             yield from _walk(v)
 
 
-def node_corpus_ids(node: Mapping[str, Any], *, root: Path | None = None) -> list[str]:
+def node_corpus_ids(node: Mapping[str, Any], *, root: Path | None = None,
+                    by_ref: Mapping[str, str] | None = None) -> list[str]:
     """Corpus IDs of every paper the node cites.
 
     From quote keys (`{corpus_id}_{hash}`) directly, and from PMID/DOI refs via
@@ -188,7 +204,8 @@ def node_corpus_ids(node: Mapping[str, Any], *, root: Path | None = None) -> lis
         elif k == "ref" and isinstance(v, str):
             refs.append(v)
     if refs:
-        by_ref = _ref_index(root or repo_root())
+        if by_ref is None:
+            by_ref = _ref_index(root or repo_root())
         ids.extend(by_ref[r] for r in refs if r in by_ref)
     return list(dict.fromkeys(ids))
 
@@ -218,6 +235,20 @@ class Trimmed:
     dropped: Counter = field(default_factory=Counter)
 
 
+def _excluded(snippet: Mapping[str, Any]) -> bool:
+    sn = snippet.get("snippet") or {}
+    return sn.get("snippetKind") == "title" or bool(_DROP_SECTION.search(sn.get("section") or ""))
+
+
+def covered_papers(raw: list[dict]) -> set[str]:
+    """Papers with at least one snippet that trimming would not discard.
+
+    A paper whose only hits are its title or its reference list has no body
+    text in the index, so it needs the full-text fallback like a silent one.
+    """
+    return {str((s.get("paper") or {}).get("corpusId") or "") for s in raw if not _excluded(s)}
+
+
 def trim(raw: list[dict], *, per_paper: int, budget_tokens: int) -> Trimmed:
     out = Trimmed()
     per: Counter = Counter()
@@ -227,7 +258,7 @@ def trim(raw: list[dict], *, per_paper: int, budget_tokens: int) -> Trimmed:
         paper = s.get("paper") or {}
         cid = str(paper.get("corpusId") or "")
         text = str(sn.get("text") or "")
-        if sn.get("snippetKind") == "title" or _DROP_SECTION.search(sn.get("section") or ""):
+        if _excluded(s):
             out.dropped["title_or_excluded_section"] += 1
             continue
         if per[cid] >= per_paper:
@@ -361,8 +392,9 @@ def fetch_fulltext(corpus_id: str, identifier: str, store: Path,
     except (PaperAccessError, httpx.HTTPError, OSError) as exc:
         return FullText(corpus_id, "error", reason=f"{type(exc).__name__}: {exc}")
     licence = rec.metadata.license if rec.metadata else None
-    if path is not None and rec.route in _JATS_SOURCE and path.suffix in (".xml", ".nxml"):
-        return FullText(corpus_id, rec.route, _JATS_SOURCE[rec.route], path, licence)
+    if path is not None and path.suffix in (".xml", ".nxml", ".jats"):
+        method = _JATS_SOURCE.get(rec.route, SOURCE_ADOPTED_FULLTEXT)
+        return FullText(corpus_id, rec.route, method, path, licence)
     text_file = rec.local_source.text_file if rec.local_source else None
     if path is not None and text_file:
         return FullText(corpus_id, rec.route, SOURCE_PDF_FULLTEXT,
@@ -372,18 +404,27 @@ def fetch_fulltext(corpus_id: str, identifier: str, store: Path,
 
 
 def fulltext_passages(ft: FullText, query: str, *, keep: int,
-                      budget_tokens: int) -> list[dict]:
+                      budget_tokens: int) -> tuple[list[dict], str]:
+    """The paper's best paragraphs within budget, and why there are none if so."""
     if ft.path is None:
-        return []
-    paragraphs = (text_paragraphs(ft.path) if ft.source_method == SOURCE_PDF_FULLTEXT
-                  else jats_paragraphs(ft.path))
+        return [], ft.reason or "no text"
+    try:
+        paragraphs = (text_paragraphs(ft.path) if ft.source_method == SOURCE_PDF_FULLTEXT
+                      else jats_paragraphs(ft.path))
+    except (ET.ParseError, UnicodeDecodeError, OSError) as exc:
+        return [], f"text unreadable: {type(exc).__name__}: {exc}"
+    candidates = rank_paragraphs(paragraphs, query, keep=keep)
+    if not candidates:
+        return [], "no paragraph matched the query"
     ranked, used = [], 0
-    for scored in rank_paragraphs(paragraphs, query, keep=keep):
+    for scored in candidates:
         cost = approx_tokens(scored[2])
         if used + cost > budget_tokens:
-            break
+            continue  # a shorter, lower-ranked paragraph may still fit
         used += cost
         ranked.append(scored)
+    if not ranked:
+        return [], "full-text budget used up by earlier papers"
     return [{
         "corpus_id": ft.corpus_id,
         "title": None,
@@ -395,7 +436,7 @@ def fulltext_passages(ft: FullText, query: str, *, keep: int,
         "kind": "body",
         "section": sec,
         "text": para,
-    } for i, (score, sec, para) in enumerate(ranked, 1)]
+    } for i, (score, sec, para) in enumerate(ranked, 1)], ""
 
 
 # ── one run ──────────────────────────────────────────────────────────────────
@@ -438,23 +479,26 @@ def run(requests: list[NodeRequest], out_dir: Path, *,
         cached = json.loads(raw_path.read_text()) if raw_path.exists() and not refetch else None
         # A cached response is reused only for the same question.
         if cached and cached.get("query") == req.query and cached.get("corpus_ids") == req.corpus_ids:
-            raw = cached["data"]
+            raw, truncated = cached["data"], bool(cached.get("truncated"))
         else:
-            raw = search(req.query, req.corpus_ids, key=key, get=get)
+            raw, truncated = search(req.query, req.corpus_ids, key=key, get=get)
             raw_path.write_text(json.dumps({
                 "node_id": req.node_id, "query": req.query,
-                "corpus_ids": req.corpus_ids, "fetched": _now(), "data": raw,
+                "corpus_ids": req.corpus_ids, "fetched": _now(),
+                "truncated": truncated, "data": raw,
             }, indent=1))
 
-        returned = {str((s.get("paper") or {}).get("corpusId") or "") for s in raw}
-        silent = [c for c in req.corpus_ids if c not in returned]
+        covered = covered_papers(raw)
+        silent = [c for c in req.corpus_ids if c not in covered]
         gaps: list[dict] = []
         passages: list[dict] = []
         # Full-text passages are taken first and the snippets get what is left:
         # a paper the index lacks is often a node's primary paper, and putting
         # it last would let the snippets crowd it out of the budget.
         if silent and fulltext:
-            idents = resolve_corpus_ids(silent, root=root)
+            unseen = [c for c in silent if c not in fulltext_cache]
+            idents = resolve_corpus_ids(unseen, root=root) if unseen else {}
+            fulltext_budget = int(budget_tokens * FULLTEXT_BUDGET_SHARE)
             for cid in silent:
                 if cid not in fulltext_cache:
                     res = idents.get(cid)
@@ -464,12 +508,11 @@ def run(requests: list[NodeRequest], out_dir: Path, *,
                         get_fulltext(cid, ident, store, allow_pdf) if ident
                         else FullText(cid, "unresolved", reason="no PMID or DOI for corpus ID"))
                 ft = fulltext_cache[cid]
-                left = budget_tokens - sum(approx_tokens(x["text"]) for x in passages)
-                got = fulltext_passages(ft, req.query, keep=per_paper, budget_tokens=left)
+                left = fulltext_budget - sum(approx_tokens(x["text"]) for x in passages)
+                got, why = fulltext_passages(ft, req.query, keep=per_paper, budget_tokens=left)
                 passages.extend(got)
                 if not got:
-                    gaps.append({"corpus_id": cid, "route": ft.route,
-                                 "reason": ft.reason or "no paragraph matched the query"})
+                    gaps.append({"corpus_id": cid, "route": ft.route, "reason": why})
         elif silent:
             gaps = [{"corpus_id": c, "route": "not_tried", "reason": "--no-fulltext"}
                     for c in silent]
@@ -483,7 +526,7 @@ def run(requests: list[NodeRequest], out_dir: Path, *,
             "per_paper": per_paper,
             "budget_tokens": budget_tokens,
             "raw_count": len(raw),
-            "raw_truncated": len(raw) >= FETCH_LIMIT,
+            "raw_truncated": truncated,
             "dropped": dict(t.dropped),
             "gap_papers": gaps,
             "snippets": t.snippets + passages,
@@ -524,13 +567,14 @@ def build_requests(node_ids: list[str], *, report_corpus_ids: list[str],
                    queries: Mapping[str, str], root: Path | None = None) -> list[NodeRequest]:
     from evidencell.node_lookup import get_node
 
+    by_ref = _ref_index(root or repo_root())
     reqs = []
     for nid in node_ids:
         node = get_node(nid)
         if node.kind != "lit":
             raise ValueError(f"{nid}: is an atlas node; snippets are for literature nodes")
         corpus = list(dict.fromkeys(
-            [str(c) for c in report_corpus_ids] + node_corpus_ids(node.data, root=root)))
+            [str(c) for c in report_corpus_ids] + node_corpus_ids(node.data, by_ref=by_ref)))
         if not corpus:
             raise ValueError(f"{nid}: no papers to search (no --corpus-ids and no cited refs)")
         reqs.append(NodeRequest(nid, queries.get(nid) or node_query(node.data), corpus))
@@ -567,9 +611,11 @@ def main(argv: list[str] | None = None) -> int:
     nodes = args.node or _plan_nodes(args.plan)
     report_ids = json.loads(args.corpus_ids.read_text()) if args.corpus_ids else []
     queries = json.loads(args.queries.read_text()) if args.queries else {}
+    from evidencell.paths import AmbiguousNodeError
+
     try:
         reqs = build_requests(nodes, report_corpus_ids=report_ids, queries=queries)
-    except ValueError as exc:
+    except (ValueError, LookupError, AmbiguousNodeError) as exc:
         print(f"ERROR: {exc}")
         return 1
     try:

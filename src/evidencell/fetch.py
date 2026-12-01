@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -163,6 +164,10 @@ def _from_api(corpus_ids: list[str], *, retries: int = 3) -> dict[str, Resolutio
     headers = {"Content-Type": "application/json"}
     if key := os.environ.get("ASTA_API_KEY"):
         headers["x-api-key"] = key
+    elif os.environ.get("S2_API_KEY"):
+        # The old name. Say so rather than drop to the keyless pool unnoticed.
+        print("WARNING: S2_API_KEY is no longer read; set ASTA_API_KEY instead "
+              "(same key). Using the keyless, rate-limited pool.", file=sys.stderr)
 
     body = json.dumps({"ids": [f"CorpusId:{c}" for c in corpus_ids]}).encode()
     url = f"{_S2_BATCH}?fields={urllib.parse.quote(_S2_FIELDS)}"

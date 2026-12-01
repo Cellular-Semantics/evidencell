@@ -45,7 +45,7 @@ def _key(monkeypatch):
 def test_node_query_collects_identity_and_properties_once():
     node = {
         "id": "n", "name": "vLGN GABAergic neuron",
-        "synonyms": [{"name": "LGv GABA neuron"}],
+        "synonyms": [{"term": "LGv GABA neuron"}],  # TypeSynonym.term
         "defining_markers": [{"symbol": "Sox14", "name_in_source": "Sox14"},
                              {"name_in_source": "PV"}],
         "anatomical_location": [{"name_in_source": "vLGN", "label": "ventral LGN"}],
@@ -55,7 +55,7 @@ def test_node_query_collects_identity_and_properties_once():
 
 
 def test_node_query_is_capped_on_a_term_boundary():
-    node = {"name": "x" * 50, "synonyms": [{"name": f"synonym number {i}"} for i in range(40)]}
+    node = {"name": "x" * 50, "synonyms": [{"term": f"synonym number {i}"} for i in range(40)]}
     q = node_query(node)
     assert len(q) <= snip.MAX_QUERY_CHARS
     assert not q.endswith(",") and q.split(", ")[-1].startswith("synonym number")
@@ -105,10 +105,26 @@ def test_search_chunks_paper_ids_and_sorts_by_score(monkeypatch):
         n = len(calls)
         return {"data": [_hit(n, f"t{n}", n / 10)]}
 
-    out = snip.search("q", ["1", "2", "3"], key="k", get=get)
+    out, truncated = snip.search("q", ["1", "2", "3"], key="k", get=get)
     assert len(calls) == 2
     assert "paperIds=CorpusId%3A1%2CCorpusId%3A2" in calls[0]
     assert [s["score"] for s in out] == [0.2, 0.1]
+    assert truncated is False
+
+
+def test_truncation_is_judged_per_request_not_on_the_total(monkeypatch):
+    monkeypatch.setattr(snip, "PAPER_ID_CHUNK", 1)
+    # Two requests of 3 under limit 4: 6 in total, but neither came back full.
+    full = {"data": [_hit(1, "x", 0.1)] * 3}
+    assert snip.search("q", ["1", "2"], key="k", limit=4, get=lambda u, k: full)[1] is False
+    assert snip.search("q", ["1", "2"], key="k", limit=3, get=lambda u, k: full)[1] is True
+
+
+def test_title_or_reference_hits_do_not_count_as_coverage():
+    raw = [_hit(1, "Title", 0.9, kind="title"),
+           _hit(1, "ref list", 0.8, section="References"),
+           _hit(2, "body text", 0.7)]
+    assert snip.covered_papers(raw) == {"2"}
 
 
 def test_missing_key_is_an_error(monkeypatch):
@@ -192,7 +208,8 @@ def test_run_writes_files_reserves_budget_for_fulltext_and_lists_gaps(tmp_path, 
         return FullText(cid, "none", reason="closed access")
 
     req = NodeRequest("n1", "vLGNi Sox14 retinal", ["1", "2", "3", "4"])
-    # 150 tokens: the full-text passages (~20) go first, then one 100-token snippet.
+    # 150 tokens: the full-text passages (~20, within the 75-token full-text
+    # share) go first, then one 100-token snippet.
     m = snip.run([req], tmp_path / "out", budget_tokens=150, root=tmp_path,
                  get=get, get_fulltext=get_fulltext)
 
@@ -233,12 +250,17 @@ def test_plan_nodes_takes_new_and_enrich_only(tmp_path):
     assert snip._plan_nodes(plan) == ["a", "b"]
 
 
-def test_cli_reports_errors_without_traceback(monkeypatch, capsys):
-    def no_node(*a, **k):
-        raise ValueError("x: no papers to search")
-    monkeypatch.setattr(snip, "build_requests", no_node)
+@pytest.mark.parametrize("exc", [
+    ValueError("x: no papers to search"),
+    LookupError("no node x"),                       # NodeNotFoundError
+    __import__("evidencell.paths", fromlist=["x"]).AmbiguousNodeError("two files define x"),
+])
+def test_cli_reports_errors_without_traceback(monkeypatch, capsys, exc):
+    def fail(*a, **k):
+        raise exc
+    monkeypatch.setattr(snip, "build_requests", fail)
     assert snip.main(["--node", "x", "--out", "/tmp/unused"]) == 1
-    assert "no papers to search" in capsys.readouterr().out
+    assert str(exc) in capsys.readouterr().out
 
 
 # ── the paper-access surface this module depends on ─────────────────────────
@@ -300,3 +322,87 @@ def test_fetch_fulltext_maps_routes(tmp_path, monkeypatch):
 
 def test_module_has_no_stale_paths():
     assert snip.FULLTEXT_STORE == Path("references_cache") / "paper_access"
+
+
+def test_fulltext_gaps_say_why(tmp_path):
+    jats = tmp_path / "p.xml"
+    jats.write_text(JATS)
+    ok = FullText("1", "europepmc", SOURCE_EUROPEPMC_FULLTEXT, jats)
+
+    got, why = snip.fulltext_passages(ok, "vLGNi Sox14", keep=5, budget_tokens=0)
+    assert (got, why) == ([], "full-text budget used up by earlier papers")
+    got, why = snip.fulltext_passages(ok, "cerebellum", keep=5, budget_tokens=100)
+    assert (got, why) == ([], "no paragraph matched the query")
+
+    bad = tmp_path / "bad.xml"
+    bad.write_text("<article><body><p>&nbsp;</p></body></article>")
+    got, why = snip.fulltext_passages(
+        FullText("2", "preprint_server", snip.SOURCE_PREPRINT_FULLTEXT, bad),
+        "q", keep=5, budget_tokens=100)
+    assert got == [] and why.startswith("text unreadable: ParseError")
+
+
+def test_fulltext_skips_a_paragraph_that_does_not_fit_and_takes_a_shorter_one(tmp_path):
+    f = tmp_path / "paper.txt"
+    long_p = "Sox14 vLGNi neurons " + "x " * 400
+    short_p = "Sox14 neurons sit in the vLGNi, away from retinal input, as shown in this mouse study."
+    f.write_text(f"{long_p}\n\n{short_p}\n")
+    ft = FullText("1", "unpaywall", SOURCE_PDF_FULLTEXT, f)
+    got, _ = snip.fulltext_passages(ft, "Sox14 vLGNi", keep=5, budget_tokens=50)
+    assert [p["text"] for p in got] == [short_p]
+
+
+def test_fulltext_share_leaves_room_for_snippets(tmp_path, monkeypatch):
+    """Many silent papers cannot take more than FULLTEXT_BUDGET_SHARE of the budget."""
+    big = tmp_path / "p.txt"
+    big.write_text("\n\n".join(f"Sox14 vLGNi paragraph {i} " + "y " * 150 for i in range(5)))
+    monkeypatch.setattr(snip, "resolve_corpus_ids", lambda ids, root: {
+        c: type("R", (), {"pmid": c, "doi": ""})() for c in ids})
+    req = NodeRequest("n", "Sox14 vLGNi", [str(i) for i in range(1, 9)])
+    m = snip.run([req], tmp_path / "o", budget_tokens=1000, root=tmp_path,
+                 get=lambda u, k: {"data": [_hit(1, "z" * 400, 0.9)]},
+                 get_fulltext=lambda c, i, s, a: FullText(c, "unpaywall", SOURCE_PDF_FULLTEXT, big))
+    n = m["nodes"]["n"]
+    doc = json.loads((tmp_path / "o" / "snippets" / "n.json").read_text())
+    full = [x for x in doc["snippets"] if x["source_method"] == SOURCE_PDF_FULLTEXT]
+    assert sum(snip.approx_tokens(x["text"]) for x in full) <= 500
+    assert n["kept_snippets"] == 1
+    assert any(g["reason"] == "full-text budget used up by earlier papers"
+               for g in doc["gap_papers"])
+
+
+def test_resolution_and_fetch_happen_once_per_paper_per_run(tmp_path, monkeypatch):
+    resolved = []
+
+    def resolve(ids, root):
+        resolved.extend(ids)
+        return {c: type("R", (), {"pmid": c, "doi": ""})() for c in ids}
+    monkeypatch.setattr(snip, "resolve_corpus_ids", resolve)
+    fetched = []
+
+    def get_ft(c, i, s, a):
+        fetched.append(c)
+        return FullText(c, "none", reason="closed")
+    reqs = [NodeRequest(n, "q " + n, ["1", "2"]) for n in ("a", "b")]
+    snip.run(reqs, tmp_path, root=tmp_path, get=lambda u, k: {"data": []}, get_fulltext=get_ft)
+    assert sorted(resolved) == ["1", "2"] and sorted(fetched) == ["1", "2"]
+
+
+def test_adopted_jats_is_used(tmp_path, monkeypatch):
+    from paper_access import waterfall
+    from paper_access.ids import Identifier
+    from paper_access.record import Availability, LocalSource
+
+    def adopted(*a, **k):
+        rec = Availability(input="PMID:1", route="manual", ids={"pmid": Identifier.given("1")})
+        rec.local_source = LocalSource(kind="jats", path="source/paper.jats.xml",
+                                       sha256="0", bytes=1)
+        return rec
+    monkeypatch.setattr(waterfall, "fetch", adopted)
+    ft = snip.fetch_fulltext("1", "PMID:1", tmp_path)
+    assert ft.source_method == snip.SOURCE_ADOPTED_FULLTEXT and ft.path.name == "paper.jats.xml"
+
+
+def test_node_corpus_ids_uses_a_given_ref_index(tmp_path):
+    node = {"definition_references": ["PMID:7"]}
+    assert node_corpus_ids(node, by_ref={"PMID:7": "70"}) == ["70"]
