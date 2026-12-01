@@ -8,6 +8,12 @@
 # Non-terminal nodes = classical types, prior transcriptomic types, or intermediate types.
 # Edges = evidenced mapping assertions between nodes; can be chained transitively.
 #
+# Version: 0.9.1 (2026-12-01) — ADDITIVE: differential expression as marker evidence.
+#                               EvidenceType gains DIFFERENTIAL_EXPRESSION; MarkerSource gains
+#                               evidence_type, dataset_accession, labelset, source_label and
+#                               comparator. New run store kb/de_runs/{run_id}/:
+#                               DifferentialExpressionRun (manifest) and
+#                               DifferentialExpressionResultSet (de_results.yaml).
 # Version: 0.9.0 (2026-11-24) — BREAKING: GeneDescriptor splits wording from identity (#244).
 #                               name_in_source (required) = the marker as the source writes it;
 #                               symbol (now optional) = official symbol of the ncbi_gene_id gene,
@@ -643,6 +649,36 @@ enums:
           cluster pseudobulks; the differential signal δ = ρ_A − ρ_B identifies
           clusters specifically tracking pool A. Backing record: a CorrelationRun
           (kb/correlation_runs/{run_id}/manifest.yaml) referenced by run_ref.
+
+      DIFFERENTIAL_EXPRESSION:
+        description: >
+          Genes differentially expressed between a cell set and a stated
+          comparator in a single-cell dataset (e.g. CAP-computed DE). Backing
+          record: a DifferentialExpressionRun (kb/de_runs/{run_id}/), looked up
+          by dataset, labelset, cell set and comparator. On a MarkerSource,
+          record the comparator: DE against all other cells mostly shows
+          lineage, DE against a sibling separates close types.
+
+  DERanking:
+    description: The statistic a differential expression gene list was ranked by.
+    permissible_values:
+      LOG_FOLD_CHANGE:
+        description: Ranked by log fold change.
+      SCORE:
+        description: Ranked by the test score (e.g. Wilcoxon z-score).
+      P_VALUE:
+        description: Ranked by p-value.
+
+  DEComputation:
+    description: >
+      How CAP produced a differential expression row. Never rank or threshold
+      log fold changes across these values: on-demand values run to ~30 where
+      precomputed values top out near 9.
+    permissible_values:
+      PRECOMPUTED:
+        description: Taken from the labelset's precomputed DE.
+      ON_DEMAND:
+        description: Computed on request for this cell set and comparator.
 
   # ── Marker type ─────────────────────────────────────────────────
   MarkerType:
@@ -1440,6 +1476,38 @@ classes:
           quote_key: "<corpus_id>_<hash>"
           ref: "PMID:xxxxxxxx"
     attributes:
+      evidence_type:
+        range: EvidenceType
+        description: >
+          Kind of evidence. Absent means LITERATURE, cited by quote_key or
+          snippet. For DIFFERENTIAL_EXPRESSION set dataset_accession, labelset,
+          source_label and comparator; ref is the dataset's publication. The
+          DE numbers are looked up in kb/de_runs by those four fields, not
+          copied here.
+      dataset_accession:
+        description: >
+          The dataset the evidence comes from, for evidence that is not a
+          paper quote: an accession ("GEO:GSE142546") or a dataset URL
+          ("https://celltype.info/project/803/dataset/2364").
+      labelset:
+        description: >
+          The annotation level in dataset_accession that source_label belongs
+          to, e.g. "subclass" (a CAP labelset or an obs column).
+      source_label:
+        description: >
+          The cell set in dataset_accession the evidence is about, as the
+          dataset writes it, e.g. "314 CB Granule Glut".
+      comparator:
+        description: >
+          What the marker separates this type's cells from, in plain words.
+          Identifiers go inline as Markdown links, [name](ID), and the
+          pre-edit hook checks that each ontology term or atlas accession exists
+          and that its name matches (URLs are not checked):
+          "other cells of subclass [314 CB Granule Glut](CS20230722_SUBC_314)",
+          "other [interneurons](CL:0000099) in [CA1](UBERON:0003881)",
+          "all other cells in [WMB Cerebellar neurons](https://celltype.info/project/803/dataset/2364)".
+          Leave empty when the source does not say; do not infer one.
+          scope stays the sample (species, age, region, dataset).
       antibody:
         range: Antibody
         inlined: true
@@ -3805,3 +3873,136 @@ classes:
         description: Free-text caveats about run-specific findings
       metadata:
         description: Free-form name:value map for ancillary run-level notes
+
+  DifferentialExpressionRun:
+    tree_root: true
+    description: >
+      One retrieval of differential expression for cell sets of one dataset
+      labelset (e.g. `cap degs` against a CAP dataset). Lives at
+      kb/de_runs/{run_id}/manifest.yaml next to de_results.yaml and the raw
+      tool output. A run is an immutable snapshot: CAP results depend on the
+      server, the computation path and the seed, so they cannot be recomputed
+      on demand. Re-retrieving makes a new run; importing never overwrites
+      one. Nodes do not record run ids: a MarkerSource names the dataset,
+      labelset, cell set and comparator, and the run is looked up from those.
+    attributes:
+      id:
+        identifier: true
+        required: true
+        pattern: "^de_run_[0-9]{8}_[a-z0-9_]+$"
+        description: >
+          Stable run id, de_run_<YYYYMMDD>_<dataset>_<what>, e.g.
+          de_run_20261201_wmb_cerebellar_subclass_314_vs_315.
+      record_type:
+        required: true
+        equals_string: DifferentialExpressionRun
+      dataset_accession:
+        required: true
+        description: Dataset URL or accession, e.g. https://celltype.info/project/803/dataset/2364
+      dataset_name:
+        description: The dataset's title, e.g. "Whole Mouse Brain Taxonomy, Cerebellar neurons".
+      labelset:
+        required: true
+        description: The labelset the cell sets and comparators belong to, e.g. "subclass".
+      taxonomy_id:
+        description: >
+          Taxonomy whose cell sets the labels name, when the dataset is (part
+          of) an atlas we hold, e.g. CCN20230722. Labels are then resolved to
+          accessions and gene names to gene ids at import.
+      dataset_scope:
+        description: >
+          Which cells the dataset holds, when it is a partition of a larger
+          atlas. Matters for "all other cells": in a partition that means the
+          other cells of the partition, not of the atlas. E.g. "WMBv1 cerebellar
+          neurons partition (16 partitions on CAP)".
+      tool:
+        required: true
+        description: Tool and version, e.g. "cap-client 0.4.0 (cap degs)".
+      sort_by:
+        required: true
+        range: DERanking
+        description: The statistic each cell set's gene list was ranked and truncated by.
+      max_pvalue:
+        range: float
+      limit:
+        range: integer
+        description: Genes kept per cell set.
+      seed:
+        range: integer
+        description: Seed passed to the DE computation (CAP's web UI uses 42).
+      retrieved_at:
+        required: true
+        description: ISO 8601 date-time of retrieval.
+      raw_output:
+        description: Path of the raw tool output, relative to the run directory.
+      missing:
+        multivalued: true
+        inlined_as_list: true
+        range: DifferentialExpressionMissing
+        description: Requested cell sets that produced no rows, with the reason.
+      notes:
+        description: Free-text notes.
+
+  DifferentialExpressionMissing:
+    description: A requested cell set a DE run produced no rows for.
+    attributes:
+      source_label:
+        required: true
+      reason:
+        description: The reason the tool gave.
+
+  DifferentialExpressionResultSet:
+    tree_root: true
+    description: >
+      The rows of one DifferentialExpressionRun, at
+      kb/de_runs/{run_id}/de_results.yaml. Written by
+      src/evidencell/de_runs.py from the raw tool output; never by hand.
+    attributes:
+      run_id:
+        required: true
+        description: DifferentialExpressionRun.id this result set belongs to.
+      rows:
+        required: true
+        multivalued: true
+        inlined_as_list: true
+        range: DifferentialExpressionRow
+
+  DifferentialExpressionRow:
+    description: One gene of one cell set's DE list against one comparator.
+    attributes:
+      source_label:
+        required: true
+        description: The cell set, as the dataset labels it.
+      source_accession:
+        description: Taxonomy accession of the cell set, when the run has a taxonomy_id.
+      comparator_label:
+        required: true
+        description: >
+          What the cell set was compared with: "all other cells" (of the
+          dataset), or the label of the comparator cell set.
+      comparator_accession:
+        description: Taxonomy accession of the comparator cell set, when it is one.
+      n_cells:
+        range: integer
+        description: Cells in the cell set.
+      gene:
+        required: true
+        range: GeneDescriptor
+        inlined: true
+        description: >
+          The gene. name_in_source is the dataset's name for it; ncbi_gene_id
+          and symbol are set when the run has a taxonomy_id and the name
+          resolves to one gene.
+      rank:
+        required: true
+        range: integer
+        description: 1-based position in this cell set's list, by the run's sort_by.
+      log_fold_change:
+        range: float
+      score:
+        range: float
+      p_value:
+        range: float
+      computation:
+        required: true
+        range: DEComputation

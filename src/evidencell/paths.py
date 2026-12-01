@@ -181,3 +181,8 @@ def at_runs_dir() -> Path:
 def at_run_index_path() -> Path:
     """Return the AT run registry index path."""
     return at_runs_dir() / "index.yaml"
+
+
+def de_runs_dir() -> Path:
+    """Return the differential expression runs directory."""
+    return repo_root() / "kb" / "de_runs"
