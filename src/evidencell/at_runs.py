@@ -42,6 +42,7 @@ COMBINED = "COMBINED"        # "A + B" / "A / B", every part in the run
 NOT_IN_RUN = "NOT_IN_RUN"
 
 _TRAILING_NOTE = re.compile(r"\s*\([^()]*\)\s*$")
+F1_TOLERANCE = 0.005
 _COMBINERS = re.compile(r"\s+(?:\+|/)\s+")
 
 
@@ -310,6 +311,10 @@ def check_at_consistency(doc: dict, runs_root: Path | None = None) -> list[ATFin
                     where, label, str(exc))
                 continue
             label_findings(where, label, labels, f"run {run_ref}")
+            if label_status(label, labels) in (OK, DECORATED):
+                bare = label if label in labels else _TRAILING_NOTE.sub("", label).strip()
+                for msg in _metric_mismatches(item, run.rows(relpath), bare):
+                    add(ERROR, "METRICS_MISMATCH", where, label, msg)
             continue
         if not dataset and not item.get("source_cell_set_accession"):
             add(ERROR, "NO_DATASET", where, label,
@@ -340,6 +345,36 @@ def check_at_consistency(doc: dict, runs_root: Path | None = None) -> list[ATFin
             f"at_source_sets label {label!r} is in no run of {dataset}; the run "
             "lookup matches exactly" + (f" (close: {hint})" if hint else "") + ".")
     return findings
+
+
+def _metric_mismatches(item: dict, rows: tuple[dict, ...], label: str) -> list[str]:
+    """Each ``metrics_by_level`` entry must be a row of the run: same label,
+    level and target, F1 within F1_TOLERANCE. Entries without an F1 are not
+    compared."""
+    out = []
+    for m in item.get("metrics_by_level") or []:
+        if not isinstance(m, dict) or m.get("f1_score") is None:
+            continue
+        level = m.get("taxonomy_level")
+        acc, name = m.get("best_target_accession"), m.get("best_target_name")
+        at_level = [r for r in rows if r.get("source_label") == label
+                    and r.get("taxonomy_level") == level]
+        match = [r for r in at_level
+                 if (acc and r.get("target_accession") == acc)
+                 or (not acc and name and r.get("target_name") == name)]
+        target = acc or name
+        if not match:
+            best = max(at_level, key=lambda r: r.get("f1") or 0, default=None)
+            out.append(
+                f"{level} {target} F1 {m['f1_score']:.3f} is not a row of the run"
+                + (f"; the run's best there is {best.get('target_accession')} "
+                   f"F1 {best.get('f1') or 0:.3f}" if best else
+                   f"; the run has no {level} row for {label!r}") + "."
+            )
+        elif abs((match[0].get("f1") or 0) - m["f1_score"]) > F1_TOLERANCE:
+            out.append(f"{level} {target} F1 {m['f1_score']:.3f} but the run has "
+                       f"{match[0].get('f1') or 0:.3f}.")
+    return out
 
 
 # ── Reverse index ────────────────────────────────────────────────────────────

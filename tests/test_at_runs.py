@@ -231,3 +231,18 @@ def test_scan_cache_sees_new_runs(tmp_path):
     _run(tmp_path, "at_run_20260509_new", ["CA3"])
     assert set(scan_runs(tmp_path)) == {"at_run_20260508_yao", "at_run_20260509_new"}
     at_runs._CACHE.clear()
+
+
+def test_metrics_must_be_rows_of_the_cited_run(tmp_path):
+    _run(tmp_path, "at_run_20260508_yao", ["DG"])  # DG → SUPT_0036 at SUPERTYPE, F1 0.9
+
+    def doc(acc, f1):
+        return _edge_doc("DG", metrics_by_level=[{
+            "taxonomy_level": "SUPERTYPE", "best_target_accession": acc, "f1_score": f1}])
+
+    assert check_at_consistency(doc("CS20230722_SUPT_0036", 0.902), tmp_path) == []
+    wrong_f1 = check_at_consistency(doc("CS20230722_SUPT_0036", 0.8), tmp_path)
+    assert _categories(wrong_f1) == [("ERROR", "METRICS_MISMATCH")]
+    assert "the run has 0.900" in wrong_f1[0].message
+    wrong_target = check_at_consistency(doc("CS20230722_SUPT_0096", 0.8), tmp_path)
+    assert "the run's best there is CS20230722_SUPT_0036" in wrong_target[0].message

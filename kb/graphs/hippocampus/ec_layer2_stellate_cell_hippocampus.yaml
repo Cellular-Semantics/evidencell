@@ -74,6 +74,10 @@ nodes:
     definition_basis: CLASSICAL_MULTIMODAL
     id: ec_layer2_stellate_cell_hippocampus
     name: entorhinal cortex layer II stellate cell
+    notes: 'AT edge to CS20230722_SUPT_0042 removed 2026-12-01 (#288): its Yao 2021 (GEO:GSE185862)
+      "L2 IT ENTl" F1 values came from an AT session whose output was never stored; the stored run
+      at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1 has no L2 IT ENTl cells. Re-run annotation transfer
+      on GSE185862 including entorhinal cells, declare the source in at_source_sets, and re-map.'
     nt_type:
       cl_terms:
         - id: CL:0000679
@@ -159,102 +163,6 @@ nodes:
     taxonomy_id: CCN20230722
     cell_set_accession: CS20230722_SUPT_0068
 edges:
-  - id: edge_ec_layer2_stellate_cell_hippocampus_to_supt_0042
-    lit_type: ec_layer2_stellate_cell_hippocampus
-    taxonomy_type: CS20230722_SUPT_0042
-    relationship: skos:broadMatch
-    evidence:
-      - evidence_type: ANNOTATION_TRANSFER
-        run_ref: at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1
-        supports: SUPPORT
-        explanation: 'Annotation transfer of Yao 2021 (GSE185862) SSv4 hippocampal cells onto WMBv1 (CCN20230722) via local MapMyCells. Yao 2021 ''L2 IT ENTl'' subclass cells (n=180), representing lateral entorhinal cortex layer II IT neurons, map to SUPT_0042 (L2/3 IT PIR-ENTl Glut_4) with coverage=0.956 and F1=0.964. The near-perfect F1 indicates SUPT_0042 is a highly specific match for lateral EC layer II cells. The Yao 2021 ''L2 IT ENTl'' subclass corresponds to the population containing reelin-positive stellate cells — the dominant excitatory neuron type in lateral EC layer II. The ''PIR-ENTl'' designation in the supertype name reflects the shared transcriptomic signature between piriform cortex and lateral entorhinal cortex layer II populations.
-
-          '
-        source_dataset_accession: GEO:GSE185862
-        source_cluster_label: L2 IT ENTl (Yao 2021 subclass)
-        n_cells_total: 180
-        target_atlas: WMBv1 (CCN20230722)
-        method: MapMyCells local (precomputed_stats CCN20230722)
-        metrics_by_level:
-          - taxonomy_level: SUPERTYPE
-            best_target_name: 0042 L2/3 IT PIR-ENTl Glut_4
-            f1_score: 0.964
-            n_cells_mapped: 172
-            taxonomy_rank: 1
-            best_target_accession: CS20230722_SUPT_0042
-            coverage: 0.956
-            purity: 0.972
-        best_mapping_rank: 1
-    property_comparisons:
-      - property: nt_type
-        node_a_value: glutamatergic
-        node_b_value: not asserted
-        alignment: NOT_ASSESSED
-        notes: NT data missing on one side.
-      - property: location
-        node_a_value: entorhinal cortex [UBERON:0002728]
-        node_b_value: Olfactory areas [MBA:698] count_100um=11109 [painted]; Piriform area [MBA:961] count_100um=10575 [painted]; Hippocampal formation [MBA:1089] count_100um=3212 [painted]
-        alignment: APPROXIMATE
-        notes: 'region_fraction_100um: 0.232; strict region_fraction: 0.212; region_count_completeness: exact; region_evidence: SELF'
-      - property: marker_Reln
-        node_a_value: Reln — defining marker
-        node_b_value: 'Reln: 8.17; cohort_pct 0.924; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=8.17; cohort percentile 0.924; child-cluster coverage 1.000
-    caveats:
-      - caveat_type: AMBIGUOUS_MAPPING
-        description: "The Yao 2021 L2 IT ENTl subclass may include both Reln+ stellate cells and minor non-stellate populations in lateral EC layer II; the PIR component of SUPT_0042's name reflects a shared transcriptomic signature with piriform cortex and the supertype catchment extends into piriform/olfactory areas (region_fraction_100um=0.23).\n"
-      - caveat_type: SINGLE_DATASET
-        description: "Annotation transfer evidence comes from a single Yao 2021 SSv4 dataset (GEO:GSE185862); independent replication with a stellate-specific source cohort would strengthen the call.\n"
-    unresolved_questions:
-      - 'Does SUPT_0042 expression include a significant piriform cortex component in the WMBv1 MERFISH data, or is the PIR-ENTl designation primarily driven by transcriptomic similarity rather than spatial overlap?
-
-        '
-      - 'Is Reln expressed in SUPT_0042 at the level expected for stellate cells? Running add-expression for Reln on CCN20230722 precomputed stats would confirm.
-
-        '
-      - "Does the classical Reln+ stellate population distribute across both lateral EC supertypes (SUPT_0042 family) and medial EC supertypes (SUPT_0051/0052/0053 families)?\n"
-    proposed_experiments:
-      - "Run add-expression for Reln and Calb1 on CCN20230722 to distinguish SUPT_0042 (Reln+, stellate) from neighbouring pyramidal-enriched supertypes at the atlas level.\n"
-      - "Cluster-level AT with a Reln-Cre or morphology-confirmed stellate source cohort; target F1 >= 0.80 at CLUSTER level.\n"
-    mapping_justification: semapv:ManualMappingCuration
-    mapping_cardinality: "1:n"
-    discovery_score:
-      score: 3
-      rank_in_cohort: 28
-      cohort_size: 50
-      next_best_score: 5
-      rank: 1
-      contexts:
-        - id: cohort
-          kind: SURVIVAL_COHORT
-          rank: 1
-          n_members: 50
-          filters:
-            - region=MBA:909
-            - nt_type=glutamatergic
-      expression_detail:
-        - gene: Reln
-          val: 8.17
-          reliable: true
-          raw_tier: 1
-          applied_score: 1.0
-          source: EXPRESSION
-          percentiles:
-            - context_id: cohort
-              pct: 0.924
-          coverage: 1.0
-      region_fraction: 0.212
-      region_fraction_100um: 0.232
-      region_count_completeness: exact
-      region_evidence: SELF
-    confidence: MODERATE
-    confidence_score: 0.7
-    rationale: "[tier:STRONGEST] Annotation transfer from the Yao 2021 lateral EC layer II IT subclass (run_ref at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1) lands on CS20230722_SUPT_0042 with F1=0.96; Reln (cohort_pct 0.92, child-coverage 1.00) matches the classical defining marker. region_fraction_100um=0.23 at supertype is APPROXIMATE because the PIR-ENTl signature extends into piriform/olfactory areas; resolved at child-cluster level on CS20230722_CLUS_0155 (region_fraction_100um=0.918, Reln DEFINING) — paired best-child verdict.\n"
-    reconciliation_note: "Paired with best-child CS20230722_CLUS_0155 verdict (skos:closeMatch). Supertype catchment includes piriform-cortex children; cluster-level mapping concentrates the EC L2 stellate signal on CLUS_0155 and CLUS_0158.\n"
-    rationale_generated_at: '2026-06-08T21:04:26+00:00'
-    report_path: reports/hippocampus/ec_layer2_stellate_cell_hippocampus_summary.md
-    rationale_source_hash: 4b15cd60
   - id: edge_ec_layer2_stellate_cell_hippocampus_to_CS20230722_CLUS_0155
     lit_type: ec_layer2_stellate_cell_hippocampus
     taxonomy_type: CS20230722_CLUS_0155
