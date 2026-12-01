@@ -119,6 +119,13 @@ properties on two nodes compare — they never introduce new property assertions
 This means the mapper always sees a node's full property set regardless of which
 mapping graph references it.
 
+The same holds for evidence: anything known about a node (expression,
+markers and their evidence, annotation transfer, differential expression)
+must be reachable from the node itself, through its properties and its
+links to stable cell sets, not only through a mapping edge to a reference
+taxonomy node (a hypothesis, which Stage B regenerates and can drop). See
+"Node access principles" in `CLAUDE_dev.md`.
+
 ### Taxonomy reference YAML is canonical for atlas properties
 
 Atlas node properties belong in `kb/taxonomy/{id}/*.yaml`, not on stub nodes
