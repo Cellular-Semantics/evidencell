@@ -153,10 +153,12 @@ candidates have edges.
 
 - *Any node fact reachable from the node:* AT is reachable from the classical
   node (via the cell set) and from the atlas node (reverse index), with no
-  edge required.
+  mapping hypothesis required.
 - *Stable things linked, versioned things looked up:* dataset, labelset,
   label and the curated correspondence are linked; AT runs stay looked up.
-- *No edge-gated evidence:* fixes 1–2 above, then the path model.
+- *Mapping hypotheses consume evidence, don't own it:* fixes 1–2 above, then
+  the path model. The lit → cell set edge is a correspondence link (curated,
+  stable), not a hypothesis, so reaching AT through it is the intended path.
 - *Loud failures:* fixes 3–4.
 - *LinkML-generated store (longer term):* cell-set nodes, correspondence
   edges and `AnnotationTransferResultSet` are all schema instances, so a

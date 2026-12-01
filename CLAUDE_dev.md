@@ -129,13 +129,28 @@ These are targets for new work. Existing code does not meet all of them
 yet (see "Known gaps" below). A change should not move further from them,
 and an extension should meet them from the start.
 
+**Terms.** A node's facts reach it through *links*. They differ in how
+stable they are:
+
+- *Property links*: a node to a value or term (a marker, an NT type, a
+  location), each with its evidence. Stored on the node.
+- *Correspondence links*: a node to a stable cell set, with curated,
+  quote-backed provenance. An atlas node is itself a cell set. A lit node
+  links to the external cell sets that correspond to it (today
+  `at_source_sets`; in future a mapping edge to a cell-set node, see
+  `planning/at_linking_proposal.md`).
+- *Mapping hypotheses*: mapping edges from a lit node to a reference
+  taxonomy node. They are proposals: Stage B regenerates them, the top-K
+  cutoff decides which exist, and gen-report judges them. They are the
+  brittle links.
+
 1. **Any fact about a node is reachable from the node.** A user, an
    orchestrator or a context-free subagent can get any fact about a lit or
    atlas node at any time: its properties and their evidence, atlas
    expression, marker sets, annotation transfer, differential expression,
-   and the edges that use it. All of these are keyed on the node id or
-   accession, never on a file, region or report.
-2. **There are three kinds of fact, each with one access rule.**
+   and the mapping hypotheses that use it. All of these are keyed on the
+   node id or accession, never on a file, region or report.
+2. **Every kind of fact has a declared access rule.** The kinds today:
    - *Stored assertions* (markers and their sources, `at_source_sets`,
      `cl_mapping`, atlas marker sets) are read directly.
    - *Computed from pinned local data* (atlas expression from the
@@ -144,17 +159,34 @@ and an extension should meet them from the start.
    - *Analyses that are costly to repeat or depend on external data*
      (annotation transfer, correlation, differential expression) go in a
      run store (`kb/{kind}_runs/{run_id}/`: manifest plus schema-valid
-     results). A run is looked up by key and never recomputed silently.
-3. **Stable things are linked; versioned things are looked up.** A node
-   carries direct links to stable biology: the dataset, the cell set in it
-   (dataset plus labelset plus label), and the publication. It does not
-   carry run ids or computed values that change on re-run. Those are
-   resolved at read time, so re-running an analysis never churns KB YAML.
-4. **Edges consume evidence; they don't own it.** No evidence may be
-   reachable only through an edge, report, figure or region file. An
-   edge records how two nodes compare and which evidence it used. The
-   evidence itself is reachable from the node whether or not the edge
-   exists.
+     results). A run is looked up and never recomputed silently.
+
+   The list is open. A new kind of fact (a live query to an external
+   service, a curated table, …) must state where its truth lives, what key
+   it is reached by, how freshness is checked and how a failure is
+   reported, before code depends on it.
+3. **Nodes link to stable things; results are indexed by cell set.** A
+   node carries links to stable biology: the dataset, the cell set in it
+   (dataset plus labelset plus label), the publication. It never carries
+   run ids or computed values that change on re-run. Results are indexed
+   by the cell sets their rows are about, not by run:
+   - an annotation-transfer row is keyed by (source cell set, target cell
+     set), so it can be found from either end. A run with many source
+     labels contributes only the rows for the node's cell set; the rest
+     of the run is irrelevant to that node.
+   - a differential expression row is keyed by (cell set, comparator).
+
+   An atlas node reaches results through its own accession; a lit node
+   reaches them through its correspondence links. Re-running an analysis
+   adds rows to the index and never churns KB YAML.
+4. **Mapping hypotheses consume evidence; they don't own it.** No evidence
+   may be reachable only through a mapping hypothesis, a report, a figure
+   or a region file. A mapping hypothesis records how two nodes compare and
+   which evidence it used; the evidence stays reachable from the node,
+   through property and correspondence links, whether or not the
+   hypothesis exists. Reaching evidence through stable links is the
+   intended path; that some facts can be modelled as edges (or triples) is
+   not the problem.
 5. **Failures are loud.** "Can't resolve" is a reported state with a
    reason (not measured, no run, label not matched, store missing, stale),
    never an empty result. A store or file that can't be read is an error,
@@ -176,8 +208,9 @@ and an extension should meet them from the start.
 
 ### Known gaps (as of 2026-12)
 
-- Annotation transfer reaches pooling and reports only through edges, and
-  Stage B's top-K cutoff can leave the AT-best target without one
+- Annotation transfer reaches pooling and reports only through mapping
+  hypotheses, and Stage B's top-K cutoff can leave the AT-best target
+  without one
   (`planning/at_linking_proposal.md`).
 - The AT run lookup matches `dataset_accession` and `source_label` by
   exact string and skips unreadable runs without saying so.

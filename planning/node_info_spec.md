@@ -7,8 +7,9 @@ directories) or a later store generated from the LinkML schema.
 
 Principle it implements: any user or agent can get any fact about a node,
 at any time, keyed on the node, by a direct link or by calculation on
-demand from local data. Nothing is reachable only through an edge, a
-report or a region file.
+demand from local data. Nothing is reachable only through a mapping
+hypothesis (a lit → reference taxonomy mapping edge), a report or a region
+file.
 
 ---
 
