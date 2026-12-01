@@ -42,6 +42,10 @@ Cell Ontology mapping: thalamic excitatory neuron [[CL:4023068](https://www.ebi.
 
 Annotation transfer of dLGN-microdissected mouse cells [1] and atlas metadata converge on the 0655 TH Prkcd Grin2c Glut_2 supertype [CS20230722_SUPT_0655] (F1=1.00), which in these data is effectively one cluster, 2650 TH Prkcd Grin2c Glut_2 [CS20230722_CLUS_2650] (F1=1.00); see the property comparison tables below. Calb1 and Necab1 sit at only modest percentiles among thalamic excitatory cohorts, consistent with these being graded shell-enriched markers rather than presence/absence markers [1].
 
+![Filtered AT figure for dLGN relay neuron](figures/f1_for_dlgn_relay_neuron.png)
+
+*F1 across taxonomy levels for the Bakken et al. 2021 glutamatergic dLGN cluster ("LGd"), scored against all other cells in the dataset. Nodes are coloured by F1 with **Purity** (Pur) and **Coverage** (Cov) shown inline. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells coming from the source group. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution. Purity below 1.0 at the subclass is other cells of the dataset landing on 151; the cluster takes only LGd cells. The n in the panel title counts cells whose cluster-level assignment passed the 0.8 bootstrap threshold; clusters holding under 5% of them are not drawn. A level missing from a chain has the same purity and coverage as the level next to it (to within 0.01) and is folded into it. Here class 18 TH Glut folds into subclass 151, and supertype 0655 into cluster 2650. MapMyCells run with raw normalization on SMART-seq read counts.*
+
 ### 0655 TH Prkcd Grin2c Glut_2 · 🟡 MODERATE
 
 Annotation transfer of dLGN cells from the published LGd cluster (SMART-seq v4 cells from dLGN-core, dLGN-shell, LP and LGv microdissections [1]) supports mapping to 0655 TH Prkcd Grin2c Glut_2 [CS20230722_SUPT_0655] (F1=1.00; Coverage=0.99, Purity=1.00) in run at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1, with location in the dorsal part of the lateral geniculate complex [MBA:170] and its core [MBA:496345668] and Pvalb concordant; see tables.

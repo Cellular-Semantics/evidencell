@@ -56,6 +56,10 @@ Annotation transfer evidence from mouse SMART-seq v4 cells of the glutamatergic 
 
 The F1 of 0.51 reflects only the roughly 2:1 core to shell cell ratio sharing one target, not a shell-specific match; the shell label is a dissection enrichment along a continuous gradient rather than a transcriptomic type, and the source-side expression in this dataset was read as raw counts from a read-based platform against a UMI-based reference (see Methods).
 
+![Filtered AT figure for dLGN shell relay neuron](figures/f1_for_dlgn_shell_relay_neuron.png)
+
+*F1 across taxonomy levels for the Bakken et al. 2021 "LGd shell" dissection group (the "LGd core" group of the same run is not drawn). Nodes are coloured by F1 with **Purity** (Pur) and **Coverage** (Cov) shown inline. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells coming from the source group. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution. Purity is measured against all glutamatergic dLGN cells in the run, so its shortfall from 1.0 is the core-dissected cells landing on the same targets: the shell group takes every one of its targets jointly with the core group. The n in the panel title counts cells whose cluster-level assignment passed the 0.8 bootstrap threshold; clusters holding under 5% of them are not drawn. A level missing from a chain has the same purity and coverage as the level next to it (to within 0.01) and is folded into it. Here class 18 TH Glut folds into subclass 151, and supertype 0655 into cluster 2650. MapMyCells run with raw normalization on SMART-seq read counts.*
+
 ### 0655 TH Prkcd Grin2c Glut_2 · 🟡 MODERATE
 
 **Supertype mapping.** The shell relay neuron is best placed as a part of the supertype 0655 TH Prkcd Grin2c Glut_2 [CS20230722_SUPT_0655], which also holds the core relay population; MapMyCells assigns all 330 shell cells to the 18 TH Glut class and 151 TH Prkcd Grin2c Glut subclass (F1=0.49) and 325 of them to this supertype (F1=0.51, coverage 1.00, purity 0.34).

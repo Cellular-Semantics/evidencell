@@ -44,7 +44,11 @@ Cell Ontology mapping: thalamic excitatory neuron [[CL:4023068](https://www.ebi.
 
 Annotation transfer of dissection-defined dLGN core cells from a single-cell transcriptomic study of mouse dLGN (Bakken 2021) supports mapping the core relay population to the thalamic glutamatergic supertype 0655 TH Prkcd Grin2c Glut_2 [CS20230722_SUPT_0655] and its single leading cluster 2650 TH Prkcd Grin2c Glut_2 [CS20230722_CLUS_2650] (F1=0.795 at cluster level; see table and annotation transfer description below). The same dLGN shell dissection lands on the same cluster, so the atlas does not resolve the core/shell axis and the mapping is to a population broader than the core alone.
 
-The source labels are dissection enrichments along a continuous gradient rather than discrete transcriptomic types [4], so the transfer evidence is best read as showing where the core cells go in the atlas, not as proof that the cluster is core-specific. No annotation-transfer figure was rendered for this run; the F1 values are taken from the run's per-level metrics.
+The source labels are dissection enrichments along a continuous gradient rather than discrete transcriptomic types [4], so the transfer evidence is best read as showing where the core cells go in the atlas, not as proof that the cluster is core-specific.
+
+![Filtered AT figure for dLGN core relay neuron](figures/f1_for_dlgn_core_relay_neuron.png)
+
+*F1 across taxonomy levels for the Bakken et al. 2021 "LGd core" dissection group (the "LGd shell" group of the same run is not drawn). Nodes are coloured by F1 with **Purity** (Pur) and **Coverage** (Cov) shown inline. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells coming from the source group. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution. Purity is measured against all glutamatergic dLGN cells in the run, so its shortfall from 1.0 is the shell-dissected cells landing on the same targets. The n in the panel title counts cells whose cluster-level assignment passed the 0.8 bootstrap threshold; clusters holding under 5% of them are not drawn. A level missing from a chain has the same purity and coverage as the level next to it (to within 0.01) and is folded into it. Here class 18 TH Glut folds into subclass 151, and supertype 0655 into cluster 2650. MapMyCells run with raw normalization on SMART-seq read counts.*
 
 ### 0655 TH Prkcd Grin2c Glut_2 · 🟡 MODERATE
 

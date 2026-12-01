@@ -47,7 +47,11 @@ Cell Ontology mapping: thalamic excitatory neuron [[CL:4023068](https://www.ebi.
 
 Annotation transfer of microdissected anterior thalamic cells (Kapustina 2024, GEO:GSE227627; one pooled "ATN" source group) places the ATN squarely in the thalamic glutamatergic class (18 TH Glut, F1=0.98), and at finer levels most strongly on the anteroventral lineage, 0642 AV Col27a1 Glut_1 [CS20230722_SUPT_0642] (F1=0.68; see property comparison table). Because the source group spans AD, AV and AM by design, the finer-level scores measure how much of the dissected ATN falls in each atlas type, not how well any one type represents the ATN; a second, AM-dominant supertype, 0662 TH Prkcd Grin2c Glut_9 [CS20230722_SUPT_0662], takes a further share (see tables below).
 
-No annotation-transfer figure was generated for this run. The run reports that 850 of the cells passing the class-level threshold map to the thalamic glutamatergic class, that the source group is a mixture of nuclei (and a few neighbouring-nucleus edge catches), and that AD is under-represented relative to its anatomical share, so AD-related numbers are thin.
+The run reports that 850 of the cells passing the class-level threshold map to the thalamic glutamatergic class, that the source group is a mixture of nuclei (and a few neighbouring-nucleus edge catches), and that AD is under-represented relative to its anatomical share, so AD-related numbers are thin.
+
+![Filtered AT figure for anterior thalamic nucleus excitatory neuron](figures/f1_for_anterior_thalamic_nucleus_excitatory_neuron.png)
+
+*F1 across taxonomy levels for the Kapustina et al. 2024 pooled "ATN" source group (AD, AV and AM dissected together). Nodes are coloured by F1 with **Purity** (Pur) and **Coverage** (Cov) shown inline. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells coming from the source group. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution. The source contains only ATN cells, so Purity is 1.0 at every target and only Coverage discriminates. The n in the panel title counts cells whose cluster-level assignment passed the 0.8 bootstrap threshold; clusters holding under 5% of them are not drawn. A level missing from a chain has the same purity and coverage as the level next to it (to within 0.01) and is folded into it. The anteroventral branch (0642) takes the largest share; the AD branch (0641) is thin, as noted above. MapMyCells run with raw normalization.*
 
 ### 0642 AV Col27a1 Glut_1 · 🟡 LOW (supertype, with best child cluster)
 
