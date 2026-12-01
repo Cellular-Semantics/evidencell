@@ -262,6 +262,18 @@ migrate-refs-split *ARGS:
 fetch-reference *ARGS:
     uv run python -m evidencell.fetch {{ARGS}}
 
+# Primary-text passages per node: S2 snippet search over the node's papers (the
+# report's corpus IDs + every paper the node cites), trimmed per paper and to a
+# token budget, with a full-text fallback (paper-access) for papers the snippet
+# index lacks. Writes {out}/raw_snippets/, {out}/snippets/ and a manifest.
+# Needs ASTA_API_KEY.
+# Usage: just asta-snippets --plan {run_dir}/ingest_plan.yaml \
+#            --corpus-ids {run_dir}/pdf_corpus_ids.json --out {run_dir}/survey
+#        just asta-snippets --node vlgni_gabaergic_neuron --out research/thalamus/x
+[group('references')]
+asta-snippets *ARGS:
+    uv run python -m evidencell.asta_snippets {{ARGS}}
+
 # Drop baseline entries whose findings no longer occur. Removes only — it can
 # never accept a new failure. Run after fixing content; a stale entry would
 # otherwise silently re-accept the same bad citation if it came back.
