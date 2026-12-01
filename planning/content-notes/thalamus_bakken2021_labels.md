@@ -101,13 +101,15 @@ locate a cluster.
   IGL type per Fig 4C, and IGL lies between dLGN and LGv with no IGL
   dissection of its own, so a dLGN-dissection origin fits.
 - **Correspondence to vLGN nodes.**
-  - `vlgn_gabaergic_neuron`: GABA2, GABA3 and GABA5 are **SUBSET** (each a
+  - `vlgn_gabaergic_neuron`: GABA3 and GABA5 are **SUBSET** (each a
     cluster the paper places in LGv only). GABA4 is **PARTIAL** (IGL + LGv).
-    GABA6 is not declared (IGL).
+    GABA6 is not declared (IGL). GABA2 is not declared (ZI contamination;
+    dropped 2026-11-30, see below).
   - `lgv_igl_gabaergic_neuron` (umbrella, one entry): pooled
-    "LGv/IGL GABA (GABA2-6)" is **SUBSET**, from derived run
+    "LGv/IGL GABA (GABA3-6)" is **SUBSET**, from derived run
     `at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1`. It is a subset
-    because Chrna2 is also placed partly in LGv.
+    because Chrna2 is also placed partly in LGv. (Originally "GABA2-6";
+    GABA2 removed 2026-12-01, see below.)
   - `vlgne_gabaergic_neuron`, `vlgni_gabaergic_neuron`,
     `vlgn_local_gabaergic_interneuron`, `vlgn_sc_projecting_gabaergic_neuron`:
     **not declared**. The paper gives no lamina, projection or local/projection
@@ -127,9 +129,23 @@ locate a cluster.
     derivatives, which include both LGv and ZI, so it doesn't discriminate.
   - The WMB landing (0465 ZI Pax6 Gaba_7; its clusters 1758/1759/1764 carry
     LGv among their top MERFISH nuclei) leaves ZI identity open.
-  - Declared SUBSET on the paper's word, with this caveat in the entry
-    notes. If the reviewer prefers a stricter rule (declare only where the
-    paper and the dissection agree), drop the GABA2 entry.
+  - Originally declared SUBSET on the paper's word (2026-11-26).
+  - **Decision (2026-11-30, curator, #249/#262): dropped from
+    `vlgn_gabaergic_neuron`.** The dissection does not corroborate the LGv
+    placement (3/26 LGv-dissected), and 24/26 cells land in WMB 0465 ZI
+    Pax6 Gaba_7 (F1 0.96, purity 1.0). Most likely ZI contamination, here
+    meaning ZI cells that came in through the leaky dLGN-core dissection
+    rather than through the LGv one. The node's notes record the omission.
+  - **Pool rebuilt (2026-12-01, curator, #283):** GABA2 also removed from
+    the pooled label on `lgv_igl_gabaergic_neuron`, now "LGv/IGL GABA
+    (GABA3-6)" (269 cells). Same run id, amended in place and re-scored from
+    the same `mmc_results.csv`. The GABA2 cells carry their own label in
+    that run, "GABA2 (excluded; likely ZI)", rather than "other", so they
+    stay in the purity denominator and the run shows their ZI landing
+    (0465, F1 0.96); it is declared on no node. Best targets unchanged; best subclass (203)
+    F1 0.66 → 0.70; 101 ZI Pax6 Gaba 46 → 20 cells (GABA5 only); 0465 no
+    longer receives pool cells. GABA2 is now declared on no node. The run's
+    `manifest.yaml` caveat (0) and the node's entry notes record this.
 
 ### Q2. Chrna1/2/3
 
@@ -222,11 +238,11 @@ locate a cluster.
 
 | Node | source_label | Run | Correspondence |
 |---|---|---|---|
-| `vlgn_gabaergic_neuron` | GABA2 | at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 | SUBSET |
+| `vlgn_gabaergic_neuron` | GABA2 | at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 | not declared (ZI contamination); SUBSET entry removed 2026-11-30 |
 | `vlgn_gabaergic_neuron` | GABA3 | same | SUBSET |
 | `vlgn_gabaergic_neuron` | GABA5 | same | SUBSET |
 | `vlgn_gabaergic_neuron` | GABA4 | same | PARTIAL |
-| `lgv_igl_gabaergic_neuron` | LGv/IGL GABA (GABA2-6) | at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1 | SUBSET |
+| `lgv_igl_gabaergic_neuron` | LGv/IGL GABA (GABA3-6) | at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1 | SUBSET (pool was GABA2-6 until 2026-12-01; GABA2 removed, run re-scored) |
 | `dlgn_gabaergic_interneuron` | dLGN GABA (Chrna1-3) | at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1 | EXACT (kept; notes and sources revised) |
 | `dlgn_core_relay_neuron` | LGd core | at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1 | PARTIAL (added 2026-11-27, PR #265) |
 | `dlgn_shell_relay_neuron` | LGd shell | same | PARTIAL (added 2026-11-27, PR #265) |

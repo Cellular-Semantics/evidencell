@@ -830,6 +830,12 @@ def _target_class_for_kb_path(file_path: Path) -> str | None:
         if name == "manifest.yaml":
             return "AnnotationTransferRun"
         return None
+    if sub == "de_runs":
+        if name == "manifest.yaml":
+            return "DifferentialExpressionRun"
+        if name == "de_results.yaml":
+            return "DifferentialExpressionResultSet"
+        return None
     if sub == "taxonomy":
         # Per-level taxonomy YAMLs; gzipped variants supported.
         taxonomy_levels = {
@@ -1163,6 +1169,184 @@ def check_ontology_terms(
                 )
         errors.extend(prefix_errors)
     return errors, unavailable
+
+
+# ── Identifier links in free text ([name](ID)) ─────────────────────────────────
+
+# Fields whose free text may carry [name](ID) links that the hook checks.
+_LINKED_TEXT_FIELDS = ("comparator",)
+_LINK_RE = re.compile(r"\[([^\[\]]+)\]\(([^()\s]+)\)")
+# Leftovers that look like a link but did not parse as one, e.g. "[x](y]".
+_BROKEN_LINK_RE = re.compile(r"\[[^\[\]]*\]\s*\(|\]\(")
+_CURIE_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_.]*:[^\s]+$")
+
+
+def _linked_texts(obj, path: str = "") -> list[tuple[str, str]]:
+    """(path, text) for every _LINKED_TEXT_FIELDS string anywhere in obj."""
+    found: list[tuple[str, str]] = []
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            where = f"{path}.{key}" if path else str(key)
+            if key in _LINKED_TEXT_FIELDS and isinstance(value, str):
+                found.append((where, value))
+            else:
+                found.extend(_linked_texts(value, where))
+    elif isinstance(obj, list):
+        for i, item in enumerate(obj):
+            found.extend(_linked_texts(item, f"{path}[{i}]"))
+    return found
+
+
+def _names_match(name: str, labels: list[str]) -> bool:
+    """Case-insensitive match, allowing a plural "s" on either side."""
+    def norm(text: str) -> str:
+        return " ".join(text.casefold().split()).rstrip("s")
+    wanted = norm(name)
+    return any(norm(label) == wanted for label in labels if label)
+
+
+def check_identifier_links(
+    doc: dict,
+    oak_config_path: Path,
+) -> tuple[list[str], list[str]]:
+    """Check [name](ID) links in free-text fields such as MarkerSource.comparator.
+
+    Each link must parse; its ID must be a URL (not checked), an atlas
+    accession (resolved through node_lookup.get_node, name checked against the
+    taxonomy label) or an ontology CURIE (resolved through the OAK adapters in
+    conf/oak_config.yaml, name checked against the label and synonyms). An
+    ID is an atlas accession if node_lookup.get_node resolves it to an atlas
+    node, so any taxonomy's accession format works; a CURIE whose prefix is
+    not an ontology is tried as a prefixed accession (WMB:CS20230722_…). The
+    name check is what catches a real ID attached to the wrong name.
+
+    Returns (errors, unchecked). ``unchecked`` lists links whose ID could not
+    be looked up (no taxonomy DB, OAK data not on disk), for the hook's
+    "Checks NOT run" report: unresolvable is reported, never passed silently.
+    """
+    errors: list[str] = []
+    unchecked: list[str] = []
+    curies: dict[str, list[tuple[str, str]]] = {}
+
+    for where, text in _linked_texts(doc):
+        links = _LINK_RE.findall(text)
+        if _BROKEN_LINK_RE.search(_LINK_RE.sub("", text)):
+            errors.append(
+                f"{where}: malformed identifier link in {text!r}. "
+                "Write links as [name](ID)."
+            )
+        for name, target in links:
+            if target.startswith(("http://", "https://")):
+                continue
+            if _CURIE_RE.match(target):
+                curies.setdefault(target, []).append((where, name))
+            else:
+                _atlas_link_into(errors, unchecked, where, name, target)
+
+    if curies:
+        errors_c, unchecked_c = _check_curie_links(curies, oak_config_path)
+        errors.extend(errors_c)
+        unchecked.extend(unchecked_c)
+    return errors, unchecked
+
+
+def _atlas_link_into(errors: list[str], unchecked: list[str],
+                     where: str, name: str, target: str) -> None:
+    """Check [name](target) as an atlas-accession link; record the outcome."""
+    status, message = _check_atlas_link(name, target)
+    link = f"{where}: [{name}]({target})"
+    if status == "unchecked":
+        unchecked.append(f"{link} — {message}")
+    elif status == "not_found":
+        errors.append(f"{link} — the ID is not a URL, an atlas accession or an "
+                      f"ontology CURIE: {message}")
+    elif status == "error":
+        errors.append(f"{link} — {message}")
+
+
+def _check_atlas_link(name: str, accession: str) -> tuple[str, str]:
+    """(status, message) for one atlas-accession link. Status is "ok",
+    "unchecked" (taxonomy not available), "not_found" (no node has this id)
+    or "error".
+
+    Every failure of the lookup becomes a status, never an exception: the
+    pre-edit hook must return a verdict.
+    """
+    from evidencell import paths
+    from evidencell.kb_index import KbIndexError
+    from evidencell.node_lookup import NodeNotFoundError, get_node
+    from evidencell.taxonomy_db import TaxonomyDBUnavailable, UnknownTaxonomyError
+
+    try:
+        view = get_node(accession)
+    except NodeNotFoundError as exc:
+        return "not_found", str(exc)
+    except (UnknownTaxonomyError, paths.AmbiguousNodeError, KbIndexError) as exc:
+        return "error", str(exc)
+    except TaxonomyDBUnavailable:
+        return "unchecked", "taxonomy not available"
+    if view.kind != "atlas":
+        return "error", f"{accession!r} is a KB cell type node, not an atlas accession."
+    label = view.data.get("label") or ""
+    if not _names_match(name, [label]):
+        return "error", f"the name does not match the node's label {label!r}."
+    return "ok", ""
+
+
+def _check_curie_links(
+    curies: dict[str, list[tuple[str, str]]],
+    oak_config_path: Path,
+) -> tuple[list[str], list[str]]:
+    errors: list[str] = []
+    unchecked: list[str] = []
+    adapters = _oak_adapters(oak_config_path)
+    if adapters is None:
+        return [], [f"{where}: [{name}]({curie}) — {oak_config_path} not found"
+                    for curie, uses in sorted(curies.items()) for where, name in uses]
+    project_root = oak_config_path.parent.parent
+    cache: dict[str, object] = {}
+    for curie, uses in sorted(curies.items()):
+        prefix = curie.split(":", 1)[0]
+        adapter_str = adapters.get(prefix)
+        if adapter_str is None:
+            # Not an ontology: a prefixed atlas accession (WMB:CS…), or wrong.
+            local = curie.split(":", 1)[1]
+            for where, name in uses:
+                status, message = _check_atlas_link(name, local)
+                link = f"{where}: [{name}]({curie})"
+                if status == "unchecked":
+                    unchecked.append(f"{link} — {message}")
+                elif status == "not_found":
+                    errors.append(f"{link} — prefix {prefix} is not an ontology in "
+                                  f"conf/oak_config.yaml, and {local!r} is not an "
+                                  "atlas accession.")
+                elif status == "error":
+                    errors.append(f"{link} — {message}")
+            continue
+        if not adapter_str or not _adapter_available(adapter_str, project_root):
+            unchecked.extend(f"{where}: [{name}]({curie}) — no OAK data for {prefix}"
+                             for where, name in uses)
+            continue
+        try:
+            if adapter_str not in cache:
+                from oaklib import get_adapter
+                cache[adapter_str] = get_adapter(adapter_str)
+            adapter = cache[adapter_str]
+            label = adapter.label(curie)
+            aliases = list(adapter.entity_aliases(curie) or []) if label else []
+        except Exception as exc:  # noqa: BLE001 - third-party adapter
+            unchecked.extend(f"{where}: [{name}]({curie}) — lookup failed: {exc}"
+                             for where, name in uses)
+            continue
+        for where, name in uses:
+            if not label:
+                errors.append(f"{where}: [{name}]({curie}) — the term does not resolve.")
+            elif not _names_match(name, [label, *aliases]):
+                errors.append(
+                    f"{where}: [{name}]({curie}) — the name matches neither the "
+                    f"label {label!r} nor a synonym."
+                )
+    return errors, unchecked
 
 
 # ── Markdown annotation parsing ────────────────────────────────────────────────

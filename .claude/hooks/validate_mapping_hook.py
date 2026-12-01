@@ -52,6 +52,7 @@ try:
         check_ref_pmids,
         check_run_refs,
         check_subtype_parents,
+        check_identifier_links,
         linkml_validate,
         validate_terms,
         parse_md_annotations,
@@ -370,6 +371,7 @@ def main():
     errors_found = False
     _genes_unchecked: list[str] = []  # gene IDs the YAML check couldn't look up
     _rrids_unchecked: list[str] = []  # antibody RRIDs the YAML check couldn't look up
+    _links_unchecked: list[str] = []  # [name](ID) links the YAML check couldn't look up
 
     # Derive refs_path from new directory layout.
     # Infer the repo root from the file path (not __file__) so tests with
@@ -544,6 +546,18 @@ def main():
                     print(f"  - {e}", file=sys.stderr)
                 errors_found = True
 
+        # 3f. [name](ID) links in free text (MarkerSource.comparator): each ID
+        # must resolve and its name must match. Unresolvable → reported below.
+        if isinstance(doc, dict):
+            link_errors, _links_unchecked = check_identifier_links(
+                doc, schema_path.parent.parent / "conf" / "oak_config.yaml"
+            )
+            if link_errors:
+                print("Identifier link errors:", file=sys.stderr)
+                for e in link_errors:
+                    print(f"  - {e}", file=sys.stderr)
+                errors_found = True
+
         # 4. LinkML schema validation (subprocess)
         ok, output = linkml_validate(simulated, schema_path, file_path.name, file_path=file_path)
         if output.strip():
@@ -587,6 +601,8 @@ def main():
             skipped.append(f"… and {len(_genes_unchecked) - 6} more gene ID check(s)")
     if is_yaml:
         skipped.extend(f"antibody {item}" for item in _rrids_unchecked)
+    if is_yaml:
+        skipped.extend(f"identifier link {item}" for item in _links_unchecked)
     if is_report:
         for prefix, info in sorted(_curie_unavailable.items()):
             skipped.append(

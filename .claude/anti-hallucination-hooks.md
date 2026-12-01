@@ -257,6 +257,29 @@ missing key at render time.
 
 **Status:** Implemented in the hook and in the `qc-content` sweep.
 
+### Identifier links in free text (`[name](ID)`)
+
+**Check** (`check_identifier_links`)
+- Applies to `MarkerSource.comparator` (the field list is
+  `_LINKED_TEXT_FIELDS` in `validate.py`).
+- Each `[name](ID)` must parse; text that looks like a broken link
+  (`[x](y]`) is an error.
+- An atlas accession (`CS20230722_SUBC_315`) must resolve through
+  `node_lookup.get_node()`, and the name must match the node's label.
+- An ontology CURIE must resolve through the OAK adapter for its prefix in
+  `conf/oak_config.yaml`, and the name must match the label or a synonym
+  (case-insensitive, plural "s" allowed). A prefix absent from the config
+  (e.g. PMID) is an error.
+- URLs are accepted unchecked.
+
+This catches a real ID attached to the wrong name, e.g. "Purkinje cells"
+linked to `CL:0000540` (neuron).
+
+**Soft skip:** no taxonomy DB, no OAK config, or no OAK data for a prefix →
+listed under "Checks NOT run".
+
+**Status:** Implemented in the hook. Not yet in the `qc-content` sweep.
+
 ---
 
 ## Markdown report annotation standard

@@ -119,6 +119,13 @@ properties on two nodes compare — they never introduce new property assertions
 This means the mapper always sees a node's full property set regardless of which
 mapping graph references it.
 
+The same holds for evidence: anything known about a node (expression,
+markers and their evidence, annotation transfer, differential expression)
+must be reachable from the node itself, through its properties and its
+links to stable cell sets, not only through a mapping edge to a reference
+taxonomy node (a hypothesis, which Stage B regenerates and can drop). See
+"Node access principles" in `CLAUDE_dev.md`.
+
 ### Taxonomy reference YAML is canonical for atlas properties
 
 Atlas node properties belong in `kb/taxonomy/{id}/*.yaml`, not on stub nodes
@@ -232,8 +239,12 @@ DE list is not absence of expression (check with `cap-gene-expression`); and
 never compare logFC across `method` values. CAP's endpoints are public and
 unauthenticated — do not parallelise calls.
 
-CAP DEGs are a lookup aid. They do not replace `TaxonomyDB.expression()`,
-which stays the only source of atlas expression in Stage B and reports.
+DEGs are marker evidence, stored as immutable runs in `kb/de_runs/`
+(`just import-de-run`, read with `just de-lookup`) and cited from a marker's
+`MarkerSource` (`evidence_type: DIFFERENTIAL_EXPRESSION`, with a
+`comparator`); see the schema for the fields. They do not replace
+`TaxonomyDB.expression()`, which stays the only source of atlas expression
+in Stage B and reports. Current state: `planning/differential_expression.md`.
 
 ### Provenance
 

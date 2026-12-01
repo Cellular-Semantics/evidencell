@@ -378,7 +378,7 @@ nodes:
             quote_key: "247159795_aeeef91c"
     at_source_sets:
       - dataset_accession: GEO:GSE182211
-        source_label: LGv/IGL GABA (GABA2-6)
+        source_label: LGv/IGL GABA (GABA3-6)
         correspondence: SUBSET
         sources:
           - ref: "PMID:34473054"
@@ -394,12 +394,21 @@ nodes:
             scope: "mouse, macaque and human GABAergic types"
             quote_key: "237389962_23c05f79"
         notes: >
-          Pooled label over the five published GEO clusters GABA2 (26), GABA3
-          (42), GABA4 (19), GABA5 (126) and GABA6 (82); 295 cells, scored in
-          derived run at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1.
-          Figure 4C places G2, G3 and G5 in LGv, G6 in IGL and G4 in both; the
-          text also lists LP, but no GABA2-6 dot is in LP and only 3 of 295
-          cells came from the LP dissection. SUBSET because Figure 4C also
+          Pooled label over four published GEO clusters, GABA3 (42), GABA4
+          (19), GABA5 (126) and GABA6 (82); 269 cells, scored in derived run
+          at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1. Figure 4C places
+          G3 and G5 in LGv, G6 in IGL and G4 in both; the text also lists LP,
+          but no GABA2-6 dot is in LP and only 3 of 269 cells came from the
+          LP dissection. GABA2 EXCLUDED (curator decision 2026-12-01,
+          #249/#262/#283; label was "LGv/IGL GABA (GABA2-6)", 295 cells):
+          although Figure 4C places G2 in LGv, only 3 of its 26 cells came
+          from the LGv dissection and 24/26 land in WMBv1 0465 ZI Pax6
+          Gaba_7 (F1 0.96, purity 1.0), so it is most likely zona incerta
+          contamination. Dropping it removes the spurious ZI Pax6 component
+          from this pool (101 ZI Pax6 Gaba 46 -> 20 cells) and raises best
+          subclass F1 (203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba) from 0.66 to
+          0.70; best targets are unchanged. GABA2 is also not declared on
+          vlgn_gabaergic_neuron. SUBSET because Figure 4C also
           places Chrna2 (Sox14+ dLGN interneuron cluster, kept in the dLGN
           interneuron pool) in LGv. Label key:
           planning/content-notes/thalamus_bakken2021_labels.md.
