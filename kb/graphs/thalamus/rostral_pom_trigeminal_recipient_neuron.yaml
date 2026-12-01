@@ -40,6 +40,14 @@ nodes:
       id: NCBITaxon:10090
       label: "Mus musculus"
       name_in_source: "mouse"
+    synonyms:
+      - term: "POm-FO"
+        synonym_type: ABBREVIATION
+        sources:
+          - ref: "PMID:32620835"
+            method: "label used throughout for the first-order (Sp5i-recipient, rostral) POm subdivision; here in the Discussion for rostral-Sp5i injections"
+            scope: "mouse POm — rostral Sp5i-recipient population projecting to wS2 layer 4"
+            quote_key: "220314164_782073b3"
     subtype_of:
       - parent: po_glutamatergic_projection_neuron
         kind: DEFINITIONAL
@@ -52,7 +60,7 @@ nodes:
           - ref: "PMID:32620835"
             method: "introduction (review of prior evidence)"
             scope: "mouse/rat POm — two populations along the rostro-caudal axis"
-            quote_key: "220314164_e8483c58"
+            quote_key: "220314164_8317e792"
         notes: >
           Defined as the parent narrowed by subregion (rostral POm) and by
           its input/output: spinal trigeminal input and projection to S2 layer
@@ -84,6 +92,10 @@ nodes:
               delimit the rostral POm sector in which the type's somata lie.
               MBA has no term for rostral POm, so the whole posterior complex
               is given.
+          - ref: "PMID:32620835"
+            method: "anterograde trans-synaptic AAV from Sp5i + Cre-dependent labelling in thalamus; slices and two-photon tomography aligned to a reference atlas"
+            scope: "adult mouse POm — POm-FO centred about 1.7 mm posterior, 1.2 mm lateral, 3 mm deep to bregma; little overlap with caudal POm-HO"
+            quote_key: "220314164_8a843185"
       - id: MBA:1035
         label: "Supplemental somatosensory area, layer 4"
         name_in_source: "layer 4 secondary somatosensory cortex"
@@ -93,6 +105,18 @@ nodes:
             method: "statement of finding in source (abstract; assay not given in quote)"
             scope: "mouse rostral POm — innervates layer 4 of S2"
             quote_key: "220314164_f4436905"
+          - ref: "PMID:32620835"
+            method: "anterograde trans-synaptic AAV injected in Sp5i (replicated with small rostral-Sp5i injections, n = 5 mice) + Cre-dependent tdTomato in thalamus; axon tracing"
+            scope: "adult mouse — Sp5i-recipient neurons in the most anterior POm project mainly to wS2"
+            quote_key: "220314164_5d977e90"
+            notes: >
+              The quote gives the target area (wS2), not the layer; layer 4 is
+              supported by the abstract quote and by the slice-recording quote
+              220314164_531e2a5d.
+          - ref: "PMID:32620835"
+            method: "ChR2 in POm-FO (Sp5i trans-synaptic Cre-ON) + ex vivo whole-cell recordings of wS2 excitatory neurons across layers"
+            scope: "mouse wS2 parasagittal slices — POm-FO monosynaptic input dominant in L4"
+            quote_key: "220314164_531e2a5d"
     nt_type:
       name_in_source: "glutamatergic"
       cl_terms:
@@ -107,7 +131,7 @@ nodes:
         - ref: "PMID:28250409"
           method: "inferred: most rodent thalamic nuclei (other than LGN and TRN) contain exclusively excitatory neurons"
           scope: "rodent thalamus (broader class)"
-          quote_key: "3213892_24d83860"
+          quote_key: "3213892_f282a1a8"
     definition_references:
       - "PMID:32620835"
       - "PMID:23825316"
@@ -120,5 +144,5 @@ nodes:
       as the whole posterior complex. Glutamatergic identity is inferred from
       the pan-thalamic rule, not shown for rostral POm. No markers are reported
       for this subpopulation; the molecular heterogeneity of POm is mentioned
-      only in passing (quote 220314164_e8483c58).
+      only in passing (quote 220314164_8317e792).
 edges: []
