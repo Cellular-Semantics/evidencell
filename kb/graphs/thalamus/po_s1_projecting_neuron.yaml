@@ -55,6 +55,14 @@ nodes:
             method: "used in results for retrogradely labelled S1-projecting thalamic cells"
             scope: "mouse POm/Eth (analysed together)"
             quote_key: "289677140_2fa5c570"
+            notes: "ASTA report quote; not verifiable — paper full text not indexed by Asta (checked 2026-12-01)"
+      - term: "PO S1-proj neuron"
+        synonym_type: INFORMAL
+        sources:
+          - ref: "PMID:32075900"
+            method: "label used in results for retrogradely identified S1-projecting PO neurons"
+            scope: "mouse PO, forelimb S1 circuit"
+            quote_key: "211213755_ca3debed"
     subtype_of:
       - parent: po_glutamatergic_projection_neuron
         kind: DEFINITIONAL
@@ -92,7 +100,12 @@ nodes:
             notes: >
               POm and the ethmoid nucleus (Eth) were combined for cell
               detection (quote 289677140_125f086a), so these counts do not
-              separate PO from Eth.
+              separate PO from Eth. ASTA report quote; not verifiable — paper
+              full text not indexed by Asta (checked 2026-12-01).
+          - ref: "PMID:32075900"
+            method: "dual retrograde tracing from forelimb S1 and M1"
+            scope: "mouse PO — S1-projecting neurons lie ventral and lateral to M1-projecting neurons within PO"
+            quote_key: "211213755_876857f1"
       - id: MBA:322
         label: "Primary somatosensory area"
         name_in_source: "S1"
@@ -102,6 +115,7 @@ nodes:
             method: "retrograde tracing from S1 (preprint)"
             scope: "adult mouse POm/Eth — S1 projections enriched in posterior nuclei"
             quote_key: "289677140_2d50af30"
+            notes: "ASTA report quote; not verifiable — paper full text not indexed by Asta (checked 2026-12-01)"
           - ref: "PMID:32075900"
             method: "retrograde labelling from S1"
             scope: "mouse PO — TC neurons that project back to forelimb S1"
@@ -115,6 +129,10 @@ nodes:
             method: "retrograde labelling from forelimb S1 + optogenetic circuit mapping"
             scope: "mouse PO — S1-projecting TC neurons in the forelimb S1 C-T-C loop"
             quote_key: "211213755_0fc5f612"
+          - ref: "PMID:32075900"
+            method: "retrograde tracer injection into forelimb S1"
+            scope: "mouse — retrograde labelling in VPL with additional labelling in PO"
+            quote_key: "211213755_d8f53912"
       - id: MBA:329
         label: "Primary somatosensory area, barrel field"
         name_in_source: "vibrissal somatosensory (S1) cortex"
@@ -127,11 +145,19 @@ nodes:
           - ref: "PMID:32054677"
             method: "single-axon transfection labelling + 3D electron microscopy"
             scope: "adult mouse Po cell axons in whisker sensory cortex"
-            quote_key: "211114196_b00d7ce9"
+            quote_key: "211114196_7ae9003a"
           - ref: "PMID:31860443"
             method: "statement in source (thalamocortical input mapping study)"
             scope: "mouse barrel cortex — POm most densely innervates L1 and L5A"
             quote_key: "209435595_1c4cd723"
+          - ref: "PMID:17121453"
+            method: "thalamocortical projection mapping (VPM vs POm)"
+            scope: "mouse barrel cortex — paralemniscal POm projections in layers distinct from VPM"
+            quote_key: "1987884_c080b7bf"
+          - ref: "PMID:16026180"
+            method: "GFP transgenic labelling of a subset of TC projection neurons"
+            scope: "developing mouse — VPm and Pom TC neurons projecting to barrel cortex"
+            quote_key: "1537876_a6aaa52d"
       - id: MBA:985
         label: "Primary motor area"
         name_in_source: "M1 / motor cortex (MC)"
@@ -144,10 +170,17 @@ nodes:
             notes: >
               A collateral target of a minority of S1-projecting cells only
               (dual S1/M1 projectors), not of the population as a whole.
+              ASTA report quote; not verifiable — paper full text not indexed
+              by Asta (checked 2026-12-01).
           - ref: "PMID:32054677"
             method: "single-axon transfection labelling"
             scope: "adult mouse Po — individual axons with both S1 and MC branches"
             quote_key: "211114196_382b7b16"
+          - ref: "https://doi.org/10.64898/2026.06.25.734453"
+            method: "dual retrograde tracing (co-injection into S1 and M1; preprint abstract)"
+            scope: "adult mouse higher-order thalamic nuclei studied jointly (POm/Eth, CL, PCN, PF) — not reported for PO alone"
+            quote_key: "289677140_200381c9"
+            support: WEAK
     nt_type:
       name_in_source: "glutamatergic"
       cl_terms:
@@ -158,11 +191,11 @@ nodes:
         - ref: "PMID:41247667"
           method: "review statement (glutamatergic projections from PO to S1); assay not stated in quote"
           scope: "rodent PO-to-S1 projection neurons"
-          quote_key: "283078841_337ea777"
+          quote_key: "283078841_96a4af0f"
         - ref: "PMID:28250409"
           method: "inferred: most rodent thalamic nuclei (other than LGN and TRN) contain exclusively excitatory neurons"
           scope: "rodent thalamus (broader class)"
-          quote_key: "3213892_24d83860"
+          quote_key: "3213892_f282a1a8"
     morphology:
       description: >
         Thalamocortical projection neuron whose axon innervates S1. Po axons in
@@ -180,11 +213,15 @@ nodes:
         - ref: "PMID:16026180"
           method: "statement in source citing single-axon tracing studies"
           scope: "rodent Pom axons in primary somatosensory (barrel) cortex"
-          quote_key: "1537876_76cbfc52"
+          quote_key: "1537876_ef5f1eac"
         - ref: "PMID:31860443"
           method: "statement in source"
           scope: "mouse barrel cortex — POm laminar targets L1 and L5A"
           quote_key: "209435595_1c4cd723"
+        - ref: "PMID:32054677"
+          method: "anterograde BDA labelling confined to Po"
+          scope: "adult mouse S1 — Po axon arborizations in L5a and upper L1"
+          quote_key: "211114196_77f7ab8b"
     definition_references:
       - "PMID:32075900"
       - "https://doi.org/10.64898/2026.06.25.734453"
