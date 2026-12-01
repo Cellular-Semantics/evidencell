@@ -123,6 +123,69 @@ on this principle: leaving the slot names mismatched with sidecars +
 figures + reports would have preserved exactly the confusion we were
 fixing.
 
+## Node access principles
+
+These are targets for new work. Existing code does not meet all of them
+yet (see "Known gaps" below). A change should not move further from them,
+and an extension should meet them from the start.
+
+1. **Any fact about a node is reachable from the node.** A user, an
+   orchestrator or a context-free subagent can get any fact about a lit or
+   atlas node at any time: its properties and their evidence, atlas
+   expression, marker sets, annotation transfer, differential expression,
+   and the edges that use it. All of these are keyed on the node id or
+   accession, never on a file, region or report.
+2. **There are three kinds of fact, each with one access rule.**
+   - *Stored assertions* (markers and their sources, `at_source_sets`,
+     `cl_mapping`, atlas marker sets) are read directly.
+   - *Computed from pinned local data* (atlas expression from the
+     MapMyCells stats file) is computed on demand. If the local data is
+     missing, it stops and names the command that fetches it.
+   - *Analyses that are costly to repeat or depend on external data*
+     (annotation transfer, correlation, differential expression) go in a
+     run store (`kb/{kind}_runs/{run_id}/`: manifest plus schema-valid
+     results). A run is looked up by key and never recomputed silently.
+3. **Stable things are linked; versioned things are looked up.** A node
+   carries direct links to stable biology: the dataset, the cell set in it
+   (dataset plus labelset plus label), and the publication. It does not
+   carry run ids or computed values that change on re-run. Those are
+   resolved at read time, so re-running an analysis never churns KB YAML.
+4. **Edges consume evidence; they don't own it.** No evidence may be
+   reachable only through an edge, report, figure or region file. An
+   edge records how two nodes compare and which evidence it used. The
+   evidence itself is reachable from the node whether or not the edge
+   exists.
+5. **Failures are loud.** "Can't resolve" is a reported state with a
+   reason (not measured, no run, label not matched, store missing, stale),
+   never an empty result. A store or file that can't be read is an error,
+   not a skip.
+6. **One way in.** Reads go through one node access path (today
+   `node_lookup.get_node()`, later a `node-info` query; see
+   `planning/node_info_spec.md`). New consumers don't open YAML, run
+   directories or DB tables of their own.
+7. **One schema, generated stores.** The LinkML schema is the single
+   definition of every stored shape. A query store (DB, index, graph) is
+   derived from schema instances, preferably generated from the schema.
+   It is never a second hand-maintained schema. Freshness is checked
+   against the source files, never assumed.
+8. **Derived stores can be rebuilt; source data is never lost.** Flushing
+   and rebuilding a store (taxonomy re-ingest, DB rebuild, index rebuild)
+   must not destroy anything that can't be regenerated from committed
+   files. Run stores are immutable snapshots: a new run gets a new
+   directory, and importing never overwrites an existing run.
+
+### Known gaps (as of 2026-12)
+
+- Annotation transfer reaches pooling and reports only through edges, and
+  Stage B's top-K cutoff can leave the AT-best target without one
+  (`planning/at_linking_proposal.md`).
+- The AT run lookup matches `dataset_accession` and `source_label` by
+  exact string and skips unreadable runs without saying so.
+- The KB index is rebuilt in memory on every run and covers only graph
+  nodes and edges. Runs, references and taxonomy each have their own
+  loader.
+- There is no `node-info` query yet.
+
 ## AT metric nomenclature (canonical)
 
 The two annotation-transfer per-(source, target) quantities have a
