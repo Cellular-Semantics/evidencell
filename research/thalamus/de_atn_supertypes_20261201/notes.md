@@ -198,5 +198,13 @@ add one on DE alone.
    the mean would close this gap.
 9. **Environment.** `VIRTUAL_ENV` inherited from evidencell_1's venv. `uv` ignored it, with a warning
    on every call. Harmless, but noisy across parallel clones.
-10. **Small thing.** `de-lookup` exits 1 for "NO_RUN", the normal "check first" outcome, so
+10. **Nothing validates `kb/de_runs/`.**
+    - `just validate-all` / `just qc` only walk `kb/graphs` (`kb_dir`).
+    - `de_runs.py` doesn't validate what it writes.
+    - The default target class rejects a manifest ("'nodes' is a required property").
+
+    All 20 runs pass when validated by hand with `validate_batch -C DifferentialExpressionRun`
+    (manifests) and `-C DifferentialExpressionResultSet` (results). A `validate-de-runs` step in
+    qc/CI would close this.
+11. **Small thing.** `de-lookup` exits 1 for "NO_RUN", the normal "check first" outcome, so
     `just` prints a recipe failure.
