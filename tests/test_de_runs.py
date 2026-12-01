@@ -38,7 +38,7 @@ def test_import_writes_manifest_results_and_raw(tmp_path):
     gabra6 = next(r for r in rows if r["gene"]["name_in_source"] == "Gabra6")
     assert gabra6["rank"] == 7
     assert gabra6["comparator_label"] == "315 DCO UBC Glut"
-    assert gabra6["computation"] == "ON_DEMAND"
+    assert gabra6["method"] == "on-demand"
     # No taxonomy given: no accessions, no gene ids invented.
     assert "source_accession" not in gabra6
     assert set(gabra6["gene"]) == {"name_in_source"}
@@ -60,12 +60,12 @@ def test_import_rejects_non_cap_output(tmp_path):
     assert not (tmp_path / "runs").exists()
 
 
-def test_import_rejects_unknown_cap_method(tmp_path):
+def test_import_rejects_row_without_method(tmp_path):
     raw = json.loads(FIXTURE.read_text())
-    raw["rows"][0]["method"] = "mystery"
+    del raw["rows"][0]["method"]
     path = tmp_path / "raw.json"
     path.write_text(json.dumps(raw))
-    with pytest.raises(DERunError, match="unknown CAP method"):
+    with pytest.raises(DERunError, match="has no method"):
         _import(tmp_path / "runs", raw=path)
     assert not (tmp_path / "runs").exists()
 

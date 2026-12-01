@@ -519,7 +519,7 @@ class EvidenceType(str, Enum):
     """
     DIFFERENTIAL_EXPRESSION = "DIFFERENTIAL_EXPRESSION"
     """
-    Genes differentially expressed between a cell set and a stated comparator in a single-cell dataset (e.g. CAP-computed DE). Backing record: a DifferentialExpressionRun (kb/de_runs/{run_id}/), looked up by dataset, labelset, cell set and comparator. On a MarkerSource, record the comparator: DE against all other cells mostly shows lineage, DE against a sibling separates close types.
+    Genes differentially expressed between a cell set and a stated comparator in a single-cell dataset. Backing record: a DifferentialExpressionRun (kb/de_runs/{run_id}/), looked up by dataset, labelset, cell set and comparator. The comparator decides what the evidence means: DE against all other cells of a dataset mostly shows lineage, DE against a sibling cell set separates close types.
 
     """
 
@@ -539,21 +539,6 @@ class DERanking(str, Enum):
     P_VALUE = "P_VALUE"
     """
     Ranked by p-value.
-    """
-
-
-class DEComputation(str, Enum):
-    """
-    How CAP produced a differential expression row. Never rank or threshold log fold changes across these values: on-demand values run to ~30 where precomputed values top out near 9.
-
-    """
-    PRECOMPUTED = "PRECOMPUTED"
-    """
-    Taken from the labelset's precomputed DE.
-    """
-    ON_DEMAND = "ON_DEMAND"
-    """
-    Computed on request for this cell set and comparator.
     """
 
 
@@ -1169,7 +1154,8 @@ class PropertySource(ConfiguredBaseModel):
                        'ProjectionSeqEvidence',
                        'MarkerAnalysisEvidence',
                        'CorrelationRun',
-                       'AnnotationTransferRun']} })
+                       'AnnotationTransferRun',
+                       'DifferentialExpressionRow']} })
     scope: Optional[str] = Field(default=None, description="""Experimental context: species, age, brain region, preparation. E.g. \"adult mouse GPi\", \"human GPi post-mortem tissue\", \"P21 mouse cerebellum\". Populate where context affects generalisability of the claim.
 """, json_schema_extra = { "linkml_meta": {'domain_of': ['PropertySource']} })
     snippet: Optional[str] = Field(default=None, description="""Verbatim quote from the cited source supporting this assertion. Must be exact text from the source, no paraphrase. Prefer quote_key, which points to the quote in the region's reference store; when quote_key is set, omit snippet. If both are present, snippet is the verified text.
@@ -1230,7 +1216,8 @@ class SubtypeSource(PropertySource):
                        'ProjectionSeqEvidence',
                        'MarkerAnalysisEvidence',
                        'CorrelationRun',
-                       'AnnotationTransferRun']} })
+                       'AnnotationTransferRun',
+                       'DifferentialExpressionRow']} })
     scope: Optional[str] = Field(default=None, description="""Experimental context: species, age, brain region, preparation. E.g. \"adult mouse GPi\", \"human GPi post-mortem tissue\", \"P21 mouse cerebellum\". Populate where context affects generalisability of the claim.
 """, json_schema_extra = { "linkml_meta": {'domain_of': ['PropertySource']} })
     snippet: Optional[str] = Field(default=None, description="""Verbatim quote from the cited source supporting this assertion. Must be exact text from the source, no paraphrase. Prefer quote_key, which points to the quote in the region's reference store; when quote_key is set, omit snippet. If both are present, snippet is the verified text.
@@ -1342,7 +1329,7 @@ class MarkerSource(PropertySource, HasMarkerType):
                        'MarkerAnalysisEvidence',
                        'AtSourceSet',
                        'DifferentialExpressionRun']} })
-    labelset: Optional[str] = Field(default=None, description="""The annotation level in dataset_accession that source_label belongs to, e.g. \"subclass\" (a CAP labelset or an obs column).
+    labelset: Optional[str] = Field(default=None, description="""The cell annotation field in dataset_accession whose values name the cell sets: the obs column of an AnnData file, or its equivalent (a CAP labelset), e.g. \"subclass\" or \"cell_type\".
 """, json_schema_extra = { "linkml_meta": {'domain_of': ['MarkerSource', 'DifferentialExpressionRun']} })
     source_label: Optional[str] = Field(default=None, description="""The cell set in dataset_accession the evidence is about, as the dataset writes it, e.g. \"314 CB Granule Glut\".
 """, json_schema_extra = { "linkml_meta": {'domain_of': ['MarkerSource',
@@ -1363,7 +1350,8 @@ class MarkerSource(PropertySource, HasMarkerType):
                        'ProjectionSeqEvidence',
                        'MarkerAnalysisEvidence',
                        'CorrelationRun',
-                       'AnnotationTransferRun']} })
+                       'AnnotationTransferRun',
+                       'DifferentialExpressionRow']} })
     scope: Optional[str] = Field(default=None, description="""Experimental context: species, age, brain region, preparation. E.g. \"adult mouse GPi\", \"human GPi post-mortem tissue\", \"P21 mouse cerebellum\". Populate where context affects generalisability of the claim.
 """, json_schema_extra = { "linkml_meta": {'domain_of': ['PropertySource']} })
     snippet: Optional[str] = Field(default=None, description="""Verbatim quote from the cited source supporting this assertion. Must be exact text from the source, no paraphrase. Prefer quote_key, which points to the quote in the region's reference store; when quote_key is set, omit snippet. If both are present, snippet is the verified text.
@@ -1988,7 +1976,8 @@ class AnnotationTransferEvidence(EvidenceItem):
                        'ProjectionSeqEvidence',
                        'MarkerAnalysisEvidence',
                        'CorrelationRun',
-                       'AnnotationTransferRun']} })
+                       'AnnotationTransferRun',
+                       'DifferentialExpressionRow']} })
     run_ref: Optional[str] = Field(default=None, description="""AnnotationTransferRun.id (pointing at kb/annotation_transfer_runs/{run_id}/manifest.yaml). Optional — when populated, the run carries the full F1 matrix, script provenance, and figures; this evidence item is a thin pointer at the relevant target_accession's row in that matrix. New evidence items should populate run_ref; existing evidence remains valid via its inline method/tool_version fields.
 """, json_schema_extra = { "linkml_meta": {'domain_of': ['AnnotationTransferEvidence', 'BulkCorrelationEvidence']} })
     source_species: Optional[OntologyTerm] = Field(default=None, description="""NCBITaxon term for the species of the source dataset. Required when source and target species differ (cross-species transfer). E.g. {id: NCBITaxon:9443, label: Primates} for primate → mouse WMBv1.
@@ -2178,7 +2167,8 @@ class ProjectionSeqEvidence(EvidenceItem):
                        'ProjectionSeqEvidence',
                        'MarkerAnalysisEvidence',
                        'CorrelationRun',
-                       'AnnotationTransferRun']} })
+                       'AnnotationTransferRun',
+                       'DifferentialExpressionRow']} })
     evidence_type: EvidenceType = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['SubtypeSource', 'MarkerSource', 'EvidenceItem']} })
     supports: EvidenceSupport = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['EvidenceItem']} })
     explanation: str = Field(default=..., description="""Why this evidence supports/refutes/partially supports the mapping. Should be concise and citable — this text feeds the CL comment.
@@ -2282,7 +2272,8 @@ class MarkerAnalysisEvidence(EvidenceItem):
                        'ProjectionSeqEvidence',
                        'MarkerAnalysisEvidence',
                        'CorrelationRun',
-                       'AnnotationTransferRun']} })
+                       'AnnotationTransferRun',
+                       'DifferentialExpressionRow']} })
     evidence_type: EvidenceType = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['SubtypeSource', 'MarkerSource', 'EvidenceItem']} })
     supports: EvidenceSupport = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['EvidenceItem']} })
     explanation: str = Field(default=..., description="""Why this evidence supports/refutes/partially supports the mapping. Should be concise and citable — this text feeds the CL comment.
@@ -2932,7 +2923,8 @@ class CorrelationRun(ConfiguredBaseModel):
                        'ProjectionSeqEvidence',
                        'MarkerAnalysisEvidence',
                        'CorrelationRun',
-                       'AnnotationTransferRun']} })
+                       'AnnotationTransferRun',
+                       'DifferentialExpressionRow']} })
     contrasts: list[CorrelationContrast] = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['CorrelationRun']} })
     script: Optional[ScriptReference] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['CorrelationRun', 'AnnotationTransferRun']} })
     output: Optional[OutputReference] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['CorrelationRun', 'AnnotationTransferRun']} })
@@ -3111,7 +3103,8 @@ class AnnotationTransferRun(ConfiguredBaseModel):
                        'ProjectionSeqEvidence',
                        'MarkerAnalysisEvidence',
                        'CorrelationRun',
-                       'AnnotationTransferRun']} })
+                       'AnnotationTransferRun',
+                       'DifferentialExpressionRow']} })
     query_normalization: Optional[QueryNormalization] = Field(default=None, description="""Normalisation of the query matrix passed to MapMyCells (`--type_assignment.normalization`). Defaults to `raw` when absent, which is what every run predating this field used. Set by the pipeline, not by hand: `annotation-transfer convert/map --normalization`. `emit-stage-b` copies it onto each AnnotationTransferEvidence item backed by this run, so the caveat travels with the numbers.
 """, json_schema_extra = { "linkml_meta": {'domain_of': ['AnnotationTransferEvidence', 'AnnotationTransferRun']} })
     tool_version: Optional[str] = Field(default=None, description="""Specific tool version, e.g. \"cell_type_mapper v1.7.1\"""", json_schema_extra = { "linkml_meta": {'domain_of': ['AnnotationTransferEvidence', 'AnnotationTransferRun']} })
@@ -3140,7 +3133,7 @@ class AnnotationTransferRun(ConfiguredBaseModel):
 
 class DifferentialExpressionRun(ConfiguredBaseModel):
     """
-    One retrieval of differential expression for cell sets of one dataset labelset (e.g. `cap degs` against a CAP dataset). Lives at kb/de_runs/{run_id}/manifest.yaml next to de_results.yaml and the raw tool output. A run is an immutable snapshot: CAP results depend on the server, the computation path and the seed, so they cannot be recomputed on demand. Re-retrieving makes a new run; importing never overwrites one. Nodes do not record run ids: a MarkerSource names the dataset, labelset, cell set and comparator, and the run is looked up from those.
+    One computation or retrieval of differential expression for cell sets named by one annotation field of one single-cell dataset. Any dataset qualifies: a reference taxonomy's (e.g. WMBv1, hosted on CAP) or one used for annotation transfer (e.g. from GEO). Lives at kb/de_runs/{run_id}/manifest.yaml next to de_results.yaml and the raw tool output. A run is an immutable snapshot, because DE from an external service or a costly computation cannot be reproduced on demand: re-running makes a new run, and importing never overwrites one. Nodes do not record run ids: a MarkerSource names the dataset, labelset, cell set and comparator, and the run is looked up from those. Importers are per source (today src/evidencell/de_runs.py reads `cap degs` output); the run shape is not.
 
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://bican.org/schema/celltype-evidence/v0.5',
@@ -3163,7 +3156,8 @@ class DifferentialExpressionRun(ConfiguredBaseModel):
                        'AnnotationTransferRun',
                        'DifferentialExpressionRun'],
          'equals_string': 'DifferentialExpressionRun'} })
-    dataset_accession: str = Field(default=..., description="""Dataset URL or accession, e.g. https://celltype.info/project/803/dataset/2364""", json_schema_extra = { "linkml_meta": {'domain_of': ['MarkerSource',
+    dataset_accession: str = Field(default=..., description="""Dataset accession or URL, e.g. \"GEO:GSE142546\" or \"https://celltype.info/project/803/dataset/2364\".
+""", json_schema_extra = { "linkml_meta": {'domain_of': ['MarkerSource',
                        'PatchSeqEvidence',
                        'ProjectionSeqEvidence',
                        'ElectrophysiologyEvidence',
@@ -3171,21 +3165,22 @@ class DifferentialExpressionRun(ConfiguredBaseModel):
                        'MarkerAnalysisEvidence',
                        'AtSourceSet',
                        'DifferentialExpressionRun']} })
-    dataset_name: Optional[str] = Field(default=None, description="""The dataset's title, e.g. \"Whole Mouse Brain Taxonomy, Cerebellar neurons\".""", json_schema_extra = { "linkml_meta": {'domain_of': ['DifferentialExpressionRun']} })
-    labelset: str = Field(default=..., description="""The labelset the cell sets and comparators belong to, e.g. \"subclass\".""", json_schema_extra = { "linkml_meta": {'domain_of': ['MarkerSource', 'DifferentialExpressionRun']} })
-    taxonomy_id: Optional[str] = Field(default=None, description="""Taxonomy whose cell sets the labels name, when the dataset is (part of) an atlas we hold, e.g. CCN20230722. Labels are then resolved to accessions and gene names to gene ids at import.
+    dataset_name: Optional[str] = Field(default=None, description="""The dataset's title.""", json_schema_extra = { "linkml_meta": {'domain_of': ['DifferentialExpressionRun']} })
+    labelset: str = Field(default=..., description="""The cell annotation field whose values name the cell sets and comparators: the obs column of an AnnData file, or its equivalent (a CAP labelset), e.g. \"subclass\".
+""", json_schema_extra = { "linkml_meta": {'domain_of': ['MarkerSource', 'DifferentialExpressionRun']} })
+    taxonomy_id: Optional[str] = Field(default=None, description="""Set only when the labels are cell sets of a reference taxonomy held under kb/taxonomy/ (e.g. CCN20230722). Labels are then resolved to taxonomy accessions, and gene names to gene ids, at import. Other datasets leave it unset: their cell sets are identified by dataset_accession, labelset and label, as AT source sets are.
 """, json_schema_extra = { "linkml_meta": {'domain_of': ['CellTypeNode',
                        'AnnotationTransferResultSet',
                        'TaxonomyNodeList',
                        'AtlasReference',
                        'DifferentialExpressionRun']} })
-    dataset_scope: Optional[str] = Field(default=None, description="""Which cells the dataset holds, when it is a partition of a larger atlas. Matters for \"all other cells\": in a partition that means the other cells of the partition, not of the atlas. E.g. \"WMBv1 cerebellar neurons partition (16 partitions on CAP)\".
+    dataset_scope: Optional[str] = Field(default=None, description="""Which cells the dataset holds, when that is narrower than its name suggests, e.g. when it is one partition of a larger atlas. \"All other cells\" means the other cells of this dataset, so a partition gives a narrower comparator than the whole atlas.
 """, json_schema_extra = { "linkml_meta": {'domain_of': ['DifferentialExpressionRun']} })
-    tool: str = Field(default=..., description="""Tool and version, e.g. \"cap-client 0.4.0 (cap degs)\".""", json_schema_extra = { "linkml_meta": {'domain_of': ['DifferentialExpressionRun']} })
+    tool: str = Field(default=..., description="""Tool and version that produced the DE, e.g. \"cap-client 0.4.0 (cap degs)\".""", json_schema_extra = { "linkml_meta": {'domain_of': ['DifferentialExpressionRun']} })
     sort_by: DERanking = Field(default=..., description="""The statistic each cell set's gene list was ranked and truncated by.""", json_schema_extra = { "linkml_meta": {'domain_of': ['DifferentialExpressionRun']} })
     max_pvalue: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['DifferentialExpressionRun']} })
     limit: Optional[int] = Field(default=None, description="""Genes kept per cell set.""", json_schema_extra = { "linkml_meta": {'domain_of': ['DifferentialExpressionRun']} })
-    seed: Optional[int] = Field(default=None, description="""Seed passed to the DE computation (CAP's web UI uses 42).""", json_schema_extra = { "linkml_meta": {'domain_of': ['DifferentialExpressionRun']} })
+    seed: Optional[int] = Field(default=None, description="""Random seed of the DE computation, when it takes one.""", json_schema_extra = { "linkml_meta": {'domain_of': ['DifferentialExpressionRun']} })
     retrieved_at: str = Field(default=..., description="""ISO 8601 date-time of retrieval.""", json_schema_extra = { "linkml_meta": {'domain_of': ['DifferentialExpressionRun']} })
     raw_output: Optional[str] = Field(default=None, description="""Path of the raw tool output, relative to the run directory.""", json_schema_extra = { "linkml_meta": {'domain_of': ['DifferentialExpressionRun']} })
     missing: Optional[list[DifferentialExpressionMissing]] = Field(default=None, description="""Requested cell sets that produced no rows, with the reason.""", json_schema_extra = { "linkml_meta": {'domain_of': ['DifferentialExpressionRun']} })
@@ -3230,7 +3225,7 @@ class DifferentialExpressionMissing(ConfiguredBaseModel):
 
 class DifferentialExpressionResultSet(ConfiguredBaseModel):
     """
-    The rows of one DifferentialExpressionRun, at kb/de_runs/{run_id}/de_results.yaml. Written by src/evidencell/de_runs.py from the raw tool output; never by hand.
+    The rows of one DifferentialExpressionRun, at kb/de_runs/{run_id}/de_results.yaml. Written by an importer from the raw tool output; never by hand. Each cell set's rows are a ranked, truncated list: a gene missing from it has not been shown to be unexpressed. Check expression before using absence as evidence.
 
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://bican.org/schema/celltype-evidence/v0.5',
@@ -3253,10 +3248,10 @@ class DifferentialExpressionRow(ConfiguredBaseModel):
                        'AtSourceSet',
                        'DifferentialExpressionMissing',
                        'DifferentialExpressionRow']} })
-    source_accession: Optional[str] = Field(default=None, description="""Taxonomy accession of the cell set, when the run has a taxonomy_id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['DifferentialExpressionRow']} })
-    comparator_label: str = Field(default=..., description="""What the cell set was compared with: \"all other cells\" (of the dataset), or the label of the comparator cell set.
+    source_accession: Optional[str] = Field(default=None, description="""Reference taxonomy accession of the cell set; only when the run has a taxonomy_id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['DifferentialExpressionRow']} })
+    comparator_label: str = Field(default=..., description="""What the cell set was compared with: \"all other cells\" (of this dataset; see the run's dataset_scope), or the label of the comparator cell set in the same annotation field.
 """, json_schema_extra = { "linkml_meta": {'domain_of': ['DifferentialExpressionRow']} })
-    comparator_accession: Optional[str] = Field(default=None, description="""Taxonomy accession of the comparator cell set, when it is one.""", json_schema_extra = { "linkml_meta": {'domain_of': ['DifferentialExpressionRow']} })
+    comparator_accession: Optional[str] = Field(default=None, description="""Reference taxonomy accession of the comparator cell set; only when the run has a taxonomy_id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['DifferentialExpressionRow']} })
     n_cells: Optional[int] = Field(default=None, description="""Cells in the cell set.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CellTypeNode',
                        'AnnotationTransferMetricRow',
                        'DiscoveryAtSignal',
@@ -3272,7 +3267,14 @@ class DifferentialExpressionRow(ConfiguredBaseModel):
                        'DiscoveryScore',
                        'DifferentialExpressionRow']} })
     p_value: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['DifferentialExpressionRow']} })
-    computation: DEComputation = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['DifferentialExpressionRow']} })
+    method: str = Field(default=..., description="""How this row was computed, as the source reports it, e.g. CAP's \"precomputed\" or \"on-demand\", or \"Seurat FindMarkers (Wilcoxon)\". One run can mix methods. Effect sizes from different methods are on different scales: compare or threshold log fold changes only among rows with the same method.
+""", json_schema_extra = { "linkml_meta": {'domain_of': ['PropertySource',
+                       'AnnotationTransferEvidence',
+                       'ProjectionSeqEvidence',
+                       'MarkerAnalysisEvidence',
+                       'CorrelationRun',
+                       'AnnotationTransferRun',
+                       'DifferentialExpressionRow']} })
 
 
 # Model rebuild

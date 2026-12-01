@@ -399,7 +399,7 @@ fragment.
   real evidence — it supports LOW-confidence edges. Confidence upgrades come from
   lit review and experimental evidence.
 - **Differential expression is not a Stage B input.** It is read in
-  gen-report, to separate sibling candidates (`docs/differential_expression.md`).
+  gen-report, to separate sibling candidates (pass 1, step 3c).
 - **Stage B is mechanical (issue #96).** No per-candidate LLM call. The
   emitter's rules are versioned with the code and tested in
   `tests/test_stage_b_emit.py` — change rules there, not at use sites.

@@ -1,16 +1,17 @@
 """Differential expression run store: kb/de_runs/{run_id}/.
 
-A DE run is an immutable snapshot of differential expression retrieved from
-an external service (today CAP, via ``cap degs``). CAP results depend on the
-server, the computation path (precomputed or on demand) and the seed, so they
-cannot be recomputed on demand; they are stored, and looked up by key.
+A DE run is an immutable snapshot of differential expression for cell sets
+of one single-cell dataset. DE from an external service or a costly
+computation can't be reproduced on demand, so it is stored and looked up by
+key. The store is source-neutral; importers are per source. The one importer
+today reads ``cap degs`` output (CAP, via the cap-tools plugin).
 
 Layout, mirroring kb/annotation_transfer_runs/:
 
     kb/de_runs/{run_id}/
       manifest.yaml       DifferentialExpressionRun
       de_results.yaml     DifferentialExpressionResultSet
-      raw/cap_degs.json   the tool output, verbatim
+      raw/                the tool output, verbatim
 
 Rules (CLAUDE_dev.md, "Node access principles"):
 
@@ -44,7 +45,6 @@ from evidencell._models import (
 RAW_RELPATH = "raw/cap_degs.json"
 ALL_OTHER_CELLS = "all other cells"
 
-_COMPUTATION = {"on-demand": "ON_DEMAND", "precomputed": "PRECOMPUTED"}
 _SORT_BY = {"log_fold_change": "LOG_FOLD_CHANGE", "score": "SCORE", "p_value": "P_VALUE"}
 
 
@@ -153,9 +153,9 @@ def import_cap_degs(
         comparator = r.get("compared_to") or ALL_OTHER_CELLS
         key = (r["cell_type"], comparator)
         rank[key] = rank.get(key, 0) + 1
-        computation = _COMPUTATION.get(str(r.get("method", "")).lower())
-        if computation is None:
-            raise DERunError(f"{raw_json}: unknown CAP method {r.get('method')!r}.")
+        method = r.get("method")
+        if not method:
+            raise DERunError(f"{raw_json}: a row has no method (precomputed / on-demand).")
         row = {
             "source_label": r["cell_type"],
             "source_accession": accessions.get(r["cell_type"]),
@@ -167,7 +167,7 @@ def import_cap_degs(
             "log_fold_change": r.get("logFC"),
             "score": r.get("score"),
             "p_value": r.get("pValue"),
-            "computation": computation,
+            "method": method,
         }
         rows.append({k: v for k, v in row.items() if v is not None})
 

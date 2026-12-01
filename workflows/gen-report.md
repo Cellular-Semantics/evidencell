@@ -231,14 +231,14 @@ candidate's evidence items and ask:
 
 3c. **Sibling candidates that markers and AT can't separate.** When
    two survivors share a parent and the evidence above doesn't decide
-   between them, compare them directly with differential expression:
-   `cap degs <partition URL> --labelset <level> --only A --vs B` and the
-   reverse, imported with `just import-de-run`, then read with
-   `just de-lookup`. Ask which side the classical type's positive and
-   negative markers fall on. Say which ranking a gene list came from,
-   treat a marker missing from a list as unknown until expression says
-   otherwise, and remember that on CAP "all other cells" means the other
-   cells of that WMB partition. See `docs/differential_expression.md`.
+   between them, compare them directly with differential expression, A
+   against B and B against A. Check `just de-lookup` for an existing
+   run first; otherwise find the dataset with the `cap-datasets` skill,
+   fetch DE with the `cap-degs` skill and store it with
+   `just import-de-run`. Ask which side the classical type's positive
+   and negative markers fall on. Follow the skill's interpretation
+   notes: say which ranking a gene list came from, and treat a marker
+   missing from a list as unknown until expression says otherwise.
 
 4. **Heterogeneity / contradictions.** Do the source quotes name
    subpopulations within the classical type that would predict
