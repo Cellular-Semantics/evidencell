@@ -1,4 +1,4 @@
-# AT Run: Bakken 2021 mouse LGv/IGL GABAergic clusters (GABA2-6 pooled) → WMBv1 (CCN20230722)
+# AT Run: Bakken 2021 mouse LGv/IGL GABAergic clusters (GABA3-6 pooled) → WMBv1 (CCN20230722)
 
 Status: scored, manifest written, run registered (`index.yaml`). Declared as
 the `at_source_sets` entry of `lgv_igl_gabaergic_neuron` (SUBSET). No mapping
@@ -9,12 +9,21 @@ Shares `mmc_results.csv` with
 run). No new MapMyCells run. That run's README has the full recipe (GEO fetch,
 h5ad build, mapping).
 
+**Amended 2026-12-01:** GABA2 removed from the pool (label renamed
+"LGv/IGL GABA (GABA2-6)" → "LGv/IGL GABA (GABA3-6)", same run id, re-scored
+from the same `mmc_results.csv`). Only 3 of GABA2's 26 cells came from the
+LGv dissection, and 24/26 land in WMB 0465 ZI Pax6 Gaba_7 (F1 0.96, purity
+1.0), so it is treated as likely zona incerta contamination. It is also not
+declared on `vlgn_gabaergic_neuron`. See `manifest.yaml` caveat (0); the
+GABA2-6 numbers are in git history.
+
 ## Why this pool
 
 Bakken et al. 2021 place their mouse GABA2-6 clusters outside dLGN, in IGL and
 LGv (Figure 4C; text: "the mouse GABA2-6 types are not found in dLGN but are
 located only in the adjacent thalamic nuclei; IGL, LGv, and LP"). The pool
-follows that assignment. No WMBv1 output was used to choose it. The
+follows that assignment, minus GABA2 (see above). Apart from the GABA2
+exclusion, no WMBv1 output was used to choose it. The
 label → paper-type key and the cluster × dissection table are in
 `planning/content-notes/thalamus_bakken2021_labels.md`.
 
@@ -38,12 +47,14 @@ just register-at-run
 
 | Source label | Level | Best WMB target | Coverage | Purity | F1 | Cells |
 |---|---|---|---|---|---|---|
-| LGv/IGL GABA (GABA2-6) | class | 12 HY GABA | 0.47 | 0.72 | 0.57 | 137 |
-| | class | 20 MB GABA | 0.49 | 0.24 | 0.33 | 145 |
-| | subclass | 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba | 0.49 | 1.00 | 0.66 | 143 |
-| | subclass | 109 LGv-ZI Otx2 Gaba | 0.31 | 1.00 | 0.47 | 90 |
-| | subclass | 101 ZI Pax6 Gaba | 0.16 | 1.00 | 0.27 | 46 |
-| | supertype | 0840 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7 | 0.15 | 1.00 | 0.25 | 41 |
+| LGv/IGL GABA (GABA3-6) | class | 12 HY GABA | 0.42 | 0.58 | 0.48 | 111 |
+| | class | 20 MB GABA | 0.54 | 0.24 | 0.34 | 145 |
+| | subclass | 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba | 0.54 | 1.00 | 0.70 | 143 |
+| | subclass | 109 LGv-ZI Otx2 Gaba | 0.34 | 1.00 | 0.51 | 90 |
+| | subclass | 101 ZI Pax6 Gaba | 0.08 | 0.43 | 0.13 | 20 |
+| | supertype | 0840 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7 | 0.16 | 1.00 | 0.28 | 41 |
 
-The pool splits across three WMB subclasses, each pure within this dataset.
+The pool splits mainly across two WMB subclasses (203, 109), each pure within
+this dataset; 20 GABA5 cells land in 101 ZI Pax6 Gaba, alongside the
+excluded GABA2 cells.
 See `manifest.yaml` caveats.
