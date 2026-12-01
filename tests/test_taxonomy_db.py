@@ -28,6 +28,7 @@ from evidencell.taxonomy_db import (
     _expression_percentile,
     _expression_score,
     _neg_expression_score,
+    _parse_mba_obograph,
     _freshness_at,
     _is_cas_format,
     _meta_to_dict,
@@ -1882,3 +1883,31 @@ def test_gated_negative_marker_detail_keeps_raw_tier(tmp_path):
     d = cand["_expression_detail"]["-Pvalb"]
     assert (d["raw_tier"], d["score"]) == (1, 0)
     assert cand["_score"] == 0
+
+
+def test_parse_mba_obograph_uses_part_of_tree_only(tmp_path):
+    """MBA→MBA is_a edges (reasoner inferences via the Uberon bridge) must not
+    become hierarchy edges: they give regions a second parent outside the
+    Allen structure tree, which duplicated subtrees in the anat heat-map."""
+    mba = "https://purl.brain-bican.org/ontology/mbao/MBA_"
+    obo = "http://purl.obolibrary.org/obo/"
+    graph = {"graphs": [{
+        "nodes": [
+            {"id": f"{mba}8", "lbl": "Basic cell groups and regions", "type": "CLASS"},
+            {"id": f"{mba}695", "lbl": "Cortical plate", "type": "CLASS"},
+            {"id": f"{mba}698", "lbl": "Olfactory areas", "type": "CLASS"},
+        ],
+        "edges": [
+            {"sub": f"{mba}695", "pred": f"{obo}BFO_0000050", "obj": f"{mba}8"},
+            {"sub": f"{mba}698", "pred": f"{obo}BFO_0000050", "obj": f"{mba}695"},
+            {"sub": f"{mba}698", "pred": "is_a", "obj": f"{mba}8"},
+            {"sub": f"{mba}698", "pred": "is_a", "obj": f"{obo}UBERON_0002894"},
+        ],
+    }]}
+    path = tmp_path / "mbao.json"
+    path.write_text(json.dumps(graph))
+
+    terms, edges = _parse_mba_obograph(path)
+
+    assert sorted(edges) == [("MBA:695", "MBA:698"), ("MBA:8", "MBA:695")]
+    assert dict((t[0], t[2]) for t in terms)["MBA:698"] == "UBERON:0002894"

@@ -1577,7 +1577,14 @@ def _parse_mba_obograph(path: Path) -> tuple[list[tuple[str, str, str | None]], 
 
     Returns:
         terms: list of (anat_id, label, uberon_id_or_None)
-        edges: list of (parent_id, child_id) for MBA→MBA is_a edges only
+        edges: list of (parent_id, child_id) for MBA→MBA part_of edges only
+
+    The part_of edges are the Allen StructureGraph: a strict tree. MBA→MBA
+    is_a edges are not used. In MBAO they are reasoner inferences from the
+    Uberon bridge (e.g. MBA:8 "Basic cell groups and regions" is defined as
+    UBERON:0002616 regional part of brain, so every region mapped under it
+    is classified there too), and mixing them in gives regions a second
+    parent outside the structure tree.
     """
     with path.open(encoding="utf-8") as fh:
         data = json.load(fh)
@@ -1607,9 +1614,7 @@ def _parse_mba_obograph(path: Path) -> tuple[list[tuple[str, str, str | None]], 
         if not sub or not obj:
             continue
         if pred == "is_a":
-            if sub.startswith("MBA:") and obj.startswith("MBA:") and not obj.startswith("MBA:ENTITY"):
-                mba_edges.append((obj, sub))  # sub is_a obj  ⟹  obj is parent
-            elif sub.startswith("MBA:") and obj.startswith("UBERON:"):
+            if sub.startswith("MBA:") and obj.startswith("UBERON:"):
                 uberon_map.setdefault(sub, obj)
         elif pred == _PART_OF:
             if sub.startswith("MBA:") and obj.startswith("MBA:") and not obj.startswith("MBA:ENTITY"):
