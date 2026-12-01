@@ -196,9 +196,10 @@ Pieces available today on main:
 - `TaxonomyDB.expression()`: on-demand expression with gene-identity
   reasons.
 - `TaxonomyDB.get_marker_sets()`: on `NS-Forest-markers` (#274).
-- `at_metrics.resolve_run_for_source()` and `load_result_set()`:
-  forward AT. A reverse (target → runs) index does not exist yet. Today
-  the resolver skips unreadable runs silently, which this spec forbids.
+- `at_metrics.resolve_source()` (forward AT, with NO_RUN /
+  NO_RUN_ON_TAXONOMY / LABEL_NOT_MATCHED statuses) and
+  `at_runs.at_landing()` (reverse: atlas accession → AT rows), both over
+  `at_runs.scan_runs()`, which raises on unreadable runs (#288).
 - DE run store: `kb/de_runs/` with `de_runs.lookup()` (#302: panel runs), keyed by (cell set, comparator cell set) as typed specs; a run holds every ranking it fetched, so there is no ranking ambiguity.
 
 The spec must hold if these are replaced by a store generated from the

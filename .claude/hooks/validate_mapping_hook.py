@@ -71,6 +71,7 @@ try:
     from evidencell.gene_identity import check_marker_gene_ids  # noqa: E402
     from evidencell.de_runs import check_de_sources  # noqa: E402
     from evidencell.rrid import check_antibody_rrids  # noqa: E402
+    from evidencell.at_runs import check_at_consistency  # noqa: E402
     from evidencell.paths import at_run_index_path  # noqa: E402
     from evidencell.references import store_exists  # noqa: E402
 except ImportError as exc:
@@ -542,6 +543,38 @@ def main():
                 for e in run_ref_errors:
                     print(f"  - {e}", file=sys.stderr)
                 errors_found = True
+
+        # 3b'. AT evidence and at_source_sets against the stored runs (#288):
+        # the cited run exists, is of the cited dataset, and has the cited
+        # label. Only findings this edit introduces block; ones already in
+        # the file on disk are listed (qc-content's baseline tracks them), so
+        # an unrelated edit to a file with a known backlog is not refused.
+        if isinstance(doc, dict):
+            at_new = check_at_consistency(doc)
+            at_before: set = set()
+            if at_new and file_path.exists():
+                try:
+                    on_disk_doc = yaml.safe_load(file_path.read_text(encoding="utf-8"))
+                except (OSError, yaml.YAMLError):
+                    on_disk_doc = None
+                if isinstance(on_disk_doc, dict):
+                    at_before = {f.key for f in check_at_consistency(on_disk_doc)}
+            introduced = [f for f in at_new if f.key not in at_before]
+            at_errors = [f for f in introduced if f.severity == "ERROR"]
+            at_warns = [f for f in introduced if f.severity != "ERROR"]
+            existing = [f for f in at_new if f.key in at_before]
+            if at_errors:
+                print("AT consistency errors (introduced by this edit):", file=sys.stderr)
+                for f in at_errors:
+                    print(f"  - {f}", file=sys.stderr)
+                errors_found = True
+            if at_warns:
+                print("AT consistency warnings (not blocking):", file=sys.stderr)
+                for f in at_warns:
+                    print(f"  - {f}", file=sys.stderr)
+            if existing:
+                print(f"AT consistency: {len(existing)} finding(s) already in this "
+                      "file, not blocking (see `just qc-content`).", file=sys.stderr)
 
         # 3c. Gene IDs on markers (#216): every ncbi_gene_id must exist, belong
         # to the node's species, and name the gene the marker's symbol means.

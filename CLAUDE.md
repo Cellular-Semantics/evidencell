@@ -476,6 +476,10 @@ parallel where possible (taxonomy ingest + report ingest are independent).
     # Rows are checked against the one taxonomy given: a source whose run
     # targets another taxonomy shows as "NO RUN ON {taxonomy_id}" (still
     # non-zero exit) — check whether the node is meant to map to it.
+    # "LABEL NOT IN ANY RUN": the dataset has runs but none has that exact
+    # label — fix the at_source_sets label to the run's (closest shown).
+    # `just at-landing {accession}` lists every AT result landing on an
+    # atlas node, from the runs rather than from mapping edges.
 
 ── Mapping ────────────────────────────────────────────────────────────────────
 

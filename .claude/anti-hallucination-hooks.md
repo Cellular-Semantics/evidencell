@@ -264,8 +264,10 @@ missing key at render time.
   `_LINKED_TEXT_FIELDS` in `validate.py`).
 - Each `[name](ID)` must parse; text that looks like a broken link
   (`[x](y]`) is an error.
-- An atlas accession (`CS20230722_SUBC_315`) must resolve through
-  `node_lookup.get_node()`, and the name must match the node's label.
+- An atlas accession (`CS20230722_SUBC_315`, `CS202106160_42`, or prefixed
+  `WMB:CS20230722_SUBC_315`) must resolve through `node_lookup.get_node()`
+  to an atlas node, and the name must match the node's label. Any ID that
+  is not a URL or an ontology CURIE is looked up this way.
 - An ontology CURIE must resolve through the OAK adapter for its prefix in
   `conf/oak_config.yaml`, and the name must match the label or a synonym
   (case-insensitive, plural "s" allowed). A prefix absent from the config
@@ -328,6 +330,33 @@ that can't be looked up is printed as a warning, not passed.
 **Status:** Implemented in the hook (step 3g and the `kb/de_runs/` block),
 the importer, `just check-de-runs`, and the `qc-content` sweep (checks
 `de_source`, `de_run`).
+
+### Annotation-transfer evidence against stored runs
+
+**Check** (`at_runs.check_at_consistency`, #288)
+- An `ANNOTATION_TRANSFER` evidence item with a `run_ref`: the run exists;
+  its `source_dataset_accession` matches the item's; when the run has several
+  result files and no `at_results.yaml`, the item names one
+  (`f1_source_relpath`); `source_cluster_label` is a label in that file.
+- An item with no `run_ref` is checked against every run of its dataset.
+  When the dataset has no stored run, it is a warning (imported results that
+  can't be traced to a run), not an error.
+- An `at_source_sets` entry: when its dataset has runs, one of them has
+  exactly `source_label`, since the run lookup matches exactly.
+- Severity: ERROR for a missing run, a dataset mismatch, an unstated
+  variant, a label not in the run, or no dataset at all. WARN for a label
+  with a trailing note (`DG (Yao 2021 subclass)` for the run's `DG`), a
+  combined label (`A + B`, `A / B`, every part in the run), and items with
+  no stored run. The closest run labels are listed with each error.
+- A run that can't be read (no manifest, unparseable YAML, no result file)
+  is an error, never skipped.
+
+**In the hook, only findings the edit introduces block.** Findings already
+in the file on disk are counted, not blocking, so an unrelated edit to a
+file with a known backlog goes through. The `qc-content` sweep reports all
+of them; existing ones are in its baseline.
+
+**Status:** Implemented in the hook and in the `qc-content` sweep.
 
 ---
 
