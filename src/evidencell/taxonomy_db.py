@@ -2261,6 +2261,27 @@ class TaxonomyDB:
             ).fetchone()
         return dict(row) if row else None
 
+    def get_nodes_by_label(self, label: str, level: str | None = None) -> list[dict]:
+        """Every node with exactly this label, optionally at one taxonomy_level."""
+        sql, params = "SELECT * FROM nodes WHERE label = ?", [label]
+        if level is not None:
+            sql += " AND taxonomy_level = ?"
+            params.append(level)
+        with self._connect() as con:
+            rows = con.execute(sql + " ORDER BY node_id", params).fetchall()
+        return [dict(r) for r in rows]
+
+    def resolve_gene_names(self, names: list[str]) -> dict:
+        """Gene name → GeneMatch through this DB's gene identity tables
+        (gene_identity.resolve_names). Raises GeneIdsUnavailable without them."""
+        from evidencell.gene_identity import resolve_names
+
+        con = self._connect()
+        try:
+            return resolve_names(con, names, taxonomy_id=self.taxonomy_id())
+        finally:
+            con.close()
+
     def get_parent_hierarchy(self, accession: str) -> list[dict]:
         """Walk the parent_id chain and return ancestors from immediate parent up.
 

@@ -1178,7 +1178,6 @@ _LINKED_TEXT_FIELDS = ("comparator",)
 _LINK_RE = re.compile(r"\[([^\[\]]+)\]\(([^()\s]+)\)")
 # Leftovers that look like a link but did not parse as one, e.g. "[x](y]".
 _BROKEN_LINK_RE = re.compile(r"\[[^\[\]]*\]\s*\(|\]\(")
-_ATLAS_ACCESSION_RE = re.compile(r"^CS[0-9]+_[A-Z]+_[A-Za-z0-9_]+$")
 _CURIE_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_.]*:[^\s]+$")
 
 
@@ -1215,7 +1214,10 @@ def check_identifier_links(
     Each link must parse; its ID must be a URL (not checked), an atlas
     accession (resolved through node_lookup.get_node, name checked against the
     taxonomy label) or an ontology CURIE (resolved through the OAK adapters in
-    conf/oak_config.yaml, name checked against the label and synonyms). The
+    conf/oak_config.yaml, name checked against the label and synonyms). An
+    ID is an atlas accession if node_lookup.get_node resolves it to an atlas
+    node, so any taxonomy's accession format works; a CURIE whose prefix is
+    not an ontology is tried as a prefixed accession (WMB:CS20230722_…). The
     name check is what catches a real ID attached to the wrong name.
 
     Returns (errors, unchecked). ``unchecked`` lists links whose ID could not
@@ -1236,21 +1238,10 @@ def check_identifier_links(
         for name, target in links:
             if target.startswith(("http://", "https://")):
                 continue
-            # Atlas accessions are bare (CS20230722_SUBC_314); tolerate a prefix.
-            bare = target.rsplit(":", 1)[-1]
-            if _ATLAS_ACCESSION_RE.match(bare):
-                errors_or_skip = _check_atlas_link(where, name, bare)
-                if errors_or_skip is None:
-                    unchecked.append(f"{where}: [{name}]({target}) — taxonomy not available")
-                else:
-                    errors.extend(errors_or_skip)
-            elif _CURIE_RE.match(target):
+            if _CURIE_RE.match(target):
                 curies.setdefault(target, []).append((where, name))
             else:
-                errors.append(
-                    f"{where}: [{name}]({target}) — the ID is not a URL, an atlas "
-                    "accession or an ontology CURIE."
-                )
+                _atlas_link_into(errors, unchecked, where, name, target)
 
     if curies:
         errors_c, unchecked_c = _check_curie_links(curies, oak_config_path)
@@ -1259,24 +1250,47 @@ def check_identifier_links(
     return errors, unchecked
 
 
-def _check_atlas_link(where: str, name: str, accession: str) -> list[str] | None:
-    """Errors for one atlas-accession link, or None when it can't be checked."""
+def _atlas_link_into(errors: list[str], unchecked: list[str],
+                     where: str, name: str, target: str) -> None:
+    """Check [name](target) as an atlas-accession link; record the outcome."""
+    status, message = _check_atlas_link(name, target)
+    link = f"{where}: [{name}]({target})"
+    if status == "unchecked":
+        unchecked.append(f"{link} — {message}")
+    elif status == "not_found":
+        errors.append(f"{link} — the ID is not a URL, an atlas accession or an "
+                      f"ontology CURIE: {message}")
+    elif status == "error":
+        errors.append(f"{link} — {message}")
+
+
+def _check_atlas_link(name: str, accession: str) -> tuple[str, str]:
+    """(status, message) for one atlas-accession link. Status is "ok",
+    "unchecked" (taxonomy not available), "not_found" (no node has this id)
+    or "error".
+
+    Every failure of the lookup becomes a status, never an exception: the
+    pre-edit hook must return a verdict.
+    """
+    from evidencell import paths
+    from evidencell.kb_index import KbIndexError
     from evidencell.node_lookup import NodeNotFoundError, get_node
     from evidencell.taxonomy_db import TaxonomyDBUnavailable, UnknownTaxonomyError
 
     try:
         view = get_node(accession)
-    except (NodeNotFoundError, UnknownTaxonomyError) as exc:
-        return [f"{where}: [{name}]({accession}) — {exc}"]
+    except NodeNotFoundError as exc:
+        return "not_found", str(exc)
+    except (UnknownTaxonomyError, paths.AmbiguousNodeError, KbIndexError) as exc:
+        return "error", str(exc)
     except TaxonomyDBUnavailable:
-        return None
+        return "unchecked", "taxonomy not available"
+    if view.kind != "atlas":
+        return "error", f"{accession!r} is a KB cell type node, not an atlas accession."
     label = view.data.get("label") or ""
     if not _names_match(name, [label]):
-        return [
-            f"{where}: [{name}]({accession}) — the name does not match the "
-            f"node's label {label!r}."
-        ]
-    return []
+        return "error", f"the name does not match the node's label {label!r}."
+    return "ok", ""
 
 
 def _check_curie_links(
@@ -1295,11 +1309,19 @@ def _check_curie_links(
         prefix = curie.split(":", 1)[0]
         adapter_str = adapters.get(prefix)
         if adapter_str is None:
-            errors.extend(
-                f"{where}: [{name}]({curie}) — prefix {prefix} is not an ontology "
-                "in conf/oak_config.yaml."
-                for where, name in uses
-            )
+            # Not an ontology: a prefixed atlas accession (WMB:CS…), or wrong.
+            local = curie.split(":", 1)[1]
+            for where, name in uses:
+                status, message = _check_atlas_link(name, local)
+                link = f"{where}: [{name}]({curie})"
+                if status == "unchecked":
+                    unchecked.append(f"{link} — {message}")
+                elif status == "not_found":
+                    errors.append(f"{link} — prefix {prefix} is not an ontology in "
+                                  f"conf/oak_config.yaml, and {local!r} is not an "
+                                  "atlas accession.")
+                elif status == "error":
+                    errors.append(f"{link} — {message}")
             continue
         if not adapter_str or not _adapter_available(adapter_str, project_root):
             unchecked.extend(f"{where}: [{name}]({curie}) — no OAK data for {prefix}"

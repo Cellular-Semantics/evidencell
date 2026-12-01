@@ -777,15 +777,17 @@ register-at-run:
 # Store `cap degs` JSON output as a new, immutable run in kb/de_runs/{run_id}/.
 # Pass --taxonomy-id when the dataset is (part of) an atlas we hold, so labels
 # resolve to accessions and genes to gene ids. Never overwrites a run.
+# --sort-by (LOG_FOLD_CHANGE / SCORE / P_VALUE) is required: the ranking is a
+# choice to record, not a tool default. It must match the cap degs --sort-by.
 #   just import-de-run degs.json --run-id de_run_20261201_wmb_cb_subclass_314_vs_315_score \
 #     --dataset https://celltype.info/project/803/dataset/2364 --taxonomy-id CCN20230722 \
-#     --tool "cap-client 0.4.0 (cap degs)"
+#     --sort-by SCORE --tool "cap-client 0.4.0 (cap degs)"
 [group('differential-expression')]
 [positional-arguments]
 import-de-run +args:
     uv run python -m evidencell.de_runs import "$@"
 
-# DE rows for one cell set: --label (with --dataset/--labelset) or --accession,
+# DE rows for one cell set: --label with --dataset (and --labelset), or --accession;
 # --vs COMPARATOR (default: all other cells), --sort-by when runs differ.
 [group('differential-expression')]
 [positional-arguments]
