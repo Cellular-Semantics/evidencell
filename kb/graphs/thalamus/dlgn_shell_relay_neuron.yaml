@@ -251,8 +251,8 @@ edges:
   - id: edge_dlgn_shell_relay_neuron_to_CS20230722_CLUS_2650
     lit_type: dlgn_shell_relay_neuron
     taxonomy_type: CS20230722_CLUS_2650
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:broadMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -325,7 +325,13 @@ edges:
         node_b_value: 'Necab1: 2.83; cohort_pct 0.000'
         alignment: CONSISTENT
         notes: val=2.83; cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats: []
+    caveats:
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: Shell and core relay cells share CS20230722_CLUS_2650, so the cluster is broader than the classical shell type.
+      - caveat_type: MERFISH_REGISTRATION_UNCERTAINTY
+        description: 'Soma location is approximate (region_fraction_100um: 0.419; strict region_fraction 0.181).'
+      - caveat_type: SINGLE_DATASET
+        description: The only annotation transfer source is a dissection-derived relabel of one dataset.
     discovery_score:
       score: 7
       rank_in_cohort: 1
@@ -368,11 +374,23 @@ edges:
         target_level: cluster
         target_name: 2650 TH Prkcd Grin2c Glut_2
         score: 3
+    confidence: LOW
+    confidence_score: 0.4
+    rationale: "[tier:NEXT] CS20230722_CLUS_2650 is the dominant child cluster for dissected shell cells (F1=0.51 in at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1) with Calb1 and Necab1 present (2 of 2 markers CONSISTENT), but core-dissected cells land here as well, so it represents the broader relay population.\n"
+    reconciliation_note: "Paired with edge_dlgn_shell_relay_neuron_to_CS20230722_SUPT_0655; the cluster-level and supertype-level F1 are identical because CS20230722_CLUS_2650 is the dominant child. Boundary location scatter (region_fraction_100um: 0.419).\n"
+    mapping_cardinality: "1:n"
+    proposed_experiments:
+      - Compare soma position and Calb1, Pvalb and Necab1 expression of shell-located and core-located cells within CS20230722_CLUS_2650 using spatially resolved data.
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_shell_relay_neuron_summary.md
+    unresolved_questions:
+      - Do shell-located cells in CS20230722_CLUS_2650 differ from core-located cells in expression?
+    rationale_source_hash: ec33c5e5
   - id: edge_dlgn_shell_relay_neuron_to_CS20230722_SUPT_0655
     lit_type: dlgn_shell_relay_neuron
     taxonomy_type: CS20230722_SUPT_0655
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:broadMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -436,7 +454,13 @@ edges:
         node_b_value: 'Necab1: 2.83; cohort_pct 0.500; child-coverage 1.000'
         alignment: CONSISTENT
         notes: val=2.83; cohort percentile 0.500; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats: []
+    caveats:
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: Shell-dissected and core-dissected cells land on the same target (CS20230722_SUPT_0655), so the F1 of 0.51 reflects the core to shell cell ratio and not a shell-specific match.
+      - caveat_type: MERFISH_REGISTRATION_UNCERTAINTY
+        description: 'Soma location is approximate (region_fraction_100um: 0.419; strict region_fraction 0.181), with cells spread across the thalamus, the whole dLGN and the core.'
+      - caveat_type: SINGLE_DATASET
+        description: The only annotation transfer source is a dissection-derived relabel of one dataset, with read-count data mapped against a UMI reference.
     discovery_score:
       score: 7
       rank_in_cohort: 1
@@ -481,6 +505,20 @@ edges:
         target_level: supertype
         target_name: 0655 TH Prkcd Grin2c Glut_2
         score: 3
+    confidence: MODERATE
+    confidence_score: 0.55
+    rationale: "[tier:STRONGEST] Dissected shell cells transfer to CS20230722_SUPT_0655 (F1=0.51 in at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1) and Calb1 and Necab1 are both enriched there (2 of 2 markers CONSISTENT); core-dissected cells land on the same target, so the type is a part of a broader supertype.\n"
+    reconciliation_note: "Paired with edge_dlgn_shell_relay_neuron_to_CS20230722_CLUS_2650, the dominant child cluster of CS20230722_SUPT_0655; shell and core cells share both targets, so the shell cannot be resolved from the core. Location is approximate (region_fraction_100um: 0.419).\n"
+    mapping_cardinality: "1:n"
+    proposed_experiments:
+      - Annotation transfer of a shell-specific source (retrograde-labelled L1-projecting dLGN neurons or Calb1-defined cells) to CCN20230722, targeting F1 of at least 0.75 for a target distinct from the core's.
+      - Compare Calb1, Necab1 and Pvalb expression across child clusters of CS20230722_SUPT_0655 to test for a graded shell to core axis.
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_shell_relay_neuron_summary.md
+    unresolved_questions:
+      - Is the dLGN shell resolvable from the core at any WMBv1 level, given both land on CS20230722_CLUS_2650?
+      - Are Calb1 and Necab1 graded across the child clusters of CS20230722_SUPT_0655?
+    rationale_source_hash: 9517fadb
   - id: edge_dlgn_shell_relay_neuron_to_CS20230722_SUPT_0872
     lit_type: dlgn_shell_relay_neuron
     taxonomy_type: CS20230722_SUPT_0872
@@ -521,8 +559,8 @@ edges:
         alignment: CONSISTENT
         notes: val=0.50; cohort percentile 0.000; child-cluster coverage 0.909; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
-      - caveat_type: AMBIGUOUS_MAPPING
-        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+      - caveat_type: DISCORDANT_ANATOMY
+        description: 'Cells of CS20230722_SUPT_0872 lie in the superior colliculus, not the dLGN (region_fraction_100um: 0.053).'
     discovery_score:
       score: 3
       rank_in_cohort: 2
@@ -561,3 +599,9 @@ edges:
       region_fraction: 0.021
       region_fraction_100um: 0.053
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] CS20230722_SUPT_0872 is a superior colliculus type with almost no cells near the dLGN shell (region_fraction_100um: 0.053) and no shell cells transferring to it.\n"
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_shell_relay_neuron_summary.md
+    rationale_source_hash: 41df6f44
