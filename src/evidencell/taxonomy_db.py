@@ -1229,7 +1229,8 @@ CREATE TABLE IF NOT EXISTS anat (
   cell_ratio               REAL,
   count_in_or_near_100um   INTEGER,
   ratio_in_or_near_100um   REAL,
-  cell_count_completeness  TEXT
+  cell_count_completeness  TEXT,
+  source_ref               TEXT    -- dataset DOI; one row per (node, region, dataset)
 );
 
 -- Expression cache (#189): empty after a build, filled on demand from the
@@ -2131,8 +2132,17 @@ class TaxonomyDB:
             anat_id = a.get("id")
             if not anat_id:
                 continue
+            # Ingest writes one AnatomicalLocation per (region, dataset), each
+            # with a single source (#28). Keep that source on the row so
+            # consumers never combine counts across datasets (#298).
+            sources = a.get("sources") or []
+            if len(sources) > 1:
+                raise ValueError(
+                    f"{node_id} {anat_id}: anatomical_location entry has "
+                    f"{len(sources)} sources; expected one per dataset"
+                )
             con.execute(
-                "INSERT INTO anat VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO anat VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (
                     node_id,
                     anat_id,
@@ -2142,6 +2152,7 @@ class TaxonomyDB:
                     a.get("count_in_or_near_100um"),
                     a.get("ratio_in_or_near_100um"),
                     a.get("cell_count_completeness"),
+                    sources[0].get("ref") if sources else None,
                 ),
             )
 
@@ -2403,8 +2414,11 @@ class TaxonomyDB:
 
         Each entry: ``{anat_id, anat_label, cell_count, cell_ratio,
         count_in_or_near_100um, ratio_in_or_near_100um,
-        cell_count_completeness}``. Empty list when the node has no
-        recorded anatomy.
+        cell_count_completeness, source_ref}``. Empty list when the node
+        has no recorded anatomy. A region measured by several spatial
+        datasets has one row per dataset, told apart by ``source_ref``
+        (the dataset DOI); counts and ratios are only comparable within
+        one dataset.
 
         This is the DB-side replacement for reading
         ``atlas.anatomical_location`` from the taxonomy YAML — same
@@ -2417,7 +2431,7 @@ class TaxonomyDB:
             rows = con.execute(
                 "SELECT anat_id, anat_label, cell_count, cell_ratio, "
                 "count_in_or_near_100um, ratio_in_or_near_100um, "
-                "cell_count_completeness FROM anat WHERE node_id = ?",
+                "cell_count_completeness, source_ref FROM anat WHERE node_id = ?",
                 (node_id,),
             ).fetchall()
         return [dict(r) for r in rows]

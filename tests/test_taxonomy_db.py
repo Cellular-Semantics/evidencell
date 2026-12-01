@@ -329,6 +329,69 @@ def test_anat_sqlite_roundtrip_populates_all_columns(tmp_path):
     assert row["ratio_in_or_near_100um"] == 0.68
 
 
+def _two_dataset_yaml(tmp_path):
+    """One cluster with MBA:133 measured by two datasets, as YAML on disk."""
+    yao = "https://doi.org/10.1038/s41586-023-06812-z"
+    zhang = "https://doi.org/10.1038/s41586-023-06808-9"
+    fixture = [{
+        "cl": None,
+        "node": {
+            "labels": ["CCN20230722_cluster", "Individual"],
+            "properties": {
+                "curie": "WMB:CS20230722_CLUS_DS",
+                "short_form": "CS20230722_CLUS_DS",
+                "label": "DS cluster",
+            },
+        },
+        "parent_curie": None,
+        "level": "CCN20230722_cluster",
+        "anat": [{
+            "anat_id": "MBA:133",
+            "anat_label": "Periventricular preoptic",
+            "cell_count": [1, 135],
+            "cell_ratio": [0.2, 0.6],
+            "count_in_or_near_100um": [5, 180],
+            "ratio_in_or_near_100um": [0.022, 0.78],
+            "source": [yao, zhang],
+        }],
+    }]
+    src = tmp_path / "ds.json"
+    src.write_text(json.dumps(fixture))
+    out = tmp_path / "out"
+    out.mkdir()
+    ingest_to_yaml(src, "TEST_DS", out)
+    return out, yao, zhang
+
+
+def test_anat_rows_keep_their_dataset(tmp_path):
+    """#298: a region measured by two datasets keeps one row per dataset with
+    its DOI, so counts are never combined across datasets."""
+    out, yao, zhang = _two_dataset_yaml(tmp_path)
+    db = TaxonomyDB(out / "TEST_DS.db")
+    db.build_from_yaml(out)
+
+    rows = db.get_node_anat_rows("CS20230722_CLUS_DS")
+    by_ref = {r["source_ref"]: r for r in rows}
+    assert set(by_ref) == {yao, zhang}
+    assert by_ref[yao]["cell_count"] == 1
+    assert by_ref[zhang]["cell_count"] == 135
+    assert by_ref[zhang]["cell_ratio"] == 0.6
+
+
+def test_anat_entry_with_several_sources_is_refused(tmp_path):
+    """An entry naming two datasets can't be attributed to one; the build
+    stops rather than store an unattributable count."""
+    out, yao, zhang = _two_dataset_yaml(tmp_path)
+    path = out / "CCN20230722_cluster.yaml"
+    data = yaml.safe_load(path.read_text())
+    loc = data["nodes"][0]["anatomical_location"][0]
+    loc["sources"] = [{"ref": yao}, {"ref": zhang}]
+    path.write_text(yaml.safe_dump(data))
+
+    with pytest.raises(ValueError, match="2 sources"):
+        TaxonomyDB(out / "TEST_DS.db").build_from_yaml(out)
+
+
 def test_ingest_to_yaml_idempotent(tmp_path):
     counts1 = ingest_to_yaml(SINGLE_ROW, "TEST_TAX", tmp_path)
     counts2 = ingest_to_yaml(SINGLE_ROW, "TEST_TAX", tmp_path)
