@@ -67,7 +67,7 @@ nodes:
           - ref: "PMID:41247667"
             method: "used in introduction for posterior thalamic nucleus neurons"
             scope: "rodent PO (review of pain literature)"
-            quote_key: "283078841_337ea777"
+            quote_key: "283078841_96a4af0f"
       - term: "posterior group cell"
         synonym_type: HISTORICAL
         sources:
@@ -84,10 +84,11 @@ nodes:
             method: "neuropil marker immunolabelling + axon tracing of all Po inputs"
             scope: "adult mouse Po — inputs terminate on the thalamic projection cells"
             quote_key: "252210427_3c5d9923"
+            notes: "ASTA report quote; not verifiable — paper full text not indexed by Asta (checked 2026-12-01)"
           - ref: "PMID:41247667"
             method: "review (introduction)"
             scope: "rodent PO — glutamatergic projections from PO to S1"
-            quote_key: "283078841_337ea777"
+            quote_key: "283078841_96a4af0f"
         notes: >
           The parent's scope (glutamatergic projection neurons of thalamus
           proper) narrowed to the posterior thalamic nucleus/complex. Casas-
@@ -95,7 +96,7 @@ nodes:
           et al. (2025) describe glutamatergic PO-to-S1 projections. Neither
           states the whole glutamatergic identity of PO projection neurons as
           a primary finding, hence MODERATE rather than HIGH. Shi et al. (2017;
-          PMID:28250409, quote 3213892_24d83860) give the general rodent rule
+          PMID:28250409, quote 3213892_f282a1a8) give the general rodent rule
           that most thalamic nuclei contain exclusively excitatory neurons.
           PO and POm are treated as one population here, as in the report:
           POm is the posterior medial part named in rodent whisker work.
@@ -109,6 +110,7 @@ nodes:
             method: "neuropil marker immunolabelling + axon tracing of all Po inputs"
             scope: "adult mouse Po — thalamic projection cells of the posterior nucleus"
             quote_key: "252210427_3c5d9923"
+            notes: "ASTA report quote; not verifiable — paper full text not indexed by Asta (checked 2026-12-01)"
           - ref: "PMID:28250409"
             method: "statement in introduction"
             scope: "rodent somatosensory thalamus — PO is the higher-order somatosensory nucleus"
@@ -121,6 +123,8 @@ nodes:
               The same study combined PO with the ethmoid nucleus (Eth) for cell
               detection because their borders are hard to identify (quote
               289677140_125f086a); counts in that study are for POm/Eth.
+              ASTA report quote; not verifiable — paper full text not indexed
+              by Asta (checked 2026-12-01).
       - id: MBA:329
         label: "Primary somatosensory area, barrel field"
         name_in_source: "barrel cortex / vibrissal S1"
@@ -137,7 +141,11 @@ nodes:
           - ref: "PMID:32054677"
             method: "single-axon transfection labelling + 3D electron microscopy"
             scope: "adult mouse Po axons innervating vibrissal S1 and motor cortex"
-            quote_key: "211114196_b00d7ce9"
+            quote_key: "211114196_7ae9003a"
+          - ref: "PMID:16026180"
+            method: "GFP reporter mouse labelling a subset of thalamocortical projection neurons (statement in methods context)"
+            scope: "developing mouse; Pom TC projection neurons project to barrel cortex"
+            quote_key: "1537876_a6aaa52d"
       - id: MBA:322
         label: "Primary somatosensory area"
         name_in_source: "S1 / primary somatosensory cortex"
@@ -146,12 +154,13 @@ nodes:
           - ref: "PMID:41247667"
             method: "review (introduction)"
             scope: "rodent PO — glutamatergic PO-to-S1 projection in pain models"
-            quote_key: "283078841_337ea777"
+            quote_key: "283078841_96a4af0f"
             support: WEAK
           - ref: "https://doi.org/10.64898/2026.06.25.734453"
             method: "retrograde tracing from S1 (preprint)"
             scope: "adult mouse POm/Eth — S1-projecting cells enriched in posterior nuclei"
             quote_key: "289677140_2d50af30"
+            notes: "ASTA report quote; not verifiable — paper full text not indexed by Asta (checked 2026-12-01)"
       - id: MBA:378
         label: "Supplemental somatosensory area"
         name_in_source: "S2 / secondary somatosensory cortex"
@@ -160,7 +169,7 @@ nodes:
           - ref: "PMID:26820514"
             method: "statement in introduction citing tracing studies"
             scope: "rodent POm — projects to L1 and L5A of S1 and also to S2"
-            quote_key: "8954043_6848aefb"
+            quote_key: "8954043_64f789e9"
           - ref: "PMID:32620835"
             method: "statement of finding in source (abstract; assay not given in quote)"
             scope: "mouse rostral POm — innervates layer 4 of S2"
@@ -173,11 +182,12 @@ nodes:
           - ref: "PMID:32054677"
             method: "single-axon transfection labelling"
             scope: "adult mouse Po — individual axons branch to both S1 and MC"
-            quote_key: "211114196_b00d7ce9"
+            quote_key: "211114196_7ae9003a"
           - ref: "https://doi.org/10.64898/2026.06.25.734453"
             method: "retrograde tracing from M1 (preprint)"
             scope: "adult mouse POm/Eth — M1-projecting cells present, fewer than in intermediate nuclei"
             quote_key: "289677140_2d50af30"
+            notes: "ASTA report quote; not verifiable — paper full text not indexed by Asta (checked 2026-12-01)"
       - id: MBA:485
         label: "Striatum dorsal region"
         name_in_source: "dorsal striatum"
@@ -187,6 +197,19 @@ nodes:
             method: "statement of finding in source (assay not given in quote)"
             scope: "mouse POm — robust synaptic input to D1/D2 SPNs and PV interneurons (quote 278528734_8ca994ac)"
             quote_key: "278528734_aa203f92"
+          - ref: "PMID:40359003"
+            method: "ex vivo slice patch clamp in the POm-striatal axonal projection field after ChR2 injection in POm"
+            scope: "mouse POm — projection field in posterior dorsolateral striatum (pDLS)"
+            quote_key: "278528734_431a4cfb"
+      - id: MBA:262
+        label: "Reticular nucleus of the thalamus"
+        name_in_source: "TRN"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:32699410"
+            method: "statement of finding in source (circuit mapping study; assay not given in quote)"
+            scope: "mouse POM thalamocortical neurons — collateral inputs to the SOM-dense edges of TRN"
+            quote_key: "216071449_732734f5"
     nt_type:
       name_in_source: "glutamatergic"
       cl_terms:
@@ -197,7 +220,7 @@ nodes:
         - ref: "PMID:41247667"
           method: "review statement (PO Glu → S1C Glu pathway); assay not stated in quote"
           scope: "rodent PO projection neurons"
-          quote_key: "283078841_337ea777"
+          quote_key: "283078841_96a4af0f"
         - ref: "PMID:32620835"
           method: "review statement for thalamus as a whole; inferred for POm"
           scope: "thalamic projection to cortex generally (broader class)"
@@ -205,7 +228,7 @@ nodes:
         - ref: "PMID:28250409"
           method: "inferred: most rodent thalamic nuclei (other than LGN and TRN) contain exclusively excitatory neurons"
           scope: "rodent thalamus (broader class)"
-          quote_key: "3213892_24d83860"
+          quote_key: "3213892_f282a1a8"
     defining_markers:
       - name_in_source: "Slc17a6 (Vglut2)"
         symbol: Slc17a6
@@ -214,7 +237,7 @@ nodes:
           - ref: "PMID:35687680"
             method: "in situ hybridization"
             scope: "mouse dorsal thalamus excitatory-relay neurons (broader class; PO not examined specifically)"
-            quote_key: "249575101_30a49819"
+            quote_key: "249575101_0ebb083e"
             marker_type: TRANSCRIPT
             notes: >
               Pan-thalamic excitatory marker applied to PO by class membership,
@@ -233,11 +256,11 @@ nodes:
         - ref: "PMID:32054677"
           method: "single-axon transfection labelling + 3D electron microscopy"
           scope: "adult mouse Po axons in S1 and motor cortex"
-          quote_key: "211114196_b00d7ce9"
+          quote_key: "211114196_7ae9003a"
         - ref: "PMID:16026180"
           method: "statement in source citing single-axon tracing studies"
           scope: "rodent Pom axons in sensory cortex (developing mouse neocortex study)"
-          quote_key: "1537876_76cbfc52"
+          quote_key: "1537876_ef5f1eac"
         - ref: "PMID:31860443"
           method: "statement in source"
           scope: "mouse barrel cortex — POm laminar targets L1 and L5A"
@@ -268,6 +291,14 @@ nodes:
           method: "in vivo recording of POm neurons with EPSP measurement"
           scope: "POm in vivo, anaesthetised (species as reported by the ASTA report: mouse)"
           quote_key: "9088545_eb012547"
+        - ref: "PMID:34759802"
+          method: "extracellular recording in vivo (mainly multi-unit), whisker stimuli of varied duration"
+          scope: "rat POm, lightly anaesthetised"
+          quote_key: "239618794_a63bab80"
+          notes: >
+            Supports in vivo whisker-evoked responses in POm; the study reports
+            sustained multi-unit responses, a property not yet in the
+            description above.
     definition_references:
       - "PMID:36096667"
       - "PMID:32620835"
