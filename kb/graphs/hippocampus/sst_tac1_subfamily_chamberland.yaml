@@ -1,0 +1,997 @@
+name: Hippocampal GABAergic interneurons — draft classical types
+description: 'Draft evidence graph for classical hippocampal GABAergic interneuron types extracted from ASTA deep research report. Node properties are synthesis-derived and require primary literature verification. Edges empty pending mapping evidence.
+
+  '
+brain_region:
+  id: UBERON:0002421
+  label: hippocampal formation
+  name_in_source: hippocampus
+target_atlas: WMBv1 (CCN20230722)
+species:
+creation_date: '2026-04-09'
+nodes:
+  - id: sst_tac1_subfamily_chamberland
+    name: "Sst::Tac1-IN (bistratified-like)"
+    definition_basis: CLASSICAL_MULTIMODAL
+    species:
+      id: NCBITaxon:10090
+      label: Mus musculus
+      name_in_source: "Mice (MeSH organisms of cited primary papers; inferred, #216)"
+    anatomical_location:
+      - id: UBERON:0005371
+        label: "hippocampus stratum oriens"
+        name_in_source: "CA1 stratum oriens"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:38640347"
+            method: "Sst-Flp;Tac1-Cre intersectional reporter"
+            scope: "mouse CA1"
+            quote_key: "269246896_1b1ebab4"
+    nt_type:
+      name_in_source: "GABAergic"
+      cl_terms:
+        - id: CL:0000617
+          label: "GABAergic neuron"
+          name_in_source: "GABAergic"
+      sources:
+        - ref: "PMID:38640347"
+          method: "Sst-Flp / Tac1-Cre intersectional reporter"
+          scope: "mouse CA1"
+          quote_key: "269246896_c084d5c0"
+    defining_markers:
+      - name_in_source: Sst
+        symbol: Sst
+        ncbi_gene_id: "NCBIGene:20604"
+        sources:
+          - marker_type: TRANSCRIPT
+            ref: "PMID:38640347"
+            method: "Chamberland 2024 gene-pair rule (Sst+Tac1 expression-product > 1)"
+            scope: "mouse CA1"
+            quote_key: "269246896_53fb33cc"
+      - name_in_source: Tac1
+        symbol: Tac1
+        ncbi_gene_id: "NCBIGene:21333"
+        sources:
+          - marker_type: TRANSCRIPT
+            ref: "PMID:38640347"
+            method: "Chamberland 2024 gene-pair rule"
+            scope: "mouse CA1"
+            quote_key: "269246896_c084d5c0"
+    cl_mapping:
+    is_terminal: false
+    definition_references:
+      - "PMID:38640347"   # Chamberland 2024 — Sst::Tac1-IN subfamily
+    notes: >
+      Chamberland 2024 Sst::Tac1-IN subfamily. Targets fast-spiking
+      Pvalb interneurons rather than pyramidal cells — interneuron-
+      selective. In MapMyCells these cells localise to WMBv1 Pvalb
+      Gaba subclass (SUBC_052) and SUPT_0206 / CLUS_0737 (Pvalb
+      Gaba_2) despite being Sst-expressing in source — surfaces
+      transcriptomic Sst-Pvalb continuity for bistratified-type cells.
+      Likely overlaps the classical
+      bistratified_cell_hippocampus type in
+      hippocampus_GABAergic_interneurons.yaml.
+
+  # ── Taxonomy references (minimal stubs for WMBv1 mapping targets) ──
+
+    synonyms:
+      - term: "Sst::Tac1-IN (bistratified-like, Chamberland 2024)"
+        synonym_type: HISTORICAL
+  - id: CS20230722_SUBC_052
+    name: "052 Pvalb Gaba"
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUBC_052
+
+  - id: CS20230722_CLUS_0768
+    name: 0768 Sst Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0768
+  - id: CS20230722_CLUS_0772
+    name: 0772 Sst Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0772
+  - id: CS20230722_CLUS_0767
+    name: 0767 Sst Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0767
+  - id: CS20230722_CLUS_0774
+    name: 0774 Sst Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0774
+  - id: CS20230722_CLUS_0791
+    name: 0791 Sst Gaba_6
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0791
+  - id: CS20230722_SUPT_0216
+    name: 0216 Sst Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0216
+  - id: CS20230722_SUPT_0212
+    name: 0212 Pvalb Gaba_8
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0212
+  - id: CS20230722_SUPT_0211
+    name: 0211 Pvalb Gaba_7
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0211
+  - id: CS20230722_SUPT_0206
+    name: 0206 Pvalb Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0206
+  - id: CS20230722_SUPT_0203
+    name: 0203 Lamp5 Lhx6 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0203
+edges:
+  - id: edge_sst_tac1_to_CS20230722_SUBC_052
+    lit_type: sst_tac1_subfamily_chamberland
+    taxonomy_type: CS20230722_SUBC_052
+    relationship: skos:broadMatch
+    evidence:
+      - evidence_type: ANNOTATION_TRANSFER
+        run_ref: at_run_20260512_chamberland_subfamily_mmc_wmbv1
+        supports: SUPPORT
+        target_atlas: WMBv1
+        method: MapMyCells local (cell_type_mapper v1.7.1, default parameters, raw normalization, bootstrap_iteration=100)
+        source_dataset_accession: GEO:GSE99888
+        source_cluster_label: "Sst_Tac1 (Chamberland per-cluster subfamily label)"
+        n_cells_total: 3663
+        metrics_by_level:
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: "052 Pvalb Gaba"
+            best_target_accession: CS20230722_SUBC_052
+            f1_score: 0.578
+            n_cells_mapped: 126
+            coverage: 0.783
+            purity: 0.458
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: "0206 Pvalb Gaba_2"
+            best_target_accession: CS20230722_SUPT_0206
+            f1_score: 0.566
+            n_cells_mapped: 69
+            coverage: 0.437
+            purity: 0.802
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: "0737 Pvalb Gaba_2"
+            best_target_accession: CS20230722_CLUS_0737
+            f1_score: 0.466
+            n_cells_mapped: 31
+            coverage: 0.310
+            purity: 0.939
+        explanation: >
+          Chamberland Sst::Tac1-IN cells (n=167) map dominantly to the Pvalb Gaba
+          subclass (F1=0.58, recall 0.78) despite being Sst-expressing in source —
+          surfaces transcriptomic Sst-Pvalb continuity for bistratified-type cells
+          that target fast-spiking interneurons. At cluster level the population
+          distributes across multiple Pvalb Gaba_2 clusters (CLUS_0737 highest with
+          F1=0.47). PARTIAL_OVERLAP reflects that Sst::Tac1 by functional definition
+          spans multiple WMBv1 Pvalb clusters, not a single one.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: "GABA"
+        alignment: CONSISTENT
+      - property: marker_Sst
+        node_a_value: "Sst — defining marker"
+        node_b_value: "Sst not in Pvalb subclass defining set; transcriptomic continuity"
+        alignment: APPROXIMATE
+        notes: "MapMyCells assigns Sst::Tac1 cells to Pvalb subclass despite source Sst expression — Sst-Pvalb continuity."
+      - property: target_partner
+        node_a_value: "Fast-spiking Pvalb interneurons (interneuron-selective)"
+        node_b_value: "(Pvalb cluster — postsynaptic target not directly annotated on atlas)"
+        alignment: APPROXIMATE
+        notes: "Functional target (Pvalb-INs per Chamberland 2024) and transcriptomic placement (Pvalb cluster) are independently consistent but not strictly equivalent."
+
+    mapping_justification: semapv:ManualMappingCuration
+    mapping_cardinality: "1:n"
+    caveats:
+      - caveat_type: SINGLE_DATASET
+        description: "AT signal derives from one rule-relabelled re-analysis of Harris 2018 (GEO:GSE99888) via Chamberland 2024 gene-pair criteria (in; direct transcriptomic of Chamberland Sst×Tac1 intersectional reporter cells has not been performed.\n"
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: "Cluster-level transfer is distributed across multiple Pvalb Gaba_2 children (CS20230722_CLUS_0737 F1 (reported on paired cluster edge) leads); CS20230722_SUBC_052 is the supportable AT resolution.\n"
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "Source intersection is Sst-driven, yet the transcriptome-wide  signal lands on the Pvalb subclass — the mapping rests on transcriptomic Sst-Pvalb continuity rather than on Sst-subclass concordance.\n"
+    confidence: MODERATE
+    confidence_score: 0.62
+    rationale: "[tier:STRONGEST] Chamberland Sst::Tac1 in-silico-labelled cells (n=167) transfer to CS20230722_SUBC_052 at F1 (reported on paired edge) (coverage 0.78) in — the supportable AT resolution. The same population concentrates on CS20230722_SUPT_0206 at F1 (reported on paired edge) (purity 0.80) with cluster-level scatter across Pvalb Gaba_2 children (CS20230722_CLUS_0737 leads at F1 (reported on paired cluster edge)); 2 of 3 property comparisons CONSISTENT (nt_type; Sst APPROXIMATE for Sst-Pvalb continuity). -based transcriptomic AT only — direct Sst×Tac1 reporter sequencing not yet performed.\n"
+    reconciliation_note: "Paired with the supertype-level edge to CS20230722_SUPT_0206 (same AT signal, same caveats). Cross-classical convergence: bistratified_cell_hippocampus maps to the same CS20230722_SUPT_0206 + CS20230722_CLUS_0737 targets via Que 2021 classical-type-confirmed targeted transcriptomic profiling; GH #54 provisional PARTIAL_OVERLAP between the two classical types is unresolved.\n"
+    proposed_experiments:
+      - "Direct  of cells from the Chamberland Sst×Tac1 intersectional reporter line onto WMBv1 at F1 ≥ 0.70 at subclass level on CS20230722_SUBC_052 would convert this rule-relabelled-Harris signal into transgene-anchored AnnotationTransferEvidence.\n"
+    rationale_generated_at: '2026-06-10T13:59:26+00:00'
+    report_path: reports/hippocampus/sst_tac1_subfamily_chamberland_summary.md
+    unresolved_questions:
+      - "Does direct sequencing of Sst×Tac1 reporter cells reproduce the Pvalb Gaba subclass placement at F1 ≥ 0.70?\n"
+      - "Does direct transcriptomic of Sst×Tac1 reporter cells reproduce the Pvalb Gaba subclass placement at F1 ≥ 0.70?\n"
+      - "Is the Chamberland Sst::Tac1 subfamily best treated as a PARTIAL_OVERLAP counterpart of bistratified_cell_hippocampus (GH #54 provisional) or as a distinct classical type?\n"
+    rationale_source_hash: d6f09387
+  - id: edge_sst_tac1_subfamily_chamberland_to_CS20230722_CLUS_0768
+    lit_type: sst_tac1_subfamily_chamberland
+    taxonomy_type: CS20230722_CLUS_0768
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0768 Sst Gaba_3; region_fraction_100um=0.818; strict region_fraction=0.458.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: hippocampus stratum oriens [UBERON:0005371]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=296 [painted]; Field CA1 [MBA:382] count_100um=273 [painted]; Field CA1, stratum oriens [MBA:399] count_100um=261 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.818; strict region_fraction: 0.458; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 12.70; cohort_pct 0.992; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=12.70; cohort percentile 0.992
+      - property: marker_Tac1
+        node_a_value: Tac1 — defining marker
+        node_b_value: 'Tac1: 0.15; cohort_pct 0.303'
+        alignment: APPROXIMATE
+        notes: val=0.15; cohort percentile 0.303
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "Region + Sst signal concordant on CS20230722_CLUS_0768 but transcriptome-wide  transfer is off-branch; cluster placement not supported.\n"
+    discovery_score:
+      score: 6
+      rank_in_cohort: 1
+      cohort_size: 50
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 12.7
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.992
+        - gene: Tac1
+          val: 0.15
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.303
+      region_fraction: 0.458
+      region_fraction_100um: 0.818
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.18
+    rationale: "[tier:CUT] Strong region (region_fraction_100um: 0.818) and Sst signal (val=12.70, cohort_pct 0.992) on CS20230722_CLUS_0768 conflict with the transcriptome-wide  transfer signal in, which points to the Pvalb branch; Tac1 is APPROXIMATE (val=0.15). Cluster-level placement on CS20230722_CLUS_0768 is not supported.\n"
+    rationale_generated_at: '2026-06-10T13:59:26+00:00'
+    report_path: reports/hippocampus/sst_tac1_subfamily_chamberland_summary.md
+    rationale_source_hash: 6d1e88d1
+  - id: edge_sst_tac1_subfamily_chamberland_to_CS20230722_CLUS_0772
+    lit_type: sst_tac1_subfamily_chamberland
+    taxonomy_type: CS20230722_CLUS_0772
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0772 Sst Gaba_3; region_fraction_100um=0.706; strict region_fraction=0.527.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: hippocampus stratum oriens [UBERON:0005371]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=315 [painted]; Field CA1 [MBA:382] count_100um=255 [painted]; Field CA1, stratum oriens [MBA:399] count_100um=247 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.706; strict region_fraction: 0.527; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 11.92; cohort_pct 0.958; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=11.92; cohort percentile 0.958
+      - property: marker_Tac1
+        node_a_value: Tac1 — defining marker
+        node_b_value: 'Tac1: 0.14; cohort_pct 0.261'
+        alignment: APPROXIMATE
+        notes: val=0.14; cohort percentile 0.261
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "Tac1-absent stratum-oriens Sst Gaba_3 child;  transfer off-branch.\n"
+    discovery_score:
+      score: 6
+      rank_in_cohort: 2
+      cohort_size: 50
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 11.92
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.958
+        - gene: Tac1
+          val: 0.14
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.261
+      region_fraction: 0.527
+      region_fraction_100um: 0.706
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.15
+    rationale: "[tier:CUT] CS20230722_CLUS_0772 is a Tac1-absent stratum-oriens Sst Gaba_3 child (Tac1 val=0.14, cohort_pct 0.261);  transfer off-branch in.\n"
+    rationale_generated_at: '2026-06-10T13:59:26+00:00'
+    report_path: reports/hippocampus/sst_tac1_subfamily_chamberland_summary.md
+    rationale_source_hash: b11b8f6d
+  - id: edge_sst_tac1_subfamily_chamberland_to_CS20230722_CLUS_0767
+    lit_type: sst_tac1_subfamily_chamberland
+    taxonomy_type: CS20230722_CLUS_0767
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0767 Sst Gaba_3; region_fraction_100um=0.578; strict region_fraction=0.422.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: hippocampus stratum oriens [UBERON:0005371]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=164 [painted]; cerebrum related [MBA:768] count_100um=141 [painted]; medial forebrain bundle system [MBA:991] count_100um=141 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.578; strict region_fraction: 0.422; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 10.78; cohort_pct 0.832; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=10.78; cohort percentile 0.832
+      - property: marker_Tac1
+        node_a_value: Tac1 — defining marker
+        node_b_value: 'Tac1: 0.80; cohort_pct 0.706'
+        alignment: CONSISTENT
+        notes: val=0.80; cohort percentile 0.706
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "Mixed region (region_fraction_100um: 0.578);  transfer off-branch.\n"
+    discovery_score:
+      score: 5
+      rank_in_cohort: 3
+      cohort_size: 50
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 10.78
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.832
+        - gene: Tac1
+          val: 0.8
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.706
+      region_fraction: 0.422
+      region_fraction_100um: 0.578
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.18
+    rationale: "[tier:CUT] Mixed region on CS20230722_CLUS_0767 (region_fraction_100um: 0.578; off-target medial forebrain bundle representation);  transfer off-branch in.\n"
+    rationale_generated_at: '2026-06-10T13:59:26+00:00'
+    report_path: reports/hippocampus/sst_tac1_subfamily_chamberland_summary.md
+    rationale_source_hash: 594ff6fa
+  - id: edge_sst_tac1_subfamily_chamberland_to_CS20230722_CLUS_0774
+    lit_type: sst_tac1_subfamily_chamberland
+    taxonomy_type: CS20230722_CLUS_0774
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0774 Sst Gaba_3; region_fraction_100um=0.497; strict region_fraction=0.276.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: hippocampus stratum oriens [UBERON:0005371]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=258 [painted]; Field CA1 [MBA:382] count_100um=178 [painted]; medial forebrain bundle system [MBA:991] count_100um=160 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.497; strict region_fraction: 0.276; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 12.11; cohort_pct 0.975; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=12.11; cohort percentile 0.975
+      - property: marker_Tac1
+        node_a_value: Tac1 — defining marker
+        node_b_value: 'Tac1: 2.65; cohort_pct 0.866'
+        alignment: CONSISTENT
+        notes: val=2.65; cohort percentile 0.866
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: Transcriptome-wide transfer off-branch despite plausible Tac1 + Sst signal.
+    discovery_score:
+      score: 5
+      rank_in_cohort: 4
+      cohort_size: 50
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 12.11
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.975
+        - gene: Tac1
+          val: 2.65
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.866
+      region_fraction: 0.276
+      region_fraction_100um: 0.497
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.18
+    rationale: "[tier:CUT] CS20230722_CLUS_0774 has the most plausible Sst Gaba_3 Tac1 signal (Tac1=2.65, cohort_pct 0.866) and high Sst (cohort_pct 0.975), but region_fraction_100um: 0.497 is APPROXIMATE and cluster annotation transfer does not land on the Sst Gaba_3 branch.\n"
+    rationale_generated_at: '2026-06-08T21:04:13+00:00'
+    report_path: reports/hippocampus/sst_tac1_subfamily_chamberland_summary.md
+    rationale_source_hash: 19529db1
+  - id: edge_sst_tac1_subfamily_chamberland_to_CS20230722_CLUS_0791
+    lit_type: sst_tac1_subfamily_chamberland
+    taxonomy_type: CS20230722_CLUS_0791
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0791 Sst Gaba_6; region_fraction_100um=0.410; strict region_fraction=0.164.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: hippocampus stratum oriens [UBERON:0005371]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=119 [painted]; Field CA1 [MBA:382] count_100um=74 [painted]; Field CA3 [MBA:463] count_100um=66 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.410; strict region_fraction: 0.164; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 7.68; cohort_pct 0.731; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=7.68; cohort percentile 0.731
+      - property: marker_Tac1
+        node_a_value: Tac1 — defining marker
+        node_b_value: 'Tac1: 8.27; cohort_pct 0.992; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=8.27; cohort percentile 0.992
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "Wrong supertype family (Sst Gaba_6, CS20230722_SUPT_0219);  transfer off-branch.\n"
+    discovery_score:
+      score: 5
+      rank_in_cohort: 5
+      cohort_size: 50
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 7.68
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.731
+        - gene: Tac1
+          val: 8.27
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.992
+      region_fraction: 0.164
+      region_fraction_100um: 0.41
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.12
+    rationale: "[tier:CUT] CS20230722_CLUS_0791 sits in the Sst Gaba_6 supertype family (CS20230722_SUPT_0219), not Pvalb Gaba_2;  transfer off-branch in.\n"
+    rationale_generated_at: '2026-06-10T13:59:26+00:00'
+    report_path: reports/hippocampus/sst_tac1_subfamily_chamberland_summary.md
+    rationale_source_hash: e8b6aec5
+  - id: edge_sst_tac1_subfamily_chamberland_to_CS20230722_SUPT_0216
+    lit_type: sst_tac1_subfamily_chamberland
+    taxonomy_type: CS20230722_SUPT_0216
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0216 Sst Gaba_3; region_fraction_100um=0.539; strict region_fraction=0.305.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: hippocampus stratum oriens [UBERON:0005371]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=2145 [painted]; Field CA1 [MBA:382] count_100um=1559 [painted]; Field CA1, stratum oriens [MBA:399] count_100um=1463 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.539; strict region_fraction: 0.305; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 11.44; cohort_pct 0.905; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=11.44; cohort percentile 0.905; child-cluster coverage 1.000
+      - property: marker_Tac1
+        node_a_value: Tac1 — defining marker
+        node_b_value: 'Tac1: 0.55; cohort_pct 0.619; child-coverage 0.667'
+        alignment: CONSISTENT
+        notes: val=0.55; cohort percentile 0.619; child-cluster coverage 0.667
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "Region + Sst concordance on CS20230722_SUPT_0216 but transcriptome-wide\n transfer favours CS20230722_SUPT_0206.\n"
+    discovery_score:
+      score: 4
+      rank_in_cohort: 1
+      cohort_size: 50
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 11.44
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.905
+          coverage: 1.0
+        - gene: Tac1
+          val: 0.55
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.816
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.619
+          coverage: 0.667
+      region_fraction: 0.305
+      region_fraction_100um: 0.539
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] Region (region_fraction_100um: 0.539) and Sst (val=11.44, cohort_pct 0.905) pull toward CS20230722_SUPT_0216 but the transcriptome-wide  transfer signal pulls toward the Pvalb Gaba_2 supertype (CS20230722_SUPT_0206 F1 (reported on paired edge)) in; the two signals are in tension and the transcriptome-wide signal carries more weight.\n"
+    reconciliation_note: "Sst Gaba_3 retains the canonical Sst-OLM supertype role in companion mappings; placing Sst::Tac1-IN here would conflict with the Chamberland functional taxonomy in which OLM vs. Sst::Tac1 are distinct subfamilies.\n"
+    proposed_experiments:
+      - "Direct cluster annotation transfer of Chamberland Sst×Tac1 reporter cells onto WMBv1 at supertype level would either confirm the Pvalb Gaba_2 placement (refuting CS20230722_SUPT_0216) or surface a genuine split across both supertypes.\n"
+    rationale_generated_at: '2026-06-10T13:59:26+00:00'
+    report_path: reports/hippocampus/sst_tac1_subfamily_chamberland_summary.md
+    unresolved_questions:
+      - "Is the Sst marker concordance at CS20230722_SUPT_0216 driven by contaminant or genuine subpopulation overlap, or is it incidental to the supertype's broader Sst-OLM membership?\n"
+    rationale_source_hash: 104f9bab
+  - id: edge_sst_tac1_subfamily_chamberland_to_CS20230722_SUPT_0212
+    lit_type: sst_tac1_subfamily_chamberland
+    taxonomy_type: CS20230722_SUPT_0212
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0212 Pvalb Gaba_8; region_fraction_100um=0.053; strict region_fraction=0.028.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: hippocampus stratum oriens [UBERON:0005371]
+        node_b_value: Isocortex [MBA:315] count_100um=6762 [painted]; Hippocampal formation [MBA:1089] count_100um=2349 [painted]; Secondary motor area [MBA:993] count_100um=914 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.053; strict region_fraction: 0.028; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 2.00; cohort_pct 0.651; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.00; cohort percentile 0.651; child-cluster coverage 1.000
+      - property: marker_Tac1
+        node_a_value: Tac1 — defining marker
+        node_b_value: 'Tac1: 7.58; cohort_pct 0.968; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.58; cohort percentile 0.968; child-cluster coverage 1.000
+    caveats:
+      - caveat_type: DISCORDANT_ANATOMY
+        description: "Isocortex-dominant Pvalb Gaba_8 supertype; not hippocampal (region_fraction_100um: 0.053).\n"
+    discovery_score:
+      score: 4
+      rank_in_cohort: 2
+      cohort_size: 50
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 2.0
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.651
+          coverage: 1.0
+        - gene: Tac1
+          val: 7.58
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.968
+          coverage: 1.0
+      region_fraction: 0.028
+      region_fraction_100um: 0.053
+      region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] CS20230722_SUPT_0212 is an isocortex-dominant Pvalb Gaba_8 supertype (region_fraction_100um: 0.053); not a hippocampal candidate.\n"
+    rationale_generated_at: '2026-06-10T13:59:26+00:00'
+    report_path: reports/hippocampus/sst_tac1_subfamily_chamberland_summary.md
+    rationale_source_hash: 0fcd9d72
+  - id: edge_sst_tac1_subfamily_chamberland_to_CS20230722_SUPT_0211
+    lit_type: sst_tac1_subfamily_chamberland
+    taxonomy_type: CS20230722_SUPT_0211
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0211 Pvalb Gaba_7; region_fraction_100um=0.082; strict region_fraction=0.023.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: hippocampus stratum oriens [UBERON:0005371]
+        node_b_value: Isocortex [MBA:315] count_100um=446 [painted]; Hippocampal formation [MBA:1089] count_100um=317 [painted]; corpus callosum [MBA:776] count_100um=276 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.082; strict region_fraction: 0.023; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 7.34; cohort_pct 0.762; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.34; cohort percentile 0.762; child-cluster coverage 1.000
+      - property: marker_Tac1
+        node_a_value: Tac1 — defining marker
+        node_b_value: 'Tac1: 7.65; cohort_pct 0.984; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.65; cohort percentile 0.984; child-cluster coverage 1.000
+    caveats:
+      - caveat_type: DISCORDANT_ANATOMY
+        description: "Isocortex-dominant Pvalb Gaba_7 supertype; not hippocampal (region_fraction_100um: 0.082).\n"
+    discovery_score:
+      score: 4
+      rank_in_cohort: 3
+      cohort_size: 50
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 7.34
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.762
+          coverage: 1.0
+        - gene: Tac1
+          val: 7.65
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.984
+          coverage: 1.0
+      region_fraction: 0.023
+      region_fraction_100um: 0.082
+      region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] CS20230722_SUPT_0211 is an isocortex-dominant Pvalb Gaba_7 supertype (region_fraction_100um: 0.082); not a hippocampal candidate.\n"
+    rationale_generated_at: '2026-06-10T13:59:26+00:00'
+    report_path: reports/hippocampus/sst_tac1_subfamily_chamberland_summary.md
+    rationale_source_hash: 53c40677
+  - id: edge_sst_tac1_subfamily_chamberland_to_CS20230722_SUPT_0206
+    lit_type: sst_tac1_subfamily_chamberland
+    taxonomy_type: CS20230722_SUPT_0206
+    relationship: skos:broadMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0206 Pvalb Gaba_2; region_fraction_100um=0.287; strict region_fraction=0.174.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: hippocampus stratum oriens [UBERON:0005371]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=1558 [painted]; Field CA1 [MBA:382] count_100um=922 [painted]; Cortical subplate [MBA:703] count_100um=824 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.287; strict region_fraction: 0.174; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 2.72; cohort_pct 0.698; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.72; cohort percentile 0.698; child-cluster coverage 1.000
+      - property: marker_Tac1
+        node_a_value: Tac1 — defining marker
+        node_b_value: 'Tac1: 5.36; cohort_pct 0.921; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.36; cohort percentile 0.921; child-cluster coverage 1.000
+    caveats:
+      - caveat_type: SINGLE_DATASET
+        description: "AT signal derives from one rule-relabelled re-analysis of Harris 2018 (GEO:GSE99888) in; direct Sst×Tac1 reporter sequencing has not been performed.\n"
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: "Cluster-level transfer is distributed across multiple Pvalb Gaba_2 children (CS20230722_CLUS_0737 F1 (reported on paired cluster edge) leads, CS20230722_CLUS_0739 ); CS20230722_SUPT_0206 is the supportable supertype resolution.\n"
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "Source intersection is Sst-driven, yet the transcriptome-wide  signal lands on the Pvalb supertype (CS20230722_SUPT_0206 Sst-mean 2.72 vs CS20230722_SUPT_0216 Sst-mean 11.44) — the mapping rests on transcriptomic Sst-Pvalb continuity rather than on Sst-supertype concordance.\n"
+    discovery_score:
+      score: 4
+      rank_in_cohort: 4
+      cohort_size: 50
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 2.72
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.698
+          coverage: 1.0
+        - gene: Tac1
+          val: 5.36
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.921
+          coverage: 1.0
+      region_fraction: 0.174
+      region_fraction_100um: 0.287
+      region_evidence: SELF
+    confidence: MODERATE
+    confidence_score: 0.58
+    rationale: "[tier:NEXT] Chamberland Sst::Tac1 transfer concentrates on CS20230722_SUPT_0206 at F1 (reported on paired edge) (purity 0.80, coverage 0.44) in; 2 of 2 marker comparisons CONSISTENT (Sst cohort_pct 0.698 child-coverage 1.000; Tac1 cohort_pct 0.921 child-coverage 1.000). Location APPROXIMATE (region_fraction_100um: 0.287, boundary band; region_fraction: 0.174). Cluster-level scatter across Pvalb Gaba_2 children (CS20230722_CLUS_0737 F1 (reported on paired cluster edge) leads) supports the supertype as the supportable rank.\n"
+    reconciliation_note: "Paired with the subclass-level edge to CS20230722_SUBC_052 (same AT signal). Cross-classical convergence with bistratified_cell_hippocampus → CS20230722_SUPT_0206 (Que 2021 BIC targeted transcriptomic profiling ); GH #54 provisional PARTIAL_OVERLAP between the two classical types is unresolved.\n"
+    mapping_cardinality: "1:n"
+    proposed_experiments:
+      - "Direct cluster annotation transfer of Chamberland Sst×Tac1 intersectional reporter cells onto WMBv1 at supertype level on CS20230722_SUPT_0206 would convert the rule-relabelled-Harris signal into transgene-anchored AnnotationTransferEvidence.\n"
+      - "Targeted transcriptomic profiling of bistratified-like CA1 stratum-oriens interneurons would tie functional bistratified identity to CS20230722_SUPT_0206 placement.\n"
+    rationale_generated_at: '2026-06-10T13:59:26+00:00'
+    report_path: reports/hippocampus/sst_tac1_subfamily_chamberland_summary.md
+    unresolved_questions:
+      - "Within Pvalb Gaba_2, does Sst::Tac1 resolve to a single child cluster under direct AT or remain genuinely 1:n across multiple Pvalb Gaba_2 children?\n"
+      - "Within CS20230722_SUPT_0206, does Sst::Tac1 resolve to a single child cluster under direct AT or remain genuinely 1:n across multiple Pvalb Gaba_2 children?\n"
+    rationale_source_hash: 91a7bcae
+  - id: edge_sst_tac1_subfamily_chamberland_to_CS20230722_SUPT_0203
+    lit_type: sst_tac1_subfamily_chamberland
+    taxonomy_type: CS20230722_SUPT_0203
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0203 Lamp5 Lhx6 Gaba_1; region_fraction_100um=0.114; strict region_fraction=0.050.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: hippocampus stratum oriens [UBERON:0005371]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=3175 [painted]; Dentate gyrus [MBA:726] count_100um=1220 [painted]; Field CA3 [MBA:463] count_100um=1179 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.114; strict region_fraction: 0.050; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 1.52; cohort_pct 0.603; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=1.52; cohort percentile 0.603; child-cluster coverage 1.000
+      - property: marker_Tac1
+        node_a_value: Tac1 — defining marker
+        node_b_value: 'Tac1: 2.64; cohort_pct 0.841; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.64; cohort percentile 0.841; child-cluster coverage 1.000
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "Wrong subclass (Lamp5 Lhx6);  transfer off-branch.\n"
+    discovery_score:
+      score: 4
+      rank_in_cohort: 5
+      cohort_size: 50
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 1.52
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.603
+          coverage: 1.0
+        - gene: Tac1
+          val: 2.64
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.841
+          coverage: 1.0
+      region_fraction: 0.05
+      region_fraction_100um: 0.114
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.1
+    rationale: "[tier:CUT] CS20230722_SUPT_0203 is a Lamp5 Lhx6 supertype (wrong subclass);\n transfer off-branch in and\nregion_fraction_100um: 0.114 places the supertype off the queried region.\n"
+    rationale_generated_at: '2026-06-10T13:59:26+00:00'
+    report_path: reports/hippocampus/sst_tac1_subfamily_chamberland_summary.md
+    rationale_source_hash: 06f4fbee

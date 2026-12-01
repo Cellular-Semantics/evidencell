@@ -46,6 +46,7 @@ from typing import Any
 
 from ruamel.yaml import YAML
 
+from evidencell.kb_io import roundtrip_yaml
 from evidencell.stage_b_emit import emit_stage_b
 
 
@@ -53,11 +54,7 @@ def _yaml_rt() -> YAML:
     """Match the rt config used elsewhere in evidencell so quote-style
     is preserved across the file (avoids the underscore-float coercion
     bug on quote_keys)."""
-    y = YAML(typ="rt")
-    y.preserve_quotes = True
-    y.width = 4096
-    y.indent(mapping=2, sequence=4, offset=2)
-    return y
+    return roundtrip_yaml()
 
 
 def refresh_property_comparisons(
@@ -215,15 +212,21 @@ def _cli() -> int:
              "print the summary.",
     )
     args = p.parse_args()
-    summary = refresh_property_comparisons(
-        graph_file=args.graph_file,
-        classical_node_id=args.classical_node_id,
-        taxonomy_id=args.taxonomy_id,
-        rank=args.rank,
-        top_k=args.top_k,
-        discovery_json_path=args.discovery_json,
-        dry_run=args.dry_run,
-    )
+    from evidencell.expression_cache import ExpressionUnavailable
+
+    try:
+        summary = refresh_property_comparisons(
+            graph_file=args.graph_file,
+            classical_node_id=args.classical_node_id,
+            taxonomy_id=args.taxonomy_id,
+            rank=args.rank,
+            top_k=args.top_k,
+            discovery_json_path=args.discovery_json,
+            dry_run=args.dry_run,
+        )
+    except ExpressionUnavailable as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
     json.dump(summary, sys.stdout, indent=2, default=str)
     sys.stdout.write("\n")
     return 0

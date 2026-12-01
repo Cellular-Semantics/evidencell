@@ -26,6 +26,9 @@ from pathlib import Path
 
 import yaml
 
+from evidencell.gene_identity import marker_display, marker_name
+from evidencell.references import load_store, store_exists
+
 
 # ── Constants ─────────────────────────────────────────────────────────────────
 
@@ -74,12 +77,54 @@ REL_LABELS = {
     "CANDIDATE_SYNONYM":  "≈ closeMatch (unreviewed)",
 }
 
-MERFISH_LOCATION_NOTE = (
-    "> **Location note.** WMBv1 location data derives from MERFISH spatial\n"
-    "> registration and records **soma position** only. Axonal and dendritic\n"
-    "> projection targets are not reflected in atlas cluster location fields and\n"
-    "> are not used in mapping assessments."
-)
+# Taxonomies whose cluster-level anatomical_location comes from MERFISH spatial
+# registration (soma position only). The location note describes how MERFISH
+# registration works, so it must not be emitted for atlases located by other
+# means -- CS202106160 (Yao 2021 SSv4) is dissociated scRNA-seq, and
+# HMBA_BG_Consensus is dissection-based.
+#
+# Keyed on taxonomy_id rather than the atlas name because the atlas name is
+# free text and WMBv1 alone is spelled four ways across the corpus ("WMBv1",
+# "WMBv1 (CCN20230722)", "Allen Brain Cell Atlas", "Allen Brain Cell Atlas
+# CCN202307220").
+#
+# Derived from the taxonomy, not from node fields: anatomical_location on an
+# atlas stub is a KB-convention violation (taxonomy YAML is canonical for atlas
+# properties), so keying the note off stub contents made report *content*
+# depend on which stubs happened to carry extra fields.
+MERFISH_REGISTERED_TAXONOMIES = frozenset({"CCN20230722"})
+
+ATLAS_DISPLAY_NAMES = {"CCN20230722": "WMBv1"}
+
+
+def merfish_location_note(atlas: str) -> str:
+    return (
+        f"> **Location note.** {atlas} location data derives from MERFISH spatial\n"
+        "> registration and records **soma position** only. Axonal and dendritic\n"
+        "> projection targets are not reflected in atlas cluster location fields and\n"
+        "> are not used in mapping assessments."
+    )
+
+
+def merfish_taxonomies(graph: dict, node_id: str | None = None) -> list[str]:
+    """MERFISH-registered taxonomies that this graph -- or one node's edges --
+    maps into."""
+    nodes_by_id = {
+        n["id"]: n
+        for n in graph.get("nodes", []) or []
+        if isinstance(n, dict) and n.get("id")
+    }
+    found: set[str] = set()
+    for edge in graph.get("edges", []) or []:
+        if not isinstance(edge, dict):
+            continue
+        if node_id is not None and edge.get("lit_type") != node_id:
+            continue
+        target = nodes_by_id.get(edge.get("taxonomy_type", "")) or {}
+        tax_id = target.get("taxonomy_id")
+        if tax_id in MERFISH_REGISTERED_TAXONOMIES:
+            found.add(tax_id)
+    return sorted(found)
 
 
 # ── Data class ────────────────────────────────────────────────────────────────
@@ -656,6 +701,10 @@ def extract_methods_summary(
         statistic, parameters, script provenance, contrasts cited)
       annotation_transfer_runs: list of AT method summaries
       atlas_data_sources: list of {atlas, taxonomy_id, pseudobulk_sha}
+      expression_sources: list of {taxonomy_id, stats_file} — the MapMyCells
+        stats file behind atlas expression values on these edges, from the
+        stamp in their marker comparisons; stats_file None for edges
+        emitted before the stamp existed
       bulk_data_sources: list of {dataset_id, source_pmid, geo_accession,
         technique, n_pools, citation}
       framework_version: evidencell git commit at extract time
@@ -768,6 +817,9 @@ def extract_methods_summary(
                                 "output_relpath": output_at.get("relpath", ""),
                                 "figure_relpath": figure_at.get("relpath", ""),
                                 "run_dir_name": run_dir.name if run_dir else "",
+                                "query_normalization": (
+                                    m.get("query_normalization") or "raw"
+                                ),
                                 "caveats": m.get("caveats", ""),
                             })
                 else:
@@ -787,6 +839,9 @@ def extract_methods_summary(
                             "source_species": ev.get("source_species", ""),
                             "target_atlas": ev.get("target_atlas", ""),
                             "target_species": ev.get("target_species", ""),
+                            "query_normalization": (
+                                ev.get("query_normalization") or "raw"
+                            ),
                             # Derive display-only summary from
                             # metrics_by_level (no more best_* on
                             # ANNOTATION_TRANSFER evidence; see
@@ -820,6 +875,48 @@ def extract_methods_summary(
         ),
     }
 
+    # expression_sources: the MapMyCells stats file behind each taxonomy's
+    # atlas expression values, read from the stamp Stage B writes into each
+    # measured marker comparison's notes — where these edges' numbers came
+    # from, not what the taxonomy DB's cache holds now. Edges emitted before
+    # the stamp existed report stats_file None, with a warning (#189).
+    import re
+
+    from evidencell.stage_b_emit import ATLAS_EXPRESSION_NOTE
+
+    stamp_re = re.compile(re.escape(ATLAS_EXPRESSION_NOTE) + r"([^;\s]+)")
+    files_by_tax: dict[str, set[str]] = {}
+    unstamped_by_tax: dict[str, int] = {}
+    for e in edges:
+        tax_id = (nodes_by_id.get(e.get("taxonomy_type")) or {}).get("taxonomy_id")
+        if not tax_id:
+            continue
+        for pc in e.get("property_comparisons") or []:
+            prop = str(pc.get("property") or "")
+            if not prop.startswith(("marker_", "negative_marker_", "neuropeptide_")):
+                continue
+            if pc.get("alignment") == "NOT_ASSESSED":
+                continue
+            stamp = stamp_re.search(str(pc.get("notes") or ""))
+            if stamp:
+                files_by_tax.setdefault(tax_id, set()).add(stamp.group(1))
+            else:
+                unstamped_by_tax[tax_id] = unstamped_by_tax.get(tax_id, 0) + 1
+    expression_sources: list[dict] = []
+    for tax_id in sorted(set(files_by_tax) | set(unstamped_by_tax)):
+        for stats_file in sorted(files_by_tax.get(tax_id, ())):
+            expression_sources.append({"taxonomy_id": tax_id, "stats_file": stats_file})
+        n = unstamped_by_tax.get(tax_id)
+        if n:
+            expression_sources.append({"taxonomy_id": tax_id, "stats_file": None})
+            print(
+                f"WARNING: {n} marker comparison(s) on {tax_id} edges don't record "
+                "which stats file their expression values came from (emitted "
+                "before #189); re-run emit-stage-b / refresh-property-comparisons "
+                "to stamp them.",
+                file=sys.stderr,
+            )
+
     # Render kb_graph_file as repo-relative when possible, so the report's
     # reproducibility footer carries a portable path (not someone's $HOME).
     try:
@@ -834,6 +931,7 @@ def extract_methods_summary(
         "bulk_correlation_runs": bulk_runs,
         "annotation_transfer_runs": at_runs,
         "atlas_data_sources": list(atlas_sources_seen.values()),
+        "expression_sources": expression_sources,
         "bulk_data_sources": list(bulk_dataset_sources_seen.values()),
         "framework_version": _evidencell_commit(),
         "gen_timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -914,12 +1012,12 @@ def build_reference_index(
             if src.get("ref"):
                 _add_lit(src["ref"], "neurotransmitter type")
         for marker in node.get("defining_markers", []):
-            sym = marker.get("symbol", "")
+            sym = marker_display(marker)
             for src in marker.get("sources", []):
                 if src.get("ref"):
                     _add_lit(src["ref"], f"{sym} marker")
         for marker in node.get("neuropeptides", []):
-            sym = marker.get("symbol", "")
+            sym = marker_display(marker)
             for src in marker.get("sources", []):
                 if src.get("ref"):
                     _add_lit(src["ref"], f"{sym} neuropeptide")
@@ -981,14 +1079,14 @@ def build_reference_index(
 
 # ── Structural helpers ────────────────────────────────────────────────────────
 
-def _location_note(graph: dict) -> str | None:
-    """
-    Return the MERFISH soma-only location note if any terminal node has anatomical_location.
-    """
-    for node in graph.get("nodes", []):
-        if node.get("is_terminal") and node.get("anatomical_location"):
-            return MERFISH_LOCATION_NOTE
-    return None
+def _location_note(graph: dict, node_id: str | None = None) -> str | None:
+    """Return the MERFISH soma-only location note, if this graph maps to a
+    MERFISH-registered atlas."""
+    taxonomies = merfish_taxonomies(graph, node_id)
+    if not taxonomies:
+        return None
+    tax_id = taxonomies[0]
+    return merfish_location_note(ATLAS_DISPLAY_NAMES.get(tax_id, tax_id))
 
 
 def _cl_introduction(cn: dict) -> list[str]:
@@ -1132,12 +1230,13 @@ _STALE_WARNED: set[str] = set()
 
 
 def _open_taxonomy_db(taxonomy_id: str) -> "object | None":
-    """Open the SQLite TaxonomyDB for a taxonomy_id, or None if unavailable.
+    """Open the SQLite TaxonomyDB for a taxonomy_id.
 
-    Imported lazily to keep `render` usable in environments where the taxonomy
-    DB hasn't been built yet (e.g. CI fixtures, tests). Failures degrade
-    gracefully — render still emits a valid report, just without atlas-side
-    enrichment (n_cells, supertype).
+    Fails closed: a missing or empty DB raises TaxonomyDBUnavailable, because
+    atlas-side fields (n_cells, taxonomy_level, parent supertype) exist nowhere
+    else now that stubs are thin. With EVIDENCELL_ALLOW_MISSING_TAXONOMY_DB=1
+    it returns None instead, and extract_node_facts records the gap under
+    `atlas_fields_unavailable` so it cannot pass for "no such data".
 
     Emits a single stderr WARNING per taxonomy_id per process when the DB is
     stale relative to the schema or the YAML sources (see
@@ -1147,13 +1246,14 @@ def _open_taxonomy_db(taxonomy_id: str) -> "object | None":
     """
     if not taxonomy_id:
         return None
-    try:
-        from evidencell.paths import taxonomy_dir
-        from evidencell.taxonomy_db import TaxonomyDB, taxonomy_db_freshness
-    except Exception:
-        return None
-    db_path = taxonomy_dir(taxonomy_id) / f"{taxonomy_id}.db"
-    if not db_path.exists():
+    from evidencell.taxonomy_db import (
+        TaxonomyDB,
+        taxonomy_db_freshness,
+        taxonomy_db_or_none,
+    )
+
+    db_path = taxonomy_db_or_none(taxonomy_id)
+    if db_path is None:
         return None
 
     # Freshness check (one warning per taxonomy_id per process)
@@ -1181,7 +1281,8 @@ def _node_b_info(edge: dict, nodes_by_id: dict, db_cache: dict | None = None) ->
     """Extract display info for the atlas (taxonomy_type) node of an edge.
 
     `db_cache` is a per-render mutable dict keyed by taxonomy_id; if provided,
-    looks up atlas-only properties (n_cells, parent supertype) from the
+    looks up atlas-only properties (n_cells, taxonomy_level, parent supertype)
+    from the
     TaxonomyDB by accession. Stubs in mapping-graph YAML carry minimal data
     per the KB convention (taxonomy YAML is canonical for atlas properties),
     so this lookup is what surfaces the per-node 10x cell count and the
@@ -1191,6 +1292,7 @@ def _node_b_info(edge: dict, nodes_by_id: dict, db_cache: dict | None = None) ->
     b_node = nodes_by_id.get(b_id, {})
     accession = b_node.get("cell_set_accession", "")
     n_cells = b_node.get("n_cells")
+    taxonomy_level = b_node.get("taxonomy_level", "")
     supertype = ""
 
     if db_cache is not None and accession:
@@ -1199,22 +1301,24 @@ def _node_b_info(edge: dict, nodes_by_id: dict, db_cache: dict | None = None) ->
             db_cache[tax_id] = _open_taxonomy_db(tax_id)
         db = db_cache.get(tax_id)
         if db is not None:
-            try:
-                tax_node = db.get_node_by_accession(accession)
-                if tax_node:
-                    if n_cells is None:
-                        n_cells = tax_node.get("n_cells")
-                    parents = db.get_parent_hierarchy(accession)
-                    supt_entry = next(
-                        (p for p in parents
-                         if (p.get("level") or "").upper() == "SUPERTYPE"),
-                        None,
-                    )
-                    if supt_entry:
-                        supertype = supt_entry.get("name", "")
-            except Exception:
-                # DB lookup is best-effort — never block report rendering
-                pass
+            tax_node = db.get_node_by_accession(accession)
+            if tax_node:
+                if n_cells is None:
+                    n_cells = tax_node.get("n_cells")
+                if not taxonomy_level:
+                    # The DB stores it lowercase ("supertype"); reports and
+                    # the thin-stub convention both use upper case.
+                    taxonomy_level = (
+                        tax_node.get("taxonomy_level") or ""
+                    ).upper()
+                parents = db.get_parent_hierarchy(accession)
+                supt_entry = next(
+                    (p for p in parents
+                     if (p.get("level") or "").upper() == "SUPERTYPE"),
+                    None,
+                )
+                if supt_entry:
+                    supertype = supt_entry.get("name", "")
 
     return {
         "id": b_id,
@@ -1223,7 +1327,7 @@ def _node_b_info(edge: dict, nodes_by_id: dict, db_cache: dict | None = None) ->
         "taxonomy_id": b_node.get("taxonomy_id", ""),
         "supertype": supertype,
         "n_cells": n_cells,
-        "taxonomy_level": b_node.get("taxonomy_level", ""),
+        "taxonomy_level": taxonomy_level,
     }
 
 
@@ -1306,11 +1410,9 @@ def extract_node_facts(
         key=lambda e: CONF_ORDER.get(e.get("confidence", "UNCERTAIN"), 99),
     )
 
-    # Check for MERFISH location data
-    has_merfish = any(
-        n.get("is_terminal") and n.get("anatomical_location")
-        for n in graph.get("nodes", [])
-    )
+    # Does this node map into a MERFISH-registered atlas? Drives the
+    # soma-position-only caveat in the generated report.
+    has_merfish = bool(merfish_taxonomies(graph, node_id))
 
     # Build reference index
     ref_index = build_reference_index(graph, refs, node_id)
@@ -1543,6 +1645,11 @@ def extract_node_facts(
             "has_merfish_location": has_merfish,
         },
         "methods_summary": methods_summary,
+        # Taxonomies whose DB was missing under the
+        # EVIDENCELL_ALLOW_MISSING_TAXONOMY_DB opt-out: their edges' atlas-side
+        # fields are blank because they were not looked up, not because the
+        # atlas lacks them.
+        "atlas_fields_unavailable": sorted(t for t, db in db_cache.items() if db is None),
         "reference_index": ref_index_serial,
         "classical_nodes": [{
             "id": node_id,
@@ -1557,15 +1664,15 @@ def extract_node_facts(
             "nt_refs": nt_sources_labels,
             "defining_markers": [
                 {
-                    "symbol": m.get("symbol", ""),
+                    "marker": marker_display(m),
                     "refs": _marker_refs(m),
                 }
                 for m in node.get("defining_markers", [])
             ],
-            "negative_markers": [m.get("symbol", "") for m in node.get("negative_markers", [])],
+            "negative_markers": [marker_display(m) for m in node.get("negative_markers", [])],
             "neuropeptides": [
                 {
-                    "symbol": m.get("symbol", ""),
+                    "marker": marker_display(m),
                     "refs": _marker_refs(m),
                 }
                 for m in node.get("neuropeptides", [])
@@ -1622,11 +1729,11 @@ def render_summary(
     lines.append("## Classical type")
     lines.append("")
     markers_str = ", ".join(
-        f"{m['symbol']}+"
+        f"{m['marker']}+"
         for m in cn["defining_markers"]
     )
     neg_str = ", ".join(f"{s}−" for s in cn["negative_markers"])
-    np_str = ", ".join(m["symbol"] for m in cn["neuropeptides"])
+    np_str = ", ".join(m["marker"] for m in cn["neuropeptides"])
     def _loc_label(loc: dict) -> str:
         name = loc.get("name_in_source") or loc.get("label") or loc.get("id", "")
         loc_id = loc.get("id", "")
@@ -1969,7 +2076,7 @@ def render_drilldown(
                 _, bare = _ref_identifier(ref) if ref else ("", "")
                 if bare == pmid or bare == doi or bare == corpus_id:
                     node_marker_refs.append(
-                        {"symbol": m.get("symbol", ""), "quote_key": src.get("quote_key", "")}
+                        {"marker": marker_name(m), "quote_key": src.get("quote_key", "")}
                     )
     for np in node.get("neuropeptides", []):
         if isinstance(np, dict):
@@ -1978,7 +2085,7 @@ def render_drilldown(
                 _, bare = _ref_identifier(ref) if ref else ("", "")
                 if bare == pmid or bare == doi or bare == corpus_id:
                     node_marker_refs.append(
-                        {"symbol": np.get("symbol", ""), "quote_key": src.get("quote_key", "")}
+                        {"marker": marker_name(np), "quote_key": src.get("quote_key", "")}
                     )
 
     # If paper only cited in node markers, it applies to all edges for this node
@@ -2049,7 +2156,7 @@ def render_drilldown(
     lines.append("|---|---|---|---|")
     seen_qk: set[str] = set()
     for mr in node_marker_refs:
-        symbol = mr["symbol"]
+        symbol = mr["marker"]
         qk = mr.get("quote_key", "")
         if qk in seen_qk:
             continue
@@ -2202,16 +2309,17 @@ def render_index(region: str, kb_root: Path, out_path: Path) -> None:
 # ── CLI entry point ───────────────────────────────────────────────────────────
 
 def _load_graph_and_refs(graph_file: Path) -> tuple[dict, dict]:
-    from evidencell.paths import refs_path_for_graph
+    from evidencell.paths import refs_dir_for_graph
 
     graph = yaml.safe_load(graph_file.read_text(encoding="utf-8"))
     if not graph:
         raise ValueError(f"Empty or invalid YAML: {graph_file}")
-    refs_file = refs_path_for_graph(graph_file)
-    if refs_file.exists():
-        refs = json.loads(refs_file.read_text(encoding="utf-8"))
+    refs_dir = refs_dir_for_graph(graph_file)
+    if store_exists(refs_dir):
+        refs = load_store(refs_dir)
     else:
-        print(f"WARNING: references.json not found at {refs_file}; quotes will be unavailable", file=sys.stderr)
+        print(f"WARNING: no reference store for region '{refs_dir.name}'; "
+              f"quotes will be unavailable", file=sys.stderr)
         refs = {}
     return graph, refs
 
@@ -2338,9 +2446,8 @@ def main() -> None:
             render_summary(graph, refs, nid, out_path, graph_file)
             if args.drilldowns:
                 # Generate all drill-downs for this node
-                from evidencell.paths import refs_path_for_graph as _rfg
-                refs_file = _rfg(graph_file)
-                if refs_file.exists():
+                from evidencell.paths import refs_dir_for_graph as _rfg
+                if store_exists(_rfg(graph_file)):
                     _gen_all_drilldowns(graph, refs, nid, out_dir, graph_file)
 
     elif args.cmd == "drilldowns":

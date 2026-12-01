@@ -1,0 +1,934 @@
+# Anteromedial thalamic nucleus (AM) excitatory projection neuron — thalamus
+# Source: ASTA deep research report — inputs/deepsearch/ATN_Glut.pdf
+# Ingestion date: 2026-11-15
+# Status: DRAFT — node metadata from ASTA report, pending primary verification
+# Property assertions reference quotes in references/thalamus/
+# Proposed by: asta-report-ingest
+
+name: "Anteromedial Thalamic Nucleus (AM) Excitatory Projection Neuron"
+description: >
+  Evidence graph component for the excitatory projection neuron of the
+  anteromedial thalamic nucleus (AM), a nucleus-level child type of the
+  anterior thalamic nuclei (ATN) excitatory projection neuron, proposed from
+  the ASTA deep research report on ATN glutamatergic neurons.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+creation_date: "2026-11-15"
+nodes:
+  - id: anteromedial_thalamic_nucleus_excitatory_neuron
+    name: "Anteromedial thalamic nucleus (AM) excitatory projection neuron"
+    definition_basis: CLASSICAL_ANATOMICAL
+    species:
+      id: NCBITaxon:10090
+      label: Mus musculus
+      name_in_source: "mouse"
+    subtype_of:
+      - parent: anterior_thalamic_nucleus_excitatory_neuron
+        kind: DEFINITIONAL
+        confidence: HIGH
+        sources:
+          - ref: "PMID:38427564"
+            method: "scRNA-seq + spatial transcriptomics + multiplexed FISH"
+            scope: "adult mouse ATN — three discrete excitatory clusters corresponding to AD, AV, AM"
+            quote_key: "268122794_e9176ba6"
+          - ref: "PMID:40593635"
+            method: "statement in source (introduction)"
+            scope: "adult mouse — ATN encompass AD, AV and AM"
+            quote_key: "279797062_33751aaa"
+    anatomical_location:
+      - id: UBERON:0002681
+        label: "anteromedial nucleus of thalamus"
+        name_in_source: "anteromedial nucleus (AM)"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:40593635"
+            method: "brain-wide connectomics + molecular markers"
+            scope: "adult mouse AM — AM1, AM2, AM3 throughout; ADP, AMd, AMv, AMdc, AMV in topographic domains"
+            quote_key: "279797062_049553b3"
+          - ref: "PMID:38427564"
+            method: "scRNA-seq + spatial transcriptomics + multiplexed FISH"
+            scope: "adult mouse — discrete excitatory cluster corresponding to AM"
+            quote_key: "268122794_e9176ba6"
+          - ref: "https://doi.org/10.1101/2025.09.30.679413"
+            method: "MERFISH (ABC Atlas) registered to CCFv3"
+            scope: "adult mouse AM — composed of discrete transcriptomic subdomains"
+            quote_key: "282311854_6f08b319"
+    nt_type:
+      name_in_source: "glutamatergic"
+      cl_terms:
+        - id: CL:0000679
+          label: "glutamatergic neuron"
+          name_in_source: "glutamatergic"
+      sources:
+        - ref: "PMID:40593635"
+          method: "projection-defined cell typing + molecular markers"
+          scope: "adult mouse — all 13 projection-defined ATN types (incl. 8 AM types) are glutamatergic"
+          quote_key: "279797062_9833fcee"
+        - ref: "PMID:36476860"
+          method: "embryonic scRNA-seq lineage trajectories"
+          scope: "developing mouse — glutamatergic thalamic nuclei incl. AD/AV/AM differentiate first"
+          quote_key: "254404676_7a6fba23"
+    defining_markers:
+      - name_in_source: Rspo2
+        symbol: Rspo2
+        ncbi_gene_id: "NCBIGene:239405"
+        sources:
+          - ref: "PMID:40593635"
+            marker_type: NOT_STATED
+            method: "marker statement (assay not stated)"
+            scope: "adult mouse AM"
+            quote_key: "279797062_7b604467"
+      - name_in_source: Tnnt1
+        symbol: Tnnt1
+        ncbi_gene_id: "NCBIGene:21955"
+        sources:
+          - ref: "PMID:40593635"
+            marker_type: NOT_STATED
+            method: "marker statement (assay not stated)"
+            scope: "adult mouse AM"
+            quote_key: "279797062_7b604467"
+          - ref: "PMID:40593635"
+            marker_type: NOT_STATED
+            method: "marker labelling (assay not stated)"
+            scope: "adult mouse AM — Tnnt1 labels principal-AM AM3 and dorsal-cap AMdc populations"
+            quote_key: "279797062_289edc65"
+            notes: "Tnnt1 marks two AM subpopulations (AM3, AMdc), not all AM neurons."
+    morphology:
+      description: >
+        Somatodendritic plan as for the parent ATN type. Axonal projections:
+        of the principal anterior thalamic nuclei, only AM contains neurons
+        bifurcating to both anterior cingulate cortex and adjacent prefrontal
+        or retrosplenial cortex (modest numbers, rat). AM (with AV) has
+        reciprocal connections with anterior cingulate, secondary motor and
+        entorhinal cortex and contributes to prelimbic projections; AM is a
+        principal thalamic source of input to mouse ACC areas 24a/24b.
+        Projection-defined AM types target combinations of prefrontal,
+        cingulate, retrosplenial, visual, orbital, insular and entorhinal
+        cortex (see notes).
+      sources:
+        - ref: "PMID:36089888"
+          method: "dual retrograde tracing (collateral analysis)"
+          scope: "rat anterior thalamic nuclei"
+          quote_key: "252197625_57f7cb82"
+        - ref: "PMID:33069688"
+          method: "review (tract tracing literature)"
+          scope: "rodent anterior thalamic nuclei"
+          quote_key: "222415014_940c3e08"
+        - ref: "PMID:27539453"
+          method: "retrograde tracing from ACC/MCC"
+          scope: "adult mouse"
+          quote_key: "36563957_940b7323"
+        - ref: "PMID:40593635"
+          method: "brain-wide connectomics"
+          scope: "adult mouse AM projection types"
+          quote_key: "279797062_79c8b7ec"
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: "thalamic excitatory neuron"
+        name_in_source: "thalamic excitatory neuron"
+      mapping_type: BROAD
+      mapping_notes: >
+        No nucleus-specific CL term (searched anterior/anteromedial thalamic);
+        broad parent only. Mapping confidence MEDIUM. Potential CL contribution.
+    definition_references:
+      - "PMID:40593635"
+      - "PMID:38427564"
+      - "https://doi.org/10.1101/2025.09.30.679413"
+      - "PMID:36089888"
+      - "PMID:33069688"
+    is_terminal: false
+    notes: >
+      HIERARCHY: shared ATN properties (Slc17a6, glutamatergic identity,
+      relay-cell morphology, Papez-circuit placement) are recorded on the
+      parent.
+      Slc17a6 applies here by inheritance.
+
+      SUSPECTED HETEROGENEITY / SUBTYPES NOTED (not separate nodes): AM is
+      the most heterogeneous ATN nucleus. Hintiryan et al. (2025;
+      PMID:40593635) define at least eight projection-defined types: AM1
+      (throughout; cingulate + RSC; no marker), AM2 (ventrolateral;
+      prefrontal, prostriata, ventral visual), AM3 (throughout; Tnnt1+;
+      prefrontal, cingulate, RSC), ADP (dorsal posterior AM; Cacna2d1+;
+      prelimbic, cingulate, visual), AMd (dorsal middle AM; cingulate,
+      visual), AMv (ventral middle AM; prelimbic, cingulate), AMdc (rostral
+      dorsal cap; Tnnt1+; prelimbic, cingulate) and AMV (caudal ventral
+      border; Col5a1+; ventral orbital, agranular insular, entorhinal);
+      Calb1 marks at least one more broadly distributed AM type. Col5a1,
+      Cacna2d1 and Calb1 are subtype markers and are not asserted as
+      defining markers of the whole AM node. THALMANAC (Turner et al., 2025)
+      also resolves discrete transcriptomic subdomains within AM. May warrant
+      splitting if transcriptomic correspondence is established. Not split
+      into nodes (2026-11-26): the AM type and marker quotes
+      (279797062_79c8b7ec, _049553b3, _289edc65) are not in the text of
+      PMID:40593635, so their source is unverified; see
+      planning/content-notes/thalamus_atn_igl_subtypes_to_ingest.md.
+
+      CONNECTIVITY: inputs from the ipsilateral medial mammillary nucleus
+      (pars medialis; earliest mammillothalamic target, E20-21 in rat;
+      PMID:33309908, PMID:25538571); proximal dorsal subiculum almost
+      exclusively via the fornix (PMID:25616174, PMID:26855336,
+      PMID:32132227); heavy ACC input and MCC input (PMID:32964131,
+      PMID:41840687). Afferents to AM and AV largely segregated
+      (PMID:23504917). AM (with VAL) provides thalamic synaptic input to
+      callosal OPCs underlying motor cortex (PMID:31625910).
+
+      ELECTROPHYSIOLOGY: none reported for AM neurons.
+
+      SPECIES: cited evidence mixes mouse and rat; species left null.
+
+      SPECIES: mouse: the defining sources are mouse studies (PMID:40593635, PMID:38427564); some
+      cited evidence is rat. Each source's species is in its scope. Previously the clade Murinae,
+      inferred from the MeSH organisms of the cited primary papers (#216); narrowed to the species
+      of the defining description per the schema's species rule.
+  - id: CS20230722_CLUS_2668
+    name: 2668 TH Prkcd Grin2c Glut_8
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2668
+  - id: CS20230722_CLUS_2674
+    name: 2674 TH Prkcd Grin2c Glut_9
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2674
+  - id: CS20230722_CLUS_2676
+    name: 2676 TH Prkcd Grin2c Glut_9
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2676
+  - id: CS20230722_CLUS_2675
+    name: 2675 TH Prkcd Grin2c Glut_9
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2675
+  - id: CS20230722_CLUS_2677
+    name: 2677 TH Prkcd Grin2c Glut_10
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2677
+  - id: CS20230722_SUPT_0664
+    name: 0664 TH Prkcd Grin2c Glut_11
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0664
+  - id: CS20230722_SUPT_0662
+    name: 0662 TH Prkcd Grin2c Glut_9
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0662
+  - id: CS20230722_SUPT_0667
+    name: 0667 TH Prkcd Grin2c Glut_14
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0667
+  - id: CS20230722_SUPT_0652
+    name: 0652 CM-IAD-CL-PCN Sema5b Glut_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0652
+  - id: CS20230722_SUPT_0661
+    name: 0661 TH Prkcd Grin2c Glut_8
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0661
+edges:
+  - id: edge_anteromedial_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2668
+    lit_type: anteromedial_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_CLUS_2668
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2668 TH Prkcd Grin2c Glut_8; region_fraction_100um=0.695; strict region_fraction=0.351.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: anteromedial nucleus of thalamus [UBERON:0002681]
+        node_b_value: Thalamus [MBA:549] count_100um=131 [painted]; Anteromedial nucleus [MBA:127] count_100um=91 [painted]; Anteromedial nucleus, dorsal part [MBA:1096] count_100um=89 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.695; strict region_fraction: 0.351; region_evidence: SELF'
+      - property: marker_Rspo2
+        node_a_value: Rspo2 — defining marker
+        node_b_value: 'Rspo2: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 2.95; cohort_pct 0.519; atlas category: MERFISH'
+        alignment: CONSISTENT
+        notes: val=2.95; cohort percentile 0.519; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_Rspo2. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 3
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 3
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:127
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Rspo2
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: Tnnt1
+          val: 2.9468362146667
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.519
+      region_fraction: 0.351
+      region_fraction_100um: 0.695
+      region_evidence: SELF
+  - id: edge_anteromedial_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2674
+    lit_type: anteromedial_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_CLUS_2674
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2674 TH Prkcd Grin2c Glut_9; region_fraction_100um=0.756; strict region_fraction=0.464.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: anteromedial nucleus of thalamus [UBERON:0002681]
+        node_b_value: Thalamus [MBA:549] count_100um=673 [painted]; Anteromedial nucleus [MBA:127] count_100um=509 [painted]; Anteromedial nucleus, dorsal part [MBA:1096] count_100um=499 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.756; strict region_fraction: 0.464; region_evidence: SELF'
+      - property: marker_Rspo2
+        node_a_value: Rspo2 — defining marker
+        node_b_value: 'Rspo2: 0.04; cohort_pct 0.833'
+        alignment: DISCORDANT
+        notes: val=0.04; below MIN_DETECTABLE (0.1); cohort percentile 0.833; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 6.66; cohort_pct 0.889; atlas category: MERFISH'
+        alignment: CONSISTENT
+        notes: val=6.66; cohort percentile 0.889; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_Rspo2. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 3
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 3
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:127
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Rspo2
+          val: 0.0422586535498006
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.833
+        - gene: Tnnt1
+          val: 6.66194568048776
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.889
+      region_fraction: 0.464
+      region_fraction_100um: 0.756
+      region_evidence: SELF
+  - id: edge_anteromedial_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2676
+    lit_type: anteromedial_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_CLUS_2676
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2676 TH Prkcd Grin2c Glut_9; region_fraction_100um=0.870; strict region_fraction=0.725.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: anteromedial nucleus of thalamus [UBERON:0002681]
+        node_b_value: Thalamus [MBA:549] count_100um=431 [painted]; Anteromedial nucleus [MBA:127] count_100um=376 [painted]; Anteromedial nucleus, dorsal part [MBA:1096] count_100um=305 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.870; strict region_fraction: 0.725; region_evidence: SELF'
+      - property: marker_Rspo2
+        node_a_value: Rspo2 — defining marker
+        node_b_value: 'Rspo2: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 7.20; cohort_pct 0.907; atlas category: MERFISH'
+        alignment: CONSISTENT
+        notes: val=7.20; cohort percentile 0.907; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_Rspo2. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 3
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 3
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:127
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Rspo2
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: Tnnt1
+          val: 7.19710263695081
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.907
+      region_fraction: 0.725
+      region_fraction_100um: 0.87
+      region_evidence: SELF
+  - id: edge_anteromedial_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2675
+    lit_type: anteromedial_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_CLUS_2675
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2675 TH Prkcd Grin2c Glut_9; region_fraction_100um=0.916; strict region_fraction=0.688.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: anteromedial nucleus of thalamus [UBERON:0002681]
+        node_b_value: Thalamus [MBA:549] count_100um=346 [painted]; Anteromedial nucleus [MBA:127] count_100um=317 [painted]; Anteromedial nucleus, ventral part [MBA:1104] count_100um=262 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.916; strict region_fraction: 0.688; region_evidence: SELF'
+      - property: marker_Rspo2
+        node_a_value: Rspo2 — defining marker
+        node_b_value: 'Rspo2: 0.04; cohort_pct 0.870'
+        alignment: DISCORDANT
+        notes: val=0.04; below MIN_DETECTABLE (0.1); cohort percentile 0.870; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 4.87; cohort_pct 0.704; atlas category: MERFISH'
+        alignment: CONSISTENT
+        notes: val=4.87; cohort percentile 0.704; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_Rspo2. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 3
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 3
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:127
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Rspo2
+          val: 0.0430281160579344
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.87
+        - gene: Tnnt1
+          val: 4.87011948782064
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.704
+      region_fraction: 0.688
+      region_fraction_100um: 0.916
+      region_evidence: SELF
+  - id: edge_anteromedial_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2677
+    lit_type: anteromedial_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_CLUS_2677
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2677 TH Prkcd Grin2c Glut_10; region_fraction_100um=0.102; strict region_fraction=0.009.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: anteromedial nucleus of thalamus [UBERON:0002681]
+        node_b_value: Thalamus [MBA:549] count_100um=697 [painted]; Parataenial nucleus [MBA:15] count_100um=554 [painted]; Paraventricular nucleus of the thalamus [MBA:149] count_100um=221 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.102; strict region_fraction: 0.009; region_evidence: SELF'
+      - property: marker_Rspo2
+        node_a_value: Rspo2 — defining marker
+        node_b_value: 'Rspo2: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 8.31; cohort_pct 0.981; atlas category: MERFISH'
+        alignment: CONSISTENT
+        notes: val=8.31; cohort percentile 0.981; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_Rspo2. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 3
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 3
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:127
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Rspo2
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: Tnnt1
+          val: 8.30758787563375
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.981
+      region_fraction: 0.009
+      region_fraction_100um: 0.102
+      region_evidence: SELF
+  - id: edge_anteromedial_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0664
+    lit_type: anteromedial_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_SUPT_0664
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0664 TH Prkcd Grin2c Glut_11; region_fraction_100um=0.016; strict region_fraction=0.009.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: anteromedial nucleus of thalamus [UBERON:0002681]
+        node_b_value: Thalamus [MBA:549] count_100um=553 [painted]; Ventral posteromedial nucleus of the thalamus, parvicellular part [MBA:741] count_100um=241 [painted]; Submedial nucleus of the thalamus [MBA:366] count_100um=150 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.016; strict region_fraction: 0.009; region_evidence: SELF'
+      - property: marker_Rspo2
+        node_a_value: Rspo2 — defining marker
+        node_b_value: 'Rspo2: 0.16; cohort_pct 0.929; child-coverage 0.500'
+        alignment: CONSISTENT
+        notes: 'val=0.16; cohort percentile 0.929; child-cluster coverage 0.500; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.964)'
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 3.16; cohort_pct 0.643; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.16; cohort percentile 0.643; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 3
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:127
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Rspo2
+          val: 0.1604007705616654
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.707
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.929
+          coverage: 0.5
+        - gene: Tnnt1
+          val: 3.1577099702120046
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.643
+          coverage: 1.0
+      region_fraction: 0.009
+      region_fraction_100um: 0.016
+      region_evidence: SELF
+  - id: edge_anteromedial_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0662
+    lit_type: anteromedial_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_SUPT_0662
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0662 TH Prkcd Grin2c Glut_9; region_fraction_100um=0.852; strict region_fraction=0.630.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: anteromedial nucleus of thalamus [UBERON:0002681]
+        node_b_value: Thalamus [MBA:549] count_100um=1348 [painted]; Anteromedial nucleus [MBA:127] count_100um=1149 [painted]; Anteromedial nucleus, dorsal part [MBA:1096] count_100um=940 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.852; strict region_fraction: 0.630; region_evidence: SELF'
+      - property: marker_Rspo2
+        node_a_value: Rspo2 — defining marker
+        node_b_value: 'Rspo2: 0.03; cohort_pct 0.714'
+        alignment: DISCORDANT
+        notes: val=0.03; below MIN_DETECTABLE (0.1); cohort percentile 0.714; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 6.24; cohort_pct 0.893; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.24; cohort percentile 0.893; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_Rspo2. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 3
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:127
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Rspo2
+          val: 0.028428923202578334
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.714
+        - gene: Tnnt1
+          val: 6.243055935086403
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.893
+          coverage: 1.0
+      region_fraction: 0.63
+      region_fraction_100um: 0.852
+      region_evidence: SELF
+  - id: edge_anteromedial_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0667
+    lit_type: anteromedial_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_SUPT_0667
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0667 TH Prkcd Grin2c Glut_14; region_fraction_100um=0.111; strict region_fraction=0.060.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: anteromedial nucleus of thalamus [UBERON:0002681]
+        node_b_value: Thalamus [MBA:549] count_100um=431 [painted]; Submedial nucleus of the thalamus [MBA:366] count_100um=263 [painted]; Rhomboid nucleus [MBA:189] count_100um=224 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.111; strict region_fraction: 0.060; region_evidence: SELF'
+      - property: marker_Rspo2
+        node_a_value: Rspo2 — defining marker
+        node_b_value: 'Rspo2: 0.01; cohort_pct 0.464'
+        alignment: DISCORDANT
+        notes: val=0.01; below MIN_DETECTABLE (0.1); cohort percentile 0.464; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 7.98; cohort_pct 0.964; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.98; cohort percentile 0.964; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_Rspo2. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 3
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:127
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Rspo2
+          val: 0.0119168124412524
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.464
+        - gene: Tnnt1
+          val: 7.98126753620399
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.964
+          coverage: 1.0
+      region_fraction: 0.06
+      region_fraction_100um: 0.111
+      region_evidence: SELF
+  - id: edge_anteromedial_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0652
+    lit_type: anteromedial_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_SUPT_0652
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0652 CM-IAD-CL-PCN Sema5b Glut_4; region_fraction_100um=0.143; strict region_fraction=0.044.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: anteromedial nucleus of thalamus [UBERON:0002681]
+        node_b_value: Thalamus [MBA:549] count_100um=858 [painted]; Mediodorsal nucleus of thalamus [MBA:362] count_100um=519 [painted]; Interanterodorsal nucleus of the thalamus [MBA:1113] count_100um=507 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.143; strict region_fraction: 0.044; region_evidence: SELF'
+      - property: marker_Rspo2
+        node_a_value: Rspo2 — defining marker
+        node_b_value: 'Rspo2: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 1.47; cohort_pct 0.464; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=1.47; cohort percentile 0.464; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_Rspo2. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 2
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:127
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Rspo2
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: Tnnt1
+          val: 1.4683018007329134
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.464
+          coverage: 1.0
+      region_fraction: 0.044
+      region_fraction_100um: 0.143
+      region_evidence: SELF
+  - id: edge_anteromedial_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0661
+    lit_type: anteromedial_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_SUPT_0661
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0661 TH Prkcd Grin2c Glut_8; region_fraction_100um=0.125; strict region_fraction=0.061.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: anteromedial nucleus of thalamus [UBERON:0002681]
+        node_b_value: Thalamus [MBA:549] count_100um=758 [painted]; Lateral posterior nucleus of the thalamus [MBA:218] count_100um=299 [painted]; Posterior limiting nucleus of the thalamus [MBA:1029] count_100um=186 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.125; strict region_fraction: 0.061; region_evidence: SELF'
+      - property: marker_Rspo2
+        node_a_value: Rspo2 — defining marker
+        node_b_value: 'Rspo2: 0.03; cohort_pct 0.679'
+        alignment: DISCORDANT
+        notes: val=0.03; below MIN_DETECTABLE (0.1); cohort percentile 0.679; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 4.14; cohort_pct 0.821; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=4.14; cohort percentile 0.821; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_Rspo2. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 2
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:127
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Rspo2
+          val: 0.025664124093959653
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.679
+        - gene: Tnnt1
+          val: 4.142007935852919
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.821
+          coverage: 1.0
+      region_fraction: 0.061
+      region_fraction_100um: 0.125
+      region_evidence: SELF

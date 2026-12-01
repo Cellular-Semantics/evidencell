@@ -1,11 +1,11 @@
 """Unit tests for src/evidencell/references.py"""
 
-import json
 import pytest
 
 from evidencell.references import (
     _normalise_authors,
     compute_quote_key,
+    load_store,
     write_quote_to_refs,
 )
 
@@ -66,15 +66,14 @@ def test_compute_quote_key_known_value():
 
 @pytest.fixture
 def tmp_refs(tmp_path):
-    """Return a path to a temporary references.json (does not exist yet)."""
-    return tmp_path / "references.json"
+    """Return a region store directory with no store in it yet."""
+    return tmp_path
 
 
 @pytest.fixture
-def existing_refs(tmp_path):
-    """Return a path to a references.json with one existing paper + quote."""
+def existing_refs(tmp_path, write_store):
+    """Return the region dir of a store with one existing paper + quote."""
     refs = {
-        "_meta": {"region": "test", "last_updated": "", "last_updated_by": ""},
         "42": {
             "corpus_id": "42",
             "author_keys": ["Smith et al., 2020"],
@@ -96,22 +95,23 @@ def existing_refs(tmp_path):
             },
         },
     }
-    p = tmp_path / "references.json"
-    p.write_text(json.dumps(refs, indent=2))
-    return p
+    write_store(tmp_path, refs)
+    return tmp_path
 
 
 def test_write_quote_creates_file(tmp_refs):
     key = write_quote_to_refs(
-        refs_path=tmp_refs,
+        region_dir=tmp_refs,
         corpus_id="100",
         quote_text="A new quote from the paper.",
         section="Results",
         source_method="asta_snippet",
         added_by="test_run",
     )
-    assert tmp_refs.exists()
-    data = json.loads(tmp_refs.read_text())
+    # A region with no store is created in the split layout: papers/ + quotes/.
+    assert (tmp_refs / "papers" / "100.json").exists()
+    assert not (tmp_refs / "references.json").exists(), "must not mint a monolith"
+    data = load_store(tmp_refs)
     assert "100" in data
     assert key in data["100"]["quotes"]
     assert data["100"]["quotes"][key]["text"] == "A new quote from the paper."
@@ -119,7 +119,7 @@ def test_write_quote_creates_file(tmp_refs):
 
 def test_write_quote_returns_correct_key(tmp_refs):
     key = write_quote_to_refs(
-        refs_path=tmp_refs,
+        region_dir=tmp_refs,
         corpus_id="200",
         quote_text="Quote for key check.",
         section="Methods",
@@ -131,7 +131,7 @@ def test_write_quote_returns_correct_key(tmp_refs):
 
 def test_write_quote_idempotent(tmp_refs):
     kwargs = dict(
-        refs_path=tmp_refs,
+        region_dir=tmp_refs,
         corpus_id="300",
         quote_text="Same quote written twice.",
         section="Discussion",
@@ -141,20 +141,20 @@ def test_write_quote_idempotent(tmp_refs):
     key1 = write_quote_to_refs(**kwargs)
     key2 = write_quote_to_refs(**kwargs)
     assert key1 == key2
-    data = json.loads(tmp_refs.read_text())
+    data = load_store(tmp_refs)
     assert len(data["300"]["quotes"]) == 1
 
 
 def test_write_quote_preserves_existing_paper(existing_refs):
     write_quote_to_refs(
-        refs_path=existing_refs,
+        region_dir=existing_refs,
         corpus_id="42",
         quote_text="New quote for existing paper.",
         section="Introduction",
         source_method="asta_snippet",
         added_by="test_run",
     )
-    data = json.loads(existing_refs.read_text())
+    data = load_store(existing_refs)
     # Existing quote still present
     assert "42_abc12345" in data["42"]["quotes"]
     # New quote also added
@@ -164,14 +164,14 @@ def test_write_quote_preserves_existing_paper(existing_refs):
 
 def test_write_quote_preserves_existing_entries(existing_refs):
     write_quote_to_refs(
-        refs_path=existing_refs,
+        region_dir=existing_refs,
         corpus_id="99",
         quote_text="New paper entry.",
         section="Results",
         source_method="asta_snippet",
         added_by="test_run",
     )
-    data = json.loads(existing_refs.read_text())
+    data = load_store(existing_refs)
     # Original paper still present
     assert "42" in data
     assert data["42"]["title"] == "Existing paper"
@@ -185,7 +185,7 @@ def test_write_quote_uses_paper_meta(tmp_refs):
         "externalIds": {"PubMed": "99887766", "DOI": "10.9999/great"},
     }
     write_quote_to_refs(
-        refs_path=tmp_refs,
+        region_dir=tmp_refs,
         corpus_id="500",
         quote_text="Quote with metadata.",
         section="Results",
@@ -193,7 +193,7 @@ def test_write_quote_uses_paper_meta(tmp_refs):
         added_by="test_run",
         paper_meta=meta,
     )
-    data = json.loads(tmp_refs.read_text())
+    data = load_store(tmp_refs)
     entry = data["500"]
     assert entry["title"] == "A Great Paper"
     assert entry["year"] == 2023
@@ -204,29 +204,36 @@ def test_write_quote_uses_paper_meta(tmp_refs):
 
 def test_write_quote_status_pending(tmp_refs):
     key = write_quote_to_refs(
-        refs_path=tmp_refs,
+        region_dir=tmp_refs,
         corpus_id="600",
         quote_text="Status check quote.",
         section="Results",
         source_method="asta_snippet",
         added_by="test_run",
     )
-    data = json.loads(tmp_refs.read_text())
+    data = load_store(tmp_refs)
     assert data["600"]["quotes"][key]["status"] == "pending"
 
 
-def test_write_quote_meta_updated(tmp_refs):
+def test_write_quote_touches_only_paper_and_quote_files(tmp_refs):
+    """No region-wide bookkeeping file: two branches adding quotes for
+    different papers in one region must not conflict (#192)."""
     write_quote_to_refs(
-        refs_path=tmp_refs,
+        region_dir=tmp_refs,
         corpus_id="700",
-        quote_text="Meta update check.",
+        quote_text="Only per-paper files change.",
         section="Results",
         source_method="asta_snippet",
         added_by="my_extraction_run",
     )
-    data = json.loads(tmp_refs.read_text())
-    assert data["_meta"]["last_updated_by"] == "my_extraction_run"
-    assert data["_meta"]["last_updated"] != ""
+    written = sorted(str(p.relative_to(tmp_refs)) for p in tmp_refs.rglob("*") if p.is_file())
+    assert written == ["papers/700.json", "quotes/700.json"]
+
+
+def test_load_store_ignores_stray_meta_file(existing_refs):
+    """A leftover _meta.json from before #192 is neither loaded nor a paper."""
+    (existing_refs / "_meta.json").write_text('{"region": "test"}')
+    assert set(load_store(existing_refs)) == {"42"}
 
 
 # ── _normalise_authors ────────────────────────────────────────────────────────

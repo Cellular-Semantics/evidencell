@@ -1,11 +1,14 @@
 """Unit tests for evidencell.validate structural checks and edit simulation."""
 
-import json
+
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
+import yaml as _yaml
 
+from evidencell import kb_index as _kb_index
+from evidencell import paths as _paths
 from evidencell.validate import (
     PLACEHOLDER_SNIPPETS,
     _collect_quote_keys,
@@ -13,6 +16,7 @@ from evidencell.validate import (
     check_md_ids,
     check_quote_keys,
     check_ref_pmids,
+    check_subtype_parents,
     linkml_validate,
     oak_dbs_available,
     parse_md_annotations,
@@ -363,7 +367,7 @@ def test_linkml_validate_skips_paths_with_no_schema_class(tmp_path: Path):
 
 
 @pytest.fixture()
-def refs_file(tmp_path: Path) -> Path:
+def refs_file(tmp_path: Path, write_store) -> Path:
     refs = {
         "201041756": {
             "corpus_id": "201041756",
@@ -393,9 +397,8 @@ def refs_file(tmp_path: Path) -> Path:
             "quotes": {},
         },
     }
-    p = tmp_path / "references.json"
-    p.write_text(json.dumps(refs))
-    return p
+    write_store(tmp_path, refs)
+    return tmp_path
 
 
 # ── _collect_quote_keys ───────────────────────────────────────────────────────
@@ -874,3 +877,129 @@ def test_validate_terms_returns_false_on_failure(tmp_path: Path):
         ok, output = validate_terms("nodes: [{id: x, cl_term: CL:9999999999}]", schema)
     assert ok is False
     assert "CL:9999999999" in output
+
+
+@pytest.mark.parametrize(
+    "kb_rel,expected_class",
+    [
+        ("kb/graphs/BG/x.yaml", "CellTypeMappingGraph"),
+        ("kb/annotation_transfer_runs/at_run_x/manifest.yaml", "AnnotationTransferRun"),
+        ("kb/correlation_runs/run_x/manifest.yaml", "CorrelationRun"),
+        ("kb/datasets/x.yaml", "BulkDataset"),
+        (None, "CellTypeMappingGraph"),
+    ],
+    ids=["graph", "at_manifest", "correlation_manifest", "dataset", "no_path"],
+)
+def test_validate_terms_passes_target_class_by_path(
+    tmp_path: Path, kb_rel: str | None, expected_class: str
+):
+    """Regression (#209): the term validator must get the same target class
+    as linkml_validate. Without one it defaults to the tree root
+    (CellTypeMappingGraph) and crashes on run manifests.
+    """
+    schema = tmp_path / "schema" / "celltype_mapping.yaml"
+    schema.parent.mkdir(parents=True)
+    schema.write_text("id: fake")
+    _write_oak_config(tmp_path, {"CL": "sqlite:obo:cl"})
+    fake_semsql = tmp_path / "semsql_home"
+    fake_semsql.mkdir()
+    (fake_semsql / "cl.db").write_bytes(b"")
+    mock_result = MagicMock(returncode=0, stdout="ok", stderr="")
+    file_path = tmp_path / kb_rel if kb_rel else None
+    with patch(
+        "evidencell.validate._semsql_db_path",
+        side_effect=lambda name: fake_semsql / f"{name}.db",
+    ), patch("evidencell.validate.subprocess.run", return_value=mock_result) as run:
+        ok, _ = validate_terms("id: x", schema, file_path=file_path)
+    assert ok is True
+    cmd = run.call_args.args[0]
+    assert "validate-data" in cmd
+    assert cmd[cmd.index("--target-class") + 1] == expected_class
+
+
+def test_validate_terms_skips_path_with_no_schema_class(tmp_path: Path):
+    """A KB path with no schema class (e.g. an AT run's f1_matrix sidecar)
+    is skipped, as in linkml_validate — no subprocess call."""
+    schema = tmp_path / "schema" / "celltype_mapping.yaml"
+    schema.parent.mkdir(parents=True)
+    schema.write_text("id: fake")
+    file_path = tmp_path / "kb" / "annotation_transfer_runs" / "r" / "at_results.yaml"
+    with patch("evidencell.validate.subprocess.run") as run:
+        ok, msg = validate_terms("id: x", schema, file_path=file_path)
+    assert ok is True
+    assert "term check skipped" in msg
+    run.assert_not_called()
+
+
+# ── check_subtype_parents (#183) ──────────────────────────────────────────────
+
+_LIT_PARENT = {"id": "parent_type", "definition_basis": "CLASSICAL_MULTIMODAL"}
+
+
+def _subtype_doc(parent: str, extra_nodes: list | None = None) -> dict:
+    child = {
+        "id": "child_type",
+        "definition_basis": "CLASSICAL_ANATOMICAL",
+        "subtype_of": [{"parent": parent, "kind": "DEFINITIONAL", "confidence": "LOW"}],
+    }
+    return {"nodes": [child, *(extra_nodes or [])], "edges": []}
+
+
+@pytest.fixture
+def subtype_kb(tmp_path, monkeypatch):
+    """An isolated kb/graphs tree holding one canonical parent in another file."""
+    (tmp_path / "schema").mkdir()
+    monkeypatch.setattr(_paths, "repo_root", lambda: tmp_path)
+    _kb_index.clear_cache()
+    kb = tmp_path / "kb" / "graphs" / "thalamus"
+    kb.mkdir(parents=True)
+    (kb / "parent_type.yaml").write_text(
+        _yaml.safe_dump({"nodes": [_LIT_PARENT], "edges": []}), encoding="utf-8"
+    )
+    yield kb
+    _kb_index.clear_cache()
+
+
+def test_subtype_parent_in_another_file_resolves(subtype_kb):
+    assert check_subtype_parents(_subtype_doc("parent_type"), subtype_kb / "child_type.yaml") == []
+
+
+def test_subtype_parent_in_same_document_resolves(subtype_kb):
+    doc = _subtype_doc("local_parent", [{"id": "local_parent", "definition_basis": "CLASSICAL_ANATOMICAL"}])
+    assert check_subtype_parents(doc, subtype_kb / "child_type.yaml") == []
+
+
+def test_subtype_parent_missing_is_rejected(subtype_kb):
+    errors = check_subtype_parents(_subtype_doc("no_such_type"), subtype_kb / "child_type.yaml")
+    assert len(errors) == 1 and "no_such_type" in errors[0]
+
+
+def test_subtype_parent_stub_does_not_count(subtype_kb):
+    """A lit stub of the parent in the child's file is not the parent's record."""
+    stub = {"id": "elsewhere", "definition_basis": "CLASSICAL_ANATOMICAL", "reference_stub": True}
+    errors = check_subtype_parents(_subtype_doc("elsewhere", [stub]), subtype_kb / "child_type.yaml")
+    assert len(errors) == 1 and "not a canonical node" in errors[0]
+
+
+def test_subtype_parent_atlas_node_is_rejected(subtype_kb):
+    atlas = {"id": "CS_1", "definition_basis": "ATLAS_TRANSCRIPTOMIC"}
+    errors = check_subtype_parents(_subtype_doc("CS_1", [atlas]), subtype_kb / "child_type.yaml")
+    assert len(errors) == 1 and "atlas node" in errors[0]
+
+
+def test_subtype_parent_self_is_rejected(subtype_kb):
+    errors = check_subtype_parents(_subtype_doc("child_type"), subtype_kb / "child_type.yaml")
+    assert len(errors) == 1 and "itself" in errors[0]
+
+
+def test_subtype_parent_only_in_file_being_replaced_is_rejected(subtype_kb):
+    """The on-disk copy of the file being written does not vouch for a parent the new doc drops."""
+    errors = check_subtype_parents(_subtype_doc("parent_type"), subtype_kb / "parent_type.yaml")
+    assert len(errors) == 1
+
+
+def test_no_subtype_of_skips_index(monkeypatch):
+    def boom():
+        raise AssertionError("index should not be built")
+    monkeypatch.setattr(_kb_index, "get_index", boom)
+    assert check_subtype_parents({"nodes": [_LIT_PARENT]}) == []

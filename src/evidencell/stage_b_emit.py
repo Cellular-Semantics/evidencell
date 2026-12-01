@@ -23,28 +23,31 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from typing import Mapping
 
 import yaml
 from ruamel.yaml import YAML
 
-from evidencell.at_metrics import compute_edge_metrics
-from evidencell.marker_aliases import resolve_to_canonical_gene_symbol
-from evidencell.paths import repo_root
-from evidencell.taxonomy_db import (
-    MIN_DETECTABLE,
-    _load_at_artifact,
+from evidencell.at_metrics import (
+    QUERY_NORM_CAVEAT,
+    apply_query_norm_caveat,
+    compute_edge_metrics,
+    load_run_manifest,
+    resolve_run_for_source,
+    validate_query_normalization,
 )
+from evidencell.expression_cache import ExpressionUnavailable
+from evidencell.kb_io import roundtrip_yaml
+from evidencell.gene_identity import Pin, marker_gene_ids, marker_name
+from evidencell.paths import repo_root
+from evidencell.taxonomy_db import MIN_DETECTABLE
 
 
 def _yaml_rt() -> YAML:
     """Round-trip YAML config matching rationale_writeback — preserves
     quotes so quote_keys like `1015389_e9028538` don't get YAML-coerced
     to float on load + dump."""
-    y = YAML(typ="rt")
-    y.preserve_quotes = True
-    y.width = 4096
-    y.indent(mapping=2, sequence=4, offset=2)
-    return y
+    return roundtrip_yaml()
 
 
 # Region-fraction tiers for LOCATION alignment, from
@@ -65,18 +68,6 @@ _RANK_TO_LEVEL_NAME: dict[int, str] = {
     2: "subclass",
     3: "class",
 }
-
-def _resolve_symbol(sym: str) -> str:
-    """Map a marker symbol to its canonical gene symbol via the shared
-    alias table (:data:`marker_aliases.PROTEIN_TO_GENE_ALIASES`).
-    Returns the symbol verbatim if no alias is registered.
-
-    Used by ``_property_comparisons`` to translate classical-node
-    symbols (mGluR1, PV, GFAP, …) to the gene symbols actually used
-    on the atlas side (Grm1, Pvalb, Gfap, …).
-    """
-    return resolve_to_canonical_gene_symbol(sym)
-
 
 # ─── public entry ────────────────────────────────────────────────────────────
 
@@ -123,20 +114,27 @@ def emit_stage_b(
     for c in candidates:
         c["_classical_cache"] = classical
 
-    at_artifact = _load_at_artifact(classical_node_id, taxonomy_id)
-    at_run_ref = at_artifact.get("source_run_id") if at_artifact else None
-    at_source_label = at_artifact.get("source_cluster_label") if at_artifact else None
+    # AT evidence is driven by the classical node's declared source-set
+    # correspondences (issue #126): (dataset_accession, source_label) pairs
+    # authored by lit-ingest after reading the dataset's describing paper.
+    # The AT run supplying the numbers is resolved operationally at map time
+    # (never stored on the node). Full cutover — nodes without at_source_sets
+    # emit no ANNOTATION_TRANSFER evidence.
+    at_source_sets = classical.get("at_source_sets") or []
 
     edges: list[dict] = []
     for cand in candidates:
-        atlas = _load_atlas_node(taxonomy_id, cand["node_id"], rank)
+        atlas = _load_atlas_node(
+            taxonomy_id, cand["node_id"], rank,
+            symbols=_classical_expression_symbols(classical),
+            gene_ids=marker_gene_ids(classical),
+        )
         edges.append(_build_edge(
             classical_node_id=classical_node_id,
             candidate=cand,
             atlas=atlas,
             taxonomy_id=taxonomy_id,
-            at_run_ref=at_run_ref,
-            at_source_label=at_source_label,
+            at_source_sets=at_source_sets,
         ))
 
     if write:
@@ -154,8 +152,7 @@ def _build_edge(
     candidate: dict,
     atlas: dict | None,
     taxonomy_id: str,
-    at_run_ref: str | None,
-    at_source_label: str | None,
+    at_source_sets: list[dict],
 ) -> dict:
     """Construct one MappingEdge dict from a Stage A candidate."""
     taxonomy_type = candidate["node_id"]
@@ -174,9 +171,8 @@ def _build_edge(
         atlas=atlas,
         candidate=candidate,
         ds=ds,
-        at_signal=at_signal,
-        at_run_ref=at_run_ref,
-        at_source_label=at_source_label,
+        at_source_sets=at_source_sets,
+        taxonomy_id=taxonomy_id,
         taxonomy_type=taxonomy_type,
     )
 
@@ -274,52 +270,70 @@ def _property_comparisons(
 
     # ── markers / neuropeptides / negative markers ──────────────────────────
     expr_detail = {e["gene"]: e for e in (ds.get("expression_detail") or [])}
-    atlas_expr = _atlas_precomputed_expr(atlas)
+    atlas_expr = (atlas or {}).get("expression") or {}
+    not_measured = (atlas or {}).get("not_measured") or {}
+    expr_source = (atlas or {}).get("expression_source")
+    # Classical marker name → the atlas symbol it resolved to (#216), for
+    # matching the atlas metadata marker lists. Expression is keyed by the
+    # classical name itself.
+    gene_symbols = (atlas or {}).get("gene_symbols") or {}
     atlas_marker_meta = _atlas_marker_categories(atlas)
+    # Stage A metadata-vs-expression discrepancies, keyed by gene; copied
+    # into the matching comparison's notes (#189). They don't change alignment.
+    discrepancies = {
+        d["gene"]: d for d in (candidate.get("marker_discrepancies") or [])
+    }
+
+    def _gene_ctx(sym: str, canon: str) -> dict:
+        return {
+            "atlas_val": atlas_expr.get(sym),
+            "atlas_meta_category": atlas_marker_meta.get(canon) or atlas_marker_meta.get(sym),
+            "not_measured_reason": not_measured.get(sym),
+            "expression_source": expr_source,
+            "stage_a_expression_source": candidate.get("expression_source"),
+            "discrepancy": discrepancies.get(sym) or discrepancies.get(canon),
+        }
 
     for m in (classical.get("defining_markers") or []):
-        sym = m.get("symbol") if isinstance(m, dict) else m
+        sym = marker_name(m)
         if not sym:
             continue
-        canon = _resolve_symbol(sym)
+        canon = str(gene_symbols.get(sym) or sym)
         out.append(_marker_comparison(
             property_name=f"marker_{sym}",
             symbol=sym,
             is_negative=False,
             classical_label="defining marker",
             expr_entry=expr_detail.get(sym) or expr_detail.get(canon),
-            atlas_val=atlas_expr.get(canon),
-            atlas_meta_category=atlas_marker_meta.get(canon),
+            **_gene_ctx(sym, canon),
         ))
 
     for m in (classical.get("negative_markers") or []):
-        sym = m.get("symbol") if isinstance(m, dict) else m
+        sym = marker_name(m)
         if not sym:
             continue
-        canon = _resolve_symbol(sym)
+        canon = str(gene_symbols.get(sym) or sym)
         out.append(_marker_comparison(
             property_name=f"negative_marker_{sym}",
             symbol=sym,
             is_negative=True,
             classical_label="ABSENT (classical negative marker)",
             expr_entry=expr_detail.get(f"-{sym}") or expr_detail.get(f"-{canon}") or expr_detail.get(canon),
-            atlas_val=atlas_expr.get(canon),
-            atlas_meta_category=atlas_marker_meta.get(canon),
+            **_gene_ctx(sym, canon),
         ))
 
     for m in (classical.get("neuropeptides") or []):
-        sym = m.get("symbol") if isinstance(m, dict) else m
+        sym = marker_name(m)
         if not sym:
             continue
-        canon = _resolve_symbol(sym)
+        canon = str(gene_symbols.get(sym) or sym)
         out.append(_marker_comparison(
             property_name=f"neuropeptide_{sym}",
             symbol=sym,
             is_negative=False,
             classical_label="neuropeptide (classical)",
             expr_entry=expr_detail.get(sym) or expr_detail.get(canon),
-            atlas_val=atlas_expr.get(canon),
-            atlas_meta_category=atlas_marker_meta.get(canon),
+            **_gene_ctx(sym, canon),
         ))
 
     return out
@@ -403,16 +417,17 @@ def _atlas_location_summary(atlas: dict | None, ds: dict) -> str:
     return "; ".join(out)
 
 
-def _atlas_precomputed_expr(atlas: dict | None) -> dict[str, float]:
-    if not atlas:
-        return {}
-    pe = atlas.get("precomputed_expression") or {}
-    out: dict[str, float] = {}
-    for g in pe.get("genes") or []:
-        sym = g.get("symbol")
-        v = g.get("mean_expression")
-        if sym and v is not None:
-            out[sym] = float(v)
+def _classical_expression_symbols(classical: dict) -> list[str]:
+    """Marker names of a classical node's defining markers, negative
+    markers and neuropeptides — the genes Stage B compares. They resolve to
+    atlas genes in ``TaxonomyDB.expression`` (pinned by each marker's
+    ``ncbi_gene_id``; see :func:`gene_identity.marker_gene_ids`)."""
+    out: list[str] = []
+    for field in ("defining_markers", "negative_markers", "neuropeptides"):
+        for m in classical.get(field) or []:
+            sym = marker_name(m)
+            if sym and sym not in out:
+                out.append(sym)
     return out
 
 
@@ -422,7 +437,7 @@ def _atlas_marker_categories(atlas: dict | None) -> dict[str, str]:
         return {}
     out: dict[str, str] = {}
     for m in atlas.get("markers") or []:
-        sym = m.get("symbol")
+        sym = marker_name(m)
         cat = m.get("category")
         if sym and cat and sym not in out:
             out[sym] = cat
@@ -438,11 +453,20 @@ def _marker_comparison(
     expr_entry: dict | None,
     atlas_val: float | None,
     atlas_meta_category: str | None,
+    not_measured_reason: str | None = None,
+    expression_source: str | None = None,
+    stage_a_expression_source: str | None = None,
+    discrepancy: dict | None = None,
 ) -> dict:
-    """Build one property_comparison for a marker / neuropeptide."""
+    """Build one property_comparison for a marker / neuropeptide.
+
+    A measured value's stats file is stamped into ``notes``
+    (:data:`ATLAS_EXPRESSION_NOTE`) so reports cite where the edge's numbers
+    came from, not whatever the DB cache holds at render time.
+    """
     # Atlas-side value: prefer expr_entry (cohort-relative) if Stage A
-    # scored this gene; else fall back to precomputed_expression mean;
-    # else NOT_ASSESSED.
+    # scored this gene; else the accessor's mean expression; else
+    # NOT_ASSESSED, which only happens for a gene that can't be measured.
     val = None
     cohort_pct = None
     coverage = None
@@ -454,17 +478,30 @@ def _marker_comparison(
                 cohort_pct = pct.get("pct")
                 break
         coverage = expr_entry.get("coverage")
+    # Which stats file the value came from: the discovery JSON's for a
+    # Stage A value (absent in discovery JSONs that predate it), else the
+    # accessor's.
+    value_source = expression_source
+    if val is not None:
+        value_source = stage_a_expression_source or expression_source
     if val is None:
         val = atlas_val
 
     classical_text = f"{symbol} — {classical_label}"
     if val is None:
+        if not_measured_reason:
+            why = f"Gene not measured in {expression_source or 'the atlas stats file'} ({not_measured_reason})."
+        else:
+            why = (
+                f"No expression value for this atlas node in "
+                f"{expression_source or 'the atlas stats file'}."
+            )
         return {
             "property": property_name,
             "node_a_value": classical_text,
-            "node_b_value": "no atlas expression data",
+            "node_b_value": "not measured",
             "alignment": "NOT_ASSESSED",
-            "notes": "Gene absent from Stage A expression_detail and from precomputed_expression.",
+            "notes": _with_discrepancy(why, discrepancy),
         }
 
     node_b_parts = [f"{symbol}: {val:.2f}"]
@@ -478,6 +515,9 @@ def _marker_comparison(
 
     alignment = _marker_alignment(val, cohort_pct, is_negative)
     notes = _marker_notes(symbol, val, cohort_pct, coverage, alignment, is_negative)
+    if value_source:
+        notes = f"{notes}; {ATLAS_EXPRESSION_NOTE}{value_source}"
+    notes = _with_discrepancy(notes, discrepancy)
 
     return {
         "property": property_name,
@@ -486,6 +526,36 @@ def _marker_comparison(
         "alignment": alignment,
         "notes": notes,
     }
+
+
+# Prefix of the stats-file stamp in a marker comparison's notes; render.py
+# reads it back for the report's Methods section.
+ATLAS_EXPRESSION_NOTE = "atlas expression from "
+
+_DISCREPANCY_TEXT = {
+    "LISTED_NOT_EXPRESSED": (
+        "atlas metadata lists this gene as a marker but measured expression is "
+        "low/absent — check for a metadata error, gene-version difference or "
+        "scope mismatch"
+    ),
+    "EXPRESSED_NOT_LISTED": (
+        "highly expressed among siblings but not in the atlas metadata marker lists"
+    ),
+    "LISTED_NO_EXPRESSION_DATA": (
+        "atlas metadata lists this gene as a marker but it has no expression data"
+    ),
+}
+
+
+def _with_discrepancy(notes: str, discrepancy: dict | None) -> str:
+    """Append a Stage A metadata/expression discrepancy to a PC's notes."""
+    if not discrepancy:
+        return notes
+    kind = discrepancy.get("kind", "")
+    text = _DISCREPANCY_TEXT.get(kind, kind)
+    pct = discrepancy.get("sibling_pct")
+    suffix = f" (sibling percentile {pct:.3f})" if pct is not None else ""
+    return f"{notes}; METADATA DISCREPANCY {kind}: {text}{suffix}"
 
 
 def _marker_alignment(
@@ -534,18 +604,21 @@ def _evidence_list(
     atlas: dict | None,
     candidate: dict,
     ds: dict,
-    at_signal: dict,
-    at_run_ref: str | None,
-    at_source_label: str | None,
+    at_source_sets: list[dict],
+    taxonomy_id: str,
     taxonomy_type: str,
 ) -> list[dict]:
     out: list[dict] = [
         _atlas_metadata_evidence(atlas=atlas, candidate=candidate, ds=ds),
     ]
-    if at_signal and at_run_ref and at_source_label:
+    # One ANNOTATION_TRANSFER item per declared source set — emitted whether
+    # or not the source transfers to this candidate. A source that does NOT
+    # land here yields a NO_EVIDENCE item (negative signal, issue #126 pt 4),
+    # never a silent drop.
+    for src in at_source_sets:
         at_item = _at_evidence(
-            run_ref=at_run_ref,
-            source_label=at_source_label,
+            source_set=src,
+            taxonomy_id=taxonomy_id,
             edge_target=taxonomy_type,
         )
         if at_item is not None:
@@ -588,13 +661,95 @@ def _atlas_metadata_evidence(
 
 
 def _at_evidence(
-    *, run_ref: str, source_label: str, edge_target: str,
+    *, source_set: dict, taxonomy_id: str, edge_target: str,
 ) -> dict | None:
-    """ANNOTATION_TRANSFER evidence item via at_metrics.compute_edge_metrics.
+    """ANNOTATION_TRANSFER evidence item for one declared ``at_source_sets``
+    entry against ``edge_target``.
 
-    Returns None if the AT run + source_label + edge_target combination
-    has no metrics (e.g. the source's lineage doesn't reach this target).
+    The AT run is resolved operationally from
+    ``(dataset_accession, taxonomy_id, source_label)`` — never taken from
+    the node. Always returns an item (never a silent drop):
+
+      * run cannot be resolved  → NO_EVIDENCE item (loud diagnostic).
+      * run resolved but the source's lineage does not reach this target
+        (no metrics rows) → NO_EVIDENCE item ("does not transfer here").
+      * otherwise → item with supports from the level-aware default.
+
+    Returns None only when the source set is malformed (no source_label).
     """
+    source_label = source_set.get("source_label")
+    dataset_accession = source_set.get("dataset_accession")
+    if not source_label or not dataset_accession:
+        print(
+            f"  WARNING: at_source_sets entry missing dataset_accession/"
+            f"source_label: {source_set!r}. Skipping.",
+            file=sys.stderr,
+        )
+        return None
+
+    correspondence = source_set.get("correspondence")
+
+    def _item(*, supports: str, run_ref: str | None, metrics: dict | None,
+              explanation: str) -> dict:
+        target_atlas = "WMBv1"
+        query_norm = "raw"
+        if run_ref:
+            manifest = load_run_manifest(run_ref)
+            target_atlas = manifest.get("target_atlas") or "WMBv1"
+            # Hand-authored by a curator, so validate before use: an
+            # unrecognised value must be a named diagnostic, not a
+            # KeyError here or a schema failure after it reaches KB YAML.
+            query_norm = validate_query_normalization(
+                manifest.get("query_normalization"),
+                context=f"{run_ref}/manifest.yaml",
+            )
+        method = "MapMyCells (via at_metrics.compute_edge_metrics)"
+        # Keep the caveat on the evidence item itself, not only in the
+        # run manifest: a consumer weighing this F1 (report synthesis
+        # included) reads the item, not the manifest.
+        method, explanation = apply_query_norm_caveat(
+            method, explanation, query_norm
+        )
+        item: dict = {
+            "evidence_type": "ANNOTATION_TRANSFER",
+            "supports": supports,
+            "source_dataset_accession": dataset_accession,
+            "source_cluster_label": source_label,
+            "target_atlas": target_atlas,
+            "method": method,
+            "explanation": explanation,
+        }
+        if query_norm != "raw":
+            item["query_normalization"] = query_norm
+        if correspondence:
+            item["correspondence"] = correspondence
+        if run_ref:
+            item["run_ref"] = run_ref
+        if metrics and metrics.get("metrics_by_level"):
+            item["metrics_by_level"] = metrics["metrics_by_level"]
+            best_rank = metrics.get("best_mapping_rank")
+            if best_rank is not None:
+                item["best_mapping_rank"] = best_rank
+        return item
+
+    run_ref = resolve_run_for_source(dataset_accession, taxonomy_id, source_label)
+    if run_ref is None:
+        print(
+            f"  WARNING: no AT run resolves ({dataset_accession}, {taxonomy_id}, "
+            f"{source_label}). Emitting NO_EVIDENCE.",
+            file=sys.stderr,
+        )
+        return _item(
+            supports="NO_EVIDENCE",
+            run_ref=None,
+            metrics=None,
+            explanation=(
+                f"Declared AT source {source_label!r} in {dataset_accession} "
+                f"could not be resolved to an AT run against {taxonomy_id}; "
+                f"no annotation-transfer numbers available for this edge."
+            ),
+        )
+
     try:
         metrics = compute_edge_metrics(
             run_ref=run_ref,
@@ -604,34 +759,55 @@ def _at_evidence(
     except Exception as exc:  # noqa: BLE001 — soft-skip on artifact issues
         print(
             f"  WARNING: compute_edge_metrics({run_ref}, {source_label}, "
-            f"{edge_target}) failed: {exc}. Skipping AT evidence.",
+            f"{edge_target}) failed: {exc}. Emitting NO_EVIDENCE.",
             file=sys.stderr,
         )
-        return None
+        return _item(
+            supports="NO_EVIDENCE",
+            run_ref=run_ref,
+            metrics=None,
+            explanation=(
+                f"AT metrics for {source_label} → {edge_target} could not be "
+                f"computed ({exc})."
+            ),
+        )
 
     if not metrics.get("metrics_by_level"):
-        return None
+        # Negative signal: the declared source does not transfer to this
+        # candidate's lineage (issue #126 pt 4) — emit, don't drop.
+        return _item(
+            supports="NO_EVIDENCE",
+            run_ref=run_ref,
+            metrics=metrics,
+            explanation=(
+                f"Declared AT source {source_label!r} does not transfer to "
+                f"{edge_target} — no metrics rows in {run_ref} reach this "
+                f"target's lineage."
+            ),
+        )
 
     best_rank = metrics.get("best_mapping_rank")
     best_level = _RANK_TO_LEVEL_NAME.get(best_rank) if best_rank is not None else "?"
-    return {
-        "evidence_type": "ANNOTATION_TRANSFER",
-        "supports": metrics.get("supports_default") or "NO_EVIDENCE",
-        "run_ref": run_ref,
-        "source_cluster_label": source_label,
-        "target_atlas": "WMBv1",
-        "method": "MapMyCells (via at_metrics.compute_edge_metrics)",
-        "metrics_by_level": metrics["metrics_by_level"],
-        "explanation": (
+    return _item(
+        supports=metrics.get("supports_default") or "NO_EVIDENCE",
+        run_ref=run_ref,
+        metrics=metrics,
+        explanation=(
             f"AT transfer of {source_label} to {edge_target} — best F1 "
             f"{metrics.get('best_f1_score'):.3f} at "
             f"{best_level} level; per-level metrics populated "
             f"programmatically from {metrics.get('f1_source_relpath') or run_ref}."
         ),
-    }
+    )
 
 
 # ─── caveats (rule-based) ────────────────────────────────────────────────────
+
+
+#: Query-normalisation caveat text. Defined in ``at_metrics`` alongside
+#: the refresh path that has to re-derive it, so emit and refresh cannot
+#: drift apart; re-exported here for callers of this module.
+_QUERY_NORM_CAVEAT = QUERY_NORM_CAVEAT
 
 
 def _caveats(
@@ -757,40 +933,38 @@ def _canonical_discovery_path(
 
 
 def _load_atlas_node(
-    taxonomy_id: str, accession: str, rank: int,
+    taxonomy_id: str,
+    accession: str,
+    rank: int,
+    symbols: list[str] | None = None,
+    gene_ids: Mapping[str, str | Pin] | None = None,
 ) -> dict | None:
-    """Load the atlas node dict for a given accession from the taxonomy YAML.
+    """Load the atlas node dict for a given accession from the taxonomy DB.
 
     The ``rank`` argument is accepted for backwards-compat but unused —
     the DB lookup keys off accession directly. Returns None when the
     accession isn't in the DB.
 
-    Assembled from the taxonomy SQLite index (node_expression + nodes
-    marker columns + anat table), not from the level YAML. The
-    returned dict mirrors the shape downstream consumers expect
-    (``anatomical_location``, ``precomputed_expression.genes``,
-    ``markers``) so callers — ``_atlas_location_summary``,
-    ``_atlas_precomputed_expr``, ``_atlas_marker_categories`` — don't
-    change.
-
-    YAML stays the edit interface for atlas data
-    (``just add-expression`` writes precomputed_expression panels,
-    ``just reingest`` rewrites from source preserving enrichments);
-    ``just build-taxonomy-db`` propagates those edits into the DB.
+    Expression for ``symbols`` comes through ``TaxonomyDB.expression`` —
+    the on-demand accessor (#189) — so genes not yet cached load from the
+    MapMyCells stats file; ``gene_ids`` pins marker names to their curated
+    ``ncbi_gene_id``. The returned dict carries ``expression``
+    (``{symbol: mean}``), ``not_measured`` (``{symbol: reason}``),
+    ``gene_symbols`` (``{symbol: atlas symbol it resolved to}``) and
+    ``expression_source`` (stats file name) alongside the nodes-table
+    fields, ``anatomical_location`` and metadata ``markers``.
     """
     del rank  # unused; kept in signature for backwards-compat
-    from evidencell.paths import taxonomy_db_path
-    from evidencell.taxonomy_db import TaxonomyDB
+    from evidencell.taxonomy_db import TaxonomyDB, require_taxonomy_db
 
-    db_path = taxonomy_db_path(taxonomy_id)
-    if not db_path.exists():
-        return None
-    db = TaxonomyDB(db_path)
+    # Raises when the DB is missing: these edges are written to the KB, and an
+    # edge emitted without its atlas side would read as a real comparison.
+    db = TaxonomyDB(require_taxonomy_db(taxonomy_id))
     node = db.get_node_by_accession(accession)
     if not node:
         return None
 
-    expr_map = db.get_node_expression(accession)
+    expr = db.expression(symbols or [], accessions=[accession], gene_ids=gene_ids)
     anat_rows = db.get_node_anat_rows(accession)
     marker_cats = db.get_node_marker_categories(accession)
 
@@ -813,14 +987,14 @@ def _load_atlas_node(
             }
             for r in anat_rows
         ],
-        "precomputed_expression": {
-            "genes": [
-                {"symbol": sym, "mean_expression": val}
-                for sym, val in expr_map.items()
-            ],
+        "expression": expr.for_node(accession),
+        "not_measured": expr.not_measured,
+        "gene_symbols": {
+            name: sym for name in expr.genes if (sym := expr.gene_symbol(name)) is not None
         },
+        "expression_source": expr.source_file,
         "markers": [
-            {"symbol": sym, "category": cat}
+            {"name_in_source": sym, "category": cat}
             for sym, cat in marker_cats.items()
         ],
     }
@@ -944,21 +1118,26 @@ def _cli() -> None:
     for c in candidates:
         c["_classical_cache"] = classical
 
-    at_artifact = _load_at_artifact(args.classical_node_id, args.taxonomy_id)
-    at_run_ref = at_artifact.get("source_run_id") if at_artifact else None
-    at_source_label = at_artifact.get("source_cluster_label") if at_artifact else None
+    at_source_sets = classical.get("at_source_sets") or []
 
     edges: list[dict] = []
-    for cand in candidates:
-        atlas = _load_atlas_node(args.taxonomy_id, cand["node_id"], args.rank)
-        edges.append(_build_edge(
-            classical_node_id=args.classical_node_id,
-            candidate=cand,
-            atlas=atlas,
-            taxonomy_id=args.taxonomy_id,
-            at_run_ref=at_run_ref,
-            at_source_label=at_source_label,
-        ))
+    try:
+        for cand in candidates:
+            atlas = _load_atlas_node(
+                args.taxonomy_id, cand["node_id"], args.rank,
+                symbols=_classical_expression_symbols(classical),
+                gene_ids=marker_gene_ids(classical),
+            )
+            edges.append(_build_edge(
+                classical_node_id=args.classical_node_id,
+                candidate=cand,
+                atlas=atlas,
+                taxonomy_id=args.taxonomy_id,
+                at_source_sets=at_source_sets,
+            ))
+    except ExpressionUnavailable as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        sys.exit(1)
 
     if args.dry_run:
         # For dry-run preview we use plain yaml — these edges are

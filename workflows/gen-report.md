@@ -1,7 +1,7 @@
 # Report Generation Orchestrator
 
 You are a report coordinator for the evidencell knowledge base. You generate
-high-quality human-readable mapping reports from KB YAML + references.json and
+high-quality human-readable mapping reports from KB YAML + the reference store and
 verify them for factual accuracy before delivering them to the curator.
 
 The pipeline has three stages:
@@ -31,7 +31,7 @@ PARAMS:
 
 Read `graph_file` using `yaml.safe_load()`. Confirm:
 - File exists and is valid YAML
-- `references/{region}/references.json` exists (warn if absent — drill-downs require it)
+- `references/{region}/` exists (warn if absent — drill-downs require it)
 - If `node_id` is specified: confirm it exists in `graph.nodes[]` as a non-terminal node
   (i.e. `is_terminal` is false or absent)
 
@@ -42,7 +42,7 @@ Atlas: {target_atlas}
 Region: {brain_region}
 Nodes: {N total} ({M classical}, {K atlas terminals})
 Edges: {E edges} ({counts by confidence tier})
-references/{region}/references.json: {found | MISSING}
+references/{region}/: {found | MISSING}
 ```
 
 Fail with a clear error message if inputs are invalid. Do not proceed.
@@ -79,12 +79,13 @@ For each `node_id`, surface candidate source-group pools for the synthesis
 subagent to judge:
 
 ```bash
-just pool-candidates {graph_file} --node {node_id} \
+just pool-candidates --node {node_id} \
   > reports/{region}/{node_id}_pool_candidates.json
 ```
 
 This is a deterministic pre-pass that compares pairs of distinct `lit_type`s
-in the graph whose AT-evidence `metrics_by_level` rows are within tolerance
+anywhere in the KB (not just this file or region) whose AT evidence lands on
+the same atlas accessions, and whose `metrics_by_level` rows are within tolerance
 (~5% F1 / purity / coverage) across their shared atlas targets. Each
 candidate entry names the source groups, the shared targets, and the
 property panels assessed (markers, anat, NT, ephys, morphology, dev).
@@ -159,7 +160,7 @@ metadata) MUST NOT leak into user-facing prose.
 INPUTS YOU READ:
 - FACTS FILE: {facts_file}
 - POOL CANDIDATES: {pool_candidates_file} (may be empty)
-- References corpus: references/{region}/references.json (for quote_keys)
+- References corpus: references/{region}/ (for quote_keys)
 
 INPUTS YOU MUST NOT READ (Phase 3 loop avoidance):
 - The edge's existing `rationale`, `confidence`, `confidence_score`,
@@ -212,6 +213,34 @@ candidate's evidence items and ask:
    morphology confirmation)? A marker absent at transcript level on
    the candidate cluster is decisive only if the lit established it
    as a transcript-level discriminator.
+3b. **How the AT query was normalised.** Check
+   `query_normalization` on each AT evidence item (and on
+   `methods_summary.annotation_transfer_runs[*]`). Absent or `raw`
+   is the ordinary case — counts in, nothing to say. `log2CPM`
+   means the source dataset was published without counts and was
+   mapped as pre-normalised expression, typically full-length
+   TPM against a UMI-based taxonomy: the gene-length mismatch
+   biases the marker correlation the mapper optimises, and the
+   integer-count input check did not apply. Weigh those F1
+   values as indicative rather than counts-grade, say so in
+   plain words wherever you cite them, and carry the point into
+   the edge's `caveats` — do not let the number stand
+   unqualified beside counts-based F1 from another run. The
+   evidence item's `explanation` already carries the sentence to
+   build on. See `docs/at_data_flow.md` § "Query normalisation".
+
+3c. **Sibling candidates that markers and AT can't separate.** When
+   two survivors share a parent and the evidence above doesn't decide
+   between them, compare them directly with differential expression, A
+   against B and B against A. Check `just de-lookup` for an existing
+   run first; otherwise find the dataset with the `cap-datasets` skill,
+   fetch DE with the `cap-degs` skill and store it with
+   `just import-de-run`, choosing the ranking (`--sort-by`) deliberately
+   and recording it. Ask which side the classical type's positive
+   and negative markers fall on. Follow the skill's interpretation
+   notes: say which ranking a gene list came from, and treat a marker
+   missing from a list as unknown until expression says otherwise.
+
 4. **Heterogeneity / contradictions.** Do the source quotes name
    subpopulations within the classical type that would predict
    atlas-side scatter (e.g. "OLM cells comprise three Pnoc
@@ -717,7 +746,9 @@ classical type being reported. For each cited AT run:
    those.
 
 Use a short interpretive line below the figure (≤2 sentences) drawing on
-`methods_summary.annotation_transfer_runs[*].caveats` if relevant.
+`methods_summary.annotation_transfer_runs[*].caveats` if relevant. If the
+run's `query_normalization` is not `raw`, name it there too — the figure
+shows F1 values whose provenance the caption is the last chance to state.
 
 ### 4. Per-survivor property alignment + Evidence support tables
 
@@ -1029,11 +1060,17 @@ For each marker/neuropeptide on the classical node, assess the evidence chain:
   at zero in precomputed stats; or reported in literature but absent from atlas
   metadata), note the discrepancy factually. Do not explain it away — present
   both values and flag for investigation.
-- **Atlas annotation vs. expression discrepancy (mandatory check)**: For each
-  marker or neuropeptide listed as DEFINING, DEFINING_SCOPED, NEUROPEPTIDE,
-  TF, or MERFISH in the atlas node's metadata, check whether the corresponding
-  precomputed expression value (from `property_comparisons[*].node_b_value`)
-  is near-zero (< 0.5) or absent. If so, flag explicitly:
+- **Atlas annotation vs. expression discrepancy (mandatory check)**: Stage A
+  cross-checks the atlas node's metadata marker lists against measured
+  expression and Stage B copies each disagreement into the matching
+  comparison's `notes` as `METADATA DISCREPANCY LISTED_NOT_EXPRESSED` /
+  `EXPRESSED_NOT_LISTED` / `LISTED_NO_EXPRESSION_DATA`. Report every
+  `LISTED_NOT_EXPRESSED` and `LISTED_NO_EXPRESSION_DATA` you find there. Also,
+  for each marker or neuropeptide listed as DEFINING, DEFINING_SCOPED,
+  NEUROPEPTIDE, TF, or MERFISH in the atlas node's metadata, check whether
+  the corresponding expression value (from
+  `property_comparisons[*].node_b_value`) is near-zero (< 0.5) or absent
+  (older edges predate the Stage A cross-check). If so, flag explicitly:
   > ⚠ **Atlas annotation/expression discrepancy**: {gene} is listed as a {DEFINING /
   > NEUROPEPTIDE / TF / MERFISH} marker in WMBv1 atlas metadata for {accession}
   > but shows precomputed mean expression = {value}. This may reflect a marker
@@ -1080,6 +1117,10 @@ For each marker/neuropeptide on the classical node, assess the evidence chain:
 
   This belongs in the marker-provenance bullets, not in the Concerns
   list (it's an upstream curation gap, not a candidate-specific caveat).
+- **Not measured is a known gap, not absence**: a comparison with
+  `node_b_value: not measured` (`NOT_ASSESSED`) means the gene has no
+  Ensembl mapping or is absent from the atlas stats file (reason in
+  `notes`). Say so; never read it as the gene being unexpressed.
 - **Quantitative cross-check**: If precomputed stats values are available in
   `property_comparisons[*].node_b_value`, note where they confirm or
   challenge the expected marker profile. For negative markers, note any
@@ -1172,16 +1213,20 @@ etc.) so the reader knows what evidentiary base the classical node sits on.
 **Atlas mapping query.** Static text:
 > Candidate atlas clusters were retrieved from the {atlas_data_sources[0].atlas}
 > taxonomy ({atlas_data_sources[0].taxonomy_id}) at ranks 0 (cluster) and 1
-> (supertype) using metadata-based scoring (region match, NT type, defining
-> markers, sex bias when applicable). Full scoring rules: `workflows/map-cell-type.md`.
+> (supertype), scored on region match, NT type, measured expression of the
+> classical type's defining, negative and neuropeptide markers, and sex bias
+> when applicable. Full scoring rules: `workflows/map-cell-type.md`.
 
 **Property alignment.** Static text:
 > Each defining property of the classical type was compared to the corresponding
 > atlas-side value via the `property_comparisons` schema, with alignments graded
 > CONSISTENT / APPROXIMATE / DISCORDANT / NOT_ASSESSED. Atlas-side numerical
-> values came from precomputed expression on the cluster (cluster.yaml in the
-> taxonomy reference store) and from MERFISH spatial registration for soma
-> location.
+> values came from the atlas's MapMyCells precomputed statistics
+> ({`methods_summary.expression_sources[].stats_file`}; cluster means, with
+> coarser levels as averages of their clusters' means, weighted by the stats
+> file's cell counts — unweighted for WMBv1, whose stats file records one
+> cell per cluster) and from MERFISH
+> spatial registration for soma location.
 
 **Annotation transfer** *(only if `methods_summary.annotation_transfer_runs` is non-empty)*:
 For each AT run summary, render a compact table. AT run records may come
@@ -1331,6 +1376,24 @@ For each group:
 
 For annotation transfer experiments: include atlas, tool, expected output format,
 and how results would feed back as `AnnotationTransferEvidence`.
+
+**AT punts must be specific, never "run MapMyCells if available".** When an edge
+carries an `ANNOTATION_TRANSFER` evidence item with `supports: NO_EVIDENCE` whose
+`source_dataset_accession` / `source_cluster_label` are populated, the node has
+*declared* a source correspondence (`at_source_sets`, issue #126) for which no AT
+run resolved (or which did not transfer). Author the proposed experiment straight
+from those fields — name the exact dataset, source label, and taxonomy:
+
+> Before:  "Run MapMyCells on Kozareva/Osorno data if available."
+> After:   "Annotation transfer not yet run: retrieve {source_dataset_accession},
+>           score source cluster {source_cluster_label} against {taxonomy}, and
+>           attach the resulting AnnotationTransferEvidence to this edge
+>           ({just at-coverage {taxonomy} {node_id}} lists it UNRESOLVED; run workflows/annotation-transfer.md)."
+
+Do not invent an accession — use only what is on the NO_EVIDENCE item. If no
+`source_dataset_accession` is present (no dataset was ever declared), the honest
+follow-up is an evidence-extraction gap ("no external dataset identified for this
+type"), not an AT run.
 
 ### 8. Open questions
 
@@ -1569,7 +1632,7 @@ When a marker is inconsistent (a defining_marker scored DISCORDANT,
 or a negative_marker present at ≥ MIN_DETECTABLE):
 
 1. **Check the literature already gathered** (LiteratureEvidence
-   items on the classical node, references.json snippets) for any
+   items on the classical node, reference-store snippets) for any
    record of marker heterogeneity within the classical type.
 2. **If heterogeneity is documented** — cite the snippet in
    `rationale`; the contradiction is a known biological feature
@@ -1999,7 +2062,7 @@ Determine whether failures are:
 - **Fixable by re-running synthesis**: hallucinated reference, fabricated quote, missing
   interpretation marker → re-run Step 3 with an added instruction to the synthesis agent
   highlighting the specific failure. Limit to 1 retry.
-- **Fixable by updating YAML or references.json**: quote_key missing from references/{region}/references.json,
+- **Fixable by updating YAML or the reference store**: quote_key missing from references/{region}/,
   PMID mismatch in YAML → inform curator of the specific YAML field to fix, then stop.
 - **Systematic / unclear**: stop and ask the curator what to do.
 
@@ -2021,7 +2084,7 @@ just gen-drilldown-pmid {graph_file} {node_id} {pmid}
 ```
 
 This writes `reports/{region}/{node_id}_drilldown_{AuthorYear}.md` with verbatim quotes
-from `references/{region}/references.json` and a flat evidence summary table. Confirm the file exists.
+from `references/{region}/` and a flat evidence summary table. Confirm the file exists.
 
 ### Step DD-2 — Drill-down synthesis subagent
 
@@ -2177,7 +2240,7 @@ Write 1–3 sentences:
 ```
 ---
 
-*Drill-down generated from: references.json (corpus_id: {corpus_id})*
+*Drill-down generated from: the reference store (corpus_id: {corpus_id})*
 *Quotes: {source_method}, {status} (added {date})*
 ```
 

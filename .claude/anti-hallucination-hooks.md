@@ -27,7 +27,7 @@ Agent attempts Edit/Write
               → unannotated blockquote detection
               → quote_key existence in references.json
               → PMID existence in references.json
-              → ontology CURIE existence in term_index.json (if present)
+              → ontology CURIEs resolve via OAK (prefixes without data are reported)
               → atlas accession existence in sibling KB nodes (if discoverable)
         │
         ▼
@@ -104,20 +104,77 @@ adapters that aren't cached.
 
 ### Gene symbols and IDs
 
-**Storage format**
+**Storage format** (#244)
 ```yaml
-symbol: "Chrna2"
-ncbi_gene_id: 11440           # MGI or NCBI, species-specific
+name_in_source: "CB"               # as the source writes it — never checked
+symbol: "Calb1"                    # the gene's official symbol
+ncbi_gene_id: "NCBIGene:12307"     # species-specific NCBI Gene CURIE
 ```
 
-**Check**
-- `symbol` resolves to `ncbi_gene_id` in the reference gene database.
-- Gene symbols alone are not sufficient — the same symbol can refer to different genes
-  across species (e.g. human CHRNA2 vs mouse Chrna2 have different NCBITaxon-scoped IDs).
+**Check** (`gene_identity.check_marker_gene_ids`, hook step 3c), for every
+GeneDescriptor on a node (`nodes[*]`) in a `kb/graphs` file. Markers on edge
+evidence (`edges[*].evidence[*]`) are **not checked**: a gene on an edge
+should be checked for consistency with the two nodes it links (taxonomy DB
+node and graph node), which — with cross-species mapping — is future work.
+- `symbol` and `ncbi_gene_id` are both set or both absent;
+- the ID exists in Translator NodeNormalization as an NCBI gene (an ID that
+  NodeNorm answers with another NCBIGene ID — merged or replaced — is
+  rejected naming the replacement);
+- its taxon is the node's `species` (or the graph's), or a descendant of it
+  (a human gene on a Primates node, a mouse gene on a Murinae node) — via
+  the NCBITaxon slim;
+- `symbol` equals the gene's official symbol (its NodeNormalization label)
+  exactly. Catches a plausible ID for the wrong gene; the free-text
+  `name_in_source` carries the source's wording and is not checked.
 
-**Verification source:** NCBI Gene (via API) or OAK HGNC/MGI adapter.
+**Verification source:** Translator NodeNormalization + Name Resolver,
+cached in `conf/gene_id_cache.json` (gitignored) and seeded offline from the
+committed `kb/taxonomy/*/gene_ids.tsv.gz`. Only genes that were found are
+cached; an ID NodeNorm doesn't know is looked up again on the next edit, so
+a passing Translator gap never becomes a lasting block.
 
-**Status:** Schema has `ncbi_gene_id` field. Hook check — *not yet implemented*.
+**Soft skip:** an uncached ID with Translator unreachable, a taxon
+comparison without `conf/oak_dbs/taxslim.obo`, a marker on a node with no
+species (and no graph species), or a gene NodeNorm gives no taxon, is
+allowed and listed under "Checks NOT run". Bypass:
+`EVIDENCELL_SKIP_GENE_CHECK=1`.
+
+**Status:** Implemented end-to-end (#216; official-symbol rule #244). Tests:
+`tests/test_gene_identity.py` (unit, offline cache),
+`tests/test_hook_integration.py` (through the hook: seeded-cache blocks, a
+stub NodeNorm that knows no IDs (blocked, not cached), a symbol without an
+ID, offline soft skip, and live NodeNorm rejection of a
+hallucinated ID and of a mouse gene on a Primates node, marked
+`integration`).
+
+---
+
+### Antibody RRIDs
+
+**Storage format** (#244), on a marker's evidence:
+```yaml
+sources:
+  - marker_type: PROTEIN
+    antibody:
+      name_in_source: "anti-NeuN clone A60"   # as the source names it — not checked
+      rrid: "RRID:AB_2298772"                 # optional
+```
+
+**Check** (`rrid.check_antibody_rrids`, hook step 3d): every `rrid` on a
+`MarkerSource.antibody` — on node and edge-evidence markers — must resolve
+in the Antibody Registry.
+
+**Verification source:** SciCrunch resolver
+(`https://scicrunch.org/resolver/{RRID}.json`); RRIDs it knows are cached in
+`conf/rrid_cache.json` (gitignored), unknown ones are looked up again.
+
+**Soft skip:** an uncached RRID with the resolver unreachable is allowed and
+listed under "Checks NOT run". Bypass: `EVIDENCELL_SKIP_RRID_CHECK=1`.
+
+**Status:** Implemented end-to-end (#244). Tests: `tests/test_rrid.py`
+(unit), `tests/test_hook_integration.py` (through the hook: cached block,
+bypass, offline soft skip, live pass/block against SciCrunch, marked
+`integration`).
 
 ---
 
@@ -184,6 +241,44 @@ is YAML → `references.json` → report with no LLM in the loop at render time.
 
 **Status:** Implemented. Hook checks key existence before write; `render.py` raises on
 missing key at render time.
+
+---
+
+### subtype_of parents
+
+**Check** (`check_subtype_parents`, #183)
+- Every `subtype_of[].parent` is a canonical (non-stub) node, either in the
+  document being written or in another `kb/graphs` file (via the KB index).
+- The parent is not an atlas node (atlas hierarchy lives in the taxonomy) and
+  not the child itself.
+- The on-disk copy of the file being written does not count; the new content
+  replaces it. A NEW parent's file must therefore be written before its
+  children's.
+
+**Status:** Implemented in the hook and in the `qc-content` sweep.
+
+### Identifier links in free text (`[name](ID)`)
+
+**Check** (`check_identifier_links`)
+- Applies to `MarkerSource.comparator` (the field list is
+  `_LINKED_TEXT_FIELDS` in `validate.py`).
+- Each `[name](ID)` must parse; text that looks like a broken link
+  (`[x](y]`) is an error.
+- An atlas accession (`CS20230722_SUBC_315`) must resolve through
+  `node_lookup.get_node()`, and the name must match the node's label.
+- An ontology CURIE must resolve through the OAK adapter for its prefix in
+  `conf/oak_config.yaml`, and the name must match the label or a synonym
+  (case-insensitive, plural "s" allowed). A prefix absent from the config
+  (e.g. PMID) is an error.
+- URLs are accepted unchecked.
+
+This catches a real ID attached to the wrong name, e.g. "Purkinje cells"
+linked to `CL:0000540` (neuron).
+
+**Soft skip:** no taxonomy DB, no OAK config, or no OAK data for a prefix →
+listed under "Checks NOT run".
+
+**Status:** Implemented in the hook. Not yet in the `qc-content` sweep.
 
 ---
 
@@ -254,16 +349,24 @@ cite a publication via `run_ref → manifest → dataset.source_pmid`.
 - Atlas cluster: `0769 Sst Gaba_3 [CS20230722_CLUS_0769]`
 
 The hook extracts these with `parse_md_annotations()` and checks:
-- CURIEs against `term_index.json` (silently skipped if absent)
+- CURIEs resolve through the OAK adapter configured for their prefix in
+  `conf/oak_config.yaml` — the same adapters that validate KB YAML, so terms
+  are checked against the live ontology rather than a snapshot. Availability
+  is decided per prefix, and a prefix whose data is absent is **reported**,
+  not silently skipped. `EVIDENCELL_SKIP_TERM_CHECK=1` bypasses this, as it
+  does for KB YAML.
 - Accessions against sibling KB YAML nodes (silently skipped if not discoverable)
 
-**Known gap (not yet fixed):** `term_index.json` is not generated anywhere
-in the repo, so the report-side CURIE check is universally soft-skipped in
-practice. It needs a generator (likely fed by KB YAML aggregation + OAK
-canonical label lookup) before this check provides real coverage. The
-KB-YAML-side ontology check via schema bindings (above) catches CURIE
-hallucinations at the source; the report-side check would catch
-hallucinations introduced during synthesis. Tracked as a follow-up.
+Prefixes absent from `conf/oak_config.yaml` are not ontologies and are not
+checked here — the CURIE pattern `[A-Z]+:\d+` matches `PMID:12345678` as
+readily as `CL:0000540`.
+
+**Known gap:** the CURIE pattern requires square brackets and an uppercase
+prefix, so a CURIE written outside brackets, or a mixed-case prefix such as
+`NCBITaxon`, is still not extracted — and therefore not checked. Identifier
+extraction from reports is incomplete more broadly: most PMID mentions and
+all DOI mentions are missed. That bounds what "report CURIEs are validated"
+currently means.
 
 ---
 
@@ -271,12 +374,23 @@ hallucinations introduced during synthesis. Tracked as a follow-up.
 
 These rules apply during any agentic curation or synthesis session:
 
-**`references.json`**
+**Reference store (`references/{region}/papers/*.json` + `quotes/*.json`)**
 - READ freely from any agent or tool.
-- WRITE only through the validated ingest path. Direct edits to `references.json` are
-  prohibited — the ingest path enforces content-hash keying and metadata consistency.
-- During report synthesis (`render.py`, `gen-report.md` orchestrator), `references.json`
-  must not be modified. If a quote key is missing, the correct fix is to add the quote
+- ADD quotes and papers only through `references.write_quote_to_refs()`, which derives
+  the key from the text and is idempotent.
+- The pre-edit hook validates each file against its own schema class (issue #168):
+  - `quotes/{cid}.json` — every value must be a valid `Quote` and every key must equal
+    `compute_quote_key(cid, text)`. Against the on-disk file: no key may be dropped and
+    no surviving key's `text` may change. Editing `claims`, `status`, or hints on an
+    existing quote is allowed. A missing or invalid `papers/{cid}.json` is a **warning,
+    not a block**: the quotes are not loaded by `load_store()` until the paper record
+    is repaired (`just fetch-reference CorpusId:{cid}`), and `just qc-content` reports
+    the orphan as an error until then.
+  - `papers/{cid}.json` — must validate as a `Paper`; `corpus_id` must match the file
+    stem. Identity fields (`corpus_id`, `title`, `year`, `authors`, `doi`, `pmid`) may be
+    filled when previously absent but never changed once set.
+- During report synthesis (`render.py`, `gen-report.md` orchestrator), the store must
+  not be modified. If a quote key is missing, the correct fix is to add the quote
   through ingest, then re-run `just gen-facts`.
 
 **OAK local DB snapshots**

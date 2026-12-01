@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import textwrap
 from pathlib import Path
 from unittest.mock import patch
 
@@ -15,10 +14,7 @@ from evidencell.taxonomy_ops import (
     INGEST_FIELDS,
     _index_nodes,
     _merge_nodes,
-    add_expression,
     collect_kb_marker_union,
-    extract_at_f1_artifact,
-    load_gene_mapping,
     load_taxonomy_level,
     reingest,
     save_taxonomy_level,
@@ -47,8 +43,8 @@ def tmp_taxonomy(tmp_path: Path) -> Path:
                 "definition_basis": "ATLAS_TRANSCRIPTOMIC",
                 "is_terminal": True,
                 "markers": [
-                    {"symbol": "Sst", "category": "DEFINING"},
-                    {"symbol": "Gad1", "category": "DEFINING"},
+                    {"name_in_source": "Sst", "category": "DEFINING"},
+                    {"name_in_source": "Gad1", "category": "DEFINING"},
                 ],
             },
             {
@@ -60,16 +56,10 @@ def tmp_taxonomy(tmp_path: Path) -> Path:
                 "definition_basis": "ATLAS_TRANSCRIPTOMIC",
                 "is_terminal": True,
                 "markers": [
-                    {"symbol": "Pvalb", "category": "DEFINING"},
+                    {"name_in_source": "Pvalb", "category": "DEFINING"},
                 ],
                 # Pre-existing enrichment
-                "precomputed_expression": {
-                    "source": "old_stats.h5",
-                    "level": "cluster",
-                    "genes": [
-                        {"symbol": "Pvalb", "ensembl_id": "ENSMUSG00000005716", "mean_expression": 5.0},
-                    ],
-                },
+                "electrophysiology": {"firing_pattern": "fast-spiking"},
             },
         ],
     }
@@ -95,20 +85,6 @@ def tmp_taxonomy(tmp_path: Path) -> Path:
     return tax_dir
 
 
-@pytest.fixture
-def gene_mapping_tsv(tmp_path: Path) -> Path:
-    """Create a minimal gene mapping TSV."""
-    p = tmp_path / "gene_mapping.tsv"
-    p.write_text(textwrap.dedent("""\
-        ensembl_id\tsymbol
-        ENSMUSG00000004366\tSst
-        ENSMUSG00000026787\tGad1
-        ENSMUSG00000005716\tPvalb
-        ENSMUSG00000032532\tCck
-    """))
-    return p
-
-
 # ── Unit tests ────────────────────────────────────────────────────────────────
 
 class TestFieldOwnership:
@@ -120,8 +96,10 @@ class TestFieldOwnership:
         assert "id" in INGEST_FIELDS
         assert "name" in INGEST_FIELDS
 
-    def test_expression_in_enrichment(self):
-        assert "precomputed_expression" in ENRICHMENT_FIELDS
+    def test_expression_not_stored_in_yaml(self):
+        """#189: expression lives in the DB cache, not YAML — not an enrichment."""
+        assert "precomputed_expression" not in ENRICHMENT_FIELDS
+        assert "electrophysiology" in ENRICHMENT_FIELDS
 
 
 class TestIndexNodes:
@@ -146,22 +124,22 @@ class TestMergeNodes:
             {
                 "cell_set_accession": "ACC_1",
                 "name": "Old Name",
-                "markers": [{"symbol": "X"}],
-                "precomputed_expression": {"source": "old.h5", "genes": []},
+                "markers": [{"name_in_source": "X"}],
+                "electrophysiology": {"firing_pattern": "old"},
             },
         ]
         new = [
             {
                 "cell_set_accession": "ACC_1",
                 "name": "New Name",
-                "markers": [{"symbol": "Y"}],
+                "markers": [{"name_in_source": "Y"}],
             },
         ]
         merged, stats = _merge_nodes(old, new, ENRICHMENT_FIELDS)
         assert len(merged) == 1
         assert merged[0]["name"] == "New Name"
-        assert merged[0]["markers"] == [{"symbol": "Y"}]
-        assert merged[0]["precomputed_expression"]["source"] == "old.h5"
+        assert merged[0]["markers"] == [{"name_in_source": "Y"}]
+        assert merged[0]["electrophysiology"]["firing_pattern"] == "old"
         assert stats["updated"] == 1
 
     def test_new_node_added(self):
@@ -192,26 +170,18 @@ class TestMergeNodes:
         old = [
             {
                 "cell_set_accession": "ACC_1",
-                "precomputed_expression": {"source": "old"},
+                "electrophysiology": {"firing_pattern": "old"},
             },
         ]
         new = [
             {
                 "cell_set_accession": "ACC_1",
-                "precomputed_expression": {"source": "new"},
+                "electrophysiology": {"firing_pattern": "new"},
             },
         ]
         merged, _ = _merge_nodes(old, new, ENRICHMENT_FIELDS)
         # New already has the field → preserved as-is (not replaced from old)
-        assert merged[0]["precomputed_expression"]["source"] == "new"
-
-
-class TestLoadGeneMapping:
-    def test_load(self, gene_mapping_tsv: Path):
-        mapping = load_gene_mapping(gene_mapping_tsv)
-        assert mapping["Sst"] == "ENSMUSG00000004366"
-        assert mapping["Pvalb"] == "ENSMUSG00000005716"
-        assert len(mapping) == 4
+        assert merged[0]["electrophysiology"]["firing_pattern"] == "new"
 
 
 class TestYamlIO:
@@ -231,206 +201,12 @@ class TestYamlIO:
             data2 = load_taxonomy_level("TEST001", "cluster")
             assert data2["nodes"][0]["name"] == "Modified"
             # Other data preserved
-            assert data2["nodes"][1]["precomputed_expression"]["source"] == "old_stats.h5"
-
-
-class TestAddExpression:
-    def test_add_expression_basic(self, tmp_taxonomy: Path, gene_mapping_tsv: Path):
-        """Test add-expression with mock HDF5 data."""
-        import numpy as np
-
-        gene_mapping = load_gene_mapping(gene_mapping_tsv)
-
-        # Mock the HDF5 loading
-        col_names = ["ENSMUSG00000004366", "ENSMUSG00000026787", "ENSMUSG00000005716"]
-        cluster_to_row = {"CLUS_001": 0, "CLUS_002": 1}
-        sum_matrix = np.array([
-            [3.5, 1.2, 0.1],  # CLUS_001: Sst=3.5, Gad1=1.2, Pvalb=0.1
-            [0.3, 0.8, 8.7],  # CLUS_002: Sst=0.3, Gad1=0.8, Pvalb=8.7
-        ])
-
-        with (
-            patch("evidencell.taxonomy_ops.taxonomy_yaml_path") as mock_path,
-            patch("evidencell.taxonomy_ops.load_stats_h5") as mock_h5,
-        ):
-            mock_path.return_value = tmp_taxonomy / "cluster.yaml"
-            mock_h5.return_value = (col_names, cluster_to_row, sum_matrix)
-
-            result = add_expression(
-                taxonomy_id="TEST001",
-                stats_path="fake.h5",
-                genes=["Sst", "Pvalb"],
-                gene_mapping=gene_mapping,
-                level="cluster",
-            )
-
-        assert result["updated"] == 2
-        assert result["genes_found"] == 2
-        assert result["genes_missing"] == []
-
-        # Verify written data
-        with (tmp_taxonomy / "cluster.yaml").open() as fh:
-            data = yaml.safe_load(fh)
-
-        node1 = data["nodes"][0]
-        assert "precomputed_expression" in node1
-        expr = node1["precomputed_expression"]
-        assert expr["source"] == "fake.h5"
-        assert len(expr["genes"]) == 2
-        sst = next(g for g in expr["genes"] if g["symbol"] == "Sst")
-        assert sst["mean_expression"] == 3.5
-        assert sst["ensembl_id"] == "ENSMUSG00000004366"
-
-    def test_add_expression_filters_accessions(self, tmp_taxonomy: Path, gene_mapping_tsv: Path):
-        """Only update specified accessions."""
-        import numpy as np
-
-        gene_mapping = load_gene_mapping(gene_mapping_tsv)
-        col_names = ["ENSMUSG00000004366"]
-        cluster_to_row = {"CLUS_001": 0, "CLUS_002": 1}
-        sum_matrix = np.array([[3.5], [0.3]])
-
-        with (
-            patch("evidencell.taxonomy_ops.taxonomy_yaml_path") as mock_path,
-            patch("evidencell.taxonomy_ops.load_stats_h5") as mock_h5,
-        ):
-            mock_path.return_value = tmp_taxonomy / "cluster.yaml"
-            mock_h5.return_value = (col_names, cluster_to_row, sum_matrix)
-
-            result = add_expression(
-                taxonomy_id="TEST001",
-                stats_path="fake.h5",
-                genes=["Sst"],
-                gene_mapping=gene_mapping,
-                level="cluster",
-                accessions=["CLUS_001"],
-            )
-
-        assert result["updated"] == 1
-        assert result["skipped"] == 1
-
-    def test_missing_genes_reported(self, tmp_taxonomy: Path, gene_mapping_tsv: Path):
-        """Genes not in mapping are reported as missing."""
-        import numpy as np
-
-        gene_mapping = load_gene_mapping(gene_mapping_tsv)
-        col_names = ["ENSMUSG00000004366"]
-        cluster_to_row = {"CLUS_001": 0}
-        sum_matrix = np.array([[3.5]])
-
-        with (
-            patch("evidencell.taxonomy_ops.taxonomy_yaml_path") as mock_path,
-            patch("evidencell.taxonomy_ops.load_stats_h5") as mock_h5,
-        ):
-            mock_path.return_value = tmp_taxonomy / "cluster.yaml"
-            mock_h5.return_value = (col_names, cluster_to_row, sum_matrix)
-
-            result = add_expression(
-                taxonomy_id="TEST001",
-                stats_path="fake.h5",
-                genes=["Sst", "FakeGene"],
-                gene_mapping=gene_mapping,
-                level="cluster",
-            )
-
-        assert "FakeGene" in result["genes_missing"]
-
-    def test_add_expression_merges_sequential_calls(self, tmp_taxonomy: Path, gene_mapping_tsv: Path):
-        """Two sequential calls with disjoint gene sets leave both sets in YAML (issue #40)."""
-        import numpy as np
-
-        gene_mapping = load_gene_mapping(gene_mapping_tsv)
-
-        # First call: Sst + Gad1
-        col_names_1 = ["ENSMUSG00000004366", "ENSMUSG00000026787"]  # Sst, Gad1
-        cluster_to_row = {"CLUS_001": 0, "CLUS_002": 1}
-        sum_matrix_1 = np.array([[3.5, 1.2], [0.3, 0.8]])
-
-        with (
-            patch("evidencell.taxonomy_ops.taxonomy_yaml_path") as mock_path,
-            patch("evidencell.taxonomy_ops.load_stats_h5") as mock_h5,
-        ):
-            mock_path.return_value = tmp_taxonomy / "cluster.yaml"
-            mock_h5.return_value = (col_names_1, cluster_to_row, sum_matrix_1)
-            add_expression(
-                taxonomy_id="TEST001",
-                stats_path="fake1.h5",
-                genes=["Sst", "Gad1"],
-                gene_mapping=gene_mapping,
-                level="cluster",
-            )
-
-        # Second call: Cck only (disjoint)
-        col_names_2 = ["ENSMUSG00000032532"]  # Cck
-        sum_matrix_2 = np.array([[5.1], [2.3]])
-
-        with (
-            patch("evidencell.taxonomy_ops.taxonomy_yaml_path") as mock_path,
-            patch("evidencell.taxonomy_ops.load_stats_h5") as mock_h5,
-        ):
-            mock_path.return_value = tmp_taxonomy / "cluster.yaml"
-            mock_h5.return_value = (col_names_2, cluster_to_row, sum_matrix_2)
-            add_expression(
-                taxonomy_id="TEST001",
-                stats_path="fake2.h5",
-                genes=["Cck"],
-                gene_mapping=gene_mapping,
-                level="cluster",
-            )
-
-        with (tmp_taxonomy / "cluster.yaml").open() as fh:
-            data = yaml.safe_load(fh)
-
-        node1 = data["nodes"][0]
-        symbols = {g["symbol"] for g in node1["precomputed_expression"]["genes"]}
-        assert "Sst" in symbols, "Sst from first call was dropped"
-        assert "Gad1" in symbols, "Gad1 from first call was dropped"
-        assert "Cck" in symbols, "Cck from second call is missing"
-        assert len(symbols) == 3
-
-    def test_add_expression_updates_existing_gene(self, tmp_taxonomy: Path, gene_mapping_tsv: Path):
-        """Re-pushing a gene with a new value replaces it rather than duplicating."""
-        import numpy as np
-
-        gene_mapping = load_gene_mapping(gene_mapping_tsv)
-        col_names = ["ENSMUSG00000004366"]  # Sst
-        cluster_to_row = {"CLUS_001": 0, "CLUS_002": 1}
-
-        with (
-            patch("evidencell.taxonomy_ops.taxonomy_yaml_path") as mock_path,
-            patch("evidencell.taxonomy_ops.load_stats_h5") as mock_h5,
-        ):
-            mock_path.return_value = tmp_taxonomy / "cluster.yaml"
-            mock_h5.return_value = (col_names, cluster_to_row, np.array([[3.5], [0.3]]))
-            add_expression(
-                taxonomy_id="TEST001", stats_path="fake.h5",
-                genes=["Sst"], gene_mapping=gene_mapping, level="cluster",
-            )
-
-        with (
-            patch("evidencell.taxonomy_ops.taxonomy_yaml_path") as mock_path,
-            patch("evidencell.taxonomy_ops.load_stats_h5") as mock_h5,
-        ):
-            mock_path.return_value = tmp_taxonomy / "cluster.yaml"
-            mock_h5.return_value = (col_names, cluster_to_row, np.array([[9.9], [0.1]]))
-            add_expression(
-                taxonomy_id="TEST001", stats_path="fake.h5",
-                genes=["Sst"], gene_mapping=gene_mapping, level="cluster",
-            )
-
-        with (tmp_taxonomy / "cluster.yaml").open() as fh:
-            data = yaml.safe_load(fh)
-
-        node1 = data["nodes"][0]
-        genes = node1["precomputed_expression"]["genes"]
-        sst_entries = [g for g in genes if g["symbol"] == "Sst"]
-        assert len(sst_entries) == 1, "Sst should not be duplicated"
-        assert sst_entries[0]["mean_expression"] == 9.9
+            assert data2["nodes"][1]["electrophysiology"]["firing_pattern"] == "fast-spiking"
 
 
 class TestReingest:
     def test_reingest_preserves_enrichment(self, tmp_taxonomy: Path, tmp_path: Path):
-        """Re-ingest preserves precomputed_expression from old data."""
+        """Re-ingest preserves enrichment fields from old data."""
         # Create a "new source" JSON that the ingest functions will process
         # We'll mock the ingest to write known data to the temp dir
         new_nodes = [
@@ -442,7 +218,7 @@ class TestReingest:
                 "taxonomy_level": "CLUSTER",
                 "definition_basis": "ATLAS_TRANSCRIPTOMIC",
                 "is_terminal": True,
-                "markers": [{"symbol": "Sst", "category": "DEFINING"}],
+                "markers": [{"name_in_source": "Sst", "category": "DEFINING"}],
             },
             {
                 "id": "TEST:CLUS_002",
@@ -452,8 +228,8 @@ class TestReingest:
                 "taxonomy_level": "CLUSTER",
                 "definition_basis": "ATLAS_TRANSCRIPTOMIC",
                 "is_terminal": True,
-                "markers": [{"symbol": "Pvalb", "category": "DEFINING"}],
-                # No precomputed_expression in new source
+                "markers": [{"name_in_source": "Pvalb", "category": "DEFINING"}],
+                # No electrophysiology in new source
             },
             {
                 "id": "TEST:CLUS_003",
@@ -515,8 +291,8 @@ class TestReingest:
 
         nodes_by_acc = {n["cell_set_accession"]: n for n in data["nodes"]}
         assert nodes_by_acc["CLUS_002"]["name"] == "Cluster 2 Updated"
-        assert nodes_by_acc["CLUS_002"]["precomputed_expression"]["source"] == "old_stats.h5"
-        assert "precomputed_expression" not in nodes_by_acc["CLUS_001"]
+        assert nodes_by_acc["CLUS_002"]["electrophysiology"]["firing_pattern"] == "fast-spiking"
+        assert "electrophysiology" not in nodes_by_acc["CLUS_001"]
         assert "CLUS_003" in nodes_by_acc
 
         # Verify meta preserved mapmycells
@@ -582,212 +358,12 @@ class TestCLI:
             capture_output=True, text=True,
         )
         assert result.returncode == 0
-        assert "add-expression" in result.stdout
+        assert "warm-expression-cache" in result.stdout
         assert "reingest" in result.stdout
-
-    def test_add_expression_help(self):
-        import subprocess
-        result = subprocess.run(
-            ["uv", "run", "python", "-m", "evidencell.taxonomy_ops", "add-expression", "--help"],
-            capture_output=True, text=True,
-        )
-        assert result.returncode == 0
-        assert "gene_mapping" in result.stdout
+        assert "add-expression" not in result.stdout
 
 
-# ── AT artifact producer (Phase 1 commit 5) ─────────────────────────────────
-
-
-def _make_run_dir(tmp_path: Path, taxonomy_id: str = "TESTTX") -> Path:
-    """Build a minimal MapMyCells run dir with f1_matrix.csv + manifest.yaml."""
-    run_dir = tmp_path / "run_dir"
-    run_dir.mkdir()
-    (run_dir / "f1_matrix.csv").write_text(
-        "source_label,level,target_name,n_cells,coverage,purity,f1,mean_boot,median_boot\n"
-        "Sst-OLM,supertype,0216 Sst Gaba_3,43,0.93,0.52,0.67,0.95,0.95\n"
-        "Sst-OLM,cluster,0769 Sst Gaba_3,30,0.85,0.40,0.55,0.90,0.90\n"
-        "Sst-OLM,cluster,low_hit,3,0.10,0.05,0.07,0.10,0.10\n"
-        "Htr3a-OLM,cluster,other,5,0.50,0.30,0.40,0.50,0.50\n"
-    )
-    manifest = {
-        "id": "at_run_test",
-        "record_type": "AnnotationTransferRun",
-        "target_taxonomy_id": taxonomy_id,
-        "source_dataset_accession": "GEO:GSETEST",
-    }
-    (run_dir / "manifest.yaml").write_text(yaml.safe_dump(manifest))
-    return run_dir
-
-
-def _make_taxonomy_db(tmp_path: Path, taxonomy_id: str = "TESTTX") -> Path:
-    """Build a minimal taxonomy SQLite DB with two named nodes for resolution."""
-    import sqlite3
-    db_path = tmp_path / "kb" / "taxonomy" / taxonomy_id / f"{taxonomy_id}.db"
-    db_path.parent.mkdir(parents=True)
-    con = sqlite3.connect(db_path)
-    con.execute(
-        "CREATE TABLE nodes (node_id TEXT PRIMARY KEY, label TEXT, "
-        "taxonomy_level TEXT, taxonomy_rank INTEGER)"
-    )
-    con.executemany(
-        "INSERT INTO nodes(node_id, label, taxonomy_level, taxonomy_rank) "
-        "VALUES (?, ?, ?, ?)",
-        [
-            ("CS_TESTTX_SUPT_0216", "0216 Sst Gaba_3", "supertype", 1),
-            ("CS_TESTTX_CLUS_0769", "0769 Sst Gaba_3", "cluster", 0),
-        ],
-    )
-    con.commit()
-    con.close()
-    return db_path
-
-
-def test_extract_at_f1_artifact_basic(tmp_path, monkeypatch):
-    """End-to-end producer run: filter f1_matrix, resolve labels, write artifact."""
-    import evidencell.paths as paths_mod
-    monkeypatch.setattr(paths_mod, "repo_root", lambda: tmp_path)
-    monkeypatch.setattr(
-        paths_mod, "taxonomy_db_path",
-        lambda tid: tmp_path / "kb" / "taxonomy" / tid / f"{tid}.db",
-    )
-
-    run_dir = _make_run_dir(tmp_path)
-    _make_taxonomy_db(tmp_path)
-
-    result = extract_at_f1_artifact(
-        run_dir=run_dir,
-        classical_node_id="olm_test",
-        source_cluster_label="Sst-OLM",
-        region="hippocampus",
-        f1_floor=0.2,
-    )
-
-    assert result["taxonomy_id"] == "TESTTX"
-    assert result["run_id"] == "at_run_test"
-    assert result["hits"] == 2  # supertype + cluster; the 0.07 row is below floor
-    assert result["unresolved"] == []
-
-    artifact_path = tmp_path / result["artifact_path"]
-    assert artifact_path.exists()
-    artifact = json.loads(artifact_path.read_text())
-    assert artifact["classical_node_id"] == "olm_test"
-    assert artifact["taxonomy_id"] == "TESTTX"
-    assert artifact["source_run_id"] == "at_run_test"
-    assert artifact["source_cluster_label"] == "Sst-OLM"
-    assert artifact["f1_floor"] == 0.2
-
-    accs = {h["target_accession"] for h in artifact["hits"]}
-    assert accs == {"CS_TESTTX_SUPT_0216", "CS_TESTTX_CLUS_0769"}
-
-
-def test_extract_at_f1_artifact_filters_by_floor(tmp_path, monkeypatch):
-    """F1 floor drops hits below the threshold."""
-    import evidencell.paths as paths_mod
-    monkeypatch.setattr(paths_mod, "repo_root", lambda: tmp_path)
-    monkeypatch.setattr(
-        paths_mod, "taxonomy_db_path",
-        lambda tid: tmp_path / "kb" / "taxonomy" / tid / f"{tid}.db",
-    )
-
-    run_dir = _make_run_dir(tmp_path)
-    _make_taxonomy_db(tmp_path)
-
-    result = extract_at_f1_artifact(
-        run_dir=run_dir,
-        classical_node_id="olm_test",
-        source_cluster_label="Sst-OLM",
-        region="hippocampus",
-        f1_floor=0.6,  # only the supertype 0.67 hit qualifies
-    )
-    assert result["hits"] == 1
-
-
-def test_extract_at_f1_artifact_filters_by_levels(tmp_path, monkeypatch):
-    """target_levels restricts to the listed levels."""
-    import evidencell.paths as paths_mod
-    monkeypatch.setattr(paths_mod, "repo_root", lambda: tmp_path)
-    monkeypatch.setattr(
-        paths_mod, "taxonomy_db_path",
-        lambda tid: tmp_path / "kb" / "taxonomy" / tid / f"{tid}.db",
-    )
-
-    run_dir = _make_run_dir(tmp_path)
-    _make_taxonomy_db(tmp_path)
-
-    result = extract_at_f1_artifact(
-        run_dir=run_dir,
-        classical_node_id="olm_test",
-        source_cluster_label="Sst-OLM",
-        region="hippocampus",
-        f1_floor=0.2,
-        target_levels=["supertype"],
-    )
-    assert result["hits"] == 1
-
-
-def test_extract_at_f1_artifact_unresolved(tmp_path, monkeypatch):
-    """target_name not present in taxonomy DB lands in `unresolved`."""
-    import evidencell.paths as paths_mod
-    monkeypatch.setattr(paths_mod, "repo_root", lambda: tmp_path)
-    monkeypatch.setattr(
-        paths_mod, "taxonomy_db_path",
-        lambda tid: tmp_path / "kb" / "taxonomy" / tid / f"{tid}.db",
-    )
-
-    run_dir = _make_run_dir(tmp_path)
-
-    # Create DB with a different label than what's in f1_matrix
-    import sqlite3
-    db_path = tmp_path / "kb" / "taxonomy" / "TESTTX" / "TESTTX.db"
-    db_path.parent.mkdir(parents=True)
-    con = sqlite3.connect(db_path)
-    con.execute(
-        "CREATE TABLE nodes (node_id TEXT, label TEXT, taxonomy_level TEXT, taxonomy_rank INTEGER)"
-    )
-    con.execute(
-        "INSERT INTO nodes VALUES (?, ?, ?, ?)",
-        ("CS_X", "Different Label", "supertype", 1),
-    )
-    con.commit()
-    con.close()
-
-    result = extract_at_f1_artifact(
-        run_dir=run_dir,
-        classical_node_id="olm_test",
-        source_cluster_label="Sst-OLM",
-        region="hippocampus",
-        f1_floor=0.2,
-    )
-    assert result["hits"] == 0
-    assert len(result["unresolved"]) == 2  # supertype + cluster row both unresolved
-
-
-def test_extract_at_f1_artifact_missing_run_dir(tmp_path):
-    """Missing f1_matrix.csv raises FileNotFoundError."""
-    bad_dir = tmp_path / "nonexistent"
-    with pytest.raises(FileNotFoundError, match="f1_matrix.csv"):
-        extract_at_f1_artifact(
-            run_dir=bad_dir,
-            classical_node_id="x",
-            source_cluster_label="x",
-            region="x",
-        )
-
-
-class TestAtExtractF1CLI:
-    def test_at_extract_f1_help(self):
-        import subprocess
-        result = subprocess.run(
-            ["uv", "run", "python", "-m", "evidencell.taxonomy_ops",
-             "at-extract-f1", "--help"],
-            capture_output=True, text=True,
-        )
-        assert result.returncode == 0
-        assert "source_cluster_label" in result.stdout
-        assert "--floor" in result.stdout
-
-
-# ── Phase 1 commit 10: proactive enrichment driver ──────────────────────────
+# ── KB marker union (drives warm-expression-cache) ──────────────────────────
 
 
 def _make_kb_graphs(tmp_path: Path) -> Path:
@@ -801,15 +377,15 @@ def _make_kb_graphs(tmp_path: Path) -> Path:
                 "id": "lit_alpha",
                 "name": "Alpha cell",
                 "definition_basis": "ARTIFICIAL",
-                "defining_markers": [{"symbol": "Sst"}, {"symbol": "Calb1"}],
-                "neuropeptides": [{"symbol": "Npy"}],
-                "negative_markers": [{"symbol": "Pvalb"}],
+                "defining_markers": [{"name_in_source": "Sst"}, {"name_in_source": "Calb1"}],
+                "neuropeptides": [{"name_in_source": "Npy"}],
+                "negative_markers": [{"name_in_source": "Pvalb"}],
             },
             {
                 "id": "lit_beta",
                 "name": "Beta cell",
                 "definition_basis": "ARTIFICIAL",
-                "defining_markers": [{"symbol": "Sst"}, {"symbol": "Vip"}],
+                "defining_markers": [{"name_in_source": "Sst"}, {"name_in_source": "Vip"}],
                 "neuropeptides": [],
                 "negative_markers": [],
             },
@@ -817,8 +393,8 @@ def _make_kb_graphs(tmp_path: Path) -> Path:
                 "id": "atlas_node",
                 "name": "Atlas cluster",
                 "definition_basis": "ATLAS_TRANSCRIPTOMIC",
-                "defining_markers": [{"symbol": "Foo"}],  # must be ignored
-                "neuropeptides": [{"symbol": "Bar"}],     # must be ignored
+                "defining_markers": [{"name_in_source": "Foo"}],  # must be ignored
+                "neuropeptides": [{"name_in_source": "Bar"}],     # must be ignored
             },
         ]
     }
@@ -834,16 +410,38 @@ def test_collect_kb_marker_union_unions_lit_node_markers(tmp_path, monkeypatch):
     monkeypatch.setattr(paths_mod, "repo_root", lambda: tmp_path)
 
     union = collect_kb_marker_union()
-    assert union == {"Sst", "Calb1", "Npy", "Pvalb", "Vip"}
+    assert set(union) == {"Sst", "Calb1", "Npy", "Pvalb", "Vip"}
     assert "Foo" not in union  # atlas-node markers excluded
     assert "Bar" not in union
 
 
+def test_collect_kb_marker_union_keeps_each_markers_pin(tmp_path, monkeypatch):
+    """Review #3: CB means Calb1 in one node and Cnr1 in another. Each pin
+    gets its own key so both genes are warmed, not the first one seen."""
+    import evidencell.paths as paths_mod
+    from evidencell.gene_identity import NO_GENE, Pin
+
+    g_dir = tmp_path / "kb" / "graphs" / "r"
+    g_dir.mkdir(parents=True)
+    calb1 = {"name_in_source": "CB", "symbol": "Calb1", "ncbi_gene_id": "NCBIGene:12307"}
+    cnr1 = {"name_in_source": "CB", "symbol": "Cnr1", "ncbi_gene_id": "NCBIGene:12801"}
+    (g_dir / "g.yaml").write_text(yaml.safe_dump({"nodes": [
+        {"id": "a", "defining_markers": [calb1, {"name_in_source": "PSA-NCAM"}]},
+        {"id": "b", "negative_markers": [cnr1], "defining_markers": [dict(calb1)]},
+    ]}))
+    monkeypatch.setattr(paths_mod, "repo_root", lambda: tmp_path)
+    assert collect_kb_marker_union() == {
+        "CB [NCBIGene:12307]": Pin("NCBIGene:12307", "Calb1"),
+        "CB [NCBIGene:12801]": Pin("NCBIGene:12801", "Cnr1"),
+        "PSA-NCAM": NO_GENE,
+    }
+
+
 def test_collect_kb_marker_union_handles_no_kb_dir(tmp_path, monkeypatch):
-    """No kb/graphs directory → empty set, no error."""
+    """No kb/graphs directory → empty result, no error."""
     import evidencell.paths as paths_mod
     monkeypatch.setattr(paths_mod, "repo_root", lambda: tmp_path)
-    assert collect_kb_marker_union() == set()
+    assert collect_kb_marker_union() == {}
 
 
 def test_collect_kb_marker_union_skips_unparseable(tmp_path, monkeypatch):
@@ -856,7 +454,7 @@ def test_collect_kb_marker_union_skips_unparseable(tmp_path, monkeypatch):
         "nodes": [{
             "id": "x",
             "definition_basis": "ARTIFICIAL",
-            "defining_markers": [{"symbol": "Sst"}],
+            "defining_markers": [{"name_in_source": "Sst"}],
         }]
     }))
     monkeypatch.setattr(paths_mod, "repo_root", lambda: tmp_path)
@@ -864,13 +462,38 @@ def test_collect_kb_marker_union_skips_unparseable(tmp_path, monkeypatch):
     assert "Sst" in union
 
 
-class TestEnrichMarkerUnionCLI:
+class TestWarmExpressionCacheCLI:
     def test_help(self):
         import subprocess
         result = subprocess.run(
             ["uv", "run", "python", "-m", "evidencell.taxonomy_ops",
-             "enrich-marker-union", "--help"],
+             "warm-expression-cache", "--help"],
             capture_output=True, text=True,
         )
         assert result.returncode == 0
-        assert "stats_h5" in result.stdout
+        assert "taxonomy_id" in result.stdout
+
+
+def test_refresh_expression_all_stops_before_writing_when_stats_missing(tmp_path, monkeypatch, capsys):
+    """PR #207 review: a missing stats file must stop refresh-expression-all
+    with the fix, not a traceback partway through the sweep."""
+    from evidencell import refresh_expression_pcs as rep
+    from evidencell.expression_cache import ExpressionUnavailable
+
+    graphs = tmp_path / "kb" / "graphs"
+    graphs.mkdir(parents=True)
+    for name in ("a.yaml", "b.yaml"):
+        (graphs / name).write_text("nodes: []\n")
+    monkeypatch.setattr(rep, "repo_root", lambda: tmp_path)
+    calls: list[tuple[str, bool]] = []
+
+    def fake_refresh(path, *, dry_run=False):
+        calls.append((path.name, dry_run))
+        if path.name == "b.yaml":
+            raise ExpressionUnavailable("stats missing. Run: just fetch-mapmycells T1")
+        return {"pcs_updated": 0, "changes": []}
+
+    monkeypatch.setattr(rep, "refresh_graph", fake_refresh)
+    assert rep.main(["--all"]) == 1
+    assert all(dry for _, dry in calls)  # nothing written
+    assert "Run: just fetch-mapmycells T1" in capsys.readouterr().err

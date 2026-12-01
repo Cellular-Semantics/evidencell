@@ -8,7 +8,6 @@ from pathlib import Path
 import gzip
 from contextlib import contextmanager
 
-import yaml
 
 
 def repo_root() -> Path:
@@ -21,31 +20,49 @@ def repo_root() -> Path:
     raise RuntimeError("Cannot locate repo root (no schema/ directory found)")
 
 
+ATLAS_BASIS = "ATLAS_TRANSCRIPTOMIC"
+
+
+class AmbiguousNodeError(RuntimeError):
+    """A node_id is canonically defined in more than one KB graph file."""
+
+
 def find_node_file(node_id: str) -> Path:
-    """Return the YAML file that contains the CellTypeNode with this node_id.
+    """Return the YAML file that canonically defines this node_id.
 
     Workflows should always call this rather than constructing paths directly.
-    Scans kb/graphs/ for a YAML containing the node_id.
 
-    Raises FileNotFoundError if no YAML in the KB contains the node_id.
+    A node_id defined canonically in exactly one file resolves to that file,
+    even if atlas stubs for the same id exist elsewhere. An id that appears
+    only as a stub resolves to the first such file.
+
+    Raises FileNotFoundError if no YAML under kb/graphs/ defines the id,
+    AmbiguousNodeError if more than one file canonically defines it, and
+    kb_index.KbIndexError if any file under kb/graphs/ cannot be parsed.
     """
+    # Imported here: kb_index imports this module for repo_root and ATLAS_BASIS.
+    from evidencell.kb_index import get_index
+
+    matches = [(r.source_file, r.is_stub) for r in get_index().nodes.get(node_id, [])]
+    if not matches:
+        raise FileNotFoundError(
+            f"Node '{node_id}' not found in any KB YAML under kb/graphs/. "
+            "Check node_id spelling or run 'just qc' to validate the KB."
+        )
     root = repo_root()
-    kb_dir = root / "kb" / "graphs"
-    if kb_dir.exists():
-        for yaml_file in sorted(kb_dir.rglob("*.yaml")):
-            try:
-                with yaml_file.open() as fh:
-                    data = yaml.safe_load(fh)
-            except Exception:
-                continue
-            nodes = data.get("nodes", []) if isinstance(data, dict) else []
-            for node in nodes:
-                if isinstance(node, dict) and node.get("id") == node_id:
-                    return yaml_file
-    raise FileNotFoundError(
-        f"Node '{node_id}' not found in any KB YAML under kb/graphs/. "
-        "Check node_id spelling or run 'just qc' to validate the KB."
-    )
+    # dict.fromkeys dedupes while keeping order: a node id repeated *within*
+    # one file is an intra-file duplicate, which validate.structural_checks
+    # owns. Without this it would be reported here as "defined in 2 files:
+    # a.yaml, a.yaml".
+    canonical = list(dict.fromkeys(path for path, is_stub in matches if not is_stub))
+    if len(canonical) > 1:
+        listed = ", ".join(str(p.relative_to(root)) for p in canonical)
+        raise AmbiguousNodeError(
+            f"Node '{node_id}' is canonically defined in {len(canonical)} files: "
+            f"{listed}. Exactly one file must define it; resolve the duplicate "
+            "before continuing."
+        )
+    return canonical[0] if canonical else matches[0][0]
 
 
 def region_from_graph(graph_file: Path) -> str:
@@ -60,15 +77,19 @@ def region_from_graph(graph_file: Path) -> str:
     raise ValueError(f"Cannot extract region from graph path: {graph_file}")
 
 
-def refs_path_for_graph(graph_file: Path) -> Path:
-    """Return the references.json path for a given graph YAML file."""
-    region = region_from_graph(graph_file)
-    return repo_root() / "references" / region / "references.json"
+def refs_dir_for_graph(graph_file: Path) -> Path:
+    """Return the reference-store directory for a given graph YAML file.
+
+    The store is a directory (papers/ + quotes/ + sources/), not a file. Use
+    `references.load_papers()` / `load_quotes()` to read it, and
+    `references.store_exists()` — never `Path.exists()` — to test for it.
+    """
+    return refs_dir_for_region(region_from_graph(graph_file))
 
 
-def refs_path_for_region(region: str) -> Path:
-    """Return the references.json path for a named region."""
-    return repo_root() / "references" / region / "references.json"
+def refs_dir_for_region(region: str) -> Path:
+    """Return the reference-store directory for a named region."""
+    return repo_root() / "references" / region
 
 
 def reports_dir_for_region(region: str) -> Path:
@@ -160,3 +181,8 @@ def at_runs_dir() -> Path:
 def at_run_index_path() -> Path:
     """Return the AT run registry index path."""
     return at_runs_dir() / "index.yaml"
+
+
+def de_runs_dir() -> Path:
+    """Return the differential expression runs directory."""
+    return repo_root() / "kb" / "de_runs"

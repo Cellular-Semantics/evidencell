@@ -96,11 +96,54 @@ migrate-at-metrics:
 refresh-at-metrics *ARGS:
     uv run python -m evidencell.at_metrics refresh {{ARGS}}
 
+# Pre-mapping check: which classical nodes' declared at_source_sets have an
+# AT run (resolved) vs not (UNRESOLVED). Report-only; exits non-zero if any
+# UNRESOLVED. Run before map-cell-type; for UNRESOLVED rows run annotation-transfer.
+# Scope: named node ids, --region REGION, or (neither) the whole KB.
+# Every row is checked against the one TAXONOMY_ID given. A source whose run
+# targets a different taxonomy shows as "NO RUN ON {taxonomy_id}" and still
+# exits non-zero, so a scope mixing taxonomies (whole KB, BG) is a report,
+# not a gate: gate on named nodes or a single-taxonomy region.
+# Usage: just at-coverage CCN20230722 olm_cell_ca1
+#        just at-coverage CCN20230722 --region hippocampus
+[group('at_metrics')]
+at-coverage taxonomy_id *ARGS:
+    uv run python -m evidencell.at_metrics at-coverage {{taxonomy_id}} {{ARGS}}
+
 # Regenerate src/evidencell/_models.py (Pydantic classes from LinkML schema)
 [group('schema')]
 gen-models:
     uv run gen-pydantic {{schema}} > src/evidencell/_models.py
     @echo "Regenerated src/evidencell/_models.py from {{schema}}"
+
+# Write the part of the schema needed to author a node file (graph header,
+# CellTypeNode, and every class and enum they reach) as LinkML YAML.
+# Workflow prompts give agents this instead of hand-written field lists.
+# Usage: just schema-subset -o research/{region}/{run}/schema_subset.yaml
+[group('schema')]
+schema-subset *ARGS:
+    @uv run python -m evidencell.schema_subset {{ARGS}}
+
+# Regenerate the reference-store Pydantic models from schema/references.yaml
+[group('schema')]
+gen-refs-models:
+    uv run gen-pydantic schema/references.yaml > src/evidencell/_refs_models.py
+    @echo "Regenerated src/evidencell/_refs_models.py from schema/references.yaml"
+
+# Check src/evidencell/_refs_models.py is up to date; fails if drift
+[group('schema')]
+check-refs-models:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    tmpfile=$(mktemp)
+    uv run gen-pydantic schema/references.yaml > "$tmpfile"
+    if diff -q "$tmpfile" src/evidencell/_refs_models.py >/dev/null; then
+        echo "src/evidencell/_refs_models.py is up to date."
+    else
+        echo "ERROR: src/evidencell/_refs_models.py is out of sync with schema/references.yaml."
+        echo "Run: just gen-refs-models"
+        exit 1
+    fi
 
 # Check src/evidencell/_models.py is up to date with the schema; fails if drift
 [group('schema')]
@@ -139,27 +182,15 @@ validate-at-results-all:
 
 # Validate all KB graph files (kb/graphs/)
 [group('validation')]
-validate-all:
+validate-all *ARGS:
     #!/usr/bin/env bash
     set -euo pipefail
     files=$(find {{kb_dir}} \( -name "*.yaml" -o -name "*.yaml.gz" \) 2>/dev/null)
     if [ -z "$files" ]; then echo "No files in {{kb_dir}} yet."; exit 0; fi
-    failed=0
-    tmpdir=$(mktemp -d)
-    trap "rm -rf $tmpdir" EXIT
-    for f in $files; do
-        echo "Validating $f..."
-        if [[ "$f" == *.yaml.gz ]]; then
-            # linkml-validate doesn't read gzip; gunzip to a tempfile
-            # preserving the .yaml suffix so its parser is happy.
-            tmp="$tmpdir/$(basename "$f" .gz)"
-            gunzip -c "$f" > "$tmp"
-            uv run linkml-validate -s {{schema}} "$tmp" || failed=1
-        else
-            uv run linkml-validate -s {{schema}} "$f" || failed=1
-        fi
-    done
-    [ $failed -eq 0 ] && echo "All KB files valid." || { echo "Validation failed."; exit 1; }
+    # One process, schema compiled once. Spawning linkml-validate per file cost
+    # ~1.2s each; at one file per component that dominates. Gzip is handled
+    # in-process (the linkml-validate CLI cannot read it).
+    uv run python -m evidencell.validate_batch -s {{schema}} {{ARGS}} $files
 
 # Validate ontology terms (CL, UBERON, NCBITaxon) in all KB graph files
 # Requires OAK SQLite DBs (run just fetch-oak-dbs first)
@@ -199,9 +230,55 @@ validate-at-blind *ARGS:
 
 # ── QC (full suite) ────────────────────────────────────────────────────────────
 
+# Content provenance sweep over kb/ + reports/ — quote_keys, PMIDs, DOIs and AT
+# run_refs must resolve against the validated stores. These are the pre-edit
+# hook's checks run corpus-wide, so they also catch writes that bypassed the
+# hook (scripts, bulk migrations, PRs).
+# Usage: just qc-content
+#        just qc-content --kb-only
+#        just qc-content --strict          # warnings count as failures
+#        just qc-content --json report.json
+[group('qc')]
+qc-content *ARGS:
+    uv run python -m evidencell.qc_content {{ARGS}}
+
+# One-time: split references.json into papers/ + quotes/ per region.
+# Round-trip is verified before the monolith is deleted; nothing is removed
+# unless the split store reloads to exactly what the monolith held.
+# Usage: just migrate-refs-split --dry-run
+#        just migrate-refs-split
+[group('references')]
+migrate-refs-split *ARGS:
+    uv run python -m evidencell.migrate_refs {{ARGS}}
+
+# Resolve Semantic Scholar corpus IDs to PMID/DOI, offline-first (validated
+# reference stores, then cached paper catalogues, then the S2 API). Use this
+# instead of reading a catalogue by hand — it is the step that stops a
+# citation being typed from memory.
+# Usage: just fetch-reference CorpusId:10664418
+#        just fetch-reference CorpusId:10664418 --offline
+#        just fetch-reference --verify-pmid 29412992     # does this PMID exist?
+[group('references')]
+fetch-reference *ARGS:
+    uv run python -m evidencell.fetch {{ARGS}}
+
+# Drop baseline entries whose findings no longer occur. Removes only — it can
+# never accept a new failure. Run after fixing content; a stale entry would
+# otherwise silently re-accept the same bad citation if it came back.
+[group('qc')]
+qc-content-prune:
+    uv run python -m evidencell.qc_content --prune-baseline
+
+# Re-accept all current content findings as the baseline. Run only when
+# deliberately resetting the backlog — never to silence a new failure.
+[group('qc')]
+qc-content-baseline:
+    uv run python -m evidencell.qc_content --write-baseline
+
 # QC gate for all KB graph files — must pass before committing
 [group('qc')]
 qc: validate-all validate-terms
+    just qc-content --baseline
     @echo "All QC checks passed."
 
 # ── Tests ──────────────────────────────────────────────────────────────────────
@@ -263,8 +340,8 @@ ingest-report region pdf_file:
     echo "Region: {{region}}"
     echo "PDF:    {{pdf_file}}"
     echo ""
-    echo "Existing KB nodes in region (if any):"
-    grep -rh "^  - id:" kb/ --include="*.yaml" 2>/dev/null | grep -i "{{region}}" | sed 's/  - id: /    /' | sort || echo "    (none yet)"
+    echo "Existing KB nodes in region (from the KB index):"
+    uv run python -m evidencell.kb_index region "{{region}}" | grep '^- id:' | sed 's/^- id: /    /' || echo "    (none yet)"
     echo ""
     echo "Inputs validated. Proceeding with workflows/asta-report-ingest.md"
 
@@ -284,7 +361,9 @@ fetch-taxonomy-kg cypher_file taxonomy_id *ARGS:
 ingest-taxonomy-yaml taxonomy_file taxonomy_id:
     uv run python -m evidencell.taxonomy_db ingest {{taxonomy_file}} {{taxonomy_id}}
 
-# Build SQLite query index from YAML reference files (no source JSON required)
+# Build SQLite query index from YAML reference files (no source JSON required).
+# Loads the gene identity tables from gene_ids.tsv.gz (#216).
+# Expression cache tables start empty and fill on use from the stats HDF5.
 # Usage: just build-taxonomy-db CCN20230722
 [group('workflows')]
 build-taxonomy-db taxonomy_id:
@@ -296,6 +375,57 @@ build-taxonomy-db taxonomy_id:
 ingest-taxonomy-db taxonomy_file taxonomy_id:
     just ingest-taxonomy-yaml {{taxonomy_file}} {{taxonomy_id}}
     just build-taxonomy-db {{taxonomy_id}}
+
+# Download the MapMyCells precomputed-stats HDF5 (and query markers) for a
+# taxonomy, to the canonical repo-root path conf/mapmycells/{taxonomy_id}/.
+#
+# URLs are NOT hardcoded here -- annotation_transfer/src/annotation_transfer/
+# taxonomies.py is the single authority, keyed by taxonomy id. The stats file is
+# a runtime dependency for mapping: atlas expression is read from it on demand
+# and cached in the taxonomy DB (evidencell.expression_cache, #189). The cache
+# records the filename it was filled from, so reports cite it by name.
+#
+# These files are large (WMBv1 1.4GB, HMBA BG 1.1GB) and are gitignored.
+# Existing files are left alone; pass --force to re-download.
+# Usage: just fetch-mapmycells CCN20230722
+#        just fetch-mapmycells CCN20250428 --force
+[group('setup')]
+fetch-mapmycells taxonomy_id *FLAGS:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    force=""
+    for f in {{FLAGS}}; do [ "$f" = "--force" ] && force=1; done
+    urls=$(PYTHONPATH=annotation_transfer/src uv run python -c "
+    from annotation_transfer.taxonomies import _BUILTIN_TAXONOMIES as T
+    import sys
+    spec = T.get('{{taxonomy_id}}')
+    if spec is None:
+        sys.exit(f\"unknown taxonomy '{{taxonomy_id}}'; known: {', '.join(sorted(T))}\")
+    if not spec.stats_s3_url:
+        sys.exit(f\"'{{taxonomy_id}}' ({spec.name}) has no stats_s3_url in the registry — \"
+                 f\"web-only, or the URL has not been recorded yet.\")
+    print(spec.stats_s3_url)
+    print(spec.markers_s3_url or '')
+    ")
+    stats=$(echo "$urls" | sed -n 1p)
+    markers=$(echo "$urls" | sed -n 2p)
+    dest="conf/mapmycells/{{taxonomy_id}}"
+    mkdir -p "$dest"
+    for url in $stats $markers; do
+        [ -z "$url" ] && continue
+        out="$dest/$(basename "$url")"
+        if [ -f "$out" ] && [ -z "$force" ]; then
+            echo "  exists, skipping: $out  ($(du -h "$out" | cut -f1))"
+            continue
+        fi
+        # tolower(), not IGNORECASE -- the latter is a gawk extension and this
+        # runs under BSD awk on macOS, where it silently matches nothing.
+        size=$(curl -sIL --max-time 30 "$url" | tr -d '\r' \
+               | awk 'tolower($1)=="content-length:"{n=$2} END{if(n>0) printf "%.1f GB", n/1073741824; else printf "unknown size"}')
+        echo "  downloading $size -> $out"
+        curl -fL --progress-bar "$url" -o "$out"
+    done
+    echo "Done. find-candidates / emit-stage-b read expression from it on demand."
 
 # Download the latest BICAN Mouse Brain Atlas Ontology (OBO JSON) to conf/mba/mbao-full.json
 # Run once; file is not committed to git (.gitignore)
@@ -312,35 +442,20 @@ build-anat-closure taxonomy_id:
 
 # ── Taxonomy update operations ────────────────────────────────────────────────
 
-# Add precomputed expression profiles to taxonomy nodes from HDF5 stats
-# Requires: gene mapping TSV (generate with just generate-gene-mapping)
-# Usage: just add-expression CCN20230722 path/to/stats.h5 path/to/gene_mapping.tsv Sst Pvalb Cck
+# Pre-load expression for every marker named on a KB classical node into the
+# taxonomy DB's expression cache, and list genes that can't be measured.
+# Optional: the cache fills on first use by find-candidates / emit-stage-b /
+# refresh-*. Needs the stats file (just fetch-mapmycells) and the gene tables
+# (kb/taxonomy/{taxonomy_id}/gene_ids.tsv.gz, loaded by build-taxonomy-db).
+# Usage: just warm-expression-cache CCN20230722
 [group('workflows')]
-add-expression taxonomy_id stats_h5 gene_mapping +GENES:
-    uv run python -m evidencell.taxonomy_ops add-expression {{taxonomy_id}} {{stats_h5}} {{gene_mapping}} {{GENES}}
-
-# Add expression to both cluster and supertype levels
-# Usage: just add-expression-all CCN20230722 path/to/stats.h5 path/to/gene_mapping.tsv Sst Pvalb
-[group('workflows')]
-add-expression-all taxonomy_id stats_h5 gene_mapping +GENES:
-    uv run python -m evidencell.taxonomy_ops add-expression {{taxonomy_id}} {{stats_h5}} {{gene_mapping}} {{GENES}} --supertype
-
-# Proactive enrichment: scan kb/graphs/**/*.yaml for non-atlas nodes, collect
-# the union of all (defining_markers + neuropeptides + negative_markers)
-# symbols, and enrich every taxonomy node at cluster + supertype levels with
-# precomputed_expression for that union.
-# Replaces the per-mapping Step 2b in workflows/map-cell-type.md so that
-# find-candidates always sees full quantitative data on candidates.
-# Re-run when classical nodes are added or their marker lists change.
-# Usage: just enrich-marker-union CCN20230722 conf/mapmycells/CCN20230722/precomputed_stats.h5 conf/gene_mapping_CCN20230722.tsv
-[group('workflows')]
-enrich-marker-union taxonomy_id stats_h5 gene_mapping:
-    uv run python -m evidencell.taxonomy_ops enrich-marker-union {{taxonomy_id}} {{stats_h5}} {{gene_mapping}}
+warm-expression-cache taxonomy_id:
+    uv run python -m evidencell.taxonomy_ops warm-expression-cache {{taxonomy_id}}
 
 # Refresh stale atlas-side expression on marker-family PropertyComparisons.
 # Sweeps MappingEdge.property_comparisons entries whose node_b_value is
 # "not resolvable from atlas metadata" (or similar) and rewrites them with
-# the current mean_expression value from kb/taxonomy/{id}/{level}.yaml.
+# the current mean expression, read through the taxonomy DB's on-demand cache.
 # Usage: just refresh-expression kb/graphs/region/file.yaml
 #        just refresh-expression-all
 [group('workflows')]
@@ -363,13 +478,34 @@ reingest taxonomy_id source_json *ARGS:
 reingest-dry taxonomy_id source_json:
     uv run python -m evidencell.taxonomy_ops reingest {{taxonomy_id}} {{source_json}} --dry-run
 
-# Generate gene mapping TSV from HDF5 stats via mygene API
-# Run once per stats file; output reusable across add-expression calls
-# Requires: uv add mygene
-# Usage: just generate-gene-mapping path/to/stats.h5 conf/gene_mapping_CCN20230722.tsv
+# Build the taxonomy's gene identity table (#216): the stats file's Ensembl IDs
+# → NCBIGene + label + taxon (Translator NodeNormalization) + every name each
+# gene goes by (Translator Name Resolver /synonyms). Writes the committed
+# kb/taxonomy/{taxonomy_id}/gene_ids.tsv.gz, which build-taxonomy-db loads
+# offline into the genes / gene_synonyms tables. Network; ~10 min for WMB.
+# Re-run only to refresh deliberately (new stats file or Translator release):
+# commit the diff after review, then rebuild the DB.
+# Usage: just build-gene-ids CCN20230722
 [group('workflows')]
-generate-gene-mapping stats_h5 output:
-    uv run python -m evidencell.taxonomy_ops generate-gene-mapping {{stats_h5}} {{output}}
+build-gene-ids taxonomy_id:
+    uv run python -m evidencell.gene_identity fetch {{taxonomy_id}}
+
+# Candidate genes for classical marker names (protein names, abbreviations,
+# symbols), as JSON — for setting a marker's ncbi_gene_id at curation time.
+# The lookup tool of the gene-id-curation skill; recording the result in the
+# KB: docs/marker_gene_ids.md.
+# Pass a taxonomy id to resolve offline against its genes, or an NCBITaxon CURIE
+# to query Name Resolver over that species' genes (network).
+# Usage: just resolve-gene-names CCN20230722 PV CB mGluR1
+#        just resolve-gene-names NCBITaxon:10116 CB nNOS
+[group('workflows')]
+resolve-gene-names target +names:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    case "{{target}}" in
+        NCBITaxon:*) uv run python -m evidencell.gene_identity resolve --taxon "{{target}}" {{names}} ;;
+        *)           uv run python -m evidencell.gene_identity resolve --taxonomy "{{target}}" {{names}} ;;
+    esac
 
 # Find candidate atlas matches for a classical node by querying the taxonomy DB
 # Extracts the node's property signature (markers, NT, anatomy) and scores taxonomy entries
@@ -413,19 +549,6 @@ refresh-property-comparisons graph_file node_id taxonomy_id rank *ARGS:
 backfill-discovery-score graph_file *ARGS:
     uv run python -m evidencell.discovery_score_backfill {{graph_file}} {{ARGS}}
 
-# Extract per-(classical, taxonomy) F1 artifact from a MapMyCells run dir.
-# Reads {run_dir}/f1_matrix.csv + manifest.yaml, filters by source_label and
-# F1 floor, resolves target labels to accessions via the taxonomy DB, writes
-# research/{region}/at/{classical_id}_{taxonomy_id}_f1.json.
-# The artifact is consumed by find-candidates as a Stage A scoring signal.
-# Usage: just at-extract-f1 \
-#          kb/annotation_transfer_runs/20260408_winterer_olm_mmc_wmbv1 \
-#          olm_hippocampus "Sst-OLM" hippocampus
-#        just at-extract-f1 ... --floor 0.3
-[group('workflows')]
-at-extract-f1 run_dir classical_id source_label region floor="0.2":
-    uv run python -m evidencell.taxonomy_ops at-extract-f1 \
-      {{run_dir}} {{classical_id}} "{{source_label}}" {{region}} --floor {{floor}}
 
 # Show taxonomy metadata (including mapmycells paths)
 # Usage: just show-meta CCN20230722
@@ -506,13 +629,32 @@ gen-toc TAXONOMY_ID *ARGS:
 gen-at-figure RUN_ID *ARGS:
     uv run python -m evidencell.at_figures {{RUN_ID}} {{ARGS}}
 
-# Surface candidate source-group pools from a KB graph (Phase 3 gen-report pre-pass).
+# Surface candidate source-group pools (Phase 3 gen-report pre-pass).
 # Emits JSON on stdout. Use --node to restrict to candidates involving a given lit_type.
-# Usage: just pool-candidates kb/graphs/hippocampus/hippocampus_GABAergic_interneurons.yaml
-#        just pool-candidates kb/graphs/hippocampus/hippocampus_OLM.yaml --node olm_hippocampus
+# Scope is the whole KB: a pair is compared when their AT evidence lands on the
+# same atlas accession, whatever file or region directory each lives in.
+# Usage: just pool-candidates --node olm_hippocampus
+#        just pool-candidates                          # every pair in the KB
 [group('reports')]
-pool-candidates GRAPH_FILE *ARGS:
-    uv run python -m evidencell.pool_candidates {{GRAPH_FILE}} {{ARGS}}
+pool-candidates *ARGS:
+    uv run python -m evidencell.pool_candidates {{ARGS}}
+
+# Render KB node files for review, with quote text filled in. Read-only.
+# KB YAML cites evidence by quote_key only, so a diff shows bare hashes; this
+# dereferences them against the region's reference store. Takes files or a
+# region directory. Prints to stdout unless --out is given.
+# With --base REF it renders only what changed vs the merge base with REF
+# (working tree, untracked files included): nodes, edges and the reference
+# store, quotes folded. This is what the node-review PR comment posts.
+# Diff-mode flags: --format json, --budget BYTES (default 60000; 0 = none),
+# --verbose (list metadata changes).
+# Usage: just node-review kb/graphs/locus_coeruleus
+#        just node-review kb/graphs/hippocampus/olm_cell_ca1.yaml --out review.md
+#        just node-review --base origin/main
+#        just node-review --base origin/main kb/graphs/thalamus --format json
+[group('reports')]
+node-review *ARGS:
+    uv run python -m evidencell.render_review {{ARGS}}
 
 # Parse Phase 3 verdict blocks from a report and write the holistic
 # verdict + currency hash back to the matching MappingEdge YAML.
@@ -584,6 +726,14 @@ at-preflight FILE:
 at-convert INPUT OUTPUT *ARGS:
     cd annotation_transfer && uv run annotation-transfer convert {{INPUT}} {{OUTPUT}} {{ARGS}}
 
+# Transform an expression matrix to log2(CPM+1) for a --normalization log2CPM
+# run. Only for datasets published without counts (Smart-seq2/RSEM TPM, etc).
+# --input-scale {counts,cpm,tpm,ln1p,log2_1p,log10_1p} is required; pass
+# --gene-lengths TSV for full-length data mapped to a UMI-based taxonomy.
+[group('annotation-transfer')]
+at-normalize INPUT OUTPUT *ARGS:
+    cd annotation_transfer && uv run annotation-transfer normalize {{INPUT}} {{OUTPUT}} {{ARGS}}
+
 # Run MapMyCells via web API or local (taxonomy-aware)
 [group('annotation-transfer')]
 at-map INPUT TAXONOMY OUTPUT_DIR *ARGS:
@@ -632,6 +782,28 @@ at-test:
 [group('annotation-transfer')]
 register-at-run:
     uv run python -m evidencell.taxonomy_ops build-at-index
+
+# ── Differential expression runs ───────────────────────────────────────────────
+
+# Store `cap degs` JSON output as a new, immutable run in kb/de_runs/{run_id}/.
+# Pass --taxonomy-id when the dataset is (part of) an atlas we hold, so labels
+# resolve to accessions and genes to gene ids. Never overwrites a run.
+# --sort-by (LOG_FOLD_CHANGE / SCORE / P_VALUE) is required: the ranking is a
+# choice to record, not a tool default. It must match the cap degs --sort-by.
+#   just import-de-run degs.json --run-id de_run_20261201_wmb_cb_subclass_314_vs_315_score \
+#     --dataset https://celltype.info/project/803/dataset/2364 --taxonomy-id CCN20230722 \
+#     --sort-by SCORE --tool "cap-client 0.4.0 (cap degs)"
+[group('differential-expression')]
+[positional-arguments]
+import-de-run +args:
+    uv run python -m evidencell.de_runs import "$@"
+
+# DE rows for one cell set: --label with --dataset (and --labelset), or --accession;
+# --vs COMPARATOR (default: all other cells), --sort-by when runs differ.
+[group('differential-expression')]
+[positional-arguments]
+de-lookup +args:
+    uv run python -m evidencell.de_runs lookup "$@"
 
 # ── Utilities ──────────────────────────────────────────────────────────────────
 

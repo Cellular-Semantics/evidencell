@@ -119,6 +119,13 @@ properties on two nodes compare — they never introduce new property assertions
 This means the mapper always sees a node's full property set regardless of which
 mapping graph references it.
 
+The same holds for evidence: anything known about a node (expression,
+markers and their evidence, annotation transfer, differential expression)
+must be reachable from the node itself, through its properties and its
+links to stable cell sets, not only through a mapping edge to a reference
+taxonomy node (a hypothesis, which Stage B regenerates and can drop). See
+"Node access principles" in `CLAUDE_dev.md`.
+
 ### Taxonomy reference YAML is canonical for atlas properties
 
 Atlas node properties belong in `kb/taxonomy/{id}/*.yaml`, not on stub nodes
@@ -126,22 +133,19 @@ inside mapping graphs. Mapping graphs reference taxonomy nodes by accession;
 stubs carry only: `id`, `name`, `definition_basis`, `taxonomy_id`,
 `cell_set_accession`.
 
-**Known violation:** `precomputed_expression` blocks currently live on atlas
-stubs in `kb/graphs/hippocampus/hippocampus_GABAergic_interneurons.yaml`.
-These should migrate to the taxonomy reference store using
-`just add-expression` (see below).
+**Atlas expression is not stored in YAML** (#189). Mean expression per atlas
+node is read on demand from the MapMyCells precomputed-stats HDF5 and cached
+in the taxonomy SQLite DB (see "Atlas expression" below). Leftover
+`precomputed_expression` blocks on stub nodes in a few `kb/graphs/` files are
+dead data — nothing reads them — and can be dropped in a content PR.
 
 ### Taxonomy update operations
 
-Two managed operations update taxonomy YAML while preserving enrichments:
-
-- **`just add-expression`** — write `PrecomputedExpression` blocks from HDF5
-  stats to taxonomy nodes. Requires a gene mapping TSV (generate once with
-  `just generate-gene-mapping`). Supports cluster and supertype levels.
 - **`just reingest`** — re-ingest from source JSON while preserving enrichment
-  fields (`precomputed_expression`, `electrophysiology`, `morphology`, etc.).
+  fields (`electrophysiology`, `morphology`, curated markers, etc.).
   Nodes removed in the new source are flagged for review, not silently dropped.
-  Use `just reingest-dry` to preview changes.
+  Use `just reingest-dry` to preview changes. Re-ingest cannot lose
+  expression: none is stored in YAML.
 
 Field ownership is explicit: `INGEST_FIELDS` are replaced from the new source,
 `ENRICHMENT_FIELDS` are preserved from old data. Both sets are declared in
@@ -151,14 +155,97 @@ The old flush-and-replace ingest (`just ingest-taxonomy-db`) still works but
 does NOT preserve enrichments. Use `just reingest` when taxonomy nodes have
 post-ingest enrichments.
 
+### Atlas expression (on-demand cache)
+
+`TaxonomyDB.expression(symbols, accessions=…, ranks=…)` in
+`src/evidencell/taxonomy_db.py` is the one accessor for atlas expression;
+`find-candidates`, `emit-stage-b`, `refresh-expression`,
+`refresh-property-comparisons` and the `at_blind` audit all go through it.
+A gene not yet cached is read (one column, all clusters) from the stats HDF5
+and written to the DB's `node_expression` / `expression_genes` tables;
+non-leaf values are means of their rank-0 descendants, weighted by the stats
+file's `n_cells`. In the WMBv1 stats file `n_cells` is 1 for every cluster, so
+WMB supertype/subclass values are **plain (unweighted) averages of cluster
+means** — the same as the former YAML values, but not cell-weighted. Details
+in `src/evidencell/expression_cache.py`.
+
+- `just build-taxonomy-db` creates the cache tables **empty**; they refill on
+  use. The cache is keyed by Ensembl ID. A new stats release (different
+  sha256) drops it, and is refused until `gene_ids.tsv.gz` is refreshed for
+  that file (its column indices would otherwise be untrusted).
+- **Gene identity (#216).** Marker names resolve to the stats file's genes
+  through the `genes` / `gene_synonyms` tables, loaded by `build-taxonomy-db`
+  from the committed `kb/taxonomy/{taxonomy_id}/gene_ids.tsv.gz` (Translator
+  NodeNormalization + Name Resolver; refresh with `just build-gene-ids`).
+  A classical marker's `ncbi_gene_id` pins its gene (a gene of another
+  species reaches the taxonomy through its official symbol only); one
+  without an ID is `NO_GENE_ID` and not resolved by name. A pin is one
+  marker's gene, never applied to another marker by shared wording. Atlas
+  metadata names resolve by exact symbol, case-insensitive symbol, or a
+  synonym exactly one gene claims. See `src/evidencell/gene_identity.py`.
+- **Fails closed**: an uncached gene with no stats file stops the run with
+  `just fetch-mapmycells {taxonomy_id}`. There is no metadata-only fallback.
+- Names that can't be measured are recorded and reported — never a silent
+  `{}`: `NO_ENSEMBL_MAPPING` (no gene of the taxonomy has that name),
+  `AMBIGUOUS_SYMBOL` (several do), `NO_GENE_ID` (a classical marker with
+  no `ncbi_gene_id`), `PIN_NOT_IN_TAXONOMY` (its gene isn't in the
+  taxonomy, nor its official symbol) or `CONFLICTING_PINS` (markers of one
+  node share a name but not a gene). Set the marker's gene per
+  `docs/marker_gene_ids.md`.
+- Marker scoring in `find-candidates` uses expression only. The atlas
+  node's metadata marker lists are cross-checked and disagreements reported
+  as `marker_discrepancies` (carried into Stage B property-comparison notes).
+- `just warm-expression-cache {taxonomy_id}` optionally pre-loads every
+  marker named on a KB classical node.
+
 **Keep `WORKFLOW.md` current.**
 
 ### Skills reference
 
 | Skill | When to invoke |
 |---|---|
-| `query-taxonomy-db` | Any taxonomy candidate search, field coverage check, or DB exploration. **Do not read taxonomy YAML files directly for query purposes** — the DB is the query interface; YAML is the edit interface. Per-node `precomputed_expression` (gene → mean expression) is in the DB's `node_expression` table since 2026-06; `just build-taxonomy-db {taxonomy_id}` propagates YAML edits into it. |
+| `query-taxonomy-db` | Any taxonomy candidate search, field coverage check, or DB exploration. **Do not read taxonomy YAML files directly for query purposes** — the DB is the query interface; YAML is the edit interface. Atlas expression is not in YAML: read it through `TaxonomyDB.expression()`, which loads uncached genes from the MapMyCells stats file into the DB's `node_expression` table on demand (#189). Querying `node_expression` directly only sees genes already cached. |
+| `gene-id-curation` | Gene or protein name as a source writes it + taxon → NCBI Gene ID and official symbol (or why it names no single gene). Generic; how its result goes into the KB is `docs/marker_gene_ids.md`. |
+| `cl-mapping` | Setting, checking or acting on a node's `cl_mapping` (`.claude/skills/cl-mapping.md`): CL term search, EXACT / BROAD / RELATED, what each means for `cl-term-request`. |
+| `term-grounding` | Writing any other ontology term into KB YAML (`.claude/skills/term-grounding.md`): which ontology each field takes, which tool finds it, how to pass the hook. |
+| `cap-tools:cap-degs` (+ `cap-datasets`, `cap-gene-expression`, `cap-feedback`) | Differential expression for atlas cell types hosted on CAP (celltype.info), e.g. WMB or BG — server-side, no h5ad download. From the `cap-tools` plugin; see "Claude Code plugins" below. |
 | `retrieve-dataset` | Downloading and inspecting an expression dataset (h5ad, RDS, loom, mtx). | Any time an orchestrator is added, removed, renamed, or its status changes, update `WORKFLOW.md` in the same commit. The overview table, inputs table, and typical workflow diagram must all reflect the current state. Never leave a stale status entry or a duplicate section.
+### Claude Code plugins (cs-plugin)
+
+External skill plugins are pinned in `plugins.toml` — the only file to edit —
+and managed with [cs-plugin](https://github.com/ubyndr/cs-plugin), a dev
+dependency (tag `pkg-cs-plugin--v0.1.5`). Currently pinned: `cap-tools` 0.4.1
+from [cap_skills](https://github.com/Cellular-Semantics/cap_skills).
+
+`uv run cs-plugin add|remove|upgrade|generate` regenerates
+`.claude/cs-plugin/` (a project-local marketplace, `evidencell-plugins`, each
+entry pinned to a release tag, plus the `evidencell-set` bundle) and the
+marketplace/plugin keys in `.claude/settings.json`; other settings, such as
+the pre-edit hook, are left alone. Commit all three.
+
+After cloning, or pulling a change to `plugins.toml`, run
+`uv run cs-plugin sync` and restart Claude Code. `uv run cs-plugin outdated`
+lists pins with newer releases. Do not install these plugins from the shared
+`cap_skills` marketplace: that install is unpinned and shared across projects.
+
+The `cap-tools` skills call the `cap` CLI through `uvx`, pinned to a
+`cap-client` tag; they need `uv` and GitHub access on first run.
+
+Use case (#277): pulling DEGs for WMB and BG cell types — `cap-datasets` finds
+the dataset URL, `cap degs <url>` fetches the DE. Read the skill's
+interpretation notes before using a result: vs-rest DE describes lineage,
+not sibling-discriminating markers (use `--vs` for siblings); absence from a
+DE list is not absence of expression (check with `cap-gene-expression`); and
+never compare logFC across `method` values. CAP's endpoints are public and
+unauthenticated — do not parallelise calls.
+
+DEGs are marker evidence, stored as immutable runs in `kb/de_runs/`
+(`just import-de-run`, read with `just de-lookup`) and cited from a marker's
+`MarkerSource` (`evidence_type: DIFFERENTIAL_EXPRESSION`, with a
+`comparator`); see the schema for the fields. They do not replace
+`TaxonomyDB.expression()`, which stays the only source of atlas expression
+in Stage B and reports. Current state: `planning/differential_expression.md`.
+
 ### Provenance
 
 The schema provides `PropertySource` as a general provenance record: `ref`
@@ -197,6 +284,63 @@ cross-references to other nodes — belongs in a `notes` field on the
 relevant object, not in a YAML comment. Reserve comments for transient
 developer-facing hints that are acceptable to lose.
 
+### MapMyCells reference files — where they come from
+
+`annotation_transfer/src/annotation_transfer/taxonomies.py` is the **single
+authority** for where a taxonomy's MapMyCells files live. It holds a
+`TaxonomySpec` per taxonomy id with `stats_s3_url` and `markers_s3_url`
+pointing at the public Allen Brain Cell Atlas S3 bucket. Do not hardcode these
+URLs anywhere else, and do not go looking for a local copy before checking the
+registry — the files are re-downloadable on demand and are gitignored.
+
+```
+just fetch-mapmycells CCN20230722          # → conf/mapmycells/{taxonomy_id}/
+just fetch-mapmycells CCN20250428 --force  # re-download
+```
+
+Registered taxonomies:
+
+| id | taxonomy | species |
+|---|---|---|
+| `CCN20230722` | Whole Mouse Brain (Yao 2023) — WMBv1 | mouse |
+| `CCN20250428` | Consensus Basal Ganglia (HMBA) | primate |
+| `CCN202210140` | Whole Human Brain (Siletti) | human |
+| `CCN20230505` | Human MTG SEA-AD | human |
+
+**The stats file is a runtime dependency for mapping.** Atlas expression is
+read from it on demand (see "Atlas expression" above), at
+`conf/mapmycells/{taxonomy_id}/{basename of stats_s3_url}` — exactly where
+`fetch-mapmycells` writes it. Stage B stamps the filename (e.g.
+`precomputed_stats_ABC_revision_230821.h5`) into the notes of every marker
+comparison with a measured value (`atlas expression from …`), and gen-facts
+collects those stamps into `methods_summary.expression_sources`, so report
+provenance resolves to a public URL without keeping the 1.4 GB artefact in the
+repo. Edges emitted before the stamp existed report `stats_file: null` with a
+warning; re-running `refresh-property-comparisons` stamps them.
+
+Two things to know before using them:
+
+- **They are large.** WMBv1 stats 1.4 GB, HMBA BG 1.1 GB. `fetch-mapmycells`
+  prints the size before downloading and skips files already present.
+- **HMBA BG ships two releases.** The registry points at the `20250630`
+  combined consensus build, which is the right default for a consensus
+  taxonomy. The earlier `20250531` release ships per-species files
+  (`Human.` / `Macaque.` / `Marmoset.precomputed_stats.20250507.h5`) — use
+  those directly if you need a single-species reference.
+
+The accessor also needs the taxonomy's gene identity table,
+`kb/taxonomy/{taxonomy_id}/gene_ids.tsv.gz` (committed for CCN20230722;
+otherwise `just build-gene-ids {taxonomy_id}`, which needs the stats file and
+network). `build-taxonomy-db` loads it offline.
+
+### Gene IDs on classical markers
+
+Every marker records `name_in_source` (the source's wording). A classical
+marker (`defining_markers`, `negative_markers`, `neuropeptides`) that names
+one gene also carries that gene's `ncbi_gene_id`, in the node's species, and
+its official `symbol` — both or neither. Before adding or editing one, or
+when a marker is reported `NOT MEASURED`: Follow `docs/marker_gene_ids.md` (it calls the `gene-id-curation` skill).
+
 ---
 
 ## Overview
@@ -206,10 +350,10 @@ The human is the top-level coordinator. Run each orchestrator when ready, review
 | Orchestrator | Location | Phase | Status | When to run |
 |---|---|---|---|---|
 | `ingest-taxonomy` | `workflows/ingest-taxonomy.md` | Discovery | **Ready** | Ingest a taxonomy table → atlas cluster CellTypeNode stubs |
-| `asta-report-ingest` | `workflows/asta-report-ingest.md` | Literature | **Ready** | Start here when you have an ASTA deep research PDF — proposes classical nodes + initial evidence |
+| `asta-report-ingest` | `workflows/asta-report-ingest.md` | Literature | **Ready** | Start here when you have an ASTA deep research PDF — reconciles each proposed type against the region's existing nodes (NEW / ENRICH / DUPLICATE), then writes a new node file or adds to the existing one in `kb/graphs/{region}/`. Field guidance comes from the schema (`just schema-subset`); CL anchors and ontology terms via the `cl-mapping` and `term-grounding` skills. Review by PR; `gate: true` adds in-session sign-off. Hands off to `survey` |
 | `survey` | `workflows/survey.md` | Literature | **Ready** | Broad snippet scan of ASTA corpus for a region → all_summaries.json; no synthesis, no KB write |
 | `lit-review` | `workflows/lit-review.md` | Literature | **Experimental stub** | Seed discovery when starting without a report; may be revived; do not use in regular workflows |
-| `cite-traverse` | `workflows/cite-traverse.md` | Literature | **Ready** | Citation traversal + synthesis; call as a skill for targeted follow-up, not primary discovery |
+| `cite-traverse` | `workflows/cite-traverse.md` | Literature | **Needs re-engineering** | Citation traversal + synthesis. Removed from the `asta-report-ingest` handoff (2026-10-27) — it is not in the regular path. May be folded back in later; do not wire new workflows to it |
 | `evidence-extraction` | `workflows/evidence-extraction.md` | Literature | **Ready** | After survey or asta-report-ingest — writes PropertySource entries with quote_key to KB YAML |
 | `map-cell-type` | `workflows/map-cell-type.md` | Mapping | **Ready** | Discovery mode: queries taxonomy DB at multiple ranks (0=leaf, 1, 2…) for candidate atlas matches; hypothesis mode: tests curator's proposed mapping. Uses `just find-candidates` with rank parameter. Produces MappingEdge YAML with property comparisons. Can run on stubs (LOW confidence) or after lit review. |
 | `gen-report` | `workflows/gen-report.md` | Reporting | **Ready** | Single agentic session does filter (top-K → ≤ 3 survivors via evidence-hierarchy rubric) + AT-pooling decisions + paper-style report on survivors. Writes verdicts back for ALL top-K edges (survivors get SSSOM trio + caveats + proposed_experiments; cuts get confidence + tier:CUT rationale). LLM synthesis with hallucination guard (ID/quote/PMID/accession validation via pre-write hook + post-write structured-claims check). Reports open with an Introduction section surfacing `cl_mapping` + `proposed_cl_term`. |
@@ -273,10 +417,10 @@ the full specification and correction loop protocol.
 | ASTA corpus IDs | `research/{region}/{run}/pdf_corpus_ids.json` (asta-report-ingest output) | `survey.md` |
 | Taxonomy tables (JSON/CSV/TSV) | `inputs/taxonomies/` | `ingest-taxonomy.md` |
 | Taxonomy reference YAML | `kb/taxonomy/{taxonomy_id}/` | `map-cell-type.md`, `ingest-taxonomy.md` (M8) |
-| Taxonomy SQLite index | `kb/taxonomy/{taxonomy_id}/{taxonomy_id}.db` | `map-cell-type.md` (candidate queries) |
+| Taxonomy SQLite index | `kb/taxonomy/{taxonomy_id}/{taxonomy_id}.db` (gitignored; build per worktree with `just build-taxonomy-db {taxonomy_id}`) | `map-cell-type.md` (candidate queries), `gen-report.md` (atlas-side facts). **Required** — a missing DB raises. Read-only previews (render, gen-facts) may set `EVIDENCELL_ALLOW_MISSING_TAXONOMY_DB=1` to proceed without atlas fields; anything that writes KB content (emit-stage-b, refresh-*, AT metrics) ignores it |
 | Taxonomy field mapping | `kb/taxonomy/{taxonomy_id}/field_mapping.json` | `ingest-taxonomy.md` (fast-path detection) |
 | MBA ontology JSON | `conf/mba/mbao-full.json` (gitignored; fetch with `just fetch-mba-ontology`) | `ingest-taxonomy.md` Step 4 (anat closure build); shared across all taxonomies |
-| Precomputed stats HDF5 | taxonomy local paths (see ROADMAP.md § Taxonomy Reference DB) | `map-cell-type.md` (target-side marker cross-check), `annotation-transfer.md` (local MapMyCells) |
+| Precomputed stats HDF5 | `conf/mapmycells/{taxonomy_id}/` (gitignored; fetch with `just fetch-mapmycells {taxonomy_id}` — URLs come from `annotation_transfer/.../taxonomies.py`, see "MapMyCells reference files" above) | `map-cell-type.md` — **required**: atlas expression is read from it on demand (#189); `annotation-transfer.md` (local MapMyCells) |
 
 Place input files in the appropriate subdirectory before running the relevant orchestrator.
 
@@ -290,9 +434,10 @@ parallel where possible (taxonomy ingest + report ingest are independent).
 ```
 ── Discovery ──────────────────────────────────────────────────────────────────
 
-1a. just ingest-report {region} {pdf_file}      # ASTA report → classical CellTypeNode
-    → workflows/asta-report-ingest.md            # stubs + initial asta_report evidence
-    [GATE] approve proposed nodes + CL mappings
+1a. just ingest-report {region} {pdf_file}      # ASTA report → reconcile against the
+    → workflows/asta-report-ingest.md            # region's nodes; new node files or
+                                                 # additions to existing ones in kb/graphs/{region}/
+    review as a PR (default), or pass gate: true for in-session sign-off
 
 1b. just ingest-taxonomy-db {taxonomy_file} {taxonomy_id}  # full taxonomy → YAML + SQLite
     → workflows/ingest-taxonomy.md                         # (run in parallel with 1a)
@@ -312,6 +457,23 @@ parallel where possible (taxonomy ingest + report ingest are independent).
     # no paper selection gate for ASTA survey runs
     # run once per node_id
 
+── AT coverage (before mapping) ────────────────────────────────────────────────
+
+3.5 just at-coverage {taxonomy_id} {node_id}...  # declared at_source_sets → AT run?
+    # (or --region {region}; with neither, the whole KB)
+    # Report-only. Lists each classical node's at_source_sets correspondence
+    # (dataset_accession + source_label, authored in evidence-extraction) and
+    # whether an AT run already exists for it. For each UNRESOLVED row, run
+    # workflows/annotation-transfer.md (Step 0 consumes the same
+    # dataset_accession/source_label) BEFORE mapping — otherwise emit-stage-b
+    # emits NO_EVIDENCE and you re-map after. No new gate: the retrieve_dataset
+    # preflight is the single resource checkpoint. Nodes with no at_source_sets
+    # are listed separately (proceed; AT simply absent) — the header states how
+    # many nodes were checked, so a narrow run cannot pass for a region sweep.
+    # Rows are checked against the one taxonomy given: a source whose run
+    # targets another taxonomy shows as "NO RUN ON {taxonomy_id}" (still
+    # non-zero exit) — check whether the node is meant to map to it.
+
 ── Mapping ────────────────────────────────────────────────────────────────────
 
 4.  workflows/map-cell-type.md                   # evidence + atlas metadata → MappingEdge top-K
@@ -321,7 +483,7 @@ parallel where possible (taxonomy ingest + report ingest are independent).
 ── Reports + community ────────────────────────────────────────────────────────
 
 5.  just gen-facts {graph_file} {node_id}        # extract structured facts
-    just pool-candidates {graph_file} --node {node_id} > ...
+    just pool-candidates --node {node_id} > ...
     → workflows/gen-report.md                    # single session: filter (top-K → ≤3) +
                                                  # AT-pooling + synth + verdict write-back
     [GATE] biologist reviews, executes proposed experiments

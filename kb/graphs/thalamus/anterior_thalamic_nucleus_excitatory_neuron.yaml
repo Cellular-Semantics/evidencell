@@ -1,0 +1,1484 @@
+# Anterior thalamic nuclei (ATN) excitatory projection neuron — thalamus
+# Source: ASTA deep research reports — inputs/deepsearch/THA-M-T1-R1.pdf; inputs/deepsearch/ATN_Glut.pdf
+# Ingestion date: 2026-11-11
+# Extended: 2026-11-15
+# Status: DRAFT — node metadata from ASTA report, pending primary verification
+# Property assertions reference quotes in references/thalamus/
+# Proposed by: asta-report-ingest
+
+name: "Anterior Thalamic Nuclei (ATN) Excitatory Projection Neuron"
+description: >
+  Evidence graph component for the excitatory projection neuron of the
+  anterior thalamic nuclei (AD, AV, AM) — a nucleus-specific member of the
+  thalamic glutamatergic projection neuron family, proposed from the ASTA deep
+  research report on thalamic neuron types and extended from the ASTA report
+  on ATN glutamatergic neurons. Parent of the nucleus-level child types
+  anterodorsal_thalamic_nucleus_excitatory_neuron,
+  anteroventral_thalamic_nucleus_excitatory_neuron and
+  anteromedial_thalamic_nucleus_excitatory_neuron; carries the properties
+  shared by all three.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+creation_date: "2026-11-11"
+nodes:
+  - id: anterior_thalamic_nucleus_excitatory_neuron
+    name: "Anterior thalamic nuclei (ATN) excitatory projection neuron"
+    definition_basis: CLASSICAL_ANATOMICAL
+    species:
+      id: NCBITaxon:10090
+      label: Mus musculus
+      name_in_source: "Mice (MeSH organisms of cited primary papers; inferred, #216)"
+    subtype_of:
+      - parent: thalamic_glutamatergic_projection_neuron
+        kind: DEFINITIONAL
+        confidence: MODERATE
+        sources:
+          - ref: "PMID:38427564"
+            method: "scRNA-seq + spatial transcriptomics + multiplexed FISH"
+            scope: "adult mouse ATN — three discrete excitatory cell-type clusters"
+            quote_key: "268122794_5c2e793b"
+        notes: >
+          The parent's anatomical scope names the anterior nuclei among the
+          exclusively excitatory nuclei of thalamus proper; this node restricts
+          it to AD, AV and AM. One verified source, hence MODERATE. Not cited
+          because their text is not in the paper their corpus ID resolves to:
+          279797062_9833fcee ("all 13 projection-defined ATN cell types are
+          glutamatergic"; not in PMID:40593635) and 23594973_a7fbdba3 (vGluT2+
+          TC neurons in the anterior nuclei; not in PMID:22606998).
+    anatomical_location:
+      - id: UBERON:0002788
+        label: "anterior nuclear group"
+        name_in_source: "anterior thalamic nuclei (ATN)"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:38427564"
+            method: "scRNA-seq + spatial transcriptomics + multiplexed FISH"
+            scope: "adult mouse ATN — three discrete excitatory clusters matching AD, AV, AM"
+            quote_key: "268122794_5c2e793b"
+          - ref: "PMID:36476860"
+            method: "embryonic scRNA-seq lineage trajectories"
+            scope: "mouse — cTh.N1 glutamatergic neurons populate anterior (AD, AV, AM) nuclei"
+            quote_key: "254404676_a0c5ad08"
+          - ref: "PMID:30833890"
+            method: "review (neuroanatomy)"
+            scope: "mammalian ATN — rostrodorsal thalamus, bounded by the anterior internal medullary lamina; AM, AD, AV subnuclei"
+            quote_key: "67007873_77302731"
+          - ref: "PMID:40593635"
+            method: "brain-wide connectomics + single-neuron morphology + molecular markers"
+            scope: "adult mouse ATN (AD, AV, AM)"
+            quote_key: "279797062_33751aaa"
+      - id: UBERON:0002679
+        label: "anterodorsal nucleus of thalamus"
+        name_in_source: "anterodorsal nucleus (AD)"
+        compartment: SOMA
+        sources:
+          - ref: "https://doi.org/10.1101/2023.05.01.538832"
+            method: "Epi-Retro-Seq"
+            scope: "adult mouse — RSP-projecting cluster 47 annotated as AD"
+            quote_key: "258464391_5a791974"
+      - id: UBERON:0002685
+        label: "anteroventral nucleus of thalamus"
+        name_in_source: "anteroventral nucleus (AV)"
+        compartment: SOMA
+        sources:
+          - ref: "https://doi.org/10.1101/2023.05.01.538832"
+            method: "Epi-Retro-Seq"
+            scope: "adult mouse — RSP-projecting clusters 13 and 26 annotated as AV"
+            quote_key: "258464391_5a791974"
+          - ref: "PMID:38427564"
+            method: "spatial transcriptomics"
+            scope: "adult mouse AV — spatially covarying protein products and long-range inputs"
+            quote_key: "268122794_5c2e793b"
+      - id: UBERON:0002681
+        label: "anteromedial nucleus of thalamus"
+        name_in_source: "anteromedial nucleus (AM)"
+        compartment: SOMA
+        sources:
+          - ref: "https://doi.org/10.1101/2025.09.30.679413"
+            method: "MERFISH (ABC Atlas) registered to CCFv3"
+            scope: "adult mouse AM — composed of discrete transcriptomic subdomains"
+            quote_key: "282311854_6f08b319"
+          - ref: "https://doi.org/10.1101/2025.09.30.679413"
+            method: "MERFISH (ABC Atlas) registered to CCFv3"
+            scope: "adult mouse — transcriptomic supertypes often define individual nuclei, e.g. AM"
+            quote_key: "282311854_83c180d9"
+    nt_type:
+      name_in_source: "excitatory (glutamatergic)"
+      cl_terms:
+        - id: CL:0000679
+          label: "glutamatergic neuron"
+          name_in_source: "glutamatergic"
+      sources:
+        - ref: "PMID:36476860"
+          method: "embryonic scRNA-seq lineage trajectories"
+          scope: "mouse — glutamatergic cTh.N1 neurons within AD, AV, AM"
+          quote_key: "254404676_a0c5ad08"
+        - ref: "PMID:38427564"
+          method: "scRNA-seq"
+          scope: "adult mouse ATN — excitatory cell-type clusters"
+          quote_key: "268122794_5c2e793b"
+        - ref: "PMID:40593635"
+          method: "projection-defined cell typing + molecular markers"
+          scope: "adult mouse — all 13 projection-defined ATN types are glutamatergic"
+          quote_key: "279797062_9833fcee"
+        - ref: "PMID:22606998"
+          method: "review (vGluT2 expression; GABAergic marker expression)"
+          scope: "rodent anterior and mediodorsal nuclei TC neurons — vGluT2+, low Gad1/Gad2 transcript, no GABA transporter protein"
+          quote_key: "23594973_a7fbdba3"
+    defining_markers:
+      - name_in_source: Slc17a6
+        symbol: Slc17a6
+        ncbi_gene_id: "NCBIGene:140919"
+        sources:
+          - ref: "PMID:22606998"
+            marker_type: NOT_STATED
+            method: "review statement (assay not stated)"
+            scope: "rodent anterior thalamic nuclei TC neurons"
+            quote_key: "23594973_a7fbdba3"
+      - name_in_source: Sox2
+        symbol: Sox2
+        ncbi_gene_id: "NCBIGene:20674"
+        sources:
+          - ref: "PMID:36476860"
+            marker_type: TRANSCRIPT
+            method: "embryonic scRNA-seq lineage trajectories"
+            scope: "developing mouse thalamus — preserved in cTh.N1 incl. differentiated AD/AV and AM"
+            quote_key: "254404676_945613ab"
+            notes: "Lineage marker (ubiquitous in progenitors); shared with VPM and VA/VL/VM, not ATN-specific."
+      - name_in_source: Cadm1
+        symbol: Cadm1
+        ncbi_gene_id: "NCBIGene:54725"
+        sources:
+          - ref: "PMID:36476860"
+            marker_type: TRANSCRIPT
+            method: "embryonic scRNA-seq lineage trajectories"
+            scope: "developing mouse thalamus — Cadm1+ cTh.N1 branch preserved in AD/AV, AM"
+            quote_key: "254404676_f2ac5044"
+            notes: "Lineage-branch marker shared with VA/VL and VM; not ATN-specific."
+    morphology:
+      description: >
+        Thalamocortical relay-cell plan shared by all ATN projection neuron
+        types: a small number of primary dendrites (3.8 +/- 0.1), no local
+        axon, and elaborate tufted distal dendrites bearing spines. Axonal
+        projection: AV and AD neurons projecting to retrosplenial cortex (RSP)
+        are uniquely enriched in AV/AD transcriptomic clusters that share no
+        enriched clusters with other cortical projections; nucleus-specific
+        cortical output biases are recorded on the child nodes.
+      sources:
+        - ref: "PMID:40593635"
+          method: "single-neuron reconstruction (morphological and topological analysis)"
+          scope: "adult mouse ATN projection neurons"
+          quote_key: "279797062_6369b05f"
+        - ref: "https://doi.org/10.1101/2023.05.01.538832"
+          method: "Epi-Retro-Seq (retrograde labelling + single-nucleus methylome)"
+          scope: "adult mouse AV/AD RSP-projecting neurons"
+          quote_key: "258464391_5a791974"
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: "thalamic excitatory neuron"
+        name_in_source: "thalamic excitatory neuron"
+      mapping_type: BROAD
+      mapping_notes: >
+        Nucleus-specific subset of CL thalamic excitatory neuron; no
+        ATN-specific CL term found. Mapping confidence MEDIUM.
+    at_source_sets:
+      - dataset_accession: GEO:GSE227627
+        source_label: ATN
+        correspondence: SUPERSET
+        sources:
+          - ref: "PMID:38427564"
+            method: "abstract (Europe PMC) — scRNA-seq of microdissected ATN resolves three excitatory clusters matching AD, AV, AM"
+            scope: "adult mouse ATN scRNA-seq (GEO:GSE227627)"
+            quote_key: "268122794_d6a861ff"
+        notes: >
+          "ATN" is the whole microdissected, hand-picked cell set (GEO sample
+          annotation "tissue: Anterior thalamic nuclei"; 912 cells after QC).
+          GEO deposits no per-cell cluster labels, so this is the only
+          published-annotation label available. SUPERSET because the
+          dissection also catches neighbouring-nucleus neurons (IAD, LD,
+          MD/CM, RE in the WMBv1 mapping) and a few contaminated wells. AT
+          run at_run_20261117_kapustina2024_atn_mmc_wmbv1.
+    definition_references:
+      - "PMID:38427564"
+      - "PMID:36476860"
+      - "https://doi.org/10.1101/2023.05.01.538832"
+      - "https://doi.org/10.1101/2025.09.30.679413"
+      - "PMID:40593635"
+      - "PMID:30833890"
+    is_terminal: false
+    notes: >
+      HIERARCHY: parent of three nucleus-level child nodes —
+      anterodorsal_thalamic_nucleus_excitatory_neuron (AD),
+      anteroventral_thalamic_nucleus_excitatory_neuron (AV) and
+      anteromedial_thalamic_nucleus_excitatory_neuron (AM) — created from the
+      ATN_Glut ASTA report (2026-11-15). Kapustina et al. (2024;
+      PMID:38427564) identify three discrete excitatory clusters
+      corresponding to AD, AV and AM, each with graded variation along a
+      dorsomedial-ventrolateral axis; Hintiryan et al. (2025; PMID:40593635)
+      nest 13 projection-defined types within these nuclei. Nucleus-specific
+      markers (AD Pvalb/Htr2a; AV C1ql2/Bdnf; AM Rspo2/Tnnt1) are on the
+      child nodes. This node carries the shared scaffold; the per-nucleus
+      anatomy entries above are retained from the first ingest.
+
+      MARKERS: Slc17a6 (vGluT2) plus developmental lineage markers Sox2 and
+      Cadm1 (Govek et al., 2022), which are shared with other cTh.N1-derived
+      nuclei (VPM, VA/VL, VM) and so are not ATN-specific. ATN neurons arise
+      in the Gbx2+ dorsal thalamic glutamatergic lineage (Gbx2 lineage gives
+      rise to the entire thalamic complex; Li et al., 2012, PMID:23056596) —
+      not asserted as an adult marker. Glutamatergic ATN TC neurons often
+      express low Gad1/Gad2 transcript but very low GAD protein and no GABA
+      transporter protein (Clasca et al., 2012 review; PMID:22606998) — a
+      caveat for transcript-based NT calls; not recorded as markers.
+
+      NT TYPE: glutamatergic — Kapustina (excitatory clusters), Govek
+      (glutamatergic lineage), Hintiryan (all 13 projection types
+      glutamatergic) and vGluT2 expression.
+
+      DEVELOPMENT: thalamic neurons are born E10.5-E16.5 in mouse
+      (PMID:23056596); AD/AV/AM are among the first glutamatergic nuclei to
+      differentiate (PMID:36476860). Fate-mapping in chick suggests ATN
+      derives from the Olig3 lineage, whose nuclei generally show driver-like
+      properties (review inference, PMID:22606998) — not used as an ephys
+      assertion.
+
+      ELECTROPHYSIOLOGY: no intrinsic ephys reported for the ATN as a whole;
+      head-direction firing (AD > AV) is recorded on the child nodes.
+
+      CONNECTIVITY: Papez-circuit node — inputs from mammillary bodies via the
+      mammillothalamic tract and from the subicular complex (fornical and
+      nonfornical routes); reciprocal with retrosplenial, presubicular and
+      cingulate cortex; afferents largely segregated by nucleus with little
+      collateralization (Wright et al., 2013; PMID:23504917).
+
+      SPECIES: species left null pending primary verification; cited
+      evidence is mouse and rat.
+
+      SPECIES: mouse: the defining sources are mouse studies; some cited evidence is rat. Each
+      source's species is in its scope. Set from the MeSH organisms of the cited primary papers
+      (#216); to be confirmed from primary literature.
+  - id: CS20230722_CLUS_2616
+    name: 2616 AV Col27a1 Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2616
+  - id: CS20230722_CLUS_2615
+    name: 2615 AV Col27a1 Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2615
+  - id: CS20230722_CLUS_5238
+    name: 5238 Astroependymal NN_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_5238
+  - id: CS20230722_CLUS_5237
+    name: 5237 Astroependymal NN_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_5237
+  - id: CS20230722_CLUS_5257
+    name: 5257 Ependymal NN_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_5257
+  - id: CS20230722_SUPT_0642
+    name: 0642 AV Col27a1 Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0642
+  - id: CS20230722_SUPT_0662
+    name: 0662 TH Prkcd Grin2c Glut_9
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0662
+  - id: CS20230722_SUPT_1160
+    name: 1160 Astro-NT NN_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_1160
+  - id: CS20230722_SUPT_1175
+    name: 1175 Ependymal NN_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_1175
+  - id: CS20230722_SUPT_1176
+    name: 1176 Ependymal NN_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_1176
+edges:
+  - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2616
+    lit_type: anterior_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_CLUS_2616
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2616 AV Col27a1 Glut_1; region_fraction_100um=1.000; strict region_fraction=0.928; completeness=exact.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE227627
+        source_cluster_label: ATN
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of ATN to CS20230722_CLUS_2616 — best F1 0.980 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUPERSET
+        run_ref: at_run_20261117_kapustina2024_atn_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.96045197740113
+            purity: 1.0
+            f1_score: 0.9798270893371758
+            n_cells_mapped: 850
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 148 AV Col27a1 Glut
+            best_target_accession: CS20230722_SUBC_148
+            coverage: 0.5095693779904307
+            purity: 1.0
+            f1_score: 0.6751188589540412
+            n_cells_mapped: 426
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0642 AV Col27a1 Glut_1
+            best_target_accession: CS20230722_SUPT_0642
+            coverage: 0.5146541617819461
+            purity: 1.0
+            f1_score: 0.6795665634674922
+            n_cells_mapped: 439
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 2616 AV Col27a1 Glut_1
+            best_target_accession: CS20230722_CLUS_2616
+            coverage: 0.2629179331306991
+            purity: 1.0
+            f1_score: 0.41636582430806257
+            n_cells_mapped: 173
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "excitatory (glutamatergic)"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: anterior nuclear group [UBERON:0002788]; anterodorsal nucleus of thalamus [UBERON:0002679]; anteroventral nucleus of thalamus [UBERON:0002685]; anteromedial nucleus of thalamus [UBERON:0002681]
+        node_b_value: Thalamus [MBA:549] count_100um=901 [painted]; Anteroventral nucleus of thalamus [MBA:255] count_100um=837 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=235 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 1.000; strict region_fraction: 0.928; region_count_completeness: exact; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.24; cohort_pct 0.909'
+        alignment: CONSISTENT
+        notes: val=9.24; cohort percentile 0.909; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sox2
+        node_a_value: Sox2 — defining marker
+        node_b_value: 'Sox2: 6.10; cohort_pct 0.455'
+        alignment: APPROXIMATE
+        notes: val=6.10; cohort percentile 0.455; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Cadm1
+        node_a_value: Cadm1 — defining marker
+        node_b_value: 'Cadm1: 7.46; cohort_pct 0.636'
+        alignment: CONSISTENT
+        notes: val=7.46; cohort percentile 0.636; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: AT cluster-level F1 = 0.416 is below the 0.5 threshold — source cells are scattered across multiple atlas clusters rather than concentrated here. Cleaner AT signal may live at a coarser taxonomy level.
+    discovery_score:
+      score: 8
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 8
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:239,MBA:64,MBA:255,MBA:127
+            - nt_type=excitatory (glutamatergic)
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.23539976203845
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.909
+        - gene: Sox2
+          val: 6.10106676465703
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.455
+        - gene: Cadm1
+          val: 7.45669076244126
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.636
+      region_fraction: 0.928
+      region_fraction_100um: 1.0
+      region_count_completeness: exact
+      region_evidence: SELF
+      at_signal:
+        f1: 0.41636582430806257
+        n_cells: 173
+        target_level: cluster
+        target_name: 2616 AV Col27a1 Glut_1
+        score: 2
+  - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2615
+    lit_type: anterior_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_CLUS_2615
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2615 AV Col27a1 Glut_1; region_fraction_100um=1.000; strict region_fraction=0.984; completeness=exact.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE227627
+        source_cluster_label: ATN
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of ATN to CS20230722_CLUS_2615 — best F1 0.980 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUPERSET
+        run_ref: at_run_20261117_kapustina2024_atn_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.96045197740113
+            purity: 1.0
+            f1_score: 0.9798270893371758
+            n_cells_mapped: 850
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 148 AV Col27a1 Glut
+            best_target_accession: CS20230722_SUBC_148
+            coverage: 0.5095693779904307
+            purity: 1.0
+            f1_score: 0.6751188589540412
+            n_cells_mapped: 426
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0642 AV Col27a1 Glut_1
+            best_target_accession: CS20230722_SUPT_0642
+            coverage: 0.5146541617819461
+            purity: 1.0
+            f1_score: 0.6795665634674922
+            n_cells_mapped: 439
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 2615 AV Col27a1 Glut_1
+            best_target_accession: CS20230722_CLUS_2615
+            coverage: 0.2948328267477204
+            purity: 1.0
+            f1_score: 0.4553990610328638
+            n_cells_mapped: 194
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "excitatory (glutamatergic)"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: anterior nuclear group [UBERON:0002788]; anterodorsal nucleus of thalamus [UBERON:0002679]; anteroventral nucleus of thalamus [UBERON:0002685]; anteromedial nucleus of thalamus [UBERON:0002681]
+        node_b_value: Thalamus [MBA:549] count_100um=821 [painted]; Anteroventral nucleus of thalamus [MBA:255] count_100um=735 [painted]; Lateral dorsal nucleus of thalamus [MBA:155] count_100um=379 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 1.000; strict region_fraction: 0.984; region_count_completeness: exact; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.22; cohort_pct 0.818'
+        alignment: CONSISTENT
+        notes: val=9.22; cohort percentile 0.818; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sox2
+        node_a_value: Sox2 — defining marker
+        node_b_value: 'Sox2: 4.63; cohort_pct 0.091'
+        alignment: CONSISTENT
+        notes: val=4.63; cohort percentile 0.091; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Cadm1
+        node_a_value: Cadm1 — defining marker
+        node_b_value: 'Cadm1: 7.93; cohort_pct 0.909'
+        alignment: CONSISTENT
+        notes: val=7.93; cohort percentile 0.909; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: AT cluster-level F1 = 0.455 is below the 0.5 threshold — source cells are scattered across multiple atlas clusters rather than concentrated here. Cleaner AT signal may live at a coarser taxonomy level.
+    discovery_score:
+      score: 8
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 8
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:239,MBA:64,MBA:255,MBA:127
+            - nt_type=excitatory (glutamatergic)
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.22219103313903
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.818
+        - gene: Sox2
+          val: 4.62721935824546
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.091
+        - gene: Cadm1
+          val: 7.92994320932072
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.909
+      region_fraction: 0.984
+      region_fraction_100um: 1.0
+      region_count_completeness: exact
+      region_evidence: SELF
+      at_signal:
+        f1: 0.4553990610328638
+        n_cells: 194
+        target_level: cluster
+        target_name: 2615 AV Col27a1 Glut_1
+        score: 2
+  - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_5238
+    lit_type: anterior_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_CLUS_5238
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 5238 Astroependymal NN_1; region_fraction_100um=0.144; strict region_fraction=0.053; completeness=exact.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: NO_EVIDENCE
+        source_dataset_accession: GEO:GSE227627
+        source_cluster_label: ATN
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of ATN to CS20230722_CLUS_5238 — best F1 0.002 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUPERSET
+        run_ref: at_run_20261117_kapustina2024_atn_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 30 Astro-Epen
+            best_target_accession: CS20230722_CLAS_30
+            coverage: 0.0011299435028248588
+            purity: 1.0
+            f1_score: 0.002257336343115124
+            n_cells_mapped: 1
+            median_bootstrap: 0.99
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "excitatory (glutamatergic)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: anterior nuclear group [UBERON:0002788]; anterodorsal nucleus of thalamus [UBERON:0002679]; anteroventral nucleus of thalamus [UBERON:0002685]; anteromedial nucleus of thalamus [UBERON:0002681]
+        node_b_value: third ventricle [MBA:129] count_100um=399 [painted]; medial forebrain bundle system [MBA:991] count_100um=324 [painted]; Hippocampal formation [MBA:1089] count_100um=279 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.144; strict region_fraction: 0.053; region_count_completeness: exact; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 0.10; cohort_pct 0.455'
+        alignment: APPROXIMATE
+        notes: val=0.10; cohort percentile 0.455; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sox2
+        node_a_value: Sox2 — defining marker
+        node_b_value: 'Sox2: 6.41; cohort_pct 0.727'
+        alignment: CONSISTENT
+        notes: val=6.41; cohort percentile 0.727; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Cadm1
+        node_a_value: Cadm1 — defining marker
+        node_b_value: 'Cadm1: 6.81; cohort_pct 0.455'
+        alignment: APPROXIMATE
+        notes: val=6.81; cohort percentile 0.455; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 8
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:239,MBA:64,MBA:255,MBA:127
+            - nt_type=excitatory (glutamatergic)
+      expression_detail:
+        - gene: Slc17a6
+          val: 0.10193034242316
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.455
+        - gene: Sox2
+          val: 6.41093902595498
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.727
+        - gene: Cadm1
+          val: 6.81358741191746
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.455
+      region_fraction: 0.053
+      region_fraction_100um: 0.144
+      region_count_completeness: exact
+      region_evidence: SELF
+  - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_5237
+    lit_type: anterior_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_CLUS_5237
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 5237 Astroependymal NN_1; region_fraction_100um=0.158; strict region_fraction=0.123; completeness=exact.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: NO_EVIDENCE
+        source_dataset_accession: GEO:GSE227627
+        source_cluster_label: ATN
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of ATN to CS20230722_CLUS_5237 — best F1 0.002 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUPERSET
+        run_ref: at_run_20261117_kapustina2024_atn_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 30 Astro-Epen
+            best_target_accession: CS20230722_CLAS_30
+            coverage: 0.0011299435028248588
+            purity: 1.0
+            f1_score: 0.002257336343115124
+            n_cells_mapped: 1
+            median_bootstrap: 0.99
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "excitatory (glutamatergic)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: anterior nuclear group [UBERON:0002788]; anterodorsal nucleus of thalamus [UBERON:0002679]; anteroventral nucleus of thalamus [UBERON:0002685]; anteromedial nucleus of thalamus [UBERON:0002681]
+        node_b_value: Thalamus [MBA:549] count_100um=1220 [painted]; Medial habenula [MBA:483] count_100um=675 [painted]; medial forebrain bundle system [MBA:991] count_100um=574 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.158; strict region_fraction: 0.123; region_count_completeness: exact; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 0.85; cohort_pct 0.727'
+        alignment: CONSISTENT
+        notes: val=0.85; cohort percentile 0.727; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sox2
+        node_a_value: Sox2 — defining marker
+        node_b_value: 'Sox2: 5.80; cohort_pct 0.273'
+        alignment: APPROXIMATE
+        notes: val=5.80; cohort percentile 0.273; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Cadm1
+        node_a_value: Cadm1 — defining marker
+        node_b_value: 'Cadm1: 3.47; cohort_pct 0.091'
+        alignment: CONSISTENT
+        notes: val=3.47; cohort percentile 0.091; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 8
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:239,MBA:64,MBA:255,MBA:127
+            - nt_type=excitatory (glutamatergic)
+      expression_detail:
+        - gene: Slc17a6
+          val: 0.8500374029076
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.727
+        - gene: Sox2
+          val: 5.80032102636933
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.273
+        - gene: Cadm1
+          val: 3.47080212606453
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.091
+      region_fraction: 0.123
+      region_fraction_100um: 0.158
+      region_count_completeness: exact
+      region_evidence: SELF
+  - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_5257
+    lit_type: anterior_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_CLUS_5257
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 5257 Ependymal NN_1; region_fraction_100um=0.063; strict region_fraction=0.025; completeness=exact.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: NO_EVIDENCE
+        source_dataset_accession: GEO:GSE227627
+        source_cluster_label: ATN
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of ATN to CS20230722_CLUS_5257 — best F1 0.002 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUPERSET
+        run_ref: at_run_20261117_kapustina2024_atn_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 30 Astro-Epen
+            best_target_accession: CS20230722_CLAS_30
+            coverage: 0.0011299435028248588
+            purity: 1.0
+            f1_score: 0.002257336343115124
+            n_cells_mapped: 1
+            median_bootstrap: 0.99
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "excitatory (glutamatergic)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: anterior nuclear group [UBERON:0002788]; anterodorsal nucleus of thalamus [UBERON:0002679]; anteroventral nucleus of thalamus [UBERON:0002685]; anteromedial nucleus of thalamus [UBERON:0002681]
+        node_b_value: third ventricle [MBA:129] count_100um=1987 [painted]; lateral ventricle [MBA:81] count_100um=1548 [painted]; Thalamus [MBA:549] count_100um=1371 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.063; strict region_fraction: 0.025; region_count_completeness: exact; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 0.43; cohort_pct 0.545'
+        alignment: CONSISTENT
+        notes: val=0.43; cohort percentile 0.545; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sox2
+        node_a_value: Sox2 — defining marker
+        node_b_value: 'Sox2: 6.17; cohort_pct 0.545'
+        alignment: CONSISTENT
+        notes: val=6.17; cohort percentile 0.545; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Cadm1
+        node_a_value: Cadm1 — defining marker
+        node_b_value: 'Cadm1: 6.80; cohort_pct 0.364'
+        alignment: APPROXIMATE
+        notes: val=6.80; cohort percentile 0.364; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 4
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 8
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:239,MBA:64,MBA:255,MBA:127
+            - nt_type=excitatory (glutamatergic)
+      expression_detail:
+        - gene: Slc17a6
+          val: 0.431223304793054
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.545
+        - gene: Sox2
+          val: 6.17434548159969
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.545
+        - gene: Cadm1
+          val: 6.80282493676199
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.364
+      region_fraction: 0.025
+      region_fraction_100um: 0.063
+      region_count_completeness: exact
+      region_evidence: SELF
+  - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0642
+    lit_type: anterior_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_SUPT_0642
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0642 AV Col27a1 Glut_1; region_fraction_100um=1.000; strict region_fraction=0.956; completeness=exact.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: SUPPORT
+        source_dataset_accession: GEO:GSE227627
+        source_cluster_label: ATN
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of ATN to CS20230722_SUPT_0642 — best F1 0.980 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUPERSET
+        run_ref: at_run_20261117_kapustina2024_atn_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.96045197740113
+            purity: 1.0
+            f1_score: 0.9798270893371758
+            n_cells_mapped: 850
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 148 AV Col27a1 Glut
+            best_target_accession: CS20230722_SUBC_148
+            coverage: 0.5095693779904307
+            purity: 1.0
+            f1_score: 0.6751188589540412
+            n_cells_mapped: 426
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0642 AV Col27a1 Glut_1
+            best_target_accession: CS20230722_SUPT_0642
+            coverage: 0.5146541617819461
+            purity: 1.0
+            f1_score: 0.6795665634674922
+            n_cells_mapped: 439
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "excitatory (glutamatergic)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: anterior nuclear group [UBERON:0002788]; anterodorsal nucleus of thalamus [UBERON:0002679]; anteroventral nucleus of thalamus [UBERON:0002685]; anteromedial nucleus of thalamus [UBERON:0002681]
+        node_b_value: Thalamus [MBA:549] count_100um=1722 [painted]; Anteroventral nucleus of thalamus [MBA:255] count_100um=1572 [painted]; Lateral dorsal nucleus of thalamus [MBA:155] count_100um=589 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 1.000; strict region_fraction: 0.956; region_count_completeness: exact; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.23; cohort_pct 0.833; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.23; cohort percentile 0.833; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sox2
+        node_a_value: Sox2 — defining marker
+        node_b_value: 'Sox2: 5.36; cohort_pct 0.417; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=5.36; cohort percentile 0.417; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Cadm1
+        node_a_value: Cadm1 — defining marker
+        node_b_value: 'Cadm1: 7.69; cohort_pct 0.500; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.69; cohort percentile 0.500; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 9
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:239,MBA:64,MBA:255,MBA:127
+            - nt_type=excitatory (glutamatergic)
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.22879539758874
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.833
+          coverage: 1.0
+        - gene: Sox2
+          val: 5.364143061451244
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.417
+          coverage: 1.0
+        - gene: Cadm1
+          val: 7.69331698588099
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.5
+          coverage: 1.0
+      region_fraction: 0.956
+      region_fraction_100um: 1.0
+      region_count_completeness: exact
+      region_evidence: SELF
+      at_signal:
+        f1: 0.6795665634674922
+        n_cells: 439
+        target_level: supertype
+        target_name: 0642 AV Col27a1 Glut_1
+        score: 3
+  - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0662
+    lit_type: anterior_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_SUPT_0662
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0662 TH Prkcd Grin2c Glut_9; region_fraction_100um=0.967; strict region_fraction=0.877; completeness=exact.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE227627
+        source_cluster_label: ATN
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of ATN to CS20230722_SUPT_0662 — best F1 0.980 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUPERSET
+        run_ref: at_run_20261117_kapustina2024_atn_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.96045197740113
+            purity: 1.0
+            f1_score: 0.9798270893371758
+            n_cells_mapped: 850
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 0.28708133971291866
+            purity: 1.0
+            f1_score: 0.44609665427509293
+            n_cells_mapped: 240
+            median_bootstrap: 0.99
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0662 TH Prkcd Grin2c Glut_9
+            best_target_accession: CS20230722_SUPT_0662
+            coverage: 0.23681125439624853
+            purity: 1.0
+            f1_score: 0.3829383886255924
+            n_cells_mapped: 202
+            median_bootstrap: 0.99
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "excitatory (glutamatergic)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: anterior nuclear group [UBERON:0002788]; anterodorsal nucleus of thalamus [UBERON:0002679]; anteroventral nucleus of thalamus [UBERON:0002685]; anteromedial nucleus of thalamus [UBERON:0002681]
+        node_b_value: Thalamus [MBA:549] count_100um=1348 [painted]; Anteromedial nucleus [MBA:127] count_100um=1149 [painted]; Anteromedial nucleus, dorsal part [MBA:1096] count_100um=940 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.967; strict region_fraction: 0.877; region_count_completeness: exact; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.57; cohort_pct 0.917; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=9.57; cohort percentile 0.917; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.964)'
+      - property: marker_Sox2
+        node_a_value: Sox2 — defining marker
+        node_b_value: 'Sox2: 5.15; cohort_pct 0.333; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: 'val=5.15; cohort percentile 0.333; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.964)'
+      - property: marker_Cadm1
+        node_a_value: Cadm1 — defining marker
+        node_b_value: 'Cadm1: 8.23; cohort_pct 0.667; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.23; cohort percentile 0.667; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 8
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:239,MBA:64,MBA:255,MBA:127
+            - nt_type=excitatory (glutamatergic)
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.572878383478004
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.917
+          coverage: 1.0
+        - gene: Sox2
+          val: 5.146980081335303
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.333
+          coverage: 1.0
+        - gene: Cadm1
+          val: 8.228745469521773
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.667
+          coverage: 1.0
+      region_fraction: 0.877
+      region_fraction_100um: 0.967
+      region_count_completeness: exact
+      region_evidence: SELF
+      at_signal:
+        f1: 0.3829383886255924
+        n_cells: 202
+        target_level: supertype
+        target_name: 0662 TH Prkcd Grin2c Glut_9
+        score: 2
+  - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_1160
+    lit_type: anterior_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_SUPT_1160
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1160 Astro-NT NN_2; region_fraction_100um=0.019; strict region_fraction=0.012; completeness=exact.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: NO_EVIDENCE
+        source_dataset_accession: GEO:GSE227627
+        source_cluster_label: ATN
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of ATN to CS20230722_SUPT_1160 — best F1 0.002 at supertype level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUPERSET
+        run_ref: at_run_20261117_kapustina2024_atn_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 30 Astro-Epen
+            best_target_accession: CS20230722_CLAS_30
+            coverage: 0.0011299435028248588
+            purity: 1.0
+            f1_score: 0.002257336343115124
+            n_cells_mapped: 1
+            median_bootstrap: 0.99
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 1160 Astro-NT NN_2
+            best_target_accession: CS20230722_SUPT_1160
+            coverage: 0.0011723329425556857
+            purity: 1.0
+            f1_score: 0.00234192037470726
+            n_cells_mapped: 1
+            median_bootstrap: 0.99
+        best_mapping_rank: 1
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "excitatory (glutamatergic)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: anterior nuclear group [UBERON:0002788]; anterodorsal nucleus of thalamus [UBERON:0002679]; anteroventral nucleus of thalamus [UBERON:0002685]; anteromedial nucleus of thalamus [UBERON:0002681]
+        node_b_value: Midbrain [MBA:313] count_100um=81021 [painted]; Medulla [MBA:354] count_100um=45968 [painted]; Hypothalamus [MBA:1097] count_100um=42329 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.019; strict region_fraction: 0.012; region_count_completeness: exact; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 0.40; cohort_pct 0.500; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.40; cohort percentile 0.500; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sox2
+        node_a_value: Sox2 — defining marker
+        node_b_value: 'Sox2: 5.51; cohort_pct 0.500; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.51; cohort percentile 0.500; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Cadm1
+        node_a_value: Cadm1 — defining marker
+        node_b_value: 'Cadm1: 7.86; cohort_pct 0.583; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.86; cohort percentile 0.583; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 4
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:239,MBA:64,MBA:255,MBA:127
+            - nt_type=excitatory (glutamatergic)
+      expression_detail:
+        - gene: Slc17a6
+          val: 0.39955602619400304
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.5
+          coverage: 1.0
+        - gene: Sox2
+          val: 5.512902818514823
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.5
+          coverage: 1.0
+        - gene: Cadm1
+          val: 7.863571265990105
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.583
+          coverage: 1.0
+      region_fraction: 0.012
+      region_fraction_100um: 0.019
+      region_count_completeness: exact
+      region_evidence: SELF
+  - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_1175
+    lit_type: anterior_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_SUPT_1175
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1175 Ependymal NN_1; region_fraction_100um=0.024; strict region_fraction=0.008; completeness=exact.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: NO_EVIDENCE
+        source_dataset_accession: GEO:GSE227627
+        source_cluster_label: ATN
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of ATN to CS20230722_SUPT_1175 — best F1 0.002 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUPERSET
+        run_ref: at_run_20261117_kapustina2024_atn_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 30 Astro-Epen
+            best_target_accession: CS20230722_CLAS_30
+            coverage: 0.0011299435028248588
+            purity: 1.0
+            f1_score: 0.002257336343115124
+            n_cells_mapped: 1
+            median_bootstrap: 0.99
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "excitatory (glutamatergic)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: anterior nuclear group [UBERON:0002788]; anterodorsal nucleus of thalamus [UBERON:0002679]; anteroventral nucleus of thalamus [UBERON:0002685]; anteromedial nucleus of thalamus [UBERON:0002681]
+        node_b_value: lateral ventricle [MBA:81] count_100um=12088 [painted]; medial forebrain bundle system [MBA:991] count_100um=7975 [painted]; third ventricle [MBA:129] count_100um=7191 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.024; strict region_fraction: 0.008; region_count_completeness: exact; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 0.31; cohort_pct 0.333; child-coverage 0.778'
+        alignment: APPROXIMATE
+        notes: val=0.31; cohort percentile 0.333; child-cluster coverage 0.778; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sox2
+        node_a_value: Sox2 — defining marker
+        node_b_value: 'Sox2: 7.59; cohort_pct 0.833; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.59; cohort percentile 0.833; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Cadm1
+        node_a_value: Cadm1 — defining marker
+        node_b_value: 'Cadm1: 7.61; cohort_pct 0.417; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=7.61; cohort percentile 0.417; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 4
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:239,MBA:64,MBA:255,MBA:127
+            - nt_type=excitatory (glutamatergic)
+      expression_detail:
+        - gene: Slc17a6
+          val: 0.3146976555689307
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.882
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.333
+          coverage: 0.778
+        - gene: Sox2
+          val: 7.585305766655896
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.833
+          coverage: 1.0
+        - gene: Cadm1
+          val: 7.609994694270706
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.417
+          coverage: 1.0
+      region_fraction: 0.008
+      region_fraction_100um: 0.024
+      region_count_completeness: exact
+      region_evidence: SELF
+  - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_1176
+    lit_type: anterior_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_SUPT_1176
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1176 Ependymal NN_2; region_fraction_100um=0.029; strict region_fraction=0.009; completeness=exact.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: NO_EVIDENCE
+        source_dataset_accession: GEO:GSE227627
+        source_cluster_label: ATN
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of ATN to CS20230722_SUPT_1176 — best F1 0.002 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUPERSET
+        run_ref: at_run_20261117_kapustina2024_atn_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 30 Astro-Epen
+            best_target_accession: CS20230722_CLAS_30
+            coverage: 0.0011299435028248588
+            purity: 1.0
+            f1_score: 0.002257336343115124
+            n_cells_mapped: 1
+            median_bootstrap: 0.99
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "excitatory (glutamatergic)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: anterior nuclear group [UBERON:0002788]; anterodorsal nucleus of thalamus [UBERON:0002679]; anteroventral nucleus of thalamus [UBERON:0002685]; anteromedial nucleus of thalamus [UBERON:0002681]
+        node_b_value: lateral ventricle [MBA:81] count_100um=540 [painted]; choroid plexus [MBA:108] count_100um=473 [painted]; medial forebrain bundle system [MBA:991] count_100um=411 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.029; strict region_fraction: 0.009; region_count_completeness: exact; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 0.22; cohort_pct 0.250; child-coverage 0.667'
+        alignment: APPROXIMATE
+        notes: val=0.22; cohort percentile 0.250; child-cluster coverage 0.667; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sox2
+        node_a_value: Sox2 — defining marker
+        node_b_value: 'Sox2: 8.19; cohort_pct 0.917; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.19; cohort percentile 0.917; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Cadm1
+        node_a_value: Cadm1 — defining marker
+        node_b_value: 'Cadm1: 4.43; cohort_pct 0.167; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=4.43; cohort percentile 0.167; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 4
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:239,MBA:64,MBA:255,MBA:127
+            - nt_type=excitatory (glutamatergic)
+      expression_detail:
+        - gene: Slc17a6
+          val: 0.218101733967161
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.816
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.25
+          coverage: 0.667
+        - gene: Sox2
+          val: 8.192391898432266
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.917
+          coverage: 1.0
+        - gene: Cadm1
+          val: 4.42993831986892
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.167
+          coverage: 1.0
+      region_fraction: 0.009
+      region_fraction_100um: 0.029
+      region_count_completeness: exact
+      region_evidence: SELF

@@ -1,0 +1,770 @@
+name: Hippocampal GABAergic interneurons — draft classical types
+description: 'Draft evidence graph for classical hippocampal GABAergic interneuron types extracted from ASTA deep research report. Node properties are synthesis-derived and require primary literature verification. Edges empty pending mapping evidence.
+
+  '
+brain_region:
+  id: UBERON:0002421
+  label: hippocampal formation
+  name_in_source: hippocampus
+target_atlas: WMBv1 (CCN20230722)
+species:
+creation_date: '2026-04-09'
+nodes:
+  - id: r_lm_cell_hippocampus
+    name: Radiatum-lacunosum moleculare (R-LM) cell
+    definition_basis: CLASSICAL_MULTIMODAL
+    species:
+      id: NCBITaxon:39107
+      label: Murinae
+      name_in_source: "Mice; Rats (MeSH organisms of cited primary papers; inferred, #216)"
+    anatomical_location:
+      - id: UBERON:0014552
+        label: CA1 stratum oriens
+        name_in_source: stratum oriens
+        compartment: SOMA
+        sources:
+          - ref: PMID:33404500
+            method: subcellular RNA-seq
+            scope: mouse hippocampus
+            quote_key: 224817966_e829ad95
+    nt_type:
+      name_in_source: GABAergic
+      cl_terms:
+        - id: CL:0000617
+          label: GABAergic neuron
+          name_in_source: GABAergic
+      sources: []
+    defining_markers:
+      - name_in_source: Sst
+        symbol: Sst
+        ncbi_gene_id: "NCBIGene:20604"
+        sources:
+          - ref: PMID:10777798
+            snippet: In area CA1, the vast majority of these interneurons were comprised of O-LM cells and two newly identified interneuronal subtypes, R-LM and P-LM cells
+            support: SUPPORT
+            source: cite_traverse_2026_04_10
+            marker_type: PROTEIN
+    negative_markers: []
+    neuropeptides: []
+    cl_mapping:
+    definition_references:
+      - PMID:10818134
+    is_terminal: false
+    notes: 'Stub from cite-traverse (2026-04-10). THIN EVIDENCE — described in one study (Oliva et al. 2000) using GIN transgenic labelling. Unclear how it maps to modern transcriptomic taxonomy. May need targeted literature search to confirm as distinct type.
+
+      '
+    morphology:
+      description: 'SST+ interneuron with axon projecting through radiatum to lacunosum-moleculare. Identified in GIN transgenic mice.
+
+        '
+    electrophysiology:
+      description: Not characterized in available reference set
+  - id: CS20230722_SUPT_0216
+    name: 0216 Sst Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0216
+  - id: CS20230722_CLUS_0768
+    name: 0768 Sst Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0768
+  - id: CS20230722_CLUS_0772
+    name: 0772 Sst Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0772
+  - id: CS20230722_CLUS_0767
+    name: 0767 Sst Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0767
+  - id: CS20230722_CLUS_0770
+    name: 0770 Sst Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0770
+  - id: CS20230722_CLUS_0773
+    name: 0773 Sst Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0773
+  - id: CS20230722_SUPT_0241
+    name: 0241 Sst Chodl Gaba_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0241
+  - id: CS20230722_SUPT_0226
+    name: 0226 Sst Gaba_13
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0226
+  - id: CS20230722_SUPT_1164
+    name: 1164 Astro-TE NN_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_1164
+  - id: CS20230722_SUPT_0219
+    name: 0219 Sst Gaba_6
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0219
+edges:
+  - id: edge_r_lm_cell_hippocampus_to_CS20230722_SUPT_0216
+    lit_type: r_lm_cell_hippocampus
+    taxonomy_type: CS20230722_SUPT_0216
+    relationship: evidencell:UncertainRelationship
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: 'Sst Gaba_3 supertype has strong CA1 stratum oriens representation (818 cells) and Sst-subclass identity, consistent with the SST+ R-LM cell soma location in stratum oriens. Reln is a defining marker of SUPT_0216, which may distinguish it from OLM cells (Chrna2+/Reln+). However, R-LM cells were identified in GIN transgenic mice in a single study (Oliva et al. 2000) without transcriptomic characterisation, so the match is speculative. The Sst Gaba_3 supertype is also the primary candidate for OLM cells (based on MapMyCells annotation transfer with Chrna2-Cre data), meaning this supertype likely contains multiple SST+ stratum oriens types.
+
+          '
+      - evidence_type: ANNOTATION_TRANSFER
+        run_ref: at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1
+        supports: PARTIAL
+        target_atlas: WMBv1
+        method: MapMyCells (default parameters)
+        source_dataset_accession: GEO:GSE185862
+        source_cluster_label: Sst
+        n_cells_total: 273
+        best_mapping_rank: 2
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 07 CTX-MGE GABA
+            best_target_accession: CS20230722_CLAS_07
+            f1_score: 0.4133738601823709
+            n_cells_mapped: 272
+            median_bootstrap: 1.0
+            coverage: 0.9963369963369964
+            purity: 0.2607861936720997
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 053 Sst Gaba
+            best_target_accession: CS20230722_SUBC_053
+            f1_score: 0.9833024118738404
+            n_cells_mapped: 265
+            median_bootstrap: 1.0
+            coverage: 0.9888059701492538
+            purity: 0.977859778597786
+        explanation: MapMyCells local annotation transfer of Yao 2021 (GSE185862) SSv4 Sst subclass (n=273 HIP cells) onto WMBv1. SUPT_0216 (Sst Gaba_3) receives 83/273 Sst cells (F1=0.488, purity=1.0). R-LM (radiatum-lacunosum-moleculare) cells are interneurons residing near the stratum radiatum/lacunosum boundary; if Sst+, SUPT_0216 is a plausible candidate. PARTIAL because the Sst subclass label is mixed; SUPT_0219 (Sst Gaba_6) is the dominant Sst target (F1=0.759). Yao 2021 SSv4 'Sst' subclass (n=273 HIP cells) encompasses multiple Sst interneuron types (OLM, bistratified, hippocampo-septal, oriens-oriens, and others); subtype resolution requires a dataset with morphologically identified Sst-IN labels.
+        f1_source_relpath: at_results.yaml
+    property_comparisons:
+      - property: nt_type
+        node_a_value: GABAergic
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: CA1 stratum oriens [UBERON:0014552]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=2145 [painted]; Field CA1 [MBA:382] count_100um=1559 [painted]; Field CA1, stratum oriens [MBA:399] count_100um=1463 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.539; strict region_fraction: 0.305; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 11.44; cohort_pct 0.905; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=11.44; cohort percentile 0.905; child-cluster coverage 1.000
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: CS20230722_SUPT_0216 is also the primary OLM-cell candidate supertype on this graph; R-LM and OLM share SST+ identity and putative stratum oriens soma location and cannot be distinguished at this supertype level from atlas metadata alone.
+      - caveat_type: SINGLE_STUDY
+        description: R-LM type is described only by Oliva et al. 2000 (PMID:10777798) using GIN transgenic mice, without subsequent transcriptomic characterisation placing R-LM cells on the WMBv1 taxonomy.
+      - caveat_type: NO_DISCRIMINATING_MARKER
+        description: No axon-projection or laminar markers distinguishing R-LM from OLM, P-LM, or bistratified cells are available in the atlas supertype metadata for CS20230722_SUPT_0216.
+      - caveat_type: OTHER
+        description: Perez et al. 2020 (PMID:33404500) places an RLMb-like population at the stratum radiatum / stratum lacunosum-moleculare boundary with transcriptomic proximity to neurogliaform cells, contradicting the basis for matching CS20230722_SUPT_0216 via stratum-oriens soma and Sst Gaba_3 identity.
+    mapping_justification: semapv:UnspecifiedMatching
+    discovery_score:
+      score: 4
+      rank_in_cohort: 1
+      cohort_size: 50
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 11.44
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.905
+          coverage: 1.0
+      region_fraction: 0.305
+      region_fraction_100um: 0.539
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.3
+    rationale: '[tier:STRONGEST] Sst CONSISTENT on CS20230722_SUPT_0216 (mean 11.44, cohort percentile 0.905) and CA1 stratum oriens proximity (region_fraction_100um: 0.539; strict region_fraction: 0.305) align with the classical-node fields, and transcriptomic annotation transfer of the Yao 2021 Sst subclass label onto WMBv1 places 83/273 source cells on this supertype as a partial match (parent-subclass Sst Gaba alignment is clean, with subclass-level F1=0.98 in at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1). However, the Yao Sst label pools every CA1 SST+ interneuron type and cannot resolve R-LM specifically; the same supertype is the primary OLM candidate on this graph; and the strongest classical-literature quote available (Perez et al. 2020 PMID:33404500) places an RLMb-like population at the stratum radiatum / stratum lacunosum-moleculare boundary with transcriptomic proximity to neurogliaform cells, not to a Sst Gaba_3 supertype. 1 of 1 markers CONSISTENT but R-LM-specific support is absent.'
+    reconciliation_note: R-LM cannot be distinguished from OLM, P-LM, bistratified, hippocampo-septal, oriens-oriens, or LTH on transcriptomic annotation transfer at CLASS or SUBCLASS using the Yao 2021 Sst source label (pool_candidates report). Panels markers and nt are also non-distinguishing across these sibling classical nodes; CASE B (transcriptomic-only indistinguishability — other panels not assessed in available evidence).
+    proposed_experiments:
+      - Single-cell transcriptomic profiling paired with anatomical reconstruction of R-LM cells (sr/slm-border SST+ interneurons with axon in stratum lacunosum-moleculare), mapped to WMBv1 via cell_type_mapper; target F1 at or above 0.80 at CLUSTER level; expected output AnnotationTransferEvidence specific to R-LM.
+      - Targeted literature search for R-LM transcriptomic characterisation since Oliva et al. 2000 to determine whether R-LM should be retained, merged with a sibling (OLM, P-LM, neurogliaform, LTH), or revised in its soma location field.
+    rationale_generated_at: '2026-06-08T21:04:03+00:00'
+    report_path: reports/hippocampus/r_lm_cell_hippocampus_summary.md
+    unresolved_questions:
+      - Is R-LM transcriptomically separable from OLM, P-LM, bistratified, hippocampo-septal, oriens-oriens, or LTH on WMBv1, or should it be collapsed into one of these siblings?
+      - Does R-LM soma sit in stratum oriens (current classical-node field) or at the stratum radiatum / stratum lacunosum-moleculare boundary (Perez et al. 2020 PMID:33404500)?
+    rationale_source_hash: c7765458
+  - id: edge_r_lm_cell_hippocampus_to_CS20230722_CLUS_0768
+    lit_type: r_lm_cell_hippocampus
+    taxonomy_type: CS20230722_CLUS_0768
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0768 Sst Gaba_3; region_fraction_100um=0.818; strict region_fraction=0.458.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: GABAergic
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: CA1 stratum oriens [UBERON:0014552]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=296 [painted]; Field CA1 [MBA:382] count_100um=273 [painted]; Field CA1, stratum oriens [MBA:399] count_100um=261 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.818; strict region_fraction: 0.458; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 12.70; cohort_pct 0.992; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=12.70; cohort percentile 0.992
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: CS20230722_CLUS_0768 is the leading R-LM candidate for the OLM mapping on this graph and for several other CA1 SST+ classical nodes; no atlas-metadata feature distinguishes R-LM from these siblings at cluster level.
+      - caveat_type: NO_DISCRIMINATING_MARKER
+        description: No R-LM-specific marker (laminar position, axon target, transcript signature) is available to select CS20230722_CLUS_0768 over its Sst Gaba_3 siblings (CS20230722_CLUS_0767, CS20230722_CLUS_0770, CS20230722_CLUS_0772, CS20230722_CLUS_0773).
+      - caveat_type: OTHER
+        description: Perez et al. 2020 (PMID:33404500) places an RLMb-like population at the stratum radiatum / stratum lacunosum-moleculare boundary with transcriptomic proximity to neurogliaform cells, which is inconsistent with selecting a stratum-oriens-dominated Sst Gaba_3 cluster.
+    discovery_score:
+      score: 5
+      rank_in_cohort: 1
+      cohort_size: 50
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 12.7
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.992
+      region_fraction: 0.458
+      region_fraction_100um: 0.818
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.3
+    rationale: '[tier:NEXT] CS20230722_CLUS_0768 is the strongest single-cluster anatomical match within the Sst Gaba_3 supertype to CA1 stratum oriens (region_fraction_100um: 0.818; strict region_fraction: 0.458) and shows high Sst (mean 12.70, cohort percentile 0.992). However, no R-LM-specific evidence selects this cluster over its Sst Gaba_3 siblings, and the same cluster is the leading candidate for the OLM mapping on this graph; R-LM cannot be distinguished from OLM at this cluster level. 1 of 1 markers CONSISTENT.'
+    reconciliation_note: Paired with CS20230722_SUPT_0216 in this report; R-LM is indistinguishable from OLM at CS20230722_CLUS_0768 on available evidence.
+    proposed_experiments:
+      - Single-cell transcriptomic profiling paired with anatomical reconstruction of R-LM cells mapped to WMBv1 via cell_type_mapper; target F1 at or above 0.80 at CLUSTER level on CS20230722_CLUS_0768 or a sibling.
+    rationale_generated_at: '2026-06-08T21:04:03+00:00'
+    report_path: reports/hippocampus/r_lm_cell_hippocampus_summary.md
+    unresolved_questions:
+      - Is R-LM identifiable at cluster level on WMBv1, or only at subclass (Sst Gaba) and not below?
+    rationale_source_hash: 57af477e
+  - id: edge_r_lm_cell_hippocampus_to_CS20230722_CLUS_0772
+    lit_type: r_lm_cell_hippocampus
+    taxonomy_type: CS20230722_CLUS_0772
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0772 Sst Gaba_3; region_fraction_100um=0.706; strict region_fraction=0.527.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: GABAergic
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: CA1 stratum oriens [UBERON:0014552]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=315 [painted]; Field CA1 [MBA:382] count_100um=255 [painted]; Field CA1, stratum oriens [MBA:399] count_100um=247 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.706; strict region_fraction: 0.527; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 11.92; cohort_pct 0.958; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=11.92; cohort percentile 0.958
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 2
+      cohort_size: 50
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 11.92
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.958
+      region_fraction: 0.527
+      region_fraction_100um: 0.706
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: '[tier:CUT] CS20230722_CLUS_0772 has CA1 stratum oriens overlap (region_fraction_100um: 0.706) and high Sst (mean 11.92, cohort percentile 0.958) but no R-LM-specific signal selects it over its Sst Gaba_3 siblings; eliminated as no R-LM-specific evidence is available at cluster level.'
+    rationale_generated_at: '2026-06-08T21:04:03+00:00'
+    report_path: reports/hippocampus/r_lm_cell_hippocampus_summary.md
+    rationale_source_hash: 091ca918
+  - id: edge_r_lm_cell_hippocampus_to_CS20230722_CLUS_0767
+    lit_type: r_lm_cell_hippocampus
+    taxonomy_type: CS20230722_CLUS_0767
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0767 Sst Gaba_3; region_fraction_100um=0.578; strict region_fraction=0.422.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: GABAergic
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: CA1 stratum oriens [UBERON:0014552]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=164 [painted]; cerebrum related [MBA:768] count_100um=141 [painted]; medial forebrain bundle system [MBA:991] count_100um=141 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.578; strict region_fraction: 0.422; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 10.78; cohort_pct 0.832; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=10.78; cohort percentile 0.832
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 3
+      cohort_size: 50
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 10.78
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.832
+      region_fraction: 0.422
+      region_fraction_100um: 0.578
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: '[tier:CUT] CS20230722_CLUS_0767 has CA1 stratum oriens overlap (region_fraction_100um: 0.578) and Sst expression (mean 10.78, cohort percentile 0.832) but no R-LM-specific evidence selects it over sibling Sst Gaba_3 clusters; eliminated.'
+    rationale_generated_at: '2026-06-08T21:04:03+00:00'
+    report_path: reports/hippocampus/r_lm_cell_hippocampus_summary.md
+    rationale_source_hash: e76e6c22
+  - id: edge_r_lm_cell_hippocampus_to_CS20230722_CLUS_0770
+    lit_type: r_lm_cell_hippocampus
+    taxonomy_type: CS20230722_CLUS_0770
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0770 Sst Gaba_3; region_fraction_100um=0.506; strict region_fraction=0.302.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: GABAergic
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: CA1 stratum oriens [UBERON:0014552]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=281 [painted]; Field CA1 [MBA:382] count_100um=174 [painted]; Field CA1, stratum oriens [MBA:399] count_100um=173 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.506; strict region_fraction: 0.302; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 10.54; cohort_pct 0.807; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=10.54; cohort percentile 0.807
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 4
+      cohort_size: 50
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 10.54
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.807
+      region_fraction: 0.302
+      region_fraction_100um: 0.506
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: '[tier:CUT] CS20230722_CLUS_0770 has CA1 stratum oriens overlap (region_fraction_100um: 0.506) and Sst expression (mean 10.54, cohort percentile 0.807) but no R-LM-specific evidence selects it over sibling Sst Gaba_3 clusters; eliminated.'
+    rationale_generated_at: '2026-06-08T21:04:03+00:00'
+    report_path: reports/hippocampus/r_lm_cell_hippocampus_summary.md
+    rationale_source_hash: 10f84bfa
+  - id: edge_r_lm_cell_hippocampus_to_CS20230722_CLUS_0773
+    lit_type: r_lm_cell_hippocampus
+    taxonomy_type: CS20230722_CLUS_0773
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0773 Sst Gaba_3; region_fraction_100um=0.648; strict region_fraction=0.355.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: GABAergic
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: CA1 stratum oriens [UBERON:0014552]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=182 [painted]; Field CA1 [MBA:382] count_100um=158 [painted]; Field CA1, stratum oriens [MBA:399] count_100um=153 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.648; strict region_fraction: 0.355; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 11.43; cohort_pct 0.908; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=11.43; cohort percentile 0.908
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 5
+      cohort_size: 50
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 11.43
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.908
+      region_fraction: 0.355
+      region_fraction_100um: 0.648
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: '[tier:CUT] CS20230722_CLUS_0773 has CA1 stratum oriens overlap (region_fraction_100um: 0.648) and Sst expression (mean 11.43, cohort percentile 0.908) but no R-LM-specific evidence selects it over sibling Sst Gaba_3 clusters; eliminated.'
+    rationale_generated_at: '2026-06-08T21:04:03+00:00'
+    report_path: reports/hippocampus/r_lm_cell_hippocampus_summary.md
+    rationale_source_hash: 0cccc9fd
+  - id: edge_r_lm_cell_hippocampus_to_CS20230722_SUPT_0241
+    lit_type: r_lm_cell_hippocampus
+    taxonomy_type: CS20230722_SUPT_0241
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0241 Sst Chodl Gaba_4; region_fraction_100um=0.021; strict region_fraction=0.008.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: GABAergic
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: CA1 stratum oriens [UBERON:0014552]
+        node_b_value: Isocortex [MBA:315] count_100um=1377 [painted]; lateral forebrain bundle system [MBA:983] count_100um=467 [painted]; corpus callosum [MBA:776] count_100um=460 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.021; strict region_fraction: 0.008; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 12.33; cohort_pct 0.984; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=12.33; cohort percentile 0.984; child-cluster coverage 1.000
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 3
+      rank_in_cohort: 2
+      cohort_size: 50
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 12.33
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.984
+          coverage: 1.0
+      region_fraction: 0.008
+      region_fraction_100um: 0.021
+      region_evidence: SELF
+    confidence: UNCERTAIN
+    confidence_score: 0.1
+    rationale: '[tier:CUT] CS20230722_SUPT_0241 (Sst Chodl Gaba_4) shows location DISCORDANT (region_fraction_100um: 0.021; strict region_fraction: 0.008; Isocortex- and forebrain-bundle-dominant distribution) and a Sst Chodl long-range projection identity incompatible with reported R-LM features; eliminated as wrong region and wrong functional class.'
+    rationale_generated_at: '2026-06-08T21:04:03+00:00'
+    report_path: reports/hippocampus/r_lm_cell_hippocampus_summary.md
+    rationale_source_hash: 3b6c489a
+  - id: edge_r_lm_cell_hippocampus_to_CS20230722_SUPT_0226
+    lit_type: r_lm_cell_hippocampus
+    taxonomy_type: CS20230722_SUPT_0226
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0226 Sst Gaba_13; region_fraction_100um=0.016; strict region_fraction=0.008.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: GABAergic
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: CA1 stratum oriens [UBERON:0014552]
+        node_b_value: Isocortex [MBA:315] count_100um=1021 [painted]; Cortical subplate [MBA:703] count_100um=312 [painted]; Endopiriform nucleus, dorsal part [MBA:952] count_100um=224 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.016; strict region_fraction: 0.008; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 12.08; cohort_pct 0.968; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=12.08; cohort percentile 0.968; child-cluster coverage 1.000
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 3
+      rank_in_cohort: 3
+      cohort_size: 50
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 12.08
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.968
+          coverage: 1.0
+      region_fraction: 0.008
+      region_fraction_100um: 0.016
+      region_evidence: SELF
+    confidence: UNCERTAIN
+    confidence_score: 0.1
+    rationale: '[tier:CUT] CS20230722_SUPT_0226 (Sst Gaba_13) shows location DISCORDANT (region_fraction_100um: 0.016; strict region_fraction: 0.008; Isocortex- and cortical-subplate-dominant); eliminated as wrong region.'
+    rationale_generated_at: '2026-06-08T21:04:03+00:00'
+    report_path: reports/hippocampus/r_lm_cell_hippocampus_summary.md
+    rationale_source_hash: 0dbe0f0b
+  - id: edge_r_lm_cell_hippocampus_to_CS20230722_SUPT_1164
+    lit_type: r_lm_cell_hippocampus
+    taxonomy_type: CS20230722_SUPT_1164
+    relationship: evidencell:NoCorrespondence
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1164 Astro-TE NN_4; region_fraction_100um=0.244; strict region_fraction=0.065.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: GABAergic
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: CA1 stratum oriens [UBERON:0014552]
+        node_b_value: lateral forebrain bundle system [MBA:983] count_100um=1406 [painted]; cerebrum related [MBA:768] count_100um=1367 [painted]; medial forebrain bundle system [MBA:991] count_100um=1367 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.244; strict region_fraction: 0.065; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 0.80; cohort_pct 0.333; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=0.80; cohort percentile 0.333; child-cluster coverage 1.000
+    caveats: []
+    discovery_score:
+      score: 3
+      rank_in_cohort: 4
+      cohort_size: 50
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 0.8
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.333
+          coverage: 1.0
+      region_fraction: 0.065
+      region_fraction_100um: 0.244
+      region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.02
+    rationale: '[tier:CUT] CS20230722_SUPT_1164 (Astro-TE NN_4) is a non-neuronal supertype with Sst at mean 0.80 (cohort percentile 0.333); eliminated as non-neuronal and Sst-non-expressing relative to the SST+ classical R-LM definition.'
+    mapping_cardinality: "1:1"
+    rationale_generated_at: '2026-06-08T21:04:03+00:00'
+    report_path: reports/hippocampus/r_lm_cell_hippocampus_summary.md
+    rationale_source_hash: ae88eb9d
+  - id: edge_r_lm_cell_hippocampus_to_CS20230722_SUPT_0219
+    lit_type: r_lm_cell_hippocampus
+    taxonomy_type: CS20230722_SUPT_0219
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0219 Sst Gaba_6; region_fraction_100um=0.132; strict region_fraction=0.061.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: GABAergic
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: CA1 stratum oriens [UBERON:0014552]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=1350 [painted]; Field CA3 [MBA:463] count_100um=1068 [painted]; Field CA3, pyramidal layer [MBA:495] count_100um=799 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.132; strict region_fraction: 0.061; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 10.17; cohort_pct 0.778; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=10.17; cohort percentile 0.778; child-cluster coverage 1.000
+    caveats: []
+    discovery_score:
+      score: 3
+      rank_in_cohort: 5
+      cohort_size: 50
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 10.17
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.778
+          coverage: 1.0
+      region_fraction: 0.061
+      region_fraction_100um: 0.132
+      region_evidence: SELF
+    confidence: UNCERTAIN
+    confidence_score: 0.2
+    rationale: '[tier:CUT] CS20230722_SUPT_0219 (Sst Gaba_6) painted-anat distribution is Field CA3-dominant (region_fraction_100um: 0.132; strict region_fraction: 0.061 at CA1 stratum oriens); Sst is present (mean 10.17). Not selectable as an R-LM target given the off-target CA3-dominance and the absence of any R-LM-specific source label.'
+    rationale_generated_at: '2026-06-08T21:04:03+00:00'
+    report_path: reports/hippocampus/r_lm_cell_hippocampus_summary.md
+    rationale_source_hash: 2e73c6c0

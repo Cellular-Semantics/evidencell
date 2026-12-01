@@ -6,6 +6,7 @@ execution, and outcome categorisation without touching the real KB.
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 from pathlib import Path
 
@@ -77,6 +78,14 @@ def synthetic_corpus(tmp_path, monkeypatch):
       PRIMARY KEY (ancestor_id, descendant_id)
     );
     CREATE TABLE _meta (key TEXT PRIMARY KEY, value TEXT);
+    CREATE TABLE node_expression (
+      node_id TEXT NOT NULL, ensembl_id TEXT NOT NULL,
+      mean_expression REAL NOT NULL, PRIMARY KEY (node_id, ensembl_id)
+    );
+    CREATE TABLE expression_genes (
+      ensembl_id TEXT PRIMARY KEY,
+      source_file TEXT NOT NULL, source_sha256 TEXT NOT NULL, loaded_at TEXT NOT NULL
+    );
     """)
     con.executemany(
         "INSERT INTO nodes(node_id, short_form, label, taxonomy_id, "
@@ -148,6 +157,38 @@ def synthetic_corpus(tmp_path, monkeypatch):
     con.commit()
     con.close()
 
+    # Atlas expression is read on demand from a MapMyCells stats file (#189);
+    # give the audit a tiny one (Sst expressed in every cluster).
+    import h5py
+    import numpy as np
+
+    import evidencell.expression_cache as ec_mod
+
+    stats = repo / "conf" / "mini_stats.h5"
+    stats.parent.mkdir(parents=True, exist_ok=True)
+    with h5py.File(stats, "w") as f:
+        f["col_names"] = json.dumps(["ENS_SST"]).encode()
+        f["cluster_to_row"] = json.dumps(
+            {"CLUS_TARGET": 0, "CLUS_SIBLING": 1, "CLUS_DISTANT": 2}
+        ).encode()
+        f["n_cells"] = np.array([1, 1, 1])
+        f["sum"] = np.array([[5.0], [5.0], [5.0]])
+    from evidencell.gene_identity import load_gene_tables, write_gene_ids
+
+    tax_dir = repo / "kb" / "taxonomy" / "MINI001"
+    write_gene_ids(
+        tax_dir / "gene_ids.tsv.gz",
+        {"stats_file": stats.name, "stats_sha256": ec_mod._sha256(stats)},
+        [{"ensembl_id": "ENS_SST", "stats_symbol": "Sst", "stats_col": 0,
+          "ncbi_gene_id": "NCBIGene:20604", "label": "Sst", "taxon": "NCBITaxon:10090",
+          "equivalent_ids": [], "synonyms": ["Sst"]}],
+    )
+    # Back-date it so the freshness preflight still sees the DB as newer.
+    os.utime(tax_dir / "gene_ids.tsv.gz", (0, 0))
+    with sqlite3.connect(db_path) as gcon:
+        load_gene_tables(gcon, tax_dir)
+    monkeypatch.setattr(ec_mod, "stats_h5_path", lambda tid: stats)
+
     return repo
 
 
@@ -195,7 +236,7 @@ def _build_yaml_files(repo: Path) -> None:
         "id": "lit_test",
         "name": "Test lit type",
         "definition_basis": "ARTIFICIAL",
-        "defining_markers": [{"symbol": "Sst"}],
+        "defining_markers": [{"name_in_source": "Sst"}],
         "nt_type": {"name_in_source": "GABAergic"},
         "anatomical_location": [
             {"id": "UBERON:0000999",
@@ -317,7 +358,7 @@ def test_audit_preflight_fails_on_missing_db(tmp_path, monkeypatch):
         lambda tid: tmp_path / "no_such_db.db",
     )
     audit = ATBlindAudit(taxonomy_id="MISSING", top_k=10, f1_floor=0.0)
-    with pytest.raises(AuditAssertion, match="Taxonomy DB not found"):
+    with pytest.raises(AuditAssertion, match="Taxonomy DB for MISSING does not exist"):
         audit.run()
 
 

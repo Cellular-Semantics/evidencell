@@ -12,7 +12,10 @@ import json
 import os
 import subprocess
 import sys
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from typing import Iterator
 
 import pytest
 
@@ -21,7 +24,7 @@ HOOK = (
 )
 SCHEMA = Path(__file__).parent.parent / "schema" / "celltype_mapping.yaml"
 VALID_KB_FIXTURE = (
-    Path(__file__).parent.parent / "kb" / "graphs" / "BG" / "GPi_shell_neuron.yaml"
+    Path(__file__).parent.parent / "kb" / "graphs" / "BG" / "classical_gpi_shell.yaml"
 )
 
 # A KB path the hook will intercept (must contain '/kb/' and end in '.yaml')
@@ -45,7 +48,9 @@ edges:
 
 
 def _run_hook(
-    payload: dict, user: str | None = "dosumis@gmail.com"
+    payload: dict,
+    user: str | None = "dosumis@gmail.com",
+    env_extra: dict[str, str] | None = None,
 ) -> subprocess.CompletedProcess:
     """Run the hook subprocess.
 
@@ -58,6 +63,7 @@ def _run_hook(
     env = os.environ.copy()
     if user is not None:
         env["EVIDENCELL_HOOK_USER"] = user
+    env.update(env_extra or {})
     return subprocess.run(
         [sys.executable, str(HOOK)],
         input=json.dumps(payload),
@@ -172,8 +178,41 @@ def test_invalid_yaml_syntax_blocked():
 # ── Quote key and PMID provenance checks ─────────────────────────────────────
 
 
+def test_subtype_of_unknown_parent_blocked():
+    """A subtype_of parent that is no canonical KB node must be blocked (#183)."""
+    bad_yaml = """\
+nodes:
+  - id: type_a
+    name: Type A
+    subtype_of:
+      - parent: no_such_parent_type
+        kind: DEFINITIONAL
+        confidence: LOW
+edges: []
+"""
+    r = _run_hook(_write_payload(bad_yaml))
+    assert r.returncode == 2, (
+        f"Expected exit 2 for unknown subtype_of parent, got {r.returncode}\n{r.stderr}"
+    )
+    assert "no_such_parent_type" in r.stderr
+
+
+def _split(region_dir, store):
+    """Write a store in the split layout from a legacy-shaped dict."""
+    (region_dir / "papers").mkdir(parents=True, exist_ok=True)
+    (region_dir / "quotes").mkdir(parents=True, exist_ok=True)
+    for cid, entry in store.items():
+        if not isinstance(entry, dict):
+            continue
+        paper = {k: v for k, v in entry.items() if k != "quotes"}
+        paper.setdefault("corpus_id", cid)
+        (region_dir / "papers" / f"{cid}.json").write_text(json.dumps(paper))
+        (region_dir / "quotes" / f"{cid}.json").write_text(
+            json.dumps(entry.get("quotes") or {}))
+
+
 def _make_refs_and_yaml(tmp_path: Path, yaml_content: str) -> tuple[str, dict]:
-    """Create kb/graphs/{region}/ with YAML + references/{region}/references.json."""
+    """Create kb/graphs/{region}/ with YAML plus a split reference store."""
     region = "test_region"
     kb_dir = tmp_path / "kb" / "graphs" / region
     kb_dir.mkdir(parents=True)
@@ -189,7 +228,7 @@ def _make_refs_and_yaml(tmp_path: Path, yaml_content: str) -> tuple[str, dict]:
             },
         }
     }
-    (refs_dir / "references.json").write_text(json.dumps(refs))
+    _split(refs_dir, refs)
     yaml_path = kb_dir / "test.yaml"
     yaml_path.write_text(yaml_content)
     return str(yaml_path), _write_payload(yaml_content, file_path=str(yaml_path))
@@ -202,7 +241,7 @@ nodes:
   - id: type_a
     name: Type A
     defining_markers:
-      - symbol: Sst
+      - name_in_source: Sst
         sources:
           - ref: "PMID:31420995"
             quote_key: "INVENTED_KEY_deadbeef00"
@@ -228,7 +267,7 @@ nodes:
   - id: type_a
     name: Type A
     defining_markers:
-      - symbol: FakeMarker
+      - name_in_source: FakeMarker
         sources:
           - ref: "PMID:00000001"
   - id: type_b
@@ -252,7 +291,7 @@ edges:
 
 
 def _make_refs_and_md(tmp_path: Path, md_content: str) -> dict:
-    """Create reports/{region}/ dir with references/{region}/references.json; return payload."""
+    """Create reports/{region}/ plus a split reference store; return payload."""
     region = "test_region"
     reports_dir = tmp_path / "reports" / region
     reports_dir.mkdir(parents=True)
@@ -268,7 +307,7 @@ def _make_refs_and_md(tmp_path: Path, md_content: str) -> dict:
             },
         }
     }
-    (refs_dir / "references.json").write_text(json.dumps(refs))
+    _split(refs_dir, refs)
     md_path = reports_dir / "test_report.md"
     md_path.write_text(md_content)
     return _write_payload(md_content, file_path=str(md_path))
@@ -458,6 +497,214 @@ def test_valid_kb_file_passes():
     )
 
 
+# ── Gene IDs on markers (#216) ────────────────────────────────────────────────
+
+
+def _sst_marker(data: dict) -> dict:
+    node = next(n for n in data["nodes"] if n.get("defining_markers"))
+    return next(m for m in node["defining_markers"] if m["name_in_source"] == "SST")
+
+
+def _fixture_with_sst_gene_id(gene_id: str, symbol: str = "SST") -> str:
+    """Valid fixture with the first node's SST marker pointed at ``gene_id``
+    (``symbol`` = the official symbol written alongside it)."""
+    import yaml
+
+    data = yaml.safe_load(VALID_KB_FIXTURE.read_text())
+    marker = _sst_marker(data)
+    marker["ncbi_gene_id"] = gene_id
+    marker["symbol"] = symbol
+    return yaml.safe_dump(data, sort_keys=False)
+
+
+def _offline_gene_env(tmp_path: Path, cache: dict) -> dict[str, str]:
+    """Hook env with a seeded gene-ID cache and an unreachable Translator."""
+    cache_file = tmp_path / "gene_id_cache.json"
+    cache_file.write_text(json.dumps(cache))
+    return {
+        "EVIDENCELL_GENE_ID_CACHE": str(cache_file),
+        "EVIDENCELL_NODENORM_URL": "http://127.0.0.1:9",
+        "EVIDENCELL_NAMERES_URL": "http://127.0.0.1:9",
+    }
+
+
+class _NotFoundHandler(BaseHTTPRequestHandler):
+    """Translator / SciCrunch stand-in that knows no IDs: NodeNorm answers
+    null for every CURIE, the RRID resolver 404s."""
+
+    def do_POST(self) -> None:  # noqa: N802
+        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        out = json.dumps({c: None for c in body.get("curies", [])}).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(out)))
+        self.end_headers()
+        self.wfile.write(out)
+
+    def do_GET(self) -> None:  # noqa: N802
+        self.send_response(404)
+        self.end_headers()
+
+    def log_message(self, *args: object) -> None:
+        pass
+
+
+@pytest.fixture
+def not_found_server() -> Iterator[str]:
+    server = HTTPServer(("127.0.0.1", 0), _NotFoundHandler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    yield f"http://127.0.0.1:{server.server_address[1]}"
+    server.shutdown()
+
+
+def test_gene_id_naming_another_gene_blocked(tmp_path: Path):
+    """An ncbi_gene_id whose official symbol isn't the marker's symbol is
+    blocked (cached lookup; no network)."""
+    if not VALID_KB_FIXTURE.exists():
+        pytest.skip(f"Fixture file not found: {VALID_KB_FIXTURE}")
+    env = _offline_gene_env(tmp_path, {
+        "NCBIGene:5816": {"label": "PVALB", "taxon": "NCBITaxon:9606", "names": ["PV"]},
+    })
+    r = _run_hook(_write_payload(_fixture_with_sst_gene_id("NCBIGene:5816")), env_extra=env)
+    assert r.returncode == 2, r.stderr
+    assert "Gene ID errors" in r.stderr
+    assert "NCBIGene:5816 is PVALB; symbol must be its official symbol 'PVALB', not 'SST'" in r.stderr
+
+
+def test_symbol_without_gene_id_blocked(tmp_path: Path):
+    """symbol and ncbi_gene_id come together (#244): a symbol alone is blocked."""
+    import yaml
+
+    if not VALID_KB_FIXTURE.exists():
+        pytest.skip(f"Fixture file not found: {VALID_KB_FIXTURE}")
+    data = yaml.safe_load(VALID_KB_FIXTURE.read_text())
+    _sst_marker(data).pop("ncbi_gene_id")
+    env = _offline_gene_env(tmp_path, {})
+    r = _run_hook(_write_payload(yaml.safe_dump(data, sort_keys=False)), env_extra=env)
+    assert r.returncode == 2, r.stderr
+    assert "marker 'SST' has symbol but no ncbi_gene_id" in r.stderr
+
+
+def test_gene_id_that_does_not_exist_blocked(tmp_path: Path, not_found_server: str):
+    """Blocked on NodeNorm's answer, and not cached: a later edit asks again
+    (review #6 — a passing Translator gap must not become a lasting block)."""
+    if not VALID_KB_FIXTURE.exists():
+        pytest.skip(f"Fixture file not found: {VALID_KB_FIXTURE}")
+    env = _offline_gene_env(tmp_path, {})
+    env["EVIDENCELL_NODENORM_URL"] = not_found_server
+    r = _run_hook(_write_payload(_fixture_with_sst_gene_id("NCBIGene:999999999")), env_extra=env)
+    assert r.returncode == 2, r.stderr
+    assert "NCBIGene:999999999 does not resolve to an NCBI gene" in r.stderr
+    cache = json.loads(Path(env["EVIDENCELL_GENE_ID_CACHE"]).read_text() or "{}")
+    assert "NCBIGene:999999999" not in cache
+
+
+def test_gene_id_check_bypass_env(tmp_path: Path):
+    if not VALID_KB_FIXTURE.exists():
+        pytest.skip(f"Fixture file not found: {VALID_KB_FIXTURE}")
+    env = _offline_gene_env(tmp_path, {"NCBIGene:999999999": {"missing": True}})
+    env["EVIDENCELL_SKIP_GENE_CHECK"] = "1"
+    r = _run_hook(_write_payload(_fixture_with_sst_gene_id("NCBIGene:999999999")), env_extra=env)
+    assert "Gene ID check bypassed via EVIDENCELL_SKIP_GENE_CHECK=1" in r.stderr
+    assert "does not resolve" not in r.stderr
+
+
+@pytest.mark.integration
+def test_gene_id_check_soft_skips_offline_and_says_so(tmp_path: Path):
+    """Offline with nothing cached: the edit is allowed, and every unchecked
+    ID is listed under "Checks NOT run"."""
+    if not VALID_KB_FIXTURE.exists():
+        pytest.skip(f"Fixture file not found: {VALID_KB_FIXTURE}")
+    env = _offline_gene_env(tmp_path, {})
+    r = _run_hook(_write_payload(VALID_KB_FIXTURE.read_text()), env_extra=env)
+    assert r.returncode == 0, r.stderr
+    assert "Checks NOT run for this file:" in r.stderr
+    assert "gene ID NCBIGene:6750: Translator NodeNormalization unreachable" in r.stderr
+
+
+@pytest.mark.integration
+def test_hallucinated_gene_id_blocked_via_nodenorm(tmp_path: Path):
+    """End-to-end against the live Translator NodeNormalization service."""
+    if not VALID_KB_FIXTURE.exists():
+        pytest.skip(f"Fixture file not found: {VALID_KB_FIXTURE}")
+    env = {"EVIDENCELL_GENE_ID_CACHE": str(tmp_path / "cache.json")}
+    r = _run_hook(_write_payload(_fixture_with_sst_gene_id("NCBIGene:999999999")), env_extra=env)
+    if "Translator NodeNormalization unreachable" in r.stderr:
+        pytest.skip("Translator NodeNormalization unreachable")
+    assert r.returncode == 2, r.stderr
+    assert "NCBIGene:999999999 does not resolve to an NCBI gene" in r.stderr
+
+
+@pytest.mark.integration
+def test_mouse_gene_id_on_primate_node_blocked_via_nodenorm(tmp_path: Path):
+    """Live lookup: Sst (mouse, NCBIGene:20604) on a Primates node."""
+    if not VALID_KB_FIXTURE.exists():
+        pytest.skip(f"Fixture file not found: {VALID_KB_FIXTURE}")
+    taxslim = Path(__file__).parent.parent / "conf" / "oak_dbs" / "taxslim.obo"
+    if not taxslim.is_file():
+        pytest.skip("needs conf/oak_dbs/taxslim.obo (just fetch-oak-dbs)")
+    env = {"EVIDENCELL_GENE_ID_CACHE": str(tmp_path / "cache.json")}
+    r = _run_hook(_write_payload(_fixture_with_sst_gene_id("NCBIGene:20604")), env_extra=env)
+    if "Translator NodeNormalization unreachable" in r.stderr:
+        pytest.skip("Translator NodeNormalization unreachable")
+    assert r.returncode == 2, r.stderr
+    assert "is a NCBITaxon:10090 gene (Sst), but the node's species is NCBITaxon:9443" in r.stderr
+
+
+# ── MarkerSource.marker_type (#196) ────────────────────────────────────────────
+
+_UNSET = object()
+
+
+def _fixture_with_marker_type(marker_type: object) -> str:
+    """Valid fixture with one MarkerSource on its SST neuropeptide entry.
+
+    `marker_type=_UNSET` omits the field entirely.
+    """
+    import yaml
+
+    data = yaml.safe_load(VALID_KB_FIXTURE.read_text())
+    source = {
+        "ref": "https://doi.org/10.1016/j.neuron.2017.03.017",
+        "method": "FISH (SST/SLC17A6/SLC32A1 triple labelling)",
+        "scope": "adult human GPi",
+        "snippet": "SST+/SLC17A6+/SLC32A1+ neurons are located on the borders of the GPi",
+    }
+    if marker_type is not _UNSET:
+        source["marker_type"] = marker_type
+    node = next(n for n in data["nodes"] if n.get("neuropeptides"))
+    node["neuropeptides"][0]["sources"] = [source]
+    return yaml.safe_dump(data, sort_keys=False)
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    "marker_type", ["PROTEIN", "TRANSCRIPT", "TRANSGENE_REPORTER", "NOT_STATED"]
+)
+def test_marker_type_permissible_values_pass(marker_type: str):
+    """Every MarkerType value is accepted on a MarkerSource."""
+    if not VALID_KB_FIXTURE.exists():
+        pytest.skip(f"Fixture file not found: {VALID_KB_FIXTURE}")
+    r = _run_hook(_write_payload(_fixture_with_marker_type(marker_type)))
+    assert r.returncode == 0, (
+        f"Expected exit 0 for marker_type={marker_type}, got {r.returncode}\n{r.stderr}"
+    )
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("marker_type", [_UNSET, "GUESS"], ids=["missing", "invalid"])
+def test_marker_type_missing_or_invalid_blocked(marker_type: object):
+    """marker_type stays required, and only MarkerType values are accepted."""
+    if not VALID_KB_FIXTURE.exists():
+        pytest.skip(f"Fixture file not found: {VALID_KB_FIXTURE}")
+    r = _run_hook(_write_payload(_fixture_with_marker_type(marker_type)))
+    assert r.returncode == 2, (
+        f"Expected exit 2 for marker_type={marker_type!r}, got {r.returncode}\n{r.stderr}"
+    )
+    assert "marker_type" in r.stderr or "GUESS" in r.stderr, r.stderr
+
+
 # ── Term-reference validation ──────────────────────────────────────────────────
 
 
@@ -605,3 +852,281 @@ def test_term_check_rejects_label_mismatch():
     assert "Label mismatch" in r.stderr or "label" in r.stderr.lower(), (
         f"Expected stderr to mention label mismatch, got:\n{r.stderr}"
     )
+
+
+_AT_MANIFEST_FIXTURE = (
+    Path(__file__).parent.parent / "kb" / "annotation_transfer_runs"
+    / "at_run_20260617_wang2023_cea_mmc_wmbv1" / "manifest.yaml"
+)
+
+
+@pytest.mark.integration
+def test_term_check_accepts_at_run_manifest():
+    """Regression (#209): the term check used to run with no target class,
+    so linkml-term-validator fell back to CellTypeMappingGraph and crashed
+    (`No such slot id as an attribute of CellTypeMappingGraph`) on every
+    AnnotationTransferRun manifest, blocking all new AT run registration.
+    Requires warm OAK DBs, otherwise the term check soft-skips and this
+    test would pass without exercising it.
+    """
+    if not _AT_MANIFEST_FIXTURE.exists():
+        pytest.skip(f"Fixture file not found: {_AT_MANIFEST_FIXTURE}")
+    ready, missing = _oak_dbs_ready()
+    if not ready:
+        pytest.skip(f"OAK DBs missing: {missing}; run `just fetch-oak-dbs`")
+
+    r = _run_hook(_write_payload(
+        _AT_MANIFEST_FIXTURE.read_text(),
+        file_path="/project/kb/annotation_transfer_runs/at_run_test/manifest.yaml",
+    ))
+    assert r.returncode == 0, (
+        f"Expected AT manifest to pass the hook, got {r.returncode}\n{r.stderr}"
+    )
+    assert "Traceback" not in r.stderr, r.stderr
+    assert "term check skipped" not in r.stderr.lower(), r.stderr
+
+
+# ── Reference-store writes: split layout (issue #168) ─────────────────────────
+#
+# Each file under references/{region}/{papers,quotes}/ is validated against its
+# own schema class. The regression this guards: the hook used to rebuild the
+# retired monolith shape from a quotes file alone and then fail every quotes
+# write on the paper fields the quotes file never carried.
+
+from evidencell.references import compute_quote_key  # noqa: E402
+
+_CID = "10060696"
+_PAPER = {
+    "corpus_id": _CID,
+    "title": "A paper",
+    "year": 2015,
+    "authors": ["A. Author", "B. Author"],
+    "author_keys": ["Author et al., 2015"],
+    "doi": "10.1000/x",
+    "pmid": "12345678",
+    "resolution_confidence": "HIGH",
+}
+
+
+def _quote(text: str, **over) -> tuple[str, dict]:
+    q = {"text": text, "section": "Results", "claims": [], "status": "pending"}
+    q.update(over)
+    return compute_quote_key(_CID, text), q
+
+
+def _refs_region(tmp_path: Path, *, paper: dict | None = _PAPER, quotes: dict | None = None):
+    """Create references/{region}/ with an optional paper + quotes file for _CID."""
+    region_dir = tmp_path / "references" / "test_region"
+    (region_dir / "papers").mkdir(parents=True)
+    (region_dir / "quotes").mkdir(parents=True)
+    if paper is not None:
+        (region_dir / "papers" / f"{_CID}.json").write_text(json.dumps(paper))
+    if quotes is None:
+        k, q = _quote("These cells express parvalbumin.")
+        quotes = {k: q}
+    (region_dir / "quotes" / f"{_CID}.json").write_text(json.dumps(quotes))
+    return region_dir, quotes
+
+
+def _hook_write(path: Path, payload: dict) -> subprocess.CompletedProcess:
+    return _run_hook(_write_payload(json.dumps(payload, indent=2), file_path=str(path)))
+
+
+def test_refs_unchanged_quotes_rewrite_passes(tmp_path: Path):
+    """Regression for #168: a no-op rewrite of quotes/{cid}.json must pass clean."""
+    region_dir, quotes = _refs_region(tmp_path)
+    r = _hook_write(region_dir / "quotes" / f"{_CID}.json", quotes)
+    assert r.returncode == 0, r.stderr
+    assert "Field required" not in r.stderr
+    assert "WARNING" not in r.stderr
+
+
+def test_refs_claims_only_edit_passes(tmp_path: Path):
+    region_dir, quotes = _refs_region(tmp_path)
+    new = json.loads(json.dumps(quotes))
+    next(iter(new.values()))["claims"] = ["defining_markers"]
+    r = _hook_write(region_dir / "quotes" / f"{_CID}.json", new)
+    assert r.returncode == 0, r.stderr
+    assert "WARNING" not in r.stderr
+
+
+def test_refs_quotes_write_with_missing_paper_warns_but_passes(tmp_path: Path):
+    region_dir, quotes = _refs_region(tmp_path, paper=None)
+    r = _hook_write(region_dir / "quotes" / f"{_CID}.json", quotes)
+    assert r.returncode == 0, r.stderr
+    assert "WARNING" in r.stderr
+    assert "no paper record" in r.stderr
+    assert "load_store()" in r.stderr
+    assert f"just fetch-reference CorpusId:{_CID}" in r.stderr
+
+
+def test_refs_quotes_write_with_invalid_paper_warns_naming_field(tmp_path: Path):
+    bad_paper = dict(_PAPER, year=None)
+    region_dir, quotes = _refs_region(tmp_path, paper=bad_paper)
+    r = _hook_write(region_dir / "quotes" / f"{_CID}.json", quotes)
+    assert r.returncode == 0, r.stderr
+    assert "WARNING" in r.stderr
+    assert "year" in r.stderr
+    assert f"just fetch-reference CorpusId:{_CID}" in r.stderr
+
+
+def test_refs_quotes_text_change_without_rekey_blocked(tmp_path: Path):
+    region_dir, quotes = _refs_region(tmp_path)
+    new = json.loads(json.dumps(quotes))
+    next(iter(new.values()))["text"] = "These cells express somatostatin."
+    r = _hook_write(region_dir / "quotes" / f"{_CID}.json", new)
+    assert r.returncode == 2
+    assert "does not match its text" in r.stderr
+
+
+def test_refs_quotes_text_change_with_rekey_blocked_as_removal(tmp_path: Path):
+    """Re-keying is just drop + add; the drop is what the guard sees."""
+    region_dir, quotes = _refs_region(tmp_path)
+    k, q = _quote("These cells express somatostatin.")
+    r = _hook_write(region_dir / "quotes" / f"{_CID}.json", {k: q})
+    assert r.returncode == 2
+    assert "would be removed" in r.stderr
+
+
+def test_refs_quotes_drop_key_blocked(tmp_path: Path):
+    k1, q1 = _quote("First passage.")
+    k2, q2 = _quote("Second passage.")
+    region_dir, _ = _refs_region(tmp_path, quotes={k1: q1, k2: q2})
+    r = _hook_write(region_dir / "quotes" / f"{_CID}.json", {k1: q1})
+    assert r.returncode == 2
+    assert "would be removed" in r.stderr
+
+
+def test_refs_quotes_add_key_passes(tmp_path: Path):
+    region_dir, quotes = _refs_region(tmp_path)
+    k2, q2 = _quote("Second passage.")
+    r = _hook_write(region_dir / "quotes" / f"{_CID}.json", {**quotes, k2: q2})
+    assert r.returncode == 0, r.stderr
+
+
+def test_refs_quotes_non_object_blocked(tmp_path: Path):
+    region_dir, _ = _refs_region(tmp_path)
+    r = _run_hook(_write_payload("[]", file_path=str(region_dir / "quotes" / f"{_CID}.json")))
+    assert r.returncode == 2
+
+
+def test_refs_paper_title_change_blocked(tmp_path: Path):
+    region_dir, _ = _refs_region(tmp_path)
+    r = _hook_write(region_dir / "papers" / f"{_CID}.json", dict(_PAPER, title="Other"))
+    assert r.returncode == 2
+    assert "identity field 'title'" in r.stderr
+
+
+def test_refs_paper_authors_change_blocked(tmp_path: Path):
+    region_dir, _ = _refs_region(tmp_path)
+    r = _hook_write(region_dir / "papers" / f"{_CID}.json", dict(_PAPER, authors=["Z. Other"]))
+    assert r.returncode == 2
+    assert "identity field 'authors'" in r.stderr
+
+
+def test_refs_paper_add_missing_venue_passes(tmp_path: Path):
+    region_dir, _ = _refs_region(tmp_path)
+    r = _hook_write(region_dir / "papers" / f"{_CID}.json", dict(_PAPER, venue="J. Neurosci."))
+    assert r.returncode == 0, r.stderr
+
+
+def test_refs_paper_repair_fills_absent_identity_field(tmp_path: Path):
+    """The follow-up repair after a quotes-write warning: filling a missing
+    year on an incomplete record is allowed; it is not an identity change."""
+    incomplete = {k: v for k, v in _PAPER.items() if k != "year"}
+    region_dir, _ = _refs_region(tmp_path, paper=incomplete)
+    r = _hook_write(region_dir / "papers" / f"{_CID}.json", _PAPER)
+    assert r.returncode == 0, r.stderr
+
+
+def test_refs_paper_missing_authors_blocked(tmp_path: Path):
+    region_dir, _ = _refs_region(tmp_path)
+    bad = {k: v for k, v in _PAPER.items() if k != "authors"}
+    r = _hook_write(region_dir / "papers" / f"{_CID}.json", bad)
+    assert r.returncode == 2
+    assert "authors" in r.stderr
+
+
+def test_refs_paper_corpus_id_stem_mismatch_blocked(tmp_path: Path):
+    region_dir, _ = _refs_region(tmp_path)
+    r = _hook_write(region_dir / "papers" / "99999.json", _PAPER)
+    assert r.returncode == 2
+
+
+# ── Antibody RRIDs on marker sources (#244) ───────────────────────────────────
+
+
+def _fixture_with_sst_antibody(rrid: str) -> str:
+    """Valid fixture with a PROTEIN source naming an antibody on the SST marker."""
+    import yaml
+
+    data = yaml.safe_load(VALID_KB_FIXTURE.read_text())
+    _sst_marker(data)["sources"] = [{
+        "ref": "https://doi.org/10.1016/j.neuron.2017.03.017",
+        "marker_type": "PROTEIN",
+        "method": "IHC",
+        "antibody": {"name_in_source": "anti-SST", "rrid": rrid},
+    }]
+    return yaml.safe_dump(data, sort_keys=False)
+
+
+def _offline_rrid_env(tmp_path: Path, cache: dict) -> dict[str, str]:
+    cache_file = tmp_path / "rrid_cache.json"
+    cache_file.write_text(json.dumps(cache))
+    return {
+        **_offline_gene_env(tmp_path, {}),
+        "EVIDENCELL_RRID_CACHE": str(cache_file),
+        "EVIDENCELL_RRID_URL": "http://127.0.0.1:9",
+    }
+
+
+def test_unknown_rrid_blocked(tmp_path: Path, not_found_server: str):
+    if not VALID_KB_FIXTURE.exists():
+        pytest.skip(f"Fixture file not found: {VALID_KB_FIXTURE}")
+    env = _offline_rrid_env(tmp_path, {})
+    env["EVIDENCELL_RRID_URL"] = not_found_server
+    r = _run_hook(_write_payload(_fixture_with_sst_antibody("RRID:AB_999999999")), env_extra=env)
+    assert r.returncode == 2, r.stderr
+    assert "Antibody RRID errors" in r.stderr
+    assert "RRID:AB_999999999 is not in the Antibody Registry" in r.stderr
+
+
+def test_rrid_check_bypass_env(tmp_path: Path):
+    if not VALID_KB_FIXTURE.exists():
+        pytest.skip(f"Fixture file not found: {VALID_KB_FIXTURE}")
+    env = _offline_rrid_env(tmp_path, {"RRID:AB_999999999": {"missing": True}})
+    env["EVIDENCELL_SKIP_RRID_CHECK"] = "1"
+    r = _run_hook(_write_payload(_fixture_with_sst_antibody("RRID:AB_999999999")), env_extra=env)
+    assert "Antibody RRID check bypassed via EVIDENCELL_SKIP_RRID_CHECK=1" in r.stderr
+    assert "not in the Antibody Registry" not in r.stderr
+
+
+@pytest.mark.integration
+def test_rrid_check_soft_skips_offline_and_says_so(tmp_path: Path):
+    """Offline with nothing cached: the edit is allowed, and the RRID is
+    listed under "Checks NOT run"."""
+    if not VALID_KB_FIXTURE.exists():
+        pytest.skip(f"Fixture file not found: {VALID_KB_FIXTURE}")
+    env = _offline_rrid_env(tmp_path, {})
+    r = _run_hook(_write_payload(_fixture_with_sst_antibody("RRID:AB_10711040")), env_extra=env)
+    assert r.returncode == 0, r.stderr
+    assert "Checks NOT run for this file:" in r.stderr
+    assert "antibody RRID:AB_10711040: SciCrunch resolver unreachable" in r.stderr
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("rrid, ok", [("RRID:AB_10711040", True), ("RRID:AB_999999999", False)])
+def test_rrid_checked_via_scicrunch(tmp_path: Path, rrid: str, ok: bool):
+    """End-to-end against the live SciCrunch resolver: a registered RRID
+    passes, a hallucinated one is blocked."""
+    if not VALID_KB_FIXTURE.exists():
+        pytest.skip(f"Fixture file not found: {VALID_KB_FIXTURE}")
+    env = {"EVIDENCELL_RRID_CACHE": str(tmp_path / "rrid_cache.json")}
+    r = _run_hook(_write_payload(_fixture_with_sst_antibody(rrid)), env_extra=env)
+    if "SciCrunch resolver unreachable" in r.stderr:
+        pytest.skip("SciCrunch resolver unreachable")
+    if ok:
+        assert r.returncode == 0, r.stderr
+    else:
+        assert r.returncode == 2, r.stderr
+        assert f"{rrid} is not in the Antibody Registry" in r.stderr

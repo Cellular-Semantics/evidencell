@@ -11,12 +11,12 @@ from pathlib import Path
 
 import pytest
 
+import evidencell.stage_b_emit as sbe
 from evidencell.stage_b_emit import (
     _atlas_location_summary,
     _caveats,
     _location_alignment,
     _marker_alignment,
-    _resolve_symbol,
     _property_comparisons,
     emit_stage_b,
 )
@@ -31,23 +31,6 @@ OLM_DISCOVERY_RANK0 = (
     / "map_olm_20260603"
     / "discovery_candidates_rank0.json"
 )
-
-
-# ── _resolve_symbol ─────────────────────────────────────────────────────────
-
-
-def test_resolve_symbol_aliases():
-    assert _resolve_symbol("PV") == "Pvalb"
-    assert _resolve_symbol("CB") == "Calb1"
-    assert _resolve_symbol("CR") == "Calb2"
-    assert _resolve_symbol("NOS") == "Nos1"
-    assert _resolve_symbol("VIP") == "Vip"
-
-
-def test_resolve_symbol_passthrough():
-    assert _resolve_symbol("Sst") == "Sst"
-    assert _resolve_symbol("Chrna2") == "Chrna2"
-    assert _resolve_symbol("Grm1") == "Grm1"
 
 
 # ── _location_alignment tier rules ──────────────────────────────────────────
@@ -175,9 +158,9 @@ def test_property_comparisons_basic_olm_synthetic():
         "anatomical_location": [
             {"id": "UBERON:0005371", "label": "CA1 stratum oriens", "compartment": "SOMA"},
         ],
-        "defining_markers": [{"symbol": "Sst"}, {"symbol": "Chrna2"}],
-        "negative_markers": [{"symbol": "PV"}],
-        "neuropeptides": [{"symbol": "Npy"}],
+        "defining_markers": [{"name_in_source": "Sst"}, {"name_in_source": "Chrna2"}],
+        "negative_markers": [{"name_in_source": "PV"}],
+        "neuropeptides": [{"name_in_source": "Npy"}],
     }
     atlas = {
         "nt_type": {"name_in_source": "GABA"},
@@ -185,15 +168,12 @@ def test_property_comparisons_basic_olm_synthetic():
             {"id": "MBA:399", "label": "stratum oriens",
              "count_in_or_near_100um": 250, "cell_count_completeness": None},
         ],
-        "precomputed_expression": {
-            "genes": [
-                {"symbol": "Sst", "mean_expression": 12.7},
-                {"symbol": "Chrna2", "mean_expression": 0.57},
-                {"symbol": "Pvalb", "mean_expression": 3.12},
-                {"symbol": "Npy", "mean_expression": 7.58},
-            ],
-        },
-        "markers": [{"symbol": "Sst", "category": "NEUROPEPTIDE"}],
+        # Keyed by the classical marker name; PV resolved to Pvalb (#216).
+        "expression": {"Sst": 12.7, "Chrna2": 0.57, "PV": 3.12, "Npy": 7.58},
+        "gene_symbols": {"Sst": "Sst", "Chrna2": "Chrna2", "PV": "Pvalb", "Npy": "Npy"},
+        "not_measured": {},
+        "expression_source": "stats.h5",
+        "markers": [{"name_in_source": "Sst", "category": "NEUROPEPTIDE"}],
     }
     candidate = {
         "node_id": "CS20230722_CLUS_0768",
@@ -232,13 +212,91 @@ def test_property_comparisons_basic_olm_synthetic():
     # marker_Chrna2 CONSISTENT (top-cohort presence)
     assert by_prop["marker_Chrna2"]["alignment"] == "CONSISTENT"
 
-    # negative_marker_PV DISCORDANT (Pvalb 3.12 in atlas; alias resolved)
+    # negative_marker_PV DISCORDANT (Pvalb 3.12 in atlas; PV resolved to Pvalb)
     assert by_prop["negative_marker_PV"]["alignment"] == "DISCORDANT"
     # node_b_value should cite the Pvalb value (alias-resolved).
     assert "3.12" in by_prop["negative_marker_PV"]["node_b_value"]
 
     # neuropeptide_Npy CONSISTENT
     assert by_prop["neuropeptide_Npy"]["alignment"] == "CONSISTENT"
+
+    # Every measured value carries its stats file (PR #207 review).
+    for prop in ("marker_Sst", "marker_Chrna2", "negative_marker_PV", "neuropeptide_Npy"):
+        assert "atlas expression from stats.h5" in by_prop[prop]["notes"]
+
+
+def test_stage_a_values_cite_the_discovery_stats_file():
+    """A value taken from the discovery JSON cites the file Stage A read,
+    even if the emit-time accessor reports another."""
+    classical = {"defining_markers": [{"name_in_source": "Sst"}, {"name_in_source": "Npy"}]}
+    atlas = {
+        "expression": {"Sst": 12.7, "Npy": 7.58},
+        "not_measured": {},
+        "expression_source": "stats_new.h5",
+        "markers": [],
+    }
+    candidate = {
+        "node_id": "CS_1",
+        "_classical_cache": classical,
+        "expression_source": "stats_old.h5",
+        "discovery_score": {
+            "expression_detail": [{"gene": "Sst", "val": 12.7, "percentiles": []}],
+        },
+    }
+    pcs = _property_comparisons(
+        classical_node_id="x", candidate=candidate, atlas=atlas,
+        ds=candidate["discovery_score"],
+    )
+    by_prop = {p["property"]: p for p in pcs}
+    assert "atlas expression from stats_old.h5" in by_prop["marker_Sst"]["notes"]
+    assert "atlas expression from stats_new.h5" in by_prop["marker_Npy"]["notes"]
+
+
+def test_property_comparisons_not_measured_and_discrepancy_notes():
+    """#189: NOT_ASSESSED only for genes recorded as not measured (with the
+    reason), and Stage A metadata/expression discrepancies land in notes."""
+    classical = {
+        "defining_markers": [{"name_in_source": "Sst"}, {"name_in_source": "Fakegene"}],
+    }
+    atlas = {
+        "expression": {"Sst": 0.02},
+        "not_measured": {"Fakegene": "NO_ENSEMBL_MAPPING"},
+        "expression_source": "stats.h5",
+        "markers": [],
+    }
+    candidate = {
+        "node_id": "CS_1",
+        "_classical_cache": classical,
+        "marker_discrepancies": [
+            {"gene": "Sst", "kind": "LISTED_NOT_EXPRESSED", "val": 0.02, "sibling_pct": 0.05},
+        ],
+        "discovery_score": {},
+    }
+    pcs = _property_comparisons(
+        classical_node_id="x", candidate=candidate, atlas=atlas, ds={},
+    )
+    by_prop = {p["property"]: p for p in pcs}
+    fake = by_prop["marker_Fakegene"]
+    assert fake["alignment"] == "NOT_ASSESSED"
+    assert fake["node_b_value"] == "not measured"
+    assert "NO_ENSEMBL_MAPPING" in fake["notes"] and "stats.h5" in fake["notes"]
+    assert "atlas expression from" not in fake["notes"]  # no value, no stamp
+    sst = by_prop["marker_Sst"]
+    assert sst["alignment"] == "DISCORDANT"  # expression-driven, unchanged by discrepancy
+    assert "METADATA DISCREPANCY LISTED_NOT_EXPRESSED" in sst["notes"]
+
+
+def test_classical_expression_symbols_are_names_as_written_and_deduped():
+    """#216: names go to TaxonomyDB.expression as written; gene identity
+    resolves them there (PV and Pvalb are both asked for, one gene)."""
+    from evidencell.stage_b_emit import _classical_expression_symbols
+
+    classical = {
+        "defining_markers": [{"name_in_source": "Sst"}, {"name_in_source": "PV"}],
+        "negative_markers": [{"name_in_source": "Pvalb"}],
+        "neuropeptides": ["Npy"],
+    }
+    assert _classical_expression_symbols(classical) == ["Sst", "PV", "Pvalb", "Npy"]
 
 
 # ── end-to-end emit against the real OLM rank-0 fixture ─────────────────────
@@ -357,3 +415,205 @@ def test_emit_stage_b_idempotent(tmp_path, capsys):
     assert len(post2["edges"]) == 5  # unchanged
     captured = capsys.readouterr()
     assert "skipped" in (captured.err or "")
+
+
+# ── AT emission driven by at_source_sets (issue #126) ───────────────────────
+
+
+def _patch_at(monkeypatch, *, run_map, metrics_map):
+    """Patch resolve_run_for_source / compute_edge_metrics / load_run_manifest.
+
+    ``run_map``: {(dataset, source_label): run_ref or None}.
+    ``metrics_map``: {run_ref: compute_edge_metrics payload}.
+    """
+    def _resolve(dataset, taxonomy, source_label, **kw):
+        return run_map.get((dataset, source_label))
+
+    def _compute(*, run_ref, source_label, edge_target):
+        return metrics_map[run_ref]
+
+    monkeypatch.setattr(sbe, "resolve_run_for_source", _resolve)
+    monkeypatch.setattr(sbe, "compute_edge_metrics", _compute)
+    monkeypatch.setattr(sbe, "load_run_manifest", lambda r: {"target_atlas": "WMBv1"})
+
+
+def _at_items(evlist):
+    return [e for e in evlist if e["evidence_type"] == "ANNOTATION_TRANSFER"]
+
+
+def test_at_evidence_positive_carries_correspondence(monkeypatch):
+    _patch_at(
+        monkeypatch,
+        run_map={("GEO:GSE1", "Calb2-clus"): "at_run_x"},
+        metrics_map={"at_run_x": {
+            "metrics_by_level": [{"taxonomy_level": "CLUSTER", "f1_score": 0.8}],
+            "best_mapping_rank": 0, "best_f1_score": 0.8,
+            "supports_default": "SUPPORT", "f1_source_relpath": "at_results.yaml",
+        }},
+    )
+    item = sbe._at_evidence(
+        source_set={"dataset_accession": "GEO:GSE1", "source_label": "Calb2-clus",
+                    "correspondence": "SUBSET"},
+        taxonomy_id="CCN20230722",
+        edge_target="CS20230722_CLUS_0768",
+    )
+    assert item["evidence_type"] == "ANNOTATION_TRANSFER"
+    assert item["supports"] == "SUPPORT"
+    assert item["correspondence"] == "SUBSET"
+    assert item["source_dataset_accession"] == "GEO:GSE1"
+    assert item["source_cluster_label"] == "Calb2-clus"
+    assert item["run_ref"] == "at_run_x"
+    assert item["metrics_by_level"]
+
+
+def test_at_evidence_negative_when_source_does_not_transfer(monkeypatch):
+    """Declared source resolves to a run but has no metrics reaching this
+    candidate's lineage → NO_EVIDENCE (negative signal), not dropped."""
+    _patch_at(
+        monkeypatch,
+        run_map={("GEO:GSE1", "Vip-Crh"): "at_run_x"},
+        metrics_map={"at_run_x": {"metrics_by_level": [], "supports_default": "NO_EVIDENCE"}},
+    )
+    item = sbe._at_evidence(
+        source_set={"dataset_accession": "GEO:GSE1", "source_label": "Vip-Crh"},
+        taxonomy_id="CCN20230722",
+        edge_target="CS20230722_CLUS_0628",
+    )
+    assert item is not None
+    assert item["supports"] == "NO_EVIDENCE"
+    assert item["run_ref"] == "at_run_x"
+    assert "does not transfer" in item["explanation"]
+
+
+def test_at_evidence_unresolvable_dataset(monkeypatch):
+    _patch_at(monkeypatch, run_map={}, metrics_map={})
+    item = sbe._at_evidence(
+        source_set={"dataset_accession": "GEO:UNKNOWN", "source_label": "X"},
+        taxonomy_id="CCN20230722",
+        edge_target="CS20230722_CLUS_0768",
+    )
+    assert item["supports"] == "NO_EVIDENCE"
+    assert "run_ref" not in item
+    assert "could not be resolved" in item["explanation"]
+
+
+def test_at_evidence_malformed_source_set(monkeypatch):
+    _patch_at(monkeypatch, run_map={}, metrics_map={})
+    assert sbe._at_evidence(
+        source_set={"dataset_accession": "GEO:GSE1"},  # no source_label
+        taxonomy_id="CCN20230722",
+        edge_target="CS20230722_CLUS_0768",
+    ) is None
+
+
+def test_evidence_list_no_source_sets_emits_no_at(monkeypatch):
+    """Full cutover: a node without at_source_sets gets no AT evidence."""
+    _patch_at(monkeypatch, run_map={}, metrics_map={})
+    out = sbe._evidence_list(
+        atlas=None, candidate={"node_id": "CS20230722_CLUS_0768", "label": "x"},
+        ds={}, at_source_sets=[], taxonomy_id="CCN20230722",
+        taxonomy_type="CS20230722_CLUS_0768",
+    )
+    assert _at_items(out) == []
+    assert any(e["evidence_type"] == "ATLAS_METADATA" for e in out)
+
+
+def test_evidence_list_two_source_sets_positive_and_negative(monkeypatch):
+    """Two declared sources: one transfers (SUPPORT), one doesn't
+    (NO_EVIDENCE). Both surfaced as separate AT items."""
+    _patch_at(
+        monkeypatch,
+        run_map={("GEO:GSE1", "Calb2"): "run_pos", ("GEO:GSE1", "Vip-Crh"): "run_neg"},
+        metrics_map={
+            "run_pos": {"metrics_by_level": [{"taxonomy_level": "CLUSTER", "f1_score": 0.8}],
+                        "best_mapping_rank": 0, "best_f1_score": 0.8,
+                        "supports_default": "SUPPORT", "f1_source_relpath": "at_results.yaml"},
+            "run_neg": {"metrics_by_level": [], "supports_default": "NO_EVIDENCE"},
+        },
+    )
+    out = sbe._evidence_list(
+        atlas=None, candidate={"node_id": "CS20230722_CLUS_0768", "label": "x"},
+        ds={},
+        at_source_sets=[
+            {"dataset_accession": "GEO:GSE1", "source_label": "Calb2", "correspondence": "SUBSET"},
+            {"dataset_accession": "GEO:GSE1", "source_label": "Vip-Crh"},
+        ],
+        taxonomy_id="CCN20230722", taxonomy_type="CS20230722_CLUS_0768",
+    )
+    at = _at_items(out)
+    assert len(at) == 2
+    supports = {i["source_cluster_label"]: i["supports"] for i in at}
+    assert supports == {"Calb2": "SUPPORT", "Vip-Crh": "NO_EVIDENCE"}
+
+
+# ─── query normalisation visibility (#208) ────────────────────────────
+
+
+def _patch_at_with_norm(monkeypatch, query_normalization):
+    _patch_at(
+        monkeypatch,
+        run_map={("GEO:GSE145273", "TRN"): "at_run_norm"},
+        metrics_map={"at_run_norm": {
+            "metrics_by_level": [{"taxonomy_level": "CLUSTER", "f1_score": 0.72}],
+            "best_mapping_rank": 0, "best_f1_score": 0.72,
+            "supports_default": "SUPPORT", "f1_source_relpath": "at_results.yaml",
+        }},
+    )
+    manifest = {"target_atlas": "WMBv1"}
+    if query_normalization is not None:
+        manifest["query_normalization"] = query_normalization
+    monkeypatch.setattr(sbe, "load_run_manifest", lambda r: manifest)
+
+
+def _norm_item(monkeypatch, query_normalization):
+    _patch_at_with_norm(monkeypatch, query_normalization)
+    return sbe._at_evidence(
+        source_set={"dataset_accession": "GEO:GSE145273", "source_label": "TRN"},
+        taxonomy_id="CCN20230722",
+        edge_target="CS20230722_CLUS_0768",
+    )
+
+
+def test_at_evidence_log2cpm_run_stamps_evidence_item(monkeypatch):
+    """A consumer weighing this F1 reads the evidence item, not the run
+    manifest — so the caveat has to be on the item."""
+    item = _norm_item(monkeypatch, "log2CPM")
+    assert item["query_normalization"] == "log2CPM"
+    assert "log2CPM" in item["method"]
+    assert "CAVEAT" in item["explanation"]
+    assert "gene-length" in item["explanation"]
+
+
+def test_at_evidence_raw_run_leaves_item_unstamped(monkeypatch):
+    item = _norm_item(monkeypatch, "raw")
+    assert "query_normalization" not in item
+    assert "CAVEAT" not in item["explanation"]
+
+
+def test_at_evidence_manifest_without_field_treated_as_raw(monkeypatch):
+    """Runs predating the field are raw by definition."""
+    item = _norm_item(monkeypatch, None)
+    assert "query_normalization" not in item
+    assert "CAVEAT" not in item["explanation"]
+
+
+def test_at_evidence_rejects_unknown_normalization(monkeypatch):
+    """query_normalization is hand-authored into the run manifest, so a
+    typo must be a named diagnostic — not a bare KeyError that kills the
+    whole emit, and not an invalid value written into KB YAML."""
+    import pytest
+
+    _patch_at_with_norm(monkeypatch, "log2cpm")
+    with pytest.raises(ValueError, match="unknown query_normalization"):
+        sbe._at_evidence(
+            source_set={
+                "dataset_accession": "GEO:GSE145273", "source_label": "TRN",
+            },
+            taxonomy_id="CCN20230722",
+            edge_target="CS20230722_CLUS_0768",
+        )
+
+
+def test_at_evidence_tolerates_whitespace_in_normalization(monkeypatch):
+    item = _norm_item(monkeypatch, " log2CPM ")
+    assert item["query_normalization"] == "log2CPM"

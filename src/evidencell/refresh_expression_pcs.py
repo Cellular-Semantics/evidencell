@@ -2,12 +2,11 @@
 
 Many ``MappingEdge.property_comparisons[*]`` entries carry stale claims
 like ``node_b_value: "not resolvable from atlas metadata"`` for markers
-that DO have ``precomputed_expression`` values on the atlas node — the
-claim was written before the precomputed-stats panel was loaded for
-that taxonomy / gene. This module sweeps the KB and updates such PCs
-with the current ``mean_expression`` value from the appropriate
-taxonomy file (``cluster.yaml`` / ``supertype.yaml`` / ``subclass.yaml``
-/ ``class.yaml``).
+that DO have measured expression on the atlas node — the claim was
+written before expression was available for that taxonomy / gene. This
+module sweeps the KB and updates such PCs with the current mean
+expression, read through ``TaxonomyDB.expression`` (the on-demand
+accessor over the MapMyCells stats file, #189).
 
 Scope (conservative — minimises curator surprise):
 
@@ -30,9 +29,16 @@ CLI::
 Without ``--all``, only ``GRAPH_FILE`` is processed; with ``--all``,
 every YAML under ``kb/graphs/**`` is processed.
 
-Protein → gene aliases (``mGluR1`` → ``Grm1`` etc.) are mapped via
-``_PROTEIN_TO_GENE_ALIASES``. Extend as new aliases come up; the
-fallback is the property suffix taken literally.
+Marker names (``mGluR1``, ``PV``, ``Sst``) resolve to atlas genes in
+``TaxonomyDB.expression`` through the gene identity tables (#216), pinned
+by the classical marker's ``ncbi_gene_id`` where it has one. The rewritten
+value names the atlas gene symbol the name resolved to.
+
+A PC whose property names a curated marker (one with a pin, or curated as
+having no single gene) is looked up by that marker only. Otherwise words
+from ``node_a_value`` are tried too, but a word counts only as an exact
+gene symbol: free text is not run through synonym or case-insensitive
+matching (``In`` is a synonym of Ahr).
 """
 
 from __future__ import annotations
@@ -41,24 +47,11 @@ import argparse
 import re
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 
-from ruamel.yaml import YAML
-
-# Protein → gene alias map lives in :mod:`marker_aliases`. Import the
-# canonical mapping so the two refreshers (this module and
-# stage_b_emit) stay in sync.
-from .marker_aliases import PROTEIN_TO_GENE_ALIASES as _PROTEIN_TO_GENE_ALIASES
+from .gene_identity import EXACT_SYMBOL, marker_gene_ids
+from .kb_io import roundtrip_yaml
 from .paths import repo_root
-
-
-# Atlas accession prefix → taxonomy YAML filename
-_ACCESSION_PREFIX_TO_YAML = {
-    "CLAS_": "class.yaml",
-    "SUBC_": "subclass.yaml",
-    "SUPT_": "supertype.yaml",
-    "CLUS_": "cluster.yaml",
-}
 
 
 _STALE_PATTERN = re.compile(
@@ -74,23 +67,28 @@ def _looks_stale(node_b_value: str) -> bool:
     return bool(_STALE_PATTERN.search(node_b_value))
 
 
-def _candidate_gene_symbols(pc: dict) -> list[str]:
-    """Return candidate gene symbols to look up in
-    ``precomputed_expression`` for this PC, ordered by likelihood.
+def _candidate_gene_symbols(
+    pc: dict, gene_ids: Mapping[str, Any] | None = None
+) -> list[tuple[str, bool]]:
+    """Return ``(name, from_text)`` candidates to look up atlas expression
+    for this PC, ordered by likelihood.
 
     Sources, in order:
-    1. PC's ``property`` suffix (e.g. ``marker_Grm1`` → ``Grm1``).
-    2. Protein-alias mapped from the suffix (``marker_mGluR1`` →
-       ``Grm1``).
-    3. Tokens extracted from ``node_a_value`` matching a mouse-gene
-       capitalisation pattern.
+    1. PC's ``property`` suffix (e.g. ``marker_Grm1`` → ``Grm1``,
+       ``marker_mGluR1`` → ``mGluR1``, resolved to Grm1 downstream).
+       When the suffix is a curated marker (a key of ``gene_ids``), it is
+       the only candidate: its pin decides, and a marker curated as having
+       no single gene stays unmeasured.
+    2. Tokens extracted from ``node_a_value`` matching a mouse-gene
+       capitalisation pattern (``from_text``; accepted downstream only as
+       an exact gene symbol).
     """
-    out: list[str] = []
+    out: list[tuple[str, bool]] = []
     seen: set[str] = set()
 
-    def push(sym: str) -> None:
+    def push(sym: str, from_text: bool) -> None:
         if sym and sym not in seen:
-            out.append(sym)
+            out.append((sym, from_text))
             seen.add(sym)
 
     prop = pc.get("property") or ""
@@ -100,119 +98,99 @@ def _candidate_gene_symbols(pc: dict) -> list[str]:
         prop,
     )
     if suffix:
-        push(suffix)
-        if suffix in _PROTEIN_TO_GENE_ALIASES:
-            push(_PROTEIN_TO_GENE_ALIASES[suffix])
+        push(suffix, False)
+        if suffix in (gene_ids or {}):
+            return out
 
     node_a = pc.get("node_a_value") or ""
     if isinstance(node_a, str):
         for m in _GENE_TOKEN_PATTERN.finditer(node_a):
-            tok = m.group(1)
-            push(tok)
-            if tok in _PROTEIN_TO_GENE_ALIASES:
-                push(_PROTEIN_TO_GENE_ALIASES[tok])
+            push(m.group(1), True)
     return out
 
 
-def _resolve_taxonomy_path(taxonomy_id: str, accession: str) -> Path | None:
-    """Map a taxonomy accession to the appropriate ``{level}.yaml``
-    file under ``kb/taxonomy/{taxonomy_id}/``. Returns None when the
-    accession's level can't be inferred or the file is missing.
-    """
-    for prefix, fname in _ACCESSION_PREFIX_TO_YAML.items():
-        if prefix in accession:
-            p = repo_root() / "kb" / "taxonomy" / taxonomy_id / fname
-            return p if p.exists() else None
-    return None
+def _load_expression(
+    taxonomy_id: str,
+    accession: str,
+    symbols: list[str],
+    gene_ids: Mapping[str, Any] | None = None,
+) -> tuple[dict[str, float], dict[str, str], dict[str, str]]:
+    """``({name: mean_expression}, {name: atlas gene symbol},
+    {name: resolution method})`` for one atlas node, through the on-demand
+    accessor (uncached genes load from the stats file)."""
+    from evidencell.taxonomy_db import TaxonomyDB, require_taxonomy_db
 
-
-def _load_precomputed_expression(
-    taxonomy_yaml_path: Path, accession: str
-) -> dict[str, float] | None:
-    """Load ``{gene_symbol: mean_expression}`` for a single
-    atlas-taxonomy node.
-
-    Routes through the taxonomy SQLite DB's ``node_expression`` table
-    (millisecond lookup) rather than re-parsing the level YAML file
-    (~minutes for cluster.yaml.gz). The ``taxonomy_yaml_path``
-    argument is retained in the signature for backwards-compat but
-    used only to derive the taxonomy_id.
-
-    Returns ``{symbol: mean_expression}``, or None if the DB doesn't
-    exist / has no rows for this node.
-    """
-    from evidencell.paths import taxonomy_db_path
-    from evidencell.taxonomy_db import TaxonomyDB
-
-    # Path shape: kb/taxonomy/{taxonomy_id}/{level}.yaml(.gz).
-    # Extract the taxonomy_id from the parent dir name.
-    taxonomy_id = taxonomy_yaml_path.parent.name
-    db_path = taxonomy_db_path(taxonomy_id)
-    if not db_path.exists():
-        return None
-    db = TaxonomyDB(db_path)
-    expr = db.get_node_expression(accession)
-    return expr or None
+    db = TaxonomyDB(require_taxonomy_db(taxonomy_id))
+    lookup = db.expression(symbols, accessions=[accession], gene_ids=gene_ids)
+    return (
+        lookup.for_node(accession),
+        {name: sym for name in symbols if (sym := lookup.gene_symbol(name)) is not None},
+        {name: m.method for name, m in lookup.genes.items()},
+    )
 
 
 def _format_expression_value(gene: str, mean: float) -> str:
     return f"{gene} mean_expression={mean:.2f}"
 
 
+_MARKER_FAMILY = (
+    "marker_",
+    "neuropeptide_",
+    "tf_",
+    "np_",
+    "negative_marker_",
+)
+
+
 def refresh_edge(
-    edge: dict,
-    expr_cache: dict[tuple[str, str], dict[str, float] | None],
-    taxonomy_id: str,
+    edge: dict, taxonomy_id: str, gene_ids: Mapping[str, Any] | None = None
 ) -> list[dict[str, Any]]:
     """Inspect each marker-family PC on this edge; for any with a
     stale ``node_b_value``, look up the atlas-side expression and
-    rewrite ``node_b_value`` if a gene match is found. Returns a list
-    of change records (one per updated PC) for the audit log.
+    rewrite ``node_b_value`` if a gene match is found. ``gene_ids`` pins
+    marker names to the classical node's curated ``ncbi_gene_id``.
+    Returns a list of change records (one per updated PC) for the audit
+    log.
     """
     changes: list[dict[str, Any]] = []
     taxonomy_type = edge.get("taxonomy_type")
     if not taxonomy_type:
         return changes
 
-    expr_key = (taxonomy_id, taxonomy_type)
-    if expr_key not in expr_cache:
-        path = _resolve_taxonomy_path(taxonomy_id, taxonomy_type)
-        if path is None:
-            expr_cache[expr_key] = None
-        else:
-            expr_cache[expr_key] = _load_precomputed_expression(
-                path, taxonomy_type
-            )
-    expr = expr_cache[expr_key]
-    if not expr:
-        return changes
-
+    stale: list[tuple[dict, list[tuple[str, bool]]]] = []
     for pc in edge.get("property_comparisons") or []:
         if not isinstance(pc, dict):
             continue
         prop = (pc.get("property") or "").lower()
-        marker_family = (
-            "marker_",
-            "neuropeptide_",
-            "tf_",
-            "np_",
-            "negative_marker_",
-        )
-        if not any(prop.startswith(p) for p in marker_family):
+        if not any(prop.startswith(p) for p in _MARKER_FAMILY):
             continue
+        if not _looks_stale(pc.get("node_b_value") or ""):
+            continue
+        stale.append((pc, _candidate_gene_symbols(pc, gene_ids)))
+    if not stale:
+        return changes
+
+    symbols = list(dict.fromkeys(sym for _, cands in stale for sym, _ in cands))
+    expr, atlas_symbols, methods = _load_expression(
+        taxonomy_id, taxonomy_type, symbols, gene_ids
+    )
+    if not expr:
+        return changes
+
+    for pc, candidates in stale:
         old_b = pc.get("node_b_value") or ""
-        if not _looks_stale(old_b):
-            continue
-        candidates = _candidate_gene_symbols(pc)
-        for sym in candidates:
+        for sym, from_text in candidates:
+            if from_text and methods.get(sym) != EXACT_SYMBOL:
+                continue
             if sym in expr:
-                new_b = _format_expression_value(sym, expr[sym])
+                gene = atlas_symbols.get(sym, sym)
+                new_b = _format_expression_value(gene, expr[sym])
                 pc["node_b_value"] = new_b
                 changes.append(
                     {
                         "edge_id": edge.get("id"),
                         "property": pc.get("property"),
-                        "gene": sym,
+                        "gene": gene,
                         "mean_expression": expr[sym],
                         "old_node_b_value": old_b,
                         "new_node_b_value": new_b,
@@ -228,16 +206,12 @@ def refresh_graph(
     dry_run: bool = False,
 ) -> dict[str, Any]:
     """Refresh expression PCs in a single KB graph file."""
-    yaml_rt = YAML(typ="rt")
-    yaml_rt.preserve_quotes = True
-    yaml_rt.width = 4096
-    yaml_rt.indent(mapping=2, sequence=4, offset=2)
+    yaml_rt = roundtrip_yaml()
     doc = yaml_rt.load(path)
     if doc is None:
         return {"file": str(path), "edges_seen": 0, "pcs_updated": 0,
                 "changes": []}
 
-    expr_cache: dict[tuple[str, str], dict[str, float] | None] = {}
     all_changes: list[dict[str, Any]] = []
     edges_seen = 0
     # The taxonomy_id lives on the atlas-side taxonomy node referenced
@@ -258,7 +232,10 @@ def refresh_graph(
         taxonomy_id = tax_node.get("taxonomy_id")
         if not taxonomy_id:
             continue
-        changes = refresh_edge(edge, expr_cache, taxonomy_id)
+        classical = nodes_by_id.get(edge.get("lit_type") or "")
+        changes = refresh_edge(
+            edge, taxonomy_id, marker_gene_ids(classical) if isinstance(classical, dict) else None
+        )
         all_changes.extend(changes)
 
     if all_changes and not dry_run:
@@ -278,8 +255,8 @@ def main(argv: list[str] | None = None) -> int:
         prog="python -m evidencell.refresh_expression_pcs",
         description=(
             "Refresh atlas-side expression on marker-family "
-            "property_comparisons. Looks up mean_expression in the "
-            "appropriate kb/taxonomy/{id}/{level}.yaml and rewrites "
+            "property_comparisons. Reads mean expression through the "
+            "taxonomy DB's on-demand expression cache and rewrites "
             "stale 'not resolvable from atlas metadata' node_b_values."
         ),
     )
@@ -312,10 +289,26 @@ def main(argv: list[str] | None = None) -> int:
     else:
         paths = [args.graph_file]
 
+    from evidencell.expression_cache import ExpressionUnavailable
+
+    try:
+        if len(paths) > 1 and not args.dry_run:
+            # Preflight: a dry pass loads every needed gene before the first
+            # write, so a missing stats file stops the sweep with nothing
+            # half-written. The real pass then reads from the cache.
+            for path in paths:
+                refresh_graph(path, dry_run=True)
+        return _refresh_paths(paths, dry_run=args.dry_run)
+    except ExpressionUnavailable as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+
+
+def _refresh_paths(paths: list[Path], *, dry_run: bool) -> int:
     grand_total_updates = 0
     grand_changes: list[dict[str, Any]] = []
     for path in paths:
-        result = refresh_graph(path, dry_run=args.dry_run)
+        result = refresh_graph(path, dry_run=dry_run)
         if result["pcs_updated"]:
             print(f"{path}: {result['pcs_updated']} PC(s) updated")
             for c in result["changes"]:
@@ -327,7 +320,7 @@ def main(argv: list[str] | None = None) -> int:
         grand_changes.extend(result["changes"])
     print()
     print(f"GRAND TOTAL: {grand_total_updates} PC(s) updated"
-          f"{' (dry-run)' if args.dry_run else ''}")
+          f"{' (dry-run)' if dry_run else ''}")
     return 0
 
 

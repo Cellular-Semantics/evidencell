@@ -21,10 +21,20 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, Iterable, Iterator, Mapping
 
 import ijson
 import yaml
+
+from evidencell.expression_cache import ExpressionLookup, ExpressionUnavailable
+from evidencell.gene_identity import (
+    GENE_DDL,
+    GENE_IDS_FILE,
+    Pin,
+    load_gene_tables,
+    marker_gene_ids,
+    marker_name,
+)
 
 # Always-latest release of the BICAN Mouse Brain Atlas Ontology (OBO JSON / Obograph)
 MBA_ONTOLOGY_URL = (
@@ -703,18 +713,18 @@ def _parse_np_markers(np_markers: str | None) -> list[dict]:
         if ":" in part:
             sym, score_str = part.rsplit(":", 1)
             try:
-                entries.append({"symbol": sym.strip(), "category": "NEUROPEPTIDE",
+                entries.append({"name_in_source": sym.strip(), "category": "NEUROPEPTIDE",
                                  "expression_score": float(score_str)})
                 continue
             except ValueError:
                 pass
-        entries.append({"symbol": part, "category": "NEUROPEPTIDE"})
+        entries.append({"name_in_source": part, "category": "NEUROPEPTIDE"})
     return entries
 
 
 def _parse_np_markers_symbols(np_markers: str | None) -> list[str]:
     """Extract just the gene symbols from a packed np_markers string."""
-    return [e["symbol"] for e in _parse_np_markers(np_markers) if e.get("symbol")]
+    return [e["name_in_source"] for e in _parse_np_markers(np_markers) if e.get("name_in_source")]
 
 
 def _parse_json_list(value: str | None) -> list[str]:
@@ -745,13 +755,13 @@ def _node_to_dict(n: TaxonomyNode, meta: TaxonomyMeta, name_lookup: dict[str, st
     # Unified markers list
     markers: list[dict] = []
     for sym in n.defining_markers:
-        markers.append({"symbol": sym, "category": "DEFINING"})
+        markers.append({"name_in_source": sym, "category": "DEFINING"})
     for sym in n.defining_markers_scoped:
-        markers.append({"symbol": sym, "category": "DEFINING_SCOPED"})
+        markers.append({"name_in_source": sym, "category": "DEFINING_SCOPED"})
     for sym in n.tf_markers:
-        markers.append({"symbol": sym, "category": "TF"})
+        markers.append({"name_in_source": sym, "category": "TF"})
     for sym in n.merfish_markers:
-        markers.append({"symbol": sym, "category": "MERFISH"})
+        markers.append({"name_in_source": sym, "category": "MERFISH"})
     markers.extend(_parse_np_markers(n.np_markers))
 
     # NeurotransmitterType
@@ -1222,12 +1232,22 @@ CREATE TABLE IF NOT EXISTS anat (
   cell_count_completeness  TEXT
 );
 
+-- Expression cache (#189): empty after a build, filled on demand from the
+-- MapMyCells stats HDF5 by evidencell.expression_cache. Keyed by Ensembl ID:
+-- marker names resolve to genes through the genes / gene_synonyms tables
+-- (evidencell.gene_identity, #216).
 CREATE TABLE IF NOT EXISTS node_expression (
   node_id         TEXT NOT NULL REFERENCES nodes(node_id),
-  symbol          TEXT NOT NULL,
-  ensembl_id      TEXT,
+  ensembl_id      TEXT NOT NULL,
   mean_expression REAL NOT NULL,
-  PRIMARY KEY (node_id, symbol)
+  PRIMARY KEY (node_id, ensembl_id)
+);
+
+CREATE TABLE IF NOT EXISTS expression_genes (
+  ensembl_id      TEXT PRIMARY KEY,
+  source_file     TEXT NOT NULL,
+  source_sha256   TEXT NOT NULL,
+  loaded_at       TEXT NOT NULL
 );
 
 CREATE INDEX IF NOT EXISTS idx_nodes_level  ON nodes(taxonomy_level);
@@ -1237,7 +1257,7 @@ CREATE INDEX IF NOT EXISTS idx_nodes_nt     ON nodes(nt_type);
 CREATE INDEX IF NOT EXISTS idx_anat_node    ON anat(node_id);
 CREATE INDEX IF NOT EXISTS idx_anat_region  ON anat(anat_id);
 CREATE INDEX IF NOT EXISTS idx_node_expr_node    ON node_expression(node_id);
-CREATE INDEX IF NOT EXISTS idx_node_expr_symbol  ON node_expression(symbol);
+CREATE INDEX IF NOT EXISTS idx_node_expr_gene    ON node_expression(ensembl_id);
 """
 
 _CLOSURE_DDL = """\
@@ -1272,10 +1292,161 @@ CREATE INDEX IF NOT EXISTS idx_terms_uberon        ON anat_terms(uberon_id);
 # DB was last built. Hash includes DDL only — index changes don't matter.
 def _compute_schema_hash() -> str:
     import hashlib
-    return hashlib.sha256((_DDL + _CLOSURE_DDL).encode("utf-8")).hexdigest()[:16]
+    return hashlib.sha256((_DDL + _CLOSURE_DDL + GENE_DDL).encode("utf-8")).hexdigest()[:16]
 
 
 _SCHEMA_HASH = _compute_schema_hash()
+
+
+# ── Availability (fail closed) ────────────────────────────────────────────────
+# Atlas-side properties (n_cells, parent supertype, taxonomy_level, expression,
+# anatomy) live only in the taxonomy DB now that mapping-graph stubs are thin.
+# DB files are gitignored, so a fresh worktree has none until
+# `just build-taxonomy-db` runs. A missing DB must therefore raise, not read as
+# "this node has no such properties".
+#
+# Read-only / preview paths may opt out with ALLOW_MISSING_DB_ENV=1, and get a
+# loud stderr warning per taxonomy. Paths that write KB content never accept
+# the opt-out: they call require_taxonomy_db directly.
+
+ALLOW_MISSING_DB_ENV = "EVIDENCELL_ALLOW_MISSING_TAXONOMY_DB"
+
+_MISSING_WARNED: set[str] = set()
+
+
+class TaxonomyDBUnavailable(RuntimeError):
+    """The taxonomy DB a lookup needs is missing or empty."""
+
+
+def require_taxonomy_db(taxonomy_id: str) -> Path:
+    """Return the path of a usable taxonomy DB, or raise TaxonomyDBUnavailable.
+
+    "Usable" is kb_io.usable_sqlite -- not `exists()`, which a 0-byte file left
+    behind by an earlier sqlite3.connect() would pass.
+    """
+    from evidencell.kb_io import usable_sqlite
+    from evidencell.paths import taxonomy_db_path
+
+    db_path = taxonomy_db_path(taxonomy_id)
+    if usable_sqlite(db_path):
+        return db_path
+    state = "is empty (0 bytes)" if db_path.is_file() else "does not exist"
+    raise TaxonomyDBUnavailable(
+        f"Taxonomy DB for {taxonomy_id} {state}: {db_path}. "
+        f"Run: just build-taxonomy-db {taxonomy_id}. "
+        f"Read-only previews may proceed without atlas-side fields by setting "
+        f"{ALLOW_MISSING_DB_ENV}=1."
+    )
+
+
+def missing_db_allowed() -> bool:
+    import os
+    return os.environ.get(ALLOW_MISSING_DB_ENV) == "1"
+
+
+def taxonomy_db_or_none(taxonomy_id: str) -> Path | None:
+    """require_taxonomy_db for read-only paths that honour the opt-out.
+
+    Raises unless ALLOW_MISSING_DB_ENV=1; with it set, warns once per taxonomy
+    on stderr and returns None.
+    """
+    try:
+        return require_taxonomy_db(taxonomy_id)
+    except TaxonomyDBUnavailable as exc:
+        if not missing_db_allowed():
+            raise
+        if taxonomy_id not in _MISSING_WARNED:
+            _MISSING_WARNED.add(taxonomy_id)
+            print(
+                f"WARNING: {ALLOW_MISSING_DB_ENV}=1 -- proceeding WITHOUT atlas-side "
+                f"fields for {taxonomy_id}. {exc}",
+                file=sys.stderr,
+            )
+        return None
+
+
+class UnknownTaxonomyError(TaxonomyDBUnavailable):
+    """A taxonomy_id has no store under kb/taxonomy/ -- nothing to build a DB from."""
+
+
+# ── Accession key set (no DB) ─────────────────────────────────────────────────
+# The set of node accessions a taxonomy defines, read straight from its YAML --
+# the source of record -- so referential-integrity checks run where no DB is
+# built (CI, fresh worktrees). A libyaml event scan takes ~12 s for WMBv1
+# against ~135 s for a full pure-Python parse.
+
+# tax_dir -> (stamp, accessions); stamp is (path, mtime_ns) over the level files.
+_ACCESSION_CACHE: dict[Path, tuple[tuple, frozenset[str]]] = {}
+
+
+def _node_accessions(stream) -> Iterator[str]:
+    """Yield each top-level node's own cell_set_accession from a level file.
+
+    Only `nodes[*].cell_set_accession` counts: cluster nodes also carry
+    accessions inside `parent_hierarchy`, and those are references, not
+    definitions.
+    """
+    # Frames: [is_mapping, expecting_key, last_key]
+    stack: list[list] = []
+    for ev in yaml.parse(stream, Loader=yaml.CSafeLoader):
+        if isinstance(ev, (yaml.MappingEndEvent, yaml.SequenceEndEvent)):
+            stack.pop()
+            continue
+        if not isinstance(ev, (yaml.ScalarEvent, yaml.AliasEvent,
+                               yaml.MappingStartEvent, yaml.SequenceStartEvent)):
+            continue
+        parent = stack[-1] if stack else None
+        in_mapping = parent is not None and parent[0]
+        if in_mapping and parent[1]:
+            # A key. Complex (non-scalar) keys do not occur in level files.
+            parent[2] = ev.value if isinstance(ev, yaml.ScalarEvent) else None
+            parent[1] = False
+        elif in_mapping:
+            if (
+                isinstance(ev, yaml.ScalarEvent)
+                and parent[2] == "cell_set_accession"
+                and len(stack) == 3
+                and stack[0][2] == "nodes"
+            ):
+                yield ev.value
+            parent[1] = True
+        if isinstance(ev, yaml.MappingStartEvent):
+            stack.append([True, True, None])
+        elif isinstance(ev, yaml.SequenceStartEvent):
+            stack.append([False, False, None])
+
+
+def taxonomy_accessions(tax_dir: Path) -> frozenset[str]:
+    """Return every node accession the taxonomy at `tax_dir` defines.
+
+    Raises UnknownTaxonomyError if `tax_dir` does not exist, and RuntimeError
+    if PyYAML lacks libyaml -- the pure-Python fallback takes minutes, and a
+    check that silently takes minutes gets skipped.
+    """
+    from evidencell.paths import iter_taxonomy_level_files, open_taxonomy_yaml
+
+    if not tax_dir.is_dir():
+        raise UnknownTaxonomyError(
+            f"Taxonomy '{tax_dir.name}' has no store at {tax_dir}; ingest it "
+            "(workflows/ingest-taxonomy.md) before anything can reference it."
+        )
+    if not hasattr(yaml, "CSafeLoader"):
+        raise RuntimeError(
+            "PyYAML was built without libyaml; taxonomy_accessions needs "
+            "yaml.CSafeLoader. Reinstall PyYAML from a wheel."
+        )
+    files = list(iter_taxonomy_level_files(tax_dir))
+    stamp = tuple((str(f), f.stat().st_mtime_ns) for f in files)
+    cached = _ACCESSION_CACHE.get(tax_dir)
+    if cached is not None and cached[0] == stamp:
+        return cached[1]
+    accessions: set[str] = set()
+    for level_file in files:
+        with open_taxonomy_yaml(level_file) as fh:
+            accessions.update(_node_accessions(fh))
+    result = frozenset(accessions)
+    _ACCESSION_CACHE[tax_dir] = (stamp, result)
+    return result
 
 
 def _freshness_at(db_path: Path, yaml_dir: Path) -> tuple[bool, list[str]]:
@@ -1283,19 +1454,22 @@ def _freshness_at(db_path: Path, yaml_dir: Path) -> tuple[bool, list[str]]:
 
     Returns (is_stale, reasons). See `taxonomy_db_freshness` for semantics.
     """
-    if not db_path.exists():
-        return True, [f"DB not found at {db_path}"]
+    from evidencell.kb_io import usable_sqlite
+
+    if not usable_sqlite(db_path):
+        return True, [f"DB not found or empty at {db_path}"]
 
     reasons: list[str] = []
 
     # 1. Schema hash check
     try:
-        con = sqlite3.connect(db_path)
+        con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
         try:
-            row = con.execute(
-                "SELECT value FROM _meta WHERE key = 'schema_hash'"
-            ).fetchone()
-            stored_hash = row[0] if row else None
+            meta = dict(con.execute(
+                "SELECT key, value FROM _meta "
+                "WHERE key IN ('schema_hash', 'taxonomy_built_at')"
+            ).fetchall())
+            stored_hash = meta.get("schema_hash")
         finally:
             con.close()
     except sqlite3.Error as exc:
@@ -1311,17 +1485,35 @@ def _freshness_at(db_path: Path, yaml_dir: Path) -> tuple[bool, list[str]]:
             f"current={_SCHEMA_HASH[:8]}) — schema gained or changed columns"
         )
 
-    # 2. Source-newer-than-DB check
-    try:
-        db_mtime = db_path.stat().st_mtime
-    except OSError:
-        return True, reasons + [f"DB mtime unreadable at {db_path}"]
-    yaml_files = list(yaml_dir.glob("*.yaml")) if yaml_dir.is_dir() else []
+    # 2. Source-newer-than-DB check, against the recorded build time. The
+    # file mtime is not a build time: the expression cache writes to the DB
+    # on use (#189), which would make a stale DB look fresh.
+    db_mtime: float | None = None
+    built_at = meta.get("taxonomy_built_at")
+    if built_at:
+        try:
+            db_mtime = datetime.fromisoformat(built_at).timestamp()
+        except ValueError:
+            db_mtime = None
+    if db_mtime is None:
+        # DBs built before taxonomy_built_at was recorded.
+        try:
+            db_mtime = db_path.stat().st_mtime
+        except OSError:
+            return True, reasons + [f"DB mtime unreadable at {db_path}"]
+    # Both forms: the largest level ships gzipped (cluster.yaml.gz, to stay
+    # under GitHub's file limit), and a *.yaml-only glob never saw it change.
+    # The gene identity table (#216) loads at build time too.
+    yaml_files = (
+        [
+            *yaml_dir.glob("*.yaml"), *yaml_dir.glob("*.yaml.gz"),
+            *(p for p in (yaml_dir / GENE_IDS_FILE,) if p.is_file()),
+        ]
+        if yaml_dir.is_dir() else []
+    )
     if yaml_files:
         newest_yaml = max(p.stat().st_mtime for p in yaml_files)
         if newest_yaml > db_mtime:
-            from datetime import datetime
-            from datetime import timezone
             yaml_dt = datetime.fromtimestamp(newest_yaml, tz=timezone.utc).isoformat(timespec="seconds")
             db_dt = datetime.fromtimestamp(db_mtime, tz=timezone.utc).isoformat(timespec="seconds")
             reasons.append(
@@ -1342,7 +1534,10 @@ def taxonomy_db_freshness(taxonomy_id: str) -> tuple[bool, list[str]]:
     Checks performed:
       1. DB exists at kb/taxonomy/{taxonomy_id}/{taxonomy_id}.db
       2. _meta.schema_hash present and equal to current _SCHEMA_HASH
-      3. DB mtime ≥ newest YAML mtime under kb/taxonomy/{taxonomy_id}/
+      3. _meta.taxonomy_built_at ≥ newest YAML / gene_ids.tsv.gz
+         mtime under kb/taxonomy/{taxonomy_id}/ (the DB
+         file's mtime only for DBs that predate that key — cache writes
+         change the mtime, not the build)
 
     Failure mode 2 means the schema gained a column since the DB was built
     (e.g. a new INTEGER field on `nodes`). Failure mode 3 means the YAML
@@ -1478,7 +1673,10 @@ COHORT_SPECIFIC_PCT: float = 0.95
 
 
 def _score_marker_tier(
-    val: float, cohort_pct: float | None, is_negative: bool = False
+    val: float,
+    cohort_pct: float | None,
+    is_negative: bool = False,
+    positive_support: bool = True,
 ) -> int:
     """Phase 1 follow-up scoring for a single marker on a single candidate.
 
@@ -1493,16 +1691,25 @@ def _score_marker_tier(
       val ≥ MIN_DETECTABLE, cohort_pct ≥ 0.95           → +2 (cohort-specific)
 
     Negative markers (absence confirms expectation):
-      val < MIN_DETECTABLE                              → +1 (absent — confirms)
+      val < MIN_DETECTABLE, positive_support            → +1 (absent — confirms)
+      val < MIN_DETECTABLE, no positive_support         →  0 (absent — neutral)
       val ≥ MIN_DETECTABLE, cohort_pct < 0.95           → −1 (present — contradicts)
       val ≥ MIN_DETECTABLE, cohort_pct ≥ 0.95           → −2 (aberrantly high)
+
+    ``positive_support`` is True when the candidate has at least one positive
+    marker scored present (tier ≥ +1). An absent negative marker only adds
+    evidence for a candidate that already looks like the query; without that
+    gate an unrelated type collects +1 per absent negative marker and can
+    outrank real candidates (#219). Presence penalties are never gated.
 
     A `cohort_pct` of None (no surviving cohort or gene not in cohort
     distribution) collapses the +2 / −2 bonus to +1 / −1; the call still
     distinguishes presence from absence via MIN_DETECTABLE.
     """
     if val < MIN_DETECTABLE:
-        return +1 if is_negative else -1
+        if is_negative:
+            return +1 if positive_support else 0
+        return -1
     is_specific = cohort_pct is not None and cohort_pct >= COHORT_SPECIFIC_PCT
     if is_negative:
         return -2 if is_specific else -1
@@ -1541,6 +1748,117 @@ def _coverage_for_gene(
     if n_with == 0:
         return 0.0, 0
     return n_detected / n_with, n_with
+
+
+# ── Metadata-marker vs expression discrepancies (#189) ───────────────────────
+#
+# Marker scores come from expression only. The atlas node's metadata marker
+# lists (defining_markers_scoped / defining_markers / tf_markers /
+# merfish_markers / np_markers) are cross-checked against measured
+# expression and disagreements reported; they never change the score.
+
+# Sibling-percentile bands (mid-rank percentile among nodes sharing the
+# candidate's parent). Below LOW, a listed marker counts as "not expressed"
+# — but only when its value is also under LOW_FRACTION of the highest
+# sibling's: when every sibling expresses the gene strongly (Sst across
+# Sst Gaba clusters, 10.5–12.7), the lowest one is not "not expressed".
+# Above HIGH, an unlisted detectable gene counts as "expressed".
+DISCREPANCY_LOW_SIBLING_PCT: float = 0.10
+DISCREPANCY_LOW_FRACTION_OF_MAX: float = 0.5
+DISCREPANCY_HIGH_SIBLING_PCT: float = 0.90
+
+LISTED_NOT_EXPRESSED = "LISTED_NOT_EXPRESSED"
+EXPRESSED_NOT_LISTED = "EXPRESSED_NOT_LISTED"
+LISTED_NO_EXPRESSION_DATA = "LISTED_NO_EXPRESSION_DATA"
+
+
+def _midrank_percentile(val: float, reference: list[float]) -> float | None:
+    """Mid-rank percentile of ``val`` in ``reference`` (ties count half).
+
+    Unlike ``_expression_percentile`` (strictly-below), equal values sit at
+    the middle, so a gene expressed identically across all siblings reads
+    0.5 rather than 0.0 and is not mistaken for the bottom of the band.
+    """
+    if not reference:
+        return None
+    below = sum(v < val for v in reference)
+    equal = sum(v == val for v in reference)
+    return (below + 0.5 * equal) / len(reference)
+
+
+def _marker_discrepancies(
+    genes: list[str],
+    listed: set[str],
+    node_expr: dict[str, float],
+    sibling_vals: dict[str, list[float]],
+    gene_symbols: Mapping[str, str] | None = None,
+) -> list[dict]:
+    """Compare a candidate's metadata marker lists with measured expression.
+
+    For each queried gene name (checked against the lists both as written
+    and as the atlas symbol it resolved to, ``gene_symbols``):
+
+    - ``LISTED_NOT_EXPRESSED``: in the metadata lists, but mean expression
+      is below ``MIN_DETECTABLE``, or in the bottom sibling band and under
+      half the highest sibling's value. Points at a metadata error, a
+      gene-version difference, or a scope mismatch.
+    - ``EXPRESSED_NOT_LISTED``: detectable and in the top sibling band but
+      absent from the lists. Informational — metadata lists are short.
+    - ``LISTED_NO_EXPRESSION_DATA``: in the lists, but no expression value
+      for this node, so the listing can't be checked.
+    """
+    gene_symbols = gene_symbols or {}
+    out: list[dict] = []
+    for g in genes:
+        is_listed = g in listed or gene_symbols.get(g, g) in listed
+        val = node_expr.get(g)
+        if val is None:
+            if is_listed:
+                out.append({
+                    "gene": g, "kind": LISTED_NO_EXPRESSION_DATA,
+                    "val": None, "sibling_pct": None,
+                })
+            continue
+        sibs = sibling_vals.get(g, [])
+        pct = _midrank_percentile(val, sibs)
+        kind: str | None = None
+        if is_listed and (
+            val < MIN_DETECTABLE
+            or (
+                pct is not None
+                and pct < DISCREPANCY_LOW_SIBLING_PCT
+                and val < DISCREPANCY_LOW_FRACTION_OF_MAX * max(sibs)
+            )
+        ):
+            kind = LISTED_NOT_EXPRESSED
+        elif (
+            not is_listed
+            and val >= MIN_DETECTABLE
+            and pct is not None
+            and pct > DISCREPANCY_HIGH_SIBLING_PCT
+        ):
+            kind = EXPRESSED_NOT_LISTED
+        if kind:
+            out.append({
+                "gene": g, "kind": kind, "val": round(val, 3),
+                "sibling_pct": round(pct, 3) if pct is not None else None,
+            })
+    return out
+
+
+def format_discrepancy_summary(discrepancies: list[dict]) -> str:
+    """One-line human summary of a candidate's ``marker_discrepancies``."""
+    labels = (
+        (LISTED_NOT_EXPRESSED, "listed-not-expressed"),
+        (EXPRESSED_NOT_LISTED, "expressed-not-listed"),
+        (LISTED_NO_EXPRESSION_DATA, "listed-no-data"),
+    )
+    parts = []
+    for kind, label in labels:
+        genes = [d["gene"] for d in discrepancies if d["kind"] == kind]
+        if genes:
+            parts.append(f"{label}: {', '.join(genes)}")
+    return "; ".join(parts) if parts else "no metadata/expression discrepancies"
 
 
 def _score_from_percentiles(
@@ -1615,39 +1933,6 @@ def _neg_expression_score(mean_expr: float) -> int:
     return -_expression_score(mean_expr)
 
 
-def load_expression_data(
-    taxonomy_id: str,
-    level: str,
-    symbols: list[str] | None = None,
-) -> dict[str, dict[str, float]]:
-    """Load precomputed mean expression from the taxonomy DB.
-
-    Returns ``{cell_set_accession: {gene_symbol: mean_expression}}``.
-    Returns an empty dict when the DB has no expression rows for the
-    queried level / symbols.
-
-    Pre-2026-06: this function loaded the taxonomy YAML directly
-    (cluster.yaml.gz, supertype.yaml, ...). Parsing the cluster file
-    via pure-Python PyYAML cost ~4 minutes per call. As of the
-    ``node_expression`` table refactor it queries the DB instead;
-    the call is now milliseconds.
-
-    Pass ``symbols`` to restrict the panel (the typical Stage A call
-    passes the union of classical-node markers). Omit to return every
-    enriched gene at the level.
-
-    YAML edit interface is unchanged — ``add_expression`` and
-    ``reingest`` still write into the YAML; ``just build-taxonomy-db``
-    propagates those writes into the ``node_expression`` DB table.
-    """
-    from evidencell.paths import taxonomy_db_path
-    db_path = taxonomy_db_path(taxonomy_id)
-    if not db_path.exists():
-        return {}
-    db = TaxonomyDB(db_path)
-    return db.get_expression_for_level(level, symbols=symbols)
-
-
 # Registry of optional scoring criteria for find_candidates().
 # Each entry maps a criterion name to:
 #   column    — DB column on the nodes table
@@ -1678,18 +1963,32 @@ _OPTIONAL_CRITERIA_REGISTRY: dict[str, dict] = {
 class TaxonomyDB:
     """SQLite query index for a taxonomy, built from YAML reference files."""
 
-    def __init__(self, db_path: Path) -> None:
+    def __init__(
+        self,
+        db_path: Path,
+        *,
+        stats_path: Path | None = None,
+    ) -> None:
+        """``stats_path`` overrides the registry-derived stats file
+        (``expression_cache.stats_h5_path``); tests use it to point at a
+        fixture file."""
         self.db_path = db_path
+        self._stats_path = stats_path
 
     def build_from_yaml(self, taxonomy_dir: Path) -> None:
         """Populate DB from kb/taxonomy/{taxonomy_id}/*.yaml{,.gz}.
         Idempotent (drops + rebuilds)."""
         from evidencell.paths import iter_taxonomy_level_files, open_taxonomy_yaml
+        # Recorded as taxonomy_built_at: the freshness check compares YAML
+        # mtimes against it. Taken before the YAML is read, so an edit made
+        # during the build still reads as stale.
+        built_at = datetime.now(tz=timezone.utc).isoformat()
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         con = sqlite3.connect(self.db_path)
         try:
             con.executescript(
                 "DROP TABLE IF EXISTS node_expression;"
+                "DROP TABLE IF EXISTS expression_genes;"
                 "DROP TABLE IF EXISTS anat;"
                 "DROP TABLE IF EXISTS nodes;"
             )
@@ -1714,9 +2013,13 @@ class TaxonomyDB:
             con.executescript(
                 "CREATE TABLE IF NOT EXISTS _meta (key TEXT PRIMARY KEY, value TEXT);"
             )
+            # Gene identity (#216): loaded offline from the committed
+            # gene_ids.tsv.gz; absent for taxonomies
+            # without a stats file.
+            load_gene_tables(con, taxonomy_dir)
             con.execute(
                 "INSERT OR REPLACE INTO _meta VALUES ('taxonomy_built_at', ?)",
-                (datetime.now(tz=timezone.utc).isoformat(),),
+                (built_at,),
             )
             # Pin the schema hash so taxonomy_db_freshness() can detect when
             # the schema has gained or lost a column since this DB was built.
@@ -1767,12 +2070,13 @@ class TaxonomyDB:
 
         # Markers by category
         markers = nd.get("markers") or []
-        defining_markers = [m["symbol"] for m in markers if m.get("category") == "DEFINING"]
-        defining_markers_scoped = [m["symbol"] for m in markers if m.get("category") == "DEFINING_SCOPED"]
-        tf_markers = [m["symbol"] for m in markers if m.get("category") == "TF"]
-        merfish_markers = [m["symbol"] for m in markers if m.get("category") == "MERFISH"]
+        # marker_name reads pre-#244 YAML (symbol) as well as name_in_source.
+        defining_markers = [marker_name(m) for m in markers if m.get("category") == "DEFINING"]
+        defining_markers_scoped = [marker_name(m) for m in markers if m.get("category") == "DEFINING_SCOPED"]
+        tf_markers = [marker_name(m) for m in markers if m.get("category") == "TF"]
+        merfish_markers = [marker_name(m) for m in markers if m.get("category") == "MERFISH"]
         np_pairs = [
-            (m["symbol"], m.get("expression_score"))
+            (marker_name(m), m.get("expression_score"))
             for m in markers if m.get("category") == "NEUROPEPTIDE"
         ]
         np_markers: str | None = (
@@ -1836,31 +2140,12 @@ class TaxonomyDB:
                 ),
             )
 
-        # Precomputed expression: mirror PrecomputedExpression.genes[] into
-        # node_expression. YAML stays the edit interface for these
-        # enrichment values (curators write via add_expression); the DB
-        # is the query interface for downstream consumers (Stage A
-        # scoring, Stage B emit, refresh-expression-pcs, gen-report).
-        expr_block = nd.get("precomputed_expression") or {}
-        for gene_entry in expr_block.get("genes") or []:
-            if not isinstance(gene_entry, dict):
-                continue
-            sym = gene_entry.get("symbol")
-            mean = gene_entry.get("mean_expression")
-            if not sym or mean is None:
-                continue
-            con.execute(
-                "INSERT OR REPLACE INTO node_expression VALUES (?, ?, ?, ?)",
-                (
-                    node_id,
-                    sym,
-                    gene_entry.get("ensembl_id"),
-                    float(mean),
-                ),
-            )
-
     def _connect(self) -> sqlite3.Connection:
-        con = sqlite3.connect(self.db_path)
+        # mode=rw, not a plain connect(): a plain connect() on a missing path
+        # silently creates an empty DB, which every later exists() guard then
+        # passes. rw opens an existing file and raises otherwise. Builds open
+        # their own connection, which may create.
+        con = sqlite3.connect(f"file:{self.db_path}?mode=rw", uri=True)
         con.row_factory = sqlite3.Row
         return con
 
@@ -1976,6 +2261,27 @@ class TaxonomyDB:
             ).fetchone()
         return dict(row) if row else None
 
+    def get_nodes_by_label(self, label: str, level: str | None = None) -> list[dict]:
+        """Every node with exactly this label, optionally at one taxonomy_level."""
+        sql, params = "SELECT * FROM nodes WHERE label = ?", [label]
+        if level is not None:
+            sql += " AND taxonomy_level = ?"
+            params.append(level)
+        with self._connect() as con:
+            rows = con.execute(sql + " ORDER BY node_id", params).fetchall()
+        return [dict(r) for r in rows]
+
+    def resolve_gene_names(self, names: list[str]) -> dict:
+        """Gene name → GeneMatch through this DB's gene identity tables
+        (gene_identity.resolve_names). Raises GeneIdsUnavailable without them."""
+        from evidencell.gene_identity import resolve_names
+
+        con = self._connect()
+        try:
+            return resolve_names(con, names, taxonomy_id=self.taxonomy_id())
+        finally:
+            con.close()
+
     def get_parent_hierarchy(self, accession: str) -> list[dict]:
         """Walk the parent_id chain and return ancestors from immediate parent up.
 
@@ -2001,84 +2307,57 @@ class TaxonomyDB:
             cur = parent
         return chain
 
-    def get_node_expression(
+    def taxonomy_id(self) -> str:
+        """The taxonomy id recorded on this DB's nodes."""
+        with self._connect() as con:
+            row = con.execute(
+                "SELECT taxonomy_id FROM nodes WHERE taxonomy_id IS NOT NULL LIMIT 1"
+            ).fetchone()
+        if not row:
+            raise ValueError(f"No taxonomy_id recorded on any node in {self.db_path}")
+        return row[0]
+
+    def expression(
         self,
-        accession: str,
-        symbols: list[str] | None = None,
-    ) -> dict[str, float]:
-        """Look up precomputed mean expression for an atlas node.
+        symbols: Iterable[str],
+        accessions: Iterable[str] | None = None,
+        ranks: Iterable[int] | None = None,
+        *,
+        gene_ids: Mapping[str, str | Pin] | None = None,
+    ) -> ExpressionLookup:
+        """Mean expression of ``symbols`` on atlas nodes — the one accessor
+        every expression consumer goes through (#189).
 
-        Returns ``{symbol: mean_expression}``. Empty dict if the node
-        has no precomputed_expression rows (i.e. not yet enriched via
-        ``add_expression`` for any of the queried symbols), if the
-        accession is unknown, or if the DB predates the
-        ``node_expression`` table (older builds gracefully degrade).
+        Each name resolves to a gene of this taxonomy through the gene
+        identity tables (:func:`evidencell.gene_identity.resolve_names`);
+        ``gene_ids`` pins a name to its curated ``ncbi_gene_id`` (see
+        :func:`evidencell.gene_identity.marker_gene_ids`). Results are keyed
+        by the names asked for; ``genes`` on the result says how each one
+        resolved. Genes not yet cached are read from the MapMyCells stats
+        HDF5 and cached in this DB first (see
+        :mod:`evidencell.expression_cache`). Restrict nodes with
+        ``accessions`` and/or ``ranks``. Names that can't be measured (no
+        gene, or several candidate genes) come back in ``not_measured`` with
+        the reason — never as a silent empty result.
 
-        Pass ``symbols`` to restrict the query; otherwise all enriched
-        symbols on the node are returned.
+        Raises :class:`ExpressionUnavailable` when the DB has no gene tables
+        or an uncached gene can't be loaded because the stats file is
+        missing.
         """
-        if not accession:
-            return {}
-        node_id = accession.split(":", 1)[-1] if ":" in accession else accession
-        try:
-            with self._connect() as con:
-                if symbols:
-                    placeholders = ",".join("?" * len(symbols))
-                    rows = con.execute(
-                        f"SELECT symbol, mean_expression FROM node_expression "
-                        f"WHERE node_id = ? AND symbol IN ({placeholders})",
-                        (node_id, *symbols),
-                    ).fetchall()
-                else:
-                    rows = con.execute(
-                        "SELECT symbol, mean_expression FROM node_expression "
-                        "WHERE node_id = ?",
-                        (node_id,),
-                    ).fetchall()
-        except sqlite3.OperationalError:
-            # node_expression table missing (legacy DB pre-2026-06).
-            # Rebuild via `just build-taxonomy-db {taxonomy_id}`.
-            return {}
-        return {r[0]: float(r[1]) for r in rows}
+        from evidencell import expression_cache as ec
+        from evidencell.gene_identity import resolve_names
 
-    def get_expression_for_level(
-        self,
-        level: str,
-        symbols: list[str] | None = None,
-    ) -> dict[str, dict[str, float]]:
-        """Return ``{accession: {symbol: mean_expression}}`` for every
-        node at the given taxonomy level.
-
-        Replaces the YAML-based ``load_expression_data`` for Stage A's
-        percentile computation. Pass ``symbols`` to restrict the panel;
-        omit for everything currently enriched (the typical Stage A
-        call passes the union of classical-node markers across the
-        cohort).
-        """
-        result: dict[str, dict[str, float]] = {}
-        try:
-            with self._connect() as con:
-                if symbols:
-                    placeholders = ",".join("?" * len(symbols))
-                    query = (
-                        f"SELECT n.short_form, e.symbol, e.mean_expression "
-                        f"FROM node_expression e JOIN nodes n ON n.node_id = e.node_id "
-                        f"WHERE n.taxonomy_level = ? AND e.symbol IN ({placeholders})"
-                    )
-                    params: tuple = (level, *symbols)
-                else:
-                    query = (
-                        "SELECT n.short_form, e.symbol, e.mean_expression "
-                        "FROM node_expression e JOIN nodes n ON n.node_id = e.node_id "
-                        "WHERE n.taxonomy_level = ?"
-                    )
-                    params = (level,)
-                for short_form, sym, mean in con.execute(query, params):
-                    result.setdefault(short_form, {})[sym] = float(mean)
-        except sqlite3.OperationalError:
-            # Legacy DB pre-2026-06 — node_expression table missing.
-            return {}
-        return result
+        wanted = [s for s in dict.fromkeys(symbols) if s]
+        if not wanted:
+            return ExpressionLookup()
+        tid = self.taxonomy_id()
+        stats = self._stats_path or ec.stats_h5_path(tid)
+        with self._connect() as con:
+            matches = resolve_names(con, wanted, gene_ids, taxonomy_id=tid)
+            ec.ensure_genes(
+                con, tid, [m.gene for m in matches.values() if m.gene], stats_path=stats,
+            )
+            return ec.query(con, matches, accessions=accessions, ranks=ranks)
 
     def get_node_marker_categories(
         self,
@@ -2256,6 +2535,7 @@ class TaxonomyDB:
         expression_data: dict[str, dict[str, float]] | None = None,
         at_bypass: set[str] | None = None,
         at_hits: dict[str, dict] | None = None,
+        gene_symbols: Mapping[str, str] | None = None,
     ) -> list[dict]:
         """Return candidate nodes matching any combination of region, NT, and markers.
 
@@ -2267,10 +2547,11 @@ class TaxonomyDB:
         anat_root_ids:     region IDs resolved transitively via closure tables
         nt_type:           prefix match; propagated from clusters when propagate_nt=True
                            (required for supertype/subclass in WMBv1 where nt_type is null)
-        markers:           gene symbols; each match adds 1 pt
-        marker_columns:    which SQLite marker columns to score against; defaults to all four
-                           (defining_markers_scoped, defining_markers, tf_markers, merfish_markers).
-                           Pass ["defining_markers_scoped"] for scoped-only marker matching.
+        markers:           gene symbols expected to be expressed; scored from expression
+        marker_columns:    which metadata marker columns to cross-check against expression
+                           (``marker_discrepancies``); defaults to all four
+                           (defining_markers_scoped, defining_markers, tf_markers,
+                           merfish_markers), plus np_markers. Never scored.
         propagate_nt:      when True (default), fall back to cluster-aggregated NT when the
                            node's own nt_type is null
         rank:              integer rank (0 = leaf). Selects nodes by taxonomy_rank column.
@@ -2284,12 +2565,12 @@ class TaxonomyDB:
                            Example: {"sex_bias": "female"}
 
         negative_markers: gene symbols expected to be absent; penalise candidates
-                           where these are expressed. Uses expression_data when available.
-        expression_data:  ``{cell_set_accession: {symbol: mean_expression}}`` from
-                          the taxonomy YAML (load with ``load_expression_data()``).
-                          When provided, marker scoring uses percentile-based scoring
-                          (see README § Expression scoring) instead of binary +1.
-                          Falls back to binary +1 for genes absent from expression_data.
+                           where these are expressed.
+        expression_data:  ``{node_id: {symbol: mean_expression}}`` for the queried
+                          rank (and rank 0, for coverage) — ``TaxonomyDB.expression()``
+                          ``.values``. Markers are scored from these values only; a gene
+                          with no value on a candidate scores 0 (it is reported as not
+                          measured by the caller). Metadata marker lists never score.
 
         Scoring:
           - Region (graded, from `region_fraction_100um`): +2 if ≥ 0.5,
@@ -2298,12 +2579,13 @@ class TaxonomyDB:
             strictly in any of the curator-queried anat terms
             (`cell_count > 0`, not just proximity).
           - NT match (filter only — no explicit point award).
-          - Marker scoring (with expression_data): sibling-percentile
-            primary (+2/+1/0), global-percentile specificity bonus
-            (+1 if top 10% atlas-wide), negative markers inverted.
-          - Without expression_data: binary +1 per marker found in
-            DB columns. Candidates with mean_expression <
-            MIN_DETECTABLE for a queried gene contribute 0.
+          - Marker scoring: expression only, cohort-relative tiers
+            (``_score_marker_tier``), coverage-dampened at rank ≥ 1,
+            negative markers inverted. No value on a candidate → 0.
+            An absent negative marker earns +1 only when at least one
+            positive marker is present on the candidate (#219).
+          - Metadata marker lists are cross-checked, not scored: each
+            candidate gets ``_marker_discrepancies``.
           - AT signal (if at_hits provided): F1 ≥ 0.5 → +3, ≥ 0.3 → +2,
             ≥ floor → +1.
           - Optional criteria add their registered bonus (default 1).
@@ -2568,9 +2850,9 @@ class TaxonomyDB:
                     if not (nn.startswith(qt) or qt.startswith(nn)):
                         continue
 
-            # Per-candidate metadata-marker set: used as fallback for genes
-            # absent from precomputed_expression. Covers four JSON-array
-            # marker columns plus parsed np_markers symbols.
+            # Per-candidate metadata-marker set: cross-checked against
+            # expression for `_marker_discrepancies`, never scored. Covers
+            # the JSON-array marker columns plus parsed np_markers symbols.
             cand_markers: set[str] = set()
             for col in _marker_cols:
                 raw = nd.get(col)
@@ -2614,6 +2896,14 @@ class TaxonomyDB:
             for g in queried_genes
         }
 
+        # Sibling groups (same parent, same rank) for the discrepancy bands.
+        # Unlike the cohort, siblings are taken from every node at the rank.
+        siblings_of: dict[str | None, list[str]] = defaultdict(list)
+        for row in rows:
+            rd = dict(row)
+            siblings_of[rd.get("parent_id")].append(rd["node_id"])
+        discrepancy_genes = list(dict.fromkeys([*(markers or []), *(negative_markers or [])]))
+
         # ──────────────────────────────────────────────────────────────────
         # Pass 2: score each survivor using the cohort distributions.
         # ──────────────────────────────────────────────────────────────────
@@ -2630,6 +2920,7 @@ class TaxonomyDB:
             )
 
             # Positive markers (defining + neuropeptide).
+            positive_present = False
             if markers:
                 for m in markers:
                     if m in node_expr:
@@ -2641,6 +2932,8 @@ class TaxonomyDB:
                         tier = _score_marker_tier(
                             val, cohort_pct, is_negative=False
                         )
+                        if tier > 0:
+                            positive_present = True
                         # Coverage dampening at rank ≥ 1: positive marker
                         # credit on a heterogeneous supertype is reduced by
                         # sqrt(coverage). Negative-tier (absence) propagates
@@ -2671,21 +2964,12 @@ class TaxonomyDB:
                             entry["coverage"] = round(coverage, 3)
                         expr_detail[m] = entry
                         score += delta
-                    elif m in cand_markers:
-                        # Metadata fallback — gene flagged on candidate but
-                        # not in precomputed_expression. Binary +1; no cohort
-                        # context available.
-                        score += 1
-                        expr_detail[m] = {
-                            "val": None,
-                            "reliable": None,
-                            "cohort_pct": None,
-                            "raw_tier": 1,
-                            "score": 1,
-                            "source": "metadata",
-                        }
+                    # No value → not measured on this node: scores 0. The
+                    # metadata lists never substitute (#189).
 
-            # Negative markers (option A: cohort-relative tier).
+            # Negative markers (option A: cohort-relative tier). The
+            # absence credit is gated on positive support (#219): raw_tier
+            # keeps the ungated call, score is what was applied.
             if negative_markers:
                 for m in negative_markers:
                     if m in node_expr:
@@ -2697,31 +2981,37 @@ class TaxonomyDB:
                         tier = _score_marker_tier(
                             val, cohort_pct, is_negative=True
                         )
+                        applied = _score_marker_tier(
+                            val, cohort_pct, is_negative=True,
+                            positive_support=positive_present,
+                        )
                         expr_detail[f"-{m}"] = {
                             "val": val,
                             "reliable": reliable,
                             "cohort_pct": round(cohort_pct, 3),
                             "raw_tier": tier,
-                            "score": tier,
+                            "score": applied,
                             "source": "expression",
                         }
-                        score += tier
-                    elif m in cand_markers:
-                        # Gap-4 metadata fallback: gene absent from
-                        # precomputed_expression but flagged on candidate
-                        # → contradicts the negative-marker expectation.
-                        expr_detail[f"-{m}"] = {
-                            "val": None,
-                            "reliable": None,
-                            "cohort_pct": None,
-                            "raw_tier": -1,
-                            "score": -1,
-                            "source": "metadata",
-                        }
-                        score += -1
+                        score += applied
 
             if expr_detail:
                 nd["_expression_detail"] = expr_detail
+
+            if discrepancy_genes:
+                sib_ids = siblings_of.get(nd.get("parent_id"), [node_acc])
+                sibling_vals = {
+                    g: [
+                        expression_data[sid][g]
+                        for sid in sib_ids
+                        if expression_data and g in expression_data.get(sid, {})
+                    ]
+                    for g in discrepancy_genes
+                }
+                nd["_marker_discrepancies"] = _marker_discrepancies(
+                    discrepancy_genes, cand_markers, node_expr, sibling_vals,
+                    gene_symbols,
+                )
 
             # ── Annotation transfer (Stage A signal) ──────────────────────
             # F1 buckets (rough first cut; review after live data):
@@ -2822,70 +3112,6 @@ def _detect_cas_format(source: Path) -> bool:
     return _is_cas_format(data)
 
 
-# ── AT artifact loader ────────────────────────────────────────────────────────
-
-# Canonical artifact path: research/{region}/at/{classical_id}_{taxonomy_id}_f1.json
-# The artifact is produced by `just at-extract-f1` (commit 5) from a MapMyCells
-# run directory. Phase 1 consumer logic only — find_candidates reads it as
-# a Stage A scoring signal when present.
-
-AT_ARTIFACT_GLOB = "research/*/at/{classical_id}_{taxonomy_id}_f1.json"
-
-
-def _load_at_artifact(
-    classical_node_id: str, taxonomy_id: str
-) -> dict | None:
-    """Locate and load an AT F1 artifact for this (classical, taxonomy) pair.
-
-    Searches under ``research/*/at/`` for a matching artifact. Returns the
-    parsed JSON dict, or None if no artifact exists or loading fails.
-    A warning is logged to stderr on malformed JSON; the find-candidates
-    pipeline proceeds without AT scoring.
-
-    The (classical_node_id, taxonomy_id) tuple is treated as unique within
-    the KB. If multiple matches exist (unexpected), the first is used.
-    """
-    from evidencell.paths import repo_root
-
-    pattern = AT_ARTIFACT_GLOB.format(
-        classical_id=classical_node_id, taxonomy_id=taxonomy_id
-    )
-    candidates = sorted(repo_root().glob(pattern))
-    if not candidates:
-        return None
-    if len(candidates) > 1:
-        print(
-            f"  WARNING: multiple AT artifacts for ({classical_node_id}, "
-            f"{taxonomy_id}); using first: {candidates[0]}",
-            file=sys.stderr,
-        )
-    artifact_path = candidates[0]
-    try:
-        with artifact_path.open(encoding="utf-8") as fh:
-            return json.load(fh)
-    except (OSError, json.JSONDecodeError) as exc:
-        print(
-            f"  WARNING: failed to load AT artifact {artifact_path}: {exc}. "
-            "Proceeding without AT scoring.",
-            file=sys.stderr,
-        )
-        return None
-
-
-def _at_hits_from_artifact(artifact: dict) -> dict[str, dict]:
-    """Convert a loaded artifact's hits list into the (accession → hit) map
-    that find_candidates expects. Drops malformed entries silently."""
-    hits: dict[str, dict] = {}
-    for entry in artifact.get("hits") or []:
-        if not isinstance(entry, dict):
-            continue
-        acc = entry.get("target_accession")
-        if not isinstance(acc, str):
-            continue
-        hits[acc] = entry
-    return hits
-
-
 def _classical_positive_markers(classical: dict) -> list[str]:
     """Extract symbols for the positive-marker channel from a classical node.
 
@@ -2896,11 +3122,11 @@ def _classical_positive_markers(classical: dict) -> list[str]:
     """
     out: list[str] = []
     for m in classical.get("defining_markers") or []:
-        sym = m.get("symbol") if isinstance(m, dict) else m
+        sym = marker_name(m)
         if sym:
             out.append(sym)
     for m in classical.get("neuropeptides") or []:
-        sym = m.get("symbol") if isinstance(m, dict) else m
+        sym = marker_name(m)
         if sym and sym not in out:
             out.append(sym)
     return out
@@ -2910,7 +3136,7 @@ def _classical_negative_markers(classical: dict) -> list[str]:
     """Extract symbols for the negative-marker channel from a classical node."""
     out: list[str] = []
     for m in classical.get("negative_markers") or []:
-        sym = m.get("symbol") if isinstance(m, dict) else m
+        sym = marker_name(m)
         if sym:
             out.append(sym)
     return out
@@ -3021,54 +3247,62 @@ def _cmd_query_gene_expression(
 
     Output: JSON with keys = cell_set_accession, values = {label: mean_expr}.
     Genes absent from the H5 col_names are reported as null.
+
+    Reads the stats file directly (only the requested columns), bypassing
+    the DB expression cache — a debugging probe, not a scoring path.
     """
     import h5py
+    import numpy as np
 
-    meta = read_taxonomy_meta(taxonomy_id)
-    stats_path = meta.mapmycells.local_stats_path
-    if not stats_path:
-        print(json.dumps({"error": f"No local_stats_path for {taxonomy_id}"}))
+    from evidencell.expression_cache import stats_h5_path
+
+    try:
+        h5_path = stats_h5_path(taxonomy_id)
+    except ExpressionUnavailable as exc:
+        print(json.dumps({"error": str(exc)}))
         sys.exit(1)
-
-    from evidencell.paths import repo_root
-    h5_path = repo_root() / stats_path
     if not h5_path.exists():
-        print(json.dumps({"error": f"Stats file not found: {h5_path}"}))
+        print(json.dumps({
+            "error": f"Stats file not found: {h5_path}. "
+                     f"Run: just fetch-mapmycells {taxonomy_id}"
+        }))
         sys.exit(1)
 
     with h5py.File(h5_path, "r") as f:
         # Datasets are JSON-encoded scalar strings in this format
         col_names: list[str] = json.loads(f["col_names"][()])
-        sum_matrix = f["sum"][:]  # shape: (n_clusters, n_genes)
         cluster_to_row: dict[str, int] = json.loads(f["cluster_to_row"][()])
+        col_idx_map = {c: i for i, c in enumerate(col_names)}
+        col_lower = {c.lower(): i for i, c in enumerate(col_names)}
 
-    col_idx_map = {c: i for i, c in enumerate(col_names)}
-    col_lower = {c.lower(): i for i, c in enumerate(col_names)}
+        # Parse gene entries and build label → column index mapping
+        gene_indices: dict[str, int | None] = {}
+        for g in genes:
+            if "=" in g:
+                label, ens_id = g.split("=", 1)
+                gene_indices[label] = col_idx_map.get(ens_id)
+            elif g.startswith("ENSMUSG") or g.startswith("ENSG"):
+                gene_indices[g] = col_idx_map.get(g)
+            else:
+                gene_indices[g] = col_lower.get(g.lower())
 
-    # Parse gene entries and build label → column index mapping
-    gene_indices: dict[str, int | None] = {}
-    for g in genes:
-        if "=" in g:
-            label, ens_id = g.split("=", 1)
-            gene_indices[label] = col_idx_map.get(ens_id)
-        elif g.startswith("ENSMUSG") or g.startswith("ENSG"):
-            gene_indices[g] = col_idx_map.get(g)
-        else:
-            gene_indices[g] = col_lower.get(g.lower())
+        cols = sorted({c for c in gene_indices.values() if c is not None})
+        col_pos = {c: i for i, c in enumerate(cols)}
+        sums = np.asarray(f["sum"][:, cols], dtype=float) if cols else None
+        n_cells = np.asarray(f["n_cells"][:], dtype=float)
 
     result: dict[str, dict[str, float | None]] = {}
     for acc in accessions:
         row_idx = cluster_to_row.get(acc)
-        if row_idx is None:
+        if row_idx is None or sums is None or n_cells[row_idx] <= 0:
             result[acc] = {g: None for g in gene_indices}
             continue
-        row = sum_matrix[row_idx]
         expr: dict[str, float | None] = {}
         for label, col_idx in gene_indices.items():
             if col_idx is None:
                 expr[label] = None
             else:
-                val = float(row[col_idx])
+                val = float(sums[row_idx, col_pos[col_idx]] / n_cells[row_idx])
                 expr[label] = round(val, 4) if val != 0.0 else 0.0
         result[acc] = expr
 
@@ -3108,11 +3342,11 @@ def _cmd_fetch_mba(dest: str) -> None:
 
 
 def _cmd_build_closure(taxonomy_id: str, mba_json: str) -> None:
-    from evidencell.paths import taxonomy_db_path
-    db_path = taxonomy_db_path(taxonomy_id)
     mba_path = Path(mba_json)
-    if not db_path.exists():
-        print(f"ERROR: DB not found at {db_path} — run build-db first")
+    try:
+        db_path = require_taxonomy_db(taxonomy_id)
+    except TaxonomyDBUnavailable as exc:
+        print(f"ERROR: {exc}")
         raise SystemExit(1)
     if not mba_path.exists():
         print(f"ERROR: MBA JSON not found at {mba_path} — run fetch-mba-ontology first")
@@ -3216,19 +3450,16 @@ def _cmd_find_candidates(
 
     Outputs a JSON candidate list to stdout.
     """
-    from evidencell.paths import taxonomy_db_path
 
     graph_path = Path(graph_file)
     if not graph_path.exists():
         print(f"ERROR: graph file not found: {graph_path}", file=sys.stderr)
         sys.exit(1)
 
-    db_path = taxonomy_db_path(taxonomy_id)
-    if not db_path.exists():
-        print(
-            f"ERROR: DB not found at {db_path} — run: just build-taxonomy-db {taxonomy_id}",
-            file=sys.stderr,
-        )
+    try:
+        db_path = require_taxonomy_db(taxonomy_id)
+    except TaxonomyDBUnavailable as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
         sys.exit(1)
 
     # Preflight: warn (and abort) if DB is stale relative to YAML source
@@ -3281,44 +3512,41 @@ def _cmd_find_candidates(
 
     db = TaxonomyDB(db_path)
 
-    # Load precomputed expression data from the taxonomy YAML at the target
-    # rank's level. When rank > 0, also load rank-0 expression so that the
-    # heterogeneity coverage calculation in find_candidates can see leaf
-    # values for descent-based dampening (Phase 1 follow-up C).
-    with db._connect() as _con:
-        _level_row = _con.execute(
-            "SELECT taxonomy_level FROM nodes WHERE taxonomy_rank = ? LIMIT 1", (rank,)
-        ).fetchone()
-    _expr_level = _level_row[0] if _level_row else "cluster"
-    expression_data = load_expression_data(taxonomy_id, _expr_level)
-    if rank > 0:
-        with db._connect() as _con:
-            _leaf_row = _con.execute(
-                "SELECT taxonomy_level FROM nodes WHERE taxonomy_rank = 0 LIMIT 1"
-            ).fetchone()
-        if _leaf_row:
-            leaf_level = _leaf_row[0]
-            leaf_expr = load_expression_data(taxonomy_id, leaf_level)
-            # Merge (queried rank takes precedence on key collisions, which
-            # shouldn't happen since accessions are unique across ranks).
-            for acc, gene_map in leaf_expr.items():
-                expression_data.setdefault(acc, gene_map)
-            if leaf_expr:
-                print(
-                    f"  Loaded leaf expression data: {len(leaf_expr)} nodes "
-                    f"at {leaf_level} level (for coverage computation)",
-                    file=sys.stderr,
-                )
-    if expression_data:
+    # Expression for every queried gene at the target rank, plus rank 0 so
+    # find_candidates can compute leaf coverage (Phase 1 follow-up C).
+    # Uncached genes load from the MapMyCells stats HDF5 on first use; if
+    # that file is missing, stop with the fix rather than score from
+    # metadata (#189).
+    # Names resolve to genes through the gene identity tables; a marker's
+    # curated ncbi_gene_id pins its gene (#216).
+    queried = list(dict.fromkeys([*markers, *neg_markers]))
+    try:
+        expr = db.expression(queried, ranks={rank, 0}, gene_ids=marker_gene_ids(classical))
+    except ExpressionUnavailable as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        sys.exit(1)
+    expression_data = expr.values
+    if queried:
         print(
-            f"  Loaded expression data: {len(expression_data)} nodes "
-            f"(merged across queried + leaf ranks where applicable)",
+            f"  Expression: {len(queried) - len(expr.not_measured)}/{len(queried)} "
+            f"queried gene(s) measured in {expr.source_file}",
             file=sys.stderr,
         )
-    else:
+    if expr.not_measured:
         print(
-            f"  No precomputed_expression found for {taxonomy_id}/{_expr_level} "
-            "— falling back to binary marker scoring",
+            "  NOT MEASURED (score 0): "
+            + ", ".join(
+                f"{g} ({r}"
+                + (
+                    ": " + " / ".join(c.stats_symbol for c in expr.genes[g].claimants)
+                    if g in expr.genes and expr.genes[g].claimants else ""
+                )
+                + ")"
+                for g, r in sorted(expr.not_measured.items())
+            )
+            + " — to give a marker its gene, see docs/marker_gene_ids.md;"
+            " NO_GENE_ID markers that"
+            " name no single gene (glycoform, PTM, gene family) stay unmeasured",
             file=sys.stderr,
         )
 
@@ -3399,24 +3627,38 @@ def _cmd_find_candidates(
     if optional_criteria:
         print(f"  Optional criteria: {optional_criteria}", file=sys.stderr)
 
-    # AT artifact (commit 4 / gap 9): when MapMyCells F1 hits exist for this
-    # (classical, taxonomy) pair, hits above the persistence floor act as a
-    # Stage A scoring signal AND exempt their target candidates from region/NT
-    # filters (direct cell-assignment evidence overrides priors).
-    at_artifact = _load_at_artifact(node_id, taxonomy_id)
+    # AT signal (issue #126 follow-up): the classical node's curated
+    # `at_source_sets` name which external cell sets correspond to this type;
+    # the resolved AT run's F1 rows map each source cluster to candidate atlas
+    # nodes. Hits above the persistence floor act as a Stage A scoring signal
+    # AND exempt their target candidates from region/NT filters (direct
+    # cell-assignment evidence overrides priors). Built directly from the
+    # curated correspondence — no on-disk _f1.json artifact.
+    from evidencell.at_metrics import at_hits_for_node
+
+    at_source_sets = classical.get("at_source_sets") or []
     at_hits: dict[str, dict] | None = None
     at_bypass: set[str] | None = None
-    if at_artifact:
-        at_hits = _at_hits_from_artifact(at_artifact)
+    if at_source_sets:
+        at_hits = at_hits_for_node(at_source_sets, taxonomy_id) or None
+    if at_hits:
         at_bypass = set(at_hits.keys())
         print(
-            f"  AT artifact: {len(at_hits)} hit(s) "
-            f"(run: {at_artifact.get('source_run_id', '?')}, "
-            f"floor: {at_artifact.get('f1_floor', '?')})",
+            f"  AT signal: {len(at_hits)} hit(s) from {len(at_source_sets)} "
+            f"declared at_source_sets",
+            file=sys.stderr,
+        )
+    elif at_source_sets:
+        print(
+            "  AT signal: at_source_sets declared but no runs resolved "
+            "(proceeding without AT scoring)",
             file=sys.stderr,
         )
     else:
-        print("  AT artifact: not found (proceeding without AT scoring)", file=sys.stderr)
+        print(
+            "  AT signal: no at_source_sets on node (proceeding without AT scoring)",
+            file=sys.stderr,
+        )
 
     # Try transitive anatomy matching (requires anat_closure table from MBA ontology).
     # Fall back to no anatomy matching if closure not built.
@@ -3430,6 +3672,9 @@ def _cmd_find_candidates(
         expression_data=expression_data or None,
         at_hits=at_hits,
         at_bypass=at_bypass,
+        gene_symbols={
+            name: sym for name in queried if (sym := expr.gene_symbol(name)) is not None
+        },
     )
     try:
         candidates = db.find_candidates(
@@ -3453,6 +3698,15 @@ def _cmd_find_candidates(
     # spawns a Stage B mapping subagent, so K bounds subagent count.
     # If qualifying pool < K, all are emitted.
     candidates = candidates[:top_k]
+
+    print("  Marker discrepancies (metadata lists vs expression; not scored):",
+          file=sys.stderr)
+    for c in candidates:
+        print(
+            f"    {c['node_id']} ({c.get('label', '')}): "
+            f"{format_discrepancy_summary(c.get('_marker_discrepancies') or [])}",
+            file=sys.stderr,
+        )
 
     # Build the SURVIVAL_COHORT filters list from active query parameters.
     # Format is free-text 'key=value' for agent consumption; not for
@@ -3555,6 +3809,16 @@ def _cmd_find_candidates(
         "taxonomy_id": taxonomy_id,
         "rank": rank,
         "n_candidates": cohort_size,
+        "expression_source": expr.source_file,
+        "not_measured_genes": dict(sorted(expr.not_measured.items())),
+        "gene_resolution": {
+            name: {
+                "method": m.method,
+                "symbol": m.gene.stats_symbol if m.gene else None,
+                "ncbi_gene_id": m.gene.ncbi_gene_id if m.gene else None,
+            }
+            for name, m in expr.genes.items()
+        },
         "candidates": [
             {
                 "node_id": c["node_id"],
@@ -3568,6 +3832,10 @@ def _cmd_find_candidates(
                 **({"criteria_applied": c["_criteria_applied"]}
                    if c.get("_criteria_applied") else {}),
                 "discovery_score": _build_discovery_score(c, i),
+                "marker_discrepancies": c.get("_marker_discrepancies") or [],
+                # Stats file behind this candidate's expression values;
+                # Stage B carries it onto the edge's marker comparisons.
+                "expression_source": expr.source_file,
             }
             for i, c in enumerate(candidates)
         ],

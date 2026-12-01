@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-from datetime import datetime, timezone
 from pathlib import Path
 
 
@@ -37,7 +36,7 @@ def compute_quote_key(corpus_id: str, text: str) -> str:
 
 
 def write_quote_to_refs(
-    refs_path: Path,
+    region_dir: Path,
     corpus_id: str,
     quote_text: str,
     section: str,
@@ -45,76 +44,52 @@ def write_quote_to_refs(
     added_by: str,
     paper_meta: dict | None = None,
 ) -> str:
-    """Add a quote to references.json if not already present. Returns quote_key.
+    """Add a quote to a region's store, creating the paper if it is new.
 
-    Idempotent: if the quote_key already exists (same normalised text), the
-    existing entry is left unchanged and the key is returned.
-
-    If the corpus_id entry does not exist in references.json, a new paper entry
-    is created using paper_meta. If paper_meta is None and the paper is not
-    already in references.json, a minimal stub entry is created.
+    The single supported write path. It derives the quote key from the text, so
+    the key always attests what it indexes, and it is idempotent: re-adding the
+    same passage returns the same key and changes nothing. Paper identity is
+    written once and never overwritten — `paper_meta` is ignored when the paper
+    already exists.
 
     Args:
-        refs_path: Path to the region's references.json file.
+        region_dir: The region's store directory, e.g. `references/hippocampus`.
+            Use `paths.refs_dir_for_region()` or `refs_dir_for_graph()`.
         corpus_id: Semantic Scholar numerical corpus ID (string).
-        quote_text: Verbatim quote text (exact substring from source).
-        section: Paper section where quote was found.
-        source_method: How the quote was retrieved (e.g. "asta_snippet",
-            "europepmc_fulltext"). Use SourceMethod enum values from workflow_schema.
-        added_by: Identifier for the workflow run adding this quote
-            (e.g. "evidence_extraction_olm_hippocampus_20260421").
-        paper_meta: Optional dict with paper metadata from paper_catalogue.json.
-            Used to populate the paper entry if it doesn't exist yet.
-            Expected keys (all optional): title, year, authors, pmid, doi,
-            author_keys, resolution_confidence.
+        quote_text: Verbatim quote text.
+        section: Section of the source document the passage came from.
+        source_method: How the text was obtained; see SourceMethod in
+            schema/references.yaml.
+        added_by: Identifier of the run adding this quote.
+        paper_meta: Metadata used only when creating a new paper record.
 
     Returns:
-        The quote_key (e.g. "201041756_a3f8c291").
+        The quote_key, e.g. "201041756_a3f8c291".
     """
+    # The store used to be a single references.json. Passing that old path now
+    # would create a *directory* of that name under the region, and every
+    # later read would raise ShadowedStoreError. Fail clearly instead.
+    if region_dir.name == "references.json":
+        raise ValueError(
+            f"{region_dir} is the retired monolith path. Pass the region "
+            f"directory instead ({region_dir.parent}); the store is papers/ + "
+            f"quotes/, not a single file."
+        )
+
     quote_key = compute_quote_key(corpus_id, quote_text)
+    quote_record = {
+        "text": quote_text,
+        "section": section,
+        "claims": [],
+        "source_method": source_method,
+        "status": "pending",
+        "added_by": added_by,
+    }
 
-    refs: dict = {}
-    if refs_path.exists():
-        with refs_path.open() as fh:
-            refs = json.load(fh)
-
-    # Ensure _meta exists
-    if "_meta" not in refs:
-        refs["_meta"] = {
-            "region": refs_path.parent.name,
-            "last_updated": "",
-            "last_updated_by": "",
-        }
-
-    # Ensure paper entry exists
-    if corpus_id not in refs:
-        meta = paper_meta or {}
-        refs[corpus_id] = _build_paper_entry(corpus_id, meta)
-
-    paper_entry = refs[corpus_id]
-    if "quotes" not in paper_entry:
-        paper_entry["quotes"] = {}
-
-    # Add quote if not already present (idempotent)
-    if quote_key not in paper_entry["quotes"]:
-        paper_entry["quotes"][quote_key] = {
-            "text": quote_text,
-            "section": section,
-            "claims": [],
-            "source_method": source_method,
-            "status": "pending",
-            "added_by": added_by,
-        }
-
-    # Update _meta timestamp
-    refs["_meta"]["last_updated"] = datetime.now(timezone.utc).isoformat()
-    refs["_meta"]["last_updated_by"] = added_by
-
-    refs_path.parent.mkdir(parents=True, exist_ok=True)
-    with refs_path.open("w") as fh:
-        json.dump(refs, fh, indent=2, ensure_ascii=False)
-        fh.write("\n")
-
+    paper_file = region_dir / _PAPERS_DIR / f"{corpus_id}.json"
+    if not paper_file.exists():
+        save_paper(region_dir, corpus_id, _build_paper_entry(corpus_id, paper_meta or {}))
+    append_quote(region_dir, corpus_id, quote_key, quote_record)
     return quote_key
 
 
@@ -187,3 +162,194 @@ def _normalise_authors(authors) -> list[str]:
             if name:
                 result.append(name)
     return result
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# Split layout: papers/ + quotes/
+# ══════════════════════════════════════════════════════════════════════════════
+#
+# The monolithic references.json conflated two things with different lifecycles:
+# paper identity, written once at ingest and immutable thereafter, and quotes,
+# which accumulate as successive deepsearches surface passages from the same
+# paper. Holding both in one file meant every quote-adding write had the whole
+# identity block in its blast radius.
+#
+#   references/{region}/
+#     papers/{corpus_id}.json    identity — write-once
+#     quotes/{corpus_id}.json    {quote_key: quote} — append-only
+#
+# quote_key is unchanged ({corpus_id}_{hash}); this moves where quotes live, not
+# what they are called, so no KB YAML or report needs touching.
+#
+# `load_store()` reads either layout and returns the legacy single-dict shape,
+# so existing readers work untouched during migration. See
+# planning/pub_store_split_followup.md for the plan to remove that shim.
+
+_PAPERS_DIR = "papers"
+_QUOTES_DIR = "quotes"
+
+
+def region_name(region_dir: Path) -> str:
+    """Region a store directory denotes. Message text should use this rather
+    than reaching for `.name` directly, so the spelling stays in one place."""
+    return region_dir.name
+
+
+def store_exists(region_dir: Path) -> bool:
+    """True when the region has a store.
+
+    Readers must use this rather than `Path.exists()`. Every provenance check
+    treats a missing store as "nothing to check" and returns [], so a bare
+    existence test against the wrong path silently disables the entire
+    anti-hallucination guard for the region.
+
+    Deliberately agrees with `load_store()`: a stray references.json with no
+    papers/ is *not* a store. Reporting one would let checks run against an
+    empty view and declare every citation unresolvable.
+    """
+    return (region_dir / _PAPERS_DIR).is_dir()
+
+
+class ShadowedStoreError(RuntimeError):
+    """A references.json exists alongside papers/ — two stores, one region."""
+
+
+def _reject_shadowed_store(d: Path) -> None:
+    """Refuse to read a region that has both layouts present.
+
+    Reading the split and ignoring the monolith would silently discard whatever
+    is in the monolith: a write lands, the file is visibly on disk, and the
+    content never appears. Workflow docs still mention references.json by name,
+    so this is reachable by an agent following current instructions. Fail loudly
+    instead of quietly preferring one copy.
+    """
+    legacy = d / "references.json"
+    if legacy.exists() and (d / _PAPERS_DIR).is_dir():
+        raise ShadowedStoreError(
+            f"{legacy} exists alongside {d / _PAPERS_DIR}. This region is split; "
+            f"references.json is no longer read and its contents would be "
+            f"silently ignored. Merge it in via references.write_quote_to_refs() "
+            f"(or delete it if redundant), then retry."
+        )
+
+
+def load_store(refs_path: Path) -> dict:
+    """Read a whole region: identity with each paper's quotes attached.
+
+    Returns `{corpus_id: {...paper..., "quotes": {...}}}`, or `{}` when the
+    region has no store. A stray `_meta.json` (retired region bookkeeping,
+    #192) is ignored.
+
+    This is the *whole-region* view, and it is the expensive one — it reads
+    every paper and every quote. Two callers legitimately want it:
+    `render`, which needs identity for citations and text for blockquotes, and
+    `qc_content`, which validates the store end to end. Anything asking a
+    narrower question should use `load_papers()` or `load_quotes()` instead.
+
+    Raises ShadowedStoreError if a stray references.json sits beside papers/.
+    """
+    d = refs_path
+    _reject_shadowed_store(d)
+    return _load_split(d)
+
+
+def load_papers(refs_path: Path) -> dict[str, dict]:
+    """Paper identity records for a region, keyed by corpus_id.
+
+    Reads only papers/. Callers answering questions about *which paper* — is
+    this PMID known, what does this corpus ID resolve to — have no business
+    parsing quote text to do it.
+    """
+    d = refs_path
+    _reject_shadowed_store(d)
+    papers_dir = d / _PAPERS_DIR
+    if not papers_dir.is_dir():
+        return {}
+    out: dict[str, dict] = {}
+    for f in sorted(papers_dir.glob("*.json")):
+        entry = json.loads(f.read_text(encoding="utf-8"))
+        out[str(entry.get("corpus_id") or f.stem)] = entry
+    return out
+
+
+def load_quotes(refs_path: Path) -> dict[str, dict]:
+    """Every quote in a region, keyed by quote_key.
+
+    Reads only quotes/. The key already carries the corpus_id, so callers
+    needing the owning paper can derive it without loading identity records.
+    """
+    d = refs_path
+    _reject_shadowed_store(d)
+    quotes_dir = d / _QUOTES_DIR
+    if not quotes_dir.is_dir():
+        return {}
+    out: dict[str, dict] = {}
+    for f in sorted(quotes_dir.glob("*.json")):
+        payload = json.loads(f.read_text(encoding="utf-8"))
+        if isinstance(payload, dict):
+            out.update(payload)
+    return out
+
+
+def _load_split(d: Path) -> dict:
+    """Read the split layout, without the shadowed-store check.
+
+    Migration legitimately produces a transient state where papers/ and
+    references.json coexist: it writes the split files, verifies them, and only
+    then removes the monolith. The public loader must reject that state; the
+    migration needs to read through it to confirm the split before deleting
+    the only other copy.
+    """
+    store: dict = {}
+    quotes_dir = d / _QUOTES_DIR
+    for paper_file in sorted((d / _PAPERS_DIR).glob("*.json")):
+        corpus_id = paper_file.stem
+        entry = json.loads(paper_file.read_text(encoding="utf-8"))
+        quote_file = quotes_dir / f"{corpus_id}.json"
+        entry["quotes"] = (
+            json.loads(quote_file.read_text(encoding="utf-8"))
+            if quote_file.exists() else {}
+        )
+        store[corpus_id] = entry
+    return store
+
+
+def _write_json(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+
+
+def save_paper(refs_path: Path, corpus_id: str, entry: dict) -> Path:
+    """Write a paper identity record. Refuses to overwrite an existing one.
+
+    Identity is set once at ingest. A genuine correction (as with the Hochgerner
+    corpus_id re-key) is a deliberate, reviewed act — it should not be reachable
+    by a function whose job is adding papers.
+    """
+    path = refs_path / _PAPERS_DIR / f"{corpus_id}.json"
+    if path.exists():
+        raise FileExistsError(
+            f"paper {corpus_id} already exists at {path}. Identity is write-once; "
+            f"edit the file deliberately if a correction is genuinely needed."
+        )
+    payload = {k: v for k, v in entry.items() if k != "quotes"}
+    payload.setdefault("corpus_id", corpus_id)
+    _write_json(path, payload)
+    return path
+
+
+def append_quote(refs_path: Path, corpus_id: str, quote_key: str, quote: dict) -> bool:
+    """Add one quote to a paper's quote file. Returns True if it was new.
+
+    Append-only and idempotent: an existing key is left exactly as it is, so a
+    later deepsearch surfacing the same passage cannot alter what is recorded.
+    """
+    path = refs_path / _QUOTES_DIR / f"{corpus_id}.json"
+    quotes = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    if quote_key in quotes:
+        return False
+    quotes[quote_key] = quote
+    _write_json(path, quotes)
+    return True

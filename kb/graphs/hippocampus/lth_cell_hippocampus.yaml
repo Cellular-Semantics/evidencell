@@ -1,0 +1,797 @@
+name: Hippocampal GABAergic interneurons — draft classical types
+description: 'Draft evidence graph for classical hippocampal GABAergic interneuron types extracted from ASTA deep research report. Node properties are synthesis-derived and require primary literature verification. Edges empty pending mapping evidence.
+
+  '
+brain_region:
+  id: UBERON:0002421
+  label: hippocampal formation
+  name_in_source: hippocampus
+target_atlas: WMBv1 (CCN20230722)
+species:
+creation_date: '2026-04-09'
+nodes:
+  - id: lth_cell_hippocampus
+    name: Low-threshold high-Ih (LTH) cell
+    definition_basis: CLASSICAL_MULTIMODAL
+    species:
+      id: NCBITaxon:10090
+      label: Mus musculus
+      name_in_source: "Mice (MeSH organisms of cited primary papers; inferred, #216)"
+    anatomical_location:
+      - id: UBERON:0014552
+        label: CA1 stratum oriens
+        name_in_source: CA1 stratum oriens
+        compartment: SOMA
+        sources:
+          - ref: PMID:33991454
+            snippet: While the cell body and dendrites of LTH neurons reside within stratum oriens, their role in the hippocampal circuit remains unknown
+            support: SUPPORT
+            source: cite_traverse_2026_04_10
+    nt_type:
+      name_in_source: GABAergic
+      cl_terms:
+        - id: CL:0000617
+          label: GABAergic neuron
+          name_in_source: GABAergic
+      sources: []
+    defining_markers:
+      - name_in_source: Sst
+        symbol: Sst
+        ncbi_gene_id: "NCBIGene:20604"
+        sources:
+          - ref: PMID:33991454
+            snippet: Strong and weak SFA cells were labeled in hippocampal slices from SST:cre Ai14 mice suggesting both cells express somatostatin
+            support: SUPPORT
+            source: cite_traverse_2026_04_10
+            marker_type: TRANSGENE_REPORTER
+    negative_markers: []
+    neuropeptides: []
+    cl_mapping:
+    definition_references:
+      - PMID:34250732
+    is_terminal: false
+    notes: 'Stub from cite-traverse (2026-04-10). THIN EVIDENCE — single study (Hewitt et al. 2021) using physiological clustering of SST-Cre Ai14 cells. May overlap with oriens-oriens or other SST+ subtypes. Needs targeted lit search.
+
+      '
+    morphology:
+      description: Not characterized in available reference set
+    electrophysiology:
+      description: 'Strong spike frequency adaptation, high Ih. Distinguished from OLM cells by physiological clustering.
+
+        '
+  - id: CS20230722_SUPT_0219
+    name: 0219 Sst Gaba_6
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0219
+  - id: CS20230722_CLUS_0768
+    name: 0768 Sst Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0768
+  - id: CS20230722_CLUS_0772
+    name: 0772 Sst Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0772
+  - id: CS20230722_CLUS_0767
+    name: 0767 Sst Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0767
+  - id: CS20230722_CLUS_0770
+    name: 0770 Sst Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0770
+  - id: CS20230722_CLUS_0773
+    name: 0773 Sst Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0773
+  - id: CS20230722_SUPT_0216
+    name: 0216 Sst Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0216
+  - id: CS20230722_SUPT_0241
+    name: 0241 Sst Chodl Gaba_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0241
+  - id: CS20230722_SUPT_0226
+    name: 0226 Sst Gaba_13
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0226
+  - id: CS20230722_SUPT_1164
+    name: 1164 Astro-TE NN_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_1164
+edges:
+  - id: edge_lth_cell_hippocampus_to_CS20230722_SUPT_0219
+    lit_type: lth_cell_hippocampus
+    taxonomy_type: CS20230722_SUPT_0219
+    relationship: evidencell:UncertainRelationship
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: WEAK
+        explanation: 'The LTH (Low-Threshold High-Ih) cell is SST+ with soma in CA1 stratum oriens, defined by physiological clustering (strong spike frequency adaptation, high Ih) in SST-Cre Ai14 mice (Hewitt et al. 2021). SUPT_0219 (Sst Gaba_6) is SST-subclass consistent with SST-Cre labelling. Assignment to SUPT_0219 rather than SUPT_0216 is speculative — it is based on the expectation that LTH may be a distinct SST+ type from OLM (which maps to SUPT_0216). The CA3-enriched anatomy of SUPT_0219 is discordant with the CA1 stratum oriens description of LTH cells. Overall support is weak.
+
+          '
+      - evidence_type: ANNOTATION_TRANSFER
+        run_ref: at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1
+        supports: PARTIAL
+        target_atlas: WMBv1
+        method: MapMyCells (default parameters)
+        source_dataset_accession: GEO:GSE185862
+        source_cluster_label: Sst
+        n_cells_total: 273
+        best_mapping_rank: 2
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 07 CTX-MGE GABA
+            best_target_accession: CS20230722_CLAS_07
+            f1_score: 0.4133738601823709
+            n_cells_mapped: 272
+            median_bootstrap: 1.0
+            coverage: 0.9963369963369964
+            purity: 0.2607861936720997
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 053 Sst Gaba
+            best_target_accession: CS20230722_SUBC_053
+            f1_score: 0.9833024118738404
+            n_cells_mapped: 265
+            median_bootstrap: 1.0
+            coverage: 0.9888059701492538
+            purity: 0.977859778597786
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0219 Sst Gaba_6
+            best_target_accession: CS20230722_SUPT_0219
+            f1_score: 0.759433962264151
+            n_cells_mapped: 161
+            median_bootstrap: 1.0
+            coverage: 0.6264591439688716
+            purity: 0.9640718562874252
+        explanation: MapMyCells local annotation transfer of Yao 2021 (GSE185862) SSv4 Sst subclass (n=273 HIP cells) onto WMBv1. SUPT_0219 (Sst Gaba_6) is the dominant supertype target for Sst HIP cells (F1=0.759, 161/273 cells). LTH (long-tailed horizontal) cells are CA1 interneurons; if Sst+, SUPT_0219 is the most likely atlas correspondent based on this AT. PARTIAL due to mixed Sst population in source. Yao 2021 SSv4 'Sst' subclass (n=273 HIP cells) encompasses multiple Sst interneuron types (OLM, bistratified, hippocampo-septal, oriens-oriens, and others); subtype resolution requires a dataset with morphologically identified Sst-IN labels.
+        f1_source_relpath: at_results.yaml
+    property_comparisons:
+      - property: nt_type
+        node_a_value: GABAergic
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: CA1 stratum oriens [UBERON:0014552]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=1350 [painted]; Field CA3 [MBA:463] count_100um=1068 [painted]; Field CA3, pyramidal layer [MBA:495] count_100um=799 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.132; strict region_fraction: 0.061; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 10.17; cohort_pct 0.778; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=10.17; cohort percentile 0.778; child-cluster coverage 1.000
+    caveats:
+      - caveat_type: DISCORDANT_ANATOMY
+        description: "CS20230722_SUPT_0219 is CA3-enriched (region_fraction_100um: 0.13; CA3 count_100um=1068; CA3 pyramidal layer count_100um=799) with no CA1 stratum oriens cells; LTH was characterised exclusively in CA1 stratum oriens (PMID:33991454).\n"
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "AT source label (Yao 2021 SSv4 \"Sst\" subclass; n=273 hippocampal cells) is heterogeneous and aggregates multiple Sst+ interneuron subtypes; the supertype-level convergence on CS20230722_SUPT_0219 reflects the dominant Sst population in that cohort, not an LTH-specific signal.\n"
+      - caveat_type: ELECTROPHYSIOLOGY_ONLY_DEFINITION
+        description: "LTH cell is defined exclusively by physiological clustering (PMID:33991454) in a single study. No transcriptomic anchor or molecular markers beyond SST-Cre labelling exist; transcriptomic identity is unknown.\n"
+      - caveat_type: SINGLE_STUDY
+        description: "Single-lab evidence for LTH as a distinct cell type (PMID:33991454); classification stability across datasets has not been established.\n"
+    mapping_justification: semapv:UnspecifiedMatching
+    discovery_score:
+      score: 3
+      rank_in_cohort: 5
+      cohort_size: 50
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 10.17
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.778
+          coverage: 1.0
+      region_fraction: 0.061
+      region_fraction_100um: 0.132
+      region_evidence: SELF
+    confidence: UNCERTAIN
+    confidence_score: 0.25
+    rationale: "[tier:WEAKEST] Annotation transfer of the Yao 2021 SSv4 hippocampal Sst subclass (n=273 cells; at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1) lands at supertype level on CS20230722_SUPT_0219 with F1=0.76 (purity 0.96, coverage 0.63; 161 of 273 cells assigned). 1 of 1 markers CONSISTENT (Sst 10.17, cohort pct 0.778). However, the AT source label aggregates multiple Sst+ subtypes (OLM, bistratified, hippocampo-septal, oriens-oriens, others) and CS20230722_SUPT_0219 is CA3-enriched (region_fraction_100um: 0.13; region_evidence: SELF), inconsistent with the CA1 stratum oriens definition of LTH (PMID:33991454).\n"
+    reconciliation_note: "Anatomy-anchored alternative is CS20230722_SUPT_0216 (region_fraction_100um: 0.54 in CA1 stratum oriens); the relationship is left as UncertainRelationship because the AT F1=0.76 cannot be attributed to LTH specifically given the heterogeneous Yao 2021 \"Sst\" source label, and the anatomy contradicts the CA1-SO definition.\n"
+    proposed_experiments:
+      - "Targeted transcriptomic profiling of Ih-sag-positive CA1-SO Sst+ interneurons; target F1 ≥ 0.75 at SUPERTYPE level against CCN20230722. Resolves whether LTH maps to CS20230722_SUPT_0219 (current AT-anchored alternative) or CS20230722_SUPT_0216 (anatomy-anchored primary) by providing an LTH-specific source label.\n"
+    rationale_generated_at: '2026-06-08T21:04:09+00:00'
+    report_path: reports/hippocampus/lth_cell_hippocampus_summary.md
+    unresolved_questions:
+      - "Does the AT signal on CS20230722_SUPT_0219 reflect a genuine LTH-like population in CA3, or is it an artefact of the heterogeneous Yao 2021 SSv4 \"Sst\" source label?\n"
+    rationale_source_hash: 204130ff
+  - id: edge_lth_cell_hippocampus_to_CS20230722_CLUS_0768
+    lit_type: lth_cell_hippocampus
+    taxonomy_type: CS20230722_CLUS_0768
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0768 Sst Gaba_3; region_fraction_100um=0.818; strict region_fraction=0.458.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: GABAergic
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: CA1 stratum oriens [UBERON:0014552]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=296 [painted]; Field CA1 [MBA:382] count_100um=273 [painted]; Field CA1, stratum oriens [MBA:399] count_100um=261 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.818; strict region_fraction: 0.458; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 12.70; cohort_pct 0.992; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=12.70; cohort percentile 0.992
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "CS20230722_CLUS_0768 is also the AT-best child for the OLM mapping in this graph; without an LTH-specific transgenic source there is no transcriptomic feature separating LTH from OLM at this cluster.\n"
+      - caveat_type: ELECTROPHYSIOLOGY_ONLY_DEFINITION
+        description: "LTH is defined solely by physiological clustering (PMID:33991454); cluster-level assignment to CS20230722_CLUS_0768 rests on cohort-relative anatomy and Sst marker convergence rather than on any transcriptomic anchor specific to LTH.\n"
+    discovery_score:
+      score: 5
+      rank_in_cohort: 1
+      cohort_size: 50
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 12.7
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.992
+      region_fraction: 0.458
+      region_fraction_100um: 0.818
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.35
+    rationale: "[tier:NEXT] CS20230722_CLUS_0768 is the highest-anchored single cluster in the 50-member CA1 stratum oriens / GABAergic cohort (Stage A rank 1, score 5): 261 of 296 hippocampal-formation cells fall within 100µm of CA1 stratum oriens (region_fraction_100um: 0.818; region_evidence: SELF) and Sst is at 12.70 (cohort percentile 0.992). 1 of 1 markers CONSISTENT. The cluster is also the canonical AT-best child for the OLM mapping in this graph; no current evidence distinguishes LTH from OLM at the cluster level.\n"
+    reconciliation_note: "Best child within CS20230722_SUPT_0216 (parent supertype edge in same node); the parent supertype carries the same anatomy and marker evidence at lower per-cluster resolution. No LTH- specific annotation transfer source exists, so cluster-level assignment is supported only by cohort-relative anatomy and marker convergence.\n"
+    proposed_experiments:
+      - "Targeted transcriptomic profiling of Ih-sag-positive low-rheobase CA1-SO Sst+ cells; target F1 ≥ 0.80 at CLUSTER level against CCN20230722. Adds AnnotationTransferEvidence with physiology-confirmed source cells and tests 1:1 vs n:1 mapping to CS20230722_CLUS_0768.\n"
+    rationale_generated_at: '2026-06-08T21:04:09+00:00'
+    report_path: reports/hippocampus/lth_cell_hippocampus_summary.md
+    unresolved_questions:
+      - "Does LTH share CS20230722_CLUS_0768 with OLM (n:1 classical → atlas), or do the two populations separate at a finer transcriptomic resolution not represented in CCN20230722?\n"
+    rationale_source_hash: 1b672e87
+  - id: edge_lth_cell_hippocampus_to_CS20230722_CLUS_0772
+    lit_type: lth_cell_hippocampus
+    taxonomy_type: CS20230722_CLUS_0772
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0772 Sst Gaba_3; region_fraction_100um=0.706; strict region_fraction=0.527.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: GABAergic
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: CA1 stratum oriens [UBERON:0014552]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=315 [painted]; Field CA1 [MBA:382] count_100um=255 [painted]; Field CA1, stratum oriens [MBA:399] count_100um=247 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.706; strict region_fraction: 0.527; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 11.92; cohort_pct 0.958; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=11.92; cohort percentile 0.958
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "Multiple Sst Gaba_3 child clusters (CS20230722_CLUS_0768, CS20230722_CLUS_0770, CS20230722_CLUS_0772, CS20230722_CLUS_0773) all sit in CA1 stratum oriens with high Sst; no LTH-specific evidence distinguishes CS20230722_CLUS_0772 from the cohort.\n"
+    discovery_score:
+      score: 5
+      rank_in_cohort: 2
+      cohort_size: 50
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 11.92
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.958
+      region_fraction: 0.527
+      region_fraction_100um: 0.706
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] CS20230722_CLUS_0772 sits in CA1 stratum oriens (region_fraction_100um: 0.706; region_evidence: SELF) with Sst at 11.92 (cohort percentile 0.958), so it is anatomically and marker-wise consistent with the LTH definition (PMID:33991454) but carries no LTH-specific evidence beyond cohort-relative convergence; the parent supertype CS20230722_SUPT_0216 captures the same anatomy/marker story at lower-resolution without forcing a 1:1 cluster assignment.\n"
+    rationale_generated_at: '2026-06-08T21:04:09+00:00'
+    report_path: reports/hippocampus/lth_cell_hippocampus_summary.md
+    rationale_source_hash: c9d454d2
+  - id: edge_lth_cell_hippocampus_to_CS20230722_CLUS_0767
+    lit_type: lth_cell_hippocampus
+    taxonomy_type: CS20230722_CLUS_0767
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0767 Sst Gaba_3; region_fraction_100um=0.578; strict region_fraction=0.422.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: GABAergic
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: CA1 stratum oriens [UBERON:0014552]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=164 [painted]; cerebrum related [MBA:768] count_100um=141 [painted]; medial forebrain bundle system [MBA:991] count_100um=141 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.578; strict region_fraction: 0.422; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 10.78; cohort_pct 0.832; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=10.78; cohort percentile 0.832
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "Mixed anatomy and lower cohort-relative Sst expression make CS20230722_CLUS_0767 a weaker LTH candidate than its Sst Gaba_3 siblings; no LTH-specific evidence exists.\n"
+    discovery_score:
+      score: 4
+      rank_in_cohort: 3
+      cohort_size: 50
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 10.78
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.832
+      region_fraction: 0.422
+      region_fraction_100um: 0.578
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.15
+    rationale: "[tier:CUT] CS20230722_CLUS_0767 shows mixed anatomy (region_fraction_100um: 0.578; region_evidence: SELF), with its second- and third-most-populated atlas regions outside the hippocampal formation (lateral and medial forebrain bundle systems), unlike the cleanly CA1-SO-resident CS20230722_CLUS_0768; Sst at 10.78 (cohort percentile 0.832) is lower than the other Sst Gaba_3 children. Less plausible LTH target than its sibling clusters within CS20230722_SUPT_0216.\n"
+    rationale_generated_at: '2026-06-08T21:04:09+00:00'
+    report_path: reports/hippocampus/lth_cell_hippocampus_summary.md
+    rationale_source_hash: 7f616277
+  - id: edge_lth_cell_hippocampus_to_CS20230722_CLUS_0770
+    lit_type: lth_cell_hippocampus
+    taxonomy_type: CS20230722_CLUS_0770
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0770 Sst Gaba_3; region_fraction_100um=0.506; strict region_fraction=0.302.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: GABAergic
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: CA1 stratum oriens [UBERON:0014552]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=281 [painted]; Field CA1 [MBA:382] count_100um=174 [painted]; Field CA1, stratum oriens [MBA:399] count_100um=173 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.506; strict region_fraction: 0.302; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 10.54; cohort_pct 0.807; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=10.54; cohort percentile 0.807
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "Multiple Sst Gaba_3 child clusters in CA1 stratum oriens are indistinguishable in current evidence; no LTH-specific signal singles out CS20230722_CLUS_0770.\n"
+    discovery_score:
+      score: 4
+      rank_in_cohort: 4
+      cohort_size: 50
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 10.54
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.807
+      region_fraction: 0.302
+      region_fraction_100um: 0.506
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] CS20230722_CLUS_0770 sits in CA1 stratum oriens (region_fraction_100um: 0.506; region_evidence: SELF) with Sst at 10.54 (cohort percentile 0.807); anatomically and marker-wise concordant with LTH (PMID:33991454) but carries no LTH-specific evidence beyond cohort-relative convergence, same status as siblings CS20230722_CLUS_0772 and CS20230722_CLUS_0773 within CS20230722_SUPT_0216.\n"
+    rationale_generated_at: '2026-06-08T21:04:09+00:00'
+    report_path: reports/hippocampus/lth_cell_hippocampus_summary.md
+    rationale_source_hash: 9b9e6432
+  - id: edge_lth_cell_hippocampus_to_CS20230722_CLUS_0773
+    lit_type: lth_cell_hippocampus
+    taxonomy_type: CS20230722_CLUS_0773
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0773 Sst Gaba_3; region_fraction_100um=0.648; strict region_fraction=0.355.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: GABAergic
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: CA1 stratum oriens [UBERON:0014552]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=182 [painted]; Field CA1 [MBA:382] count_100um=158 [painted]; Field CA1, stratum oriens [MBA:399] count_100um=153 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.648; strict region_fraction: 0.355; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 11.43; cohort_pct 0.908; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=11.43; cohort percentile 0.908
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "Sibling Sst Gaba_3 child clusters (CS20230722_CLUS_0768, CS20230722_CLUS_0770, CS20230722_CLUS_0772) are also anatomically and marker-wise concordant with LTH; no LTH-specific signal singles out CS20230722_CLUS_0773.\n"
+    discovery_score:
+      score: 4
+      rank_in_cohort: 5
+      cohort_size: 50
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 11.43
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.908
+      region_fraction: 0.355
+      region_fraction_100um: 0.648
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] CS20230722_CLUS_0773 sits in CA1 stratum oriens (region_fraction_100um: 0.648; region_evidence: SELF) with Sst at 11.43 (cohort percentile 0.908); concordant with the LTH definition (PMID:33991454) but carries no LTH-specific evidence beyond cohort-relative convergence, parallel to its siblings within CS20230722_SUPT_0216.\n"
+    rationale_generated_at: '2026-06-08T21:04:09+00:00'
+    report_path: reports/hippocampus/lth_cell_hippocampus_summary.md
+    rationale_source_hash: f261743a
+  - id: edge_lth_cell_hippocampus_to_CS20230722_SUPT_0216
+    lit_type: lth_cell_hippocampus
+    taxonomy_type: CS20230722_SUPT_0216
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0216 Sst Gaba_3; region_fraction_100um=0.539; strict region_fraction=0.305.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: GABAergic
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: CA1 stratum oriens [UBERON:0014552]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=2145 [painted]; Field CA1 [MBA:382] count_100um=1559 [painted]; Field CA1, stratum oriens [MBA:399] count_100um=1463 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.539; strict region_fraction: 0.305; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 11.44; cohort_pct 0.905; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=11.44; cohort percentile 0.905; child-cluster coverage 1.000
+    caveats:
+      - caveat_type: ELECTROPHYSIOLOGY_ONLY_DEFINITION
+        description: "LTH is defined solely by physiological clustering (high Ih sag, low rheobase) in SST-Cre Ai14 cells from a single study (PMID:33991454); no transcriptomic anchor ties the cell type to CS20230722_SUPT_0216 specifically rather than to any other CA1-SO Sst+ supertype.\n"
+      - caveat_type: SINGLE_STUDY
+        description: "Single-lab evidence (PMID:33991454); classification stability across datasets and labs has not been established.\n"
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "OLM cells map to the same supertype CS20230722_SUPT_0216 in this graph; if LTH and OLM share a T-type the mapping is n:1 (multiple classical types → one supertype) rather than 1:1. No current evidence distinguishes LTH from OLM at the supertype level.\n"
+    discovery_score:
+      score: 4
+      rank_in_cohort: 1
+      cohort_size: 50
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 11.44
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.905
+          coverage: 1.0
+      region_fraction: 0.305
+      region_fraction_100um: 0.539
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.35
+    rationale: "[tier:STRONGEST] 0216 Sst Gaba_3 is the rank-1 supertype in the CA1 stratum oriens / GABAergic cohort (Stage A score 4 vs next-best 3) on anatomy and Sst marker concordance: 1463 of 2145 hippocampal-formation cells fall within 100µm of CA1 stratum oriens (region_fraction_100um: 0.539; region_evidence: SELF) and Sst supertype-mean expression is 11.44 (cohort pct 0.905, child-coverage 1.000). 1 of 1 markers CONSISTENT. No annotation transfer evidence anchors LTH to CS20230722_SUPT_0216 specifically; the only AT cohort available (a heterogeneous Yao 2021 SSv4 Sst pool) lands at supertype level on a different supertype, not on this one.\n"
+    reconciliation_note: "The anatomy-discordant alternative anchored on annotation transfer is CS20230722_SUPT_0219 (heterogeneous Yao 2021 Sst cohort), but that supertype is CA3-enriched (region_fraction_100um: 0.13 at CS20230722_SUPT_0219) and so contradicts the CA1 stratum oriens definition; CS20230722_SUPT_0216 is preferred on anatomy. Best child within this supertype: CS20230722_CLUS_0768 (region_fraction_100um: 0.818; Sst 12.70).\n"
+    proposed_experiments:
+      - "Targeted transcriptomic profiling of Ih-sag-positive low-rheobase CA1 stratum oriens Sst+ interneurons; target F1 ≥ 0.75 at SUPERTYPE level against CCN20230722. Adds an LTH-specific source label to a future AT run and resolves whether LTH is anchored to CS20230722_SUPT_0216 (anatomy-preferred) or CS20230722_SUPT_0219 (current AT-anchored alternative).\n"
+      - "Targeted literature trawl for transcriptomic correlates of high-Ih CA1-SO interneurons (Hcn1/Hcn2 profiles) to test whether LTH and OLM separate at gene-expression level within CS20230722_SUPT_0216.\n"
+    rationale_generated_at: '2026-06-08T21:04:09+00:00'
+    report_path: reports/hippocampus/lth_cell_hippocampus_summary.md
+    unresolved_questions:
+      - "Is LTH a distinct transcriptomic type or a physiological state within an existing Sst+ T-type (CS20230722_SUPT_0216 or CS20230722_SUPT_0219)?\n"
+      - "If LTH is distinct, does it map to the same supertype as OLM (n:1 classical → atlas), or to a separate supertype?\n"
+    rationale_source_hash: 83faf122
+  - id: edge_lth_cell_hippocampus_to_CS20230722_SUPT_0241
+    lit_type: lth_cell_hippocampus
+    taxonomy_type: CS20230722_SUPT_0241
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0241 Sst Chodl Gaba_4; region_fraction_100um=0.021; strict region_fraction=0.008.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: GABAergic
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: CA1 stratum oriens [UBERON:0014552]
+        node_b_value: Isocortex [MBA:315] count_100um=1377 [painted]; lateral forebrain bundle system [MBA:983] count_100um=467 [painted]; corpus callosum [MBA:776] count_100um=460 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.021; strict region_fraction: 0.008; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 12.33; cohort_pct 0.984; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=12.33; cohort percentile 0.984; child-cluster coverage 1.000
+    caveats:
+      - caveat_type: DISCORDANT_ANATOMY
+        description: "CS20230722_SUPT_0241 sits in Isocortex (region_fraction_100um: 0.02 at CA1 stratum oriens); anatomy refutes the LTH mapping.\n"
+    discovery_score:
+      score: 3
+      rank_in_cohort: 2
+      cohort_size: 50
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 12.33
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.984
+          coverage: 1.0
+      region_fraction: 0.008
+      region_fraction_100um: 0.021
+      region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] CS20230722_SUPT_0241 is isocortex-enriched (region_fraction_100um: 0.02; region_evidence: SELF) with no CA1 stratum oriens cells; LTH was characterised exclusively in CA1 stratum oriens (PMID:33991454). Sst at 12.33 is high but anatomy refutes the mapping.\n"
+    rationale_generated_at: '2026-06-08T21:04:09+00:00'
+    report_path: reports/hippocampus/lth_cell_hippocampus_summary.md
+    rationale_source_hash: ebfb0a7d
+  - id: edge_lth_cell_hippocampus_to_CS20230722_SUPT_0226
+    lit_type: lth_cell_hippocampus
+    taxonomy_type: CS20230722_SUPT_0226
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0226 Sst Gaba_13; region_fraction_100um=0.016; strict region_fraction=0.008.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: GABAergic
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: CA1 stratum oriens [UBERON:0014552]
+        node_b_value: Isocortex [MBA:315] count_100um=1021 [painted]; Cortical subplate [MBA:703] count_100um=312 [painted]; Endopiriform nucleus, dorsal part [MBA:952] count_100um=224 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.016; strict region_fraction: 0.008; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 12.08; cohort_pct 0.968; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=12.08; cohort percentile 0.968; child-cluster coverage 1.000
+    caveats:
+      - caveat_type: DISCORDANT_ANATOMY
+        description: "CS20230722_SUPT_0226 sits in Isocortex (region_fraction_100um: 0.02 at CA1 stratum oriens); anatomy refutes the LTH mapping.\n"
+    discovery_score:
+      score: 3
+      rank_in_cohort: 3
+      cohort_size: 50
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 12.08
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.968
+          coverage: 1.0
+      region_fraction: 0.008
+      region_fraction_100um: 0.016
+      region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] CS20230722_SUPT_0226 is isocortex-enriched (region_fraction_100um: 0.02; region_evidence: SELF) with no CA1 stratum oriens cells; LTH was characterised exclusively in CA1 stratum oriens (PMID:33991454). Sst at 12.08 is high but anatomy refutes the mapping.\n"
+    rationale_generated_at: '2026-06-08T21:04:09+00:00'
+    report_path: reports/hippocampus/lth_cell_hippocampus_summary.md
+    rationale_source_hash: 41ddc423
+  - id: edge_lth_cell_hippocampus_to_CS20230722_SUPT_1164
+    lit_type: lth_cell_hippocampus
+    taxonomy_type: CS20230722_SUPT_1164
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1164 Astro-TE NN_4; region_fraction_100um=0.244; strict region_fraction=0.065.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: GABAergic
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: CA1 stratum oriens [UBERON:0014552]
+        node_b_value: lateral forebrain bundle system [MBA:983] count_100um=1406 [painted]; cerebrum related [MBA:768] count_100um=1367 [painted]; medial forebrain bundle system [MBA:991] count_100um=1367 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.244; strict region_fraction: 0.065; region_evidence: SELF'
+      - property: marker_Sst
+        node_a_value: Sst — defining marker
+        node_b_value: 'Sst: 0.80; cohort_pct 0.333; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=0.80; cohort percentile 0.333; child-cluster coverage 1.000
+    caveats:
+      - caveat_type: OTHER
+        description: "CS20230722_SUPT_1164 is an astrocyte supertype (Astro-TE NN_4), not a GABAergic neuron; refutes the LTH mapping on cell-class grounds alone.\n"
+    discovery_score:
+      score: 3
+      rank_in_cohort: 4
+      cohort_size: 50
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 50
+          filters:
+            - region=MBA:399
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sst
+          val: 0.8
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.333
+          coverage: 1.0
+      region_fraction: 0.065
+      region_fraction_100um: 0.244
+      region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] CS20230722_SUPT_1164 is an astrocyte supertype (Astro-TE NN_4), not a GABAergic neuron; Sst at 0.80 (cohort percentile 0.333) is below detection-relevant levels for a defining-marker call, and anatomy is dominated by white-matter tracts (region_fraction_100um: 0.24 at CA1 stratum oriens). Wrong cell class for LTH (PMID:33991454).\n"
+    rationale_generated_at: '2026-06-08T21:04:09+00:00'
+    report_path: reports/hippocampus/lth_cell_hippocampus_summary.md
+    rationale_source_hash: '349487e8'

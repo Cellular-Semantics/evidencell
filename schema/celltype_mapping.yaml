@@ -8,6 +8,26 @@
 # Non-terminal nodes = classical types, prior transcriptomic types, or intermediate types.
 # Edges = evidenced mapping assertions between nodes; can be chained transitively.
 #
+# Version: 0.9.1 (2026-12-01) — ADDITIVE: differential expression as marker evidence.
+#                               EvidenceType gains DIFFERENTIAL_EXPRESSION; MarkerSource gains
+#                               evidence_type, dataset_accession, labelset, source_label and
+#                               comparator. New run store kb/de_runs/{run_id}/:
+#                               DifferentialExpressionRun (manifest) and
+#                               DifferentialExpressionResultSet (de_results.yaml). Source-neutral:
+#                               any single-cell dataset; reference-taxonomy fields optional.
+# Version: 0.9.0 (2026-11-24) — BREAKING: GeneDescriptor splits wording from identity (#244).
+#                               name_in_source (required) = the marker as the source writes it;
+#                               symbol (now optional) = official symbol of the ncbi_gene_id gene,
+#                               set together with ncbi_gene_id or not at all. Atlas metadata
+#                               markers carry name_in_source only (identity resolved in the
+#                               taxonomy DB). ADDITIVE: MarkerSource.antibody (Antibody class).
+# Version: 0.8.1 (2026-11-15) — ADDITIVE: MarkerType gains TRANSGENE_REPORTER and NOT_STATED (#196);
+#                               marker_type stays required, but a source that names no assay is
+#                               recorded as NOT_STATED rather than a guessed PROTEIN/TRANSCRIPT.
+# Version: 0.8.2 (2026-11-22) — ADDITIVE: CellTypeNode.subtype_of + SubtypeAssertion (#183);
+#                               lit-to-lit subtype relations on the child node, with kind
+#                               (DEFINITIONAL/EMPIRICAL), confidence and SubtypeSource
+#                               sources.
 # Version: 0.3  (2026-02-25) — added CLMapping (EXACT/BROAD), Allen anatomy terms,
 #                               ProposedCLTerm.parent_cl_term,
 #                               AnnotationTransferEvidence.source_cell_set_accession (cross-Allen-taxonomy)
@@ -143,11 +163,12 @@ default_range: string
 #   OntologyTerm:   id, label, name_in_source — all three fields required
 #                   (used for species, anatomy, CL terms, etc.)
 #
-#   GeneDescriptor: symbol = name_in_source AND label (gene symbols ARE their
-#                   own canonical labels in scientific usage; case reflects species
-#                   convention, e.g. Sst vs SST);
-#                   ncbi_gene_id = id (cross-species stable identifier;
-#                   strongly recommended — use NodeNormalization to look up)
+#   GeneDescriptor: name_in_source = the marker as the source writes it (PV, NeuN,
+#                   PSA-NCAM, or an atlas metadata spelling); never checked.
+#                   ncbi_gene_id = id; symbol = label (the gene's official symbol).
+#                   symbol and ncbi_gene_id are set together or not at all; the
+#                   pre-edit hook checks both. Atlas metadata markers carry
+#                   name_in_source only — identity is resolved in the taxonomy DB.
 #
 #   Regions:        anatomical_location = OntologyTerm (id + label + name_in_source);
 #                   name_in_source = region name as in the source paper or atlas;
@@ -274,6 +295,30 @@ enums:
         description: No documented sex difference in cell number or defining markers
 
   # ── Synonym type ────────────────────────────────────────────────
+  ReferenceStubKind:
+    description: >
+      Marks a node as a *reference stub* rather than a canonical definition, and
+      says how the real definition is found.
+
+      A stub exists only so an edge endpoint resolves within its own document
+      (see the in-document endpoint rule in validate.structural_checks). It
+      carries identity, not content: the canonical record lives elsewhere.
+
+      Absent means the node IS the canonical definition. Atlas stubs predate
+      this field and are still recognised by
+      definition_basis: ATLAS_TRANSCRIPTOMIC, which is unambiguous because no
+      canonical atlas node lives in kb/graphs; the field is required only where
+      that inference is impossible, which is every non-atlas stub.
+    permissible_values:
+      LIT_TYPE:
+        description: >
+          References a literature type canonically defined in another
+          kb/graphs file. Resolve with paths.find_node_file().
+      REFERENCE_TAXONOMY_TYPE:
+        description: >
+          References a cell set in an ingested reference taxonomy. Resolve by
+          cell_set_accession against the taxonomy store under kb/taxonomy/.
+
   SynonymType:
     description: Category of alternative name for a cell type.
     permissible_values:
@@ -456,6 +501,38 @@ enums:
           Provenance not recorded. Use sparingly; prefer one of the
           other values when known.
 
+  # ── Subtype assertions ─────────────────────────────────────────
+  SubtypeKind:
+    description: How the owning type comes to be a subset of the parent.
+    permissible_values:
+      DEFINITIONAL:
+        description: >
+          The type is defined as the parent narrowed by an extra criterion (a
+          nucleus, a marker, a projection target, one end of a gradient), so
+          containment holds by definition: a cell of the type that is not a
+          cell of the parent would contradict the type's definition. Exports
+          as rdfs:subClassOf.
+      EMPIRICAL:
+        description: >
+          The type is defined independently of the parent (e.g. by a
+          transgenic line or a clustering) and the sources report that its
+          cells fall within the parent. Containment is a finding that further
+          data could overturn.
+
+  SubtypeConfidence:
+    description: >
+      Judgement on the sources of a SubtypeAssertion. The mapping rubric (AT
+      F1, location bands) does not apply.
+    permissible_values:
+      HIGH:
+        description: Stated explicitly by two or more independent sources.
+      MODERATE:
+        description: Stated explicitly by one source.
+      LOW:
+        description: >
+          Inferred, e.g. from a structural subdivision, or from the parent's
+          defining criterion holding for the type without being stated.
+
   # ── Mapping confidence ──────────────────────────────────────────
   MappingConfidence:
     permissible_values:
@@ -476,6 +553,50 @@ enums:
       REFUTED:
         description: Preponderance of evidence argues against this mapping
 
+  # ── Source-cluster → classical-type correspondence ──────────────
+  CorrespondenceType:
+    description: >
+      Nature of the correspondence declared by an AtSourceSet between an
+      external dataset's annotated cell set and a classical cell type.
+    permissible_values:
+      EXACT:
+        description: Source cluster is the classical type (clean identity).
+      PARTIAL:
+        description: Overlapping but imperfect correspondence.
+      SUPERSET:
+        description: Source cluster is broader than the classical type.
+      SUBSET:
+        description: >
+          Source cluster is one molecular subtype within the classical type
+          (e.g. one of several Foxp2 ITC clusters within intercalated cell).
+
+  QueryNormalization:
+    description: >
+      Normalisation of the query matrix handed to MapMyCells
+      (cell_type_mapper's `--type_assignment.normalization`). Recorded on
+      an AnnotationTransferRun and copied onto each
+      AnnotationTransferEvidence item it backs, so a consumer weighing an
+      F1 value can see how the query was prepared without opening the run
+      manifest.
+
+      Distinct from AnnotationTransferResultSet.normalisation, which names
+      a *variant of the F1 matrix* (e.g. `by_class`), not the query scale.
+    permissible_values:
+      raw:
+        description: >
+          X held raw integer counts; cell_type_mapper rescaled each cell
+          to CPM and applied log2(x+1) itself. The default, and the only
+          mode the MapMyCells web API supports.
+      log2CPM:
+        description: >
+          X already held log2(CPM+1) and was mapped as-is. Used for
+          datasets published without counts (e.g. Smart-seq2/RSEM TPM
+          tables). Lower-tier evidence: the integer-count sanity check
+          does not apply, and a full-length TPM query is gene-length
+          normalised while the reference taxonomy is not, which biases
+          the marker-wise correlation the mapper optimises. Treat F1 from
+          such a run as indicative rather than on a par with a counts run.
+
   # ── Evidence support ────────────────────────────────────────────
   EvidenceSupport:
     permissible_values:
@@ -486,7 +607,9 @@ enums:
       WEAK:
         description: >
           Non-zero but weak evidence — e.g. marker match with anatomical
-          mismatch, or a speculative assignment retained as placeholder.
+          mismatch, a speculative assignment retained as placeholder, or
+          indirect projection evidence (correlation, not tracing) for an
+          AXON_TARGET location (see CellCompartment.AXON_TARGET).
       NO_EVIDENCE:
         description: Assessed but no relevant evidence found
 
@@ -528,23 +651,72 @@ enums:
           clusters specifically tracking pool A. Backing record: a CorrelationRun
           (kb/correlation_runs/{run_id}/manifest.yaml) referenced by run_ref.
 
+      DIFFERENTIAL_EXPRESSION:
+        description: >
+          Genes differentially expressed between a cell set and a stated
+          comparator in a single-cell dataset. Backing record: a
+          DifferentialExpressionRun (kb/de_runs/{run_id}/), looked up by
+          dataset, labelset, cell set and comparator. The comparator decides
+          what the evidence means: DE against all other cells of a dataset
+          mostly shows lineage, DE against a sibling cell set separates close
+          types.
+
+  DERanking:
+    description: The statistic a differential expression gene list was ranked by.
+    permissible_values:
+      LOG_FOLD_CHANGE:
+        description: Ranked by log fold change.
+      SCORE:
+        description: Ranked by the test score (e.g. Wilcoxon z-score).
+      P_VALUE:
+        description: Ranked by p-value.
+
   # ── Marker type ─────────────────────────────────────────────────
   MarkerType:
     description: >
-      The molecule type detected in a marker evidence source.
-      Currently covers the two most important categories (protein vs transcript);
-      could be extended in future to other molecule types where these are used
+      How marker expression was established in a marker evidence source,
+      as stated by that source. PROTEIN and TRANSCRIPT record direct
+      detection of the endogenous gene product; TRANSGENE_REPORTER records
+      expression inferred from a reporter or driver line; NOT_STATED records
+      that the source names no assay. Set PROTEIN, TRANSCRIPT or
+      TRANSGENE_REPORTER only when the quote or the cited paper's methods
+      support it — never by assumption.
+      Could be extended in future to other molecule types where these are used
       as cell type markers (e.g. glycoproteins, lipids, metabolites) if such
       cases become relevant to atlas mappings.
     permissible_values:
       PROTEIN:
         description: >
-          Protein-level detection: IHC, immunofluorescence, western blot,
-          proximity ligation assay, mass spectrometry.
+          Protein-level detection of the endogenous gene product: IHC,
+          immunofluorescence, western blot, proximity ligation assay,
+          mass spectrometry.
       TRANSCRIPT:
         description: >
-          Transcript-level detection: bulk RNA-seq, scRNA-seq, snRNA-seq,
-          smFISH, RNAscope, MERFISH, Visium, or other spatial transcriptomics.
+          Transcript-level detection of the endogenous gene product: bulk
+          RNA-seq, scRNA-seq, snRNA-seq, ISH, smFISH, RNAscope, qPCR, MERFISH,
+          Visium, or other spatial transcriptomics.
+      TRANSGENE_REPORTER:
+        description: >
+          Expression inferred from a transgenic reporter or driver line in
+          which the marker gene's regulatory elements drive a reporter or
+          recombinase (e.g. Pvalb-IRES-Cre;Ai14, GAD67-GFP, BAC Drd1-EGFP).
+          Neither the endogenous transcript nor protein is detected directly.
+          Cre-dependent labelling reports cumulative (including developmental)
+          expression; BAC transgenics may label ectopically. Record the line
+          and allele type in method. Attach to the driver gene (Gad1 for
+          GAD67-GFP), not the reporter. Antibody staining against the reporter
+          (anti-GFP) is still TRANSGENE_REPORTER; staining against the
+          endogenous protein is a separate PROTEIN source.
+      NOT_STATED:
+        description: >
+          The source does not state how the marker was detected — neither the
+          quoted passage nor (where checked) the cited paper's methods name an
+          assay. Typical of review statements ("TRN neurons are PV+"). Do not
+          infer PROTEIN from a protein-style name (PV, SOM, GAD67) or
+          TRANSCRIPT from a gene symbol. Applies to this source only: when
+          another paper states the assay, add it as a separate MarkerSource;
+          revise this entry only if this same paper's methods are found to
+          state it.
 
   # ── Cell compartment ─────────────────────────────────────────────
   CellCompartment:
@@ -556,7 +728,30 @@ enums:
       SOMA:
         description: Cell body location
       AXON_TARGET:
-        description: Axonal projection target region
+        description: >
+          Axonal projection target region: a region where axons of this
+          type terminate.
+
+          Direct evidence: anterograde or retrograde tracing of the type's
+          cells, single-cell axon reconstruction, or projection-seq /
+          retro-seq. Sources carrying it set support: SUPPORT (or omit
+          support).
+
+          Indirect evidence is allowed, marked as weak. Examples:
+          gene-expression correlation with a projection atlas (e.g.
+          ThalamoSeq); co-clustering with retrogradely labelled cells in
+          an integrated dataset; a target reported for a broader
+          population that contains the type. Each such source sets
+          support: WEAK and a method naming the inference, e.g. "inferred
+          from correlation with ThalamoSeq projection patterns, not
+          traced".
+
+          Where the source reports a target jointly for several types
+          (e.g. "PVT1/PVT3"), say so in the source's scope.
+
+          Not AXON_TARGET: afferent inputs to the type; targets reached
+          only through a further synapse (disynaptic targets); regions
+          the type's axons only pass through.
       DENDRITE:
         description: Dendritic arbor region
 
@@ -927,22 +1122,32 @@ classes:
 
   GeneDescriptor:
     description: >
-      A gene identified by the universal naming triple (name_in_source | id | label).
-      For genes, symbol fills both the name_in_source and label roles: gene symbols
-      ARE their own canonical labels in scientific usage, and recording the symbol
-      as written in the source preserves species case convention (Sst vs SST) and
-      the exact source wording. ncbi_gene_id is the stable cross-species identifier
-      (the id role). Evidence sources for the marker assertion are recorded in
-      the sources list.
+      A marker, identified by the universal naming triple (name_in_source | id | label):
+      name_in_source is the marker as the source writes it; ncbi_gene_id (id) and
+      symbol (label) record the gene it means. symbol and ncbi_gene_id are set
+      together or not at all. A marker with no single gene — an antibody against a
+      modified form (PSA-NCAM, phospho-CREB) or a gene family (CaMKII) — carries
+      name_in_source only, with the antibody on its sources. A marker whose gene the
+      source leaves unsettled (an abbreviation several genes claim) also carries
+      name_in_source only, with the reason in the node's notes. When settling the
+      gene took judgement (an ambiguous name, the source's own definition, an
+      antibody's target), say how in the source's notes. Exogenous labels (BrdU,
+      tracers) and region names are not markers: say what a label shows in the
+      node's notes, and put a region in anatomical_location. Atlas metadata markers
+      carry name_in_source only; their gene is resolved in the taxonomy DB.
+      Evidence sources for the marker assertion are recorded in the sources list.
     attributes:
-      symbol:
+      name_in_source:
         required: true
         description: >
-          Gene symbol exactly as it appears in the source: e.g. Sst, Pvalb,
-          Slc17a6 (mouse convention) or SST, PVALB, SLC17A6 (human convention).
-          Serves as both name_in_source and label — gene symbols are their own
-          canonical identifiers in scientific usage. ncbi_gene_id gives the
-          stable cross-species identifier.
+          The marker exactly as the source writes it: a paper's wording (PV, CB,
+          NeuN, mGluR1, PSA-NCAM) or an atlas metadata column's spelling
+          (including outdated symbols such as Prrxl1). Free text; not checked.
+      symbol:
+        description: >
+          Official symbol of the ncbi_gene_id gene in its species (Pvalb, Calb1,
+          Rbfox3; PVALB in human). Set together with ncbi_gene_id, never alone.
+          The pre-edit hook checks it equals the gene's current symbol.
       modifier:
         description: "Expression context: HIGH, LOW, ABSENT, ENRICHED"
       ncbi_gene_id:
@@ -950,8 +1155,6 @@ classes:
         description: >
           NCBI Gene ID as CURIE, e.g. NCBIGene:20604 (Mus musculus Sst).
           Species-specific; preferred for multi-species use.
-          Use Translator NodeNormalization for cross-species mapping:
-          https://github.com/NCATSTranslator/NodeNormalization
       hgnc_id:
         pattern: "^HGNC:[0-9]+$"
         description: >
@@ -982,6 +1185,25 @@ classes:
           atlas node markers (atlas_markers, merfish_markers) — provenance is
           implicit from the parent node's atlas + cell_set_accession.
 
+  Antibody:
+    description: >
+      The antibody a protein marker was detected with, as the source names it,
+      optionally with its Research Resource Identifier. Recorded on MarkerSource:
+      how the marker was detected, not what it is. Other detail (target epitope,
+      host, dilution) goes in the MarkerSource notes.
+    attributes:
+      name_in_source:
+        required: true
+        description: >
+          The antibody as the source names it: a clone or product name
+          (TuJ1, "anti-NeuN clone A60", "anti-PSA-NCAM 12E3"). Free text.
+      rrid:
+        pattern: "^RRID:AB_[0-9]+$"
+        description: >
+          Antibody Registry RRID, e.g. RRID:AB_2298772. Only when the source
+          states it or its catalogue entry identifies it unambiguously. The
+          pre-edit hook checks it resolves (SciCrunch resolver).
+
   CellTypeColocation:
     description: >
       A cell type that co-localises with or is spatially associated with the type
@@ -1000,6 +1222,62 @@ classes:
       notes:
         description: Free-text context or citation supporting this colocation claim
 
+  SubtypeAssertion:
+    description: >
+      States that every cell of the owning type is a cell of `parent`,
+      either by definition or as reported (see kind). Makes no claim that
+      sibling subtypes are disjoint or that together they cover the parent;
+      say so in notes where it matters. Overlap that is not containment is
+      not a subtype; it stays a MappingEdge (e.g.
+      evidencell:CrossCuttingMatch).
+    attributes:
+      parent:
+        required: true
+        range: CellTypeNode
+        description: >
+          id of the parent literature type: a canonical node (not a stub, not
+          an atlas node) defined in any kb/graphs file. It may be proposed in
+          the same ingest run.
+      kind:
+        required: true
+        range: SubtypeKind
+      confidence:
+        required: true
+        range: SubtypeConfidence
+      sources:
+        range: SubtypeSource
+        multivalued: true
+        inlined_as_list: true
+        description: >
+          Sources stating or implying the subset relation: quote-keyed
+          literature, or other evidence such as a published taxonomy's
+          hierarchy (see SubtypeSource.evidence_type).
+      notes:
+        description: >
+          Caveats on this assertion: gradient pole, single study, subset claim
+          inferred from a structural subdivision, partial overlap with a
+          sibling, and similar.
+
+  SubtypeSource:
+    is_a: PropertySource
+    description: >
+      Evidence source for a SubtypeAssertion. Extends PropertySource with an
+      optional evidence_type, so that evidence other than a quoted paper can
+      support the relation. Every source still needs a citable ref (PMID or
+      DOI).
+
+      Example, a published taxonomy's hierarchy:
+        - evidence_type: ATLAS_METADATA
+          ref: "https://doi.org/10.1038/..."
+          notes: "Cluster X (child) sits under supercluster Y (parent) at rank 1"
+    attributes:
+      evidence_type:
+        range: EvidenceType
+        description: >
+          Kind of evidence. Absent means LITERATURE, cited by quote_key. For a
+          published taxonomy's hierarchy use ATLAS_METADATA, with the
+          taxonomy's DOI as ref and the parent and child accessions in notes.
+
   # ── Property provenance ─────────────────────────────────────────
   #
   # ANATOMICAL LOCATION ONTOLOGY PREFERENCE:
@@ -1011,14 +1289,14 @@ classes:
   #                    when species-neutral identity is the priority
   #   Future:          HOMBA (Allen multi-species neuro-anatomy ontology) — not yet released;
   #                    migrate to HOMBA terms when available
-  # Look up terms via OLS4 (OLS4 MCP tool available). Allen terms carry UBERON
-  # cross-references. Both MBA and DHBA terms are findable in OLS under their prefixes.
+  # Allen terms carry UBERON cross-references.
   # name_in_source carries the region name as it appears in the source paper or atlas.
 
   HasMarkerType:
     mixin: true
     description: >
-      Mixin that adds a controlled marker_type field (PROTEIN | TRANSCRIPT).
+      Mixin that adds a controlled marker_type field
+      (PROTEIN | TRANSCRIPT | TRANSGENE_REPORTER | NOT_STATED).
       Applied to MarkerSource to give the most important methodological
       distinction as controlled vocabulary, while keeping the base
       PropertySource generic.
@@ -1027,7 +1305,10 @@ classes:
         required: true
         range: MarkerType
         description: >
-          The molecule type detected: PROTEIN or TRANSCRIPT.
+          How expression was established, as stated by this source: PROTEIN,
+          TRANSCRIPT, TRANSGENE_REPORTER, or NOT_STATED when the source names
+          no assay. Required so that every source records an explicit choice;
+          NOT_STATED is a valid choice, a guessed PROTEIN/TRANSCRIPT is not.
           The specific technique goes in PropertySource.method (free text).
 
   PropertySource:
@@ -1078,17 +1359,17 @@ classes:
       snippet:
         description: >
           Verbatim quote from the cited source supporting this assertion.
-          Strongly recommended — primary material for reviewers at the
-          evidence gate. Must be exact text from the source, no paraphrase.
-          If quote_key is set, snippet may be omitted (dereferenceable from
-          references.json). If both are present, snippet is the verified text.
+          Must be exact text from the source, no paraphrase. Prefer quote_key,
+          which points to the quote in the region's reference store; when
+          quote_key is set, omit snippet. If both are present, snippet is the
+          verified text.
       quote_key:
         description: >
           Content-hashed key into the region's references.json quote store.
           Format: {corpus_id}_{hash8} where hash8 is the first 8 hex chars
           of SHA-256 of the normalised quote text. Allows quote lookup without
-          embedding full text in the KB YAML. Set by asta-report-ingest and
-          cite-traverse workflows. Reports dereference to include snippet text.
+          embedding full text in the KB YAML. Reports dereference it to include
+          the quote text.
       notes:
         description: >
           Curator-derived analysis notes for this source: computed statistics,
@@ -1100,8 +1381,7 @@ classes:
         range: EvidenceSupport
         description: >
           Whether this source supports, refutes, or is ambiguous for the
-          property assertion. Set by cite-traverse and evidence-extraction
-          workflows. Omit when support level is implicit (e.g. all sources
+          property assertion. Omit when support level is implicit (e.g. all sources
           on a property are assumed SUPPORT unless stated otherwise).
       source:
         description: >
@@ -1121,9 +1401,8 @@ classes:
       atlas labels, informal community terms. Sources cite the papers where this name
       is used or defined, enabling synonym-expanded queries in lit mining.
 
-      Population guidance: extract synonyms as the first processing step for each paper.
-      Set snippet to the passage where the name is introduced or defined. Multiple
-      sources if the term appears across several papers.
+      Each source cites the passage where the name is introduced or used for
+      this type. Multiple sources if the term appears across several papers.
     attributes:
       term:
         required: true
@@ -1142,8 +1421,8 @@ classes:
         range: PropertySource
         description: >
           Papers where this synonym is used for this cell type. Each PropertySource:
-          ref = citing paper; snippet = passage where name is defined or first used
-          (quote_key also accepted); method = how the name is used in context
+          ref = citing paper; quote_key = passage where name is defined or first
+          used; method = how the name is used in context
           (e.g. "primary label throughout", "defined in introduction as abbreviation").
           Multiple sources if the term appears across multiple papers.
 
@@ -1153,8 +1432,10 @@ classes:
       - HasMarkerType
     description: >
       Evidence source for a marker assertion. Extends PropertySource with
-      a controlled marker_type field (PROTEIN | TRANSCRIPT). Use in
-      GeneDescriptor.sources. marker_type should always be populated.
+      a controlled marker_type field (see MarkerType). Use in
+      GeneDescriptor.sources. marker_type is required; use NOT_STATED when
+      neither the quote nor the cited paper's methods name an assay.
+      For PROTEIN evidence, record the antibody when the source names it.
 
       Examples:
         - marker_type: PROTEIN
@@ -1163,17 +1444,74 @@ classes:
           snippet: "SST+/SLC17A6+/SLC32A1+ neurons are located on the borders of the GPi"
           ref: "https://doi.org/10.1016/j.neuron.2017.03.017"
 
+        - marker_type: PROTEIN
+          method: "IHC"
+          antibody: {name_in_source: "TuJ1", rrid: "RRID:AB_xxxxxxx"}
+          ref: "PMID:xxxxxxxx"
+
         - marker_type: TRANSCRIPT
           method: "snRNA-seq"
           scope: "adult mouse, WMBv1"
           snippet: "Sst neuropeptide marker present in clusters 1996 and 1997"
           ref: "https://doi.org/10.1038/s41586-023-06812-z"
 
+        - marker_type: TRANSGENE_REPORTER
+          method: "GAD67-GFP transgenic reporter (knock-in)"
+          scope: "adult mouse dLGN"
+          quote_key: "<corpus_id>_<hash>"
+          ref: "PMID:xxxxxxxx"
+
+        - marker_type: NOT_STATED
+          method: "review statement; assay not named in quote"
+          scope: "mouse TRN"
+          quote_key: "<corpus_id>_<hash>"
+          ref: "PMID:xxxxxxxx"
+    attributes:
+      evidence_type:
+        range: EvidenceType
+        description: >
+          Kind of evidence. Absent means LITERATURE, cited by quote_key or
+          snippet. For DIFFERENTIAL_EXPRESSION set dataset_accession, labelset,
+          source_label and comparator; ref is the dataset's publication. The
+          DE numbers are looked up in kb/de_runs by those four fields, not
+          copied here.
+      dataset_accession:
+        description: >
+          The dataset the evidence comes from, for evidence that is not a
+          paper quote: an accession ("GEO:GSE142546") or a dataset URL
+          ("https://celltype.info/project/803/dataset/2364").
+      labelset:
+        description: >
+          The cell annotation field in dataset_accession whose values name the
+          cell sets: the obs column of an AnnData file, or its equivalent (a
+          CAP labelset), e.g. "subclass" or "cell_type".
+      source_label:
+        description: >
+          The cell set in dataset_accession the evidence is about, as the
+          dataset writes it, e.g. "314 CB Granule Glut".
+      comparator:
+        description: >
+          What the marker separates this type's cells from, in plain words.
+          Identifiers go inline as Markdown links, [name](ID), and the
+          pre-edit hook checks that each ontology term or atlas accession exists
+          and that its name matches (URLs are not checked):
+          "other cells of subclass [314 CB Granule Glut](CS20230722_SUBC_314)",
+          "other [interneurons](CL:0000099) in [CA1](UBERON:0003881)",
+          "all other cells in [WMB Cerebellar neurons](https://celltype.info/project/803/dataset/2364)".
+          Leave empty when the source does not say; do not infer one.
+          scope stays the sample (species, age, region, dataset).
+      antibody:
+        range: Antibody
+        inlined: true
+        description: >
+          The antibody used to detect the marker (PROTEIN evidence), when the
+          source names it. For a marker with no single gene (PSA-NCAM,
+          phospho-CREB, CaMKII) this is the marker's identity.
+
   ElectrophysiologyProfile:
     description: >
       Electrophysiological characterisation of a cell type: e-type classification
-      and firing properties, with evidence provenance. Replaces the former
-      electrophysiology_class string + ephys_sources list pair.
+      and firing properties, with evidence provenance.
     attributes:
       description:
         required: true
@@ -1194,8 +1532,7 @@ classes:
   MorphologyProfile:
     description: >
       Morphological characterisation of a cell type: key structural features
-      with evidence provenance. Replaces the former morphology_notes string +
-      morphology_sources list pair.
+      with evidence provenance.
     attributes:
       description:
         required: true
@@ -1218,8 +1555,7 @@ classes:
       naming triple: name_in_source (verbatim source label) + cl_terms (CL
       ontology identifiers) + sources (evidence provenance).
 
-      Used for both classical and atlas nodes — replaces the previous split
-      between nt_type (free string) and atlas_nt_type (verbatim string).
+      Used for both classical and atlas nodes.
 
       For dual/co-transmitter types, list both CL terms in cl_terms. The
       name_in_source captures the compound label as written in the source
@@ -1386,6 +1722,18 @@ classes:
 # GRAPH NODES
 # ══════════════════════════════════════════════════════════════════
 
+  # ── Ingest order ─────────────────────────────────────────────────
+  #
+  # CellTypeNode slots an ingest workflow writes carry an ingest_phase
+  # annotation, filled in this order:
+  #   identity       — what is this type (name, synonyms, basis, species)
+  #   classification — its Cell Ontology term
+  #   properties     — what the sources say about it
+  # Workflows map phases to steps; step numbers never appear here.
+  # Agents read these descriptions (`just schema-subset`): state current
+  # meaning and constraints only. No change history, and no tool names:
+  # which lookup tool to use is the workflow's business.
+
   CellTypeNode:
     description: >
       A named cell type at any level of description: classical, prior transcriptomic,
@@ -1396,20 +1744,36 @@ classes:
         required: true
         identifier: true
         description: >
-          Locally unique ID within this graph.
-          Suggested format: lowercase_underscored, e.g. "lugaro", "pli3_osorno", "wmb_1145"
+          Node ID. A non-atlas node's ID is lowercase_underscored and unique across
+          the KB, e.g. "lugaro", "pli3_osorno". An atlas node
+          (definition_basis ATLAS_TRANSCRIPTOMIC) MUST use its cell_set_accession
+          verbatim as its ID, e.g. "CS20230722_SUPT_1145", never a local alias:
+          the accession is the atlas node's identity across every file that
+          references it.
       name:
         required: true
-        description: Human-readable name, e.g. "Lugaro cell", "CB PLI Gly-Gaba_2 (supertype 1145)"
+        description: >
+          Human-readable name, e.g. "Lugaro cell", "1145 CB PLI Gly-Gaba_2".
+          For a literature type, the name the sources most often use, as
+          written; other names go in synonyms.
+        annotations:
+          ingest_phase: identity
+      reference_stub:
+        range: ReferenceStubKind
+        description: >
+          Present when this node is a placeholder for a type defined elsewhere,
+          not a definition in its own right. Carry only id, name,
+          definition_basis and (for taxonomy references) taxonomy_id and
+          cell_set_accession; everything else belongs on the canonical record.
+          Absent means this node is canonical.
       synonyms:
         range: TypeSynonym
         multivalued: true
         inlined_as_list: true
         description: >
-          Alternative names and abbreviations for this cell type, with evidence provenance.
-          Populated during literature mining — synonym extraction is the first processing
-          step for each paper (both survey and targeted paths). Used to expand queries
-          in subsequent searches.
+          Alternative names and abbreviations for this cell type. Each synonym
+          cites a passage where the name is used for this type. Used to expand
+          literature queries.
 
           Include all forms that appear in the literature or atlases: abbreviations
           (OLM), long forms if non-obvious, historical names, atlas labels used as
@@ -1417,16 +1781,40 @@ classes:
 
           For ATLAS_TRANSCRIPTOMIC nodes: include the atlas cluster label in synonyms
           only if that label is used as a cell type name in at least one non-atlas paper.
+        annotations:
+          ingest_phase: identity
       definition_basis:
         required: true
         range: DefinitionBasis
+        description: >
+          The kind of evidence that defines this type in the sources.
+        annotations:
+          ingest_phase: identity
+      subtype_of:
+        range: SubtypeAssertion
+        multivalued: true
+        inlined_as_list: true
+        description: >
+          Literature types whose cells include all of this
+          type's cells, by definition or as reported (see
+          SubtypeAssertion.kind). Use the narrowest parent the sources
+          support. Recorded on the child; a node's children are computed from
+          the KB index. Not for atlas (ATLAS_TRANSCRIPTOMIC) nodes, whose
+          hierarchy lives in the taxonomy.
+        annotations:
+          ingest_phase: identity
       species:
         range: OntologyTerm
         bindings:
           - binds_value_of: id
             range: NCBITaxonClassTerm
             obligation_level: REQUIRED
-        description: NCBITaxon term
+        description: >
+          NCBITaxon term for the species this type is described in. When the
+          sources span several species, give the species of the defining
+          description here and each source's species in its scope.
+        annotations:
+          ingest_phase: identity
       anatomical_location:
         range: AnatomicalLocation
         multivalued: true
@@ -1439,13 +1827,21 @@ classes:
           Anatomical location(s) of this cell type. Each entry is an
           AnatomicalLocation (OntologyTerm + optional compartment).
           Prefer Allen atlas terms (MBA for mouse; DHBA or HBA for human/primate);
-          use UBERON as fallback. Look up via OLS4. name_in_source carries the
+          use UBERON as fallback. Give the most specific structure the sources
+          support. name_in_source carries the
           region name as written in the source (e.g. "GPi shell region", "GPi").
           Multiple entries for types that span regions or are defined relative
           to multiple structures. Set compartment (SOMA, AXON_TARGET, DENDRITE)
           when a type has different compartments in different regions (e.g. OLM:
           soma in SO, axon in SLM). Leave compartment absent when location is
           not compartment-specific or compartment is unknown.
+          For which evidence an AXON_TARGET entry needs, and when its
+          sources set support: WEAK, see CellCompartment.AXON_TARGET.
+          AXON_TARGET and DENDRITE entries are excluded from soma-location
+          matching against atlas nodes, so recording a weakly supported
+          projection target does not affect candidate scoring.
+        annotations:
+          ingest_phase: properties
       colocated_types:
         range: CellTypeColocation
         multivalued: true
@@ -1454,6 +1850,8 @@ classes:
           Other cell types that co-localise with or are spatially adjacent to
           this type. Records relative positional context separately from the
           anatomical location above (e.g. "adjacent to GPi core neurons").
+        annotations:
+          ingest_phase: properties
       cl_mapping:
         range: CLMapping
         description: >
@@ -1462,6 +1860,8 @@ classes:
           EXACT: this node IS this CL term (modulo species).
           BROAD: this node is a subtype; a ProposedCLTerm would be a new child of the cl_term.
           Terminal nodes (atlas cell sets) may also have a cl_mapping once cognate CL terms exist.
+        annotations:
+          ingest_phase: classification
       proposed_cl_term:
         range: ProposedCLTerm
         description: >
@@ -1485,10 +1885,16 @@ classes:
           Markers used to define this type. For classical/literature nodes: markers
           from the original type description. For atlas nodes: defining markers from
           the atlas (cluster.markers.combo or equivalent).
+        annotations:
+          ingest_phase: properties
       negative_markers:
         range: GeneDescriptor
         multivalued: true
-        description: Markers explicitly shown to be absent (all node types).
+        description: >
+          Markers the sources explicitly show to be absent (all node types).
+          A marker that is simply not mentioned is not absent.
+        annotations:
+          ingest_phase: properties
       neuropeptides:
         range: GeneDescriptor
         multivalued: true
@@ -1501,26 +1907,52 @@ classes:
           functional property — though a gene may appear in both lists (e.g. Sst as
           a defining marker AND as a neuropeptide co-transmitter).
           Examples: Sst, Vip, Cck, Npy, Pnoc.
+        annotations:
+          ingest_phase: properties
+      at_source_sets:
+        range: AtSourceSet
+        multivalued: true
+        inlined_as_list: true
+        description: >
+          Annotated cell set(s), in external dataset(s), that correspond to this
+          classical cell type — the result of an agentic judgement made by reading
+          the dataset's describing paper (NOT inferable from transcriptomic overlap
+          alone). Authored by lit-ingest / evidence-extraction once a dataset's
+          annotation labels are available. Each entry names a (dataset_accession,
+          source_label) pair plus the nature of the correspondence, and carries
+          quote-backed `sources` exactly like defining_markers. `emit-stage-b`
+          iterates these to attach ANNOTATION_TRANSFER evidence, resolving the AT
+          run operationally from (dataset_accession, target_taxonomy, source_label).
+          Distinct from prior_dataset_accession/prior_cluster_label, which assert
+          that the node *is* a prior transcriptomic cluster.
       nt_type:
         range: NeurotransmitterType
         inlined: true
         description: >
           Neurotransmitter type of this cell type. Applies to both classical
-          and atlas terminal nodes (unified field, replaces atlas_nt_type).
-          Carries the naming triple: name_in_source (verbatim source label),
-          cl_terms (CL identifiers), sources (evidence provenance).
+          and atlas terminal nodes. Carries the naming triple: name_in_source
+          (verbatim source label), cl_terms (CL identifiers), sources (evidence
+          provenance). Each source's method says whether the transmitter was
+          shown directly or inferred.
+        annotations:
+          ingest_phase: properties
       electrophysiology:
         range: ElectrophysiologyProfile
         inlined: true
         description: >
-          Electrophysiological characterisation with nested evidence sources.
-          Replaces former electrophysiology_class (string) + ephys_sources (list) pair.
+          Intrinsic electrophysiological characterisation (firing pattern, sag,
+          adaptation, bursting), with nested evidence sources. Each source's
+          scope gives the preparation.
+        annotations:
+          ingest_phase: properties
       morphology:
         range: MorphologyProfile
         inlined: true
         description: >
-          Morphological characterisation with nested evidence sources.
-          Replaces former morphology_notes (string) + morphology_sources (list) pair.
+          Morphological characterisation (soma, dendrites, axon), with nested
+          evidence sources.
+        annotations:
+          ingest_phase: properties
 
       # ── For PRIOR_TRANSCRIPTOMIC nodes ───────────────────────────
       prior_dataset_accession:
@@ -1613,6 +2045,8 @@ classes:
           anatomical_location, nt_type, and marker GeneDescriptors.
           Not needed for atlas terminal nodes — use metadata_url on
           AtlasMetadataEvidence instead.
+        annotations:
+          ingest_phase: properties
 
       precomputed_expression:
         range: PrecomputedExpression
@@ -1633,7 +2067,12 @@ classes:
           DOIs cited as rationale for this cell set's designation in the
           source CAS taxonomy. From CAS-format taxonomy metadata.
       notes:
-        description: Any caveats or observations not captured by other fields
+        description: >
+          Caveats that no other field can hold: contradictions between sources,
+          claims that differ by species, suspected heterogeneity. A finding that
+          fits another field belongs in that field, not here.
+        annotations:
+          ingest_phase: properties
 
 
 # ══════════════════════════════════════════════════════════════════
@@ -2007,6 +2446,15 @@ classes:
       source_cluster_label:
         description: >
           Cluster label in the source dataset (e.g. "PLI3", "MLI1", "5178 CB PLI Gly-Gaba_1").
+      correspondence:
+        range: CorrespondenceType
+        description: >
+          Nature of the source-cluster → classical-type correspondence, copied
+          from the node's declaring `at_source_sets` entry (issue #126). Records
+          whether the annotated source cell set is an EXACT match, a SUBSET
+          (one molecular subtype within the classical type), a SUPERSET, or a
+          PARTIAL overlap — so a lumped/partial correspondence is not read as a
+          clean identity.
       best_f1_score:
         range: float
         description: >
@@ -2075,6 +2523,17 @@ classes:
           source wording for review. E.g. "49_Vip", "7_Lamp5 Lhx6".
       tool_version:
         description: Version of tool used, e.g. "MapMyCells v1.2"
+      query_normalization:
+        range: QueryNormalization
+        description: >
+          Normalisation of the query matrix in the backing run. Copied
+          from AnnotationTransferRun.query_normalization by
+          `emit-stage-b` / `refresh-at-metrics`; absent means `raw`.
+          Present on the evidence item (rather than only in the run
+          manifest) so that any consumer reading this item — a report
+          synthesis agent included — sees how the F1 was produced
+          alongside the F1 itself. A `log2CPM` value means the numbers
+          are indicative rather than counts-grade; see the enum.
       code_reference:
         description: >
           URL or accession of the notebook/script that produced these results.
@@ -2323,10 +2782,14 @@ classes:
         required: true
         description: >
           Curator name or ORCID URI (e.g. "https://orcid.org/0000-0002-...").
-      date:
+      committed_date:
         required: true
         range: date
-        description: Date the manual edit was committed.
+        description: >
+          Date the manual edit was committed. (Renamed from `date` to
+          avoid a Python name/type collision in the generated Pydantic
+          models — a slot named `date` with `range: date` renders as the
+          non-importable `date: date`.)
       notes:
         description: >
           Optional free-text rationale for the manual override. Useful
@@ -2651,7 +3114,7 @@ classes:
 
       Transitivity: edges can be chained. E.g.:
         classical_lugaro --[skos:exactMatch, Osorno 2022]--> pli3_osorno
-        pli3_osorno --[skos:exactMatch, MapMyCells]--> wmb_supertype_1145
+        pli3_osorno --[skos:exactMatch, MapMyCells]--> CS20230722_SUPT_1145
 
       Cross-cutting: use multiple edges, all pointing at the same taxonomy_type:
         classical_basket   --[evidencell:CrossCuttingMatch]--> mli1_kozareva
@@ -2916,6 +3379,53 @@ classes:
         description: >
           Processing status, e.g. "pending_retrieval", "processed",
           "awaiting_sra_reprocessing". Free text.
+
+  AtSourceSet:
+    description: >
+      A single (dataset, annotated-cell-set) correspondence declared on a
+      CellTypeNode: an annotated cell set in an external dataset that corresponds
+      to this classical cell type. Encodes the agentic judgement (recovered here;
+      lost when candidate selection became programmatic in #96) of which source
+      annotation maps to which literature type — a judgement that requires reading
+      the dataset's describing paper, not transcriptomic overlap. `emit-stage-b`
+      resolves the AT run operationally from (dataset_accession, target_taxonomy,
+      source_label) and emits one ANNOTATION_TRANSFER evidence item per entry.
+      A type may declare several entries (lumping across source clusters, or
+      spanning datasets); each becomes an independent AT evidence item.
+    attributes:
+      dataset_accession:
+        required: true
+        description: >
+          Accession of the source dataset, e.g. "ArrayExpress:E-MTAB-12096",
+          "GEO:GSE142546". Together with source_label this is stable biology
+          from the paper; the AT run supplying the numbers is resolved at map
+          time and is NOT recorded on the node.
+      source_label:
+        required: true
+        description: >
+          Annotated cluster label in the source dataset, as it appears in the
+          paper and in the AT run's result rows, e.g. "GABA-52-Calb2-Rgs12".
+          This is the real key used to disambiguate among AT runs of the same
+          dataset against the same taxonomy.
+      correspondence:
+        range: CorrespondenceType
+        description: >
+          Nature of the source-cluster → classical-type match, so a lumped or
+          partial correspondence is not read as a clean identity.
+      sources:
+        range: PropertySource
+        multivalued: true
+        inlined_as_list: true
+        description: >
+          Quote-backed provenance for the correspondence — the verbatim paper
+          quote(s) justifying "this annotated cell set corresponds to this
+          classical type". Same shape and validation as defining_markers /
+          anatomical_location sources (hook-validated against references.json).
+          The load-bearing justification lives here, not in notes.
+      notes:
+        description: >
+          Free-text colour (heterogeneity observations, cross-references). Not
+          the load-bearing justification — that belongs in sources.
 
   PrecomputedExpression:
     description: >
@@ -3308,6 +3818,16 @@ classes:
       method:
         required: true
         description: e.g. "MapMyCells (cell_type_mapper v1.7.1, default parameters, raw normalization)"
+      query_normalization:
+        range: QueryNormalization
+        description: >
+          Normalisation of the query matrix passed to MapMyCells
+          (`--type_assignment.normalization`). Defaults to `raw` when
+          absent, which is what every run predating this field used.
+          Set by the pipeline, not by hand: `annotation-transfer
+          convert/map --normalization`. `emit-stage-b` copies it onto
+          each AnnotationTransferEvidence item backed by this run, so the
+          caveat travels with the numbers.
       tool_version:
         description: Specific tool version, e.g. "cell_type_mapper v1.7.1"
       code_reference:
@@ -3345,3 +3865,155 @@ classes:
         description: Free-text caveats about run-specific findings
       metadata:
         description: Free-form name:value map for ancillary run-level notes
+
+  DifferentialExpressionRun:
+    tree_root: true
+    description: >
+      One computation or retrieval of differential expression for cell sets
+      named by one annotation field of one single-cell dataset. Any dataset
+      qualifies: a reference taxonomy's (e.g. WMBv1, hosted on CAP) or one
+      used for annotation transfer (e.g. from GEO). Lives at
+      kb/de_runs/{run_id}/manifest.yaml next to de_results.yaml and the raw
+      tool output. A run is an immutable snapshot, because DE from an
+      external service or a costly computation cannot be reproduced on
+      demand: re-running makes a new run, and importing never overwrites one.
+      Nodes do not record run ids: a MarkerSource names the dataset,
+      labelset, cell set and comparator, and the run is looked up from those.
+      Importers are per source (today src/evidencell/de_runs.py reads
+      `cap degs` output); the run shape is not.
+    attributes:
+      id:
+        identifier: true
+        required: true
+        pattern: "^de_run_[0-9]{8}_[a-z0-9_]+$"
+        description: >
+          Stable run id, de_run_<YYYYMMDD>_<dataset>_<what>, e.g.
+          de_run_20261201_wmb_cerebellar_subclass_314_vs_315.
+      record_type:
+        required: true
+        equals_string: DifferentialExpressionRun
+      dataset_accession:
+        required: true
+        description: >
+          Dataset accession or URL, e.g. "GEO:GSE142546" or
+          "https://celltype.info/project/803/dataset/2364".
+      dataset_name:
+        description: The dataset's title.
+      labelset:
+        required: true
+        description: >
+          The cell annotation field whose values name the cell sets and
+          comparators: the obs column of an AnnData file, or its equivalent
+          (a CAP labelset), e.g. "subclass".
+      taxonomy_id:
+        description: >
+          Set only when the labels are cell sets of a reference taxonomy held
+          under kb/taxonomy/ (e.g. CCN20230722). Labels are then resolved to
+          taxonomy accessions, and gene names to gene ids, at import. Other
+          datasets leave it unset: their cell sets are identified by
+          dataset_accession, labelset and label, as AT source sets are.
+      dataset_scope:
+        description: >
+          Which cells the dataset holds, when that is narrower than its name
+          suggests, e.g. when it is one partition of a larger atlas. "All
+          other cells" means the other cells of this dataset, so a partition
+          gives a narrower comparator than the whole atlas.
+      tool:
+        required: true
+        description: Tool and version that produced the DE, e.g. "cap-client 0.4.0 (cap degs)".
+      sort_by:
+        required: true
+        range: DERanking
+        description: The statistic each cell set's gene list was ranked and truncated by.
+      max_pvalue:
+        range: float
+      limit:
+        range: integer
+        description: Genes kept per cell set.
+      seed:
+        range: integer
+        description: Random seed of the DE computation, when it takes one.
+      retrieved_at:
+        required: true
+        description: ISO 8601 date-time of retrieval.
+      raw_output:
+        description: Path of the raw tool output, relative to the run directory.
+      missing:
+        multivalued: true
+        inlined_as_list: true
+        range: DifferentialExpressionMissing
+        description: Requested cell sets that produced no rows, with the reason.
+      notes:
+        description: Free-text notes.
+
+  DifferentialExpressionMissing:
+    description: A requested cell set a DE run produced no rows for.
+    attributes:
+      source_label:
+        required: true
+      reason:
+        description: The reason the tool gave.
+
+  DifferentialExpressionResultSet:
+    tree_root: true
+    description: >
+      The rows of one DifferentialExpressionRun, at
+      kb/de_runs/{run_id}/de_results.yaml. Written by an importer from the
+      raw tool output; never by hand. Each cell set's rows are a ranked,
+      truncated list: a gene missing from it has not been shown to be
+      unexpressed. Check expression before using absence as evidence.
+    attributes:
+      run_id:
+        required: true
+        description: DifferentialExpressionRun.id this result set belongs to.
+      rows:
+        required: true
+        multivalued: true
+        inlined_as_list: true
+        range: DifferentialExpressionRow
+
+  DifferentialExpressionRow:
+    description: One gene of one cell set's DE list against one comparator.
+    attributes:
+      source_label:
+        required: true
+        description: The cell set, as the dataset labels it.
+      source_accession:
+        description: Reference taxonomy accession of the cell set; only when the run has a taxonomy_id.
+      comparator_label:
+        required: true
+        description: >
+          What the cell set was compared with: "all other cells" (of this
+          dataset; see the run's dataset_scope), or the label of the
+          comparator cell set in the same annotation field.
+      comparator_accession:
+        description: Reference taxonomy accession of the comparator cell set; only when the run has a taxonomy_id.
+      n_cells:
+        range: integer
+        description: Cells in the cell set.
+      gene:
+        required: true
+        range: GeneDescriptor
+        inlined: true
+        description: >
+          The gene. name_in_source is the dataset's name for it; ncbi_gene_id
+          and symbol are set when the run has a taxonomy_id and the name
+          resolves to one gene.
+      rank:
+        required: true
+        range: integer
+        description: 1-based position in this cell set's list, by the run's sort_by.
+      log_fold_change:
+        range: float
+      score:
+        range: float
+      p_value:
+        range: float
+      method:
+        required: true
+        description: >
+          How this row was computed, as the source reports it, e.g. CAP's
+          "precomputed" or "on-demand", or "Seurat FindMarkers (Wilcoxon)".
+          One run can mix methods. Effect sizes from different methods are on
+          different scales: compare or threshold log fold changes only among
+          rows with the same method.

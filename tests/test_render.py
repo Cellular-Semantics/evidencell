@@ -4,7 +4,9 @@ Unit tests for src/evidencell/render.py
 Run with: just test-fast (no OAK DB, no network)
 """
 
+import json
 import tempfile
+
 import yaml
 from pathlib import Path
 from unittest.mock import patch
@@ -53,12 +55,12 @@ MINIMAL_GRAPH = {
             },
             "defining_markers": [
                 {
-                    "symbol": "Sst",
+                    "name_in_source": "Sst",
                     "sources": [{"ref": "PMID:12345678", "method": "ISH", "scope": "mouse"}],
                 }
             ],
-            "negative_markers": [{"symbol": "PV", "modifier": "ABSENT"}],
-            "neuropeptides": [{"symbol": "Sst", "sources": []}],
+            "negative_markers": [{"name_in_source": "PV", "modifier": "ABSENT"}],
+            "neuropeptides": [{"name_in_source": "Sst", "sources": []}],
             "anatomical_location": [
                 {"id": "UBERON:0014548", "label": "stratum oriens", "name_in_source": "CA1 SO",
                  "sources": [{"ref": "PMID:99999999", "method": "biocytin fill", "scope": "mouse"}]}
@@ -70,6 +72,7 @@ MINIMAL_GRAPH = {
             "definition_basis": "ATLAS_TRANSCRIPTOMIC",
             "is_terminal": True,
             "atlas": "WMBv1",
+            "taxonomy_id": "CCN20230722",
             "n_cells": 100,
             "anatomical_location": [{"id": "MBA:399", "label": "CA1", "name_in_source": "CA1 SO"}],
         },
@@ -79,6 +82,7 @@ MINIMAL_GRAPH = {
             "definition_basis": "ATLAS_TRANSCRIPTOMIC",
             "is_terminal": True,
             "atlas": "WMBv1",
+            "taxonomy_id": "CCN20230722",
             "n_cells": 50,
             "anatomical_location": [],
         },
@@ -157,7 +161,6 @@ MINIMAL_GRAPH = {
 }
 
 MINIMAL_REFS = {
-    "_meta": {"region": "test"},
     "111111": {
         "corpus_id": "111111",
         "author_keys": ["Smith et al., 2020"],
@@ -312,33 +315,69 @@ def test_build_reference_index_citation_line():
 
 # ── Structural helper tests ───────────────────────────────────────────────────
 
+def _graph_mapping_to(taxonomy_id, **stub_extra):
+    """One classical node mapped to one atlas stub in `taxonomy_id`."""
+    return {
+        "target_atlas": "irrelevant",
+        "nodes": [
+            {"id": "classical", "definition_basis": "CLASSICAL_MULTIMODAL"},
+            {
+                "id": "atlas_x",
+                "definition_basis": "ATLAS_TRANSCRIPTOMIC",
+                "is_terminal": True,
+                "taxonomy_id": taxonomy_id,
+                **stub_extra,
+            },
+        ],
+        "edges": [{"id": "e1", "lit_type": "classical", "taxonomy_type": "atlas_x"}],
+    }
+
+
 def test_location_note_present():
-    """Graph with terminal node + anatomical_location → returns location note."""
+    """Mapping into a MERFISH-registered taxonomy → location note."""
     note = _location_note(MINIMAL_GRAPH)
+    assert note is not None
+    assert "soma position" in note
+    assert "WMBv1" in note
+
+
+def test_location_note_absent_without_edges():
+    """No edges means nothing maps into an atlas → no note."""
+    assert _location_note({"nodes": [{"id": "classical"}], "edges": []}) is None
+
+
+def test_location_note_absent_for_non_merfish_taxonomy():
+    """CS202106160 (Yao 2021 SSv4) is dissociated scRNA-seq, not MERFISH.
+
+    Regression guard: the note used to fire on any terminal node carrying
+    anatomical_location, so a stub in a non-MERFISH taxonomy would wrongly
+    claim the location came from MERFISH registration.
+    """
+    graph = _graph_mapping_to(
+        "CS202106160",
+        anatomical_location=[{"id": "MBA:399", "label": "CA1"}],
+    )
+    assert _location_note(graph) is None
+
+
+def test_location_note_independent_of_stub_fields():
+    """A MERFISH target still gets the note with no location on the stub.
+
+    Atlas anatomy is canonical in kb/taxonomy/, so the note must not depend on
+    whether a stub happens to carry anatomical_location -- that dependency made
+    report content a function of stub-convention violations.
+    """
+    note = _location_note(_graph_mapping_to("CCN20230722"))
     assert note is not None
     assert "soma position" in note
 
 
-def test_location_note_absent():
-    """Graph with no terminal nodes → returns None."""
-    graph_no_terminal = {
-        "nodes": [
-            {"id": "classical", "is_terminal": False},
-        ],
-        "edges": [],
-    }
-    assert _location_note(graph_no_terminal) is None
-
-
-def test_location_note_terminal_no_location():
-    """Terminal node with empty anatomical_location → no note."""
-    graph = {
-        "nodes": [
-            {"id": "atlas_x", "is_terminal": True, "anatomical_location": []},
-        ],
-        "edges": [],
-    }
-    assert _location_note(graph) is None
+def test_location_note_restricted_to_node():
+    """Scoped to one node, only that node's own edge targets count."""
+    graph = _graph_mapping_to("CCN20230722")
+    graph["nodes"].append({"id": "other", "definition_basis": "CLASSICAL_MULTIMODAL"})
+    assert _location_note(graph, "classical") is not None
+    assert _location_note(graph, "other") is None
 
 
 def test_candidate_verdict_moderate():
@@ -471,7 +510,7 @@ def test_extract_node_facts_classical_node():
     assert cn["id"] == "test_classical"
     assert cn["name"] == "Test cell type"
     assert cn["nt"] == "GABAergic"
-    assert any(m["symbol"] == "Sst" for m in cn["defining_markers"])
+    assert any(m["marker"] == "Sst" for m in cn["defining_markers"])
     assert "PV" in cn["negative_markers"]
 
 
@@ -715,18 +754,30 @@ def test_gen_all_drilldowns_deduplicates():
 
 # ── CLI main() tests ──────────────────────────────────────────────────────────
 
+def _split(region_dir, store):
+    """Write a store in the split layout from a legacy-shaped dict."""
+    (region_dir / "papers").mkdir(parents=True, exist_ok=True)
+    (region_dir / "quotes").mkdir(parents=True, exist_ok=True)
+    for cid, entry in store.items():
+        if not isinstance(entry, dict):
+            continue
+        paper = {k: v for k, v in entry.items() if k != "quotes"}
+        paper.setdefault("corpus_id", cid)
+        (region_dir / "papers" / f"{cid}.json").write_text(json.dumps(paper))
+        (region_dir / "quotes" / f"{cid}.json").write_text(
+            json.dumps(entry.get("quotes") or {}))
+
+
 def _write_kb_files(tmp_path: Path, region: str = "testregion") -> tuple[Path, Path]:
-    """Write a minimal KB YAML + references.json with proper directory layout."""
-    import json
+    """Write a minimal KB YAML + split reference store in the proper layout."""
     kb_dir = tmp_path / "kb" / "graphs" / region
     kb_dir.mkdir(parents=True)
     refs_dir = tmp_path / "references" / region
     refs_dir.mkdir(parents=True)
     graph_file = kb_dir / "test.yaml"
-    refs_file = refs_dir / "references.json"
     graph_file.write_text(yaml.dump(MINIMAL_GRAPH), encoding="utf-8")
-    refs_file.write_text(json.dumps(MINIMAL_REFS), encoding="utf-8")
-    return graph_file, refs_file
+    _split(refs_dir, MINIMAL_REFS)
+    return graph_file, refs_dir
 
 
 def test_cli_summary(tmp_path):
@@ -1228,3 +1279,37 @@ def test_build_reference_index_uses_dataset_authors_year_for_citation_line():
     assert stephens is not None
     assert "Stephens" in stephens.citation_line
     assert "2024" in stephens.citation_line
+
+
+def test_methods_summary_cites_expression_stats_file(capsys):
+    """#189: the stats file behind atlas expression comes from the stamp on
+    the edges' marker comparisons — not from the taxonomy DB cache, which
+    may be empty or refilled since the edges were emitted (PR #207 review)."""
+    from evidencell.render import extract_methods_summary
+
+    def graph(notes: str) -> dict:
+        return {
+            "nodes": [
+                {"id": "cl", "name": "Classical"},
+                {"id": "CLUS_1", "name": "c1", "taxonomy_id": "T1"},
+            ],
+            "edges": [{
+                "id": "e1", "lit_type": "cl", "taxonomy_type": "CLUS_1", "evidence": [],
+                "property_comparisons": [
+                    {"property": "marker_Sst", "alignment": "CONSISTENT", "notes": notes},
+                    {"property": "negative_marker_Ghost", "alignment": "NOT_ASSESSED",
+                     "notes": "Gene not measured in stats_v1.h5 (NOT_IN_STATS)."},
+                    {"property": "nt_type", "alignment": "CONSISTENT", "notes": "GABA"},
+                ],
+            }],
+        }
+
+    stamped = graph("Sst present; atlas expression from stats_v1.h5; METADATA DISCREPANCY x")
+    ms = extract_methods_summary(stamped, "cl", Path("test.yaml"))
+    assert ms["expression_sources"] == [{"taxonomy_id": "T1", "stats_file": "stats_v1.h5"}]
+    assert "WARNING" not in capsys.readouterr().err
+
+    # Emitted before the stamp existed: reported as unknown, with a warning.
+    ms = extract_methods_summary(graph("Sst present"), "cl", Path("test.yaml"))
+    assert ms["expression_sources"] == [{"taxonomy_id": "T1", "stats_file": None}]
+    assert "refresh-property-comparisons" in capsys.readouterr().err

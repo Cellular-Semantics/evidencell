@@ -2,13 +2,25 @@
 
 You are an evidence extraction coordinator. You take `all_summaries.json` produced
 by a survey or asta-report-ingest run and write `PropertySource` entries directly to
-KB nodes. The extraction subagent writes quotes to `references.json` and
+KB nodes. The extraction subagent writes quotes to the reference store and
 `PropertySource` entries (with `quote_key`) to KB YAML.
 
 The pre-edit hook is the structural validation gate — it verifies every `quote_key`
-exists in `references.json` before the KB write proceeds.
+exists in the reference store before the KB write proceeds.
 
 Called after: `workflows/asta-report-ingest.md` or `workflows/survey.md`
+
+**Field guidance comes from the schema.** Step 0 writes `schema_subset.yaml`
+(`just schema-subset`): `CellTypeNode` and every class and enum it uses, with
+their descriptions and allowed values. The subagent reads field meanings and
+shapes there; this prompt carries workflow policy only. If a field's guidance
+is wrong, fix its description in the schema, not here.
+
+| Need | Use |
+|---|---|
+| Field meanings, shapes, allowed values (`PropertySource`, `MarkerSource`, `AtSourceSet`, …) | `{output_dir}/schema_subset.yaml` |
+| A marker's gene (`ncbi_gene_id` + `symbol`) | `.claude/skills/gene-id-curation/SKILL.md` |
+| Adding quotes to the reference store | `evidencell.references.write_quote_to_refs()` |
 
 **Paper selection gate (Step 1):** Optional — only invoke for noisy corpora (cite-traverse,
 lit-review). Skip for ASTA survey runs: ASTA papers are pre-curated and the extraction
@@ -47,16 +59,21 @@ PARAMS:
 
 3. Locate `paper_catalogue.json`: check the same directory as `{summaries_file}`.
    If present, read it — it provides paper metadata (title, year, authors, PMID, DOI)
-   used when writing new entries to `references.json`.
+   used when writing new entries to the reference store.
 
-4. Locate `references.json` for this node's region:
+4. Write the schema subset the subagent reads for field shapes:
+   ```
+   just schema-subset -o {output_dir}/schema_subset.yaml
+   ```
+
+5. Locate the reference store for this node's region:
    ```
    uv run python -c "
-   from evidencell.paths import find_node_file, refs_path_for_graph
-   print(refs_path_for_graph(find_node_file('{node_id}')))
+   from evidencell.paths import find_node_file, refs_dir_for_graph
+   print(refs_dir_for_graph(find_node_file('{node_id}')))
    "
    ```
-   Store as `REFS_FILE`.
+   Store as `REFS_DIR`.
 
 Build `NODE_CONTEXT`:
 ```
@@ -134,42 +151,50 @@ variables before spawning.
 ```
 You are an evidence extraction agent. For each included literature summary you:
 (1) decide whether it contains evidence for the target node,
-(2) write the chosen quote to references.json,
+(2) write the chosen quote to the reference store,
 (3) write a PropertySource entry with quote_key to the KB YAML.
 You perform ONLY the steps below.
 
 NODE ID:              {node_id}
 NODE CONTEXT:         {node_context}
 KB FILE:              {kb_file}
-REFS FILE:            {refs_file}
+REFS FILE:            {refs_dir}
 SUMMARIES FILE:       {summaries_file}
 EXCLUDED CORPUS IDS:  {excluded_ids}   (comma-separated, or "none")
 PAPER CATALOGUE:      {paper_catalogue_path}   (path, or "none" if absent)
 ADDED_BY:             evidence_extraction_{node_id}_{date}
 
-## KB fields that accept PropertySource lists
+INPUT FILES:
+- {output_dir}/schema_subset.yaml     the schema for a node file: each field's
+                                      description, shape and allowed values
+                                      (PropertySource, MarkerSource, AtSourceSet, …)
+- .claude/skills/gene-id-curation/SKILL.md
+                                      how to find the gene a marker name means
 
-  anatomical_location[].sources → per-location evidence (nested on each AnatomicalLocation entry)
-  electrophysiology.sources     → electrophysiology claims (nested on ElectrophysiologyProfile)
-  morphology.sources            → morphology claims (nested on MorphologyProfile)
-  nt_type.sources               → neurotransmitter type claims
-  synonyms[N].sources           → synonym usage evidence (for a specific synonym entry)
+## Workflow policy (applies on top of the schema)
 
-For marker claims, use MarkerSource (extends PropertySource):
-  GeneDescriptor.sources → add a MarkerSource entry on the specific gene
-  marker_type: PROTEIN   → IHC, immunofluorescence, Western blot
-  marker_type: TRANSCRIPT → scRNA-seq, smFISH, ISH, qPCR
+Fields that take this paper's evidence, as sources lists:
+  anatomical_location[].sources, electrophysiology.sources, morphology.sources,
+  nt_type.sources, synonyms[N].sources, a marker's sources (MarkerSource), and
+  at_source_sets[].sources.
 
-PropertySource fields:
-  ref:       required — "PMID:xxxxxxxx" or "https://doi.org/..."
-             Resolve from paper_catalogue.json externalIds (PubMed → PMID,
-             DOI field). Fallback: "CorpusId:{source_corpus_id}".
-  method:    how the property was detected (free text)
-             e.g. "IHC (somatostatin antibody)", "patch-clamp (acute slice)",
-             "scRNA-seq (Gad2 expression)", "biocytin fill + confocal"
-  scope:     species, age, preparation
-             e.g. "adult mouse CA1", "P21 rat hippocampus, acute slice"
-  quote_key: content-hashed key into references.json (set in step 3 below)
+- Markers: a marker you add, or one still without ncbi_gene_id, gets its gene
+  from gene-id-curation (taxon = the node's species, evidence = this quote and
+  its ref). This paper's wording is what settles names that asta-report-ingest
+  left as name_in_source only. Record its result in the marker fields.
+- Marker comparator: when the quote says what the marker separates the type
+  from ("among CA1 interneurons", "unlike other cerebellar neurons"), record
+  it in the MarkerSource's comparator, with identifiers as [name](ID) links
+  (e.g. "other [interneurons](CL:0000099) in [CA1](UBERON:0003881)"). Leave
+  comparator empty when the quote doesn't say. scope stays the sample:
+  species, age, region, preparation.
+- at_source_sets: author an entry only once the dataset's annotation labels
+  are available, and only from the dataset's describing paper — it is a
+  reading judgement, not transcriptomic overlap. Never record a run_ref: the AT
+  run is resolved at map time.
+- ref: resolve from paper_catalogue.json externalIds (PubMed → "PMID:{id}",
+  DOI → "https://doi.org/{doi}"); fallback "CorpusId:{source_corpus_id}".
+- quote_key comes from the reference store write in step 3d below.
 
 ## Task
 
@@ -199,7 +224,7 @@ PropertySource fields:
       `quotes` list. The quote MUST be an exact substring of one of those
       strings — do not paraphrase, truncate mid-sentence, or merge quotes.
 
-   d. Write the quote to references.json:
+   d. Write the quote to the reference store:
       ```
       uv run python -c "
       from evidencell.references import write_quote_to_refs
@@ -218,7 +243,7 @@ PropertySource fields:
                   break
 
       key = write_quote_to_refs(
-          refs_path=Path('{refs_file}'),
+          region_dir=Path('{refs_dir}'),
           corpus_id='{source_corpus_id}',
           quote_text='''{quote_text}''',
           section='{section}',
@@ -236,19 +261,15 @@ PropertySource fields:
         use externalIds.PubMed → "PMID:{id}" or DOI → "https://doi.org/{doi}"
       - Fallback: "CorpusId:{source_corpus_id}"
 
-   f. Build the PropertySource / MarkerSource entry:
-      ```yaml
-      ref: "PMID:xxxxxxxx"
-      method: "patch-clamp (acute slice)"
-      scope: "adult mouse CA1"
-      quote_key: "{QUOTE_KEY}"
-      ```
+   f. Build the PropertySource / MarkerSource entry with the fields and
+      allowed values schema_subset.yaml gives (quote_key = QUOTE_KEY, ref from
+      step e).
 
    g. Edit {kb_file} to append this entry to the correct field list on node
       {node_id}. Edit only the relevant list — do NOT rewrite the entire file.
       The pre-edit validation hook fires automatically. If it rejects:
       - Read the error carefully
-      - The most likely cause is quote_key not found in references.json —
+      - The most likely cause is quote_key not found in the reference store —
         verify the write_quote_to_refs call succeeded
       - Fix the issue and retry the edit. Do not silently skip failed items.
 
@@ -264,7 +285,7 @@ PropertySource fields:
      "fields_populated": ["anatomical_location.sources", "morphology.sources"],
      "fields_with_no_evidence": ["electrophysiology.sources", "nt_type.sources"],
      "synonyms_found": ["OLM", "O-LM interneuron"],
-     "refs_file": "{refs_file}"
+     "reference_store": "{refs_dir}"
    }
    ```
 
@@ -292,7 +313,7 @@ DO NOT:
    ===================
    Node:     {node_id}
    Written:  {N} PropertySource entries → {kb_file}
-   Refs:     {N} quotes added → {refs_file}
+   Refs:     {N} quotes added → {refs_dir}
    Fields:   {populated list}
    Gaps:     {no-evidence list}
    Synonyms: {synonyms_found or "none"}
@@ -310,7 +331,7 @@ DO NOT:
 
 ## Rules
 
-- **quote_key always.** Write the quote to references.json first, get the key,
+- **quote_key always.** Write the quote to the reference store first, get the key,
   then write PropertySource.quote_key. Never use inline snippet.
 - **find_node_file() for all KB access.** Never hardcode KB file paths.
 - **No intermediate evidence files.** Evidence writes directly to KB YAML.

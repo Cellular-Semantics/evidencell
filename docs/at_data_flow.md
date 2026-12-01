@@ -71,32 +71,31 @@ without the `at_run_` prefix; the `index.yaml` registers it under
 the prefixed ID for consistency. Rename if a future commit
 touches that run.
 
-### `research/{region}/at/{classical_node}_{taxonomy}_f1.json`
+### Stage A AT signal — from `at_source_sets`, not a file
 
-**Status: legacy / inconsistent.** Pre-dates the structured
-`at_results.yaml` convention. Currently exists in only one place:
-`research/hippocampus/at/olm_hippocampus_CCN20230722_f1.json`.
+**Removed:** the legacy `research/{region}/at/{classical}_{taxonomy}_f1.json`
+artifact (and its producer `just at-extract-f1`). It was a hand-made,
+source-agnostic cache of "AT hits above F1 floor" that Stage A
+`find_candidates` read as a discovery hint. It has been replaced by a
+direct derivation from the node's curated `at_source_sets` (see below),
+so there is no on-disk hint file to drift.
 
-Purpose (historical): per-classical-node "AT hits above F1 floor"
-filtered view, used by Stage A `find_candidates` as a discovery
-hint. Filters one source label (e.g. `Sst-OLM`) above an F1 floor
-(0.2) into a list of candidate targets.
-
-**Cleanup recommendation:** regenerate from `at_results.yaml` via
-a new `just refresh-at-research-hits {region} {classical_node}`
-recipe, or remove entirely if the discovery pipeline can now read
-`at_results.yaml` directly. Either way, the file's current contents
-are *correct* (every F1 row matches the canonical CSV/YAML), but
-its provenance is unrecorded and it can drift silently. Filed as
-a deferred follow-up; do not write new files in this shape.
+Stage A now builds its `at_hits` / `at_bypass` inputs via
+`at_metrics.at_hits_for_node(node.at_source_sets, taxonomy_id)`:
+for each declared `(dataset_accession, source_label)`, resolve the AT
+run with `resolve_run_for_source`, load `at_results.yaml`, and project
+every row for that source above the F1 floor into
+`{atlas_accession → hit}` (best-F1-wins on collision across multiple
+sources). `find_candidates` consumes that map exactly as before — an
+AT-hit atlas cluster gets the F1 score bonus (+3/+2/+1) and bypasses the
+region/NT hard filters. Nodes with no `at_source_sets` get no AT signal.
 
 ### `research/{region}/discovery_candidates*.json`
 
 Output of Stage A `just find-candidates`. Separate concern from AT
 results — these are the Stage A candidate shortlist (markers + region
-+ NT scoring), not the AT signal. AT signal feeds in via Stage A's
-optional consumption of `research/{region}/at/...f1.json` (currently
-disabled where the file is absent). Out of scope for this doc.
++ NT scoring, plus the `at_source_sets`-derived AT signal above). Out of
+scope for this doc.
 
 ### `kb/graphs/{region}/*.yaml` — MappingEdge.evidence[].metrics_by_level
 
@@ -120,6 +119,131 @@ manifest path.
 
 ---
 
+## Node-declared AT source correspondence (`at_source_sets`)
+
+Which annotated cell set in an external dataset corresponds to which
+**classical** cell type is an *agentic judgement* — it requires reading the
+dataset's describing paper and cannot be inferred from transcriptomic overlap
+(issue #126). That judgement lives **on the node**, in
+`CellTypeNode.at_source_sets`, consistent with "properties live on nodes; edges
+compare". Each entry is an `AtSourceSet`:
+
+- `dataset_accession` + `source_label` — stable biology from the paper (the
+  annotated cluster label, e.g. `GABA-52-Calb2-Rgs12`).
+- `correspondence` — `EXACT` / `PARTIAL` / `SUPERSET` / `SUBSET`, so a
+  lumped/partial correspondence is not read as a clean identity.
+- `sources[]` — quote-backed provenance (`quote_key` into `references.json`),
+  same machinery and hook-validation as `defining_markers[].sources`.
+
+The AT **run** that supplies numbers is deliberately *not* recorded on the
+node: re-running AT against a new atlas version must not churn KB YAML. At map
+time `stage_b_emit` resolves it via
+`at_metrics.resolve_run_for_source(dataset_accession, target_taxonomy, source_label)`:
+
+1. Scan `kb/annotation_transfer_runs/*/manifest.yaml` directly (not
+   `index.yaml`, so a stale index can't cause a silent miss) for a matching
+   `(source_dataset_accession, target_taxonomy_id)`.
+2. `(dataset, taxonomy)` is **not unique** (one dataset can back several runs
+   with different source labelings). The real key is `source_label`: keep only
+   runs whose `at_results.yaml` contains a row for it.
+3. One survivor → use it. Multiple → latest by date-stamped run id, with a
+   warning. Zero → `None`, and the emitter writes a loud `NO_EVIDENCE` item
+   rather than silently attaching a wrong source.
+
+`at_source_sets` drives **both pipeline stages**:
+
+- **Stage A (`find_candidates`)** — `at_metrics.at_hits_for_node` resolves each
+  declared source and projects its AT rows into the `at_hits` / `at_bypass`
+  inputs, so the atlas clusters a curated source maps to are surfaced as
+  candidates (F1 score bonus) and exempted from region/NT hard filters. This
+  replaces the removed legacy `_f1.json` hint file.
+- **Stage B (`emit-stage-b`)** — emits **one `ANNOTATION_TRANSFER` evidence item
+  per declared source set per candidate**, including a `NO_EVIDENCE` item when a
+  declared source does *not* transfer to a candidate (negative signal, symmetric
+  with marker/location comparisons).
+
+Nodes with no `at_source_sets` get no AT signal in either stage (full cutover
+from the former atlas-cluster-keyed attachment, which could cite a biologically
+wrong source as positive support).
+
+---
+
+## Query normalisation
+
+What the mapper was told X holds. `cell_type_mapper` takes exactly two
+values on `--type_assignment.normalization`, and the AT pipeline passes
+one of them through at both the convert and the map step:
+
+| Value | X holds | Who normalises |
+|---|---|---|
+| `raw` (default) | raw integer counts | `cell_type_mapper` rescales each cell to CPM and applies log2(x+1) |
+| `log2CPM` | log2(CPM+1) | nobody — X is used as-is |
+
+`log2CPM` exists for datasets published without counts, typically
+full-length Smart-seq2/RSEM TPM tables where no UMI counts exist
+anywhere short of realigning the raw reads. It is a supported upstream
+mode, not a workaround (issue #208).
+
+**It is not equivalent to a counts run, and the difference is not the
+flag.** Two things degrade such a run:
+
+1. **Gene-length normalisation.** TPM divides each gene by effective
+   length; the reference taxonomies are UMI CPM and do not. That is a
+   gene-specific multiplicative factor — a gene-specific *additive
+   offset* in log space, spanning several log2 units across a marker
+   panel. Assignment is Pearson correlation across marker genes
+   (`cell_type_mapper/utils/distance_utils.py::correlation_dot`), which
+   is invariant to per-cell affine shifts but not to per-gene offsets,
+   so the distortion lands directly on the quantity being optimised.
+   `annotation-transfer normalize --gene-lengths` approximately undoes
+   it; without that correction the bias is simply present.
+2. **No integer check.** `convert`'s integer-count test is the gate that
+   catches a mis-prepared matrix, and it does not apply here. The
+   replacement checks — non-negativity, a max-value ceiling, and a
+   de-logged library-size test — are deliberately strict because a
+   wrongly scaled or wrongly based matrix does **not** raise inside
+   `cell_type_mapper`: it correlates near zero against every reference
+   type and collapses every cell onto one label.
+
+Platform difference (full-length vs 3' UMI, detection depth, dropout)
+remains on top of both. Cross-platform mapping is routine; expect lower
+bootstrapping probabilities and wider runner-up spread.
+
+### How it reaches a consumer
+
+The value is recorded once and propagated, so nobody has to open the run
+directory to find out how an F1 was produced:
+
+```
+manifest.yaml: query_normalization   ← set when the run is registered
+        │
+        ├─ emit-stage-b ─────────────→ evidence item:
+        │                                 query_normalization: log2CPM
+        │                                 method: "… , log2CPM query normalization"
+        │                                 explanation: "… CAVEAT: …"
+        │
+        ├─ refresh-at-metrics --apply → re-stamps existing evidence items
+        │                               when the manifest changes
+        │
+        └─ gen-facts ────────────────→ annotation_transfer_runs[].query_normalization
+                                        (and the item's own field, via extras)
+```
+
+Absent means `raw` everywhere — every run predating the field was a
+counts run. Only a non-raw value is written onto evidence items, so
+ordinary runs produce no diff.
+
+The caveat is prose rather than a tier code on purpose: the consumer is
+a report-synthesis agent reading the evidence item, and the thing it
+needs to do with the information ("weigh this F1 as indicative, not
+counts-grade") doesn't survive compression to a flag.
+
+**Not to be confused with** `AnnotationTransferResultSet.normalisation`,
+which names a *variant of the F1 matrix* (e.g. `by_class`, surfaced as
+`at_results_by_class.yaml`) and says nothing about the query scale.
+
+---
+
 ## Source-of-truth table
 
 Use this table when a consumer doesn't know which file to trust.
@@ -131,6 +255,7 @@ Use this table when a consumer doesn't know which file to trust.
 | What numbers does *this specific figure* show? | The figure's `_metrics.json` sidecar | The figure and sidecar are produced together by `at_figures --emit-metrics`. Captions cite the sidecar verbatim. |
 | What does this edge claim about its AT signal? | `MappingEdge.evidence[].metrics_by_level` on the edge YAML | Populated programmatically from `at_results.yaml`. Should never disagree with the canonical file — if it does, that's a bug, file an issue. |
 | What's the pool composition for an AT cohort? | `MappingEdge.evidence[].source_groups` on the edge YAML | Structural; lists raw `source_label` members. Joins back to `source_label` column in `at_results.yaml`. |
+| How was the query normalised for this run? | `kb/annotation_transfer_runs/{run_id}/manifest.yaml` → `query_normalization` | Absent = `raw`. Copied onto each evidence item the run backs; see § "Query normalisation". |
 | Where does the AT pipeline write its raw output? | `f1_*.csv` + `mmc_results.csv` in the run dir | Retained for audit; **migrate to `at_results.yaml` before downstream consumption** — see `just migrate-at-metrics`. |
 
 ---
@@ -247,6 +372,17 @@ Two readings considered:
    at `kb/taxonomy/{taxonomy_id}/{taxonomy_id}.db`. One lookup per
    level.
 
+**Level-aware `supports_default` (issue #126 pt 5).** Under lineage-aware,
+`metrics_by_level` can carry a strong F1 at a *coarse* ancestor level (e.g.
+subclass) while the edge's own level is weak. `compute_edge_metrics` therefore
+gates `SUPPORT` on the edge target's own rank or finer: `SUPPORT` only when an
+F1 ≥ 0.6 exists at a row whose `taxonomy_rank` ≤ the edge target's own rank; a
+coarse-only ≥ 0.6 match falls through to `PARTIAL`. The reported `best_f1_score`
+/ `best_mapping_rank` remain the global best across emitted rows — only the
+support verdict is level-gated. When the taxonomy DB is unavailable (no ancestor
+lineage resolved), the rank gate is skipped and the pre-#126 global-best
+threshold applies.
+
 **Naming issue, deferred.** Under lineage-aware, each row's
 `best_target_accession` is the *ancestor of B at that row's level*,
 not the "best" of anything. The slot name is misleading. We've
@@ -267,7 +403,8 @@ goes in its own slot. Tracked in [#TBD — to be filed].
 | Run AT pipeline | external (MapMyCells) | `mmc_results.csv`, `f1_*.csv` in run dir | source `.h5ad`, target taxonomy precomputed stats |
 | Register a new AT run | `just register-at-run` | `kb/annotation_transfer_runs/index.yaml` | manifest.yaml in each run dir |
 | Migrate raw CSV → structured YAML | `just migrate-at-metrics` (or `python -m evidencell.at_metrics migrate-all`) | `at_results.yaml` (or `_<variant>.yaml`) in each run dir | `f1_*.csv` + manifest in each run dir |
-| Stage B: create MappingEdge with AT evidence | LLM subagent via `workflows/map-cell-type.md` Step 3 | identifying fields only (`run_ref`, `source_cluster_label`, `method`, `target_atlas`, `explanation`) on the AT evidence item | classical node, atlas node, discovery_candidates.json |
+| Stage A: candidate discovery AT signal | `just find-candidates` (mechanical) | in-memory `at_hits` / `at_bypass` feeding the candidate shortlist + `at_signal` on `discovery_score` (no file) | classical node (`at_source_sets`), `at_results.yaml` (via `at_metrics.at_hits_for_node` → `resolve_run_for_source`) |
+| Stage B: create MappingEdge with AT evidence | `just emit-stage-b` (mechanical) | one AT evidence item per declared `at_source_sets` entry per candidate: `run_ref` (resolved from `(dataset_accession, target_taxonomy, source_label)`), `source_dataset_accession`, `source_cluster_label`, `correspondence`, `target_atlas`, `supports` (level-aware default), `metrics_by_level`, `explanation`; a `NO_EVIDENCE` item when the source doesn't transfer or can't be resolved | classical node (`at_source_sets`), atlas node, discovery_candidates.json, `at_results.yaml` (via `compute_edge_metrics`) |
 | Populate metrics_by_level | `just refresh-at-metrics --apply` (or `python -m evidencell.at_metrics refresh --apply`) | `metrics_by_level`, `f1_source_relpath`, `supports` (suggested) on every AT evidence item with a `run_ref` | `at_results.yaml` (via `compute_edge_metrics`) |
 | Render figure for a report | `just gen-at-figure {run_id} ...` | `figures/*.png` + `figures/*_metrics.json` | `at_results.yaml` (or legacy CSV when YAML not yet migrated) |
 | Stage C: synthesise report verdict | LLM agent via `workflows/gen-report.md` | `confidence`, `confidence_score`, `rationale`, `report_path`, `rationale_source_hash`, `rationale_generated_at` (+ optionally `source_groups[*].rationale`) on the MappingEdge | edge YAML, gen-facts pre-pass, figure sidecars |
@@ -283,13 +420,9 @@ File an issue.
    to match the convention (one-line `git mv` + update `index.yaml`).
    Defer to a session that also regenerates the manifest path
    references.
-2. **Regenerate `research/hippocampus/at/olm_hippocampus_CCN20230722_f1.json`**
-   from `at_results.yaml`, or remove if Stage A no longer consumes it.
-   Adopt one shape (regenerate-on-demand recipe vs persistent file)
-   for all classical nodes, not just OLM.
-3. **Fix Bhatt 2025 DG run** — has a manifest but no F1 CSV; pipeline
+2. **Fix Bhatt 2025 DG run** — has a manifest but no F1 CSV; pipeline
    output incomplete. Re-run or remove the manifest.
-4. **Per-row slot rename** in `AnnotationTransferLevelResult` — see
+3. **Per-row slot rename** in `AnnotationTransferLevelResult` — see
    the lineage-aware decision record above. Coordinate with a
    report-time agent change that introduces a separate headline
    conclusion field.

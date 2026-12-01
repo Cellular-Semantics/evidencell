@@ -1,0 +1,1004 @@
+name: Dentate Gyrus Adult Neurogenesis Lineage
+description: 'Evidence graph for the full adult neurogenesis lineage in the dentate gyrus, from type-2a neural progenitor through type-2b progenitor, neuroblast (type-3), immature granule neuron, to terminally differentiated mature granule neuron. Classical cell types defined by marker expression and maturational stage. CL terms: CL:9900003 (type-2a), CL:9900004 (type-2b), CL:9900001 (neuroblast), CL:9900002 (immature GN), CL:2000089 (mature GN).
+
+  '
+brain_region:
+  id: UBERON:0001885
+  label: dentate gyrus of hippocampal formation
+  name_in_source: dentate gyrus
+target_atlas: Allen Brain Cell Atlas CCN20230722
+species:
+creation_date: '2026-04-14'
+nodes:
+  - id: dg_mature_granule_neuron
+    name: Dentate Gyrus Mature Granule Neuron
+    definition_basis: CLASSICAL_MULTIMODAL
+    species:
+      id: NCBITaxon:39107
+      label: Murinae
+      name_in_source: "Mice; Rats (MeSH organisms of cited primary papers; inferred, #216)"
+    anatomical_location:
+      - id: UBERON:0001885
+        label: dentate gyrus of hippocampal formation
+        name_in_source: granule cell layer (GCL)
+    nt_type:
+      name_in_source: glutamatergic
+      cl_terms:
+        - id: CL:0000679
+          label: glutamatergic neuron
+          name_in_source: glutamatergic
+      sources:
+        - ref: PMID:26056581
+          method: review (adult neurogenesis)
+          scope: adult dentate gyrus
+          quote_key: 8479504_1542ed61
+        - ref: PMID:25954142
+          method: review (neurogenesis)
+          scope: adult dentate gyrus
+          quote_key: 625292_ff3f8b1d
+    defining_markers:
+      - name_in_source: Calbindin
+        symbol: Calb1
+        ncbi_gene_id: "NCBIGene:12307"
+        sources:
+          - ref: PMID:40519263
+            method: review (marker classification)
+            scope: adult dentate gyrus — stage 6
+            quote_key: 279046466_998847af
+            marker_type: NOT_STATED
+      - name_in_source: NeuN
+        symbol: Rbfox3
+        ncbi_gene_id: "NCBIGene:52897"
+        sources:
+          - ref: PMID:40519263
+            method: review (marker classification)
+            scope: adult dentate gyrus — stage 6
+            quote_key: 279046466_998847af
+            marker_type: NOT_STATED
+      - name_in_source: Tbr1
+        symbol: Tbr1
+        ncbi_gene_id: "NCBIGene:21375"
+        sources:
+          - ref: PMID:18385329
+            method: "Tbr2-GFP transgene study; assay for Tbr1 not named in abstract (full text not retrieved)"
+            scope: adult mouse hippocampus
+            quote_key: 15727849_56e1c8ef
+            marker_type: NOT_STATED
+    negative_markers:
+      - name_in_source: DCX
+        symbol: Dcx
+        ncbi_gene_id: "NCBIGene:13193"
+      - name_in_source: Nestin
+        symbol: Nes
+        ncbi_gene_id: "NCBIGene:18008"
+      - name_in_source: PSA-NCAM
+        ncbi_gene_id:
+    neuropeptides: []
+    cl_mapping:
+      cl_term:
+        id: CL:2000089
+        label: dentate gyrus granule cell
+        name_in_source: dentate gyrus granule cell
+      mapping_type: EXACT
+      mapping_notes: 'CL:2000089 (dentate gyrus granule cell) is an exact match — defined as a granule cell with soma in the dentate gyrus cell layer, with characteristic cone-shaped tree of spiny apical dendrites projecting to CA3. PMID:17765709 is cited in the CL definition.
+
+        '
+    definition_references:
+      - PMID:40519263
+      - PMID:26056581
+      - PMID:16399667
+      - PMID:31068541
+      - PMID:19482889
+      - PMID:11875571
+      - PMID:15107864
+      - PMID:29335606
+      - GEO:GSE95315
+    is_terminal: false
+    notes: 'Terminal differentiation endpoint of the adult neurogenesis lineage in the dentate gyrus. Tis21 expression decreases in mature granule cells compared to the maturing stage (Attardo et al. 2009). No subtypes discussed in this report. DUPLICATE RECORD, MERGE DEFERRED: ''dg_mature_granule_neuron_imn'' in kb/graphs/immature_neurons/20260422_immature_neurons_report_ingest.yaml carries the identical name and describes the same cell type, curated independently as part of a cross-region immature-neuron survey. That record contributes colocated_types this one lacks. Merging them is a curator decision that has not been made. Do not treat the two as independent types. PSA-NCAM (negative marker; no source cited for it) is polysialylated NCAM, a glycoform of NCAM1 made by St8sia2/St8sia4; it names no single gene, so it has no ncbi_gene_id and is not measured against atlas expression.'
+  - id: CS20230722_CLUS_0506
+    name: 0506 DG Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0506
+  - id: CS20230722_CLUS_0503
+    name: 0503 DG Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0503
+  - id: CS20230722_CLUS_0507
+    name: 0507 DG Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0507
+  - id: CS20230722_CLUS_0502
+    name: 0502 DG Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0502
+  - id: CS20230722_CLUS_0505
+    name: 0505 DG Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0505
+  - id: CS20230722_CLUS_0508
+    name: 0508 DG Glut_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0508
+  - id: CS20230722_CLUS_0504
+    name: 0504 DG Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0504
+  - id: CS20230722_CLUS_0510
+    name: 0510 DG Glut_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0510
+  - id: CS20230722_CLUS_0509
+    name: 0509 DG Glut_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0509
+edges:
+  - id: edge_dg_mature_granule_neuron_to_CS20230722_CLUS_0506
+    lit_type: dg_mature_granule_neuron
+    taxonomy_type: CS20230722_CLUS_0506
+    relationship: skos:broadMatch
+    property_comparisons:
+      - property: nt_type
+        node_a_value: glutamatergic
+        node_b_value: Glut (Slc17a7/vGLUT1 nt_marker)
+        alignment: CONSISTENT
+      - property: location_soma
+        node_a_value: granule cell layer (GCL); UBERON:0001885
+        node_b_value: DG do (dorsal outer GCL); HIP:0.99
+        alignment: CONSISTENT
+        notes: 'GCL subdivision: DG do (dorsal outer GCL). HIP:0.99 hippocampal allocation.'
+      - property: marker_Calbindin
+        node_a_value: Calbindin (Calb1); PROTEIN; positive (cardinal mature marker)
+        node_b_value: not in atlas defining_markers; precomputed stats Calb1 mean = 3.62
+        alignment: CONSISTENT
+        notes: Calb1 mRNA confirmed by precomputed stats (WMBv1); protein/mRNA gap resolved in favour of CONSISTENT
+      - property: marker_NeuN
+        node_a_value: NeuN (Rbfox3); PROTEIN; positive (postmitotic marker)
+        node_b_value: not in atlas defining_markers; precomputed stats Rbfox3 mean = 0.25
+        alignment: APPROXIMATE
+        notes: Rbfox3 mRNA present but low (scRNAseq sensitivity < IHC nuclear protein); APPROXIMATE retained
+      - property: marker_Tbr1
+        node_a_value: Tbr1; PROTEIN; positive (postmitotic granule neuron TF; Hodge et al. 2008)
+        node_b_value: not in atlas defining_markers; precomputed stats Tbr1 mean = 0.68
+        alignment: CONSISTENT
+        notes: Tbr1 mRNA confirmed by precomputed stats (WMBv1); protein/mRNA gap resolved in favour of CONSISTENT
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: SUPPORT
+        explanation: 'Cluster CS20230722_CLUS_0506 is within the DG Glut subclass (CL:2000089 EXACT mapping). Discovery composite score 0.69. Core TF/MERFISH markers: Glis3, Neurod2, Prox1, St18. Neuropeptides: Cck. Soma: DG do (dorsal outer GCL) (HIP:0.99). All DG Glut clusters share Glis3/Neurod2/Slc17a7 mature granule core; classical protein markers Calbindin/NeuN/Tbr1 absent from atlas — protein-transcriptome gap.'
+        atlas: Allen Brain Cell Atlas CCN20230722
+        cell_set_accession: CS20230722_CLUS_0506
+      - evidence_type: LITERATURE
+        supports: SUPPORT
+        explanation: Establishes stage-6 mature identity as DCX−/NeuN+/Calbindin+. DG Glut clusters collectively represent this terminal state; absence of DCX/Eomes and presence of mature TF core (Glis3, Neurod2) distinguishes them from upstream neuroblast and immature GN clusters.
+        reference: PMID:40519263
+        snippet: Neuroblasts progress toward immature postmitotic granule neurons co-expressing DCX and NeuN (stage 5), and eventually become terminally differentiated neurons (stage 6) expressing calbindin and NeuN.
+        study_type: REVIEW
+      - evidence_type: LITERATURE
+        supports: SUPPORT
+        explanation: Confirms Tbr1 marks terminally differentiated postmitotic granule cells. DG Glut clusters represent the Tbr1+ mature stage even though Tbr1 does not appear as a cluster-distinguishing marker.
+        reference: PMID:18385329
+        snippet: Tbr1 expression was observed only in postmitotic granule cells and was not detected in progenitor cells, because Tbr1 never colocalized with nestin-GFP.
+        study_type: EXPERIMENTAL
+      - evidence_type: ANNOTATION_TRANSFER
+        run_ref: at_run_20260427_hochgerner2018_dg_mmc_wmbv1
+        supports: SUPPORT
+        explanation: MapMyCells transfer of Hochgerner 2018 Granule-mature cells (n=1712; GSE95315) to WMBv1. Cluster 0506 DG Glut_2 is the best cluster match (F1=0.665, coverage=0.833, purity=0.553). Subclass 037 DG Glut achieves F1=0.711 (coverage=0.980). High group purity (83% of confident cluster-level cells map to 0506) confirms this as the primary atlas correlate of mature granule neurons in Hochgerner 2018.
+        source_dataset_accession: GEO:GSE95315
+        source_cluster_label: Granule-mature
+        n_cells_total: 1712
+        target_atlas: WMBv1
+        method: MapMyCells hierarchical algorithm (cell_type_mapper v1.7.1, from_specified_markers)
+        bootstrap_threshold: 0.8
+        n_cells_after_filter: 1190
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 04 DG-IMN Glut
+            best_target_accession: CS20230722_CLAS_04
+            f1_score: 0.42424242424242425
+            n_cells_mapped: 182
+            median_bootstrap: 0.88
+            coverage: 0.900990099009901
+            purity: 0.2774390243902439
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 037 DG Glut
+            best_target_accession: CS20230722_SUBC_037
+            f1_score: 0.7029945999018163
+            n_cells_mapped: 716
+            median_bootstrap: 1.0
+            coverage: 0.9875862068965517
+            purity: 0.5457317073170732
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0137 DG Glut_2
+            best_target_accession: CS20230722_SUPT_0137
+            f1_score: 0.5835579514824798
+            n_cells_mapped: 433
+            median_bootstrap: 0.95
+            coverage: 0.7110016420361248
+            purity: 0.4948571428571429
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 0506 DG Glut_2
+            best_target_accession: CS20230722_CLUS_0506
+            f1_score: 0.6901408450704225
+            n_cells_mapped: 49
+            median_bootstrap: 0.9
+            coverage: 0.8305084745762712
+            purity: 0.5903614457831325
+        best_mapping_rank: 2
+        f1_source_relpath: at_results.yaml
+    caveats:
+      - &id001
+        caveat_type: MARKER_NOT_SPECIFIC
+        description: 'Classical markers are defined by protein IHC (DCX, Ki67, PSA-NCAM, Nestin for neuroblast; DCX, NeuN, PSA-NCAM, Tis21 for immature GN; Calbindin, NeuN, Tbr1 for mature GN). Atlas defining_markers are derived from scRNA-seq: (1) protein abundance does not track mRNA linearly for structural proteins; (2) PSA-NCAM is a post-translational glycan epitope undetectable by transcriptomics; (3) broadly expressed stage markers are filtered out in cluster-level marker selection. APPROXIMATE alignments reflect this methodological gap, not biological discordance.'
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: 'TYPE_A_SPLITS: CL:2000089 (mature granule neuron) is split across nine DG Glut clusters (0502-0510) representing topographic variants (dorsal/ventral/posterior GCL) and neuropeptide/functional variants. Cluster CS20230722_CLUS_0506 covers the DG do (dorsal outer GCL) subpopulation. All nine clusters together constitute the full classical type.'
+    unresolved_questions:
+      - Is Calb1 mRNA expressed but below atlas detection threshold in CS20230722_CLUS_0506, or does calbindin protein arise via post-transcriptional regulation? MERFISH or smFISH with Calb1 probe would resolve this.
+      - Do the distinct neuropeptide profiles (Cck) in cluster CS20230722_CLUS_0506 reflect stable functional subtypes of mature granule neurons or transient activity-dependent states?
+    proposed_experiments:
+      - MERFISH or smFISH co-labelling for Calb1, Glis3, and Glis3 in adult mouse DG to confirm Calb1 expression within cells mapping to CS20230722_CLUS_0506.
+      - IHC co-labelling of Calbindin protein with MERFISH-validated markers for the DG do (dorsal outer GCL) region to confirm spatial overlap.
+    mapping_cardinality: 1:n
+    mapping_justification: semapv:UnreviewedManualMapping
+  - id: edge_dg_mature_granule_neuron_to_CS20230722_CLUS_0503
+    lit_type: dg_mature_granule_neuron
+    taxonomy_type: CS20230722_CLUS_0503
+    relationship: skos:broadMatch
+    property_comparisons:
+      - property: nt_type
+        node_a_value: glutamatergic
+        node_b_value: Glut (Slc17a7/vGLUT1 nt_marker)
+        alignment: CONSISTENT
+      - property: location_soma
+        node_a_value: granule cell layer (GCL); UBERON:0001885
+        node_b_value: DG ve (ventral GCL); HIP:0.93
+        alignment: CONSISTENT
+        notes: 'GCL subdivision: DG ve (ventral GCL). HIP:0.93 hippocampal allocation.'
+      - property: marker_Calbindin
+        node_a_value: Calbindin (Calb1); PROTEIN; positive (cardinal mature marker)
+        node_b_value: not in atlas defining_markers; precomputed stats Calb1 mean = 7.62
+        alignment: CONSISTENT
+        notes: Calb1 mRNA confirmed by precomputed stats (WMBv1); protein/mRNA gap resolved in favour of CONSISTENT
+      - property: marker_NeuN
+        node_a_value: NeuN (Rbfox3); PROTEIN; positive (postmitotic marker)
+        node_b_value: not in atlas defining_markers; precomputed stats Rbfox3 mean = 0.84
+        alignment: APPROXIMATE
+        notes: Rbfox3 mRNA present but low (scRNAseq sensitivity < IHC nuclear protein); APPROXIMATE retained
+      - property: marker_Tbr1
+        node_a_value: Tbr1; PROTEIN; positive (postmitotic granule neuron TF; Hodge et al. 2008)
+        node_b_value: not in atlas defining_markers; precomputed stats Tbr1 mean = 2.03
+        alignment: CONSISTENT
+        notes: Tbr1 mRNA confirmed by precomputed stats (WMBv1); protein/mRNA gap resolved in favour of CONSISTENT
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: SUPPORT
+        explanation: 'Cluster CS20230722_CLUS_0503 is within the DG Glut subclass (CL:2000089 EXACT mapping). Discovery composite score 0.68. Core TF/MERFISH markers: Glis3, Neurod2, Prox1, Hey2. Neuropeptides: Cck, Grp. Soma: DG ve (ventral GCL) (HIP:0.93). All DG Glut clusters share Glis3/Neurod2/Slc17a7 mature granule core; classical protein markers Calbindin/NeuN/Tbr1 absent from atlas — protein-transcriptome gap.'
+        atlas: Allen Brain Cell Atlas CCN20230722
+        cell_set_accession: CS20230722_CLUS_0503
+      - evidence_type: LITERATURE
+        supports: SUPPORT
+        explanation: Establishes stage-6 mature identity as DCX−/NeuN+/Calbindin+. DG Glut clusters collectively represent this terminal state; absence of DCX/Eomes and presence of mature TF core (Glis3, Neurod2) distinguishes them from upstream neuroblast and immature GN clusters.
+        reference: PMID:40519263
+        snippet: Neuroblasts progress toward immature postmitotic granule neurons co-expressing DCX and NeuN (stage 5), and eventually become terminally differentiated neurons (stage 6) expressing calbindin and NeuN.
+        study_type: REVIEW
+      - evidence_type: LITERATURE
+        supports: SUPPORT
+        explanation: Confirms Tbr1 marks terminally differentiated postmitotic granule cells. DG Glut clusters represent the Tbr1+ mature stage even though Tbr1 does not appear as a cluster-distinguishing marker.
+        reference: PMID:18385329
+        snippet: Tbr1 expression was observed only in postmitotic granule cells and was not detected in progenitor cells, because Tbr1 never colocalized with nestin-GFP.
+        study_type: EXPERIMENTAL
+      - evidence_type: ANNOTATION_TRANSFER
+        run_ref: at_run_20260427_hochgerner2018_dg_mmc_wmbv1
+        supports: NO_EVIDENCE
+        explanation: MapMyCells transfer of Hochgerner 2018 Granule-mature cells (n=1712; GSE95315) to WMBv1. Cluster 0503 receives no Granule-mature cells above bootstrap threshold (F1=0.0). Primary mapping is to 0506 DG Glut_2 (F1=0.665) and subclass 037 DG Glut (F1=0.711). Annotation transfer does not independently confirm this edge.
+        source_dataset_accession: GEO:GSE95315
+        source_cluster_label: Granule-mature
+        n_cells_total: 1712
+        target_atlas: WMBv1
+        method: MapMyCells hierarchical algorithm (cell_type_mapper v1.7.1, from_specified_markers)
+        bootstrap_threshold: 0.8
+        n_cells_after_filter: 132
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 04 DG-IMN Glut
+            best_target_accession: CS20230722_CLAS_04
+            f1_score: 0.42424242424242425
+            n_cells_mapped: 182
+            median_bootstrap: 0.88
+            coverage: 0.900990099009901
+            purity: 0.2774390243902439
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 037 DG Glut
+            best_target_accession: CS20230722_SUBC_037
+            f1_score: 0.7029945999018163
+            n_cells_mapped: 716
+            median_bootstrap: 1.0
+            coverage: 0.9875862068965517
+            purity: 0.5457317073170732
+        best_mapping_rank: 2
+        f1_source_relpath: at_results.yaml
+    caveats:
+      - *id001
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: 'TYPE_A_SPLITS: CL:2000089 (mature granule neuron) is split across nine DG Glut clusters (0502-0510) representing topographic variants (dorsal/ventral/posterior GCL) and neuropeptide/functional variants. Cluster CS20230722_CLUS_0503 covers the DG ve (ventral GCL) subpopulation. All nine clusters together constitute the full classical type.'
+    unresolved_questions:
+      - Is Calb1 mRNA expressed but below atlas detection threshold in CS20230722_CLUS_0503, or does calbindin protein arise via post-transcriptional regulation? MERFISH or smFISH with Calb1 probe would resolve this.
+      - Do the distinct neuropeptide profiles (Cck, Grp) in cluster CS20230722_CLUS_0503 reflect stable functional subtypes of mature granule neurons or transient activity-dependent states?
+    proposed_experiments:
+      - MERFISH or smFISH co-labelling for Calb1, Glis3, and Glis3 in adult mouse DG to confirm Calb1 expression within cells mapping to CS20230722_CLUS_0503.
+      - IHC co-labelling of Calbindin protein with MERFISH-validated markers for the DG ve (ventral GCL) region to confirm spatial overlap.
+    mapping_cardinality: 1:n
+    mapping_justification: semapv:UnreviewedManualMapping
+  - id: edge_dg_mature_granule_neuron_to_CS20230722_CLUS_0507
+    lit_type: dg_mature_granule_neuron
+    taxonomy_type: CS20230722_CLUS_0507
+    relationship: skos:broadMatch
+    property_comparisons:
+      - property: nt_type
+        node_a_value: glutamatergic
+        node_b_value: Glut (Slc17a7/vGLUT1 nt_marker)
+        alignment: CONSISTENT
+      - property: location_soma
+        node_a_value: granule cell layer (GCL); UBERON:0001885
+        node_b_value: DG do (dorsal outer GCL); HIP:0.98
+        alignment: CONSISTENT
+        notes: 'GCL subdivision: DG do (dorsal outer GCL). HIP:0.98 hippocampal allocation.'
+      - property: marker_Calbindin
+        node_a_value: Calbindin (Calb1); PROTEIN; positive (cardinal mature marker)
+        node_b_value: not in atlas defining_markers; precomputed stats Calb1 mean = 8.13
+        alignment: CONSISTENT
+        notes: Calb1 mRNA confirmed by precomputed stats (WMBv1); protein/mRNA gap resolved in favour of CONSISTENT
+      - property: marker_NeuN
+        node_a_value: NeuN (Rbfox3); PROTEIN; positive (postmitotic marker)
+        node_b_value: not in atlas defining_markers; precomputed stats Rbfox3 mean = 0.17
+        alignment: APPROXIMATE
+        notes: Rbfox3 mRNA present but low (scRNAseq sensitivity < IHC nuclear protein); APPROXIMATE retained
+      - property: marker_Tbr1
+        node_a_value: Tbr1; PROTEIN; positive (postmitotic granule neuron TF; Hodge et al. 2008)
+        node_b_value: not in atlas defining_markers; precomputed stats Tbr1 mean = 1.44
+        alignment: CONSISTENT
+        notes: Tbr1 mRNA confirmed by precomputed stats (WMBv1); protein/mRNA gap resolved in favour of CONSISTENT
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: SUPPORT
+        explanation: 'Cluster CS20230722_CLUS_0507 is within the DG Glut subclass (CL:2000089 EXACT mapping). Discovery composite score 0.67. Core TF/MERFISH markers: Glis3, Neurod2, St18. Neuropeptides: Cck, Pdyn. Soma: DG do (dorsal outer GCL) (HIP:0.98). All DG Glut clusters share Glis3/Neurod2/Slc17a7 mature granule core; classical protein markers Calbindin/NeuN/Tbr1 absent from atlas — protein-transcriptome gap.'
+        atlas: Allen Brain Cell Atlas CCN20230722
+        cell_set_accession: CS20230722_CLUS_0507
+      - evidence_type: LITERATURE
+        supports: SUPPORT
+        explanation: Establishes stage-6 mature identity as DCX−/NeuN+/Calbindin+. DG Glut clusters collectively represent this terminal state; absence of DCX/Eomes and presence of mature TF core (Glis3, Neurod2) distinguishes them from upstream neuroblast and immature GN clusters.
+        reference: PMID:40519263
+        snippet: Neuroblasts progress toward immature postmitotic granule neurons co-expressing DCX and NeuN (stage 5), and eventually become terminally differentiated neurons (stage 6) expressing calbindin and NeuN.
+        study_type: REVIEW
+      - evidence_type: LITERATURE
+        supports: SUPPORT
+        explanation: Confirms Tbr1 marks terminally differentiated postmitotic granule cells. DG Glut clusters represent the Tbr1+ mature stage even though Tbr1 does not appear as a cluster-distinguishing marker.
+        reference: PMID:18385329
+        snippet: Tbr1 expression was observed only in postmitotic granule cells and was not detected in progenitor cells, because Tbr1 never colocalized with nestin-GFP.
+        study_type: EXPERIMENTAL
+      - evidence_type: ANNOTATION_TRANSFER
+        run_ref: at_run_20260427_hochgerner2018_dg_mmc_wmbv1
+        supports: PARTIAL
+        explanation: MapMyCells transfer of Hochgerner 2018 Granule-mature cells (n=1712; GSE95315) to WMBv1. Cluster 0507 DG Glut_2 receives 7 cells from Granule-mature (F1=0.068, coverage=0.053). Very weak PARTIAL support; dominant mapping is to 0506 (F1=0.665).
+        source_dataset_accession: GEO:GSE95315
+        source_cluster_label: Granule-mature
+        n_cells_total: 1712
+        target_atlas: WMBv1
+        method: MapMyCells hierarchical algorithm (cell_type_mapper v1.7.1, from_specified_markers)
+        bootstrap_threshold: 0.8
+        n_cells_after_filter: 132
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 04 DG-IMN Glut
+            best_target_accession: CS20230722_CLAS_04
+            f1_score: 0.42424242424242425
+            n_cells_mapped: 182
+            median_bootstrap: 0.88
+            coverage: 0.900990099009901
+            purity: 0.2774390243902439
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 037 DG Glut
+            best_target_accession: CS20230722_SUBC_037
+            f1_score: 0.7029945999018163
+            n_cells_mapped: 716
+            median_bootstrap: 1.0
+            coverage: 0.9875862068965517
+            purity: 0.5457317073170732
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0137 DG Glut_2
+            best_target_accession: CS20230722_SUPT_0137
+            f1_score: 0.5835579514824798
+            n_cells_mapped: 433
+            median_bootstrap: 0.95
+            coverage: 0.7110016420361248
+            purity: 0.4948571428571429
+        best_mapping_rank: 2
+        f1_source_relpath: at_results.yaml
+    caveats:
+      - *id001
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: 'TYPE_A_SPLITS: CL:2000089 (mature granule neuron) is split across nine DG Glut clusters (0502-0510) representing topographic variants (dorsal/ventral/posterior GCL) and neuropeptide/functional variants. Cluster CS20230722_CLUS_0507 covers the DG do (dorsal outer GCL) subpopulation. All nine clusters together constitute the full classical type.'
+    unresolved_questions:
+      - Is Calb1 mRNA expressed but below atlas detection threshold in CS20230722_CLUS_0507, or does calbindin protein arise via post-transcriptional regulation? MERFISH or smFISH with Calb1 probe would resolve this.
+      - Do the distinct neuropeptide profiles (Cck, Pdyn) in cluster CS20230722_CLUS_0507 reflect stable functional subtypes of mature granule neurons or transient activity-dependent states?
+    proposed_experiments:
+      - MERFISH or smFISH co-labelling for Calb1, Glis3, and Glis3 in adult mouse DG to confirm Calb1 expression within cells mapping to CS20230722_CLUS_0507.
+      - IHC co-labelling of Calbindin protein with MERFISH-validated markers for the DG do (dorsal outer GCL) region to confirm spatial overlap.
+    mapping_cardinality: 1:n
+    mapping_justification: semapv:UnreviewedManualMapping
+  - id: edge_dg_mature_granule_neuron_to_CS20230722_CLUS_0502
+    lit_type: dg_mature_granule_neuron
+    taxonomy_type: CS20230722_CLUS_0502
+    relationship: skos:broadMatch
+    property_comparisons:
+      - property: nt_type
+        node_a_value: glutamatergic
+        node_b_value: Glut (Slc17a7/vGLUT1 nt_marker)
+        alignment: CONSISTENT
+      - property: location_soma
+        node_a_value: granule cell layer (GCL); UBERON:0001885
+        node_b_value: DG ve (ventral GCL); HIP:0.74
+        alignment: CONSISTENT
+        notes: 'GCL subdivision: DG ve (ventral GCL). HIP:0.74 hippocampal allocation. CCF broad includes MEA and sAMY; ventral hippocampal registration ambiguity; anatomical_location field authoritatively specifies DG ve.'
+      - property: marker_Calbindin
+        node_a_value: Calbindin (Calb1); PROTEIN; positive (cardinal mature marker)
+        node_b_value: not in atlas defining_markers; precomputed stats Calb1 mean = 4.82
+        alignment: CONSISTENT
+        notes: Calb1 mRNA confirmed by precomputed stats (WMBv1); protein/mRNA gap resolved in favour of CONSISTENT
+      - property: marker_NeuN
+        node_a_value: NeuN (Rbfox3); PROTEIN; positive (postmitotic marker)
+        node_b_value: not in atlas defining_markers; precomputed stats Rbfox3 mean = 0.91
+        alignment: APPROXIMATE
+        notes: Rbfox3 mRNA present but low (scRNAseq sensitivity < IHC nuclear protein); APPROXIMATE retained
+      - property: marker_Tbr1
+        node_a_value: Tbr1; PROTEIN; positive (postmitotic granule neuron TF; Hodge et al. 2008)
+        node_b_value: not in atlas defining_markers; precomputed stats Tbr1 mean = 2.04
+        alignment: CONSISTENT
+        notes: Tbr1 mRNA confirmed by precomputed stats (WMBv1); protein/mRNA gap resolved in favour of CONSISTENT
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: SUPPORT
+        explanation: 'Cluster CS20230722_CLUS_0502 is within the DG Glut subclass (CL:2000089 EXACT mapping). Discovery composite score 0.64. Core TF/MERFISH markers: Glis3, Neurod2, Prox1, Rfx2, Lhx9. Neuropeptides: Grp, Cck. Soma: DG ve (ventral GCL) (HIP:0.74). All DG Glut clusters share Glis3/Neurod2/Slc17a7 mature granule core; classical protein markers Calbindin/NeuN/Tbr1 absent from atlas — protein-transcriptome gap.'
+        atlas: Allen Brain Cell Atlas CCN20230722
+        cell_set_accession: CS20230722_CLUS_0502
+      - evidence_type: LITERATURE
+        supports: SUPPORT
+        explanation: Establishes stage-6 mature identity as DCX−/NeuN+/Calbindin+. DG Glut clusters collectively represent this terminal state; absence of DCX/Eomes and presence of mature TF core (Glis3, Neurod2) distinguishes them from upstream neuroblast and immature GN clusters.
+        reference: PMID:40519263
+        snippet: Neuroblasts progress toward immature postmitotic granule neurons co-expressing DCX and NeuN (stage 5), and eventually become terminally differentiated neurons (stage 6) expressing calbindin and NeuN.
+        study_type: REVIEW
+      - evidence_type: LITERATURE
+        supports: SUPPORT
+        explanation: Confirms Tbr1 marks terminally differentiated postmitotic granule cells. DG Glut clusters represent the Tbr1+ mature stage even though Tbr1 does not appear as a cluster-distinguishing marker.
+        reference: PMID:18385329
+        snippet: Tbr1 expression was observed only in postmitotic granule cells and was not detected in progenitor cells, because Tbr1 never colocalized with nestin-GFP.
+        study_type: EXPERIMENTAL
+      - evidence_type: ANNOTATION_TRANSFER
+        run_ref: at_run_20260427_hochgerner2018_dg_mmc_wmbv1
+        supports: NO_EVIDENCE
+        explanation: MapMyCells transfer of Hochgerner 2018 Granule-mature cells (n=1712; GSE95315) to WMBv1. Cluster 0502 receives no Granule-mature cells above bootstrap threshold (F1=0.0). Primary mapping is to 0506 DG Glut_2 (F1=0.665) and subclass 037 DG Glut (F1=0.711). Annotation transfer does not independently confirm this edge.
+        source_dataset_accession: GEO:GSE95315
+        source_cluster_label: Granule-mature
+        n_cells_total: 1712
+        target_atlas: WMBv1
+        method: MapMyCells hierarchical algorithm (cell_type_mapper v1.7.1, from_specified_markers)
+        bootstrap_threshold: 0.8
+        n_cells_after_filter: 132
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 04 DG-IMN Glut
+            best_target_accession: CS20230722_CLAS_04
+            f1_score: 0.42424242424242425
+            n_cells_mapped: 182
+            median_bootstrap: 0.88
+            coverage: 0.900990099009901
+            purity: 0.2774390243902439
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 037 DG Glut
+            best_target_accession: CS20230722_SUBC_037
+            f1_score: 0.7029945999018163
+            n_cells_mapped: 716
+            median_bootstrap: 1.0
+            coverage: 0.9875862068965517
+            purity: 0.5457317073170732
+        best_mapping_rank: 2
+        f1_source_relpath: at_results.yaml
+    caveats:
+      - *id001
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: 'TYPE_A_SPLITS: CL:2000089 (mature granule neuron) is split across nine DG Glut clusters (0502-0510) representing topographic variants (dorsal/ventral/posterior GCL) and neuropeptide/functional variants. Cluster CS20230722_CLUS_0502 covers the DG ve (ventral GCL) subpopulation. All nine clusters together constitute the full classical type.'
+      - caveat_type: MERFISH_REGISTRATION_UNCERTAINTY
+        description: CCF broad includes MEA and sAMY; ventral hippocampal registration ambiguity; anatomical_location field authoritatively specifies DG ve. The authoritative anatomical_location field specifies the correct DG assignment; CCF broad annotation ambiguity does not alter the soma location claim.
+    unresolved_questions:
+      - Is Calb1 mRNA expressed but below atlas detection threshold in CS20230722_CLUS_0502, or does calbindin protein arise via post-transcriptional regulation? MERFISH or smFISH with Calb1 probe would resolve this.
+      - Do the distinct neuropeptide profiles (Grp, Cck) in cluster CS20230722_CLUS_0502 reflect stable functional subtypes of mature granule neurons or transient activity-dependent states?
+    proposed_experiments:
+      - MERFISH or smFISH co-labelling for Calb1, Glis3, and Glis3 in adult mouse DG to confirm Calb1 expression within cells mapping to CS20230722_CLUS_0502.
+      - IHC co-labelling of Calbindin protein with MERFISH-validated markers for the DG ve (ventral GCL) region to confirm spatial overlap.
+    mapping_cardinality: 1:n
+    mapping_justification: semapv:UnreviewedManualMapping
+  - id: edge_dg_mature_granule_neuron_to_CS20230722_CLUS_0505
+    lit_type: dg_mature_granule_neuron
+    taxonomy_type: CS20230722_CLUS_0505
+    relationship: skos:broadMatch
+    property_comparisons:
+      - property: nt_type
+        node_a_value: glutamatergic
+        node_b_value: Glut (Slc17a7/vGLUT1 nt_marker)
+        alignment: CONSISTENT
+      - property: location_soma
+        node_a_value: granule cell layer (GCL); UBERON:0001885
+        node_b_value: DG do (dorsal outer GCL); HIP:0.99
+        alignment: CONSISTENT
+        notes: 'GCL subdivision: DG do (dorsal outer GCL). HIP:0.99 hippocampal allocation.'
+      - property: marker_Calbindin
+        node_a_value: Calbindin (Calb1); PROTEIN; positive (cardinal mature marker)
+        node_b_value: not in atlas defining_markers; precomputed stats Calb1 mean = 5.54
+        alignment: CONSISTENT
+        notes: Calb1 mRNA confirmed by precomputed stats (WMBv1); protein/mRNA gap resolved in favour of CONSISTENT
+      - property: marker_NeuN
+        node_a_value: NeuN (Rbfox3); PROTEIN; positive (postmitotic marker)
+        node_b_value: not in atlas defining_markers; precomputed stats Rbfox3 mean = 0.16
+        alignment: APPROXIMATE
+        notes: Rbfox3 mRNA present but low (scRNAseq sensitivity < IHC nuclear protein); APPROXIMATE retained
+      - property: marker_Tbr1
+        node_a_value: Tbr1; PROTEIN; positive (postmitotic granule neuron TF; Hodge et al. 2008)
+        node_b_value: not in atlas defining_markers; precomputed stats Tbr1 mean = 1.39
+        alignment: CONSISTENT
+        notes: Tbr1 mRNA confirmed by precomputed stats (WMBv1); protein/mRNA gap resolved in favour of CONSISTENT
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: SUPPORT
+        explanation: 'Cluster CS20230722_CLUS_0505 is within the DG Glut subclass (CL:2000089 EXACT mapping). Discovery composite score 0.63. Core TF/MERFISH markers: Glis3, Neurod2, St18. Neuropeptides: none. Soma: DG do (dorsal outer GCL) (HIP:0.99). All DG Glut clusters share Glis3/Neurod2/Slc17a7 mature granule core; classical protein markers Calbindin/NeuN/Tbr1 absent from atlas — protein-transcriptome gap.'
+        atlas: Allen Brain Cell Atlas CCN20230722
+        cell_set_accession: CS20230722_CLUS_0505
+      - evidence_type: LITERATURE
+        supports: SUPPORT
+        explanation: Establishes stage-6 mature identity as DCX−/NeuN+/Calbindin+. DG Glut clusters collectively represent this terminal state; absence of DCX/Eomes and presence of mature TF core (Glis3, Neurod2) distinguishes them from upstream neuroblast and immature GN clusters.
+        reference: PMID:40519263
+        snippet: Neuroblasts progress toward immature postmitotic granule neurons co-expressing DCX and NeuN (stage 5), and eventually become terminally differentiated neurons (stage 6) expressing calbindin and NeuN.
+        study_type: REVIEW
+      - evidence_type: LITERATURE
+        supports: SUPPORT
+        explanation: Confirms Tbr1 marks terminally differentiated postmitotic granule cells. DG Glut clusters represent the Tbr1+ mature stage even though Tbr1 does not appear as a cluster-distinguishing marker.
+        reference: PMID:18385329
+        snippet: Tbr1 expression was observed only in postmitotic granule cells and was not detected in progenitor cells, because Tbr1 never colocalized with nestin-GFP.
+        study_type: EXPERIMENTAL
+      - evidence_type: ANNOTATION_TRANSFER
+        run_ref: at_run_20260427_hochgerner2018_dg_mmc_wmbv1
+        supports: NO_EVIDENCE
+        explanation: MapMyCells transfer of Hochgerner 2018 Granule-mature cells (n=1712; GSE95315) to WMBv1. Cluster 0505 receives no Granule-mature cells above bootstrap threshold (F1=0.0). Primary mapping is to 0506 DG Glut_2 (F1=0.665) and subclass 037 DG Glut (F1=0.711). Annotation transfer does not independently confirm this edge.
+        source_dataset_accession: GEO:GSE95315
+        source_cluster_label: Granule-mature
+        n_cells_total: 1712
+        target_atlas: WMBv1
+        method: MapMyCells hierarchical algorithm (cell_type_mapper v1.7.1, from_specified_markers)
+        bootstrap_threshold: 0.8
+        n_cells_after_filter: 132
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 04 DG-IMN Glut
+            best_target_accession: CS20230722_CLAS_04
+            f1_score: 0.42424242424242425
+            n_cells_mapped: 182
+            median_bootstrap: 0.88
+            coverage: 0.900990099009901
+            purity: 0.2774390243902439
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 037 DG Glut
+            best_target_accession: CS20230722_SUBC_037
+            f1_score: 0.7029945999018163
+            n_cells_mapped: 716
+            median_bootstrap: 1.0
+            coverage: 0.9875862068965517
+            purity: 0.5457317073170732
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0137 DG Glut_2
+            best_target_accession: CS20230722_SUPT_0137
+            f1_score: 0.5835579514824798
+            n_cells_mapped: 433
+            median_bootstrap: 0.95
+            coverage: 0.7110016420361248
+            purity: 0.4948571428571429
+        best_mapping_rank: 2
+        f1_source_relpath: at_results.yaml
+    caveats:
+      - *id001
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: 'TYPE_A_SPLITS: CL:2000089 (mature granule neuron) is split across nine DG Glut clusters (0502-0510) representing topographic variants (dorsal/ventral/posterior GCL) and neuropeptide/functional variants. Cluster CS20230722_CLUS_0505 covers the DG do (dorsal outer GCL) subpopulation. All nine clusters together constitute the full classical type.'
+    unresolved_questions:
+      - Is Calb1 mRNA expressed but below atlas detection threshold in CS20230722_CLUS_0505, or does calbindin protein arise via post-transcriptional regulation? MERFISH or smFISH with Calb1 probe would resolve this.
+      - Do the distinct neuropeptide profiles (none) in cluster CS20230722_CLUS_0505 reflect stable functional subtypes of mature granule neurons or transient activity-dependent states?
+    proposed_experiments:
+      - MERFISH or smFISH co-labelling for Calb1, Glis3, and Glis3 in adult mouse DG to confirm Calb1 expression within cells mapping to CS20230722_CLUS_0505.
+      - IHC co-labelling of Calbindin protein with MERFISH-validated markers for the DG do (dorsal outer GCL) region to confirm spatial overlap.
+    mapping_cardinality: 1:n
+    mapping_justification: semapv:UnreviewedManualMapping
+  - id: edge_dg_mature_granule_neuron_to_CS20230722_CLUS_0508
+    lit_type: dg_mature_granule_neuron
+    taxonomy_type: CS20230722_CLUS_0508
+    relationship: skos:broadMatch
+    property_comparisons:
+      - property: nt_type
+        node_a_value: glutamatergic
+        node_b_value: Glut (Slc17a7/vGLUT1 nt_marker)
+        alignment: CONSISTENT
+      - property: location_soma
+        node_a_value: granule cell layer (GCL); UBERON:0001885
+        node_b_value: DG do (dorsal outer GCL); HIP:0.96
+        alignment: CONSISTENT
+        notes: 'GCL subdivision: DG do (dorsal outer GCL). HIP:0.96 hippocampal allocation.'
+      - property: marker_Calbindin
+        node_a_value: Calbindin (Calb1); PROTEIN; positive (cardinal mature marker)
+        node_b_value: not in atlas defining_markers; precomputed stats Calb1 mean = 7.70
+        alignment: CONSISTENT
+        notes: Calb1 mRNA confirmed by precomputed stats (WMBv1); protein/mRNA gap resolved in favour of CONSISTENT
+      - property: marker_NeuN
+        node_a_value: NeuN (Rbfox3); PROTEIN; positive (postmitotic marker)
+        node_b_value: not in atlas defining_markers; precomputed stats Rbfox3 mean = 0.76
+        alignment: APPROXIMATE
+        notes: Rbfox3 mRNA present but low (scRNAseq sensitivity < IHC nuclear protein); APPROXIMATE retained
+      - property: marker_Tbr1
+        node_a_value: Tbr1; PROTEIN; positive (postmitotic granule neuron TF; Hodge et al. 2008)
+        node_b_value: not in atlas defining_markers; precomputed stats Tbr1 mean = 2.18
+        alignment: CONSISTENT
+        notes: Tbr1 mRNA confirmed by precomputed stats (WMBv1); protein/mRNA gap resolved in favour of CONSISTENT
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: SUPPORT
+        explanation: 'Cluster CS20230722_CLUS_0508 is within the DG Glut subclass (CL:2000089 EXACT mapping). Discovery composite score 0.63. Core TF/MERFISH markers: Glis3, Neurod2, Prox1, Egr2, Egr4. Neuropeptides: Cck, Pdyn. Soma: DG do (dorsal outer GCL) (HIP:0.96). All DG Glut clusters share Glis3/Neurod2/Slc17a7 mature granule core; classical protein markers Calbindin/NeuN/Tbr1 absent from atlas — protein-transcriptome gap.'
+        atlas: Allen Brain Cell Atlas CCN20230722
+        cell_set_accession: CS20230722_CLUS_0508
+      - evidence_type: LITERATURE
+        supports: SUPPORT
+        explanation: Establishes stage-6 mature identity as DCX−/NeuN+/Calbindin+. DG Glut clusters collectively represent this terminal state; absence of DCX/Eomes and presence of mature TF core (Glis3, Neurod2) distinguishes them from upstream neuroblast and immature GN clusters.
+        reference: PMID:40519263
+        snippet: Neuroblasts progress toward immature postmitotic granule neurons co-expressing DCX and NeuN (stage 5), and eventually become terminally differentiated neurons (stage 6) expressing calbindin and NeuN.
+        study_type: REVIEW
+      - evidence_type: LITERATURE
+        supports: SUPPORT
+        explanation: Confirms Tbr1 marks terminally differentiated postmitotic granule cells. DG Glut clusters represent the Tbr1+ mature stage even though Tbr1 does not appear as a cluster-distinguishing marker.
+        reference: PMID:18385329
+        snippet: Tbr1 expression was observed only in postmitotic granule cells and was not detected in progenitor cells, because Tbr1 never colocalized with nestin-GFP.
+        study_type: EXPERIMENTAL
+      - evidence_type: ANNOTATION_TRANSFER
+        run_ref: at_run_20260427_hochgerner2018_dg_mmc_wmbv1
+        supports: NO_EVIDENCE
+        explanation: MapMyCells transfer of Hochgerner 2018 Granule-mature cells (n=1712; GSE95315) to WMBv1. Cluster 0508 receives no Granule-mature cells above bootstrap threshold (F1=0.0). Primary mapping is to 0506 DG Glut_2 (F1=0.665) and subclass 037 DG Glut (F1=0.711). Annotation transfer does not independently confirm this edge.
+        source_dataset_accession: GEO:GSE95315
+        source_cluster_label: Granule-mature
+        n_cells_total: 1712
+        target_atlas: WMBv1
+        method: MapMyCells hierarchical algorithm (cell_type_mapper v1.7.1, from_specified_markers)
+        bootstrap_threshold: 0.8
+        n_cells_after_filter: 132
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 04 DG-IMN Glut
+            best_target_accession: CS20230722_CLAS_04
+            f1_score: 0.42424242424242425
+            n_cells_mapped: 182
+            median_bootstrap: 0.88
+            coverage: 0.900990099009901
+            purity: 0.2774390243902439
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 037 DG Glut
+            best_target_accession: CS20230722_SUBC_037
+            f1_score: 0.7029945999018163
+            n_cells_mapped: 716
+            median_bootstrap: 1.0
+            coverage: 0.9875862068965517
+            purity: 0.5457317073170732
+        best_mapping_rank: 2
+        f1_source_relpath: at_results.yaml
+    caveats:
+      - *id001
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: 'TYPE_A_SPLITS: CL:2000089 (mature granule neuron) is split across nine DG Glut clusters (0502-0510) representing topographic variants (dorsal/ventral/posterior GCL) and neuropeptide/functional variants. Cluster CS20230722_CLUS_0508 covers the DG do (dorsal outer GCL) subpopulation. All nine clusters together constitute the full classical type.'
+    unresolved_questions:
+      - Is Calb1 mRNA expressed but below atlas detection threshold in CS20230722_CLUS_0508, or does calbindin protein arise via post-transcriptional regulation? MERFISH or smFISH with Calb1 probe would resolve this.
+      - Do the distinct neuropeptide profiles (Cck, Pdyn) in cluster CS20230722_CLUS_0508 reflect stable functional subtypes of mature granule neurons or transient activity-dependent states?
+    proposed_experiments:
+      - MERFISH or smFISH co-labelling for Calb1, Glis3, and Glis3 in adult mouse DG to confirm Calb1 expression within cells mapping to CS20230722_CLUS_0508.
+      - IHC co-labelling of Calbindin protein with MERFISH-validated markers for the DG do (dorsal outer GCL) region to confirm spatial overlap.
+    mapping_cardinality: 1:n
+    mapping_justification: semapv:UnreviewedManualMapping
+  - id: edge_dg_mature_granule_neuron_to_CS20230722_CLUS_0504
+    lit_type: dg_mature_granule_neuron
+    taxonomy_type: CS20230722_CLUS_0504
+    relationship: skos:broadMatch
+    property_comparisons:
+      - property: nt_type
+        node_a_value: glutamatergic
+        node_b_value: Glut (Slc17a7/vGLUT1 nt_marker)
+        alignment: CONSISTENT
+      - property: location_soma
+        node_a_value: granule cell layer (GCL); UBERON:0001885
+        node_b_value: DG ve (ventral GCL); HIP:0.69
+        alignment: CONSISTENT
+        notes: 'GCL subdivision: DG ve (ventral GCL). HIP:0.69 hippocampal allocation. CCF broad includes sAMY:0.2; ventral hippocampal registration ambiguity.'
+      - property: marker_Calbindin
+        node_a_value: Calbindin (Calb1); PROTEIN; positive (cardinal mature marker)
+        node_b_value: not in atlas defining_markers; precomputed stats Calb1 mean = 4.34
+        alignment: CONSISTENT
+        notes: Calb1 mRNA confirmed by precomputed stats (WMBv1); protein/mRNA gap resolved in favour of CONSISTENT
+      - property: marker_NeuN
+        node_a_value: NeuN (Rbfox3); PROTEIN; positive (postmitotic marker)
+        node_b_value: not in atlas defining_markers; precomputed stats Rbfox3 mean = 0.39
+        alignment: APPROXIMATE
+        notes: Rbfox3 mRNA present but low (scRNAseq sensitivity < IHC nuclear protein); APPROXIMATE retained
+      - property: marker_Tbr1
+        node_a_value: Tbr1; PROTEIN; positive (postmitotic granule neuron TF; Hodge et al. 2008)
+        node_b_value: not in atlas defining_markers; precomputed stats Tbr1 mean = 1.38
+        alignment: CONSISTENT
+        notes: Tbr1 mRNA confirmed by precomputed stats (WMBv1); protein/mRNA gap resolved in favour of CONSISTENT
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: SUPPORT
+        explanation: 'Cluster CS20230722_CLUS_0504 is within the DG Glut subclass (CL:2000089 EXACT mapping). Discovery composite score 0.62. Core TF/MERFISH markers: Glis3, Prox1, Nr4a3, Egr3, Rorb. Neuropeptides: Grp, Penk, Cck, Cartpt. Soma: DG ve (ventral GCL) (HIP:0.69). All DG Glut clusters share Glis3/Neurod2/Slc17a7 mature granule core; classical protein markers Calbindin/NeuN/Tbr1 absent from atlas — protein-transcriptome gap.'
+        atlas: Allen Brain Cell Atlas CCN20230722
+        cell_set_accession: CS20230722_CLUS_0504
+      - evidence_type: LITERATURE
+        supports: SUPPORT
+        explanation: Establishes stage-6 mature identity as DCX−/NeuN+/Calbindin+. DG Glut clusters collectively represent this terminal state; absence of DCX/Eomes and presence of mature TF core (Glis3, Neurod2) distinguishes them from upstream neuroblast and immature GN clusters.
+        reference: PMID:40519263
+        snippet: Neuroblasts progress toward immature postmitotic granule neurons co-expressing DCX and NeuN (stage 5), and eventually become terminally differentiated neurons (stage 6) expressing calbindin and NeuN.
+        study_type: REVIEW
+      - evidence_type: LITERATURE
+        supports: SUPPORT
+        explanation: Confirms Tbr1 marks terminally differentiated postmitotic granule cells. DG Glut clusters represent the Tbr1+ mature stage even though Tbr1 does not appear as a cluster-distinguishing marker.
+        reference: PMID:18385329
+        snippet: Tbr1 expression was observed only in postmitotic granule cells and was not detected in progenitor cells, because Tbr1 never colocalized with nestin-GFP.
+        study_type: EXPERIMENTAL
+      - evidence_type: ANNOTATION_TRANSFER
+        run_ref: at_run_20260427_hochgerner2018_dg_mmc_wmbv1
+        supports: NO_EVIDENCE
+        explanation: MapMyCells transfer of Hochgerner 2018 Granule-mature cells (n=1712; GSE95315) to WMBv1. Cluster 0504 receives no Granule-mature cells above bootstrap threshold (F1=0.0). Primary mapping is to 0506 DG Glut_2 (F1=0.665) and subclass 037 DG Glut (F1=0.711). Annotation transfer does not independently confirm this edge.
+        source_dataset_accession: GEO:GSE95315
+        source_cluster_label: Granule-mature
+        n_cells_total: 1712
+        target_atlas: WMBv1
+        method: MapMyCells hierarchical algorithm (cell_type_mapper v1.7.1, from_specified_markers)
+        bootstrap_threshold: 0.8
+        n_cells_after_filter: 132
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 04 DG-IMN Glut
+            best_target_accession: CS20230722_CLAS_04
+            f1_score: 0.42424242424242425
+            n_cells_mapped: 182
+            median_bootstrap: 0.88
+            coverage: 0.900990099009901
+            purity: 0.2774390243902439
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 037 DG Glut
+            best_target_accession: CS20230722_SUBC_037
+            f1_score: 0.7029945999018163
+            n_cells_mapped: 716
+            median_bootstrap: 1.0
+            coverage: 0.9875862068965517
+            purity: 0.5457317073170732
+        best_mapping_rank: 2
+        f1_source_relpath: at_results.yaml
+    caveats:
+      - *id001
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: 'TYPE_A_SPLITS: CL:2000089 (mature granule neuron) is split across nine DG Glut clusters (0502-0510) representing topographic variants (dorsal/ventral/posterior GCL) and neuropeptide/functional variants. Cluster CS20230722_CLUS_0504 covers the DG ve (ventral GCL) subpopulation. All nine clusters together constitute the full classical type.'
+      - caveat_type: MERFISH_REGISTRATION_UNCERTAINTY
+        description: CCF broad includes sAMY:0.2; ventral hippocampal registration ambiguity. The authoritative anatomical_location field specifies the correct DG assignment; CCF broad annotation ambiguity does not alter the soma location claim.
+    unresolved_questions:
+      - Is Calb1 mRNA expressed but below atlas detection threshold in CS20230722_CLUS_0504, or does calbindin protein arise via post-transcriptional regulation? MERFISH or smFISH with Calb1 probe would resolve this.
+      - Do the distinct neuropeptide profiles (Grp, Penk, Cck, Cartpt) in cluster CS20230722_CLUS_0504 reflect stable functional subtypes of mature granule neurons or transient activity-dependent states?
+    proposed_experiments:
+      - MERFISH or smFISH co-labelling for Calb1, Glis3, and Glis3 in adult mouse DG to confirm Calb1 expression within cells mapping to CS20230722_CLUS_0504.
+      - IHC co-labelling of Calbindin protein with MERFISH-validated markers for the DG ve (ventral GCL) region to confirm spatial overlap.
+    mapping_cardinality: 1:n
+    mapping_justification: semapv:UnreviewedManualMapping
+  - id: edge_dg_mature_granule_neuron_to_CS20230722_CLUS_0510
+    lit_type: dg_mature_granule_neuron
+    taxonomy_type: CS20230722_CLUS_0510
+    relationship: skos:broadMatch
+    property_comparisons:
+      - property: nt_type
+        node_a_value: glutamatergic
+        node_b_value: Glut (Slc17a7/vGLUT1 nt_marker)
+        alignment: CONSISTENT
+      - property: location_soma
+        node_a_value: granule cell layer (GCL); UBERON:0001885
+        node_b_value: DG po (posterior GCL); HIP:0.99
+        alignment: CONSISTENT
+        notes: 'GCL subdivision: DG po (posterior GCL). HIP:0.99 hippocampal allocation.'
+      - property: marker_Calbindin
+        node_a_value: Calbindin (Calb1); PROTEIN; positive (cardinal mature marker)
+        node_b_value: not in atlas defining_markers; precomputed stats Calb1 mean = 8.21
+        alignment: CONSISTENT
+        notes: Calb1 mRNA confirmed by precomputed stats (WMBv1); protein/mRNA gap resolved in favour of CONSISTENT
+      - property: marker_NeuN
+        node_a_value: NeuN (Rbfox3); PROTEIN; positive (postmitotic marker)
+        node_b_value: not in atlas defining_markers; precomputed stats Rbfox3 mean = 0.32
+        alignment: APPROXIMATE
+        notes: Rbfox3 mRNA present but low (scRNAseq sensitivity < IHC nuclear protein); APPROXIMATE retained
+      - property: marker_Tbr1
+        node_a_value: Tbr1; PROTEIN; positive (postmitotic granule neuron TF; Hodge et al. 2008)
+        node_b_value: not in atlas defining_markers; precomputed stats Tbr1 mean = 1.25
+        alignment: CONSISTENT
+        notes: Tbr1 mRNA confirmed by precomputed stats (WMBv1); protein/mRNA gap resolved in favour of CONSISTENT
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: SUPPORT
+        explanation: 'Cluster CS20230722_CLUS_0510 is within the DG Glut subclass (CL:2000089 EXACT mapping). Discovery composite score 0.62. Core TF/MERFISH markers: Glis3, St18, Lhx9, Nr2f2. Neuropeptides: Cck, Grp, Pdyn. Soma: DG po (posterior GCL) (HIP:0.99). All DG Glut clusters share Glis3/Neurod2/Slc17a7 mature granule core; classical protein markers Calbindin/NeuN/Tbr1 absent from atlas — protein-transcriptome gap.'
+        atlas: Allen Brain Cell Atlas CCN20230722
+        cell_set_accession: CS20230722_CLUS_0510
+      - evidence_type: LITERATURE
+        supports: SUPPORT
+        explanation: Establishes stage-6 mature identity as DCX−/NeuN+/Calbindin+. DG Glut clusters collectively represent this terminal state; absence of DCX/Eomes and presence of mature TF core (Glis3, Neurod2) distinguishes them from upstream neuroblast and immature GN clusters.
+        reference: PMID:40519263
+        snippet: Neuroblasts progress toward immature postmitotic granule neurons co-expressing DCX and NeuN (stage 5), and eventually become terminally differentiated neurons (stage 6) expressing calbindin and NeuN.
+        study_type: REVIEW
+      - evidence_type: LITERATURE
+        supports: SUPPORT
+        explanation: Confirms Tbr1 marks terminally differentiated postmitotic granule cells. DG Glut clusters represent the Tbr1+ mature stage even though Tbr1 does not appear as a cluster-distinguishing marker.
+        reference: PMID:18385329
+        snippet: Tbr1 expression was observed only in postmitotic granule cells and was not detected in progenitor cells, because Tbr1 never colocalized with nestin-GFP.
+        study_type: EXPERIMENTAL
+      - evidence_type: ANNOTATION_TRANSFER
+        run_ref: at_run_20260427_hochgerner2018_dg_mmc_wmbv1
+        supports: NO_EVIDENCE
+        explanation: MapMyCells transfer of Hochgerner 2018 Granule-mature cells (n=1712; GSE95315) to WMBv1. Cluster 0510 receives no Granule-mature cells above bootstrap threshold (F1=0.0). Primary mapping is to 0506 DG Glut_2 (F1=0.665) and subclass 037 DG Glut (F1=0.711). Annotation transfer does not independently confirm this edge.
+        source_dataset_accession: GEO:GSE95315
+        source_cluster_label: Granule-mature
+        n_cells_total: 1712
+        target_atlas: WMBv1
+        method: MapMyCells hierarchical algorithm (cell_type_mapper v1.7.1, from_specified_markers)
+        bootstrap_threshold: 0.8
+        n_cells_after_filter: 132
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 04 DG-IMN Glut
+            best_target_accession: CS20230722_CLAS_04
+            f1_score: 0.42424242424242425
+            n_cells_mapped: 182
+            median_bootstrap: 0.88
+            coverage: 0.900990099009901
+            purity: 0.2774390243902439
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 037 DG Glut
+            best_target_accession: CS20230722_SUBC_037
+            f1_score: 0.7029945999018163
+            n_cells_mapped: 716
+            median_bootstrap: 1.0
+            coverage: 0.9875862068965517
+            purity: 0.5457317073170732
+        best_mapping_rank: 2
+        f1_source_relpath: at_results.yaml
+    caveats:
+      - *id001
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: 'TYPE_A_SPLITS: CL:2000089 (mature granule neuron) is split across nine DG Glut clusters (0502-0510) representing topographic variants (dorsal/ventral/posterior GCL) and neuropeptide/functional variants. Cluster CS20230722_CLUS_0510 covers the DG po (posterior GCL) subpopulation. All nine clusters together constitute the full classical type.'
+    unresolved_questions:
+      - Is Calb1 mRNA expressed but below atlas detection threshold in CS20230722_CLUS_0510, or does calbindin protein arise via post-transcriptional regulation? MERFISH or smFISH with Calb1 probe would resolve this.
+      - Do the distinct neuropeptide profiles (Cck, Grp, Pdyn) in cluster CS20230722_CLUS_0510 reflect stable functional subtypes of mature granule neurons or transient activity-dependent states?
+    proposed_experiments:
+      - MERFISH or smFISH co-labelling for Calb1, Glis3, and Glis3 in adult mouse DG to confirm Calb1 expression within cells mapping to CS20230722_CLUS_0510.
+      - IHC co-labelling of Calbindin protein with MERFISH-validated markers for the DG po (posterior GCL) region to confirm spatial overlap.
+    mapping_cardinality: 1:n
+    mapping_justification: semapv:UnreviewedManualMapping
+  - id: edge_dg_mature_granule_neuron_to_CS20230722_CLUS_0509
+    lit_type: dg_mature_granule_neuron
+    taxonomy_type: CS20230722_CLUS_0509
+    relationship: skos:broadMatch
+    property_comparisons:
+      - property: nt_type
+        node_a_value: glutamatergic
+        node_b_value: Glut (Slc17a7/vGLUT1 nt_marker)
+        alignment: CONSISTENT
+      - property: location_soma
+        node_a_value: granule cell layer (GCL); UBERON:0001885
+        node_b_value: DG do (dorsal outer GCL); HIP:0.96
+        alignment: CONSISTENT
+        notes: 'GCL subdivision: DG do (dorsal outer GCL). HIP:0.96 hippocampal allocation.'
+      - property: marker_Calbindin
+        node_a_value: Calbindin (Calb1); PROTEIN; positive (cardinal mature marker)
+        node_b_value: not in atlas defining_markers; precomputed stats Calb1 mean = 5.77
+        alignment: CONSISTENT
+        notes: Calb1 mRNA confirmed by precomputed stats (WMBv1); protein/mRNA gap resolved in favour of CONSISTENT
+      - property: marker_NeuN
+        node_a_value: NeuN (Rbfox3); PROTEIN; positive (postmitotic marker)
+        node_b_value: not in atlas defining_markers; precomputed stats Rbfox3 mean = 0.30
+        alignment: APPROXIMATE
+        notes: Rbfox3 mRNA present but low (scRNAseq sensitivity < IHC nuclear protein); APPROXIMATE retained
+      - property: marker_Tbr1
+        node_a_value: Tbr1; PROTEIN; positive (postmitotic granule neuron TF; Hodge et al. 2008)
+        node_b_value: not in atlas defining_markers; precomputed stats Tbr1 mean = 1.23
+        alignment: CONSISTENT
+        notes: Tbr1 mRNA confirmed by precomputed stats (WMBv1); protein/mRNA gap resolved in favour of CONSISTENT
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: SUPPORT
+        explanation: 'Cluster CS20230722_CLUS_0509 is within the DG Glut subclass (CL:2000089 EXACT mapping). Discovery composite score 0.59. Core TF/MERFISH markers: Glis3, Neurod2, Atf3, Bhlhe41, Cebpb. Neuropeptides: Cck, Pdyn, Npy. Soma: DG do (dorsal outer GCL) (HIP:0.96). All DG Glut clusters share Glis3/Neurod2/Slc17a7 mature granule core; classical protein markers Calbindin/NeuN/Tbr1 absent from atlas — protein-transcriptome gap.'
+        atlas: Allen Brain Cell Atlas CCN20230722
+        cell_set_accession: CS20230722_CLUS_0509
+      - evidence_type: LITERATURE
+        supports: SUPPORT
+        explanation: Establishes stage-6 mature identity as DCX−/NeuN+/Calbindin+. DG Glut clusters collectively represent this terminal state; absence of DCX/Eomes and presence of mature TF core (Glis3, Neurod2) distinguishes them from upstream neuroblast and immature GN clusters.
+        reference: PMID:40519263
+        snippet: Neuroblasts progress toward immature postmitotic granule neurons co-expressing DCX and NeuN (stage 5), and eventually become terminally differentiated neurons (stage 6) expressing calbindin and NeuN.
+        study_type: REVIEW
+      - evidence_type: LITERATURE
+        supports: SUPPORT
+        explanation: Confirms Tbr1 marks terminally differentiated postmitotic granule cells. DG Glut clusters represent the Tbr1+ mature stage even though Tbr1 does not appear as a cluster-distinguishing marker.
+        reference: PMID:18385329
+        snippet: Tbr1 expression was observed only in postmitotic granule cells and was not detected in progenitor cells, because Tbr1 never colocalized with nestin-GFP.
+        study_type: EXPERIMENTAL
+      - evidence_type: ANNOTATION_TRANSFER
+        run_ref: at_run_20260427_hochgerner2018_dg_mmc_wmbv1
+        supports: PARTIAL
+        explanation: MapMyCells transfer of Hochgerner 2018 Granule-mature cells (n=1712; GSE95315) to WMBv1. Cluster 0509 DG Glut_3 receives 12 cells from Granule-mature (F1=0.167, coverage=0.091, purity=1.0). Low group purity; 0509 is not a dominant target. Weak PARTIAL support.
+        source_dataset_accession: GEO:GSE95315
+        source_cluster_label: Granule-mature
+        n_cells_total: 1712
+        target_atlas: WMBv1
+        method: MapMyCells hierarchical algorithm (cell_type_mapper v1.7.1, from_specified_markers)
+        bootstrap_threshold: 0.8
+        n_cells_after_filter: 132
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 04 DG-IMN Glut
+            best_target_accession: CS20230722_CLAS_04
+            f1_score: 0.42424242424242425
+            n_cells_mapped: 182
+            median_bootstrap: 0.88
+            coverage: 0.900990099009901
+            purity: 0.2774390243902439
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 037 DG Glut
+            best_target_accession: CS20230722_SUBC_037
+            f1_score: 0.7029945999018163
+            n_cells_mapped: 716
+            median_bootstrap: 1.0
+            coverage: 0.9875862068965517
+            purity: 0.5457317073170732
+        best_mapping_rank: 2
+        f1_source_relpath: at_results.yaml
+    caveats:
+      - *id001
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: 'TYPE_A_SPLITS: CL:2000089 (mature granule neuron) is split across nine DG Glut clusters (0502-0510) representing topographic variants (dorsal/ventral/posterior GCL) and neuropeptide/functional variants. Cluster CS20230722_CLUS_0509 covers the DG do (dorsal outer GCL) subpopulation. All nine clusters together constitute the full classical type.'
+    unresolved_questions:
+      - Is Calb1 mRNA expressed but below atlas detection threshold in CS20230722_CLUS_0509, or does calbindin protein arise via post-transcriptional regulation? MERFISH or smFISH with Calb1 probe would resolve this.
+      - Do the distinct neuropeptide profiles (Cck, Pdyn, Npy) in cluster CS20230722_CLUS_0509 reflect stable functional subtypes of mature granule neurons or transient activity-dependent states?
+    proposed_experiments:
+      - MERFISH or smFISH co-labelling for Calb1, Glis3, and Glis3 in adult mouse DG to confirm Calb1 expression within cells mapping to CS20230722_CLUS_0509.
+      - IHC co-labelling of Calbindin protein with MERFISH-validated markers for the DG do (dorsal outer GCL) region to confirm spatial overlap.
+    mapping_cardinality: 1:n
+    mapping_justification: semapv:UnreviewedManualMapping

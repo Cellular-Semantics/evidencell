@@ -1,0 +1,264 @@
+{
+  "251021326_f573a2e9": {
+    "text": "The paraventricular nucleus of the thalamus (PVT) is known to regulate various cognitive and behavioral processes. However, while functional diversity among PVT circuits has often been linked to cellular differences, the molecular identity and spatial distribution of PVT cell types remain unclear. To address this gap, here we used single nucleus RNA sequencing (snRNA-seq) and identified five molecularly distinct PVT neuronal subtypes in the mouse brain. Additionally, multiplex fluorescent in situ hybridization of top marker genes revealed that PVT subtypes are organized by a combination of previously unidentified molecular gradients. Lastly, comparing our dataset with a recently published single-cell sequencing atlas of the thalamus yielded novel insight into the PVT’s connectivity with the cortex, including unexpected innervation of auditory and visual areas. This comparison also revealed that our data contains a largely non-overlapping transcriptomic map of multiple midline thalamic nuclei. Collectively, our findings uncover previously unknown features of the molecular diversity and anatomical organization of the PVT and provide a valuable resource for future investigations.",
+    "section": "Paraventricular and other midline glutamatergic neurons",
+    "claims": [
+      "anatomical_location"
+    ],
+    "source_method": "ASTA_REPORT",
+    "status": "verified",
+    "added_by": "20261111_thalamus_report_ingest"
+  },
+  "251021326_1e273142": {
+    "text": "Although this broad classification into aPVT and pPVT subregions has aided advances in our understanding of the functional organization of the PVT, systematic dissections of the local organization of PVT subnetworks are currently lacking (Barson et al., 2020;McGinty and Otis, 2020;Iglesias and Flagel, 2021). Importantly, consistent with the notion that molecular identity can delineate cell types with different anatomical, functional, and electrophysiological properties (Huang and Zeng, 2013;Huang, 2014;Fuzik et al., 2016;Oh et al., 2014;Luo et al., 2008;Luo et al., 2018), studies have recently identified functional and anatomical differences that tie onto genetically defined subpopulations of PVT neurons (Mátyás et al., 2018;Gao et al., 2020;Kessler et al., 2021;Engelke et al., 2021). From this perspective, transcriptional profiling of the PVT could lead to valuable insights into the functional heterogeneity of this thalamic structure (McGinty and Otis, 2020). In this study, we employ high throughput single-nucleus RNA sequencing and multiplex fluorescent in situ hybridization (ISH) labeling to identify five PVT subtypes that segregate differentially across the antero-posterior, medio-lateral, and dorso-ventral axes of the PVT. Our data highlights novel features about the molecular organization of the PVT, thereby offering a glimpse into how genetic diversity may tie into the various functions associated with this region of the thalamus. In addition, by performing the reciprocal principal component analysis (RPCA)-based integration and comparative analysis with the ThalamoSeq atlas, we find that PVT subtypes differentially innervate cortical areas and that our dataset contains complementary and previously unexplored mouse thalamic single-nuclei transcriptomes, including mediodorsal thalamus (MD) and intermediodorsal (IMD) thalamus (Phillips et al., 2019).",
+    "section": "Paraventricular and other midline glutamatergic neurons",
+    "claims": [],
+    "source_method": "ASTA_REPORT",
+    "status": "verified",
+    "added_by": "20261111_thalamus_report_ingest"
+  },
+  "251021326_867de772": {
+    "text": "To cross-reference our snRNA-seq dataset of the mouse midline thalamus, we performed integration using RPCA together with the recently published ThalamoSeq RNA-Seq atlas (thalamoseq.janelia. org), which contains single-cell sequenced thalamic cells that project to either motor, auditory, visual, somatosensory, or prefrontal cortices (PFC) (Figure 5, Figure 5-figure supplement 1; Phillips et al., 2019;Hao et al., 2021). Upon clustering analysis and plotting the UMAP of the integrated dataset with all midline-thalamic and BSTpr neurons, we found that our midline-thalamic dataset and the Thal-amoSeq dataset contained mostly non-overlapping transcriptomes (Figure 5-figure supplement 1). Next, we performed integration of the ThalamoSeq dataset and PVT neurons specifically (Figure 5a-b). By mapping the integrated dataset based on cortical projection location from the ThalamoSeq cells or their original cluster identity (either PVT1-5 or ThalamoSeq), we could observe the cluster relationship between ThalamoSeq cortical projection location and our five PVT molecular subtypes (Figure 5c-e). DGE analysis on the integrated dataset revealed that our original PVT subtypes (PVT1-5) could be mapped onto clusters 0, 1, 3, 5, and 4, respectively, of the integrated dataset (Supplementary file 1, Figure 5a and c). Following this, comparing the proportion of cortical-projectors in the integrated dataset showed that the clusters representing PVT1 P and PVT2 edge contained overlap with PFCprojectors, whereas, unexpectedly, the cluster representing PVT4 AM had a small amount of overlap with auditory and visual projectors (Figure 5b). The clusters representing PVT3 AL and PVT5 pan exhibited a small degree of overlap with prefrontal and visual cortical projectors, respectively (Figure 5b).",
+    "section": "Paraventricular and other midline glutamatergic neurons",
+    "claims": [],
+    "source_method": "ASTA_REPORT",
+    "status": "verified",
+    "added_by": "20261111_thalamus_report_ingest"
+  },
+  "251021326_36b93bd8": {
+    "text": "here we used single nucleus RNA sequencing (snRNA-seq) and identified five molecularly distinct PVT neuronal subtypes in the mouse brain. Additionally, multiplex fluorescent in situ hybridization of top marker genes revealed that PVT subtypes are organized by a combination of previously unidentified molecular gradients. Lastly, comparing our dataset with a recently published single-cell sequencing atlas of the thalamus yielded novel insight into the PVT’s connectivity with the cortex, including unexpected innervation of auditory and visual areas",
+    "section": "projection neurons",
+    "claims": [],
+    "source_method": "ASTA_REPORT",
+    "status": "verified",
+    "added_by": "20261114_thalamus_pvt_report_ingest"
+  },
+  "251021326_815dcc71": {
+    "text": "In all our downstream analyses, neurons exhibiting expression of Slc17a6 and Slc17a7, but not Gad1 and Gad2, were selected for further computational analyses",
+    "section": "projection neurons",
+    "claims": [
+      "nt_type",
+      "defining_markers",
+      "negative_markers"
+    ],
+    "source_method": "ASTA_REPORT",
+    "status": "pending",
+    "added_by": "20261114_thalamus_pvt_report_ingest"
+  },
+  "251021326_17100715": {
+    "text": "We identified a total of five distinct PVT clusters: PVT1, PVT2, PVT3, PVT4, and PVT5 (Figure 1E and F). A total of 178 genes were found to be differentially expressed across the five PVT clusters (Supplementary file 1)",
+    "section": "projection neurons",
+    "claims": [],
+    "source_method": "ASTA_REPORT",
+    "status": "pending",
+    "added_by": "20261114_thalamus_pvt_report_ingest"
+  },
+  "251021326_6e3c6191": {
+    "text": "we selected a set of 29 genes that were sufficiently specific and robustly represented across all clusters in our sequencing data (Figure 2A, Supplementary file 2). Multiplex fluorescent in situ hybridization (ISH) for each of the selected transcripts allowed us to identify three genes enriched in each cluster, except for PVT5, for which we identified only one highly selective gene (Figure 2B–F). These include Esr1, Col12a1, and Npffr1 for PVT1; Hcrtr1, Drd3, and Cxcl14 for PVT2; Npffr1, Hs6st3, and Rxfp1 for PVT3; Drd3, Cbln2, and Tesc for PVT4; and Thy1 for PVT5",
+    "section": "projection neurons",
+    "claims": [
+      "defining_markers"
+    ],
+    "source_method": "ASTA_REPORT",
+    "status": "pending",
+    "added_by": "20261114_thalamus_pvt_report_ingest"
+  },
+  "251021326_ecb498e7": {
+    "text": "In agreement with previous studies (Phillips et al., 2019; Gao et al., 2020), PVT transcriptomic subtypes are broadly organized into antero-posterior and medio-lateral gradients, respectively captured by the enriched expression of Drd3 and Galanin (Gal)",
+    "section": "projection neurons",
+    "claims": [
+      "defining_markers",
+      "neuropeptides"
+    ],
+    "source_method": "ASTA_REPORT",
+    "status": "pending",
+    "added_by": "20261114_thalamus_pvt_report_ingest"
+  },
+  "251021326_3d4954d5": {
+    "text": "the three most anteriorly represented clusters were PVT4, PVT2, and PVT5, as evidenced by the expression of Drd3, Hcrtr1, and Thy1, respectively. Conversely, PVT1 was strongly represented in posterior levels by expression of Esr1. Notably, PVT3 did not show an anterior or posterior bias, but rather had a concentrated representation within the middle AP PVT",
+    "section": "projection neurons",
+    "claims": [
+      "anatomical_location",
+      "defining_markers"
+    ],
+    "source_method": "ASTA_REPORT",
+    "status": "pending",
+    "added_by": "20261114_thalamus_pvt_report_ingest"
+  },
+  "251021326_5ed06f40": {
+    "text": "Gal enriched cells were primarily found in dorsolateral PVT, while cells enriched for Col12a1 and Hs6st3 were located medially, at both middle and posterior AP levels of the PVT",
+    "section": "projection neurons",
+    "claims": [
+      "neuropeptides",
+      "anatomical_location",
+      "defining_markers"
+    ],
+    "source_method": "ASTA_REPORT",
+    "status": "pending",
+    "added_by": "20261114_thalamus_pvt_report_ingest"
+  },
+  "251021326_19d51130": {
+    "text": "In our own data, genes such as Drd3, Tesc, Hcrtr1, and Cbln2 enriched in anterior PVT clusters were all strongly correlated with cortical projection patterns shared by genes enriched in the PVT2 and PVT4 subtypes. In turn, genes such as Col12a1, Esr1, and Hs6st3 enriched in posterior PVT clusters were strongly correlated with cortical projection patterns shared by genes enriched in the PVT1 and PVT3 subtypes",
+    "section": "projection neurons",
+    "claims": [
+      "defining_markers"
+    ],
+    "source_method": "ASTA_REPORT",
+    "status": "pending",
+    "added_by": "20261114_thalamus_pvt_report_ingest"
+  },
+  "251021326_6820b736": {
+    "text": "PVT1 and PVT3 are associated with preferential cortical innervation of temporal association areas, perirhinal, auditory, and entorhinal cortex, while PVT2 and PVT4 show preferential innervation of prelimbic, infralimbic, orbital, gustatory, and insular areas. All PVT subtypes displayed lower but significant correlations with projection patterns to visual and somatosensory areas.",
+    "section": "projection neurons",
+    "claims": [
+      "morphology",
+      "anatomical_location"
+    ],
+    "source_method": "ASTA_REPORT",
+    "status": "pending",
+    "added_by": "20261114_thalamus_pvt_report_ingest"
+  },
+  "251021326_5069b61b": {
+    "text": "To assess neuronal cell types specifically, the eight clusters of neurons (1-8), containing a total of 9845 nuclei, were then filtered for nuclei containing greater than 1000 genes and re-clustered for further classification (Figure 1—figure supplement 2a).",
+    "section": "Results — snRNA-seq of PVT and neighbouring neurons",
+    "claims": [
+      "at_source_sets"
+    ],
+    "source_method": "EUROPEPMC_FULLTEXT",
+    "status": "verified",
+    "added_by": "20261126_at_gao2023_pvt"
+  },
+  "251021326_f0709a5e": {
+    "text": "From this comparison, we found that PVT neurons (5737 nuclei; 58.3% of all neurons) expressed markers such as Gck, C1ql3, and Hcn1, and were thus represented in neuron clusters 0, 2, 3, and 4 (Figure 1—figure supplement 2c, h; Gaspari et al., 2022; Chew et al., 2017; Kolaj et al., 2012).",
+    "section": "Results — snRNA-seq of PVT and neighbouring neurons",
+    "claims": [
+      "at_source_sets",
+      "defining_markers"
+    ],
+    "source_method": "EUROPEPMC_FULLTEXT",
+    "status": "verified",
+    "added_by": "20261126_at_gao2023_pvt"
+  },
+  "251021326_c224ece7": {
+    "text": "Clustering analysis of PVT neurons revealed five neuronal subtypes (PVT1-5), each expressing a unique genetic profile (Figure 2a).",
+    "section": "Results — Classification of PVT neuronal subtypes",
+    "claims": [
+      "at_source_sets"
+    ],
+    "source_method": "EUROPEPMC_FULLTEXT",
+    "status": "verified",
+    "added_by": "20261126_at_gao2023_pvt"
+  },
+  "251021326_6ecf0efa": {
+    "text": "Using this method, we labeled the following cell type-specific markers: Esr1 (PVT1), Col12a1 (PVT2), Npffr1 (PVT3), Hcrtr1 (PVT4), and Drd3 (PVT5) across the antero-posterior axis of the PVT (Figure 3a–g, Supplementary file 1).",
+    "section": "Results — Spatial distribution of five PVT neuron subtypes",
+    "claims": [
+      "defining_markers"
+    ],
+    "source_method": "EUROPEPMC_FULLTEXT",
+    "status": "verified",
+    "added_by": "20261126_at_gao2023_pvt"
+  },
+  "251021326_d84aa264": {
+    "text": "We observed that PVT1/Esr1 and PVT2/Col12a1 were significantly expressed in the pPVT, with little to no expression in the aPVT. In contrast, we found that PVT3/Npffr1 and PVT4/Hcrtr1 represented two aPVT biased cell types, which consistent with our previous report (Gao et al., 2020), are distributed in a gradient-like manner with low levels of expression localized to the dorsal pPVT. Finally, PVT5/Drd3 was expressed across both the aPVT and pPVT in a pan-PVT-like manner (PVT5pan) (Figure 3i–k).",
+    "section": "Results — Spatial distribution of five PVT neuron subtypes",
+    "claims": [
+      "anatomical_location",
+      "defining_markers"
+    ],
+    "source_method": "EUROPEPMC_FULLTEXT",
+    "status": "verified",
+    "added_by": "20261126_at_gao2023_pvt"
+  },
+  "251021326_1fef2fe7": {
+    "text": "For this, we selected Drd2, Pde3a, Insrr, and Npsr1, as representative markers for subtypes PVT1P, PVT2edge, PVT3AL, and PVT4AM, respectively.",
+    "section": "Results — Spatial distribution of five PVT neuron subtypes",
+    "claims": [
+      "defining_markers"
+    ],
+    "source_method": "EUROPEPMC_FULLTEXT",
+    "status": "verified",
+    "added_by": "20261126_at_gao2023_pvt"
+  },
+  "251021326_a1d0eb44": {
+    "text": "Labeling of this second set of markers across the anterior and posterior PVT revealed a similar spatial distribution as our initial selected markers (i.e. AM, AL, P, edge) with only 30% or less overlap at the single-cell level among PVT subtype marker sets (Figure 3—figure supplements 2 and 3).",
+    "section": "Results — Spatial distribution of five PVT neuron subtypes",
+    "claims": [
+      "anatomical_location"
+    ],
+    "source_method": "EUROPEPMC_FULLTEXT",
+    "status": "verified",
+    "added_by": "20261126_at_gao2023_pvt"
+  },
+  "251021326_9034ddfa": {
+    "text": "Following this, comparing the proportion of cortical-projectors in the integrated dataset showed that the clusters representing PVT1P and PVT2edge contained overlap with PFC-projectors, whereas, unexpectedly, the cluster representing PVT4AM had a small amount of overlap with auditory and visual projectors (Figure 5b). The clusters representing PVT3AL and PVT5pan exhibited a small degree of overlap with prefrontal and visual cortical projectors, respectively (Figure 5b).",
+    "section": "Results — Cross-validation with ThalamoSeq dataset",
+    "claims": [
+      "anatomical_location"
+    ],
+    "source_method": "EUROPEPMC_FULLTEXT",
+    "status": "verified",
+    "added_by": "20261126_at_gao2023_pvt"
+  },
+  "251021326_a12d1cda": {
+    "text": "Consistent with the RPCA analysis, the results of this experiment revealed that the majority of retrobeads-labeled cells resided in the ventral edge of the PVT and partially co-localized with Col12a1-expressing cells (Figure 5—figure supplement 2).",
+    "section": "Results — Cross-validation with ThalamoSeq dataset",
+    "claims": [
+      "anatomical_location"
+    ],
+    "source_method": "EUROPEPMC_FULLTEXT",
+    "status": "verified",
+    "added_by": "20261126_at_gao2023_pvt"
+  },
+  "251021326_4907d87c": {
+    "text": "Tissue punches from the entire antero-posterior PVT from four P90 adult C57BL/6 J mice (12 weeks) were dissected and pooled together for each individual sample and a total of four biological replicates were collected.",
+    "section": "Methods — Sample collection and single nucleus RNA sequencing",
+    "claims": [
+      "at_source_sets",
+      "anatomical_location"
+    ],
+    "source_method": "EUROPEPMC_FULLTEXT",
+    "status": "verified",
+    "added_by": "20261126_at_gao2023_pvt"
+  },
+  "251021326_9fc6bc05": {
+    "text": "For phase 3, targeted sub-clustering was performed to investigate PVT-specific subtypes. The above procedure was repeated and 18 PCs and a resolution of 0.4 were used. Clustering resolution was selected by calculating the highest mean silhouette score across cluster resolutions (Patterson-Cross et al., 2021). Top marker genes were selected for each PVT cluster by calculating the ratio of expression for a particular gene across the active cluster (pct. 1) and all other clusters (pct. 2) and selecting for the highest ratio value (pct. ratio) (Supp. File 1 c).",
+    "section": "Methods — Clustering analysis",
+    "claims": [
+      "at_source_sets"
+    ],
+    "source_method": "EUROPEPMC_FULLTEXT",
+    "status": "verified",
+    "added_by": "20261126_at_gao2023_pvt"
+  },
+  "251021326_072fd9a0": {
+    "text": "As such, our data highlight a new feature of PVT cell type organization in which the PVT is structured by a combination of gradients: antero-posterior, dorsal-ventral, and medio-lateral.",
+    "section": "Results — Spatial distribution of five PVT neuron subtypes",
+    "claims": [
+      "anatomical_location"
+    ],
+    "source_method": "EUROPEPMC_FULLTEXT",
+    "status": "verified",
+    "added_by": "20261126_at_gao2023_pvt"
+  },
+  "251021326_c48ad581": {
+    "text": "As such, in the revised manuscript we have added 7,501 nuclei collected from adult female mice to our original dataset of 13,002 nuclei collected from adult male mice, for a total of 20,503 nuclei.",
+    "section": "Author response (eLife peer review)",
+    "claims": [
+      "at_source_sets"
+    ],
+    "source_method": "EUROPEPMC_FULLTEXT",
+    "status": "verified",
+    "added_by": "20261126_at_gao2023_pvt"
+  },
+  "251021326_644f9bee": {
+    "text": "PVT4/Hcrtr1 cells were localized more antero-medially (PVT4AM), whereas PVT3/Npffr1 cells were expressed more antero-laterally (PVT3AL). Also, while PVT1/Esr1 cells were located across the dorso-ventral axis of the pPVT (PVT1P), PVT2/Col12a1 cells were restricted to the ventral portion of the pPVT and seemed to have the strongest expression at the bottom ‘edge’ of the pPVT (PVT2edge).",
+    "section": "Results — Spatial distribution of five PVT neuron subtypes",
+    "claims": [
+      "anatomical_location"
+    ],
+    "source_method": "EUROPEPMC_FULLTEXT",
+    "status": "verified",
+    "added_by": "20261126_at_gao2023_pvt"
+  }
+}
