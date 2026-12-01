@@ -161,8 +161,13 @@ def render_anat_heatmap_figure(
     vmax: float,
     caption: str | None = None,
     framework_version: str = "",
+    dataset: str | None = None,
+    n_cells: int | None = None,
 ) -> tuple[Path, Path]:
     """Render an anatomy-ontology heat-map as an indented coloured tree PNG.
+
+    `dataset` (spatial dataset DOI) and `n_cells` (its registered cells for the
+    node) are named in the default title and recorded in the sidecar.
 
     `rows` is the DFS-flattened tree from
     `evidencell.anat_heatmap.flatten_tree`: each row has ``depth``, ``anat_id``,
@@ -182,7 +187,7 @@ def render_anat_heatmap_figure(
     import matplotlib.pyplot as plt
     from matplotlib.patches import Rectangle
 
-    from evidencell.anat_heatmap import RAMP, bucket_index
+    from evidencell.anat_heatmap import RAMP, bucket_index, dataset_caption
 
     if not rows:
         raise ValueError("Cannot render anat heat-map for empty rows list")
@@ -193,6 +198,8 @@ def render_anat_heatmap_figure(
         "metric": metric,
         "cutoff": cutoff,
         "vmax": vmax,
+        "dataset": dataset,
+        "n_cells": n_cells,
         "rows": rows,
     }
     sha8 = _content_hash(payload)
@@ -249,7 +256,8 @@ def render_anat_heatmap_figure(
     ax.set_ylim(-0.7, n)
     ax.axis("off")
     title = caption or (
-        f"{node_id} — soma distribution ({metric} ≥ {cutoff * 100:.0f}%)"
+        f"{node_id} — soma distribution ({metric} ≥ {cutoff * 100:.0f}%)\n"
+        f"{dataset_caption(dataset, n_cells)}"
     )
     ax.set_title(title, fontsize=10, loc="left")
     fig.tight_layout()
@@ -264,6 +272,8 @@ def render_anat_heatmap_figure(
         "metric": metric,
         "cutoff": cutoff,
         "vmax": vmax,
+        "dataset": dataset,
+        "n_cells": n_cells,
         "inputs_sha": sha8,
         "n_rows": n,
         "rendered_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),

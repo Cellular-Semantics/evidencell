@@ -26,7 +26,7 @@ from __future__ import annotations
 import sqlite3
 import sys
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from evidencell.paths import taxonomy_db_path
@@ -64,6 +64,10 @@ METRIC_COLUMNS = ("cell_ratio", "ratio_in_or_near_100um")
 # (unlimited) so programmatic callers stay explicit.
 DEFAULT_MAX_ROWS = 28
 
+# Below this many registered cells in the chosen dataset, each cell moves a
+# ratio by more than ~3%, so figures and summaries flag the count as low.
+MIN_CELLS = 30
+
 # Colour ramp: viridis-ish steps as truecolor RGB, low → high.
 RAMP: list[tuple[int, int, int]] = [
     (40, 40, 80),     # very low
@@ -87,11 +91,12 @@ _GAMMA = 0.6  # <1 expands contrast at the low end of the ramp
 def aggregate_metric(
     rows: list[tuple[str, str, float | None]],
 ) -> tuple[dict[str, float], dict[str, str]]:
-    """Aggregate per-region metric values, taking the max over duplicate edges.
+    """Aggregate per-region metric values, taking the max over duplicate rows.
 
-    `rows` is an iterable of ``(anat_id, anat_label, value)``. A single
-    (node, region) pair can appear on multiple edges; we keep the maximum
-    value seen and the last non-empty label.
+    `rows` is an iterable of ``(anat_id, anat_label, value)`` from one spatial
+    dataset (callers split by `source_ref` first; never pass rows from several
+    datasets). Should a region still repeat, we keep the maximum value seen
+    and the last non-empty label.
 
     Returns ``(values, labels)`` where ``values`` maps anat_id → max value
     (regions with only NULL values are omitted) and ``labels`` maps anat_id →
@@ -250,10 +255,17 @@ class AnatGraph:
 
     node_id: str
     metric: str
-    values: dict[str, float]   # anat_id → max metric value (measured regions)
+    values: dict[str, float]   # anat_id → metric value (measured regions)
     labels: dict[str, str]
     children: dict[str, set[str]]
     parents: dict[str, set[str]]
+    dataset: str | None = None  # spatial dataset DOI the values come from
+    cells_by_dataset: dict[str | None, int] = field(default_factory=dict)
+
+    @property
+    def n_cells(self) -> int | None:
+        """Registered cells for this node in the chosen dataset."""
+        return self.cells_by_dataset.get(self.dataset)
 
 
 @dataclass
@@ -274,6 +286,16 @@ class HeatmapTree:
     values: dict[str, float]
     labels: dict[str, str]
     vmax: float
+    dataset: str | None = None
+    n_cells: int | None = None
+
+
+def dataset_caption(dataset: str | None, n_cells: int | None) -> str:
+    """Short 'which data' note for figure titles: dataset DOI and cell count."""
+    doi = dataset.removeprefix("https://doi.org/") if dataset else "dataset unknown"
+    count = f"n={n_cells}" if n_cells is not None else "n=?"
+    low = " (low count)" if n_cells is not None and n_cells < MIN_CELLS else ""
+    return f"{doi}, {count}{low}"
 
 
 def flatten_tree(tree: HeatmapTree) -> list[dict]:
@@ -375,9 +397,47 @@ def _table_columns(con: sqlite3.Connection, table: str) -> set[str]:
     return {row[1] for row in con.execute(f"PRAGMA table_info({table})")}
 
 
+# Each ratio metric is a count over the node's registered total in one dataset.
+_METRIC_COUNT_COLUMN = {
+    "cell_ratio": "cell_count",
+    "ratio_in_or_near_100um": "count_in_or_near_100um",
+}
+
+
+def _fill_missing_ratios(
+    rows: list[tuple[str, str, float | None, int | None]],
+) -> list[tuple[str, str, float | None]]:
+    """Recover NULL ratios in one (node, dataset) from their counts.
+
+    Upstream rows sometimes carry a count with a NULL ratio, often on large
+    rollups such as MBA:997. Within one node and dataset every ratio is
+    count ÷ the same registered total, so that total is read off the rows that
+    have both (median, for rounding) and the missing ratios are count ÷ total.
+    With no row to read it from, NULLs stay NULL.
+    """
+    totals = sorted(c / v for _, _, v, c in rows if v and c)
+    if not totals:
+        return [(a, label, v) for a, label, v, _ in rows]
+    total = totals[len(totals) // 2]
+    return [
+        (a, label, v if v is not None or c is None else c / total)
+        for a, label, v, c in rows
+    ]
+
+
 def _load_node_metric(
-    con: sqlite3.Connection, node_id: str, metric: str
-) -> tuple[dict[str, float], dict[str, str]]:
+    con: sqlite3.Connection, node_id: str, metric: str, dataset: str | None = None
+) -> tuple[dict[str, float], dict[str, str], str | None, dict[str | None, int]]:
+    """Load one node's metric values from a single spatial dataset.
+
+    A region measured by several datasets has one `anat` row per dataset
+    (`source_ref`, #298); ratios are only comparable within one dataset, so a
+    figure never mixes them. `dataset` picks one by DOI; by default the
+    dataset with the most registered cells for this node (its largest
+    `cell_count`, the root rollup) is used.
+
+    Returns ``(values, labels, dataset, cells_by_dataset)``.
+    """
     cols = _table_columns(con, "anat")
     if metric not in cols:
         available = sorted(cols & set(METRIC_COLUMNS))
@@ -386,11 +446,43 @@ def _load_node_metric(
             f"(available: {available or 'none'}). The taxonomy DB may predate "
             f"this column; rebuild it with `just build-taxonomy-db <id>`."
         )
+    if "source_ref" not in cols:
+        raise ValueError(
+            "the `anat` table has no `source_ref` column, so rows from "
+            "different spatial datasets can't be told apart (#298). Rebuild "
+            "the taxonomy DB with `just build-taxonomy-db <id>`."
+        )
+    count_col = _METRIC_COUNT_COLUMN[metric]
     rows = con.execute(
-        f"SELECT anat_id, anat_label, {metric} FROM anat WHERE node_id = ?",
+        f"SELECT source_ref, anat_id, anat_label, cell_count, {metric}, {count_col} "
+        f"FROM anat WHERE node_id = ?",
         (node_id,),
     ).fetchall()
-    return aggregate_metric(rows)
+    raw: dict[str | None, list[tuple[str, str, float | None, int | None]]] = defaultdict(list)
+    cells: dict[str | None, int] = {}
+    for ref, anat_id, label, count, value, metric_count in rows:
+        raw[ref].append((anat_id, label, value, metric_count))
+        cells[ref] = max(cells.get(ref, 0), count or 0)
+    if not raw:
+        return {}, {}, None, {}
+    by_dataset = {ref: _fill_missing_ratios(rs) for ref, rs in raw.items()}
+    if dataset is None:
+        # Only datasets with a positive value for this metric can be drawn
+        # (some carry counts with every ratio NULL, or only zeros on empty
+        # regions, and no row to recover the total from).
+        drawable = [
+            r for r, rs in by_dataset.items() if any(v for _, _, v in rs)
+        ] or list(by_dataset)
+        chosen = max(drawable, key=lambda r: (cells[r], r or ""))
+    elif dataset in by_dataset:
+        chosen = dataset
+    else:
+        raise ValueError(
+            f"node {node_id!r} has no `anat` rows for dataset {dataset!r} "
+            f"(available: {sorted(str(r) for r in by_dataset)})."
+        )
+    values, labels = aggregate_metric(by_dataset[chosen])
+    return values, labels, chosen, cells
 
 
 def _load_hierarchy(
@@ -419,16 +511,25 @@ def _load_term_labels(con: sqlite3.Connection) -> dict[str, str]:
 
 
 def load_anat_graph(
-    db_path: Path, node_id: str, *, metric: str = "cell_ratio"
+    db_path: Path,
+    node_id: str,
+    *,
+    metric: str = "cell_ratio",
+    dataset: str | None = None,
 ) -> AnatGraph:
     """Load the per-node anat values, labels, and the ontology hierarchy.
 
-    Raises ValueError if the metric column is absent from the DB or the node
-    has no anat rows for the chosen metric.
+    Values come from one spatial dataset (see `_load_node_metric`).
+
+    Raises ValueError if the metric or `source_ref` column is absent from the
+    DB, the requested dataset has no rows for the node, or the node has no
+    anat rows for the chosen metric.
     """
     con = sqlite3.connect(db_path)
     try:
-        values, labels = _load_node_metric(con, node_id, metric)
+        values, labels, chosen, cells = _load_node_metric(
+            con, node_id, metric, dataset
+        )
         if not values:
             raise ValueError(
                 f"no `{metric}` values for node {node_id!r} in {db_path} "
@@ -448,6 +549,8 @@ def load_anat_graph(
         labels=labels,
         children=children,
         parents=parents,
+        dataset=chosen,
+        cells_by_dataset=cells,
     )
 
 
@@ -504,9 +607,14 @@ def summarize_distribution(
             recommended = c
             break
 
+    n_cells = graph.n_cells
     return {
         "node_id": graph.node_id,
         "metric": graph.metric,
+        "dataset": graph.dataset,
+        "n_cells": n_cells,
+        "low_cell_count": n_cells is not None and n_cells < MIN_CELLS,
+        "cells_by_dataset": {str(k): v for k, v in graph.cells_by_dataset.items()},
         "n_measured_regions": len(values),
         "max_region": {
             "id": top_id, "label": graph.labels.get(top_id, top_id),
@@ -550,15 +658,19 @@ def build_heatmap_tree(
     cutoff: float = 0.05,
     root: str | None = None,
     max_rows: int | None = None,
+    dataset: str | None = None,
 ) -> HeatmapTree:
     """Load and prune the anatomy tree for one node into a HeatmapTree.
+
+    Values come from one spatial dataset (`dataset` DOI, or by default the one
+    with the most cells for the node).
 
     Raises ValueError if the node has no anat rows for the chosen metric, if the
     metric column is absent from the DB, if no region clears the cutoff, or if
     `max_rows` is set and the pruned tree exceeds it (a too-low cutoff for a
     broadly-distributed type — raise rather than emit a giant figure).
     """
-    graph = load_anat_graph(db_path, node_id, metric=metric)
+    graph = load_anat_graph(db_path, node_id, metric=metric, dataset=dataset)
     ordered, keep = prune(graph.values, graph.children, graph.parents, cutoff, root)
     if not ordered:
         raise ValueError(
@@ -585,6 +697,8 @@ def build_heatmap_tree(
         values=graph.values,
         labels=graph.labels,
         vmax=max(graph.values.values()),
+        dataset=graph.dataset,
+        n_cells=graph.n_cells,
     )
 
 
@@ -595,14 +709,16 @@ def build_heatmap(
     metric: str = "cell_ratio",
     cutoff: float = 0.05,
     root: str | None = None,
+    dataset: str | None = None,
 ) -> list[str]:
     """Build the heat-map for one node as ANSI text lines."""
     tree = build_heatmap_tree(
-        db_path, node_id, metric=metric, cutoff=cutoff, root=root
+        db_path, node_id, metric=metric, cutoff=cutoff, root=root, dataset=dataset
     )
     header = (
         f"{tree.node_id} — anatomy heat-map "
-        f"({tree.metric} ≥ {tree.cutoff * 100:.0f}%)"
+        f"({tree.metric} ≥ {tree.cutoff * 100:.0f}%; "
+        f"{dataset_caption(tree.dataset, tree.n_cells)})"
     )
     return [header, "", legend_line(tree.vmax), ""] + render_lines(
         tree.roots,
@@ -648,6 +764,15 @@ def main(argv: list[str] | None = None) -> int:
         "--root",
         default=None,
         help="Ontology node to start rendering from (e.g. MBA:567 Cerebrum).",
+    )
+    parser.add_argument(
+        "--dataset",
+        default=None,
+        help=(
+            "Spatial dataset DOI to draw from (anat.source_ref). Default: the "
+            "dataset with the most registered cells for the node. A figure "
+            "never mixes datasets."
+        ),
     )
     parser.add_argument(
         "--db",
@@ -698,7 +823,9 @@ def main(argv: list[str] | None = None) -> int:
         import json
 
         try:
-            graph = load_anat_graph(db_path, args.node_id, metric=args.metric)
+            graph = load_anat_graph(
+                db_path, args.node_id, metric=args.metric, dataset=args.dataset
+            )
         except ValueError as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 1
@@ -723,6 +850,7 @@ def main(argv: list[str] | None = None) -> int:
                 cutoff=args.cutoff,
                 root=args.root,
                 max_rows=args.max_rows if args.max_rows > 0 else None,
+                dataset=args.dataset,
             )
         except ValueError as exc:
             print(f"error: {exc}", file=sys.stderr)
@@ -736,6 +864,8 @@ def main(argv: list[str] | None = None) -> int:
             cutoff=args.cutoff,
             vmax=tree.vmax,
             caption=args.caption,
+            dataset=tree.dataset,
+            n_cells=tree.n_cells,
         )
         print(png_path)
         print(meta_path)
@@ -748,6 +878,7 @@ def main(argv: list[str] | None = None) -> int:
             metric=args.metric,
             cutoff=args.cutoff,
             root=args.root,
+            dataset=args.dataset,
         )
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)

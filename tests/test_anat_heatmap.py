@@ -147,7 +147,8 @@ def _make_db(path, *, metric_col="cell_ratio", with_terms=True):
           anat_id    TEXT NOT NULL,
           anat_label TEXT NOT NULL,
           cell_count INTEGER,
-          {metric_col} REAL
+          {metric_col} REAL,
+          source_ref TEXT
         );
         CREATE TABLE anat_hierarchy (
           parent_id TEXT NOT NULL,
@@ -375,13 +376,15 @@ def test_summarize_finest_dominant_region_prefers_deeper(tmp_path):
     con.executescript(
         """
         CREATE TABLE anat (node_id TEXT, anat_id TEXT, anat_label TEXT,
-                           cell_count INTEGER, cell_ratio REAL);
+                           cell_count INTEGER, cell_ratio REAL,
+                           source_ref TEXT);
         CREATE TABLE anat_hierarchy (parent_id TEXT, child_id TEXT,
                                      PRIMARY KEY(parent_id, child_id));
         """
     )
     con.executemany(
-        "INSERT INTO anat VALUES (?,?,?,?,?)",
+        "INSERT INTO anat (node_id, anat_id, anat_label, cell_count, cell_ratio) "
+        "VALUES (?,?,?,?,?)",
         [
             ("N1", "MBA:997", "brain", 100, 0.99),
             ("N1", "MBA:567", "Cerebrum", 90, 0.90),
@@ -427,7 +430,8 @@ def _make_broad_db(path, *, n_regions=40):
     con.executescript(
         """
         CREATE TABLE anat (node_id TEXT, anat_id TEXT, anat_label TEXT,
-                           cell_count INTEGER, cell_ratio REAL);
+                           cell_count INTEGER, cell_ratio REAL,
+                           source_ref TEXT);
         CREATE TABLE anat_hierarchy (parent_id TEXT, child_id TEXT,
                                      PRIMARY KEY(parent_id, child_id));
         """
@@ -438,7 +442,8 @@ def _make_broad_db(path, *, n_regions=40):
         aid = f"MBA:{2000 + i}"
         anat.append(("N1", aid, f"region {i}", 10, 0.10))
         hier.append(("MBA:567", aid))
-    con.executemany("INSERT INTO anat VALUES (?,?,?,?,?)", anat)
+    con.executemany("INSERT INTO anat (node_id, anat_id, anat_label, cell_count, cell_ratio) "
+        "VALUES (?,?,?,?,?)", anat)
     con.executemany("INSERT INTO anat_hierarchy VALUES (?,?)", hier)
     con.commit()
     con.close()
@@ -511,3 +516,157 @@ def test_render_anat_heatmap_figure_empty_rows_errors(tmp_path):
             [], tmp_path, "N1",
             taxonomy_id="CCN20230722", metric="cell_ratio", cutoff=0.05, vmax=1.0,
         )
+
+
+# ── one spatial dataset per figure (#298) ─────────────────────────────────────
+
+_BIG = "https://doi.org/10.1038/big"
+_SMALL = "https://doi.org/10.1038/small"
+
+
+def _make_two_dataset_db(path):
+    """N1 measured by two datasets that disagree: the large one puts most
+    cells in Striatum, the 9-cell one puts most in Olfactory tubercle with
+    higher ratios everywhere (what a per-region max would wrongly pick)."""
+    con = sqlite3.connect(path)
+    con.executescript(
+        """
+        CREATE TABLE anat (node_id TEXT, anat_id TEXT, anat_label TEXT,
+                           cell_count INTEGER, cell_ratio REAL,
+                           source_ref TEXT);
+        CREATE TABLE anat_hierarchy (parent_id TEXT, child_id TEXT,
+                                     PRIMARY KEY(parent_id, child_id));
+        """
+    )
+    con.executemany(
+        "INSERT INTO anat (node_id, anat_id, anat_label, cell_count, cell_ratio, "
+        "source_ref) VALUES (?,?,?,?,?,?)",
+        [
+            ("N1", "MBA:567", "Cerebrum", 3000, 0.95, _BIG),
+            ("N1", "MBA:477", "Striatum", 2000, 0.65, _BIG),
+            ("N1", "MBA:754", "Olfactory tubercle", 300, 0.10, _BIG),
+            ("N1", "MBA:567", "Cerebrum", 9, 1.0, _SMALL),
+            ("N1", "MBA:477", "Striatum", 2, 0.22, _SMALL),
+            ("N1", "MBA:754", "Olfactory tubercle", 7, 0.78, _SMALL),
+        ],
+    )
+    con.executemany(
+        "INSERT INTO anat_hierarchy VALUES (?,?)",
+        [("MBA:567", "MBA:477"), ("MBA:567", "MBA:754")],
+    )
+    con.commit()
+    con.close()
+
+
+def test_load_anat_graph_uses_one_dataset_with_most_cells(tmp_path):
+    db = tmp_path / "tax.db"
+    _make_two_dataset_db(db)
+    graph = load_anat_graph(db, "N1")
+    assert graph.dataset == _BIG
+    assert graph.n_cells == 3000
+    # Every value comes from the large dataset; nothing from the 9-cell one.
+    assert graph.values == {"MBA:567": 0.95, "MBA:477": 0.65, "MBA:754": 0.10}
+    assert graph.cells_by_dataset == {_BIG: 3000, _SMALL: 9}
+
+
+def test_load_anat_graph_explicit_dataset(tmp_path):
+    db = tmp_path / "tax.db"
+    _make_two_dataset_db(db)
+    graph = load_anat_graph(db, "N1", dataset=_SMALL)
+    assert graph.values["MBA:754"] == 0.78
+    assert graph.n_cells == 9
+    with pytest.raises(ValueError, match="no `anat` rows for dataset"):
+        load_anat_graph(db, "N1", dataset="https://doi.org/10.1038/none")
+
+
+def test_load_anat_graph_refuses_db_without_source_ref(tmp_path):
+    db = tmp_path / "tax.db"
+    con = sqlite3.connect(db)
+    con.executescript(
+        """
+        CREATE TABLE anat (node_id TEXT, anat_id TEXT, anat_label TEXT,
+                           cell_count INTEGER, cell_ratio REAL);
+        CREATE TABLE anat_hierarchy (parent_id TEXT, child_id TEXT);
+        INSERT INTO anat VALUES ('N1', 'MBA:567', 'Cerebrum', 10, 1.0);
+        """
+    )
+    con.close()
+    with pytest.raises(ValueError, match="source_ref"):
+        load_anat_graph(db, "N1")
+
+
+def test_summary_reports_dataset_and_low_count(tmp_path):
+    db = tmp_path / "tax.db"
+    _make_two_dataset_db(db)
+    big = summarize_distribution(load_anat_graph(db, "N1"))
+    assert big["dataset"] == _BIG and big["n_cells"] == 3000
+    assert big["low_cell_count"] is False
+    small = summarize_distribution(load_anat_graph(db, "N1", dataset=_SMALL))
+    assert small["low_cell_count"] is True
+
+
+def test_figure_names_its_dataset(tmp_path):
+    pytest.importorskip("matplotlib")
+    from evidencell.figures import render_anat_heatmap_figure
+
+    db = tmp_path / "tax.db"
+    _make_two_dataset_db(db)
+    tree = build_heatmap_tree(db, "N1", cutoff=0.05)
+    _, meta = render_anat_heatmap_figure(
+        flatten_tree(tree), tmp_path / "figs", "N1",
+        taxonomy_id="T", metric="cell_ratio", cutoff=0.05, vmax=tree.vmax,
+        dataset=tree.dataset, n_cells=tree.n_cells,
+    )
+    body = meta.read_text(encoding="utf-8")
+    assert f"dataset: {_BIG}" in body
+    assert "n_cells: 3000" in body
+    assert "10.1038/big, n=3000" in body  # default caption names the dataset
+
+
+def test_default_dataset_skips_one_without_values(tmp_path):
+    """A dataset with more cells but every ratio NULL can't be drawn; the
+    default falls to the dataset that has values."""
+    db = tmp_path / "tax.db"
+    _make_two_dataset_db(db)
+    con = sqlite3.connect(db)
+    con.execute("UPDATE anat SET cell_ratio = NULL WHERE source_ref = ?", (_BIG,))
+    con.commit()
+    con.close()
+    graph = load_anat_graph(db, "N1")
+    assert graph.dataset == _SMALL
+    assert graph.values["MBA:754"] == 0.78
+
+
+def test_missing_ratio_recovered_from_count(tmp_path):
+    """A row with a count but NULL ratio gets count ÷ the node's registered
+    total in that dataset, read off the rows that have both."""
+    db = tmp_path / "tax.db"
+    _make_two_dataset_db(db)
+    con = sqlite3.connect(db)
+    # Big dataset total = 2000 / 0.65 ≈ 3077; Cerebrum's 3000 → ≈ 0.975.
+    con.execute(
+        "UPDATE anat SET cell_ratio = NULL WHERE source_ref = ? AND anat_id = 'MBA:567'",
+        (_BIG,),
+    )
+    con.commit()
+    con.close()
+    graph = load_anat_graph(db, "N1")
+    assert graph.dataset == _BIG
+    assert graph.values["MBA:567"] == pytest.approx(3000 / (300 / 0.10), rel=0.05)
+
+
+def test_default_dataset_skips_one_with_only_zero_ratios(tmp_path):
+    """Counts with NULL ratios and zeros only on empty regions: no total can
+    be recovered, so the dataset isn't drawable even though it has more cells."""
+    db = tmp_path / "tax.db"
+    _make_two_dataset_db(db)
+    con = sqlite3.connect(db)
+    con.execute("UPDATE anat SET cell_ratio = NULL WHERE source_ref = ?", (_BIG,))
+    con.execute(
+        "INSERT INTO anat (node_id, anat_id, anat_label, cell_count, cell_ratio, "
+        "source_ref) VALUES ('N1', 'MBA:1009', 'fiber tracts', 0, 0.0, ?)",
+        (_BIG,),
+    )
+    con.commit()
+    con.close()
+    assert load_anat_graph(db, "N1").dataset == _SMALL
