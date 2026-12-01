@@ -251,8 +251,8 @@ edges:
   - id: edge_dlgn_core_relay_neuron_to_CS20230722_CLUS_2650
     lit_type: dlgn_core_relay_neuron
     taxonomy_type: CS20230722_CLUS_2650
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:broadMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -320,7 +320,9 @@ edges:
         node_b_value: 'Pvalb: 3.08; cohort_pct 0.500; atlas category: MERFISH'
         alignment: CONSISTENT
         notes: val=3.08; cohort percentile 0.500; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats: []
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: Core and shell source labels both map to CS20230722_CLUS_2650, so the atlas does not resolve the core/shell axis; F1 reflects the core:shell cell ratio.
     discovery_score:
       score: 7
       rank_in_cohort: 1
@@ -354,11 +356,23 @@ edges:
         target_level: cluster
         target_name: 2650 TH Prkcd Grin2c Glut_2
         score: 3
+    confidence: MODERATE
+    confidence_score: 0.6
+    rationale: "[tier:STRONGEST] Annotation transfer of the dissected dLGN core cells (F1=0.79 at CS20230722_SUPT_0655, run at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1) places them on CS20230722_CLUS_2650 with Pvalb CONSISTENT; the same cluster also receives the dLGN shell cells, so the cluster is broader than the core.\n"
+    reconciliation_note: "Paired with edge_dlgn_core_relay_neuron_to_CS20230722_SUPT_0655: the supertype is carried by this single leading cluster, so both edges describe one population at two levels; core and shell are not separated by the atlas.\n"
+    mapping_cardinality: "1:n"
+    proposed_experiments:
+      - Obtain a source dataset separating dLGN core from shell by identity rather than dissection and score it against the atlas.
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_core_relay_neuron_summary.md
+    unresolved_questions:
+      - Does any WMBv1 node resolve dLGN core relay neurons separately from shell relay neurons?
+    rationale_source_hash: 1442e29b
   - id: edge_dlgn_core_relay_neuron_to_CS20230722_SUPT_0655
     lit_type: dlgn_core_relay_neuron
     taxonomy_type: CS20230722_SUPT_0655
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:broadMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -417,7 +431,9 @@ edges:
         node_b_value: 'Pvalb: 3.08; cohort_pct 0.667; child-coverage 1.000'
         alignment: CONSISTENT
         notes: val=3.08; cohort percentile 0.667; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats: []
+    caveats:
+      - caveat_type: TAXONOMY_LEVEL_MISMATCH
+        description: Shell cells map to the same supertype, so core is not separated from shell; NT type is not asserted at supertype level.
     discovery_score:
       score: 7
       rank_in_cohort: 1
@@ -452,6 +468,18 @@ edges:
         target_level: supertype
         target_name: 0655 TH Prkcd Grin2c Glut_2
         score: 3
+    confidence: MODERATE
+    confidence_score: 0.55
+    rationale: "[tier:NEXT] Annotation transfer of the dissected dLGN core cells reaches CS20230722_SUPT_0655 at F1=0.79 (run at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1) with Pvalb CONSISTENT and dLGN core location CONSISTENT; the supertype also holds shell cells, so it is broader than the core.\n"
+    reconciliation_note: "Paired with edge_dlgn_core_relay_neuron_to_CS20230722_CLUS_2650, the single leading child cluster of this supertype.\n"
+    mapping_cardinality: "1:n"
+    proposed_experiments:
+      - Obtain a source dataset separating dLGN core from shell by identity rather than dissection and score it against the atlas.
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_core_relay_neuron_summary.md
+    unresolved_questions:
+      - Does any WMBv1 node resolve dLGN core relay neurons separately from shell relay neurons?
+    rationale_source_hash: 3026f933
   - id: edge_dlgn_core_relay_neuron_to_CS20230722_SUPT_0872
     lit_type: dlgn_core_relay_neuron
     taxonomy_type: CS20230722_SUPT_0872
@@ -515,3 +543,9 @@ edges:
       region_fraction: 0.064
       region_fraction_100um: 0.125
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] CS20230722_SUPT_0872 is a GABAergic superior colliculus type; the core relay neuron is excitatory and no core cells transfer to it.\n"
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_core_relay_neuron_summary.md
+    rationale_source_hash: 000b874e
