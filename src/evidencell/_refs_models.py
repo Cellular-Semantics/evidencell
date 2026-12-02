@@ -30,7 +30,7 @@ from pydantic import (
 
 
 metamodel_version = "1.12.0"
-version = "0.2.0"
+version = "0.3.0"
 
 
 class ConfiguredBaseModel(BaseModel):
@@ -80,34 +80,93 @@ linkml_meta = LinkMLMeta({'default_prefix': 'https://bican.org/schema/celltype-e
 
 class SourceMethod(str, Enum):
     """
-    How a quote's text was obtained. This is an evidence-strength distinction, not bookkeeping: ASTA_REPORT text is ASTA's prose about a paper, whereas the full-text and abstract methods are text from the paper itself. A quote whose method is ASTA_REPORT should carry a source_document identifying which report it came from.
+    How a quote's text was obtained. This is an evidence-strength distinction, not bookkeeping: DEEPSEARCH_REPORT text is a report's prose about a paper, whereas the other methods give text from the paper itself (or, for DATABASE_RECORD, from a curated resource). Values name the kind of source, not the vendor; the specific report goes in source_document. A quote whose method is DEEPSEARCH_REPORT should carry a source_document identifying which report it came from.
 
     """
-    ASTA_REPORT = "ASTA_REPORT"
+    DEEPSEARCH_REPORT = "DEEPSEARCH_REPORT"
     """
-    Taken from an ASTA deep-research PDF, which summarises and paraphrases the cited paper. Not necessarily verbatim from the paper.
+    Taken from an AI deep-research report (ASTA, OpenAI or Gemini deep research, Elicit, ...), which summarises and may paraphrase the cited paper. Not necessarily verbatim from the paper.
 
     """
-    ASTA_SNIPPET = "ASTA_SNIPPET"
+    EMBEDDED_SNIPPET_SEARCH = "EMBEDDED_SNIPPET_SEARCH"
     """
-    Retrieved via Semantic Scholar snippet_search over the ASTA corpus.
+    A passage of the paper returned by an embedding-based snippet search over paper text (the Semantic Scholar / ASTA snippet API).
+
     """
     EUROPEPMC_FULLTEXT = "EUROPEPMC_FULLTEXT"
     """
-    Retrieved from the paper's full text via Europe PMC.
+    Taken from the paper's full text (JATS) via Europe PMC.
     """
-    TARGETED_FULLTEXT_RETRIEVAL = "TARGETED_FULLTEXT_RETRIEVAL"
+    PREPRINT_FULLTEXT = "PREPRINT_FULLTEXT"
     """
-    Retrieved from the paper's full text by a targeted follow-up fetch.
+    Taken from a preprint server's full text (JATS), e.g. bioRxiv.
+    """
+    PUBLISHER_FULLTEXT = "PUBLISHER_FULLTEXT"
+    """
+    Taken from the publisher's own full text, via its site or text-mining API.
+    """
+    PDF_FULLTEXT = "PDF_FULLTEXT"
+    """
+    Taken from text extracted from the paper's PDF. Extraction can break words, ligatures and column order, so a check against this text is weaker than one against JATS.
+
+    """
+    ADOPTED_FULLTEXT = "ADOPTED_FULLTEXT"
+    """
+    Taken from a full text added to the local paper store by hand (`paper-access adopt`), not fetched by an automated route.
+
+    """
+    SUPPLEMENTARY = "SUPPLEMENTARY"
+    """
+    Taken from the paper's supplementary files.
     """
     ABSTRACT_ONLY = "ABSTRACT_ONLY"
     """
     Taken from the paper's abstract, full text being unavailable.
     """
-    PRIMARY = "PRIMARY"
+    DATABASE_RECORD = "DATABASE_RECORD"
     """
-    Transcribed from the primary paper by a curator, where no automated retrieval path was available.
+    Taken from a curated resource rather than a paper: a dataset description (CELLxGENE, CAP, GEO), NeuroMorpho, an Allen cell-type page. Not usable yet: the quote store is keyed by paper corpus ID.
 
+    """
+    CURATOR_TRANSCRIBED = "CURATOR_TRANSCRIBED"
+    """
+    Transcribed from the paper by a curator, where no automated retrieval path was available.
+
+    """
+    UNRECORDED = "UNRECORDED"
+    """
+    The route was never recorded. Legacy quotes only; a new quote must name its route.
+
+    """
+
+
+class QuoteStatus(str, Enum):
+    """
+    Whether a quote's text has been checked against its source, and the outcome. A quote moves out of PENDING only by a check; who ran it and against what is in verified_against.
+
+    """
+    PENDING = "PENDING"
+    """
+    Not yet checked against the paper's own text.
+    """
+    VERIFIED = "VERIFIED"
+    """
+    Found in the paper's text as written. verified_against records the text it was found in.
+
+    """
+    PARTIAL = "PARTIAL"
+    """
+    Part of the quote was found as written and part was not, e.g. two sentences spliced together or a sentence paraphrased.
+
+    """
+    NOT_FOUND = "NOT_FOUND"
+    """
+    Not found in a text that should contain it. Due for replacement or removal; a KB citation must not rely on it.
+
+    """
+    UNCHECKABLE = "UNCHECKABLE"
+    """
+    No text of the paper is available to check against.
     """
 
 
@@ -183,13 +242,14 @@ class Quote(ConfiguredBaseModel):
 """, json_schema_extra = { "linkml_meta": {'domain_of': ['Quote']} })
     section: Optional[str] = Field(default=None, description="""Where in the source document the passage appeared. Free text: values are real headings from papers and ASTA reports, and no closed vocabulary describes them honestly.
 """, json_schema_extra = { "linkml_meta": {'domain_of': ['Quote']} })
-    source_method: Optional[str] = Field(default=None, description="""How the text was obtained; see the SourceMethod enum for the intended vocabulary. Deliberately typed as a string rather than the enum: 22 legacy quotes record an experimental method here instead of a retrieval method (e.g. \"patch-clamp (rat hippocampal slice)\"), and mapping those onto retrieval values would fabricate provenance that was never recorded. `just qc-content` reports non-conforming values so the backlog is visible and shrinks, while a newly written wrong value fails immediately.
-""", json_schema_extra = { "linkml_meta": {'domain_of': ['Quote']} })
-    source_document: Optional[str] = Field(default=None, description="""Identifier of the SourceDocument this passage came from. Expected whenever source_method is ASTA_REPORT. Optional because some early deepsearch PDFs were never committed and may not be recoverable; the content sweep reports absences rather than blocking on them.
+    source_method: Optional[SourceMethod] = Field(default=None, description="""How the text was obtained.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Quote']} })
+    source_document: Optional[str] = Field(default=None, description="""Identifier of the SourceDocument this passage came from. Expected whenever source_method is DEEPSEARCH_REPORT. Optional because some early deepsearch PDFs were never committed and may not be recoverable; the content sweep reports absences rather than blocking on them.
 """, json_schema_extra = { "linkml_meta": {'domain_of': ['Quote']} })
     claims: Optional[list[str]] = Field(default=None, description="""Node property categories this passage supports, e.g. defining_markers or anatomical_location. Deliberately unconstrained: the written vocabulary has forked into near-duplicates and around half of quotes carry none, so a consumer cannot assume the field is populated or that two spellings mean different things. Treat it as advisory until the vocabulary is settled.
 """, json_schema_extra = { "linkml_meta": {'domain_of': ['Quote']} })
-    status: Optional[str] = Field(default=None, description="""Curation state of this quote. Free text pending a defined vocabulary.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Quote']} })
+    status: Optional[QuoteStatus] = Field(default=None, description="""Verification state of the quote's text.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Quote']} })
+    verified_against: Optional[SourceMethod] = Field(default=None, description="""The text a VERIFIED or PARTIAL quote was checked against. For a quote whose own text came from the paper, its source_method. UNRECORDED for legacy quotes marked verified by a check that left no record. Set together with status, by the check; absent while PENDING.
+""", json_schema_extra = { "linkml_meta": {'domain_of': ['Quote']} })
     added_by: Optional[str] = Field(default=None, description="""Identifier of the run that added this quote. The only per-quote link back to the originating workflow run.
 """, json_schema_extra = { "linkml_meta": {'domain_of': ['Quote']} })
     cell_type_hint: Optional[str] = Field(default=None, description="""Node this passage was extracted for, as judged at extraction time. A hint for downstream selection, not an assertion about the node.
