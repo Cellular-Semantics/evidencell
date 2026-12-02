@@ -14,7 +14,7 @@ database and so a non-ANSI renderer can be slotted in for report figures later.
 CLI:
 
     python -m evidencell.anat_heatmap NODE_ID TAXONOMY_ID [--cutoff 0.05]
-        [--metric cell_ratio|ratio_in_or_near_100um] [--root MBA:567]
+        [--root MBA:567] [--summary [--target MBA:477 ...]]
 
 The anatomy ontology is the one baked into the taxonomy's `anat_hierarchy` /
 `anat_terms` tables at DB-build time; `--root` selects where rendering starts
@@ -48,15 +48,20 @@ __all__ = [
     "render_lines",
     "load_anat_graph",
     "summarize_distribution",
+    "location_split",
+    "off_target_branches",
     "suggest_cutoff",
     "build_heatmap_tree",
     "build_heatmap",
     "main",
 ]
 
-# Metric columns selectable from the `anat` table. cell_ratio is soma strictly
-# in region; ratio_in_or_near_100um is the softer "in or within 100µm" variant.
-METRIC_COLUMNS = ("cell_ratio", "ratio_in_or_near_100um")
+# Metric columns the tree can be coloured by: soma strictly in region. The
+# 100 µm count is not drawn: a cell near a boundary counts towards every region
+# within 100 µm, so values don't add up the tree, and upstream divides it by
+# the 10x n_cells rather than the registered total (#224). It enters the
+# summary only through `location_split`.
+METRIC_COLUMNS = ("cell_ratio",)
 
 # Default figure row budget. The CLI applies this guard by default so a
 # broadly-distributed type can never render a giant figure by accident; pass
@@ -398,10 +403,16 @@ def _table_columns(con: sqlite3.Connection, table: str) -> set[str]:
 
 
 # Each ratio metric is a count over the node's registered total in one dataset.
-_METRIC_COUNT_COLUMN = {
-    "cell_ratio": "cell_count",
-    "ratio_in_or_near_100um": "count_in_or_near_100um",
-}
+_METRIC_COUNT_COLUMN = {"cell_ratio": "cell_count"}
+
+
+def _registered_total(
+    rows: list[tuple[str, str, float | None, int | None]],
+) -> float | None:
+    """The registered total behind one (node, dataset)'s ratios: count ÷ ratio,
+    median over the rows that have both (they differ only by rounding)."""
+    totals = sorted(c / v for _, _, v, c in rows if v and c)
+    return totals[len(totals) // 2] if totals else None
 
 
 def _fill_missing_ratios(
@@ -415,10 +426,9 @@ def _fill_missing_ratios(
     have both (median, for rounding) and the missing ratios are count ÷ total.
     With no row to read it from, NULLs stay NULL.
     """
-    totals = sorted(c / v for _, _, v, c in rows if v and c)
-    if not totals:
+    total = _registered_total(rows)
+    if total is None:
         return [(a, label, v) for a, label, v, _ in rows]
-    total = totals[len(totals) // 2]
     return [
         (a, label, v if v is not None or c is None else c / total)
         for a, label, v, c in rows
@@ -730,6 +740,121 @@ def build_heatmap(
     )
 
 
+def location_split(
+    db_path: Path,
+    node_id: str,
+    targets: list[str],
+    *,
+    dataset: str | None,
+) -> dict | None:
+    """Split a node's cells between a target region, its 100 µm margin, and
+    elsewhere, in one spatial dataset.
+
+    `targets` are the MBA terms the mapping queried (the curator's soma
+    location). As in Stage A, the target term with the most cells in or within
+    100 µm is the one reported. All three shares are over the node's
+    registered total in `dataset` (count ÷ `cell_ratio`, the denominator the
+    heat map uses), so they sum to 1:
+
+    - `in_region` — soma strictly in the target;
+    - `within_100um` — soma outside it but within 100 µm (boundary scatter or
+      registration error);
+    - `beyond_100um` — the rest; `off_target_branches` says where they are.
+
+    Returns None when the dataset has no rows the total can be read from.
+    Raises ValueError if the DB lacks `count_in_or_near_100um`.
+    """
+    con = sqlite3.connect(db_path)
+    try:
+        if "count_in_or_near_100um" not in _table_columns(con, "anat"):
+            raise ValueError(
+                "the `anat` table has no `count_in_or_near_100um` column; "
+                "rebuild the taxonomy DB with `just build-taxonomy-db <id>`."
+            )
+        rows = con.execute(
+            "SELECT anat_id, anat_label, cell_count, cell_ratio, "
+            "count_in_or_near_100um FROM anat "
+            "WHERE node_id = ? AND source_ref IS ?",
+            (node_id, dataset),
+        ).fetchall()
+    finally:
+        con.close()
+    total = _registered_total([(a, lab, v, c) for a, lab, c, v, _ in rows])
+    if total is None:
+        return None
+    strict: dict[str, int] = defaultdict(int)
+    near: dict[str, int] = defaultdict(int)
+    labels: dict[str, str] = {}
+    for anat_id, label, count, _, count_100 in rows:
+        if anat_id in targets:
+            strict[anat_id] = max(strict[anat_id], count or 0)
+            near[anat_id] = max(near[anat_id], count_100 or 0, count or 0)
+            labels[anat_id] = label
+    if near:
+        target = max(near, key=lambda a: (near[a], strict[a], a))
+        in_region = strict[target] / total
+        within = (near[target] - strict[target]) / total
+    else:
+        target, in_region, within = None, 0.0, 0.0
+    return {
+        "targets": list(targets),
+        "reported_target": None if target is None else {
+            "id": target, "label": labels[target],
+            "cells_in_region": strict[target],
+            "cells_in_or_within_100um": near[target],
+        },
+        "registered_total": round(total),
+        "in_region": round(in_region, 4),
+        "within_100um": round(within, 4),
+        "beyond_100um": round(max(0.0, 1.0 - in_region - within), 4),
+    }
+
+
+def off_target_branches(
+    graph: AnatGraph, target: str, *, min_ratio: float = 0.05, limit: int = 5
+) -> list[dict]:
+    """The largest regions outside `target`'s branch of the part_of tree.
+
+    A branch is headed by a region that is neither the target, one of its
+    ancestors, nor one of its descendants, and whose parent is an ancestor of
+    the target; `shared_ancestor` is that parent — the lowest region holding
+    both, a coarse measure of how far away the branch is. A branch's ratio is
+    its head's (strict in region, so it includes any cells within 100 µm of the
+    target), or its largest measured member when the head isn't measured.
+    """
+    lineage = ancestors_of(target, graph.parents) | {target}
+    branches: dict[str, float] = {}
+    for region, value in graph.values.items():
+        if region in lineage or target in ancestors_of(region, graph.parents):
+            continue
+        head = region
+        while True:
+            up = [p for p in graph.parents.get(head, ()) if p not in lineage]
+            if not up:
+                break
+            head = up[0]
+        if not graph.parents.get(head):
+            continue  # disconnected from the target's tree
+        branches[head] = max(branches.get(head, 0.0), graph.values.get(head, value))
+    depths = node_depths(set(graph.values) | lineage | set(branches), graph.parents)
+    out = []
+    for head, ratio in sorted(branches.items(), key=lambda kv: -kv[1]):
+        if ratio < min_ratio or len(out) == limit:
+            break
+        shared = next(iter(graph.parents[head]))
+        out.append({
+            "id": head,
+            "label": graph.labels.get(head, head),
+            "ratio": round(ratio, 4),
+            "shared_ancestor": {
+                "id": shared,
+                "label": graph.labels.get(shared, shared),
+                "depth": depths.get(shared, 0),
+            },
+        })
+    return out
+
+
 # ── CLI ──────────────────────────────────────────────────────────────────────
 
 
@@ -753,12 +878,6 @@ def main(argv: list[str] | None = None) -> int:
         type=float,
         default=0.05,
         help="Metric threshold for a region to be shown. Default 0.05 (5%%).",
-    )
-    parser.add_argument(
-        "--metric",
-        choices=METRIC_COLUMNS,
-        default="cell_ratio",
-        help="anat column to colour by. Default cell_ratio.",
     )
     parser.add_argument(
         "--root",
@@ -813,6 +932,16 @@ def main(argv: list[str] | None = None) -> int:
             "to decide whether a heat-map is informative and at what cutoff."
         ),
     )
+    parser.add_argument(
+        "--target",
+        action="append",
+        default=None,
+        help=(
+            "With --summary: an MBA term the mapping queried (repeatable). Adds "
+            "the in-region / within-100µm / beyond split and the off-target "
+            "branches."
+        ),
+    )
     args = parser.parse_args(argv)
 
     db_path = args.db or taxonomy_db_path(args.taxonomy_id)
@@ -824,7 +953,7 @@ def main(argv: list[str] | None = None) -> int:
 
         try:
             graph = load_anat_graph(
-                db_path, args.node_id, metric=args.metric, dataset=args.dataset
+                db_path, args.node_id, metric="cell_ratio", dataset=args.dataset
             )
         except ValueError as exc:
             print(f"error: {exc}", file=sys.stderr)
@@ -836,6 +965,19 @@ def main(argv: list[str] | None = None) -> int:
             root=args.root,
             max_rows=args.max_rows if args.max_rows > 0 else DEFAULT_MAX_ROWS,
         )
+        if args.target:
+            try:
+                split = location_split(
+                    db_path, args.node_id, args.target, dataset=graph.dataset
+                )
+            except ValueError as exc:
+                print(f"error: {exc}", file=sys.stderr)
+                return 1
+            if split is not None and split["reported_target"] is not None:
+                split["off_target_branches"] = off_target_branches(
+                    graph, split["reported_target"]["id"]
+                )
+            summary["target"] = split
         print(json.dumps(summary, indent=2))
         return 0
 
@@ -846,7 +988,7 @@ def main(argv: list[str] | None = None) -> int:
             tree = build_heatmap_tree(
                 db_path,
                 args.node_id,
-                metric=args.metric,
+                metric="cell_ratio",
                 cutoff=args.cutoff,
                 root=args.root,
                 max_rows=args.max_rows if args.max_rows > 0 else None,
@@ -860,7 +1002,7 @@ def main(argv: list[str] | None = None) -> int:
             args.figure_dir,
             args.node_id,
             taxonomy_id=args.taxonomy_id,
-            metric=args.metric,
+            metric="cell_ratio",
             cutoff=args.cutoff,
             vmax=tree.vmax,
             caption=args.caption,
@@ -875,7 +1017,7 @@ def main(argv: list[str] | None = None) -> int:
         lines = build_heatmap(
             db_path,
             args.node_id,
-            metric=args.metric,
+            metric="cell_ratio",
             cutoff=args.cutoff,
             root=args.root,
             dataset=args.dataset,

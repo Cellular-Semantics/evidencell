@@ -19,6 +19,8 @@ from evidencell.anat_heatmap import (
     build_heatmap,
     build_heatmap_tree,
     count_rows,
+    location_split,
+    off_target_branches,
     find_roots,
     flatten_tree,
     load_anat_graph,
@@ -239,9 +241,9 @@ def test_build_heatmap_root_drops_scaffold_but_keeps_off_root_branch(tmp_path):
 
 def test_build_heatmap_missing_metric_column_errors(tmp_path):
     db = tmp_path / "old.db"
-    _make_db(db, metric_col="cell_ratio")  # no ratio_in_or_near_100um column
-    with pytest.raises(ValueError, match="ratio_in_or_near_100um"):
-        build_heatmap(db, "N1", metric="ratio_in_or_near_100um")
+    _make_db(db, metric_col="old_ratio")  # no cell_ratio column
+    with pytest.raises(ValueError, match="cell_ratio"):
+        build_heatmap(db, "N1")
 
 
 def test_build_heatmap_unknown_node_errors(tmp_path):
@@ -259,7 +261,9 @@ def test_build_heatmap_all_below_cutoff_errors(tmp_path):
 
 
 def test_metric_columns_match_documented_set():
-    assert METRIC_COLUMNS == ("cell_ratio", "ratio_in_or_near_100um")
+    # The 100 µm count isn't drawn: it double-counts across neighbouring
+    # regions and upstream divides it by the 10x n_cells (#224).
+    assert METRIC_COLUMNS == ("cell_ratio",)
 
 
 # ── flatten_tree / build_heatmap_tree ─────────────────────────────────────────
@@ -670,3 +674,94 @@ def test_default_dataset_skips_one_with_only_zero_ratios(tmp_path):
     con.commit()
     con.close()
     assert load_anat_graph(db, "N1").dataset == _SMALL
+
+
+# ── in region / within 100 µm / beyond (location_split) ───────────────────────
+
+
+def _make_split_db(path):
+    """N1 in one dataset, registered total 200 (count ÷ cell_ratio):
+    Cerebrum ─ Striatum ─ Caudoputamen (target), Cerebrum ─ Pallidum,
+    plus fiber tracts under brain."""
+    con = sqlite3.connect(path)
+    con.executescript(
+        """
+        CREATE TABLE anat (node_id TEXT, anat_id TEXT, anat_label TEXT,
+                           cell_count INTEGER, cell_ratio REAL,
+                           count_in_or_near_100um INTEGER, source_ref TEXT);
+        CREATE TABLE anat_hierarchy (parent_id TEXT, child_id TEXT,
+                                     PRIMARY KEY(parent_id, child_id));
+        """
+    )
+    con.executemany(
+        "INSERT INTO anat VALUES (?,?,?,?,?,?,?)",
+        [
+            ("N1", "MBA:997", "brain", 198, 0.99, 200, _BIG),
+            ("N1", "MBA:567", "Cerebrum", 170, 0.85, 175, _BIG),
+            ("N1", "MBA:477", "Striatum", 120, 0.60, 130, _BIG),
+            ("N1", "MBA:672", "Caudoputamen", 100, 0.50, 130, _BIG),
+            ("N1", "MBA:803", "Pallidum", 50, 0.25, 70, _BIG),
+            ("N1", "MBA:1009", "fiber tracts", 20, 0.10, 40, _BIG),
+            # another dataset: never mixed in
+            ("N1", "MBA:672", "Caudoputamen", 5, 1.0, 5, _SMALL),
+        ],
+    )
+    con.executemany(
+        "INSERT INTO anat_hierarchy VALUES (?,?)",
+        [
+            ("MBA:997", "MBA:567"), ("MBA:997", "MBA:1009"),
+            ("MBA:567", "MBA:477"), ("MBA:567", "MBA:803"),
+            ("MBA:477", "MBA:672"),
+        ],
+    )
+    con.commit()
+    con.close()
+
+
+def test_location_split_shares_sum_to_one_over_registered_total(tmp_path):
+    db = tmp_path / "tax.db"
+    _make_split_db(db)
+    split = location_split(db, "N1", ["MBA:672"], dataset=_BIG)
+    assert split["registered_total"] == 200
+    assert split["in_region"] == 0.5
+    assert split["within_100um"] == 0.15
+    assert split["beyond_100um"] == 0.35
+    assert split["reported_target"]["cells_in_or_within_100um"] == 130
+
+
+def test_location_split_reports_target_with_most_cells_nearby(tmp_path):
+    db = tmp_path / "tax.db"
+    _make_split_db(db)
+    split = location_split(db, "N1", ["MBA:803", "MBA:672"], dataset=_BIG)
+    assert split["reported_target"]["id"] == "MBA:672"
+
+
+def test_location_split_unreached_target_is_all_beyond(tmp_path):
+    db = tmp_path / "tax.db"
+    _make_split_db(db)
+    split = location_split(db, "N1", ["MBA:999"], dataset=_BIG)
+    assert split["reported_target"] is None
+    assert split["beyond_100um"] == 1.0
+
+
+def test_off_target_branches_name_the_shared_ancestor(tmp_path):
+    db = tmp_path / "tax.db"
+    _make_split_db(db)
+    graph = load_anat_graph(db, "N1", dataset=_BIG)
+    branches = off_target_branches(graph, "MBA:672")
+    assert [b["id"] for b in branches] == ["MBA:803", "MBA:1009"]
+    assert branches[0]["shared_ancestor"]["label"] == "Cerebrum"
+    assert branches[1]["shared_ancestor"]["label"] == "brain"
+    # The target's own lineage (Striatum, Cerebrum, brain) is not off-target.
+    assert not {"MBA:477", "MBA:567", "MBA:997"} & {b["id"] for b in branches}
+
+
+def test_cli_summary_with_target_adds_split(tmp_path, capsys):
+    import json
+
+    db = tmp_path / "tax.db"
+    _make_split_db(db)
+    assert main(["N1", "T", "--db", str(db), "--summary", "--target", "MBA:672"]) == 0
+    target = json.loads(capsys.readouterr().out)["target"]
+    assert target["in_region"] == 0.5
+    assert target["off_target_branches"][0]["label"] == "Pallidum"

@@ -848,8 +848,13 @@ render one blindly. For each survivor whose target accession is set
 1. **Read the distribution summary first (no render):**
 
    ```bash
-   just anat-heatmap {node_b_accession} {node_b_taxonomy_id} --root MBA:567 --summary
+   just anat-heatmap {node_b_accession} {node_b_taxonomy_id} --root MBA:567 --summary \
+     --target {MBA_id} [--target {MBA_id} ...]
    ```
+
+   The `--target` terms are the MBA terms Stage A queried, from the edge's
+   `discovery_score.contexts[*].filters` entry `region=MBA:…` (comma-separated
+   when there are several). Omit `--target` when there is none.
 
    This is also the gate: if the command **errors** (no soma-distribution data
    for this accession, or a stale/unbuilt taxonomy DB — the `anat` table has no
@@ -862,7 +867,17 @@ render one blindly. For each survivor whose target accession is set
    On success it emits JSON: `finest_dominant_region` (deepest region holding
    ≥ 50% of cells), `max_region`, `region_counts` at rising cutoffs,
    `figure_rows_by_cutoff`, and a `recommended_cutoff` that keeps the figure
-   within the row budget.
+   within the row budget. With `--target` it adds a `target` block, all on
+   the dataset the figure draws from (`dataset`, `n_cells`):
+   - `in_region` / `within_100um` / `beyond_100um` — shares of the node's
+     registered cells strictly in the target, outside it but within 100 µm,
+     and further away. They sum to 1. Quote these in the Soma location row
+     and prose (e.g. *"7% in CA1, 2% within 100 µm, 91% beyond"*); they can
+     differ slightly from `discovery_score.region_fraction_100um`, which
+     Stage A computes across datasets.
+   - `off_target_branches` — the largest regions outside the target's branch
+     of the anatomy tree, each with `shared_ancestor`, the lowest region
+     holding both it and the target.
 
 2. **Decide whether a figure is informative.** Use the summary, not a render:
    - **Focal / discriminating** — `finest_dominant_region` is a deep region
@@ -912,6 +927,13 @@ render one blindly. For each survivor whose target accession is set
      the expected region is **evidence against** the exact match (the bulk of
      the cluster lies elsewhere). Surface this in the verdict rationale, not
      buried in the caption.
+   - **Near or distant.** `within_100um` is boundary scatter and counts with
+     the target. For `beyond_100um`, say where those cells are from
+     `off_target_branches`, and whether that region adjoins the target. The
+     `shared_ancestor` is only a coarse guide (CA1 and subiculum share only
+     the hippocampal formation), so the adjacency call is your neuroanatomical
+     judgement: label it as such (*"the pallidum adjoins the striatum"*), and
+     never present it as a measured value.
 
 Soma location is MERFISH soma position only (see the Location note); it does
 not capture projection targets. Keep the interpretive line to ≤ 2 sentences.
