@@ -97,6 +97,24 @@ nodes:
             scope: "adult mouse AM — Tnnt1 labels principal-AM AM3 and dorsal-cap AMdc populations"
             quote_key: "279797062_289edc65"
             notes: "Tnnt1 marks two AM subpopulations (AM3, AMdc), not all AM neurons."
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365)"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0662 TH Prkcd Grin2c Glut_9, accession: CS20230722_SUPT_0662}
+            comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0641 AD Serpinb7 Glut_1, accession: CS20230722_SUPT_0641}
+            comparator: "cells of supertype [0641 AD Serpinb7 Glut_1](CS20230722_SUPT_0641)"
+            de_ranking: SCORE
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365)"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0662 TH Prkcd Grin2c Glut_9, accession: CS20230722_SUPT_0662}
+            comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0642 AV Col27a1 Glut_1, accession: CS20230722_SUPT_0642}
+            comparator: "cells of supertype [0642 AV Col27a1 Glut_1](CS20230722_SUPT_0642)"
+            de_ranking: SCORE
     morphology:
       description: >
         Somatodendritic plan as for the parent ATN type. Axonal projections:

@@ -91,6 +91,32 @@ nodes:
             method: "MERFISH + Thalamoseq RNA-seq re-analysis, confirmed by RNAScope FISH"
             scope: "adult mouse — AD expresses Htr2a more highly than all other thalamic nuclei"
             quote_key: "281327532_26dbfa46"
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365)"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0641 AD Serpinb7 Glut_1, accession: CS20230722_SUPT_0641}
+            comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0642 AV Col27a1 Glut_1, accession: CS20230722_SUPT_0642}
+            comparator: "cells of supertype [0642 AV Col27a1 Glut_1](CS20230722_SUPT_0642)"
+            de_ranking: LOG_FOLD_CHANGE
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365)"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0641 AD Serpinb7 Glut_1, accession: CS20230722_SUPT_0641}
+            comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0662 TH Prkcd Grin2c Glut_9, accession: CS20230722_SUPT_0662}
+            comparator: "cells of supertype [0662 TH Prkcd Grin2c Glut_9](CS20230722_SUPT_0662)"
+            de_ranking: LOG_FOLD_CHANGE
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365)"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0641 AD Serpinb7 Glut_1, accession: CS20230722_SUPT_0641}
+            comparator: "all other cells in [WMB Thalamic excitatory neurons](https://celltype.info/project/803/dataset/2365)"
+            de_ranking: LOG_FOLD_CHANGE
     electrophysiology:
       description: >
         In vivo: the anterodorsal nucleus contains head-direction cells — more
