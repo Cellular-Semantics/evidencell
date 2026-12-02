@@ -449,6 +449,12 @@ edges:
         target_level: cluster
         target_name: 2616 AV Col27a1 Glut_1
         score: 2
+    confidence: LOW
+    confidence_score: 0.3
+    rationale: "[tier:CUT] Child of CS20230722_SUPT_0642 that does not lead its sibling in the annotation transfer (F1=0.42); the ATN-dissected cells split about evenly between the two AV clusters, so the mapping is supported at supertype level, not at this cluster.\n"
+    rationale_generated_at: '2026-12-02T17:27:46+00:00'
+    report_path: reports/thalamus/anterior_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: bd601e4f
   - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2615
     lit_type: anterior_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2615
@@ -586,6 +592,12 @@ edges:
         target_level: cluster
         target_name: 2615 AV Col27a1 Glut_1
         score: 2
+    confidence: LOW
+    confidence_score: 0.3
+    rationale: "[tier:CUT] Child of CS20230722_SUPT_0642 that does not lead its sibling in the annotation transfer (F1=0.46, against about 0.42 for the other AV cluster); the mapping is supported at supertype level, not at this cluster.\n"
+    rationale_generated_at: '2026-12-02T17:27:46+00:00'
+    report_path: reports/thalamus/anterior_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 5e487959
   - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_5238
     lit_type: anterior_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_5238
@@ -688,6 +700,12 @@ edges:
       region_fraction_100um: 0.144
       region_count_completeness: exact
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.02
+    rationale: "[tier:CUT] Non-neuronal astroependymal cluster with periventricular somata (third ventricle, fibre tracts); Slc17a6 essentially absent and no ATN-dissected cells transfer to its class.\n"
+    rationale_generated_at: '2026-12-02T17:27:46+00:00'
+    report_path: reports/thalamus/anterior_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: c872afe0
   - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_5237
     lit_type: anterior_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_5237
@@ -790,6 +808,14 @@ edges:
       region_fraction_100um: 0.158
       region_count_completeness: exact
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.02
+    rationale: "[tier:CUT] Non-neuronal astroependymal cluster; Slc17a6 mean 0.85 against about 9 in the ATN supertypes, only a small fraction of somata near the ATN, and essentially no ATN-dissected cells transfer to its class.\n"
+    rationale_generated_at: '2026-12-02T17:27:46+00:00'
+    report_path: reports/thalamus/anterior_thalamic_nucleus_excitatory_neuron_summary.md
+    unresolved_questions:
+      - Non-neuronal (astrocyte and ependymal) candidates passed the glutamatergic candidate filter for this node, and some record Slc17a6 at 0.4-0.9 as CONSISTENT; should candidate search exclude non-neuronal classes for a neuronal classical type?
+    rationale_source_hash: bcc0ba02
   - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_5257
     lit_type: anterior_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_5257
@@ -894,11 +920,17 @@ edges:
       region_fraction_100um: 0.063
       region_count_completeness: exact
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.02
+    rationale: "[tier:CUT] Ependymal cluster lining the ventricles; location DISCORDANT with the ATN, Slc17a6 essentially absent, and no ATN-dissected cells transfer to its class.\n"
+    rationale_generated_at: '2026-12-02T17:27:46+00:00'
+    report_path: reports/thalamus/anterior_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 37cc5c93
   - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0642
     lit_type: anterior_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0642
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -967,7 +999,11 @@ edges:
         node_b_value: 'Cadm1: 7.69; cohort_pct 0.500; child-coverage 1.000'
         alignment: CONSISTENT
         notes: val=7.69; cohort percentile 0.500; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats: []
+    caveats:
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: "The source label is one mixed ATN dissection, so ATN cells divide between several supertypes by design; F1=0.68 measures this supertype's share, not the purity of a match.\n"
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "About 18% of registered somata lie in the lateral dorsal nucleus, which the Allen anatomy counts in its anterior group but which is classically a separate nucleus adjacent to the ATN.\n"
     discovery_score:
       score: 9
       rank_in_cohort: 1
@@ -1023,11 +1059,25 @@ edges:
         target_level: supertype
         target_name: 0642 AV Col27a1 Glut_1
         score: 3
+    confidence: MODERATE
+    confidence_score: 0.65
+    rationale: "[tier:STRONGEST] CS20230722_SUPT_0642 is the anteroventral part of the classical ATN population: annotation transfer of ATN-dissected cells in at_run_20261117_kapustina2024_atn_mmc_wmbv1 gives F1=0.98 to the thalamic glutamatergic class and its largest supertype share here (F1=0.68, 439 cells), and soma registration puts the supertype inside the queried ATN terms (region_fraction_100um 1.000, strict 0.956; 70% of registered somata in AV). 2 of 3 markers CONSISTENT (Sox2 APPROXIMATE); the parent markers are pan-thalamic and do not discriminate. The source label mixes AD, AV and AM, so the supertype F1 is a share, which caps confidence.\n"
+    reconciliation_note: "Paired with edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0662 (AM component); the parent maps as a union of nucleus-level supertypes. The AD component (0641 AD Serpinb7 Glut_1) has no edge in this graph.\n"
+    mapping_cardinality: "n:1"
+    proposed_experiments:
+      - "Annotation transfer with nucleus-resolved source labels (Kapustina per-cell AD/AV/AM assignments, or the companion re-derived three-group annotation-transfer run on the same dataset) to score an AV group against this supertype; target F1 above 0.75 at supertype level.\n"
+      - "Differential expression of a pooled ATN set (the three anterior-nucleus supertypes together) against the rest of the thalamic glutamatergic class, once the importer supports pooled cell sets, to test the parent markers directly.\n"
+    rationale_generated_at: '2026-12-02T17:27:46+00:00'
+    report_path: reports/thalamus/anterior_thalamic_nucleus_excitatory_neuron_summary.md
+    unresolved_questions:
+      - Is Sox2 a marker of the whole adult ATN? Atlas mean expression is low in 0641 AD Serpinb7 Glut_1 (1.53; 34th of 35 TH-Glut supertypes) versus 5.36 in 0642 and 5.15 in 0662; DE panel de_run_20261201_wmb_th_atn_supertype_panel ranks it only at SCORE 194 (0642 vs rest). Trawl literature for adult Sox2 in AD.
+      - Emit a Stage B edge from this node to 0641 AD Serpinb7 Glut_1 so the union mapping covers all three ATN nuclei.
+    rationale_source_hash: 8807f486
   - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0662
     lit_type: anterior_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0662
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -1096,7 +1146,11 @@ edges:
         node_b_value: 'Cadm1: 8.23; cohort_pct 0.667; child-coverage 1.000'
         alignment: CONSISTENT
         notes: val=8.23; cohort percentile 0.667; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats: []
+    caveats:
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: "The source label is one mixed ATN dissection; F1=0.38 measures the anteromedial share of that population, not the purity of a match.\n"
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "About 17% of registered somata lie in the interanterodorsal nucleus and about 6% in the medial group of the dorsal thalamus (mostly the mediodorsal nucleus); about 3% lie beyond 100 um of the anterior group. Both regions adjoin AM but neither is a classical ATN nucleus.\n"
     discovery_score:
       score: 8
       rank_in_cohort: 2
@@ -1152,6 +1206,19 @@ edges:
         target_level: supertype
         target_name: 0662 TH Prkcd Grin2c Glut_9
         score: 2
+    confidence: MODERATE
+    confidence_score: 0.55
+    rationale: "[tier:NEXT] CS20230722_SUPT_0662 is the anteromedial part of the classical ATN population: soma registration puts the supertype inside the queried ATN terms (region_fraction_100um 0.967, strict 0.877; 63% of registered somata in AM), and annotation transfer of ATN-dissected cells in at_run_20261117_kapustina2024_atn_mmc_wmbv1 gives its second-largest supertype share here (F1=0.38, 202 cells) under the thalamic glutamatergic class (F1=0.98). 2 of 3 markers CONSISTENT (Sox2 APPROXIMATE). The atlas name does not mark it as AM (one of many supertypes of subclass 151), so the call rests on soma position and the transfer.\n"
+    reconciliation_note: "Paired with edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0642 (AV component); the parent maps as a union of nucleus-level supertypes. DE panel de_run_20261201_wmb_th_atn_supertype_panel separates 0662 from 0642 strongly on atlas genes, so the two are distinct parts, not one type.\n"
+    mapping_cardinality: "n:1"
+    proposed_experiments:
+      - "Annotation transfer with nucleus-resolved source labels (Kapustina per-cell assignments, or the companion re-derived three-group annotation-transfer run on the same dataset) to score an AM group against this supertype; target F1 above 0.75 at supertype level.\n"
+      - "Stage B comparisons for the three child clusters of this supertype, to test whether the interanterodorsal somata form a separate child cluster.\n"
+    rationale_generated_at: '2026-12-02T17:27:46+00:00'
+    report_path: reports/thalamus/anterior_thalamic_nucleus_excitatory_neuron_summary.md
+    unresolved_questions:
+      - Do the interanterodorsal somata (about 17%) of 0662 TH Prkcd Grin2c Glut_9 belong to a separate child cluster that should be excluded from the ATN?
+    rationale_source_hash: 2d87b4c6
   - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_1160
     lit_type: anterior_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_1160
@@ -1268,6 +1335,12 @@ edges:
       region_fraction_100um: 0.019
       region_count_completeness: exact
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.01
+    rationale: "[tier:CUT] Brain-wide non-telencephalic astrocyte supertype; location DISCORDANT (very few somata in or near the ATN), Slc17a6 essentially absent, and no ATN-dissected cells transfer to it in practice.\n"
+    rationale_generated_at: '2026-12-02T17:27:46+00:00'
+    report_path: reports/thalamus/anterior_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 05fa973d
   - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_1175
     lit_type: anterior_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_1175
@@ -1375,6 +1448,12 @@ edges:
       region_fraction_100um: 0.024
       region_count_completeness: exact
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.01
+    rationale: "[tier:CUT] Ependymal supertype lining the lateral and third ventricles; location DISCORDANT with the ATN and Slc17a6 essentially absent.\n"
+    rationale_generated_at: '2026-12-02T17:27:46+00:00'
+    report_path: reports/thalamus/anterior_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 18c4830c
   - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_1176
     lit_type: anterior_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_1176
@@ -1482,3 +1561,9 @@ edges:
       region_fraction_100um: 0.029
       region_count_completeness: exact
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.01
+    rationale: "[tier:CUT] Ependymal supertype of the lateral ventricle and choroid plexus; location DISCORDANT with the ATN and Slc17a6 essentially absent.\n"
+    rationale_generated_at: '2026-12-02T17:27:46+00:00'
+    report_path: reports/thalamus/anterior_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 69bce9da
