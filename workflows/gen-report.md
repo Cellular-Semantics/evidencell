@@ -234,9 +234,10 @@ candidate's evidence items and ask:
    between them, compare them directly with differential expression, A
    against B and B against A. Check `just de-lookup` for an existing
    run first; otherwise find the dataset with the `cap-datasets` skill,
-   fetch DE with the `cap-degs` skill and store it with
-   `just import-de-run`, choosing the ranking (`--sort-by`) deliberately
-   and recording it. Ask which side the classical type's positive
+   fetch DE with the `cap-degs` skill (both directions, each by score and
+   by log fold change) and store the calls as one run with
+   `just import-de-run`. A citation records the ranking it uses
+   (`de_ranking`). Ask which side the classical type's positive
    and negative markers fall on. Follow the skill's interpretation
    notes: say which ranking a gene list came from, and treat a marker
    missing from a list as unknown until expression says otherwise.
@@ -836,6 +837,112 @@ transfer" row. Any new EvidenceItem subclass added to the schema surfaces here
 without editing this workflow — the renderer extracts the necessary fields
 generically and the synthesis subagent populates one row per item.
 
+**4b-ii. Soma-distribution heat-map (optional per survivor — informativeness-gated)**
+
+A heat-map of the atlas target's soma distribution painted onto the brain
+anatomy ontology can support the Soma location row of Table 1 — but ONLY when
+the distribution is spatially specific enough to be identity-informative. A
+broadly-distributed cluster produces a huge, uninformative figure; do not
+render one blindly. For each survivor whose target accession is set
+(`edges[*].node_b_accession` + `edges[*].node_b_taxonomy_id`):
+
+1. **Read the distribution summary first (no render):**
+
+   ```bash
+   just anat-heatmap {node_b_accession} {node_b_taxonomy_id} --root MBA:567 --summary \
+     --target {MBA_id} [--target {MBA_id} ...]
+   ```
+
+   The `--target` terms are the MBA terms Stage A queried, from the edge's
+   `discovery_score.contexts[*].filters` entry `region=MBA:…` (comma-separated
+   when there are several). Omit `--target` when there is none.
+
+   This is also the gate: if the command **errors** (no soma-distribution data
+   for this accession, or a stale/unbuilt taxonomy DB — the `anat` table has no
+   usable `cell_ratio`), the atlas target carries no MERFISH soma distribution;
+   **skip the heat-map** for this survivor and do not mention it. Do NOT gate on
+   `graph_meta.has_merfish_location` — that flag reports classical-side
+   (stub-level) location data, not whether the atlas target has soma
+   distribution in the taxonomy DB, which is what this figure draws on.
+
+   On success it emits JSON: `finest_dominant_region` (deepest region holding
+   ≥ 50% of cells), `max_region`, `region_counts` at rising cutoffs,
+   `figure_rows_by_cutoff`, and a `recommended_cutoff` that keeps the figure
+   within the row budget. With `--target` it adds a `target` block, all on
+   the dataset the figure draws from (`dataset`, `n_cells`):
+   - `in_region` / `within_100um` / `beyond_100um` — shares of the node's
+     registered cells strictly in the target, outside it but within 100 µm,
+     and further away. They sum to 1. Quote these in the Soma location row
+     and prose (e.g. *"7% in CA1, 2% within 100 µm, 91% beyond"*); they can
+     differ slightly from `discovery_score.region_fraction_100um`, which
+     Stage A computes across datasets.
+   - `off_target_branches` — the largest regions outside the target's branch
+     of the anatomy tree, each with `shared_ancestor`, the lowest region
+     holding both it and the target.
+
+2. **Decide whether a figure is informative.** Use the summary, not a render:
+   - **Focal / discriminating** — `finest_dominant_region` is a deep region
+     (depth ≳ 4) holding a clear majority (e.g. *Striatum ventral region*,
+     56%, depth 5). The soma location discriminates identity → render the
+     figure and cite it from the Soma location row.
+   - **Broadly distributed** — no deep region holds a majority (only shallow
+     regions like *Cerebrum*/*brain* are high), and `region_counts` stays high
+     at low cutoffs. Fine localisation does NOT discriminate identity →
+     **do not render**; instead note in prose that the type is broadly
+     distributed and soma location is not diagnostic for this mapping.
+
+3. **Render at the recommended (or a higher) cutoff**, capped so it can't
+   explode, into the report's figures dir:
+
+   ```bash
+   just anat-heatmap {node_b_accession} {node_b_taxonomy_id} \
+     --root MBA:567 --cutoff {recommended_cutoff} \
+     --figure-dir reports/{region}/figures \
+     --caption "{classical_node_name} target ({node_b_accession}) — soma distribution"
+   ```
+
+   Run from the repository root; the command prints the PNG and sidecar
+   paths. The caption is the figure's first title line; the dataset DOI and
+   cell count (with a low-count flag) are always added beneath it.
+
+   A row-budget guard (`--max-rows`, default 28) is **on by default** (for the
+   terminal view too): the command fails rather than emit a giant figure for a broadly-distributed
+   type. If it fails, raise the cutoff and retry, or fall back to the
+   broadly-distributed prose note. (`--max-rows 0` disables the guard — do not
+   use it in reports.) The PNG filename is content-hashed
+   (`{accession}_anat_{metric}_{sha8}.png`) with a `.meta.yaml` sidecar, like
+   the AT figure.
+
+4. **Embed** below Table 1, referenced from the Soma location row:
+
+   ```markdown
+   ![Soma distribution for {classical_node_name} target](figures/{png_filename})
+
+   *Soma distribution of {node_b_accession} across the brain anatomy ontology
+   (regions ≥ {cutoff*100:.0f}% of cluster cells; colour = cell fraction). The
+   cells concentrate in {finest_dominant_region.label} ({ratio*100:.0f}%),
+   consistent with the classical type's reported soma location.*
+   ```
+
+5. **Relate it to the mapping verdict** (interpretation, not just description):
+   - For a classical type that is itself broadly distributed (a `broadMatch` /
+     1:n mapping), a minority of target cells in the classical type's region is
+     **acceptable / consistent** — say so.
+   - But when assessing an **exact match** (`skos:exactMatch`), a minority in
+     the expected region is **evidence against** the exact match (the bulk of
+     the cluster lies elsewhere). Surface this in the verdict rationale, not
+     buried in the caption.
+   - **Near or distant.** `within_100um` is boundary scatter and counts with
+     the target. For `beyond_100um`, say where those cells are from
+     `off_target_branches`, and whether that region adjoins the target. The
+     `shared_ancestor` is only a coarse guide (CA1 and subiculum share only
+     the hippocampal formation), so the adjacency call is your neuroanatomical
+     judgement: label it as such (*"the pallidum adjoins the striatum"*), and
+     never present it as a measured value.
+
+Soma location is MERFISH soma position only (see the Location note); it does
+not capture projection targets. Keep the interpretive line to ≤ 2 sentences.
+
 **Subcluster concordance note (mandatory for supertype candidates):**
 
 Immediately after the property alignment table, add one sentence summarising how many
@@ -1058,27 +1165,36 @@ OLM hippocampus' may resolve this").
 **Concerns** (bulleted):
 - From evidence items where `supports` = REFUTE.
 - From DISCORDANT or APPROXIMATE property_comparisons — interpret each.
-  For LOCATION comparisons cite the candidate's
-  `discovery_score.region_fraction_100um` (the per-candidate
-  proximity fraction Stage A computed):
-  - **Location APPROXIMATE** with `region_fraction_100um` in
-    `[0.1, 0.5)` or with high proximity but low strict
-    `region_fraction`: add *"(boundary scatter — `region_fraction_100um:
-    {value}`; could reflect registration error; weak
-    counter-evidence)"*. Quote the value.
-  - **Location DISCORDANT** with `region_fraction_100um < 0.1` or
-    `region_evidence: DESCENDANT_ONLY`: add *"(distant region —
-    `region_fraction_100um: {value}`; stronger counter-evidence;
-    classical type may still be a subtype of this T-type but not
-    the {brain region} population specifically)"*. Quote the
-    value and, if useful, the dominant off-target anat label from
-    the atlas node's `anatomical_location[]`.
-  - When `region_fraction_100um` is null (taxonomy lacks
-    proximity data), fall back to neuroanatomical knowledge:
-    check whether the named region (e.g. CA3, amygdala, cortex)
-    is adjacent or anatomically distant from the classical
-    type's specified location. State the fallback explicitly:
-    *"(proximity data unavailable; neuroanatomical assessment)"*.
+  For LOCATION comparisons the alignment label comes from Stage B
+  (`region_fraction_100um` tiers); your job is to say what the cells
+  outside the region mean. Quote the soma split from step 4b-ii
+  (`target.in_region` / `within_100um` / `beyond_100um`) when you ran
+  it, otherwise `discovery_score.region_fraction_100um` and
+  `region_fraction`. Then use the standard wording below:
+  - **Boundary scatter** — most cells outside the region lie within
+    100 µm of it (high `within_100um`, or `region_fraction_100um` well
+    above `region_fraction`): add *"(boundary scatter — could reflect
+    registration error; weak counter-evidence)"*.
+  - **Cells beyond 100 µm** — name where they are
+    (`target.off_target_branches`, or the dominant off-target region in
+    the atlas node's `anatomical_location[]`) and judge whether that
+    region adjoins the classical type's location:
+    - adjoining: *"(adjacent region — {region}; weak counter-evidence)"*
+    - not adjoining: *"(distant region — {region}; stronger
+      counter-evidence; classical type may still be a subtype of this
+      T-type but not the {brain region} population specifically)"*
+
+    This is the one location call left to your neuroanatomical
+    knowledge: no adjacency data exists yet, and `shared_ancestor` is
+    only a coarse guide (CA1 and subiculum share only the hippocampal
+    formation). Mark it *"(note: …)"* and never present it as measured.
+  - **`region_evidence: DESCENDANT_ONLY`** — the candidate's own
+    anatomy misses the region and only its child clusters reach it.
+    Say that; it is not a distance.
+  - **No proximity data** (`region_fraction_100um` null and no split):
+    make the same adjacent/distant call from the atlas node's
+    `anatomical_location[]` and state *"(proximity data unavailable;
+    neuroanatomical assessment)"*.
 - From `caveats[]` items.
 
 **What would upgrade confidence:**
@@ -1620,11 +1736,18 @@ The check parses each of the following patterns and verifies them:
 Stage A emits two region fractions on each `discovery_score`:
 
 - **`region_fraction`** — strict in-region (the candidate's
-  `cell_count` at the curator-queried anat term ÷ `n_cells`).
+  `cell_count` at the curator-queried anat term ÷ its largest
+  `cell_count`, i.e. its registered cells).
 - **`region_fraction_100um`** — proximity (the candidate's
-  `count_in_or_near_100um` at the curator-queried anat term ÷
-  `n_cells`). The canonical "is this candidate located in the
-  target region?" signal, captures registration-edge cases.
+  `count_in_or_near_100um` at the curator-queried anat term ÷ its
+  largest `count_in_or_near_100um`). The canonical "is this candidate
+  located in the target region?" signal, captures registration-edge
+  cases.
+
+Neither divides by `n_cells` (the 10x count, a different sample). Both
+take maxima across the two MERFISH datasets (#221), so when the 4b-ii
+soma split is available — one dataset, shares that sum to 1 — quote it
+instead and keep these as Stage A's ranking record.
 
 **Prefer `region_fraction_100um`** for location alignment narrative;
 cite it explicitly when it falls in the **boundary band** (roughly
@@ -2100,16 +2223,21 @@ Under each sub-section header:
    - Why the alignment label is correct:
      * CONSISTENT: explain how the paper finding matches the atlas cluster's profile
      * APPROXIMATE: explain the scatter (e.g. expression across supertype not specific
-       to one cluster) or adjacent-region spread. Use the standard wording:
-       "*(adjacent region — could reflect registration boundary error; weak counter-evidence)*"
+       to one cluster) or the cells outside the region.
      * DISCORDANT: identify what the paper shows that conflicts with the cluster.
-       Use the standard wording: "*(distant region — stronger counter-evidence;
-       the classical type may still be a subtype of this T-type but not the
-       {region} population specifically)*"
+     * For soma location, use the summary report's wording for the cells outside
+       the region: cells within 100 µm → "*(boundary scatter — could reflect
+       registration error; weak counter-evidence)*"; cells further away in a region
+       adjoining the classical location → "*(adjacent region — {region}; weak
+       counter-evidence)*"; otherwise → "*(distant region — {region}; stronger
+       counter-evidence; the classical type may still be a subtype of this T-type
+       but not the {brain region} population specifically)*".
      * NOT_ASSESSED: explain what prevents assessment (e.g. "protein-level data;
        atlas metadata records only transcript-level markers")
-   - **Use your neuroanatomical knowledge** to assess whether an off-target region is
-     adjacent or distant. Do not rely on the notes field alone — verify:
+   - **Adjacent or distant** is your neuroanatomical judgement — no adjacency data
+     exists yet. Distances within 100 µm are measured (boundary scatter); beyond
+     that, judge whether the off-target region adjoins the classical location and
+     mark the call "*(note: …)*":
      * Adjacent: CA3 next to CA1; prosubiculum at CA1 border; stratum radiatum
        bordering stratum oriens; etc.
      * Distant: amygdala vs. hippocampus; cortex vs. striatum; cerebellum vs.
@@ -2181,7 +2309,7 @@ Copy the footer line verbatim from the scaffold.
 5. Mark all neuroanatomical interpretations that go beyond the facts file with
    "*(note: ...)*" so they are clearly distinguishable from stated facts.
 6. Use the **exact wording** for location alignment interpretation as specified above
-   (adjacent region / distant region standard phrases) — this ensures consistency with
+   (boundary scatter / adjacent region / distant region standard phrases) — this ensures consistency with
    the language used in the summary report and the edge YAML.
 7. Every blockquote must have an attribution line immediately after it:
    `> — {First author} et al. {Year}, {Section} <!-- quote_key: {key} -->`
@@ -2205,11 +2333,14 @@ Run the same validation subagent (Step 4) on the drill-down output:
 
 ## Notes for the coordinator
 
-- The synthesis subagent uses your (Claude's) neuroanatomical knowledge to interpret
-  location alignment. This is appropriate — the latent knowledge of brain region
-  adjacency is well-established and not a hallucination risk. The validation step
-  checks that factual claims (IDs, quotes, PMIDs) are grounded; interpretive statements
-  marked with "*(note: ...)*" are exempt from ID-level validation.
+- Location numbers come from data: Stage A's region fractions and the 4b-ii soma
+  split (in region / within 100 µm / beyond). The synthesis subagent's
+  neuroanatomical knowledge is used for one call only — whether cells beyond 100 µm
+  sit in a region adjoining the classical location — because no adjacency data
+  exists yet. That call is marked "*(note: ...)*"; the validation step checks that
+  factual claims (IDs, quotes, PMIDs) are grounded, and interpretive statements so
+  marked are exempt from ID-level validation. Replace the call with measured
+  adjacency when it is available.
 
 - The `facts.json` file is the single source of truth passed to the synthesis agent.
   It contains only what is provably in the YAML. If a fact is missing from the facts

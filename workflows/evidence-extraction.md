@@ -188,6 +188,14 @@ Fields that take this paper's evidence, as sources lists:
   (e.g. "other [interneurons](CL:0000099) in [CA1](UBERON:0003881)"). Leave
   comparator empty when the quote doesn't say. scope stays the sample:
   species, age, region, preparation.
+- Differential expression sources (`evidence_type: DIFFERENTIAL_EXPRESSION`)
+  support a marker this paper (or another) already gives; they never add one.
+  A marker whose only sources are DE is blocked by the pre-edit hook: DE
+  between atlas types would put the atlas's markers on the classical node and
+  make mapping circular. Keep DE-only genes as candidates in research notes.
+  A DE source names `cell_set`, `comparator_set` (absent = the rest of the
+  dataset) and `de_ranking`, and must resolve to a stored run
+  (`just de-lookup`).
 - at_source_sets: author an entry only once the dataset's annotation labels
   are available, and only from the dataset's describing paper — it is a
   reading judgement, not transcriptomic overlap. Never record a run_ref: the AT

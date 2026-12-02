@@ -280,6 +280,55 @@ listed under "Checks NOT run".
 
 **Status:** Implemented in the hook. Not yet in the `qc-content` sweep.
 
+### Differential expression sources and runs (#302)
+
+**MarkerSource check** (`de_runs.check_de_sources`), on graph files:
+- A source with `evidence_type: DIFFERENTIAL_EXPRESSION` or
+  `EXPRESSION_COMPARISON` must resolve: its `cell_set` and
+  `comparator_set` (absent = the rest of `cell_set`'s dataset) match a
+  comparison in a stored run (`de_runs.lookup`, by canonical spec, latest
+  run wins). Statuses that block: `MISSING_FIELDS` (no `cell_set`, or a DE
+  source with no `de_ranking`), `NO_RUN`, `MISMATCH` (an `accession` on a
+  spec that isn't the run's), `NO_GENE_ID` (the marker has no
+  `ncbi_gene_id` to find its row by), `GENE_NOT_IN_ROWS`, `NOT_RANKED` (the
+  gene has no rank under `de_ranking`).
+- An atlas accession linked in the source's `comparator` prose must be one
+  of the comparator cell set's. A prefixed accession (`WMB:CS…`) is checked
+  without its prefix; only a prefix listed in `conf/oak_config.yaml` (an
+  ontology term) is exempt.
+- A stored run that fails its checks makes every source that consults it
+  an error, never a crash (the hook fails closed).
+- **DE never alone**: a marker whose sources are all DE /
+  expression comparison is blocked.
+- `cell_set`, `comparator_set`, `de_ranking` on any other source are errors.
+
+**No hand edits to `kb/de_runs/**`**: the hook blocks every Write/Edit
+there. Runs are written by the importer and `refresh-genes` only. Only
+`raw/` is hashed, so an internally consistent hand edit to the results (a
+changed value or rank) would pass the run check below.
+
+**Run check** (`de_runs.check_run`), in the importer before it writes, in
+`refresh-genes`, in `just check-de-runs`, and in `qc-content`:
+- schema conformance; unique cell set and comparison ids;
+- every `foreground`, `background` and `exclude` names a cell set of the
+  run; no `exclude` cycle;
+- kind-specific fields (LABEL: labelset + label; FILTER: where + resolved;
+  CELL_IDS: cells; REST: description);
+- REST is never a foreground, and only in a single-dataset scope;
+- the results hold exactly the manifest's comparisons; ranks only for
+  rankings fetched, no duplicates; `genes_unresolved` lists exactly the
+  genes with no `ncbi_gene_id`;
+- stored files (raw calls, cell id lists) exist and match their sha256.
+
+`[name](ID)` links in cell set descriptions are checked as above
+(`check_run_links`), and an atlas node must also belong to the run's
+taxonomy: in the importer, `just check-de-runs` and `qc-content`. A link
+that can't be looked up is printed as a warning, not passed.
+
+**Status:** Implemented in the hook (step 3g and the `kb/de_runs/` block),
+the importer, `just check-de-runs`, and the `qc-content` sweep (checks
+`de_source`, `de_run`).
+
 ---
 
 ## Markdown report annotation standard

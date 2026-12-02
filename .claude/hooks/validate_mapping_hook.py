@@ -11,6 +11,15 @@ YAML checks (in order):
    provenance rule, for fields that hold bare citation strings rather than
    `ref:`-keyed objects
 6. LinkML schema conformance (subprocess; skipped if schema file absent)
+7. DE / expression-comparison MarkerSources resolve to a stored row, and no
+   marker rests on them alone
+
+kb/de_runs/** is never written by hand: every Write/Edit there is blocked.
+Runs are written by the importer and refresh-genes only (runs are immutable;
+results checked only for internal consistency could be fabricated).
+
+Each check's verdict is printed under its own name, so a passing check's
+output can't read as the overall verdict.
 
 Markdown report checks:
 1. Unannotated blockquotes (missing <!-- quote_key: X --> annotation)
@@ -60,6 +69,7 @@ try:
         check_ontology_terms,
     )
     from evidencell.gene_identity import check_marker_gene_ids  # noqa: E402
+    from evidencell.de_runs import check_de_sources  # noqa: E402
     from evidencell.rrid import check_antibody_rrids  # noqa: E402
     from evidencell.paths import at_run_index_path  # noqa: E402
     from evidencell.references import store_exists  # noqa: E402
@@ -152,6 +162,24 @@ def _emit_curation_rejection(file_path: Path, zone: str, user: str | None) -> No
     print("=" * 60 + "\n", file=sys.stderr)
 
 
+def _report_step(name: str, ok: bool, output: str) -> None:
+    """Print one subprocess check's verdict under its name. Tool output on
+    success ("No issues found", "Validation passed") is not repeated: it read
+    as the overall verdict even when another check then blocked (#295)."""
+    output = output.strip()
+    if ok:
+        generic = ("no issues found", "validation passed", "✅", "validating ")
+        notes = [ln for ln in output.splitlines()
+                 if ln.strip() and not any(g in ln.lower() for g in generic)]
+        print(f"{name}: passed", file=sys.stderr)
+        for ln in notes:
+            print(f"  {ln}", file=sys.stderr)
+    else:
+        print(f"{name}: FAILED", file=sys.stderr)
+        if output:
+            print(output, file=sys.stderr)
+
+
 def _emit_block() -> None:
     """Print the standard rejection banner and exit 2 (blocks the edit)."""
     print("=" * 60, file=sys.stderr)
@@ -183,6 +211,16 @@ def main():
         if zone is not None:
             _emit_curation_rejection(file_path, zone, current_user)
             sys.exit(2)
+
+    # ── Stored DE runs: no hand edits ─────────────────────────────────────
+    # Only raw/ is hashed, so an internally consistent hand edit to
+    # de_results.yaml (a changed value or rank) would pass every run check.
+    if "/kb/de_runs/" in str(file_path):
+        print("BLOCKING EDIT: kb/de_runs/ is written only by the importer.\n"
+              "Runs are immutable snapshots of a tool's output. Import a new run with "
+              "`just import-de-run …`; fill gene ids with `just de-refresh-genes {run_id}`; "
+              "check runs with `just check-de-runs`.", file=sys.stderr)
+        sys.exit(2)
 
     is_yaml = "/kb/" in str(file_path) and file_path.suffix == ".yaml"
     is_report = (
@@ -558,10 +596,25 @@ def main():
                     print(f"  - {e}", file=sys.stderr)
                 errors_found = True
 
+        # 3g. DE / expression-comparison MarkerSources (#302): each resolves to
+        # a stored row ranked under its de_ranking, comparator prose links only
+        # the comparator's accessions, and no marker rests on DE alone.
+        if isinstance(doc, dict) and doc.get("nodes"):
+            try:
+                de_errors = check_de_sources(
+                    doc, oak_config_path=schema_path.parent.parent / "conf" / "oak_config.yaml"
+                )
+            except Exception as exc:  # noqa: BLE001 - fail closed: a crash would not block
+                de_errors = [f"the DE source check could not run: {type(exc).__name__}: {exc}"]
+            if de_errors:
+                print("Differential expression source errors:", file=sys.stderr)
+                for e in de_errors:
+                    print(f"  - {e}", file=sys.stderr)
+                errors_found = True
+
         # 4. LinkML schema validation (subprocess)
         ok, output = linkml_validate(simulated, schema_path, file_path.name, file_path=file_path)
-        if output.strip():
-            print(output.strip(), file=sys.stderr)
+        _report_step("LinkML schema", ok, output)
         if not ok:
             errors_found = True
 
@@ -574,8 +627,7 @@ def main():
             ok_terms, term_output = validate_terms(
                 simulated, schema_path, file_path.name, file_path=file_path
             )
-            if term_output.strip():
-                print(term_output.strip(), file=sys.stderr)
+            _report_step("Ontology terms", ok_terms, term_output)
             if not ok_terms:
                 errors_found = True
 

@@ -1,0 +1,152 @@
+run_id: 20261129_thalamus_po_report_ingest
+types:
+  - node_id: po_glutamatergic_projection_neuron
+    action: NEW
+    file: kb/graphs/thalamus/po_glutamatergic_projection_neuron.yaml
+    report_sections:
+      - Introduction and anatomical context
+      - "Core identity: excitatory projection neurons, neurotransmitter, and developmental origin"
+      - "Connectivity: inputs, outputs, and loop organization"
+      - "Structure, function, and synaptic/circuit features"
+      - "Markers, neuropeptides, and molecular features"
+    reconciliation_note: >
+      The report's subject. No existing thalamus node is restricted to the
+      posterior thalamic nucleus/complex. thalamic_glutamatergic_projection_neuron
+      covers all of thalamus proper, so PO is a narrower population inside it
+      (NEW with subtype_of, not ENRICH). The ATN, PVT and dLGN nodes are other
+      nuclei. PO and POm are treated as one population, as the report does.
+    identity_conflicts: []
+    unplaced:
+      - finding: >
+          PO/POm excitatory neurons derive from the caudal thalamic progenitor
+          domain (pTH-C), like all thalamic excitatory neurons; FO and HO
+          nuclei segregate clonally. Developmental origin has no identity
+          field (belongs in Step 5 notes).
+        quote_keys: [3213892_24d83860, 3213892_0763dc3c]
+      - finding: >
+          Huth et al. (2026 preprint) analyse POm together with the ethmoid
+          nucleus (Eth) because their borders are hard to identify. Bears on
+          the anatomical scope of the PO node (Step 5 anatomical_location).
+        quote_keys: [289677140_125f086a]
+
+  - node_id: rostral_pom_trigeminal_recipient_neuron
+    action: NEW
+    file: kb/graphs/thalamus/rostral_pom_trigeminal_recipient_neuron.yaml
+    report_sections:
+      - Introduction and anatomical context
+      - Subdivisions and heterogeneity in mouse PO/POm
+      - "Structure, function, and synaptic/circuit features"
+    reconciliation_note: >
+      Criterion: subregion (rostral POm) plus input (spinal trigeminal) and
+      projection target (S2 layer 4), stated by Boustani et al. 2020 and
+      supported anatomically by Groh et al. 2013. No existing node. The report
+      calls the rostral/caudal split the best-characterised subtype
+      distinction. subtype_of po_glutamatergic_projection_neuron (DEFINITIONAL,
+      MODERATE).
+    identity_conflicts: []
+    unplaced:
+      - finding: >
+          Physiological subsets that the report links to the rostral/caudal
+          split but whose sources give no location: in rat, one POm population
+          is driven by peripheral plus cortical input and another by cortex
+          only (Trageser 2004); in mouse a subset of POm neurons shows early
+          (<50 ms) spikes and large L5B-type EPSPs (Mease 2016). Neither source
+          places its population rostrally or caudally, so they are not
+          asserted as synonyms or subtypes of either POm sector.
+        quote_keys: [10485940_f4cb237c, 9088545_dd931ac9, 9088545_eb012547]
+      - finding: >
+          Brainstem (vGluT2+) terminals are dense in rostral POm, about one
+          quarter to one third of the nucleus, and sparse caudally. Anatomical
+          scope of the rostral subtype; for Step 5 anatomical_location/notes.
+        quote_keys: [12787804_4485f4b9]
+
+  - node_id: caudal_pom_projection_neuron
+    action: NEW
+    file: kb/graphs/thalamus/caudal_pom_projection_neuron.yaml
+    report_sections:
+      - Introduction and anatomical context
+      - Subdivisions and heterogeneity in mouse PO/POm
+      - "Structure, function, and synaptic/circuit features"
+    reconciliation_note: >
+      Criterion: subregion (caudal POm) plus laminar target (cortical L1 and
+      L5A), Boustani et al. 2020. No existing node. subtype_of
+      po_glutamatergic_projection_neuron (DEFINITIONAL, MODERATE).
+    identity_conflicts: []
+    unplaced: []
+
+  - node_id: po_s1_projecting_neuron
+    action: NEW
+    file: kb/graphs/thalamus/po_s1_projecting_neuron.yaml
+    report_sections:
+      - Subdivisions and heterogeneity in mouse PO/POm
+      - "Connectivity: inputs, outputs, and loop organization"
+      - Transcriptomic and related cell-type datasets
+    reconciliation_note: >
+      Criterion: projection target (S1). Guo et al. 2020 place S1-projecting
+      TC neurons in PO subregions; Huth et al. 2026 map S1 projectors in
+      POm/Eth. No existing node. Overlaps po_m1_projecting_neuron (dual
+      projectors are a minority) — overlap, not containment, so no subtype
+      relation between the two; both are subtype_of
+      po_glutamatergic_projection_neuron. Relation to the rostral/caudal POm
+      subtypes is unresolved by the sources.
+    identity_conflicts: []
+    unplaced:
+      - finding: >
+          S1 and M1 projectors are intermingled in POm/Eth but shifted along an
+          anteromedial-to-posterolateral axis; dual S1/M1 projectors are 18.6%
+          of S1-labelled and 28.7% of M1-labelled cells. Overlap between
+          po_s1_projecting_neuron and po_m1_projecting_neuron (not
+          containment); Huth counts POm and Eth together.
+        quote_keys: [289677140_2fa5c570, 289677140_36cac3c8, 289677140_1014895e, 289677140_2d50af30]
+      - finding: >
+          Individual Po axons innervate both whisker S1 and motor cortex, with
+          branch-specific bouton size and synapse composition. Overlap of the
+          S1- and M1-projecting populations at single-cell level.
+        quote_keys: [211114196_382b7b16, 211114196_b00d7ce9]
+
+  - node_id: po_m1_projecting_neuron
+    action: NEW
+    file: kb/graphs/thalamus/po_m1_projecting_neuron.yaml
+    report_sections:
+      - Subdivisions and heterogeneity in mouse PO/POm
+      - "Connectivity: inputs, outputs, and loop organization"
+      - Transcriptomic and related cell-type datasets
+    reconciliation_note: >
+      Criterion: projection target (M1). Guo et al. 2020 place M1-projecting
+      TC neurons in a PO subregion near the S1-projecting one. No existing
+      node. subtype_of po_glutamatergic_projection_neuron (DEFINITIONAL,
+      MODERATE); overlaps po_s1_projecting_neuron (see that entry).
+    identity_conflicts: []
+    unplaced: []
+
+# Types the report characterises but that were not proposed as nodes.
+not_proposed:
+  - finding: >
+      "Collicular-recipient" POm neurons (dense tectal input, larger somata,
+      project preferentially to primary sensory cortex, born earlier) versus
+      smaller "non-recipient" neurons projecting to secondary sensory cortex
+      (Bassetti et al. 2021, as summarised). The report's clearest
+      transcriptomic subtype pair, with a projection-target criterion. NOT
+      written because its only quotes have a wrong ref: they are resolved to
+      PMID:22606998 (Clasca et al. 2012) but cite Bassetti et al. 2021 and
+      Nagalski et al. 2020, so they cannot come from a 2012 paper. The same
+      mis-resolution of corpus 23594973 was found in the ATN ingest. Fix the
+      reference (likely a later review; Giudice et al. 2024, PMID:39348458,
+      is a candidate) or cite Bassetti et al. 2021 directly, then create
+      pom_collicular_recipient_neuron and pom_non_recipient_neuron as
+      subtype_of po_glutamatergic_projection_neuron.
+    quote_keys: [23594973_e6723ea8, 23594973_c3198976]
+  - finding: >
+      Pan-thalamic transcriptomic profiles (medial Calb2/Tnnt1/Necab1,
+      intermediate Tnnt1/Necab1, lateral Pvalb; also Chrna4, Gabra5) each
+      present in POm, LP and VB (Phillips 2019; Nagalski 2020 as summarised).
+      They cross nuclei, so they overlap PO rather than lie inside it; not
+      PO subtypes. Same mis-resolved ref as above.
+    quote_keys: [23594973_f24f2886, 23594973_70813252]
+  - finding: >
+      Posterior triangular nucleus (PoT) neurons in rat: nociceptive-specific
+      units project only to S2; nociceptive-nonspecific and tactile units
+      project chiefly to insula and amygdala. PoT is an adjacent posterior
+      thalamic territory and the report treats it as such; not placed inside
+      PO.
+    quote_keys: [6342552_4917e8de]

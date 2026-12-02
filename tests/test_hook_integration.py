@@ -1130,3 +1130,47 @@ def test_rrid_checked_via_scicrunch(tmp_path: Path, rrid: str, ok: bool):
     else:
         assert r.returncode == 2, r.stderr
         assert f"{rrid} is not in the Antibody Registry" in r.stderr
+
+
+# ── Differential expression (#302) ────────────────────────────────────────────
+
+
+def test_de_only_marker_blocked():
+    """A marker whose only source is DE is blocked: DE never stands alone."""
+    doc = """\
+nodes:
+  - id: type_a
+    name: Type A
+    defining_markers:
+      - name_in_source: Gabra6
+        symbol: Gabra6
+        ncbi_gene_id: "NCBIGene:14399"
+        sources:
+          - ref: "https://doi.org/10.1038/s41586-023-06812-z"
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            de_ranking: SCORE
+            cell_set:
+              kind: LABEL
+              dataset_accession: https://celltype.info/project/803/dataset/2364
+              labelset: subclass
+              label: 314 CB Granule Glut
+            comparator_set:
+              kind: LABEL
+              dataset_accession: https://celltype.info/project/803/dataset/2364
+              labelset: subclass
+              label: 315 DCO UBC Glut
+"""
+    r = _run_hook(_write_payload(doc), env_extra={"EVIDENCELL_SKIP_GENE_CHECK": "1"})
+    assert r.returncode == 2, r.stderr
+    assert "every source is differential expression" in r.stderr
+
+
+@pytest.mark.parametrize("name", ["manifest.yaml", "de_results.yaml", "raw/vs_rest_score.json"])
+def test_any_hand_edit_to_a_de_run_is_blocked(tmp_path: Path, name: str):
+    """Runs are written by the importer only: results checked only for internal
+    consistency could be fabricated, so even a well-formed edit is blocked."""
+    target = tmp_path / "kb" / "de_runs" / "de_run_20261202_x" / name
+    r = _run_hook(_write_payload("run_id: de_run_20261202_x\n", file_path=str(target)))
+    assert r.returncode == 2, r.stderr
+    assert "written only by the importer" in r.stderr

@@ -341,12 +341,13 @@ def _property_comparisons(
 
 def _location_alignment(rf100: float | None, region_evidence: str | None) -> str:
     """LOCATION alignment from region_fraction_100um tier rules."""
-    if rf100 is None:
-        return "NOT_ASSESSED"
     if region_evidence == "DESCENDANT_ONLY":
         # BCKG rescue path — own anat empty, only descendants survived.
         # Treat as DISCORDANT so the LLM at gen-report time can re-rank.
+        # Checked first: this path has no own proximity rows, so rf100 is None.
         return "DISCORDANT"
+    if rf100 is None:
+        return "NOT_ASSESSED"
     if rf100 >= LOC_TIER_CONSISTENT:
         return "CONSISTENT"
     if rf100 >= LOC_TIER_APPROXIMATE:

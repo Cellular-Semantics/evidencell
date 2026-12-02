@@ -178,7 +178,8 @@ stable they are:
      results. An annotation-transfer row is keyed by (source cell set,
      target cell set), so it can be found from either end; a run with many
      source labels contributes only the rows for the node's cell set. A
-     differential expression row is keyed by (cell set, comparator). Atlas
+     differential expression row is keyed by (cell set, comparator cell
+     set), both typed specs matched by `de_runs.canonical`. Atlas
      nodes are always reached this way, because taxonomy YAML is flushed on
      re-ingest and an atlas node can be the target of any number of runs.
    - Until cell-set nodes exist, lookup by key is the only mechanism (AT:

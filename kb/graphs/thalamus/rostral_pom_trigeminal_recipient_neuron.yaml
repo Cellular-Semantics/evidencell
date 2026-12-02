@@ -1,0 +1,148 @@
+# Rostral POm trigeminal-recipient projection neuron — thalamus
+# Source: ASTA deep research report — inputs/deepsearch/PO_excitatory.pdf
+# Ingestion date: 2026-11-29
+# Status: DRAFT — node metadata from ASTA report, pending primary verification
+# Property assertions reference quotes in references/thalamus/
+# Proposed by: asta-report-ingest
+
+name: "Rostral POm Trigeminal-recipient Projection Neuron"
+description: >
+  Evidence graph component for the projection neuron of the rostral posterior
+  medial thalamic nucleus (POm) that receives spinal trigeminal (brainstem)
+  input and innervates layer 4 of secondary somatosensory cortex, proposed
+  from the ASTA deep research report PO_excitatory.pdf.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+  id: NCBITaxon:10090
+  label: "Mus musculus"
+  name_in_source: "mouse"
+creation_date: "2026-11-29"
+nodes:
+  - id: rostral_pom_trigeminal_recipient_neuron
+    name: "Rostral POm trigeminal-recipient projection neuron"
+    definition_basis: CLASSICAL_ANATOMICAL
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: thalamic excitatory neuron
+        name_in_source: "Rostral POm trigeminal-recipient projection neuron"
+      mapping_type: BROAD
+      mapping_notes: >
+        Searched CL for thalamic, posterior nucleus and relay neuron terms; only CL:4023068
+        (thalamic excitatory neuron) contains this population. Shares the BROAD term of its parent
+        po_glutamatergic_projection_neuron; no CL term is restricted to rostral POm or to
+        trigeminal-recipient cells. EXACT would need a dedicated CL term.
+    species:
+      id: NCBITaxon:10090
+      label: "Mus musculus"
+      name_in_source: "mouse"
+    synonyms:
+      - term: "POm-FO"
+        synonym_type: ABBREVIATION
+        sources:
+          - ref: "PMID:32620835"
+            method: "label used throughout for the first-order (Sp5i-recipient, rostral) POm subdivision; here in the Discussion for rostral-Sp5i injections"
+            scope: "mouse POm — rostral Sp5i-recipient population projecting to wS2 layer 4"
+            quote_key: "220314164_782073b3"
+    subtype_of:
+      - parent: po_glutamatergic_projection_neuron
+        kind: DEFINITIONAL
+        confidence: MODERATE
+        sources:
+          - ref: "PMID:32620835"
+            method: "anterograde/retrograde tracing + in vivo recording (summary statement)"
+            scope: "mouse POm — rostral part innervated by spinal trigeminal nucleus, projecting to S2 layer 4"
+            quote_key: "220314164_f4436905"
+          - ref: "PMID:32620835"
+            method: "introduction (review of prior evidence)"
+            scope: "mouse/rat POm — two populations along the rostro-caudal axis"
+            quote_key: "220314164_8317e792"
+        notes: >
+          Defined as the parent narrowed by subregion (rostral POm) and by
+          its input/output: spinal trigeminal input and projection to S2 layer
+          4. One study states the rostral/caudal split explicitly (Boustani et
+          al., 2020), hence MODERATE. Groh et al. (2013; PMID:23825316, quote
+          12787804_4485f4b9) give the anatomical basis — vGluT2+ brainstem
+          terminals dense in rostral POm (roughly one quarter to one third of
+          the nucleus) and sparse caudally — but describe terminal fields, not
+          neuron populations. Sibling of caudal_pom_projection_neuron; whether
+          the two are disjoint and together cover POm is not stated. Overlap
+          with the projection-defined siblings po_s1_projecting_neuron and
+          po_m1_projecting_neuron is not resolved by the sources.
+    anatomical_location:
+      - id: MBA:1020
+        label: "Posterior complex of the thalamus"
+        name_in_source: "rostral part of the posterior medial (POm) thalamus"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:32620835"
+            method: "statement of finding in source (abstract; assay not given in quote)"
+            scope: "mouse POm — rostral part, innervated by spinal trigeminal nucleus"
+            quote_key: "220314164_f4436905"
+          - ref: "PMID:23825316"
+            method: "vGluT2 immunolabelling of brainstem terminal fields in POm"
+            scope: "rat and mouse POm — dense brainstem terminals in rostral POm, roughly one quarter to one third of the nucleus"
+            quote_key: "12787804_4485f4b9"
+            notes: >
+              Maps afferent terminal fields, not labelled somata; used here to
+              delimit the rostral POm sector in which the type's somata lie.
+              MBA has no term for rostral POm, so the whole posterior complex
+              is given.
+          - ref: "PMID:32620835"
+            method: "anterograde trans-synaptic AAV from Sp5i + Cre-dependent labelling in thalamus; slices and two-photon tomography aligned to a reference atlas"
+            scope: "adult mouse POm — POm-FO centred about 1.7 mm posterior, 1.2 mm lateral, 3 mm deep to bregma; little overlap with caudal POm-HO"
+            quote_key: "220314164_8a843185"
+      - id: MBA:1035
+        label: "Supplemental somatosensory area, layer 4"
+        name_in_source: "layer 4 secondary somatosensory cortex"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:32620835"
+            method: "statement of finding in source (abstract; assay not given in quote)"
+            scope: "mouse rostral POm — innervates layer 4 of S2"
+            quote_key: "220314164_f4436905"
+          - ref: "PMID:32620835"
+            method: "anterograde trans-synaptic AAV injected in Sp5i (replicated with small rostral-Sp5i injections, n = 5 mice) + Cre-dependent tdTomato in thalamus; axon tracing"
+            scope: "adult mouse — Sp5i-recipient neurons in the most anterior POm project mainly to wS2"
+            quote_key: "220314164_5d977e90"
+            notes: >
+              The quote gives the target area (wS2), not the layer; layer 4 is
+              supported by the abstract quote and by the slice-recording quote
+              220314164_531e2a5d.
+          - ref: "PMID:32620835"
+            method: "ChR2 in POm-FO (Sp5i trans-synaptic Cre-ON) + ex vivo whole-cell recordings of wS2 excitatory neurons across layers"
+            scope: "mouse wS2 parasagittal slices — POm-FO monosynaptic input dominant in L4"
+            quote_key: "220314164_531e2a5d"
+    nt_type:
+      name_in_source: "glutamatergic"
+      cl_terms:
+        - id: CL:0000679
+          label: "glutamatergic neuron"
+          name_in_source: "excitatory glutamatergic"
+      sources:
+        - ref: "PMID:32620835"
+          method: "inferred: review statement that thalamus provides excitatory glutamatergic input to cortex; not shown for rostral POm"
+          scope: "thalamic projection to cortex generally (broader class)"
+          quote_key: "220314164_7dd67c33"
+        - ref: "PMID:28250409"
+          method: "inferred: most rodent thalamic nuclei (other than LGN and TRN) contain exclusively excitatory neurons"
+          scope: "rodent thalamus (broader class)"
+          quote_key: "3213892_f282a1a8"
+    definition_references:
+      - "PMID:32620835"
+      - "PMID:23825316"
+    notes: >
+      Evidence for this subpopulation is thin: one summary statement (Boustani
+      et al., 2020; quote 220314164_f4436905) defines it, and the anatomical
+      support (Groh et al., 2013; quote 12787804_4485f4b9) concerns brainstem
+      terminal fields rather than labelled neurons, pooled across rat and mouse.
+      The rostral sector has no atlas boundary; its soma location is recorded
+      as the whole posterior complex. Glutamatergic identity is inferred from
+      the pan-thalamic rule, not shown for rostral POm. No markers are reported
+      for this subpopulation; the molecular heterogeneity of POm is mentioned
+      only in passing (quote 220314164_8317e792).
+edges: []
