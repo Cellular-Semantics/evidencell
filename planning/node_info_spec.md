@@ -86,7 +86,7 @@ The **Source kind** column uses three kinds:
 | `marker_sets` | each set's genes (name_in_source, symbol, ncbi_gene_id), method (AUTHOR_COMBO / NS_FOREST), context / context_node, performance (F-beta, precision, recall) | A (taxonomy) | NOT_YET_SUPPORTED until #274 is on main (it is on branch `NS-Forest-markers`) |
 | `expression` | per requested gene: mean on this node, plus per-child and per-leaf values on request; gene resolution | C (stats file) | NOT_MEASURED per gene with the gene-identity reason (`NO_ENSEMBL_MAPPING`, `AMBIGUOUS_SYMBOL`, `NO_GENE_ID`, `PIN_NOT_IN_TAXONOMY`, `CONFLICTING_PINS`); STORE_MISSING with `just fetch-mapmycells {taxonomy_id}` |
 | `at_landing` | AT results whose target is this node at any level: run id, source dataset, source label, F1 / purity / coverage, and the lit nodes declaring that source | R (AT runs) | NO_RUN (no AT targets this node, which is a valid answer); STORE_MISSING for an unreadable run, naming it |
-| `de` | DE results with this node as subject: comparator, method, ranking, genes with logFC / score / p / rank | R (DE runs) | NO_RUN; AMBIGUOUS_RANKING when runs differ in sort_by and none is asked for |
+| `de` | DE results with this node's cell set as foreground: comparator cell set, method, fellback, genes with logFC / score / p and a rank per ranking fetched | R (DE runs) | NO_RUN |
 | `mappings_in` | mapping edges targeting this node: lit node, predicate, confidence, tier, edge file | A (KB graphs) | none: an empty list is a valid answer, reported as `OK` with count 0 |
 
 ### Lit node
@@ -118,9 +118,6 @@ rejected with NOT_YET_SUPPORTED.
    - `NOT_MEASURED`: the thing exists but can't be measured (gene identity).
    - `NO_RUN`: no analysis covers this node.
    - `LABEL_NOT_MATCHED`: a run exists but the declared label is not in it.
-   - `AMBIGUOUS_RANKING`: DE runs for the same cell set and comparator
-     differ in ranking (logFC vs score) and the request named none. The
-     reason lists the runs; the caller picks one.
    - `STORE_MISSING`: a required store or file is absent or unreadable. The
      reason names it and gives the command to fetch or build it.
    - `STALE`: the store is older than its sources. The reason names the
@@ -202,7 +199,7 @@ Pieces available today on main:
 - `at_metrics.resolve_run_for_source()` and `load_result_set()`:
   forward AT. A reverse (target → runs) index does not exist yet. Today
   the resolver skips unreadable runs silently, which this spec forbids.
-- DE run store: `kb/de_runs/` with `de_runs.lookup()` (#284, branch `de-marker-evidence`), keyed by cell set + comparator + ranking.
+- DE run store: `kb/de_runs/` with `de_runs.lookup()` (#302: panel runs), keyed by (cell set, comparator cell set) as typed specs; a run holds every ranking it fetched, so there is no ranking ambiguity.
 
 The spec must hold if these are replaced by a store generated from the
 LinkML schema (e.g. linkml-store / DuckDB, with taxonomy loaded the same
