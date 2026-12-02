@@ -265,8 +265,8 @@ edges:
   - id: edge_anterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2614
     lit_type: anterodorsal_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2614
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -292,7 +292,9 @@ edges:
         node_b_value: 'Htr2a: 3.38; cohort_pct 0.913'
         alignment: CONSISTENT
         notes: val=3.38; cohort percentile 0.913; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats: []
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "Correspondence to a published AD subtype (AD1/AD2, or one end of the dorsomedial-ventrolateral gradient) is untested; the AD1/AD2 quote's source is unverified.\n"
     discovery_score:
       score: 5
       rank_in_cohort: 1
@@ -329,11 +331,24 @@ edges:
       region_fraction: 0.963
       region_fraction_100um: 1.0
       region_evidence: SELF
+    confidence: MODERATE
+    confidence_score: 0.6
+    rationale: "[tier:NEXT] CS20230722_CLUS_2614 is an AD subpopulation: region_fraction_100um 1.000 (strict 0.963), with no somata beyond 100 um of the nucleus, and it carries both defining markers (Htr2a 3.38, Pvalb 1.89). It holds about a fifth of the AD supertype's cells, so the classical type is broader.\n"
+    reconciliation_note: "Paired with the exact match to the AD supertype and the sibling narrow match to CS20230722_CLUS_2613; the two clusters split the supertype and differ in Pvalb and spatial confinement.\n"
+    mapping_cardinality: "n:1"
+    proposed_experiments:
+      - "Cluster-level differential expression of this cluster against CS20230722_CLUS_2613 in both directions, ranked by score and by log fold change, stored as a DE run.\n"
+      - "Cell-level soma coordinates within AD for this cluster and its sibling, to test for a dorsolateral-ventromedial separation.\n"
+    rationale_generated_at: '2026-12-02T17:42:35+00:00'
+    report_path: reports/thalamus/anterodorsal_thalamic_nucleus_excitatory_neuron_summary.md
+    unresolved_questions:
+      - "Does this cluster correspond to AD1, AD2 or one end of the AD dorsomedial-ventrolateral gradient?\n"
+    rationale_source_hash: 6704be18
   - id: edge_anterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2613
     lit_type: anterodorsal_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2613
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -359,7 +374,11 @@ edges:
         node_b_value: 'Htr2a: 2.38; cohort_pct 0.870'
         alignment: CONSISTENT
         notes: val=2.38; cohort percentile 0.870; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats: []
+    caveats:
+      - caveat_type: MERFISH_REGISTRATION_UNCERTAINTY
+        description: "About 16% of registered somata lie more than 100 um from AD, and the anteroventral nucleus holds about 16% of all registered cells; border neurons or registration error are not distinguished.\n"
+      - caveat_type: OTHER
+        description: "Pvalb 0.24 against 1.89 in the sibling AD cluster; Pvalb heterogeneity within AD is not documented in the gathered literature.\n"
     discovery_score:
       score: 5
       rank_in_cohort: 2
@@ -396,6 +415,20 @@ edges:
       region_fraction: 0.654
       region_fraction_100um: 0.842
       region_evidence: SELF
+    confidence: MODERATE
+    confidence_score: 0.55
+    rationale: "[tier:WEAKEST] CS20230722_CLUS_2613 is the larger AD cluster (587 cells) and expresses Htr2a (2.38); region_fraction_100um 0.842 (strict 0.654) places most somata in or near AD; about 16% of registered somata lie more than 100 um from AD, and separately the anteroventral nucleus holds about 16% of all registered cells, at any distance. Pvalb is low (0.24, APPROXIMATE), so only one of the two published markers is matched.\n"
+    reconciliation_note: "Paired with the exact match to the AD supertype and the sibling narrow match to CS20230722_CLUS_2614.\n"
+    mapping_cardinality: "n:1"
+    proposed_experiments:
+      - "Cluster-level differential expression of this cluster against CS20230722_CLUS_2614 in both directions, ranked by score and by log fold change, stored as a DE run.\n"
+      - "Annotation transfer from a nucleus-resolved anterior-thalamic dataset to test whether the cells registered in the anteroventral nucleus are AD-like neurons.\n"
+    rationale_generated_at: '2026-12-02T17:42:35+00:00'
+    report_path: reports/thalamus/anterodorsal_thalamic_nucleus_excitatory_neuron_summary.md
+    unresolved_questions:
+      - "Are the cells of this cluster registered in the anteroventral nucleus AD neurons at the border, or misregistered?\n"
+      - "Trawl literature for Pvalb heterogeneity within AD neurons; Pvalb is low in this cluster but present in its sibling.\n"
+    rationale_source_hash: aab7c6b8
   - id: edge_anterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_5238
     lit_type: anterodorsal_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_5238
@@ -463,6 +496,12 @@ edges:
       region_fraction: 0.052
       region_fraction_100um: 0.122
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.02
+    rationale: "[tier:CUT] Non-neuronal astroependymal cluster lining the third ventricle; region_fraction 0.052 at AD.\n"
+    rationale_generated_at: '2026-12-02T17:42:35+00:00'
+    report_path: reports/thalamus/anterodorsal_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 2a475fe0
   - id: edge_anterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2645
     lit_type: anterodorsal_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2645
@@ -532,6 +571,12 @@ edges:
       region_fraction: 0.005
       region_fraction_100um: 0.062
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] Midline/interanterodorsal cluster: region_fraction 0.005 and region_fraction_100um 0.062 at AD (location DISCORDANT); Pvalb 0.12.\n"
+    rationale_generated_at: '2026-12-02T17:42:35+00:00'
+    report_path: reports/thalamus/anterodorsal_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 2763f8cc
   - id: edge_anterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_5260
     lit_type: anterodorsal_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_5260
@@ -601,11 +646,17 @@ edges:
       region_fraction: 0.013
       region_fraction_100um: 0.038
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.02
+    rationale: "[tier:CUT] Non-neuronal ependymal cluster at the lateral ventricle; Htr2a 0.00 (DISCORDANT) and region_fraction 0.013 at AD.\n"
+    rationale_generated_at: '2026-12-02T17:42:35+00:00'
+    report_path: reports/thalamus/anterodorsal_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 2f3cbd00
   - id: edge_anterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0641
     lit_type: anterodorsal_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0641
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:exactMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -631,7 +682,11 @@ edges:
         node_b_value: 'Htr2a: 2.88; cohort_pct 0.875; child-coverage 1.000'
         alignment: CONSISTENT
         notes: val=2.88; cohort percentile 0.875; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats: []
+    caveats:
+      - caveat_type: MARKER_NOT_SPECIFIC
+        description: "Pvalb mean expression is equal in the AD and AV supertypes (1.06 vs 1.05) and Pvalb is absent from every top-200 list of the DE panel run; its literature quote is pending verification.\n"
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "No annotation transfer from identified AD cells; the mapping rests on soma position, atlas expression and differential expression of Htr2a.\n"
     discovery_score:
       score: 5
       rank_in_cohort: 1
@@ -670,6 +725,18 @@ edges:
       region_fraction: 0.897
       region_fraction_100um: 0.992
       region_evidence: SELF
+    confidence: MODERATE
+    confidence_score: 0.7
+    rationale: "[tier:STRONGEST] CS20230722_SUPT_0641 is the only supertype of the AD subclass; region_fraction_100um 0.992 (strict 0.897) places its somata in the anterodorsal nucleus, and Htr2a (2.88, child coverage 1.0) is the highest of the 35 thalamic glutamatergic supertypes and separates it from the AV and AM supertypes by log fold change in the stored DE panel run. Stage A ranked it first of 5 (score 5 vs next-best 3). Exact match held at MODERATE because no annotation transfer is attached; Pvalb (1.06) is present but does not separate AD from AV.\n"
+    mapping_cardinality: "1:1"
+    proposed_experiments:
+      - "Annotation transfer of nucleus-labelled AD cells from a per-nucleus anterior-thalamic dataset onto WMBv1 (one is being prepared separately); target supertype-level coverage of at least 0.8 on this supertype.\n"
+      - "Targeted literature search for transcript-level AD markers among the genes that separate this supertype from its anterior-thalamic siblings in the stored DE run (Hcn1, Gpr139, Serpinb7, Rspo3).\n"
+    rationale_generated_at: '2026-12-02T17:42:35+00:00'
+    report_path: reports/thalamus/anterodorsal_thalamic_nucleus_excitatory_neuron_summary.md
+    unresolved_questions:
+      - "Pvalb does not separate the AD supertype from the AV supertype in WMBv1 (equal means, no DE hit); trawl literature for Pvalb heterogeneity within AD once the Pvalb quote is verified.\n"
+    rationale_source_hash: 4ab9441d
   - id: edge_anterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_1189
     lit_type: anterodorsal_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_1189
@@ -741,6 +808,12 @@ edges:
       region_fraction: 0.008
       region_fraction_100um: 0.011
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.02
+    rationale: "[tier:CUT] Non-neuronal vascular leptomeningeal supertype at the ventricles and choroid plexus; region_fraction 0.008 at AD.\n"
+    rationale_generated_at: '2026-12-02T17:42:35+00:00'
+    report_path: reports/thalamus/anterodorsal_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: fe684d6f
   - id: edge_anterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0637
     lit_type: anterodorsal_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0637
@@ -812,6 +885,12 @@ edges:
       region_fraction: 0.0
       region_fraction_100um: 0.012
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] Lateral habenula supertype: region_fraction 0.000 and region_fraction_100um 0.012 at AD; Htr2a is high but this is a habenular, not anterodorsal, population.\n"
+    rationale_generated_at: '2026-12-02T17:42:35+00:00'
+    report_path: reports/thalamus/anterodorsal_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 66f0ae2b
   - id: edge_anterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0642
     lit_type: anterodorsal_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0642
@@ -882,6 +961,12 @@ edges:
       region_fraction: 0.036
       region_fraction_100um: 0.242
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.1
+    rationale: "[tier:CUT] Anteroventral supertype: Htr2a 0.01 (DISCORDANT) and region_fraction 0.036 at AD; the stored DE run separates the AD supertype from it on Htr2a by log fold change.\n"
+    rationale_generated_at: '2026-12-02T17:42:35+00:00'
+    report_path: reports/thalamus/anterodorsal_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: a762c23b
   - id: edge_anterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0652
     lit_type: anterodorsal_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0652
@@ -952,3 +1037,9 @@ edges:
       region_fraction: 0.014
       region_fraction_100um: 0.105
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] Midline/intralaminar supertype: Pvalb 0.08 (DISCORDANT) and region_fraction 0.014 at AD.\n"
+    rationale_generated_at: '2026-12-02T17:42:35+00:00'
+    report_path: reports/thalamus/anterodorsal_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 486ed54f
