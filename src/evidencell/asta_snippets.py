@@ -49,6 +49,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping
 
+from evidencell._refs_models import SourceMethod
 from evidencell.fetch import resolve_corpus_ids
 from evidencell.paths import repo_root
 
@@ -64,12 +65,14 @@ MAX_QUERY_CHARS = 300
 PAPER_ID_CHUNK = 100
 FULLTEXT_STORE = Path("references_cache") / "paper_access"
 
-SOURCE_ASTA_SNIPPET = "ASTA_SNIPPET"
-SOURCE_EUROPEPMC_FULLTEXT = "EUROPEPMC_FULLTEXT"
-SOURCE_PREPRINT_FULLTEXT = "PREPRINT_FULLTEXT"
-SOURCE_PDF_FULLTEXT = "PDF_FULLTEXT"
+# Labels are SourceMethod values (schema/references.yaml), so a passage can be
+# written to the quote store under the label it carries.
+SOURCE_SNIPPET = SourceMethod.EMBEDDED_SNIPPET_SEARCH.value
+SOURCE_EUROPEPMC_FULLTEXT = SourceMethod.EUROPEPMC_FULLTEXT.value
+SOURCE_PREPRINT_FULLTEXT = SourceMethod.PREPRINT_FULLTEXT.value
+SOURCE_PDF_FULLTEXT = SourceMethod.PDF_FULLTEXT.value
 # A file a person supplied with `paper-access adopt`, from wherever they found it.
-SOURCE_ADOPTED_FULLTEXT = "ADOPTED_FULLTEXT"
+SOURCE_ADOPTED_FULLTEXT = SourceMethod.ADOPTED_FULLTEXT.value
 _JATS_SOURCE = {
     "europepmc": SOURCE_EUROPEPMC_FULLTEXT,
     "preprint_server": SOURCE_PREPRINT_FULLTEXT,
@@ -273,7 +276,7 @@ def trim(raw: list[dict], *, per_paper: int, budget_tokens: int) -> Trimmed:
         out.snippets.append({
             "corpus_id": cid,
             "title": paper.get("title"),
-            "source_method": SOURCE_ASTA_SNIPPET,
+            "source_method": SOURCE_SNIPPET,
             "score": round(float(s.get("score") or 0), 4),
             "overall_rank": rank,
             "paper_rank": per[cid],
