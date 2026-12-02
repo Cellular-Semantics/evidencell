@@ -167,7 +167,9 @@ def render_anat_heatmap_figure(
     """Render an anatomy-ontology heat-map as an indented coloured tree PNG.
 
     `dataset` (spatial dataset DOI) and `n_cells` (its registered cells for the
-    node) are named in the default title and recorded in the sidecar.
+    node) are always named under the title (a `caption` replaces only the
+    first line) and recorded in the sidecar. The caption is part of the content
+    hash, so changing it renders a new file.
 
     `rows` is the DFS-flattened tree from
     `evidencell.anat_heatmap.flatten_tree`: each row has ``depth``, ``anat_id``,
@@ -200,6 +202,7 @@ def render_anat_heatmap_figure(
         "vmax": vmax,
         "dataset": dataset,
         "n_cells": n_cells,
+        "caption": caption,
         "rows": rows,
     }
     sha8 = _content_hash(payload)
@@ -255,10 +258,10 @@ def render_anat_heatmap_figure(
     ax.set_xlim(-0.1, indent * max_depth + chip_w + label_gap + 0.075 * longest_label + 0.5)
     ax.set_ylim(-0.7, n)
     ax.axis("off")
-    title = caption or (
-        f"{node_id} — soma distribution ({metric} ≥ {cutoff * 100:.0f}%)\n"
-        f"{dataset_caption(dataset, n_cells)}"
+    heading = caption or (
+        f"{node_id} — soma distribution ({metric} ≥ {cutoff * 100:.0f}%)"
     )
+    title = f"{heading}\n{dataset_caption(dataset, n_cells)}"
     ax.set_title(title, fontsize=10, loc="left")
     fig.tight_layout()
     fig.savefig(png_path, dpi=180, bbox_inches="tight")
@@ -278,7 +281,7 @@ def render_anat_heatmap_figure(
         "n_rows": n,
         "rendered_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "framework_version": framework_version,
-        "caption": caption or title,
+        "caption": title,
         "renderer": "evidencell.figures.render_anat_heatmap_figure",
     }
     meta_path.write_text(yaml.safe_dump(meta, sort_keys=False), encoding="utf-8")

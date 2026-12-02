@@ -896,12 +896,16 @@ render one blindly. For each survivor whose target accession is set
    ```bash
    just anat-heatmap {node_b_accession} {node_b_taxonomy_id} \
      --root MBA:567 --cutoff {recommended_cutoff} \
-     --figure-dir figures \
+     --figure-dir reports/{region}/figures \
      --caption "{classical_node_name} target ({node_b_accession}) — soma distribution"
    ```
 
-   A row-budget guard (`--max-rows`, default 28) is **on by default**: the
-   command fails rather than emit a giant figure for a broadly-distributed
+   Run from the repository root; the command prints the PNG and sidecar
+   paths. The caption is the figure's first title line; the dataset DOI and
+   cell count (with a low-count flag) are always added beneath it.
+
+   A row-budget guard (`--max-rows`, default 28) is **on by default** (for the
+   terminal view too): the command fails rather than emit a giant figure for a broadly-distributed
    type. If it fails, raise the cutoff and retry, or fall back to the
    broadly-distributed prose note. (`--max-rows 0` disables the guard — do not
    use it in reports.) The PNG filename is content-hashed
@@ -911,7 +915,7 @@ render one blindly. For each survivor whose target accession is set
 4. **Embed** below Table 1, referenced from the Soma location row:
 
    ```markdown
-   ![Soma distribution for {classical_node_name} target]({relative_path_to_png})
+   ![Soma distribution for {classical_node_name} target](figures/{png_filename})
 
    *Soma distribution of {node_b_accession} across the brain anatomy ontology
    (regions ≥ {cutoff*100:.0f}% of cluster cells; colour = cell fraction). The

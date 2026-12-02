@@ -187,7 +187,7 @@ def prune(
     ordered: list[str] = []
     if root and root in keep:
         ordered.append(root)
-    for r in sorted(all_roots - set(ordered), key=lambda x: -values.get(x, 0.0)):
+    for r in sorted(all_roots - set(ordered), key=lambda x: (-values.get(x, 0.0), x)):
         ordered.append(r)
     return ordered, keep
 
@@ -210,17 +210,14 @@ def count_rows(
 def node_depths(
     keep: set[str], parents: dict[str, set[str]]
 ) -> dict[str, int]:
-    """Depth (LONGEST hops to a kept root) for each kept node.
+    """Depth (hops to a kept root) for each kept node.
 
-    Longest, not shortest, because the anatomy hierarchy is a DAG: deep regions
-    carry shortcut edges to shallow scaffold nodes (e.g. MBA:8 "Basic cell
-    groups and regions" is a direct parent of Field CA1). Shortest-path depth
-    collapses through those shortcuts and under-reports how specific a region is
-    — making the `finest_dominant_region` focality signal pick a shallow region
-    over a genuinely deep one (e.g. Cortical plate over Field CA1 stratum
-    oriens). Longest-path depth reflects the deepest structural embedding and is
-    robust to the shortcuts. The `stack` set only breaks cycles; for the acyclic
-    ontology it never excludes a real parent.
+    The hierarchy is the MBA part_of tree, so each node has one path up and
+    its depth is that path's length. Pass a connected set (see
+    `prune_to_connected`): an ancestor missing from `keep` shortens the path.
+    The longest-path rule and the `stack` cycle guard only matter for a
+    hierarchy with several parents per node, such as one built with the MBA
+    is_a edges this module no longer uses.
     """
     depth: dict[str, int] = {}
 
@@ -269,7 +266,7 @@ class AnatGraph:
 
     @property
     def n_cells(self) -> int | None:
-        """Registered cells for this node in the chosen dataset."""
+        """Registered cells for this node in the chosen dataset (count ÷ ratio)."""
         return self.cells_by_dataset.get(self.dataset)
 
 
@@ -307,7 +304,8 @@ def flatten_tree(tree: HeatmapTree) -> list[dict]:
     """DFS-flatten a HeatmapTree into render rows (same order as the ANSI walk).
 
     Each row is ``{"depth", "anat_id", "label", "value"}``. Children are
-    ordered by descending value, matching `render_lines`.
+    ordered by descending value, then id (stable across runs, so the figure's
+    content hash is too), matching `render_lines`.
     """
     rows: list[dict] = []
 
@@ -322,7 +320,7 @@ def flatten_tree(tree: HeatmapTree) -> list[dict]:
         )
         kids = sorted(
             tree.children.get(aid, set()) & tree.keep,
-            key=lambda k: -tree.values.get(k, 0.0),
+            key=lambda k: (-tree.values.get(k, 0.0), k),
         )
         for kid in kids:
             walk(kid, depth + 1)
@@ -352,7 +350,7 @@ def render_lines(
 ) -> list[str]:
     """Render the pruned tree as ANSI lines, one per kept node.
 
-    Children are sorted by descending metric value. `secondary_metric`, when
+    Children are sorted by descending metric value, then id. `secondary_metric`, when
     given, is appended in parentheses (e.g. the 100µm-soft ratio alongside the
     strict ratio).
     """
@@ -372,7 +370,7 @@ def render_lines(
         nxt_prefix = prefix + ("   " if is_last else "│  ")
         kids = sorted(
             children.get(aid, set()) & keep,
-            key=lambda k: -values.get(k, 0.0),
+            key=lambda k: (-values.get(k, 0.0), k),
         )
         for i, kid in enumerate(kids):
             walk(kid, nxt_prefix, i == len(kids) - 1)
@@ -396,6 +394,16 @@ def legend_line(vmax: float) -> str:
 
 
 # ── DB access ────────────────────────────────────────────────────────────────
+
+
+def _connect(db_path: Path) -> sqlite3.Connection:
+    """Open the taxonomy DB read-only; a missing file is an error, never created."""
+    if not Path(db_path).exists():
+        raise FileNotFoundError(
+            f"taxonomy DB not found: {db_path} (build it with "
+            f"`just build-taxonomy-db <id>`)."
+        )
+    return sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
 
 
 def _table_columns(con: sqlite3.Connection, table: str) -> set[str]:
@@ -475,6 +483,13 @@ def _load_node_metric(
         cells[ref] = max(cells.get(ref, 0), count or 0)
     if not raw:
         return {}, {}, None, {}
+    # A dataset's cells are its registered total (count ÷ ratio, as in every
+    # ratio and in `location_split`); the largest count is only the fallback,
+    # and undercounts when the dataset has no root rollup row.
+    for ref, rs in raw.items():
+        total = _registered_total(rs)
+        if total is not None:
+            cells[ref] = round(total)
     by_dataset = {ref: _fill_missing_ratios(rs) for ref, rs in raw.items()}
     if dataset is None:
         # Only datasets with a positive value for this metric can be drawn
@@ -535,7 +550,7 @@ def load_anat_graph(
     DB, the requested dataset has no rows for the node, or the node has no
     anat rows for the chosen metric.
     """
-    con = sqlite3.connect(db_path)
+    con = _connect(db_path)
     try:
         values, labels, chosen, cells = _load_node_metric(
             con, node_id, metric, dataset
@@ -572,7 +587,7 @@ def summarize_distribution(
     graph: AnatGraph,
     *,
     root: str | None = None,
-    max_rows: int = 28,
+    max_rows: int = DEFAULT_MAX_ROWS,
     candidate_cutoffs: tuple[float, ...] = _CANDIDATE_CUTOFFS,
 ) -> dict:
     """Describe how concentrated/dispersed a node's soma distribution is.
@@ -600,8 +615,7 @@ def summarize_distribution(
     }
 
     # Finest (deepest) region whose ratio ≥ 0.5 — a focal-localisation signal.
-    keep_all = set(values)
-    depths = node_depths(keep_all, graph.parents)
+    depths = node_depths(prune_to_connected(set(values), graph.parents), graph.parents)
     dominant = [(depths.get(a, 0), values[a], a) for a in values if values[a] >= 0.5]
     finest_dominant = max(dominant) if dominant else None
 
@@ -650,7 +664,7 @@ def suggest_cutoff(
     graph: AnatGraph,
     *,
     root: str | None = None,
-    max_rows: int = 28,
+    max_rows: int = DEFAULT_MAX_ROWS,
     candidate_cutoffs: tuple[float, ...] = _CANDIDATE_CUTOFFS,
 ) -> float:
     """The most detailed cutoff keeping the figure within `max_rows`."""
@@ -720,10 +734,15 @@ def build_heatmap(
     cutoff: float = 0.05,
     root: str | None = None,
     dataset: str | None = None,
+    max_rows: int | None = None,
 ) -> list[str]:
-    """Build the heat-map for one node as ANSI text lines."""
+    """Build the heat-map for one node as ANSI text lines.
+
+    `max_rows` guards against a giant tree as in `build_heatmap_tree`.
+    """
     tree = build_heatmap_tree(
-        db_path, node_id, metric=metric, cutoff=cutoff, root=root, dataset=dataset
+        db_path, node_id, metric=metric, cutoff=cutoff, root=root,
+        max_rows=max_rows, dataset=dataset,
     )
     header = (
         f"{tree.node_id} — anatomy heat-map "
@@ -764,7 +783,7 @@ def location_split(
     Returns None when the dataset has no rows the total can be read from.
     Raises ValueError if the DB lacks `count_in_or_near_100um`.
     """
-    con = sqlite3.connect(db_path)
+    con = _connect(db_path)
     try:
         if "count_in_or_near_100um" not in _table_columns(con, "anat"):
             raise ValueError(
@@ -836,7 +855,10 @@ def off_target_branches(
         if not graph.parents.get(head):
             continue  # disconnected from the target's tree
         branches[head] = max(branches.get(head, 0.0), graph.values.get(head, value))
-    depths = node_depths(set(graph.values) | lineage | set(branches), graph.parents)
+    depths = node_depths(
+        prune_to_connected(set(graph.values) | lineage | set(branches), graph.parents),
+        graph.parents,
+    )
     out = []
     for head, ratio in sorted(branches.items(), key=lambda kv: -kv[1]):
         if ratio < min_ratio or len(out) == limit:
@@ -1021,6 +1043,7 @@ def main(argv: list[str] | None = None) -> int:
             cutoff=args.cutoff,
             root=args.root,
             dataset=args.dataset,
+            max_rows=args.max_rows if args.max_rows > 0 else None,
         )
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)

@@ -567,10 +567,11 @@ def test_load_anat_graph_uses_one_dataset_with_most_cells(tmp_path):
     _make_two_dataset_db(db)
     graph = load_anat_graph(db, "N1")
     assert graph.dataset == _BIG
-    assert graph.n_cells == 3000
+    # Registered total = count ÷ ratio (median: 2000 / 0.65), not the largest count.
+    assert graph.n_cells == 3077
     # Every value comes from the large dataset; nothing from the 9-cell one.
     assert graph.values == {"MBA:567": 0.95, "MBA:477": 0.65, "MBA:754": 0.10}
-    assert graph.cells_by_dataset == {_BIG: 3000, _SMALL: 9}
+    assert graph.cells_by_dataset == {_BIG: 3077, _SMALL: 9}
 
 
 def test_load_anat_graph_explicit_dataset(tmp_path):
@@ -603,7 +604,7 @@ def test_summary_reports_dataset_and_low_count(tmp_path):
     db = tmp_path / "tax.db"
     _make_two_dataset_db(db)
     big = summarize_distribution(load_anat_graph(db, "N1"))
-    assert big["dataset"] == _BIG and big["n_cells"] == 3000
+    assert big["dataset"] == _BIG and big["n_cells"] == 3077
     assert big["low_cell_count"] is False
     small = summarize_distribution(load_anat_graph(db, "N1", dataset=_SMALL))
     assert small["low_cell_count"] is True
@@ -623,8 +624,8 @@ def test_figure_names_its_dataset(tmp_path):
     )
     body = meta.read_text(encoding="utf-8")
     assert f"dataset: {_BIG}" in body
-    assert "n_cells: 3000" in body
-    assert "10.1038/big, n=3000" in body  # default caption names the dataset
+    assert "n_cells: 3077" in body
+    assert "10.1038/big, n=3077" in body  # default caption names the dataset
 
 
 def test_default_dataset_skips_one_without_values(tmp_path):
@@ -765,3 +766,91 @@ def test_cli_summary_with_target_adds_split(tmp_path, capsys):
     target = json.loads(capsys.readouterr().out)["target"]
     assert target["in_region"] == 0.5
     assert target["off_target_branches"][0]["label"] == "Pallidum"
+
+
+# ── review fixes on #122 ──────────────────────────────────────────────────────
+
+
+def test_tied_values_order_by_id():
+    """Equal values (e.g. unmeasured connectors at 0) sort by id, so rows and
+    the figure's content hash don't depend on set iteration order."""
+    tree = HeatmapTree(
+        node_id="N1", metric="cell_ratio", cutoff=0.05, roots=["R"],
+        children={"R": {"MBA:9", "MBA:10", "MBA:2"}},
+        keep={"R", "MBA:9", "MBA:10", "MBA:2"},
+        values={"R": 1.0, "MBA:9": 0.2, "MBA:10": 0.2, "MBA:2": 0.2},
+        labels={}, vmax=1.0,
+    )
+    assert [r["anat_id"] for r in flatten_tree(tree)] == ["R", "MBA:10", "MBA:2", "MBA:9"]
+    lines = render_lines(
+        tree.roots, tree.children, tree.keep, tree.values, tree.labels, vmax=1.0
+    )
+    assert [line.split()[-1] for line in map(_strip, lines)] == [
+        "R", "MBA:10", "MBA:2", "MBA:9"
+    ]
+
+
+def test_custom_caption_keeps_dataset_line_and_changes_hash(tmp_path):
+    pytest.importorskip("matplotlib")
+    from evidencell.figures import render_anat_heatmap_figure
+
+    db = tmp_path / "tax.db"
+    _make_two_dataset_db(db)
+    tree = build_heatmap_tree(db, "N1", cutoff=0.05)
+    kw = dict(
+        taxonomy_id="T", metric="cell_ratio", cutoff=0.05, vmax=tree.vmax,
+        dataset=tree.dataset, n_cells=tree.n_cells,
+    )
+    png_a, meta_a = render_anat_heatmap_figure(
+        flatten_tree(tree), tmp_path / "figs", "N1", caption="A target", **kw
+    )
+    png_b, _ = render_anat_heatmap_figure(
+        flatten_tree(tree), tmp_path / "figs", "N1", caption="B target", **kw
+    )
+    assert png_a != png_b
+    body = meta_a.read_text(encoding="utf-8")
+    assert "A target" in body and "10.1038/big, n=3077" in body
+
+
+def test_terminal_view_honours_max_rows(tmp_path, capsys):
+    db = tmp_path / "broad.db"
+    _make_broad_db(db)
+    assert main(["N1", "T", "--db", str(db), "--cutoff", "0.01"]) == 1
+    assert "max_rows" in capsys.readouterr().err
+
+
+def test_missing_db_is_not_created(tmp_path):
+    db = tmp_path / "absent.db"
+    with pytest.raises(FileNotFoundError):
+        load_anat_graph(db, "N1")
+    with pytest.raises(FileNotFoundError):
+        location_split(db, "N1", ["MBA:1"], dataset=None)
+    assert not db.exists()
+
+
+def test_finest_dominant_depth_counts_unmeasured_ancestors(tmp_path):
+    """Depth is taken on the connected tree: an unmeasured intermediate region
+    between the root and the dominant region still counts."""
+    db = tmp_path / "tax.db"
+    _make_split_db(db)
+    con = sqlite3.connect(db)
+    con.execute("DELETE FROM anat WHERE anat_id = 'MBA:477'")  # Striatum unmeasured
+    con.commit()
+    con.close()
+    summary = summarize_distribution(load_anat_graph(db, "N1", dataset=_BIG))
+    assert summary["finest_dominant_region"]["id"] == "MBA:672"
+    assert summary["finest_dominant_region"]["depth"] == 3
+
+
+def test_n_cells_is_registered_total_without_root_row(tmp_path):
+    """With no whole-brain row the largest count undercounts; n_cells and the
+    split's registered_total agree on count ÷ ratio."""
+    db = tmp_path / "tax.db"
+    _make_split_db(db)
+    con = sqlite3.connect(db)
+    con.execute("DELETE FROM anat WHERE anat_id IN ('MBA:997', 'MBA:567')")
+    con.commit()
+    con.close()
+    graph = load_anat_graph(db, "N1", dataset=_BIG)
+    split = location_split(db, "N1", ["MBA:672"], dataset=_BIG)
+    assert graph.n_cells == split["registered_total"] == 200
