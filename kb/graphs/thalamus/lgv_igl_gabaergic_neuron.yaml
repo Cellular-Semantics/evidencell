@@ -653,7 +653,7 @@ edges:
     confidence: LOW
     confidence_score: 0.05
     rationale: "[tier:CUT] A single source cell lands on this cluster (F1=0.01); IGL-located with high Sox14 and Gata2, but no transfer support.\n"
-    rationale_generated_at: '2026-12-01T17:56:25+00:00'
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
     report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
     rationale_source_hash: b75c02f4
   - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_CLUS_3649
@@ -774,7 +774,7 @@ edges:
     confidence: LOW
     confidence_score: 0.05
     rationale: "[tier:CUT] Almost no source cells land on this cluster (F1=0.06, Coverage 0.03).\n"
-    rationale_generated_at: '2026-12-01T17:56:25+00:00'
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
     report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
     rationale_source_hash: a69e0836
   - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_CLUS_3655
@@ -895,7 +895,7 @@ edges:
     confidence: LOW
     confidence_score: 0.05
     rationale: "[tier:CUT] Almost no source cells land on this cluster (F1=0.07, Coverage 0.04).\n"
-    rationale_generated_at: '2026-12-01T17:56:25+00:00'
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
     report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
     rationale_source_hash: 895c7b95
   - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_CLUS_3654
@@ -1016,7 +1016,7 @@ edges:
     confidence: LOW
     confidence_score: 0.05
     rationale: "[tier:CUT] Almost no source cells land on this cluster (4 cells, Coverage 0.02).\n"
-    rationale_generated_at: '2026-12-01T17:56:25+00:00'
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
     report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
     rationale_source_hash: 89dbcd67
   - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_CLUS_3644
@@ -1137,7 +1137,7 @@ edges:
     confidence: LOW
     confidence_score: 0.05
     rationale: "[tier:CUT] Almost no source cells land on this cluster (F1=0.02, Coverage 0.01).\n"
-    rationale_generated_at: '2026-12-01T17:56:25+00:00'
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
     report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
     rationale_source_hash: 4fcb886b
   - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_SUPT_0837
@@ -1257,14 +1257,14 @@ edges:
     confidence: LOW
     confidence_score: 0.15
     rationale: "[tier:CUT] Minor share of source cells within CS20230722_SUBC_203 (F1=0.23, Coverage 0.13); markers concordant but no distinguishing support at supertype level.\n"
-    rationale_generated_at: '2026-12-01T17:56:25+00:00'
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
     report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
     rationale_source_hash: 7ebcc7dc
   - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_SUPT_0840
     lit_type: lgv_igl_gabaergic_neuron
     taxonomy_type: CS20230722_SUPT_0840
-    relationship: skos:narrowMatch
-    mapping_justification: semapv:ManualMappingCuration
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -1329,9 +1329,7 @@ edges:
         node_b_value: 'Gata2: 2.94; cohort_pct 0.833; child-coverage 1.000'
         alignment: CONSISTENT
         notes: val=2.94; cohort percentile 0.833; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats:
-      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
-        description: Low supertype-level transfer (F1=0.25) reflects the pooled source group being spread over many atlas supertypes.
+    caveats: []
     discovery_score:
       score: 5
       rank_in_cohort: 2
@@ -1379,15 +1377,9 @@ edges:
     confidence: LOW
     confidence_score: 0.2
     rationale: "[tier:CUT] Leading supertype within CS20230722_SUBC_203 by annotation transfer but holds only a minority of source cells (F1=0.28, Coverage 0.16), and Sox14 is low despite an LGv-restricted location.\n"
-    reconciliation_note: "Child supertype of the primary subclass edge edge_lgv_igl_gabaergic_neuron_to_CS20230722_SUBC_203; the classical type is broader than this supertype.\n"
-    mapping_cardinality: "n:1"
-    proposed_experiments:
-      - Annotation transfer using a source dataset with supertype-level resolution for LGv and IGL, scored against WMBv1.
-    rationale_generated_at: '2026-12-01T17:56:25+00:00'
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
     report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
-    unresolved_questions:
-      - Which source cluster corresponds to this supertype?
-    rationale_source_hash: 7231e182
+    rationale_source_hash: 42e601a3
   - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_SUPT_0838
     lit_type: lgv_igl_gabaergic_neuron
     taxonomy_type: CS20230722_SUPT_0838
@@ -1499,7 +1491,7 @@ edges:
     confidence: LOW
     confidence_score: 0.15
     rationale: "[tier:CUT] Minor share of source cells within CS20230722_SUBC_203 (F1=0.18, Coverage 0.10); markers concordant but no distinguishing support at supertype level.\n"
-    rationale_generated_at: '2026-12-01T17:56:25+00:00'
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
     report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
     rationale_source_hash: 4dcecf1d
   - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_SUPT_0835
@@ -1613,7 +1605,7 @@ edges:
     confidence: LOW
     confidence_score: 0.1
     rationale: "[tier:CUT] Minor share of source cells within CS20230722_SUBC_203 (F1=0.12, Coverage 0.06).\n"
-    rationale_generated_at: '2026-12-01T17:56:25+00:00'
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
     report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
     rationale_source_hash: 3c3db933
   - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_SUPT_0872
@@ -1729,7 +1721,7 @@ edges:
     confidence: REFUTED
     confidence_score: 0.05
     rationale: "[tier:CUT] Superior colliculus GABAergic supertype: location DISCORDANT (region_fraction_100um: 0.032) and a single source cell lands here; the superior colliculus is an LGv/IGL axon target, not a soma location.\n"
-    rationale_generated_at: '2026-12-01T17:56:25+00:00'
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
     report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
     rationale_source_hash: b562e8d7
   - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_SUBC_203
@@ -1852,7 +1844,7 @@ edges:
       - Attach the per-cluster scores of GABA3, GABA4 and GABA6 from the published-label run of the same dataset to the supertype edges of this subclass; target supertype-level F1 of at least 0.75 for any source cluster.
       - Annotation transfer from a dataset with LGv and IGL labelled separately, scored against WMBv1, targeting F1 of at least 0.75 at subclass level.
       - Targeted literature search for primary evidence of Gata2 expression in identified LGv/IGL neurons.
-    rationale_generated_at: '2026-12-01T17:56:25+00:00'
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
     report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
     unresolved_questions:
       - Should LGv and IGL be separate nodes, given that the pooled source group spans several atlas subclasses?
@@ -1973,11 +1965,10 @@ edges:
     confidence_score: 0.35
     rationale: "[tier:NEXT] Annotation transfer (at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1) places 90 cells of the pooled LGv/IGL GABA source group on CS20230722_SUBC_109 (F1=0.51, Purity 1.00, Coverage 0.34; F1=0.48 at class CS20230722_CLAS_12) with location CONSISTENT (region_fraction_100um: 0.556), but 0 of 2 markers CONSISTENT: Sox14 and Gata2 are both below detection. The gathered literature defines both markers only on the pTH-R-derived component and notes a prethalamic component of LGv/IGL whose marker status is unreported, so the absence is a lineage signal rather than a refutation.\n"
     reconciliation_note: "Uncertain between narrowMatch (if the classical type is read as all LGv/IGL GABAergic neurons, this subclass holds its Sox14-negative component) and no correspondence (if it is read as the Sox14+ pTH-R population its defining markers describe). Paired with the 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba subclass edge, which carries the Sox14+ component.\n"
-    mapping_cardinality: "n:1"
     proposed_experiments:
       - Test Sox14, Gata2 and Otx2 status of GABAergic LGv and IGL cells by in situ hybridisation to establish whether an Otx2-positive Sox14-negative population sits in LGv proper.
       - Literature trawl for Sox14-negative (prethalamic-derived) GABAergic neurons in LGv and IGL and their markers.
-    rationale_generated_at: '2026-12-01T17:56:25+00:00'
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
     report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
     unresolved_questions:
       - Trawl literature for Sox14-negative GABAergic neurons in LGv and IGL; the atlas-side marker absence may be a real subpopulation signal not yet captured in the synthesised evidence.
