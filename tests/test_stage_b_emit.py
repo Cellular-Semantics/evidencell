@@ -47,6 +47,8 @@ OLM_DISCOVERY_RANK0 = (
         (0.00, "SELF", "DISCORDANT"),     # zero
         (None, "SELF", "NOT_ASSESSED"),
         (0.30, "DESCENDANT_ONLY", "DISCORDANT"),  # rescue → DISCORDANT
+        # The rescue path has no own proximity rows, so rf100 is None there.
+        (None, "DESCENDANT_ONLY", "DISCORDANT"),
     ],
 )
 def test_location_alignment_tiers(rf100, evidence, expected):
