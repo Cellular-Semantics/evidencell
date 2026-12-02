@@ -835,6 +835,8 @@ def _target_class_for_kb_path(file_path: Path) -> str | None:
             return "DifferentialExpressionRun"
         if name == "de_results.yaml":
             return "DifferentialExpressionResultSet"
+        if name == "expr_results.yaml":
+            return "ExpressionComparisonResultSet"
         return None
     if sub == "taxonomy":
         # Per-level taxonomy YAMLs; gzipped variants supported.
@@ -1224,11 +1226,24 @@ def check_identifier_links(
     be looked up (no taxonomy DB, OAK data not on disk), for the hook's
     "Checks NOT run" report: unresolvable is reported, never passed silently.
     """
+    return check_link_texts(_linked_texts(doc), oak_config_path)
+
+
+def check_link_texts(
+    texts: list[tuple[str, str]],
+    oak_config_path: Path,
+    *,
+    taxonomy_id: str | None = None,
+) -> tuple[list[str], list[str]]:
+    """check_identifier_links over explicit (where, text) pairs. With
+    ``taxonomy_id``, an atlas accession must also belong to that taxonomy
+    (a DE run's cell set descriptions may only name its own taxonomy's
+    nodes)."""
     errors: list[str] = []
     unchecked: list[str] = []
     curies: dict[str, list[tuple[str, str]]] = {}
 
-    for where, text in _linked_texts(doc):
+    for where, text in texts:
         links = _LINK_RE.findall(text)
         if _BROKEN_LINK_RE.search(_LINK_RE.sub("", text)):
             errors.append(
@@ -1241,19 +1256,20 @@ def check_identifier_links(
             if _CURIE_RE.match(target):
                 curies.setdefault(target, []).append((where, name))
             else:
-                _atlas_link_into(errors, unchecked, where, name, target)
+                _atlas_link_into(errors, unchecked, where, name, target, taxonomy_id)
 
     if curies:
-        errors_c, unchecked_c = _check_curie_links(curies, oak_config_path)
+        errors_c, unchecked_c = _check_curie_links(curies, oak_config_path, taxonomy_id)
         errors.extend(errors_c)
         unchecked.extend(unchecked_c)
     return errors, unchecked
 
 
 def _atlas_link_into(errors: list[str], unchecked: list[str],
-                     where: str, name: str, target: str) -> None:
+                     where: str, name: str, target: str,
+                     taxonomy_id: str | None = None) -> None:
     """Check [name](target) as an atlas-accession link; record the outcome."""
-    status, message = _check_atlas_link(name, target)
+    status, message = _check_atlas_link(name, target, taxonomy_id)
     link = f"{where}: [{name}]({target})"
     if status == "unchecked":
         unchecked.append(f"{link} — {message}")
@@ -1264,7 +1280,8 @@ def _atlas_link_into(errors: list[str], unchecked: list[str],
         errors.append(f"{link} — {message}")
 
 
-def _check_atlas_link(name: str, accession: str) -> tuple[str, str]:
+def _check_atlas_link(name: str, accession: str,
+                      taxonomy_id: str | None = None) -> tuple[str, str]:
     """(status, message) for one atlas-accession link. Status is "ok",
     "unchecked" (taxonomy not available), "not_found" (no node has this id)
     or "error".
@@ -1287,6 +1304,9 @@ def _check_atlas_link(name: str, accession: str) -> tuple[str, str]:
         return "unchecked", "taxonomy not available"
     if view.kind != "atlas":
         return "error", f"{accession!r} is a KB cell type node, not an atlas accession."
+    if taxonomy_id and view.taxonomy_id != taxonomy_id:
+        return "error", (f"{accession!r} is a node of {view.taxonomy_id}, not of this "
+                         f"run's taxonomy {taxonomy_id}.")
     label = view.data.get("label") or ""
     if not _names_match(name, [label]):
         return "error", f"the name does not match the node's label {label!r}."
@@ -1296,6 +1316,7 @@ def _check_atlas_link(name: str, accession: str) -> tuple[str, str]:
 def _check_curie_links(
     curies: dict[str, list[tuple[str, str]]],
     oak_config_path: Path,
+    taxonomy_id: str | None = None,
 ) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     unchecked: list[str] = []
@@ -1312,7 +1333,7 @@ def _check_curie_links(
             # Not an ontology: a prefixed atlas accession (WMB:CS…), or wrong.
             local = curie.split(":", 1)[1]
             for where, name in uses:
-                status, message = _check_atlas_link(name, local)
+                status, message = _check_atlas_link(name, local, taxonomy_id)
                 link = f"{where}: [{name}]({curie})"
                 if status == "unchecked":
                     unchecked.append(f"{link} — {message}")

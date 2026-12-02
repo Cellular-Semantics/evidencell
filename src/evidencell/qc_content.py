@@ -13,6 +13,10 @@ This module runs the same checks over every file at once:
   kb/graphs/**/*.yaml   structural integrity, quote_key provenance, ref
                         PMID/DOI provenance, flat citation lists, AT run_ref
                         resolution, rationale currency
+  kb/graphs/** markers  DE / expression-comparison sources resolve to stored
+                        rows; no marker rests on them alone (#302)
+  kb/de_runs/{run}/     the run checks (de_runs.check_run): references between
+                        cell sets and comparisons, results vs manifest, hashes
   kb/<other>/**/*.yaml  structural integrity + run_refs only (no region, so no
                         references.json to resolve against — see the
                         path-aware-checks tidy-up in
@@ -259,6 +263,33 @@ def sweep_kb_file(path: Path, root: Path) -> list[Finding]:
     for msg in check_rationale_currency(doc):
         findings.append(Finding(rel, WARN, "rationale_stale", msg))
 
+    if doc.get("nodes"):
+        from evidencell.de_runs import DERunError, check_de_sources
+
+        try:
+            for msg in check_de_sources(doc, root / "kb" / "de_runs"):
+                findings.append(Finding(rel, ERROR, "de_source", msg))
+        except DERunError as exc:
+            findings.append(Finding(rel, ERROR, "de_source", f"kb/de_runs unreadable: {exc}"))
+
+    return findings
+
+
+def sweep_de_runs(root: Path) -> list[Finding]:
+    """The run checks over every stored DE run (#295 feedback 10: nothing
+    validated kb/de_runs). A run that can't be read is a finding, not a skip."""
+    from evidencell.de_runs import DERunError, check_run, read_run, run_dirs
+
+    findings: list[Finding] = []
+    for run_dir in run_dirs(root / "kb" / "de_runs"):
+        rel = str((run_dir / "manifest.yaml").relative_to(root))
+        try:
+            manifest, results = read_run(run_dir)
+        except DERunError as exc:
+            findings.append(Finding(rel, ERROR, "de_run", f"run {run_dir.name}: {exc}"))
+            continue
+        for msg in check_run(manifest, results, run_dir=run_dir):
+            findings.append(Finding(rel, ERROR, "de_run", msg))
     return findings
 
 
@@ -631,6 +662,7 @@ def run_sweep(
             result.kb_files += 1
             result.findings.extend(sweep_kb_file(p, root))
         result.findings.extend(sweep_cross_file(root, kb_paths))
+        result.findings.extend(sweep_de_runs(root))
         for sub in _EXCLUDED_SUBTREES:
             if (root / "kb" / sub).is_dir():
                 result.skipped.append(f"kb/{sub}/ (bulk atlas content, no provenance fields)")
@@ -685,6 +717,8 @@ _SUBJECT_PATTERNS: dict[str, tuple[str, ...]] = {
     "possible_duplicate_name": (r"Name '([^']+)'",),
     "stub_shape":          (r"Atlas stub '([^']+)'",),
     "orphan_quotes":       (r"quotes/([^ ]+\.json) has no paper record",),
+    "de_source":           (r"(Node '[^']+' marker '[^']+'(?: source\[\d+\])?)",),
+    "de_run":              (r"^((?:cell set|comparison) '[^']+')", r"^(run [^:]+)"),
     "markdown": (
         r"(?:Atlas accession|PMID|quote_key) '([^']+)'",
         # Unannotated blockquote: the quoted line itself is the subject.

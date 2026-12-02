@@ -11,6 +11,11 @@ YAML checks (in order):
    provenance rule, for fields that hold bare citation strings rather than
    `ref:`-keyed objects
 6. LinkML schema conformance (subprocess; skipped if schema file absent)
+7. DE / expression-comparison MarkerSources resolve to a stored row, and no
+   marker rests on them alone; kb/de_runs/** edits pass the run checks
+
+Each check's verdict is printed under its own name, so a passing check's
+output can't read as the overall verdict.
 
 Markdown report checks:
 1. Unannotated blockquotes (missing <!-- quote_key: X --> annotation)
@@ -60,6 +65,13 @@ try:
         check_ontology_terms,
     )
     from evidencell.gene_identity import check_marker_gene_ids  # noqa: E402
+    from evidencell.de_runs import (  # noqa: E402
+        DERunError,
+        RESULTS_FILE,
+        check_de_sources,
+        check_run,
+        check_run_links,
+    )
     from evidencell.rrid import check_antibody_rrids  # noqa: E402
     from evidencell.paths import at_run_index_path  # noqa: E402
     from evidencell.references import store_exists  # noqa: E402
@@ -150,6 +162,24 @@ def _emit_curation_rejection(file_path: Path, zone: str, user: str | None) -> No
         print("import, novel mapping scenario) but almost never the right", file=sys.stderr)
         print("response to a validation error. Fix the data, not the schema.", file=sys.stderr)
     print("=" * 60 + "\n", file=sys.stderr)
+
+
+def _report_step(name: str, ok: bool, output: str) -> None:
+    """Print one subprocess check's verdict under its name. Tool output on
+    success ("No issues found", "Validation passed") is not repeated: it read
+    as the overall verdict even when another check then blocked (#295)."""
+    output = output.strip()
+    if ok:
+        generic = ("no issues found", "validation passed", "✅", "validating ")
+        notes = [ln for ln in output.splitlines()
+                 if ln.strip() and not any(g in ln.lower() for g in generic)]
+        print(f"{name}: passed", file=sys.stderr)
+        for ln in notes:
+            print(f"  {ln}", file=sys.stderr)
+    else:
+        print(f"{name}: FAILED", file=sys.stderr)
+        if output:
+            print(output, file=sys.stderr)
 
 
 def _emit_block() -> None:
@@ -384,6 +414,7 @@ def main():
                 return Path(*parts[:i]) if i > 0 else Path("/")
         return _project_root  # fallback to hook-relative root
 
+    is_de_run = is_yaml and "de_runs" in file_path.parts
     if is_report:
         # reports/{region}/*.md → references/{region}/references.json
         region = file_path.parent.name
@@ -558,10 +589,51 @@ def main():
                     print(f"  - {e}", file=sys.stderr)
                 errors_found = True
 
+        # 3g. DE / expression-comparison MarkerSources (#302): each resolves to
+        # a stored row ranked under its de_ranking, comparator prose links only
+        # the comparator's accessions, and no marker rests on DE alone.
+        if isinstance(doc, dict) and doc.get("nodes"):
+            try:
+                de_errors = check_de_sources(doc)
+            except DERunError as exc:
+                de_errors = [f"kb/de_runs could not be read: {exc}"]
+            if de_errors:
+                print("Differential expression source errors:", file=sys.stderr)
+                for e in de_errors:
+                    print(f"  - {e}", file=sys.stderr)
+                errors_found = True
+
+        # 3h. kb/de_runs/{run}/ files: the run checks, on the post-edit file
+        # with its sibling from disk (manifest ↔ results).
+        if isinstance(doc, dict) and is_de_run and file_path.name in (
+            "manifest.yaml", *RESULTS_FILE.values()
+        ):
+            run_dir = file_path.parent
+            try:
+                if file_path.name == "manifest.yaml":
+                    manifest = doc
+                    sib = run_dir / RESULTS_FILE.get(doc.get("kind"), "de_results.yaml")
+                    results = yaml.safe_load(sib.read_text(encoding="utf-8")) if sib.exists() else None
+                else:
+                    manifest = yaml.safe_load((run_dir / "manifest.yaml").read_text(encoding="utf-8"))
+                    results = doc
+                run_errors = check_run(manifest, results, run_dir=run_dir)
+                link_errors_r, unchecked_r = check_run_links(
+                    manifest, schema_path.parent.parent / "conf" / "oak_config.yaml"
+                ) if not run_errors else ([], [])
+                run_errors += link_errors_r
+                _links_unchecked.extend(unchecked_r)
+            except (OSError, yaml.YAMLError, KeyError, TypeError) as exc:
+                run_errors = [f"cannot check the run: {exc}"]
+            if run_errors:
+                print("DE run errors:", file=sys.stderr)
+                for e in run_errors:
+                    print(f"  - {e}", file=sys.stderr)
+                errors_found = True
+
         # 4. LinkML schema validation (subprocess)
         ok, output = linkml_validate(simulated, schema_path, file_path.name, file_path=file_path)
-        if output.strip():
-            print(output.strip(), file=sys.stderr)
+        _report_step("LinkML schema", ok, output)
         if not ok:
             errors_found = True
 
@@ -574,8 +646,7 @@ def main():
             ok_terms, term_output = validate_terms(
                 simulated, schema_path, file_path.name, file_path=file_path
             )
-            if term_output.strip():
-                print(term_output.strip(), file=sys.stderr)
+            _report_step("Ontology terms", ok_terms, term_output)
             if not ok_terms:
                 errors_found = True
 
@@ -587,7 +658,9 @@ def main():
     # references.json, where the anti-hallucination guard is wholly inert.
     # Say which checks actually ran.
     skipped: list[str] = []
-    if not store_exists(refs_path):
+    if is_de_run:
+        pass  # runs carry no citations: there is no region reference store to miss
+    elif not store_exists(refs_path):
         which = "quote_key, PMID/DOI, flat citations" if is_yaml else "quote_key, PMID"
         skipped.append(f"{which} — no reference store for region '{region}'")
     if is_yaml and not at_run_index_path().exists():

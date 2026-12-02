@@ -234,9 +234,10 @@ candidate's evidence items and ask:
    between them, compare them directly with differential expression, A
    against B and B against A. Check `just de-lookup` for an existing
    run first; otherwise find the dataset with the `cap-datasets` skill,
-   fetch DE with the `cap-degs` skill and store it with
-   `just import-de-run`, choosing the ranking (`--sort-by`) deliberately
-   and recording it. Ask which side the classical type's positive
+   fetch DE with the `cap-degs` skill (both directions, each by score and
+   by log fold change) and store the calls as one run with
+   `just import-de-run`. A citation records the ranking it uses
+   (`de_ranking`). Ask which side the classical type's positive
    and negative markers fall on. Follow the skill's interpretation
    notes: say which ranking a gene list came from, and treat a marker
    missing from a list as unknown until expression says otherwise.

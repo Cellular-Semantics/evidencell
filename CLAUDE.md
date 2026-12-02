@@ -239,10 +239,13 @@ DE list is not absence of expression (check with `cap-gene-expression`); and
 never compare logFC across `method` values. CAP's endpoints are public and
 unauthenticated — do not parallelise calls.
 
-DEGs are marker evidence, stored as immutable runs in `kb/de_runs/`
-(`just import-de-run`, read with `just de-lookup`) and cited from a marker's
-`MarkerSource` (`evidence_type: DIFFERENTIAL_EXPRESSION`, with a
-`comparator`); see the schema for the fields. They do not replace
+DEGs are marker evidence, stored as immutable panel runs in `kb/de_runs/`
+(a set of cell sets and every comparison between them; `just import-de-run`,
+read with `just de-lookup`). A marker cites one with a `MarkerSource`
+(`evidence_type: DIFFERENTIAL_EXPRESSION`, `cell_set`, `comparator_set`,
+`de_ranking`); the pre-edit hook checks it resolves to a stored row ranked
+under that ranking. **DE never stands alone**: a marker needs a literature
+source too. See the schema for the fields. They do not replace
 `TaxonomyDB.expression()`, which stays the only source of atlas expression
 in Stage B and reports. Current state: `planning/differential_expression.md`.
 

@@ -1130,3 +1130,63 @@ def test_rrid_checked_via_scicrunch(tmp_path: Path, rrid: str, ok: bool):
     else:
         assert r.returncode == 2, r.stderr
         assert f"{rrid} is not in the Antibody Registry" in r.stderr
+
+
+# ── Differential expression (#302) ────────────────────────────────────────────
+
+
+def test_de_only_marker_blocked():
+    """A marker whose only source is DE is blocked: DE never stands alone."""
+    doc = """\
+nodes:
+  - id: type_a
+    name: Type A
+    defining_markers:
+      - name_in_source: Gabra6
+        symbol: Gabra6
+        ncbi_gene_id: "NCBIGene:14399"
+        sources:
+          - ref: "https://doi.org/10.1038/s41586-023-06812-z"
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            de_ranking: SCORE
+            cell_set:
+              kind: LABEL
+              dataset_accession: https://celltype.info/project/803/dataset/2364
+              labelset: subclass
+              label: 314 CB Granule Glut
+            comparator_set:
+              kind: LABEL
+              dataset_accession: https://celltype.info/project/803/dataset/2364
+              labelset: subclass
+              label: 315 DCO UBC Glut
+"""
+    r = _run_hook(_write_payload(doc), env_extra={"EVIDENCELL_SKIP_GENE_CHECK": "1"})
+    assert r.returncode == 2, r.stderr
+    assert "every source is differential expression" in r.stderr
+
+
+def test_de_run_manifest_with_dangling_reference_blocked(tmp_path: Path):
+    """An edit to a run manifest that points a comparison at no cell set is blocked."""
+    run_dir = tmp_path / "kb" / "de_runs" / "de_run_20261202_x"
+    run_dir.mkdir(parents=True)
+    manifest = """\
+id: de_run_20261202_x
+record_type: DifferentialExpressionRun
+kind: DIFFERENTIAL_EXPRESSION
+tool: test
+retrieved_at: '2026-12-02'
+scope:
+  dataset_accession: https://example.org/d
+cell_sets:
+- {id: a, kind: LABEL, labelset: s, label: A}
+comparisons:
+- {id: a_vs_z, foreground: a, background: z}
+parameters:
+  rankings_fetched: [SCORE]
+"""
+    r = _run_hook(_write_payload(manifest, file_path=str(run_dir / "manifest.yaml")))
+    assert r.returncode == 2, r.stderr
+    assert "background 'z' is not a cell set" in r.stderr
+    # A run has no region: no complaint about a missing reference store.
+    assert "no reference store" not in r.stderr
