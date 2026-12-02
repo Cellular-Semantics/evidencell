@@ -359,9 +359,9 @@ edges:
       region_fraction_100um: 0.68
       region_evidence: SELF
     confidence: UNCERTAIN
-    confidence_score: 0.15
-    rationale: "[tier:CUT] Soma position is mostly zona incerta/hypothalamus (region_fraction_100um 0.68, strict 0.28) and no cluster-level transfer was recorded.\n"
-    rationale_generated_at: '2026-11-29T19:49:58+00:00'
+    confidence_score: 0.05
+    rationale: "[tier:CUT] CS20230722_CLUS_1580 has most registered somata in the zona incerta (strict reticular-nucleus region_fraction 0.280) and no Ecel1+ cells transfer to it at cluster level; Ecel1 expression alone does not make it a TRN shell population.\n"
+    rationale_generated_at: '2026-12-02T17:29:18+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: 6eea2bfb
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_CLUS_1581
@@ -471,9 +471,9 @@ edges:
       region_fraction_100um: 0.753
       region_evidence: SELF
     confidence: UNCERTAIN
-    confidence_score: 0.15
-    rationale: "[tier:CUT] Soma position is mostly hypothalamus/zona incerta and no cluster-level transfer was recorded.\n"
-    rationale_generated_at: '2026-11-29T19:49:58+00:00'
+    confidence_score: 0.05
+    rationale: "[tier:CUT] CS20230722_CLUS_1581 has more registered somata in the zona incerta than in the reticular nucleus and no Ecel1+ cells transfer to it at cluster level.\n"
+    rationale_generated_at: '2026-12-02T17:29:18+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: fc6ceda8
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_CLUS_1582
@@ -591,10 +591,10 @@ edges:
       region_fraction: 0.718
       region_fraction_100um: 0.777
       region_evidence: SELF
-    confidence: LOW
-    confidence_score: 0.15
-    rationale: "[tier:CUT] Only three Ecel1+ cells land here (F1=0.04), negligible transfer.\n"
-    rationale_generated_at: '2026-11-29T19:49:58+00:00'
+    confidence: UNCERTAIN
+    confidence_score: 0.1
+    rationale: "[tier:CUT] CS20230722_CLUS_1582 receives only 3 Ecel1+ cells (coverage 0.02); the location and markers fit, but the transfer gives no support.\n"
+    rationale_generated_at: '2026-12-02T17:29:18+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: 1743459e
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_CLUS_1583
@@ -712,10 +712,10 @@ edges:
       region_fraction: 0.81
       region_fraction_100um: 0.905
       region_evidence: SELF
-    confidence: LOW
+    confidence: UNCERTAIN
     confidence_score: 0.1
-    rationale: "[tier:CUT] Only one Ecel1+ cell lands here (F1=0.02), negligible transfer.\n"
-    rationale_generated_at: '2026-11-29T19:49:58+00:00'
+    rationale: "[tier:CUT] CS20230722_CLUS_1583 receives a single Ecel1+ cell; the reticular-nucleus location and markers fit, but the transfer gives no support.\n"
+    rationale_generated_at: '2026-12-02T17:29:18+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: e1d5da92
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_CLUS_1584
@@ -825,9 +825,9 @@ edges:
       region_fraction_100um: 0.654
       region_evidence: SELF
     confidence: UNCERTAIN
-    confidence_score: 0.15
-    rationale: "[tier:CUT] Soma position is mostly hypothalamus/zona incerta and no cluster-level transfer was recorded.\n"
-    rationale_generated_at: '2026-11-29T19:49:58+00:00'
+    confidence_score: 0.05
+    rationale: "[tier:CUT] CS20230722_CLUS_1584 is split between reticular nucleus and zona incerta (strict region_fraction 0.480) and no Ecel1+ cells transfer to it at cluster level.\n"
+    rationale_generated_at: '2026-12-02T17:29:18+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: 9c9a8b48
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_SUPT_0434
@@ -937,10 +937,10 @@ edges:
       region_fraction: 0.24
       region_fraction_100um: 0.546
       region_evidence: SELF
-    confidence: LOW
+    confidence: UNCERTAIN
     confidence_score: 0.1
-    rationale: "[tier:CUT] Six Ecel1+ cells only (F1=0.06), negligible transfer.\n"
-    rationale_generated_at: '2026-11-29T19:49:58+00:00'
+    rationale: "[tier:CUT] CS20230722_SUPT_0434 receives 6 Ecel1+ cells (coverage 0.03) and only about a quarter of its registered somata lie in the reticular nucleus (strict region_fraction 0.240), despite high Ecel1.\n"
+    rationale_generated_at: '2026-12-02T17:29:18+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: edf19f49
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_SUPT_0433
@@ -1014,9 +1014,11 @@ edges:
         notes: val=0.11; cohort percentile 0.896; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: AMBIGUOUS_MAPPING
-        description: Spp1 negative marker marginally DISCORDANT at 0.11, just above the 0.1 detection floor.
+        description: "Spp1 negative marker marginally DISCORDANT at 0.11, just above the 0.1 detection floor; 3 of the 4 child clusters show Spp1 at 0.12 to 0.17.\n"
       - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
-        description: Ecel1+ cells also fall on other 093 supertypes (CS20230722_SUPT_0435, CS20230722_SUPT_0432), so this supertype captures only part of the population.
+        description: "Ecel1+ cells also fall on CS20230722_SUPT_0435 (its Ecel1-high clusters) and CS20230722_SUPT_0432, so this supertype captures only part of the population (coverage 0.24).\n"
+      - caveat_type: SINGLE_DATASET
+        description: "Indicative log2CPM annotation transfer from one TPM-only dataset.\n"
     discovery_score:
       score: 5
       rank_in_cohort: 2
@@ -1062,16 +1064,18 @@ edges:
         score: 2
     confidence: LOW
     confidence_score: 0.35
-    rationale: "[tier:NEXT] CS20230722_SUPT_0433 is the best-concentrated supertype for Ecel1+ cells (F1=0.36 in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1, purity 0.72, coverage 0.24) with Ecel1 CONSISTENT and region_fraction_100um 0.947, but only a quarter of source cells land here and Spp1 is marginally detected (0.11).\n"
-    reconciliation_note: "Paired with its best child CS20230722_CLUS_1593; the parent subclass edge CS20230722_SUBC_093 carries the supportable broader mapping.\n"
-    mapping_cardinality: "n:1"
+    rationale: "[tier:NEXT] CS20230722_SUPT_0433 is the best supertype for the Ecel1+ cells (F1=0.36, purity 0.72, coverage 0.24 in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1; log2CPM query, indicative), 86% of its registered somata sit in the reticular nucleus with almost none in the zona incerta, and Ecel1 is high (5.92). It holds about a quarter of the Ecel1+ cells, so it is a narrower part of the shell type. Spp1 at 0.11 is marginal; Li 2020 reports mutually exclusive markers only at the extremes of the gradient, so low Spp1 here is consistent with documented gradient heterogeneity.\n"
+    reconciliation_note: "Narrower part of the shell population whose broader placement is CS20230722_SUBC_093 (MODERATE). The other main Ecel1+ destination is CS20230722_CLUS_1601 in supertype 0435; the two have not been compared directly by differential expression.\n"
+    mapping_cardinality: "1:n"
     proposed_experiments:
-      - Counts-based annotation transfer of the Ecel1+ population to WMBv1, target F1 of at least 0.50 at supertype level.
-    rationale_generated_at: '2026-11-29T19:49:58+00:00'
+      - "Differential expression of 0433 against the Ecel1-high clusters of 0435 (1600 to 1603), both directions, by SCORE and LOG_FOLD_CHANGE, to test whether the two supertypes differ along the core-shell gradient.\n"
+      - "Counts-based annotation transfer of the Ecel1+ population to WMBv1, aiming for F1 of at least 0.5 at supertype level, and spatial confirmation that 0433 cells lie in the TRN shell.\n"
+    rationale_generated_at: '2026-12-02T17:29:18+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     unresolved_questions:
       - Is marginal Spp1 detection in CS20230722_SUPT_0433 shell-neuron heterogeneity or ambient signal from adjacent Spp1-high cells?
-    rationale_source_hash: 6b336c4a
+      - "Do 0433 and the Ecel1-high clusters of 0435 differ along the core-shell axis, or along an axis unrelated to the Spp1/Ecel1 gradient?\n"
+    rationale_source_hash: 107817d5
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_SUPT_0432
     lit_type: trn_ecel1_shell_neuron
     taxonomy_type: CS20230722_SUPT_0432
@@ -1180,9 +1184,9 @@ edges:
       region_fraction_100um: 0.819
       region_evidence: SELF
     confidence: LOW
-    confidence_score: 0.15
-    rationale: "[tier:CUT] Minor transfer (F1=0.19).\n"
-    rationale_generated_at: '2026-11-29T19:49:58+00:00'
+    confidence_score: 0.2
+    rationale: "[tier:CUT] CS20230722_SUPT_0432 receives only 11% of the Ecel1+ cells (F1=0.19, purity 0.91); it is a minor Ecel1+ destination within the subclass placement and does not warrant its own mapping.\n"
+    rationale_generated_at: '2026-12-02T17:29:18+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: '19625491'
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_SUPT_0431
@@ -1292,10 +1296,10 @@ edges:
       region_fraction: 0.729
       region_fraction_100um: 0.872
       region_evidence: SELF
-    confidence: LOW
+    confidence: UNCERTAIN
     confidence_score: 0.1
-    rationale: "[tier:CUT] Eight Ecel1+ cells only (F1=0.08), negligible transfer.\n"
-    rationale_generated_at: '2026-11-29T19:49:58+00:00'
+    rationale: "[tier:CUT] CS20230722_SUPT_0431 receives 8 Ecel1+ cells (coverage 0.04) and several of its child clusters have most somata in the zona incerta; too few transferred cells to support a mapping.\n"
+    rationale_generated_at: '2026-12-02T17:29:18+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: c1f630bc
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_SUPT_0467
@@ -1387,10 +1391,10 @@ edges:
       region_fraction: 0.073
       region_fraction_100um: 0.356
       region_evidence: SELF
-    confidence: UNCERTAIN
-    confidence_score: 0.1
-    rationale: "[tier:CUT] Zona incerta Pax6 supertype with region_fraction_100um 0.356 (strict 0.073) and no supertype-level Ecel1+ transfer.\n"
-    rationale_generated_at: '2026-11-29T19:49:58+00:00'
+    confidence: REFUTED
+    confidence_score: 0.02
+    rationale: "[tier:CUT] CS20230722_SUPT_0467 belongs to the ZI Pax6 Gaba subclass, while every Ecel1+ cell transfers to CS20230722_SUBC_093 (F1=0.48 at subclass); only 7% of its registered somata lie in the reticular nucleus (strict region_fraction 0.073).\n"
+    rationale_generated_at: '2026-12-02T17:29:18+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: af90b617
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_CLUS_1593
@@ -1520,12 +1524,12 @@ edges:
         score: 2
     confidence: LOW
     confidence_score: 0.3
-    rationale: "[tier:WEAKEST] CS20230722_CLUS_1593 is the best-located child of CS20230722_SUPT_0433 (region_fraction_100um 0.986) with Purity=0.81 and F1=0.31 in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1, Ecel1 CONSISTENT; cluster F1 is far below 0.5 and Spp1 is marginally detected (0.14).\n"
+    rationale: "[tier:CUT] CS20230722_CLUS_1593 is the main Ecel1+ child of CS20230722_SUPT_0433 (F1=0.31, purity 0.81; 87% of somata in the reticular nucleus) and is represented by its parent supertype edge; its marginal Spp1 (0.14) matches the parent.\n"
     reconciliation_note: "Paired with parent CS20230722_SUPT_0433. CS20230722_CLUS_1601 has a slightly higher cluster F1 but Spp1 at 1.15 and sits in CS20230722_SUPT_0435, so it was not preferred.\n"
     mapping_cardinality: "n:1"
     proposed_experiments:
       - Spatial or counts-based confirmation that TRN shell neurons segregate into the clusters of CS20230722_SUPT_0433.
-    rationale_generated_at: '2026-11-29T19:49:58+00:00'
+    rationale_generated_at: '2026-12-02T17:29:18+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     unresolved_questions:
       - Does Ecel1 gradient substructure within shell neurons explain the scatter across 093 clusters?
@@ -1533,8 +1537,8 @@ edges:
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_CLUS_1601
     lit_type: trn_ecel1_shell_neuron
     taxonomy_type: CS20230722_CLUS_1601
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -1610,9 +1614,11 @@ edges:
         notes: val=1.15; cohort percentile 0.966; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: AMBIGUOUS_MAPPING
-        description: 'DISCORDANT property comparison(s): negative_marker_Spp1. Mapping has unresolved counter-evidence.'
+        description: "Spp1 negative marker DISCORDANT at 1.15, well below the core cluster 1604 (7.60) but above the detection floor; consistent with gradient intermediates rather than core cells.\n"
       - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
-        description: AT cluster-level F1 = 0.343 is below the 0.5 threshold — source cells are scattered across multiple atlas clusters rather than concentrated here. Cleaner AT signal may live at a coarser taxonomy level.
+        description: "Coverage 0.22: 1601 is one of several destinations for the Ecel1+ population (also 1593, 1602, 1588, 1603), and the cluster-level F1 is below 0.5.\n"
+      - caveat_type: SINGLE_DATASET
+        description: "Indicative log2CPM annotation transfer from one TPM-only dataset.\n"
     discovery_score:
       score: 4
       rank_in_cohort: 25
@@ -1656,11 +1662,18 @@ edges:
         target_name: 1601 RT-ZI Gnb3 Gaba_5
         score: 2
     confidence: LOW
-    confidence_score: 0.2
-    rationale: "[tier:CUT] Cluster-level F1=0.34 but the Spp1 negative marker is DISCORDANT (Spp1 1.15), indicating Spp1-expressing cells.\n"
-    rationale_generated_at: '2026-11-29T19:49:58+00:00'
+    confidence_score: 0.3
+    rationale: "[tier:WEAKEST] CS20230722_CLUS_1601 is the top cluster for Ecel1+ cells (F1=0.34, purity 0.78, coverage 0.22 in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1; log2CPM query, indicative) and Ecel1 is high (5.66). Within CS20230722_SUPT_0435 (F1=0.31, purity 0.21), differential expression puts Ecel1 on the 1601 side against the Spp1-high core cluster 1604 (log fold change 3.77) and Spp1 on the 1604 side (log fold change 4.69), so 1601 is a shell-side cluster; its residual Spp1 (1.15) fits the graded transition Li 2020 describes. 60% of somata in the reticular nucleus and 27% within 100 um.\n"
+    rationale_generated_at: '2026-12-02T17:29:18+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
-    rationale_source_hash: 360b40dc
+    rationale_source_hash: 1c723b96
+    reconciliation_note: "Narrower part of the shell population whose broader placement is CS20230722_SUBC_093 (MODERATE). Supertype CS20230722_SUPT_0435 itself is not a target: differential expression splits it into four Ecel1-side clusters (1600 to 1603) and the Spp1-side core cluster 1604.\n"
+    mapping_cardinality: "1:n"
+    proposed_experiments:
+      - "Differential expression of 1601 against 1593, both directions, by SCORE and LOG_FOLD_CHANGE, to see whether the two largest Ecel1+ destinations differ along the core-shell gradient genes.\n"
+      - "Spatial evidence (MERFISH re-registration against a reference with a core/shell subdivision) placing 1601 cells in the TRN shell.\n"
+    unresolved_questions:
+      - "Is the Spp1 signal in 1601 (1.15) gradient-intermediate shell cells or ambient signal from adjacent Spp1-high core cells?\n"
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_SUPT_0435
     lit_type: trn_ecel1_shell_neuron
     taxonomy_type: CS20230722_SUPT_0435
@@ -1778,8 +1791,8 @@ edges:
         score: 2
     confidence: LOW
     confidence_score: 0.2
-    rationale: "[tier:CUT] Mixed supertype (purity 0.21) with Spp1 DISCORDANT at 1.96, so it includes Spp1-expressing neurons.\n"
-    rationale_generated_at: '2026-11-29T19:49:58+00:00'
+    rationale: "[tier:CUT] CS20230722_SUPT_0435 takes the largest share of Ecel1+ cells (coverage 0.58) but at purity 0.21 (F1=0.31), because it also contains the Spp1-high core cluster 1604; differential expression splits it into Ecel1-side and Spp1-side clusters, so the supertype mixes the two poles and its shell-side cluster CS20230722_CLUS_1601 carries the mapping instead.\n"
+    rationale_generated_at: '2026-12-02T17:29:18+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: 7e06bff8
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_SUBC_093
@@ -1844,9 +1857,13 @@ edges:
         notes: 'val=0.41; cohort percentile 0.846; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.974)'
     caveats:
       - caveat_type: AMBIGUOUS_MAPPING
-        description: Spp1 negative marker is DISCORDANT at subclass level (mean 0.41) because the subclass contains the Spp1-high core-type cluster; this is a mixture effect.
+        description: "Spp1 negative marker is DISCORDANT at subclass level (0.41) because the subclass contains the Spp1-high, Ecel1-low core cluster 1604 (Spp1 7.60, Ecel1 0.88); a mixture effect, confirmed by differential expression of 1604 against its supertype siblings.\n"
       - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
-        description: Ecel1+ cells scatter across several supertypes and clusters; no target below subclass reaches F1 0.5.
+        description: "Ecel1+ cells spread over several Ecel1-high supertypes and clusters (0433, 0435 excluding 1604, 0432); no target below subclass reaches F1 of 0.5, as expected for one pole of a continuous gradient.\n"
+      - caveat_type: SINGLE_DATASET
+        description: "The only annotation transfer is from GSE145273, a TPM-only dataset mapped as log2CPM with gene-length correction; F1 values are indicative, not counts-grade.\n"
+      - caveat_type: OTHER
+        description: "The subclass also contains zona incerta neurons, and the Allen anatomy treats the reticular nucleus as one structure, so soma registration cannot separate shell from core cells.\n"
     discovery_score:
       score: 5
       rank_in_cohort: 1
@@ -1891,15 +1908,16 @@ edges:
         target_name: 093 RT-ZI Gnb3 Gaba
         score: 2
     confidence: MODERATE
-    confidence_score: 0.55
-    rationale: "[tier:STRONGEST] All Ecel1+ source cells map to CS20230722_SUBC_093 (F1=0.48 in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1, coverage 1.00); location region_fraction_100um 0.923 and Ecel1 marker are CONSISTENT. Below subclass the Ecel1+ population scatters across supertypes, so only a broader match is supportable.\n"
-    reconciliation_note: "Paired with CS20230722_SUPT_0433 and CS20230722_CLUS_1593 as the best-concentrated narrower targets within the same subclass; the Ecel1+ correspondence is one-to-many (093 minus the Spp1-high core-type cluster).\n"
+    confidence_score: 0.6
+    rationale: "[tier:STRONGEST] Every Ecel1+ source cell transfers to CS20230722_SUBC_093 (coverage 1.0, F1=0.48 in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1; log2CPM query, indicative), 80% of its registered somata sit in the reticular nucleus of the thalamus, and Ecel1 is high (6.06) on every child cluster. The subclass is broader than the shell type: it also holds the Spp1-high core cluster 1604 and zona incerta clusters, which explains the purity of 0.32 and the Spp1 DISCORDANT value (0.41) as a mixture effect; the stored differential-expression panel ranks Spp1 first or second by log fold change for 1604 against each sibling.\n"
+    reconciliation_note: "Primary placement for the Ecel1+ pole. Below subclass the population is one-to-many (best supertype CS20230722_SUPT_0433, best cluster CS20230722_CLUS_1601, both LOW); see those edges. Cardinality 1:n is used for the one shell type spanning many 093 clusters.\n"
     mapping_cardinality: "1:n"
     proposed_experiments:
-      - Re-run annotation transfer with a counts-based TRN dataset against WMBv1 and target F1 of at least 0.50 at supertype level, because the completed GSE145273 run was mapped as log2CPM and is indicative only.
-      - Confirm by MERFISH or smFISH registration which 093 clusters lie in the TRN shell versus zona incerta.
-    rationale_generated_at: '2026-11-29T19:49:58+00:00'
+      - "Annotation transfer of a counts-based mouse TRN dataset, ideally with core/shell spatial labels, to WMBv1, aiming for F1 of at least 0.5 at supertype level for the Ecel1+ pole.\n"
+      - "Spatial core/shell assignment of 093 clusters by MERFISH re-registration against a reference that subdivides the reticular nucleus.\n"
+    rationale_generated_at: '2026-12-02T17:29:18+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     unresolved_questions:
       - Which Ecel1-high, Spp1-low clusters of CS20230722_SUBC_093 beyond CS20230722_CLUS_1593 belong to the TRN shell rather than zona incerta?
-    rationale_source_hash: e983b9ca
+      - "Which Ecel1-high 093 clusters are zona incerta rather than TRN shell? Differential expression of the Ecel1-high reticular clusters against clusters 1580 and 1581 (mostly zona incerta somata) would help.\n"
+    rationale_source_hash: 450f9e89
