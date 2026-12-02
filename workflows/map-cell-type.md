@@ -142,7 +142,11 @@ specification):
     +2 if ≥ 0.5, +1 if ≥ 0.1, +0.5 if > 0, else 0.
     `region_fraction_100um` = candidate's
     `count_in_or_near_100um` at the highest matching queried
-    term ÷ candidate's `n_cells`. Strict in-region cells also
+    term ÷ candidate's spatially registered total (its largest
+    `count_in_or_near_100um`, normally on MBA:997 brain) — not
+    `n_cells`, the 10x count of a different sample. Both are
+    maxima across the two MERFISH datasets, so numerator and
+    denominator can come from different ones (#221). Strict in-region cells also
     push this up (a soma inside the region is by definition
     within 100µm of it), so this signal subsumes "is the
     candidate located here?" generally.
