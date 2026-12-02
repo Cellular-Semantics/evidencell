@@ -306,6 +306,12 @@ edges:
       region_fraction: 0.066
       region_fraction_100um: 0.243
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.1
+    rationale: "[tier:CUT] Anterodorsal child cluster of CS20230722_SUPT_0641: highest C1ql2 (9.09) and Bdnf of the cohort, but somata centred on the anterodorsal nucleus (region_fraction_100um 0.243); covered by the 0641 edge.\n"
+    rationale_generated_at: '2026-12-02T17:42:23+00:00'
+    report_path: reports/thalamus/anteroventral_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 1dc2dcb0
   - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2613
     lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2613
@@ -373,6 +379,12 @@ edges:
       region_fraction: 0.179
       region_fraction_100um: 0.332
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.1
+    rationale: "[tier:CUT] Anterodorsal child cluster of CS20230722_SUPT_0641: high C1ql2 (8.38, atlas DEFINING) and Bdnf, but somata centred on the anterodorsal nucleus (region_fraction_100um 0.332); covered by the 0641 edge.\n"
+    rationale_generated_at: '2026-12-02T17:42:23+00:00'
+    report_path: reports/thalamus/anteroventral_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 8824506c
   - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2616
     lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2616
@@ -440,6 +452,12 @@ edges:
       region_fraction: 0.775
       region_fraction_100um: 0.929
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.3
+    rationale: "[tier:CUT] AV-centred child of CS20230722_SUPT_0642 (74.6% of somata in the anteroventral nucleus) with no evidence that it leads its sibling CS20230722_CLUS_2615; the mapping is held at supertype level.\n"
+    rationale_generated_at: '2026-12-02T17:42:23+00:00'
+    report_path: reports/thalamus/anteroventral_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 091460a2
   - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2615
     lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2615
@@ -507,6 +525,12 @@ edges:
       region_fraction: 0.659
       region_fraction_100um: 0.895
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.3
+    rationale: "[tier:CUT] AV-centred child of CS20230722_SUPT_0642 (65.8% of somata in the anteroventral nucleus) with no evidence that it leads its sibling CS20230722_CLUS_2616; the mapping is held at supertype level.\n"
+    rationale_generated_at: '2026-12-02T17:42:23+00:00'
+    report_path: reports/thalamus/anteroventral_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 80027cd9
   - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2636
     lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2636
@@ -574,6 +598,12 @@ edges:
       region_fraction: 0.019
       region_fraction_100um: 0.104
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] Midline/intralaminar cluster (mediodorsal and central medial nuclei lead its location); region_fraction_100um 0.104 and strict 0.019 for the anteroventral nucleus; C1ql2 0.40.\n"
+    rationale_generated_at: '2026-12-02T17:42:23+00:00'
+    report_path: reports/thalamus/anteroventral_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 0d0e5beb
   - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0641
     lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0641
@@ -604,7 +634,11 @@ edges:
         node_b_value: 'Bdnf: 6.44; cohort_pct 0.958; child-coverage 1.000'
         alignment: CONSISTENT
         notes: val=6.44; cohort percentile 0.958; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats: []
+    caveats:
+      - caveat_type: DISCORDANT_ANATOMY
+        description: "Somata lie in the anterodorsal nucleus, not the anteroventral nucleus: 0% in, 24.0% within 100 um, 76.0% beyond in the single-dataset split.\n"
+      - caveat_type: MARKER_NOT_SPECIFIC
+        description: "Marker concordance here rests on one pending ASTA-report quote; the concordance supports C1ql2 and Bdnf being anterodorsal genes rather than this mapping.\n"
     discovery_score:
       score: 6
       rank_in_cohort: 1
@@ -643,11 +677,23 @@ edges:
       region_fraction: 0.135
       region_fraction_100um: 0.288
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.15
+    rationale: "[tier:NEXT] The node's markers point here (C1ql2 8.74, Bdnf 6.44; C1ql2 is an atlas DEFINING marker of CS20230722_SUPT_0641 and its SCORE rank-1 DE gene against the thalamic glutamatergic class), but soma position argues against an AV identity: 0% of registered somata in the anteroventral nucleus in the single-dataset split, 87.1% of all registered cells in the anterodorsal nucleus (Stage A strict region_fraction 0.135, region_fraction_100um 0.288), and the atlas names it for AD.\n"
+    reconciliation_note: "Live only through the pending marker quote 279797062_7b604467. If the quote is a misreading (C1ql2 belonging to AD), this edge should move to REFUTED; the primary mapping is the 0642 edge. Left as UncertainRelationship until the quote is verified.\n"
+    proposed_experiments:
+      - "Verify quote 279797062_7b604467 against the full text of PMID:40593635; a misreading retires this edge.\n"
+      - "When AV-labelled annotation transfer is available, confirm that little of the AV source group transfers to this supertype.\n"
+    rationale_generated_at: '2026-12-02T17:42:23+00:00'
+    report_path: reports/thalamus/anteroventral_thalamic_nucleus_excitatory_neuron_summary.md
+    unresolved_questions:
+      - "Is C1ql2 an AV marker in PMID:40593635, or an ASTA misreading? In WMBv1 it is the top-scoring DE gene of the anterodorsal supertype.\n"
+    rationale_source_hash: d9a00c19
   - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0642
     lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0642
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:closeMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -673,7 +719,11 @@ edges:
         node_b_value: 'Bdnf: 3.51; cohort_pct 0.542; child-coverage 1.000'
         alignment: CONSISTENT
         notes: val=3.51; cohort percentile 0.542; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats: []
+    caveats:
+      - caveat_type: NO_DISCRIMINATING_MARKER
+        description: "The node's markers C1ql2 and Bdnf rest on one pending ASTA-report quote. C1ql2 is the top-scoring DE gene (SCORE rank 1 vs the thalamic glutamatergic class) of the anterodorsal supertype CS20230722_SUPT_0641 and is 1.01 vs 8.74 in this supertype; Bdnf is not ranked in any comparison. No node marker selects this supertype.\n"
+      - caveat_type: MERFISH_REGISTRATION_UNCERTAINTY
+        description: "8.7% of registered somata lie beyond 100 um of the anteroventral nucleus; the lateral dorsal nucleus holds 18.4% of all registered cells, including some within 100 um (adjacent nucleus; weak counter-evidence).\n"
     discovery_score:
       score: 5
       rank_in_cohort: 2
@@ -712,6 +762,22 @@ edges:
       region_fraction: 0.719
       region_fraction_100um: 0.913
       region_evidence: SELF
+    confidence: MODERATE
+    confidence_score: 0.6
+    rationale: "[tier:STRONGEST] Soma position anchors the match to CS20230722_SUPT_0642: region_fraction_100um 0.913 and strict 0.719 for the anteroventral nucleus (single-dataset split 70% in, 21% within 100 um, 9% beyond), it is the only supertype of the AV-named subclass, and the ATN resolves as one excitatory type per nucleus. Close rather than exact because neither node marker selects it: C1ql2 is 1.01 here vs 8.74 in the anterodorsal supertype CS20230722_SUPT_0641, where the stored DE panel ranks it first by SCORE against the thalamic glutamatergic class; Bdnf is mid-cohort (3.51) and in no DE list. AT absent.\n"
+    reconciliation_note: "Paired with the 0641 edge, which carries the node's markers but not its soma location. The marker conflict is a provenance question on the pending quote 279797062_7b604467, owned by a separate verification session; this verdict does not depend on the markers.\n"
+    mapping_cardinality: "1:1"
+    proposed_experiments:
+      - "Verify quote 279797062_7b604467 against the full text of PMID:40593635 to settle whether C1ql2 and Bdnf are AV markers.\n"
+      - "Targeted literature search for an AV-enriched transcript; atlas-side candidates Npsr1 and Itga4 separate this supertype from both anterior-nucleus siblings in the stored DE panel but have no literature support yet.\n"
+      - "When the per-nucleus annotation transfer of the Kapustina ATN cells is in the KB, score the AV-labelled source group against this supertype (target F1 >= 0.75 at supertype level).\n"
+      - "New DE comparison of CS20230722_CLUS_2615 vs CS20230722_CLUS_2616 (both directions, SCORE and LOG_FOLD_CHANGE) to test whether the two AV clusters follow the dorsomedial-ventrolateral gradient reported for AV.\n"
+    rationale_generated_at: '2026-12-02T17:42:23+00:00'
+    report_path: reports/thalamus/anteroventral_thalamic_nucleus_excitatory_neuron_summary.md
+    unresolved_questions:
+      - "Which literature marker, verified at transcript level, selects the AV supertype? Neither C1ql2 nor Bdnf does.\n"
+      - "Do the two AV clusters correspond to the dorsomedial-ventrolateral gradient in AV or to the AV1-AV3 projection types (source passage unverified)?\n"
+    rationale_source_hash: d2c1a277
   - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0662
     lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0662
@@ -781,6 +847,12 @@ edges:
       region_fraction: 0.07
       region_fraction_100um: 0.182
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] Anteromedial-nucleus supertype (anteromedial nucleus leads its location; region_fraction_100um 0.182 for AV); C1ql2 0.11, and the stored DE panel separates it from the AV supertype.\n"
+    rationale_generated_at: '2026-12-02T17:42:23+00:00'
+    report_path: reports/thalamus/anteroventral_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: bb79fdee
   - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0649
     lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0649
@@ -852,6 +924,12 @@ edges:
       region_fraction: 0.006
       region_fraction_100um: 0.047
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] Midline/intralaminar supertype; Stage B location DISCORDANT (region_fraction_100um 0.047, strict 0.006); C1ql2 0.14 with child coverage 0.25.\n"
+    rationale_generated_at: '2026-12-02T17:42:23+00:00'
+    report_path: reports/thalamus/anteroventral_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 0c962e99
   - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0501
     lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0501
@@ -922,3 +1000,9 @@ edges:
       region_fraction: 0.012
       region_fraction_100um: 0.153
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.02
+    rationale: "[tier:CUT] Bed-nucleus/pallidal supertype outside the anterior thalamus; C1ql2 0.00 (DISCORDANT) and region_fraction_100um 0.153, strict 0.012.\n"
+    rationale_generated_at: '2026-12-02T17:42:23+00:00'
+    report_path: reports/thalamus/anteroventral_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 58d18e09
