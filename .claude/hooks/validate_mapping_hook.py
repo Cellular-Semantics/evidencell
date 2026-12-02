@@ -12,7 +12,11 @@ YAML checks (in order):
    `ref:`-keyed objects
 6. LinkML schema conformance (subprocess; skipped if schema file absent)
 7. DE / expression-comparison MarkerSources resolve to a stored row, and no
-   marker rests on them alone; kb/de_runs/** edits pass the run checks
+   marker rests on them alone
+
+kb/de_runs/** is never written by hand: every Write/Edit there is blocked.
+Runs are written by the importer and refresh-genes only (runs are immutable;
+results checked only for internal consistency could be fabricated).
 
 Each check's verdict is printed under its own name, so a passing check's
 output can't read as the overall verdict.
@@ -65,13 +69,7 @@ try:
         check_ontology_terms,
     )
     from evidencell.gene_identity import check_marker_gene_ids  # noqa: E402
-    from evidencell.de_runs import (  # noqa: E402
-        DERunError,
-        RESULTS_FILE,
-        check_de_sources,
-        check_run,
-        check_run_links,
-    )
+    from evidencell.de_runs import check_de_sources  # noqa: E402
     from evidencell.rrid import check_antibody_rrids  # noqa: E402
     from evidencell.paths import at_run_index_path  # noqa: E402
     from evidencell.references import store_exists  # noqa: E402
@@ -213,6 +211,16 @@ def main():
         if zone is not None:
             _emit_curation_rejection(file_path, zone, current_user)
             sys.exit(2)
+
+    # ── Stored DE runs: no hand edits ─────────────────────────────────────
+    # Only raw/ is hashed, so an internally consistent hand edit to
+    # de_results.yaml (a changed value or rank) would pass every run check.
+    if "/kb/de_runs/" in str(file_path):
+        print("BLOCKING EDIT: kb/de_runs/ is written only by the importer.\n"
+              "Runs are immutable snapshots of a tool's output. Import a new run with "
+              "`just import-de-run …`; fill gene ids with `just de-refresh-genes {run_id}`; "
+              "check runs with `just check-de-runs`.", file=sys.stderr)
+        sys.exit(2)
 
     is_yaml = "/kb/" in str(file_path) and file_path.suffix == ".yaml"
     is_report = (
@@ -414,7 +422,6 @@ def main():
                 return Path(*parts[:i]) if i > 0 else Path("/")
         return _project_root  # fallback to hook-relative root
 
-    is_de_run = is_yaml and "de_runs" in file_path.parts
     if is_report:
         # reports/{region}/*.md → references/{region}/references.json
         region = file_path.parent.name
@@ -594,40 +601,14 @@ def main():
         # the comparator's accessions, and no marker rests on DE alone.
         if isinstance(doc, dict) and doc.get("nodes"):
             try:
-                de_errors = check_de_sources(doc)
-            except DERunError as exc:
-                de_errors = [f"kb/de_runs could not be read: {exc}"]
+                de_errors = check_de_sources(
+                    doc, oak_config_path=schema_path.parent.parent / "conf" / "oak_config.yaml"
+                )
+            except Exception as exc:  # noqa: BLE001 - fail closed: a crash would not block
+                de_errors = [f"the DE source check could not run: {type(exc).__name__}: {exc}"]
             if de_errors:
                 print("Differential expression source errors:", file=sys.stderr)
                 for e in de_errors:
-                    print(f"  - {e}", file=sys.stderr)
-                errors_found = True
-
-        # 3h. kb/de_runs/{run}/ files: the run checks, on the post-edit file
-        # with its sibling from disk (manifest ↔ results).
-        if isinstance(doc, dict) and is_de_run and file_path.name in (
-            "manifest.yaml", *RESULTS_FILE.values()
-        ):
-            run_dir = file_path.parent
-            try:
-                if file_path.name == "manifest.yaml":
-                    manifest = doc
-                    sib = run_dir / RESULTS_FILE.get(doc.get("kind"), "de_results.yaml")
-                    results = yaml.safe_load(sib.read_text(encoding="utf-8")) if sib.exists() else None
-                else:
-                    manifest = yaml.safe_load((run_dir / "manifest.yaml").read_text(encoding="utf-8"))
-                    results = doc
-                run_errors = check_run(manifest, results, run_dir=run_dir)
-                link_errors_r, unchecked_r = check_run_links(
-                    manifest, schema_path.parent.parent / "conf" / "oak_config.yaml"
-                ) if not run_errors else ([], [])
-                run_errors += link_errors_r
-                _links_unchecked.extend(unchecked_r)
-            except (OSError, yaml.YAMLError, KeyError, TypeError) as exc:
-                run_errors = [f"cannot check the run: {exc}"]
-            if run_errors:
-                print("DE run errors:", file=sys.stderr)
-                for e in run_errors:
                     print(f"  - {e}", file=sys.stderr)
                 errors_found = True
 
@@ -658,9 +639,7 @@ def main():
     # references.json, where the anti-hallucination guard is wholly inert.
     # Say which checks actually ran.
     skipped: list[str] = []
-    if is_de_run:
-        pass  # runs carry no citations: there is no region reference store to miss
-    elif not store_exists(refs_path):
+    if not store_exists(refs_path):
         which = "quote_key, PMID/DOI, flat citations" if is_yaml else "quote_key, PMID"
         skipped.append(f"{which} — no reference store for region '{region}'")
     if is_yaml and not at_run_index_path().exists():

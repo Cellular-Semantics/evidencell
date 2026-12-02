@@ -293,14 +293,22 @@ listed under "Checks NOT run".
   `ncbi_gene_id` to find its row by), `GENE_NOT_IN_ROWS`, `NOT_RANKED` (the
   gene has no rank under `de_ranking`).
 - An atlas accession linked in the source's `comparator` prose must be one
-  of the comparator cell set's.
+  of the comparator cell set's. A prefixed accession (`WMB:CS…`) is checked
+  without its prefix; only a prefix listed in `conf/oak_config.yaml` (an
+  ontology term) is exempt.
+- A stored run that fails its checks makes every source that consults it
+  an error, never a crash (the hook fails closed).
 - **DE never alone**: a marker whose sources are all DE /
   expression comparison is blocked.
 - `cell_set`, `comparator_set`, `de_ranking` on any other source are errors.
 
-**Run check** (`de_runs.check_run`), on `kb/de_runs/{run}/manifest.yaml`
-and `de_results.yaml` / `expr_results.yaml` (the edited file with its
-sibling from disk), and in the importer before it writes:
+**No hand edits to `kb/de_runs/**`**: the hook blocks every Write/Edit
+there. Runs are written by the importer and `refresh-genes` only. Only
+`raw/` is hashed, so an internally consistent hand edit to the results (a
+changed value or rank) would pass the run check below.
+
+**Run check** (`de_runs.check_run`), in the importer before it writes, in
+`refresh-genes`, in `just check-de-runs`, and in `qc-content`:
 - schema conformance; unique cell set and comparison ids;
 - every `foreground`, `background` and `exclude` names a cell set of the
   run; no `exclude` cycle;
@@ -314,10 +322,12 @@ sibling from disk), and in the importer before it writes:
 
 `[name](ID)` links in cell set descriptions are checked as above
 (`check_run_links`), and an atlas node must also belong to the run's
-taxonomy.
+taxonomy: in the importer, `just check-de-runs` and `qc-content`. A link
+that can't be looked up is printed as a warning, not passed.
 
-**Status:** Implemented in the hook (steps 3g, 3h), the importer, and the
-`qc-content` sweep (checks `de_source`, `de_run`).
+**Status:** Implemented in the hook (step 3g and the `kb/de_runs/` block),
+the importer, `just check-de-runs`, and the `qc-content` sweep (checks
+`de_source`, `de_run`).
 
 ---
 

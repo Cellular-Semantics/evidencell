@@ -1166,27 +1166,11 @@ nodes:
     assert "every source is differential expression" in r.stderr
 
 
-def test_de_run_manifest_with_dangling_reference_blocked(tmp_path: Path):
-    """An edit to a run manifest that points a comparison at no cell set is blocked."""
-    run_dir = tmp_path / "kb" / "de_runs" / "de_run_20261202_x"
-    run_dir.mkdir(parents=True)
-    manifest = """\
-id: de_run_20261202_x
-record_type: DifferentialExpressionRun
-kind: DIFFERENTIAL_EXPRESSION
-tool: test
-retrieved_at: '2026-12-02'
-scope:
-  dataset_accession: https://example.org/d
-cell_sets:
-- {id: a, kind: LABEL, labelset: s, label: A}
-comparisons:
-- {id: a_vs_z, foreground: a, background: z}
-parameters:
-  rankings_fetched: [SCORE]
-"""
-    r = _run_hook(_write_payload(manifest, file_path=str(run_dir / "manifest.yaml")))
+@pytest.mark.parametrize("name", ["manifest.yaml", "de_results.yaml", "raw/vs_rest_score.json"])
+def test_any_hand_edit_to_a_de_run_is_blocked(tmp_path: Path, name: str):
+    """Runs are written by the importer only: results checked only for internal
+    consistency could be fabricated, so even a well-formed edit is blocked."""
+    target = tmp_path / "kb" / "de_runs" / "de_run_20261202_x" / name
+    r = _run_hook(_write_payload("run_id: de_run_20261202_x\n", file_path=str(target)))
     assert r.returncode == 2, r.stderr
-    assert "background 'z' is not a cell set" in r.stderr
-    # A run has no region: no complaint about a missing reference store.
-    assert "no reference store" not in r.stderr
+    assert "written only by the importer" in r.stderr

@@ -206,11 +206,28 @@ def test_import_needs_a_rest_description(tmp_path):
 
 
 def test_import_records_fellback(tmp_path):
-    rows = [_row(A, "G1", 1.0, 2.0)]
+    # As CAP writes it: a fellback cell type's rows say what they were compared to.
+    rows = [_row(A, "G1", 1.0, 2.0, vs="all other cells")]
     files = [_cap(tmp_path / "s.json", rows, fellback=[A]),
              _cap(tmp_path / "l.json", rows, sort_by="log_fold_change", fellback=[A])]
     _, results = _load(_import(tmp_path / "runs", files, rest_description="x"))
     assert results["comparisons"][0]["fellback"] is True
+
+
+def test_import_refuses_fellback_rows_with_no_comparator(tmp_path):
+    rows = [_row(A, "G1", 1.0, 2.0)]
+    files = [_cap(tmp_path / "s.json", rows, fellback=[A]),
+             _cap(tmp_path / "l.json", rows, sort_by="log_fold_change", fellback=[A])]
+    with pytest.raises(DERunError, match="do not say what it was compared to"):
+        _import(tmp_path / "runs", files, rest_description="x")
+
+
+def test_import_refuses_a_row_that_disagrees_with_the_file(tmp_path):
+    rows = [_row(A, "G1", 1.0, 2.0, vs=C)]
+    files = [_cap(tmp_path / "s.json", rows, compared_to=B),
+             _cap(tmp_path / "l.json", rows, sort_by="log_fold_change", compared_to=B)]
+    with pytest.raises(DERunError, match="but the file says compared_to"):
+        _import(tmp_path / "runs", files)
 
 
 def test_import_refuses_partial_panels(tmp_path):
@@ -375,12 +392,36 @@ def test_refresh_genes_fills_only_unresolved_genes(tmp_path, monkeypatch):
                                  "gene_id_source": "TRANSLATOR"})
             if n == "Gabra6" else de_runs._GeneResult(reason="NO_TAXON"))
         for n in names})
-    assert de_runs.refresh_genes(run_dir.name, runs_root=tmp_path / "runs") == 1
+    assert de_runs.refresh_genes(run_dir.name, taxon="NCBITaxon:10090",
+                                 runs_root=tmp_path / "runs") == 1
     manifest, results = _load(run_dir)
     gabra6 = next(g for g in results["comparisons"][0]["genes"] if g["name_in_run"] == "Gabra6")
     assert gabra6["ncbi_gene_id"] == "NCBIGene:14399"
     assert "Gabra6" not in {u["name_in_run"] for u in manifest["genes_unresolved"]}
     assert check_run(manifest, results, run_dir=run_dir) == []
+
+
+def test_refresh_genes_needs_a_taxon_without_a_taxonomy(tmp_path):
+    run_dir = _import(tmp_path / "runs", _fixture_pair(tmp_path))
+    with pytest.raises(DERunError, match="pass the species as taxon"):
+        de_runs.refresh_genes(run_dir.name, runs_root=tmp_path / "runs")
+
+
+def test_refresh_genes_passes_the_taxon_and_keeps_reasons_it_didnt_relearn(tmp_path, monkeypatch):
+    run_dir = _import(tmp_path / "runs", _fixture_pair(tmp_path), taxon="NCBITaxon:10090")
+    before = {u["name_in_run"]: u["reason"] for u in _load(run_dir)[0]["genes_unresolved"]}
+    assert set(before.values()) == {"TRANSLATOR_UNAVAILABLE"}
+    seen = {}
+
+    def fake(names, **kw):
+        seen.update(kw)
+        return {n: de_runs._GeneResult(reason="TRANSLATOR_UNAVAILABLE") for n in names}
+
+    monkeypatch.setattr(de_runs, "resolve_run_genes", fake)
+    de_runs.refresh_genes(run_dir.name, taxon="NCBITaxon:10090", runs_root=tmp_path / "runs")
+    assert seen["taxon"] == "NCBITaxon:10090"
+    after = {u["name_in_run"]: u["reason"] for u in _load(run_dir)[0]["genes_unresolved"]}
+    assert after == before
 
 
 # ── run checks ───────────────────────────────────────────────────────────────
@@ -541,6 +582,53 @@ def test_lookup_raises_on_unreadable_run(tmp_path):
         lookup(_label(A), runs_root=tmp_path / "runs")
 
 
+def _write_run(runs_root, manifest, results):
+    d = runs_root / manifest["id"]
+    d.mkdir(parents=True)
+    (d / "manifest.yaml").write_text(yaml.safe_dump(manifest))
+    (d / de_runs.RESULTS_FILE[manifest["kind"]]).write_text(yaml.safe_dump(results))
+    return d
+
+
+def test_lookup_raises_derunerror_on_a_malformed_run(tmp_path):
+    # A comparison naming a cell set the run lacks: a KeyError if indexed blindly.
+    m = _manifest(comparisons=[{"id": "a_vs_z", "foreground": "a", "background": "z"}])
+    _write_run(tmp_path, m, {"run_id": m["id"], "comparisons": [
+        {"comparison": "a_vs_z", "method": "x", "genes": []}]})
+    with pytest.raises(DERunError, match="fails its checks"):
+        lookup(_label(A), runs_root=tmp_path)
+
+
+def test_lookup_reads_each_run_once(tmp_path, monkeypatch):
+    _panel(tmp_path, cell_set_ids={A: "a", B: "b"})
+    calls = []
+    real = de_runs.read_run
+    monkeypatch.setattr(de_runs, "read_run", lambda d: calls.append(d) or real(d))
+    for _ in range(3):
+        lookup(_label(A), _label(B), runs_root=tmp_path / "runs")
+    assert len(calls) == 1
+
+
+def _filter_run(runs_root, run_id, set_id, sha, retrieved_at):
+    m = _manifest(id=run_id, retrieved_at=retrieved_at, cell_sets=[
+        {"id": set_id, "kind": "FILTER", "where": [{"labelset": "s", "label": A}],
+         "resolved": {"file": "raw/cells.txt", "sha256": sha, "n_cells": 3}},
+        {"id": "rest", "kind": "REST", "description": "the rest"}],
+        comparisons=[{"id": f"{set_id}_vs_rest", "foreground": set_id, "background": "rest"}])
+    _write_run(runs_root, m, {"run_id": run_id, "comparisons": [
+        {"comparison": f"{set_id}_vs_rest", "method": "x",
+         "genes": [{"name_in_run": "G1", "ncbi_gene_id": "NCBIGene:1", "rank_score": 1}]}]})
+
+
+def test_reannotation_warning_follows_the_spec_not_the_run_local_id(tmp_path):
+    spec = {"kind": "FILTER", "dataset_accession": DATASET, "where": [{"labelset": "s", "label": A}]}
+    _filter_run(tmp_path, "de_run_20261201_x", "a_cells", "1" * 64, "2026-12-01")
+    _filter_run(tmp_path, "de_run_20261202_y", "a", "2" * 64, "2026-12-02")
+    found = lookup(spec, runs_root=tmp_path)
+    assert found.run_id == "de_run_20261202_y"
+    assert any("re-annotated" in w for w in found.warnings)
+
+
 def test_cli_lookup_no_run_is_not_a_failure(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(de_runs.paths, "de_runs_dir", lambda: tmp_path)
     assert de_runs.main(["lookup", "--dataset", DATASET, "--labelset", "s", "--label", A]) == 0
@@ -612,6 +700,32 @@ def test_comparator_prose_must_link_the_comparator(panel_runs, tmp_path):
     src = _source(comparator_set=_label(B), comparator="cells of [B cells](CS20230722_SUPT_0001)")
     problems = check_de_sources(_doc(LIT, src), panel_runs)
     assert any("not the comparator cell set" in p for p in problems)
+
+
+def test_comparator_prose_prefixed_accession_is_still_checked(panel_runs, tmp_path):
+    conf = tmp_path / "oak_config.yaml"
+    conf.write_text("ontology_adapters:\n  CL: ''\n")
+    src = _source(comparator_set=_label(B),
+                  comparator="cells of [B cells](WMB:CS20230722_SUPT_0001)")
+    problems = check_de_sources(_doc(LIT, src), panel_runs, conf)
+    assert any("not the comparator cell set" in p for p in problems)
+    src["comparator"] = "cells that are not [neuron](CL:0000540)"
+    assert check_de_sources(_doc(LIT, src), panel_runs, conf) == []
+
+
+def test_expression_comparison_cites_the_foreground_row(tmp_path):
+    m = _manifest(kind="EXPRESSION_COMPARISON", parameters={},
+                  cell_sets=[{"id": "a", "kind": "LABEL", "labelset": "subclass", "label": A},
+                             {"id": "b", "kind": "LABEL", "labelset": "subclass", "label": B}],
+                  comparisons=[{"id": "a_vs_b", "foreground": "a", "background": "b"}])
+    row = {"name_in_run": "G1", "ncbi_gene_id": "NCBIGene:1", "n_cells": 10, "sum_expr": 1.0}
+    # The background's row first, so taking the first match would cite it.
+    _write_run(tmp_path, m, {"run_id": m["id"], "rows": [
+        {**row, "cell_set": "b", "n_detected": 9}, {**row, "cell_set": "a", "n_detected": 2}]})
+    src = {"ref": "DOI:x", "marker_type": "TRANSCRIPT", "evidence_type": "EXPRESSION_COMPARISON",
+           "cell_set": _label(A), "comparator_set": _label(B)}
+    res = resolve_marker_source(src, G1, tmp_path)
+    assert res.status == "OK" and res.row["cell_set"] == "a" and res.row["n_detected"] == 2
 
 
 def test_unresolvable_source_is_reported_with_node_and_marker(panel_runs):

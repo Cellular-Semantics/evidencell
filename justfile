@@ -797,13 +797,15 @@ de-lookup +args:
     uv run python -m evidencell.de_runs lookup "$@"
 
 # Fill gene ids for a run's unresolved genes (e.g. after Translator was down at
-# import). The only permitted rewrite of a stored run.
+# import). The only permitted rewrite of a stored run. A run with no taxonomy
+# needs --taxon NCBITaxon:….
 [group('differential-expression')]
-de-refresh-genes run_id:
-    uv run python -m evidencell.de_runs refresh-genes {{run_id}}
+[positional-arguments]
+de-refresh-genes *args:
+    uv run python -m evidencell.de_runs refresh-genes "$@"
 
-# Check every stored run (references, results vs manifest, file hashes).
-# qc-content runs the same check.
+# Check every stored run (references, results vs manifest, file hashes,
+# [name](ID) links in descriptions). qc-content runs the same check.
 [group('differential-expression')]
 [positional-arguments]
 check-de-runs *args:

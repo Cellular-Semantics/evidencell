@@ -214,14 +214,21 @@ def resolve_run_genes(
 
 def _row_comparator(raw: dict, row: dict, raw_json: Path, fellback: set[str]) -> str:
     """A row's comparator label, or REST_ID. A row's own ``compared_to`` wins
-    over the file's. A fellback cell type whose rows don't say what they were
-    compared to is refused: the comparator would be guessed."""
+    over the file's. Refused, because the comparator would be guessed: a
+    fellback cell type (CAP couldn't use the requested comparator) whose rows
+    don't say what they were compared to, and a row that disagrees with the
+    file's ``compared_to`` without being fellback."""
     top = raw.get("compared_to") or None
     own = row.get("compared_to") or None
-    if own is None and row["cell_type"] in fellback and top not in (None, CAP_REST):
+    if own is None and row["cell_type"] in fellback:
         raise DERunError(
             f"{raw_json}: {row['cell_type']!r} is listed under fellback but its rows "
             "do not say what it was compared to."
+        )
+    if own and top and own != top and row["cell_type"] not in fellback:
+        raise DERunError(
+            f"{raw_json}: a {row['cell_type']!r} row is compared to {own!r} but the "
+            f"file says compared_to {top!r}."
         )
     comparator = own or top or CAP_REST
     return REST_ID if comparator == CAP_REST else comparator
@@ -254,6 +261,7 @@ def import_cap_degs(
     taxon: str | None = None,
     translator: bool = True,
     runs_root: Path | None = None,
+    oak_config_path: Path | None = None,
 ) -> Path:
     """Store the outputs of several ``cap degs`` calls as one panel run.
 
@@ -267,7 +275,9 @@ def import_cap_degs(
     ``rest_description`` is required when any comparison is against all
     other cells. ``cell_set_ids`` maps a label to a short run-local id
     (default: the label slugged). ``commands`` maps a raw file's name to
-    the command run.
+    the command run. [name](ID) links in descriptions are checked
+    (:func:`check_run_links`); a link that can't be checked is printed as a
+    warning.
     The run is written to a temporary directory and renamed into place.
     """
     runs_root = runs_root or paths.de_runs_dir()
@@ -456,6 +466,10 @@ def import_cap_degs(
     result_set = {"run_id": run_id, "comparisons": results}
 
     problems = check_run(manifest, result_set)
+    if not problems:
+        problems, unchecked = check_run_links(manifest, oak_config_path or _oak_config())
+        for u in unchecked:
+            print(f"WARNING: link not checked: {u}", file=sys.stderr)
     if problems:
         raise DERunError(f"run {run_id} fails its checks:\n  " + "\n  ".join(problems))
 
@@ -548,20 +562,27 @@ def _dump(path: Path, data: dict) -> None:
 # ── Gene refresh (the one permitted rewrite) ─────────────────────────────────
 
 
-def refresh_genes(run_id: str, *, translator: bool = True,
+def refresh_genes(run_id: str, *, taxon: str | None = None, translator: bool = True,
                   runs_root: Path | None = None) -> int:
     """Fill gene ids for a run's unresolved genes. Gene ids are derived from
     the raw output, which never changes, so this doesn't alter what the run
-    measured. Returns the number of genes newly resolved."""
+    measured. A run with no taxonomy_id needs ``taxon`` (the manifest
+    doesn't record the one given at import). A gene that comes back
+    TRANSLATOR_UNAVAILABLE keeps its recorded reason: nothing was learned.
+    Returns the number of genes newly resolved."""
     runs_root = runs_root or paths.de_runs_dir()
     run_dir = runs_root / run_id
     manifest = _read(run_dir / "manifest.yaml")
     results_path = run_dir / RESULTS_FILE[manifest.get("kind", DE)]
     results = _read(results_path)
-    pending = [u["name_in_run"] for u in manifest.get("genes_unresolved") or []]
+    recorded = {u["name_in_run"]: u["reason"] for u in manifest.get("genes_unresolved") or []}
+    pending = list(recorded)
     if not pending:
         return 0
-    genes = resolve_run_genes(pending, taxonomy_id=manifest.get("taxonomy_id"),
+    if not manifest.get("taxonomy_id") and not taxon:
+        raise DERunError(f"run {run_id} has no taxonomy_id: pass the species as taxon "
+                         "(--taxon NCBITaxon:…), or every gene would become NO_TAXON.")
+    genes = resolve_run_genes(pending, taxonomy_id=manifest.get("taxonomy_id"), taxon=taxon,
                               translator=translator)
     fixed = {n for n, g in genes.items() if not g.reason}
     rows = ([g for c in results.get("comparisons") or [] for g in c["genes"]]
@@ -569,7 +590,10 @@ def refresh_genes(run_id: str, *, translator: bool = True,
     for row in rows:
         if row["name_in_run"] in fixed:
             row.update(genes[row["name_in_run"]].fields)
-    still = [{"name_in_run": n, "reason": genes[n].reason} for n in pending if n not in fixed]
+    still = [{"name_in_run": n,
+              "reason": recorded[n] if genes[n].reason == "TRANSLATOR_UNAVAILABLE"
+              else genes[n].reason}
+             for n in pending if n not in fixed]
     if still:
         manifest["genes_unresolved"] = still
     else:
@@ -754,6 +778,10 @@ def _gene_rows(genes: list[dict], rankings: list[str]) -> list[str]:
     return out
 
 
+def _oak_config() -> Path:
+    return paths.repo_root() / "conf" / "oak_config.yaml"
+
+
 def check_run_links(manifest: dict, oak_config_path: Path) -> tuple[list[str], list[str]]:
     """[name](ID) links in cell set descriptions: each resolves, its name
     matches, and an atlas node belongs to the run's taxonomy (so a REST
@@ -799,6 +827,39 @@ def iter_runs(runs_root: Path | None = None):
     """Yield (manifest, results) for every run. Unreadable runs raise."""
     for run_dir in run_dirs(runs_root):
         yield read_run(run_dir)
+
+
+# run dir → (file stamps, (manifest, results)); a graph's DE sources would
+# otherwise re-parse every run once per source.
+_CHECKED: dict[Path, tuple[tuple, tuple[dict, dict]]] = {}
+
+
+def checked_run(run_dir: Path) -> tuple[dict, dict]:
+    """read_run, then check_run (without file hashes). A run that fails its
+    checks raises DERunError: lookup never indexes into a malformed run.
+    Cached on the files' mtimes and sizes."""
+    files = [run_dir / "manifest.yaml", *(run_dir / f for f in RESULTS_FILE.values())]
+    try:
+        stamp = tuple((f.name, f.stat().st_mtime_ns, f.stat().st_size)
+                      for f in files if f.exists())
+    except OSError as exc:
+        raise DERunError(f"Cannot read {run_dir}: {exc}") from exc
+    key = run_dir.resolve()
+    hit = _CHECKED.get(key)
+    if hit and hit[0] == stamp:
+        return hit[1]
+    manifest, results = read_run(run_dir)
+    try:
+        problems = check_run(manifest, results)
+    except (KeyError, TypeError, AttributeError, StopIteration) as exc:
+        problems = [f"malformed ({type(exc).__name__}: {exc})"]
+    if problems:
+        raise DERunError(
+            f"run {run_dir.name} fails its checks ({len(problems)}), e.g. {problems[0]} "
+            "See just check-de-runs."
+        )
+    _CHECKED[key] = (stamp, (manifest, results))
+    return manifest, results
 
 
 # ── Cell-set specs and matching ──────────────────────────────────────────────
@@ -926,8 +987,9 @@ def lookup(
     background = comparator_set or rest_of(cell_set)
     want = (canonical(cell_set), canonical(background))
     hits: dict[str, tuple[dict, dict, dict]] = {}
-    hashes: dict[str, set[str]] = {}
-    for manifest, results in iter_runs(runs_root):
+    hashes: dict[str, set[str]] = {}   # side → resolved hashes across runs
+    for run_dir in run_dirs(runs_root):
+        manifest, results = checked_run(run_dir)
         if manifest.get("kind", DE) != kind:
             continue
         for c in manifest.get("comparisons") or []:
@@ -942,9 +1004,9 @@ def lookup(
                                 if r["cell_set"] in (c["foreground"], c["background"])]})
             hits[manifest["id"]] = (manifest, c, result)
             sets = {cs["id"]: cs for cs in manifest["cell_sets"]}
-            for sid in (c["foreground"], c["background"]):
-                if sets[sid].get("resolved"):
-                    hashes.setdefault(sid, set()).add(sets[sid]["resolved"]["sha256"])
+            for side in ("foreground", "background"):
+                if sets[c[side]].get("resolved"):
+                    hashes.setdefault(side, set()).add(sets[c[side]]["resolved"]["sha256"])
     if not hits:
         return DELookup(None)
     chosen = max(hits, key=lambda rid: (str(hits[rid][0].get("retrieved_at", "")), rid))
@@ -958,10 +1020,10 @@ def lookup(
                 f"{side} accession(s) {sorted(stated - actual)} are not the run's "
                 f"{sorted(actual) or 'none'} (run {chosen})."
             )
-    for sid, shas in hashes.items():
+    for side, shas in hashes.items():
         if len(shas) > 1:
-            out.warnings.append(f"cell set {sid!r} resolved to different cells in different runs "
-                                f"({len(shas)} hashes): the dataset was re-annotated.")
+            out.warnings.append(f"the {side} cell set resolved to different cells in different "
+                                f"runs ({len(shas)} hashes): the dataset was re-annotated.")
     return out
 
 
@@ -991,6 +1053,9 @@ def resolve_marker_source(source: dict, marker: dict,
                        runs_root=runs_root)
     except DERunError as exc:
         return SourceResolution("ERROR", str(exc))
+    except (KeyError, TypeError, AttributeError) as exc:
+        return SourceResolution("ERROR", f"malformed cell_set / comparator_set "
+                                f"({type(exc).__name__}: {exc}).")
     if found.run_id is None:
         return SourceResolution("NO_RUN", "no stored run has this comparison "
                                 f"({_describe(source)}).")
@@ -1001,6 +1066,10 @@ def resolve_marker_source(source: dict, marker: dict,
         return SourceResolution("NO_GENE_ID", "the marker has no ncbi_gene_id, so its row in the "
                                 "run can't be found. Set the gene first.", found)
     rows = [g for g in found.genes() if g.get("ncbi_gene_id") == ncbi]
+    if etype == EXPR:
+        # The result holds both cell sets' rows; the source cites the foreground's.
+        fg = found.cell_set("foreground")["id"]
+        rows = [g for g in rows if g.get("cell_set") == fg]
     if not rows:
         return SourceResolution("GENE_NOT_IN_ROWS",
                                 f"{ncbi} is not in comparison {found.comparison_id} of run "
@@ -1033,14 +1102,22 @@ def _describe(source: dict) -> str:
     return f"{one(source.get('cell_set'))} vs {one(source.get('comparator_set'))}"
 
 
-def check_de_sources(doc: dict, runs_root: Path | None = None) -> list[str]:
+def check_de_sources(doc: dict, runs_root: Path | None = None,
+                     oak_config_path: Path | None = None) -> list[str]:
     """Problems with DE / expression-comparison sources on a graph's markers:
     each resolves to a stored row ranked under its de_ranking, its
     comparator prose links only the comparator's accessions, and no marker
-    rests on such sources alone (DE never alone)."""
+    rests on such sources alone (DE never alone). In comparator links an
+    ontology CURIE (a prefix in conf/oak_config.yaml) is exempt; any other
+    prefix is an atlas accession's (WMB:CS…) and is checked without it."""
     from evidencell.gene_identity import MARKER_FIELDS
-    from evidencell.validate import _LINK_RE
+    from evidencell.validate import _CURIE_RE, _LINK_RE, _oak_adapters
 
+    oak_config_path = oak_config_path or _oak_config()
+    adapters = _oak_adapters(oak_config_path)
+    if adapters is None:
+        raise DERunError(f"{oak_config_path} not found: can't tell ontology CURIEs from "
+                         "prefixed accessions in comparator links.")
     problems: list[str] = []
     for node in doc.get("nodes") or []:
         if not isinstance(node, dict):
@@ -1074,9 +1151,14 @@ def check_de_sources(doc: dict, runs_root: Path | None = None) -> list[str]:
                     allowed = _accessions(run_cell_set_spec(
                         res.lookup.manifest, res.lookup.cell_set("background")["id"]))
                     for name, target in _LINK_RE.findall(s.get("comparator") or ""):
-                        if re.match(r"^[A-Za-z][A-Za-z0-9_.]*:", target) or target.startswith("http"):
+                        if target.startswith(("http://", "https://")):
                             continue
-                        if target not in allowed:
+                        acc = target
+                        if _CURIE_RE.match(target):
+                            prefix, acc = target.split(":", 1)
+                            if prefix in adapters:
+                                continue
+                        if acc not in allowed:
                             problems.append(
                                 f"{where} source[{i}]: comparator links [{name}]({target}), "
                                 f"which is not the comparator cell set ({sorted(allowed) or 'no accession'})."
@@ -1127,6 +1209,7 @@ def main(argv: list[str] | None = None) -> int:
 
     ref = sub.add_parser("refresh-genes", help="fill gene ids for a run's unresolved genes")
     ref.add_argument("run_id")
+    ref.add_argument("--taxon", help="NCBITaxon CURIE; required for a run with no taxonomy_id")
     ref.add_argument("--no-translator", action="store_true")
 
     chk = sub.add_parser("check", help="check every stored run (or the ones named)")
@@ -1150,7 +1233,7 @@ def main(argv: list[str] | None = None) -> int:
                   f"{len(manifest.get('genes_unresolved') or [])} unresolved genes")
             return 0
         if args.cmd == "refresh-genes":
-            n = refresh_genes(args.run_id, translator=not args.no_translator)
+            n = refresh_genes(args.run_id, taxon=args.taxon, translator=not args.no_translator)
             print(f"Resolved {n} gene(s) in {args.run_id}")
             return 0
         if args.cmd == "check":
@@ -1160,6 +1243,10 @@ def main(argv: list[str] | None = None) -> int:
             for d in dirs:
                 manifest, results = read_run(d)
                 problems = check_run(manifest, results, run_dir=d)
+                if not problems:
+                    problems, unchecked = check_run_links(manifest, _oak_config())
+                    for u in unchecked:
+                        print(f"{d.name}: WARNING: link not checked: {u}")
                 for p in problems:
                     print(f"{d.name}: {p}")
                 bad += bool(problems)

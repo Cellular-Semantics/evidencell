@@ -241,7 +241,7 @@ unauthenticated — do not parallelise calls.
 
 DEGs are marker evidence, stored as immutable panel runs in `kb/de_runs/`
 (a set of cell sets and every comparison between them; `just import-de-run`,
-read with `just de-lookup`). A marker cites one with a `MarkerSource`
+read with `just de-lookup`). Never edit a run by hand: the hook blocks it. A marker cites one with a `MarkerSource`
 (`evidence_type: DIFFERENTIAL_EXPRESSION`, `cell_set`, `comparator_set`,
 `de_ranking`); the pre-edit hook checks it resolves to a stored row ranked
 under that ranking. **DE never stands alone**: a marker needs a literature

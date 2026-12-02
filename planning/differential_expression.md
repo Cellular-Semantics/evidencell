@@ -39,6 +39,9 @@ use DE in a workflow is in that workflow.
   rest of the dataset) and `de_ranking`. The hook checks it resolves to a
   row ranked under that ranking, that comparator prose links only the
   comparator's accessions, and that no marker rests on DE alone.
+- **Runs are never edited by hand**: the hook blocks every write under
+  `kb/de_runs/`. Only `raw/` is hashed, so a hand-edited result would pass
+  the run check; the importer and `refresh-genes` are the only writers.
 - **Workflow use**: gen-report pass 1 step 3c (separating sibling
   candidates). Not a Stage B input.
 

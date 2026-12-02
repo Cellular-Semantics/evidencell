@@ -264,32 +264,43 @@ def sweep_kb_file(path: Path, root: Path) -> list[Finding]:
         findings.append(Finding(rel, WARN, "rationale_stale", msg))
 
     if doc.get("nodes"):
-        from evidencell.de_runs import DERunError, check_de_sources
+        from evidencell.de_runs import check_de_sources
 
         try:
-            for msg in check_de_sources(doc, root / "kb" / "de_runs"):
+            for msg in check_de_sources(doc, root / "kb" / "de_runs",
+                                        root / "conf" / "oak_config.yaml"):
                 findings.append(Finding(rel, ERROR, "de_source", msg))
-        except DERunError as exc:
-            findings.append(Finding(rel, ERROR, "de_source", f"kb/de_runs unreadable: {exc}"))
+        except Exception as exc:  # noqa: BLE001 - one bad run must not abort the sweep
+            findings.append(Finding(rel, ERROR, "de_source",
+                                    f"DE source check could not run: {type(exc).__name__}: {exc}"))
 
     return findings
 
 
 def sweep_de_runs(root: Path) -> list[Finding]:
     """The run checks over every stored DE run (#295 feedback 10: nothing
-    validated kb/de_runs). A run that can't be read is a finding, not a skip."""
-    from evidencell.de_runs import DERunError, check_run, read_run, run_dirs
+    validated kb/de_runs), and the [name](ID) links in its cell set
+    descriptions. A run that can't be read is a finding, not a skip; a link
+    that can't be looked up is a warning."""
+    from evidencell.de_runs import check_run, check_run_links, read_run, run_dirs
 
     findings: list[Finding] = []
     for run_dir in run_dirs(root / "kb" / "de_runs"):
         rel = str((run_dir / "manifest.yaml").relative_to(root))
         try:
             manifest, results = read_run(run_dir)
-        except DERunError as exc:
-            findings.append(Finding(rel, ERROR, "de_run", f"run {run_dir.name}: {exc}"))
+            problems = check_run(manifest, results, run_dir=run_dir)
+            unchecked: list[str] = []
+            if not problems:
+                problems, unchecked = check_run_links(manifest,
+                                                      root / "conf" / "oak_config.yaml")
+        except Exception as exc:  # noqa: BLE001 - one bad run must not abort the sweep
+            findings.append(Finding(rel, ERROR, "de_run",
+                                    f"run {run_dir.name}: {type(exc).__name__}: {exc}"))
             continue
-        for msg in check_run(manifest, results, run_dir=run_dir):
-            findings.append(Finding(rel, ERROR, "de_run", msg))
+        findings += [Finding(rel, ERROR, "de_run", msg) for msg in problems]
+        findings += [Finding(rel, WARN, "de_run", f"link not checked: {msg}")
+                     for msg in unchecked]
     return findings
 
 
