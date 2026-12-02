@@ -50,11 +50,7 @@ nodes:
     definition_basis: CLASSICAL_MULTIMODAL
     id: ec_layer3_pyramidal_cell_hippocampus
     name: entorhinal cortex layer III PCP4-positive pyramidal cell
-    notes: 'AT edges to CS20230722_SUPT_0036 and CS20230722_SUPT_0037 removed 2026-12-01 (#288):
-      their Yao 2021 (GEO:GSE185862) "L3 IT ENT" F1 values came from an AT session whose output was
-      never stored; the stored run at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1 has no L3 IT ENT
-      cells. Re-run annotation transfer on GSE185862 including entorhinal cells, declare the source
-      in at_source_sets, and re-map.'
+    notes: 'AT evidence on the edges to CS20230722_SUPT_0036, CS20230722_SUPT_0037 withdrawn 2026-12-02 (#288): the Yao 2021 (GEO:GSE185862) "L3 IT ENT" F1 values came from an AT session whose output was never stored; the stored run at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1 has no L3 IT ENT cells. The edges are kept with their property comparisons; their verdicts are cleared. Re-run AT including entorhinal cells (#306), declare the source in at_source_sets, then re-map (#307).'
     nt_type:
       cl_terms:
         - id: CL:0000679
@@ -131,6 +127,131 @@ nodes:
     taxonomy_id: CCN20230722
     cell_set_accession: CS20230722_SUPT_0053
 edges:
+  - id: edge_ec_layer3_pyramidal_cell_hippocampus_to_supt_0036
+    lit_type: ec_layer3_pyramidal_cell_hippocampus
+    taxonomy_type: CS20230722_SUPT_0036
+    relationship: skos:closeMatch
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0036 L2/3 IT ENT Glut_4; region_fraction_100um=0.984; strict region_fraction=0.937; completeness=exact.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: glutamatergic
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: entorhinal cortex [UBERON:0002728]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=10099 [painted]; Entorhinal area, medial part, dorsal zone [MBA:926] count_100um=9114 [painted]; Entorhinal area, medial part, dorsal zone, layer 5 [MBA:727] count_100um=6876 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.984; strict region_fraction: 0.937; region_count_completeness: exact; region_evidence: SELF'
+      - property: marker_Pcp4
+        node_a_value: Pcp4 — defining marker
+        node_b_value: 'Pcp4: 10.57; cohort_pct 0.891; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=10.57; cohort percentile 0.891; child-cluster coverage 1.000
+    unresolved_questions:
+      - "Curator review of auto-repredication from deprecated evidencell:PartialOverlapMatch to skos:closeMatch (rule-3b, 2026-05-26) on edge_ec_layer3_pyramidal_cell_hippocampus_to_supt_0036.\n"
+    proposed_experiments:
+      - "Cluster-level MapMyCells reanalysis targeting F1 >= 0.80 at CLUSTER level on rank-0 children of CS20230722_SUPT_0036 and CS20230722_SUPT_0037, to resolve whether a single child cluster carries the temporoammonic EC layer III population.\n"
+      - "Retrograde-labelled CA1 stratum lacunosum-moleculare projecting EC layer III neurons subjected to targeted transcriptomic profiling or scRNA-seq (>=50 cells) to add projection-defined source provenance to the L3 IT ENT subclass identity.\n"
+    mapping_justification: semapv:ManualMappingCuration
+    mapping_cardinality: "1:1"
+    discovery_score:
+      score: 4
+      rank_in_cohort: 10
+      cohort_size: 50
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 50
+          filters:
+            - region=MBA:909
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Pcp4
+          val: 10.57
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.891
+          coverage: 1.0
+      region_fraction: 0.937
+      region_fraction_100um: 0.984
+      region_count_completeness: exact
+      region_evidence: SELF
+    report_path: reports/hippocampus/ec_layer3_pyramidal_cell_hippocampus_summary.md
+    caveats:
+      - caveat_type: OTHER
+        description: 'Annotation-transfer evidence withdrawn 2026-12-02 (#288): its Yao 2021 (GEO:GSE185862) "L3 IT ENT" figures came from an AT session whose output was never stored, and the stored run at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1 has no such cells. The gen-report verdict (confidence, rationale) rested on them and is cleared; re-run AT (#306), then re-map and regenerate the report (#307).'
+  - id: edge_ec_layer3_pyramidal_cell_hippocampus_to_supt_0037
+    lit_type: ec_layer3_pyramidal_cell_hippocampus
+    taxonomy_type: CS20230722_SUPT_0037
+    relationship: skos:closeMatch
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0037 L2/3 IT ENT Glut_5; region_fraction_100um=0.943; strict region_fraction=0.906; completeness=exact.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: glutamatergic
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: entorhinal cortex [UBERON:0002728]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=2307 [painted]; Entorhinal area, lateral part [MBA:918] count_100um=2077 [painted]; Entorhinal area, lateral part, layer 3 [MBA:52] count_100um=1749 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.943; strict region_fraction: 0.906; region_count_completeness: exact; region_evidence: SELF'
+      - property: marker_Pcp4
+        node_a_value: Pcp4 — defining marker
+        node_b_value: 'Pcp4: 9.44; cohort_pct 0.707; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.44; cohort percentile 0.707; child-cluster coverage 1.000
+    unresolved_questions:
+      - "Curator review of auto-repredication from deprecated evidencell:PartialOverlapMatch to skos:closeMatch (rule-3b, 2026-05-26) on edge_ec_layer3_pyramidal_cell_hippocampus_to_supt_0037.\n"
+    mapping_justification: semapv:ManualMappingCuration
+    mapping_cardinality: "1:1"
+    discovery_score:
+      score: 4
+      rank_in_cohort: 9
+      cohort_size: 50
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 50
+          filters:
+            - region=MBA:909
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Pcp4
+          val: 9.44
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.707
+          coverage: 1.0
+      region_fraction: 0.906
+      region_fraction_100um: 0.943
+      region_count_completeness: exact
+      region_evidence: SELF
+    report_path: reports/hippocampus/ec_layer3_pyramidal_cell_hippocampus_summary.md
+    caveats:
+      - caveat_type: OTHER
+        description: 'Annotation-transfer evidence withdrawn 2026-12-02 (#288): its Yao 2021 (GEO:GSE185862) "L3 IT ENT" figures came from an AT session whose output was never stored, and the stored run at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1 has no such cells. The gen-report verdict (confidence, rationale) rested on them and is cleared; re-run AT (#306), then re-map and regenerate the report (#307).'
   - id: edge_ec_layer3_pyramidal_cell_hippocampus_to_CS20230722_CLUS_0014
     lit_type: ec_layer3_pyramidal_cell_hippocampus
     taxonomy_type: CS20230722_CLUS_0014

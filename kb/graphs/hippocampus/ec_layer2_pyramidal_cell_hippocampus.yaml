@@ -63,10 +63,7 @@ nodes:
     definition_basis: CLASSICAL_MULTIMODAL
     id: ec_layer2_pyramidal_cell_hippocampus
     name: entorhinal cortex layer II calbindin-positive pyramidal cell
-    notes: 'AT edge to CS20230722_SUPT_0052 removed 2026-12-01 (#288): its Yao 2021 (GEO:GSE185862)
-      "L2 IT ENTm" F1 values came from an AT session whose output was never stored; the stored run
-      at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1 has no L2 IT ENTm cells. Re-run annotation transfer
-      on GSE185862 including entorhinal cells, declare the source in at_source_sets, and re-map.'
+    notes: 'AT evidence on the edge to CS20230722_SUPT_0052 withdrawn 2026-12-02 (#288): the Yao 2021 (GEO:GSE185862) "L2 IT ENTm" F1 values came from an AT session whose output was never stored; the stored run at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1 has no L2 IT ENTm cells. The edge is kept with its property comparisons; its verdict is cleared. Re-run AT including entorhinal cells (#306), declare the source in at_source_sets, then re-map (#307).'
     nt_type:
       cl_terms:
         - id: CL:0000679
@@ -96,6 +93,11 @@ nodes:
           method: electrophysiology (rodent mEC)
           scope: rodent medial entorhinal cortex
           quote_key: 10060696_0f9d76b1
+  - id: CS20230722_SUPT_0052
+    name: 0052 L2 IT ENT-po Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0052
   - id: CS20230722_CLUS_0129
     name: 0129 L2/3 IT ENT Glut_3
     definition_basis: ATLAS_TRANSCRIPTOMIC
@@ -147,6 +149,74 @@ nodes:
     taxonomy_id: CCN20230722
     cell_set_accession: CS20230722_SUPT_0054
 edges:
+  - id: edge_ec_layer2_pyramidal_cell_hippocampus_to_supt_0052
+    lit_type: ec_layer2_pyramidal_cell_hippocampus
+    taxonomy_type: CS20230722_SUPT_0052
+    relationship: skos:closeMatch
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0052 L2 IT ENT-po Glut_2; region_fraction_100um=1.000; strict region_fraction=0.933; completeness=exact.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: glutamatergic
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: entorhinal cortex [UBERON:0002728]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=857 [painted]; Entorhinal area, medial part, dorsal zone [MBA:926] count_100um=768 [painted]; Entorhinal area, medial part, dorsal zone, layer 3 [MBA:664] count_100um=669 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 1.000; strict region_fraction: 0.933; region_count_completeness: exact; region_evidence: SELF'
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 7.14; cohort_pct 0.913; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.14; cohort percentile 0.913; child-cluster coverage 1.000
+    caveats:
+      - caveat_type: OTHER
+        description: 'Annotation-transfer evidence withdrawn 2026-12-02 (#288): its Yao 2021 (GEO:GSE185862) "L2 IT ENTm" figures came from an AT session whose output was never stored, and the stored run at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1 has no such cells. The gen-report verdict (confidence, rationale) rested on them and is cleared; re-run AT (#306), then re-map and regenerate the report (#307).'
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "Supertype NT label is not asserted in WMBv1 metadata; NT alignment is inferred from the Glut subclass naming and from the source-side glutamatergic assertion in Naumann 2015.\n"
+    unresolved_questions:
+      - 'Does Calb1 expression distinguish SUPT_0052 from SUPT_0042 (stellate)? Precomputed expression check for Calb1 and Reln in SUBT_011 (ENT-po) vs SUBC_009 (PIR-ENTl) supertypes would resolve the stellate/pyramidal distinction at the atlas level.
+
+        '
+    proposed_experiments:
+      - "Larger medial-EC layer II scRNA-seq cohort using targeted transcriptomic profiling with Cre-driver targeting (e.g. Wfs1-Cre) or anatomically restricted medial-EC dissection, mapped via MapMyCells; target F1 >= 0.80 at supertype level with explicit SUPT_0052/SUPT_0054 partition reporting.\n"
+      - "Precomputed expression check of Calb1 and Reln across the SUPT_0052, SUPT_0054, and stellate-associated supertype child clusters to anchor the pyramidal/stellate distinction at atlas resolution.\n"
+    mapping_justification: semapv:ManualMappingCuration
+    mapping_cardinality: "1:n"
+    discovery_score:
+      score: 4
+      rank_in_cohort: 7
+      cohort_size: 50
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 50
+          filters:
+            - region=MBA:909
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Calb1
+          val: 7.14
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.913
+          coverage: 1.0
+      region_fraction: 0.933
+      region_fraction_100um: 1.0
+      region_count_completeness: exact
+      region_evidence: SELF
+    report_path: reports/hippocampus/ec_layer2_pyramidal_cell_hippocampus_summary.md
   - id: edge_ec_layer2_pyramidal_cell_hippocampus_to_CS20230722_CLUS_0129
     lit_type: ec_layer2_pyramidal_cell_hippocampus
     taxonomy_type: CS20230722_CLUS_0129
