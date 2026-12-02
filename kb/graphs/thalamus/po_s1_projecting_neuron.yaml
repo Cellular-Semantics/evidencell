@@ -1,0 +1,238 @@
+# S1-projecting PO thalamocortical neuron — thalamus
+# Source: ASTA deep research report — inputs/deepsearch/PO_excitatory.pdf
+# Ingestion date: 2026-11-29
+# Status: DRAFT — node metadata from ASTA report, pending primary verification
+# Property assertions reference quotes in references/thalamus/
+# Proposed by: asta-report-ingest
+
+name: "S1-projecting PO Thalamocortical Neuron"
+description: >
+  Evidence graph component for the posterior thalamic nucleus (PO/POm)
+  thalamocortical neuron that projects to primary somatosensory cortex (S1),
+  proposed from the ASTA deep research report PO_excitatory.pdf.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+  id: NCBITaxon:10090
+  label: "Mus musculus"
+  name_in_source: "mouse"
+creation_date: "2026-11-29"
+nodes:
+  - id: po_s1_projecting_neuron
+    name: "S1-projecting PO thalamocortical neuron"
+    definition_basis: CLASSICAL_ANATOMICAL
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: thalamic excitatory neuron
+        name_in_source: "S1-projecting PO thalamocortical neuron"
+      mapping_type: BROAD
+      mapping_notes: >
+        Searched CL for thalamocortical, thalamic projection and relay neuron terms; CL has no
+        thalamocortical neuron term by target cortical area. CL:4023068 (thalamic excitatory
+        neuron) contains this population. Shares the BROAD term of its parent
+        po_glutamatergic_projection_neuron. EXACT would need a dedicated CL term for
+        S1-projecting PO neurons.
+    species:
+      id: NCBITaxon:10090
+      label: "Mus musculus"
+      name_in_source: "mouse"
+    synonyms:
+      - term: "S1-projecting thalamocortical (TC) neuron"
+        synonym_type: INFORMAL
+        sources:
+          - ref: "PMID:32075900"
+            method: "primary label for retrogradely identified TC neurons in a PO subregion"
+            scope: "mouse PO, forelimb S1 circuit"
+            quote_key: "211213755_0fc5f612"
+      - term: "S1 projector"
+        synonym_type: INFORMAL
+        sources:
+          - ref: "https://doi.org/10.64898/2026.06.25.734453"
+            method: "used in results for retrogradely labelled S1-projecting thalamic cells"
+            scope: "mouse POm/Eth (analysed together)"
+            quote_key: "289677140_2fa5c570"
+            notes: "ASTA report quote; not verifiable — paper full text not indexed by Asta (checked 2026-12-01)"
+      - term: "PO S1-proj neuron"
+        synonym_type: INFORMAL
+        sources:
+          - ref: "PMID:32075900"
+            method: "label used in results for retrogradely identified S1-projecting PO neurons"
+            scope: "mouse PO, forelimb S1 circuit"
+            quote_key: "211213755_ca3debed"
+    subtype_of:
+      - parent: po_glutamatergic_projection_neuron
+        kind: DEFINITIONAL
+        confidence: MODERATE
+        sources:
+          - ref: "PMID:32075900"
+            method: "retrograde labelling + optogenetic circuit mapping"
+            scope: "mouse PO — S1-projecting TC neurons in PO subregions, in recurrent loops with S1 CT and PT neurons"
+            quote_key: "211213755_0fc5f612"
+        notes: >
+          Defined as the parent narrowed by projection target (S1). Guo et al.
+          (2020) place S1-projecting TC neurons in subregions of PO (forelimb
+          S1). Huth et al. (2026 preprint; quotes 289677140_1014895e,
+          289677140_2fa5c570) find S1 projectors enriched in POm/Eth but count
+          POm and Eth together, so they do not show containment in PO and are
+          not cited here. Overlaps po_m1_projecting_neuron: dual S1/M1
+          projectors are a minority (18.6 +/- 6.6% of S1-labelled POm/Eth
+          cells; quote 289677140_36cac3c8), and single Po axons branch to both
+          S1 and motor cortex (PMID:32054677, quote 211114196_382b7b16).
+          Overlap with the rostral/caudal POm subtypes is not resolved.
+    anatomical_location:
+      - id: MBA:1020
+        label: "Posterior complex of the thalamus"
+        name_in_source: "posterior (PO) nuclei"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:32075900"
+            method: "retrograde labelling from S1 + optogenetic circuit mapping"
+            scope: "mouse PO — S1-projecting TC neurons in subregions of PO (forelimb S1 circuit)"
+            quote_key: "211213755_0fc5f612"
+          - ref: "https://doi.org/10.64898/2026.06.25.734453"
+            method: "retrograde tracing from S1 (preprint)"
+            scope: "adult mouse POm/Eth — larger fraction of S1-projecting cells than in intermediate nuclei"
+            quote_key: "289677140_1014895e"
+            notes: >
+              POm and the ethmoid nucleus (Eth) were combined for cell
+              detection (quote 289677140_125f086a), so these counts do not
+              separate PO from Eth. ASTA report quote; not verifiable — paper
+              full text not indexed by Asta (checked 2026-12-01).
+          - ref: "PMID:32075900"
+            method: "dual retrograde tracing from forelimb S1 and M1"
+            scope: "mouse PO — S1-projecting neurons lie ventral and lateral to M1-projecting neurons within PO"
+            quote_key: "211213755_876857f1"
+      - id: MBA:322
+        label: "Primary somatosensory area"
+        name_in_source: "S1"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "https://doi.org/10.64898/2026.06.25.734453"
+            method: "retrograde tracing from S1 (preprint)"
+            scope: "adult mouse POm/Eth — S1 projections enriched in posterior nuclei"
+            quote_key: "289677140_2d50af30"
+            notes: "ASTA report quote; not verifiable — paper full text not indexed by Asta (checked 2026-12-01)"
+          - ref: "PMID:32075900"
+            method: "retrograde labelling from S1"
+            scope: "mouse PO — TC neurons that project back to forelimb S1"
+            quote_key: "211213755_0fc5f612"
+      - id: MBA:369
+        label: "Primary somatosensory area, upper limb"
+        name_in_source: "forelimb S1"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:32075900"
+            method: "retrograde labelling from forelimb S1 + optogenetic circuit mapping"
+            scope: "mouse PO — S1-projecting TC neurons in the forelimb S1 C-T-C loop"
+            quote_key: "211213755_0fc5f612"
+          - ref: "PMID:32075900"
+            method: "retrograde tracer injection into forelimb S1"
+            scope: "mouse — retrograde labelling in VPL with additional labelling in PO"
+            quote_key: "211213755_d8f53912"
+      - id: MBA:329
+        label: "Primary somatosensory area, barrel field"
+        name_in_source: "vibrissal somatosensory (S1) cortex"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:32054677"
+            method: "single-axon transfection labelling + 3D electron microscopy"
+            scope: "adult mouse Po axons innervating vibrissal S1"
+            quote_key: "211114196_f8bec0d8"
+          - ref: "PMID:32054677"
+            method: "single-axon transfection labelling + 3D electron microscopy"
+            scope: "adult mouse Po cell axons in whisker sensory cortex"
+            quote_key: "211114196_7ae9003a"
+          - ref: "PMID:31860443"
+            method: "statement in source (thalamocortical input mapping study)"
+            scope: "mouse barrel cortex — POm most densely innervates L1 and L5A"
+            quote_key: "209435595_1c4cd723"
+          - ref: "PMID:17121453"
+            method: "thalamocortical projection mapping (VPM vs POm)"
+            scope: "mouse barrel cortex — paralemniscal POm projections in layers distinct from VPM"
+            quote_key: "1987884_c080b7bf"
+          - ref: "PMID:16026180"
+            method: "GFP transgenic labelling of a subset of TC projection neurons"
+            scope: "developing mouse — VPm and Pom TC neurons projecting to barrel cortex"
+            quote_key: "1537876_a6aaa52d"
+      - id: MBA:985
+        label: "Primary motor area"
+        name_in_source: "M1 / motor cortex (MC)"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "https://doi.org/10.64898/2026.06.25.734453"
+            method: "dual retrograde tracing from S1 and M1 (preprint)"
+            scope: "adult mouse POm/Eth — dual projectors are 18.6 +/- 6.6% of S1-labelled cells"
+            quote_key: "289677140_36cac3c8"
+            notes: >
+              A collateral target of a minority of S1-projecting cells only
+              (dual S1/M1 projectors), not of the population as a whole.
+              ASTA report quote; not verifiable — paper full text not indexed
+              by Asta (checked 2026-12-01).
+          - ref: "PMID:32054677"
+            method: "single-axon transfection labelling"
+            scope: "adult mouse Po — individual axons with both S1 and MC branches"
+            quote_key: "211114196_382b7b16"
+          - ref: "https://doi.org/10.64898/2026.06.25.734453"
+            method: "dual retrograde tracing (co-injection into S1 and M1; preprint abstract)"
+            scope: "adult mouse higher-order thalamic nuclei studied jointly (POm/Eth, CL, PCN, PF) — not reported for PO alone"
+            quote_key: "289677140_200381c9"
+            support: WEAK
+    nt_type:
+      name_in_source: "glutamatergic"
+      cl_terms:
+        - id: CL:0000679
+          label: "glutamatergic neuron"
+          name_in_source: "glutamatergic"
+      sources:
+        - ref: "PMID:41247667"
+          method: "review statement (glutamatergic projections from PO to S1); assay not stated in quote"
+          scope: "rodent PO-to-S1 projection neurons"
+          quote_key: "283078841_96a4af0f"
+        - ref: "PMID:28250409"
+          method: "inferred: most rodent thalamic nuclei (other than LGN and TRN) contain exclusively excitatory neurons"
+          scope: "rodent thalamus (broader class)"
+          quote_key: "3213892_f282a1a8"
+    morphology:
+      description: >
+        Thalamocortical projection neuron whose axon innervates S1. Po axons in
+        vibrissal S1 span multiple barrel columns and terminate most densely in
+        layer 1 and layer 5A (and supragranular layers), not the layer 4
+        barrels targeted by VPM. A minority of cells also branch to motor
+        cortex; on such single axons, boutons on the S1 branch differ in size
+        and synapse composition from those on the motor branch. Somatodendritic
+        morphology is not described in the sources.
+      sources:
+        - ref: "PMID:32054677"
+          method: "single-axon transfection labelling + 3D electron microscopy"
+          scope: "adult mouse Po axons in vibrissal S1 and motor cortex"
+          quote_key: "211114196_382b7b16"
+        - ref: "PMID:16026180"
+          method: "statement in source citing single-axon tracing studies"
+          scope: "rodent Pom axons in primary somatosensory (barrel) cortex"
+          quote_key: "1537876_ef5f1eac"
+        - ref: "PMID:31860443"
+          method: "statement in source"
+          scope: "mouse barrel cortex — POm laminar targets L1 and L5A"
+          quote_key: "209435595_1c4cd723"
+        - ref: "PMID:32054677"
+          method: "anterograde BDA labelling confined to Po"
+          scope: "adult mouse S1 — Po axon arborizations in L5a and upper L1"
+          quote_key: "211114196_77f7ab8b"
+    definition_references:
+      - "PMID:32075900"
+      - "https://doi.org/10.64898/2026.06.25.734453"
+      - "PMID:32054677"
+    notes: >
+      Suspected heterogeneity: the sources define S1 projectors in different
+      S1 areas (forelimb S1 in Guo et al. 2020; vibrissal S1 in
+      Rodriguez-Moreno et al. 2020 and the POm barrel-cortex studies), and no
+      source shows that cells projecting to different S1 body-part areas form
+      one population. The POm/Eth retrograde counts (Huth et al. 2026) are
+      from a preprint and pool PO with the ethmoid nucleus. Laminar targets
+      (L1/L5A) are reported for POm axons in barrel cortex generally, not for
+      retrogradely identified S1 projectors.
+edges: []
