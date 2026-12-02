@@ -1,0 +1,194 @@
+id: de_run_20261202_wmb_hy_rt_0435_cluster_panel
+record_type: DifferentialExpressionRun
+kind: DIFFERENTIAL_EXPRESSION
+tool: cap-client 0.4.0 (cap degs)
+taxonomy_id: CCN20230722
+scope:
+  dataset_accession: https://celltype.info/project/803/dataset/2372
+  dataset_name: Whole Mouse Brain Taxonomy, Hypothalamic neurons
+cell_sets:
+- id: cl1600
+  kind: LABEL
+  labelset: cluster
+  label: 1600 RT-ZI Gnb3 Gaba_5
+  accession: CS20230722_CLUS_1600
+  n_cells: 693
+- id: cl1601
+  kind: LABEL
+  labelset: cluster
+  label: 1601 RT-ZI Gnb3 Gaba_5
+  accession: CS20230722_CLUS_1601
+  n_cells: 1007
+- id: cl1602
+  kind: LABEL
+  labelset: cluster
+  label: 1602 RT-ZI Gnb3 Gaba_5
+  accession: CS20230722_CLUS_1602
+  n_cells: 727
+- id: cl1603
+  kind: LABEL
+  labelset: cluster
+  label: 1603 RT-ZI Gnb3 Gaba_5
+  accession: CS20230722_CLUS_1603
+  n_cells: 572
+- id: cl1604
+  kind: LABEL
+  labelset: cluster
+  label: 1604 RT-ZI Gnb3 Gaba_5
+  accession: CS20230722_CLUS_1604
+  n_cells: 162
+- id: rest
+  kind: REST
+  description: 'Every other cell of CAP dataset 2372, the WMBv1 hypothalamic neurons partition (171,281 cells): classes [12 HY GABA](CS20230722_CLAS_12), [14 HY Glut](CS20230722_CLAS_14), [15 HY Gnrh1 Glut](CS20230722_CLAS_15) and [16 HY MM Glut](CS20230722_CLAS_16), less the foreground cluster. Not the whole brain.'
+design: CUSTOM
+comparisons:
+- {id: cl1600_vs_cl1604, foreground: cl1600, background: cl1604}
+- {id: cl1601_vs_cl1604, foreground: cl1601, background: cl1604}
+- {id: cl1602_vs_cl1604, foreground: cl1602, background: cl1604}
+- {id: cl1603_vs_cl1604, foreground: cl1603, background: cl1604}
+- {id: cl1604_vs_cl1600, foreground: cl1604, background: cl1600}
+- {id: cl1604_vs_cl1601, foreground: cl1604, background: cl1601}
+- {id: cl1604_vs_cl1602, foreground: cl1604, background: cl1602}
+- {id: cl1604_vs_cl1603, foreground: cl1604, background: cl1603}
+- {id: cl1604_vs_rest, foreground: cl1604, background: rest}
+parameters:
+  rankings_fetched:
+  - SCORE
+  - LOG_FOLD_CHANGE
+  limit_per_ranking: 200
+  max_pvalue: 0.01
+  seed: 42
+raw_calls:
+- file: raw/1600_vs_1604_logfc.json
+  command: cap degs https://celltype.info/project/803/dataset/2372 --labelset cluster --only "1600 RT-ZI Gnb3 Gaba_5" --vs "1604 RT-ZI Gnb3 Gaba_5" --sort-by log_fold_change --limit 200 --max-pvalue 0.01 --seed 42
+  sha256: 9d605bd761be25a14f4f2ca2ea981f2dee6784668891f1a32de9fb78532d9280
+- file: raw/1600_vs_1604_score.json
+  command: cap degs https://celltype.info/project/803/dataset/2372 --labelset cluster --only "1600 RT-ZI Gnb3 Gaba_5" --vs "1604 RT-ZI Gnb3 Gaba_5" --sort-by score --limit 200 --max-pvalue 0.01 --seed 42
+  sha256: 2ba6dd28e06ccab5c330321b68f44a35e2c188268ad7caddb6f9f327b4b6c321
+- file: raw/1601_vs_1604_logfc.json
+  command: cap degs https://celltype.info/project/803/dataset/2372 --labelset cluster --only "1601 RT-ZI Gnb3 Gaba_5" --vs "1604 RT-ZI Gnb3 Gaba_5" --sort-by log_fold_change --limit 200 --max-pvalue 0.01 --seed 42
+  sha256: c7ce7d7efef00c6b0156480b36d1f161d9f4a475106219757a717588af804ba9
+- file: raw/1601_vs_1604_score.json
+  command: cap degs https://celltype.info/project/803/dataset/2372 --labelset cluster --only "1601 RT-ZI Gnb3 Gaba_5" --vs "1604 RT-ZI Gnb3 Gaba_5" --sort-by score --limit 200 --max-pvalue 0.01 --seed 42
+  sha256: c3dbc2f73bde89d8391b3ed639693a8cedfaa6a4d15f9e25b5981e3e14fe1cf6
+- file: raw/1602_vs_1604_logfc.json
+  command: cap degs https://celltype.info/project/803/dataset/2372 --labelset cluster --only "1602 RT-ZI Gnb3 Gaba_5" --vs "1604 RT-ZI Gnb3 Gaba_5" --sort-by log_fold_change --limit 200 --max-pvalue 0.01 --seed 42
+  sha256: 66c8b6ce378a7d7d844117c5a6d074b32be153e35e558249ca7912073a576a17
+- file: raw/1602_vs_1604_score.json
+  command: cap degs https://celltype.info/project/803/dataset/2372 --labelset cluster --only "1602 RT-ZI Gnb3 Gaba_5" --vs "1604 RT-ZI Gnb3 Gaba_5" --sort-by score --limit 200 --max-pvalue 0.01 --seed 42
+  sha256: 082f810beaac98f605f93759d810e762760c878bf9610e478c8e3e878f71f141
+- file: raw/1603_vs_1604_logfc.json
+  command: cap degs https://celltype.info/project/803/dataset/2372 --labelset cluster --only "1603 RT-ZI Gnb3 Gaba_5" --vs "1604 RT-ZI Gnb3 Gaba_5" --sort-by log_fold_change --limit 200 --max-pvalue 0.01 --seed 42
+  sha256: e8224bb4cace9fba57d6c9ff2722ca199314d4ef2bfaba4a5dd02abd39894518
+- file: raw/1603_vs_1604_score.json
+  command: cap degs https://celltype.info/project/803/dataset/2372 --labelset cluster --only "1603 RT-ZI Gnb3 Gaba_5" --vs "1604 RT-ZI Gnb3 Gaba_5" --sort-by score --limit 200 --max-pvalue 0.01 --seed 42
+  sha256: 21621ce320f25bfd3a786d4cbc63897d7f0555c4b5e431b0004624d768b9408d
+- file: raw/1604_vs_1600_logfc.json
+  command: cap degs https://celltype.info/project/803/dataset/2372 --labelset cluster --only "1604 RT-ZI Gnb3 Gaba_5" --vs "1600 RT-ZI Gnb3 Gaba_5" --sort-by log_fold_change --limit 200 --max-pvalue 0.01 --seed 42
+  sha256: 0004fd8b61080fc662428ad9138f7799187d3dc0b1edd18c0763c3165d9550ff
+- file: raw/1604_vs_1600_score.json
+  command: cap degs https://celltype.info/project/803/dataset/2372 --labelset cluster --only "1604 RT-ZI Gnb3 Gaba_5" --vs "1600 RT-ZI Gnb3 Gaba_5" --sort-by score --limit 200 --max-pvalue 0.01 --seed 42
+  sha256: fb7d6a06bc376beb886f97afb21bb070b8b02da7c15ed4fa556ffb782e52a418
+- file: raw/1604_vs_1601_logfc.json
+  command: cap degs https://celltype.info/project/803/dataset/2372 --labelset cluster --only "1604 RT-ZI Gnb3 Gaba_5" --vs "1601 RT-ZI Gnb3 Gaba_5" --sort-by log_fold_change --limit 200 --max-pvalue 0.01 --seed 42
+  sha256: 0e7f2d4517073e106d34d4d8a87640398a99c74ba21e250a7d741386d25b571d
+- file: raw/1604_vs_1601_score.json
+  command: cap degs https://celltype.info/project/803/dataset/2372 --labelset cluster --only "1604 RT-ZI Gnb3 Gaba_5" --vs "1601 RT-ZI Gnb3 Gaba_5" --sort-by score --limit 200 --max-pvalue 0.01 --seed 42
+  sha256: 70317e10f633bf24bc612a48ea675e88812d4f1328e0f92406a79dc78e990f7c
+- file: raw/1604_vs_1602_logfc.json
+  command: cap degs https://celltype.info/project/803/dataset/2372 --labelset cluster --only "1604 RT-ZI Gnb3 Gaba_5" --vs "1602 RT-ZI Gnb3 Gaba_5" --sort-by log_fold_change --limit 200 --max-pvalue 0.01 --seed 42
+  sha256: 6168e16fdb706cc33fd3f62fb241234e33709186d1bfe43fc07a5fbcd81f44a0
+- file: raw/1604_vs_1602_score.json
+  command: cap degs https://celltype.info/project/803/dataset/2372 --labelset cluster --only "1604 RT-ZI Gnb3 Gaba_5" --vs "1602 RT-ZI Gnb3 Gaba_5" --sort-by score --limit 200 --max-pvalue 0.01 --seed 42
+  sha256: d48c3c185586c1eeaf85f92184d06e9c3e804b0fc2e9f1886fb3b55dff749ede
+- file: raw/1604_vs_1603_logfc.json
+  command: cap degs https://celltype.info/project/803/dataset/2372 --labelset cluster --only "1604 RT-ZI Gnb3 Gaba_5" --vs "1603 RT-ZI Gnb3 Gaba_5" --sort-by log_fold_change --limit 200 --max-pvalue 0.01 --seed 42
+  sha256: 7420898de8ec34c4317241e25c546530aa409b78da952acefade948ff3fb6d82
+- file: raw/1604_vs_1603_score.json
+  command: cap degs https://celltype.info/project/803/dataset/2372 --labelset cluster --only "1604 RT-ZI Gnb3 Gaba_5" --vs "1603 RT-ZI Gnb3 Gaba_5" --sort-by score --limit 200 --max-pvalue 0.01 --seed 42
+  sha256: 4c3f2450cf8424c90282eaece8390a769bcd8266312cb0471d51eb09885acbdf
+- file: raw/1604_vs_rest_logfc.json
+  command: cap degs https://celltype.info/project/803/dataset/2372 --labelset cluster --only "1604 RT-ZI Gnb3 Gaba_5" --sort-by log_fold_change --limit 200 --max-pvalue 0.01 --seed 42
+  sha256: 0a5998bd3dcc27a7fea1e769b564a0fddcbba4fdabd3de76ea2aab81b444c22c
+- file: raw/1604_vs_rest_score.json
+  command: cap degs https://celltype.info/project/803/dataset/2372 --labelset cluster --only "1604 RT-ZI Gnb3 Gaba_5" --sort-by score --limit 200 --max-pvalue 0.01 --seed 42
+  sha256: b3ad602876bd6b2feb64bdf8d6973e9cda310d92de946ffc8b7039f1a915c073
+genes_unresolved:
+- name_in_run: 5730522E02Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 9530026P05Rik
+  reason: NO_NCBI_GENE
+- name_in_run: B230209E15Rik
+  reason: NO_NCBI_GENE
+- name_in_run: Gm11659
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12353
+  reason: NO_NCBI_GENE
+- name_in_run: Gm13052
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15398
+  reason: NO_NCBI_GENE
+- name_in_run: Gm16263
+  reason: NO_NCBI_GENE
+- name_in_run: Gm17322
+  reason: NO_NCBI_GENE
+- name_in_run: Gm20631
+  reason: NO_NCBI_GENE
+- name_in_run: Gm20642
+  reason: NO_NCBI_GENE
+- name_in_run: Gm2824
+  reason: NO_NCBI_GENE
+- name_in_run: Gm30003
+  reason: NO_NCBI_GENE
+- name_in_run: Gm30382
+  reason: NO_NCBI_GENE
+- name_in_run: Gm31087
+  reason: NO_NCBI_GENE
+- name_in_run: Gm31946
+  reason: NO_NCBI_GENE
+- name_in_run: Gm32067
+  reason: NO_NCBI_GENE
+- name_in_run: Gm33228
+  reason: NO_NCBI_GENE
+- name_in_run: Gm36975
+  reason: NO_NCBI_GENE
+- name_in_run: Gm38604
+  reason: NO_NCBI_GENE
+- name_in_run: Gm4128
+  reason: NO_NCBI_GENE
+- name_in_run: Gm42303
+  reason: NO_NCBI_GENE
+- name_in_run: Gm42397
+  reason: NO_NCBI_GENE
+- name_in_run: Gm45341
+  reason: NO_NCBI_GENE
+- name_in_run: Gm46367
+  reason: NO_NCBI_GENE
+- name_in_run: Gm47595
+  reason: NO_NCBI_GENE
+- name_in_run: Gm47644
+  reason: NO_NCBI_GENE
+- name_in_run: Gm48003
+  reason: NO_NCBI_GENE
+- name_in_run: Gm48512
+  reason: NO_NCBI_GENE
+- name_in_run: Gm48715
+  reason: NO_NCBI_GENE
+- name_in_run: Gm48765
+  reason: NO_NCBI_GENE
+- name_in_run: Gm49678
+  reason: NO_NCBI_GENE
+- name_in_run: Gm50304
+  reason: NO_MATCH
+- name_in_run: Gm50410
+  reason: NO_NCBI_GENE
+- name_in_run: Kctd16-118202
+  reason: NO_NCBI_GENE
+- name_in_run: Mir670hg
+  reason: NO_NCBI_GENE
+- name_in_run: Pantr1
+  reason: NO_NCBI_GENE
+- name_in_run: Pde2a
+  reason: NO_NCBI_GENE
+retrieved_at: '2026-12-02T17:09:49+00:00'
+notes: 'The five clusters of supertype 0435 RT-ZI Gnb3 Gaba_5, for the TRN core/shell reports: cluster 1604 (the Spp1-high cluster) against each sibling in both directions, and 1604 against the rest of the partition. CAP has no pooled comparator (all four siblings at once), so siblings are compared one by one. All comparisons on-demand; 1604 vs rest fell back (no precomputed DE for 162 cells).'
