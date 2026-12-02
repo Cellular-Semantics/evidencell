@@ -323,6 +323,12 @@ edges:
       region_fraction: 0.351
       region_fraction_100um: 0.695
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] CS20230722_CLUS_2668 belongs to supertype 0661, has only 35% of registered somata in AM and the lowest Tnnt1 of the AM-region clusters (2.95).\n"
+    rationale_generated_at: '2026-12-02T17:43:42+00:00'
+    report_path: reports/thalamus/anteromedial_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 3268f6c5
   - id: edge_anteromedial_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2674
     lit_type: anteromedial_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2674
@@ -392,10 +398,16 @@ edges:
       region_fraction: 0.464
       region_fraction_100um: 0.756
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.3
+    rationale: "[tier:CUT] CS20230722_CLUS_2674 is a child of 0662 with fewer somata in AM (46%) and 30% of registered cells in the interanterodorsal nucleus; a less AM-confined part of the supertype mapping.\n"
+    rationale_generated_at: '2026-12-02T17:43:42+00:00'
+    report_path: reports/thalamus/anteromedial_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: ce2fbef9
   - id: edge_anteromedial_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2676
     lit_type: anteromedial_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2676
-    relationship: evidencell:UncertainRelationship
+    relationship: skos:narrowMatch
     mapping_justification: semapv:UnreviewedManualMapping
     evidence:
       - evidence_type: ATLAS_METADATA
@@ -424,7 +436,7 @@ edges:
         notes: val=7.20; cohort percentile 0.907; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: AMBIGUOUS_MAPPING
-        description: 'DISCORDANT property comparison(s): marker_Rspo2. Mapping has unresolved counter-evidence.'
+        description: "Rspo2 is DISCORDANT (0.00); no cluster-level differential expression or annotation transfer separates this cluster from its two siblings.\n"
     discovery_score:
       score: 3
       rank_in_cohort: 3
@@ -461,10 +473,22 @@ edges:
       region_fraction: 0.725
       region_fraction_100um: 0.87
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.4
+    rationale: "[tier:NEXT] CS20230722_CLUS_2676 is the most AM-confined child of 0662 (region_fraction_100um 0.870, strict 0.725; 72% of registered somata in AM, dorsal and ventral parts) with the highest Tnnt1 of the three (marker_Tnnt1 CONSISTENT, 7.20); 1 of 2 markers CONSISTENT, Rspo2 undetected. A narrower part of AM; nothing yet ties it to a specific AM subtype.\n"
+    reconciliation_note: "Paired with the supertype edge to CS20230722_SUPT_0662 (close match to AM as a whole); this cluster is one of three AM subdivisions.\n"
+    mapping_cardinality: "n:1"
+    proposed_experiments:
+      - "Differential expression among the three 0662 clusters (cluster labelset, both directions, SCORE and LOG_FOLD_CHANGE) to test the quoted AM subtype markers Tnnt1, Col5a1, Cacna2d1 and Calb1.\n"
+    rationale_generated_at: '2026-12-02T17:43:42+00:00'
+    report_path: reports/thalamus/anteromedial_thalamic_nucleus_excitatory_neuron_summary.md
+    unresolved_questions:
+      - "Does cluster 2676 correspond to the Tnnt1-positive AM3 type described by Hintiryan et al. 2025?\n"
+    rationale_source_hash: 771dec8d
   - id: edge_anteromedial_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2675
     lit_type: anteromedial_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2675
-    relationship: evidencell:UncertainRelationship
+    relationship: skos:narrowMatch
     mapping_justification: semapv:UnreviewedManualMapping
     evidence:
       - evidence_type: ATLAS_METADATA
@@ -493,7 +517,7 @@ edges:
         notes: val=4.87; cohort percentile 0.704; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: AMBIGUOUS_MAPPING
-        description: 'DISCORDANT property comparison(s): marker_Rspo2. Mapping has unresolved counter-evidence.'
+        description: "Rspo2 is DISCORDANT (0.04); Tnnt1 is lower than in the other two 0662 clusters, so part of this cluster may be a Tnnt1-low AM type.\n"
     discovery_score:
       score: 3
       rank_in_cohort: 4
@@ -530,6 +554,18 @@ edges:
       region_fraction: 0.688
       region_fraction_100um: 0.916
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.35
+    rationale: "[tier:WEAKEST] CS20230722_CLUS_2675 is the ventral-biased child of 0662 (region_fraction_100um 0.916, strict 0.688; 69% of registered somata in AM, 46% in its ventral part) with moderate Tnnt1 (marker_Tnnt1 CONSISTENT, 4.87); 1 of 2 markers CONSISTENT, Rspo2 undetected. A narrower, ventral part of AM; Col5a1 is near zero, so it does not look like the AMV type.\n"
+    reconciliation_note: "Paired with the supertype edge to CS20230722_SUPT_0662; one of three AM subdivisions.\n"
+    mapping_cardinality: "n:1"
+    proposed_experiments:
+      - "Differential expression among the three 0662 clusters (cluster labelset, both directions, SCORE and LOG_FOLD_CHANGE) to test the quoted AM subtype markers.\n"
+    rationale_generated_at: '2026-12-02T17:43:42+00:00'
+    report_path: reports/thalamus/anteromedial_thalamic_nucleus_excitatory_neuron_summary.md
+    unresolved_questions:
+      - "Does cluster 2675 correspond to a ventral AM type (AMv) described by Hintiryan et al. 2025?\n"
+    rationale_source_hash: a1b09f14
   - id: edge_anteromedial_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2677
     lit_type: anteromedial_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2677
@@ -599,6 +635,12 @@ edges:
       region_fraction: 0.009
       region_fraction_100um: 0.102
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] CS20230722_CLUS_2677 somata lie mainly in the parataenial nucleus; under 1% are in AM (strict region_fraction 0.009).\n"
+    rationale_generated_at: '2026-12-02T17:43:42+00:00'
+    report_path: reports/thalamus/anteromedial_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: b27c1576
   - id: edge_anteromedial_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0664
     lit_type: anteromedial_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0664
@@ -670,10 +712,16 @@ edges:
       region_fraction: 0.009
       region_fraction_100um: 0.016
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] CS20230722_SUPT_0664 has no registered somata in AM in its main spatial dataset (strict region_fraction 0.009 across datasets); its Rspo2 (0.16) is the highest of any candidate but does not outweigh location for an anatomically defined type.\n"
+    rationale_generated_at: '2026-12-02T17:43:42+00:00'
+    report_path: reports/thalamus/anteromedial_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 1cd152f5
   - id: edge_anteromedial_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0662
     lit_type: anteromedial_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0662
-    relationship: evidencell:UncertainRelationship
+    relationship: skos:closeMatch
     mapping_justification: semapv:UnreviewedManualMapping
     evidence:
       - evidence_type: ATLAS_METADATA
@@ -702,7 +750,11 @@ edges:
         notes: val=6.24; cohort percentile 0.893; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: AMBIGUOUS_MAPPING
-        description: 'DISCORDANT property comparison(s): marker_Rspo2. Mapping has unresolved counter-evidence.'
+        description: "Rspo2 is DISCORDANT (0.03, below detection) on this supertype and on every candidate except 0664 (0.16, just above threshold, no AM somata); it rests on a single pending ASTA-report quote.\n"
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "Tnnt1 separates this supertype from the AD and AV supertypes in differential expression but is not AM-specific within the thalamic glutamatergic class (6th of 35 supertypes by mean); separation from the other TH Prkcd Grin2c supertypes rests on soma position alone.\n"
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: "22% of registered somata lie within 100 um of AM (boundary scatter) and 15% beyond; the interanterodorsal nucleus holds 17% of all registered cells (adjacent region, weak counter-evidence).\n"
     discovery_score:
       score: 3
       rank_in_cohort: 2
@@ -740,6 +792,20 @@ edges:
       region_fraction: 0.63
       region_fraction_100um: 0.852
       region_evidence: SELF
+    confidence: MODERATE
+    confidence_score: 0.6
+    rationale: "[tier:STRONGEST] Soma position anchors CS20230722_SUPT_0662 to the anteromedial nucleus (region_fraction_100um 0.852, strict 0.630; 63% of registered somata in AM, the only candidate with a majority there), and Tnnt1 (marker_Tnnt1 CONSISTENT, mean 6.24) ranks for this supertype in differential expression against the AD supertype (SCORE rank 97, LOG_FOLD_CHANGE rank 54) and the AV supertype (SCORE rank 85). 1 of 2 markers CONSISTENT: Rspo2 is below detection (0.03) here and in every candidate except 0664 (0.16, just above threshold, no AM somata). Close rather than exact: no annotation transfer, one marker below detection, and Tnnt1 is not specific within the thalamic glutamatergic class. MODERATE under the closeMatch rubric because one strong evidence type is present for an anatomically defined type (soma registration in AM, backed by differential expression placing Tnnt1 on the AM side of the AD and AV supertypes) and the contradictions are documented in caveats.\n"
+    reconciliation_note: "The three child clusters (2674, 2675, 2676 TH Prkcd Grin2c Glut_9) lie in or at AM; 2675 and 2676 are recorded as narrower parts; this supertype is the level that matches AM as a whole. Rspo2 is DISCORDANT on 9 of 10 candidate edges (all but 0664) and rests on the pending ASTA-report quote 279797062_7b604467, so it does not discriminate among candidates.\n"
+    mapping_cardinality: "1:1"
+    proposed_experiments:
+      - "Pairwise differential expression of 0662 TH Prkcd Grin2c Glut_9 against 0661, 0664 and 0667 TH Prkcd Grin2c, both directions, by SCORE and LOG_FOLD_CHANGE, on CAP dataset 2365; cite only literature-quoted markers from it.\n"
+      - "Annotation transfer from AM-labelled source cells (per-nucleus run in preparation); target F1 of at least 0.75 at supertype level.\n"
+      - "Verify the Tnnt1 quotes against the full text of PMID:40593635.\n"
+    rationale_generated_at: '2026-12-02T17:43:42+00:00'
+    report_path: reports/thalamus/anteromedial_thalamic_nucleus_excitatory_neuron_summary.md
+    unresolved_questions:
+      - "Which marker, if any, separates 0662 from the Tnnt1-high TH Prkcd Grin2c supertypes (0654, 0655, 0656, 0667)?\n"
+    rationale_source_hash: 9b8560f4
   - id: edge_anteromedial_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0667
     lit_type: anteromedial_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0667
@@ -810,6 +876,12 @@ edges:
       region_fraction: 0.06
       region_fraction_100um: 0.111
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] CS20230722_SUPT_0667 somata lie in the medial and intralaminar thalamus; 6% in AM (strict region_fraction 0.060), although Tnnt1 is high (7.98).\n"
+    rationale_generated_at: '2026-12-02T17:43:42+00:00'
+    report_path: reports/thalamus/anteromedial_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 940a19c5
   - id: edge_anteromedial_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0652
     lit_type: anteromedial_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0652
@@ -880,6 +952,12 @@ edges:
       region_fraction: 0.044
       region_fraction_100um: 0.143
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] CS20230722_SUPT_0652 is a midline-intralaminar supertype with 2% of registered somata in AM; Rspo2 absent and Tnnt1 low.\n"
+    rationale_generated_at: '2026-12-02T17:43:42+00:00'
+    report_path: reports/thalamus/anteromedial_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 663c04df
   - id: edge_anteromedial_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0661
     lit_type: anteromedial_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0661
@@ -950,3 +1028,9 @@ edges:
       region_fraction: 0.061
       region_fraction_100um: 0.125
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] CS20230722_SUPT_0661 has its largest soma share (40%) in the lateral group of the dorsal thalamus; 6% in AM (strict region_fraction 0.061).\n"
+    rationale_generated_at: '2026-12-02T17:43:42+00:00'
+    report_path: reports/thalamus/anteromedial_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 66894cd3
