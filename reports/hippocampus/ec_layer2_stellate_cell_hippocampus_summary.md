@@ -1,6 +1,8 @@
 # entorhinal cortex layer II stellate cell — WMBv1 (CCN20230722) Mapping Report
 *2026-04-27 · Source: `/Users/do12/Documents/GitHub/BICAN_agentic_framework_planning/evidencell/kb/graphs/hippocampus/hippocampus_glutamatergic.yaml`*
 
+**Withdrawn evidence (2026-12-01, #288).** The annotation-transfer results below for Yao 2021 "L2 IT ENTl" → CS20230722_SUPT_0042 came from an AT session whose output was never stored, and the stored run has no such cells. The KB keeps that edge, without the AT evidence and with its confidence and rationale cleared. Treat this report's AT-based conclusions as withdrawn; it will be regenerated after re-mapping (#307) and an AT re-run including entorhinal cells (#306).
+
 ---
 
 ## Introduction

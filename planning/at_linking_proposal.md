@@ -116,6 +116,10 @@ candidates have edges.
 
 ## 3. Short-term fixes (no new model needed; can ship first)
 
+Status (2026-12): 3, 4 and 5 done in #288's PR (`src/evidencell/at_runs.py`:
+loud run catalogue, consistency check in the hook and `qc-content`,
+`at-coverage` statuses, `just at-landing`). 1 and 2 are next.
+
 1. **Guarantee AT-best edges.** Stage B emits the union of top-K and, per
    rank, the AT-best target (optionally every target above an F1 threshold).
    Makes the TRN workaround the default; fixes F1/F2, and with a refresh hook

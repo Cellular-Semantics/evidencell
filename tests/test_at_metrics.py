@@ -899,7 +899,9 @@ def test_at_coverage_run_on_another_taxonomy_is_flagged_not_resolved(cov_kb):
 
     out = at_metrics.format_at_coverage(report, "CCN20230722")
     assert "NO RUN ON CCN20230722 (run on CCN20250428: at_run_20260201_b_mmc_hmba)" in out
-    assert "1 UNRESOLVED" in out
+    # GSE1 has runs, none with "NopeLabel": a label mismatch, not a missing run (#288).
+    assert by_node["no_run_type"]["status"] == "LABEL_NOT_MATCHED"
+    assert "1 LABEL NOT IN ANY RUN" in out
     assert "1 with NO RUN ON CCN20230722" in out
     assert "All declared AT sources resolve" not in out
 

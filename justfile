@@ -99,6 +99,8 @@ refresh-at-metrics *ARGS:
 # Pre-mapping check: which classical nodes' declared at_source_sets have an
 # AT run (resolved) vs not (UNRESOLVED). Report-only; exits non-zero if any
 # UNRESOLVED. Run before map-cell-type; for UNRESOLVED rows run annotation-transfer.
+# "LABEL NOT IN ANY RUN" means the dataset has runs but none has that exact
+# label: fix the label (the closest run labels are shown), don't re-run AT.
 # Scope: named node ids, --region REGION, or (neither) the whole KB.
 # Every row is checked against the one TAXONOMY_ID given. A source whose run
 # targets a different taxonomy shows as "NO RUN ON {taxonomy_id}" and still
@@ -106,6 +108,15 @@ refresh-at-metrics *ARGS:
 # not a gate: gate on named nodes or a single-taxonomy region.
 # Usage: just at-coverage CCN20230722 olm_cell_ca1
 #        just at-coverage CCN20230722 --region hippocampus
+# Reverse AT lookup: every stored AT result whose target is this atlas
+# accession, across all runs, best F1 first, with the lit nodes declaring each
+# source in at_source_sets. Reads runs directly, not mapping edges.
+# Usage: just at-landing CS20230722_SUPT_0036
+#        just at-landing CS20230722_SUPT_0036 --min-f1 0.5
+[group('at_metrics')]
+at-landing accession *ARGS:
+    uv run python -m evidencell.at_runs landing {{accession}} {{ARGS}}
+
 [group('at_metrics')]
 at-coverage taxonomy_id *ARGS:
     uv run python -m evidencell.at_metrics at-coverage {{taxonomy_id}} {{ARGS}}

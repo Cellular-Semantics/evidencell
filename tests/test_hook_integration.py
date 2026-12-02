@@ -1174,3 +1174,47 @@ def test_any_hand_edit_to_a_de_run_is_blocked(tmp_path: Path, name: str):
     r = _run_hook(_write_payload("run_id: de_run_20261202_x\n", file_path=str(target)))
     assert r.returncode == 2, r.stderr
     assert "written only by the importer" in r.stderr
+
+
+# ── AT evidence against stored runs (#288) ────────────────────────────────────
+
+_AT_RUN = "at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1"  # committed; labels incl. DG
+
+
+def _at_yaml(label: str, note: str = "x") -> str:
+    return f"""\
+nodes:
+  - id: type_a
+    name: Type A
+  - id: type_b
+    name: Type B
+edges:
+  - id: edge_1
+    type_a: type_a
+    type_b: type_b
+    evidence:
+      - evidence_type: ANNOTATION_TRANSFER
+        run_ref: {_AT_RUN}
+        source_dataset_accession: GEO:GSE185862
+        source_cluster_label: {label}
+        explanation: {note}
+"""
+
+
+def test_at_label_absent_from_run_blocked():
+    r = _run_hook(_write_payload(_at_yaml("L3 IT ENT")))
+    assert r.returncode == 2, r.stderr
+    assert "AT consistency errors (introduced by this edit)" in r.stderr
+    assert "NOT_IN_RUN" in r.stderr
+
+
+def test_at_finding_already_on_disk_does_not_block_unrelated_edit(tmp_path: Path):
+    kb = tmp_path / "kb" / "graphs" / "test_region"
+    kb.mkdir(parents=True)
+    path = kb / "test.yaml"
+    path.write_text(_at_yaml("L3 IT ENT", note="before"))
+    r = _run_hook({"tool_name": "Edit", "tool_input": {
+        "file_path": str(path), "old_string": "explanation: before",
+        "new_string": "explanation: after"}})
+    assert "AT consistency errors" not in r.stderr
+    assert "1 finding(s) already in this file, not blocking" in r.stderr

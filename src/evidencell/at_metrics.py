@@ -56,6 +56,7 @@ from ._models import (
     AnnotationTransferMetricRow,
     AnnotationTransferResultSet,
 )
+from .at_runs import ATRunError
 from .paths import repo_root
 
 # ─── Taxonomy ancestry lookup (lineage-aware mode) ────────────────────
@@ -556,10 +557,11 @@ def load_result_set(
 
     ``variant`` selects between sibling files (e.g. ``"by_class"`` for
     Chamberland's within-class-normalised result set). ``None`` loads
-    the canonical ``at_results.yaml`` if present, else the *first*
-    ``at_results_*.yaml`` found alphabetically (with a warning) — but
-    callers should pass an explicit ``variant`` whenever a run has
-    multiple files to avoid silent variant-pick.
+    the canonical ``at_results.yaml`` if present, else the only
+    ``at_results_*.yaml``. A run with several variant files and no
+    canonical one raises :class:`~evidencell.at_runs.ATRunError`: which file
+    is meant must be stated (``variant``, or the evidence item's
+    ``f1_source_relpath``), never picked alphabetically (#288).
     """
     runs_root = runs_root or (repo_root() / "kb" / "annotation_transfer_runs")
     run_dir = runs_root / run_ref
@@ -575,12 +577,15 @@ def load_result_set(
 
     if variant is None:
         canonical = run_dir / "at_results.yaml"
-        chosen = canonical if canonical.is_file() else candidates[0]
-        if chosen != canonical and len(candidates) > 1:
-            print(
-                f"WARNING: {run_dir.name} has multiple at_results files; "
-                f"defaulting to {chosen.name}. Pass variant= to disambiguate.",
-                file=sys.stderr,
+        if canonical.is_file():
+            chosen = canonical
+        elif len(candidates) == 1:
+            chosen = candidates[0]
+        else:
+            raise ATRunError(
+                f"{run_dir.name} has several result files "
+                f"{[p.name for p in candidates]} and no at_results.yaml; pass "
+                "variant= (or set f1_source_relpath on the evidence item)."
             )
     else:
         wanted = run_dir / f"at_results_{variant}.yaml"
@@ -735,61 +740,25 @@ def resolve_run_for_source(
     re-running AT against a new atlas version must not churn KB YAML. This
     helper does the operational lookup at map time.
 
-    Resolution is hardened against the three weak points of a naive
-    ``(dataset, taxonomy)`` match:
-
-      1. Scans ``{runs_root}/*/manifest.yaml`` **directly** (not
-         ``index.yaml``), so a stale index cannot cause a silent miss.
-      2. ``(dataset_accession, target_taxonomy)`` is only a coarse filter —
-         it is **not unique** (one dataset can back several runs with
-         different source labelings). The real key is ``source_label``:
-         among coarse matches, only runs whose ``at_results.yaml`` actually
-         contains a row for ``source_label`` survive.
-      3. Fails loud, never silent: multiple survivors → pick the latest by
-         date-stamped run id and warn with the alternatives; zero survivors
-         → return ``None`` (the caller emits a loud NO_EVIDENCE item rather
-         than attaching a wrong source).
-
-    Returns the resolved ``run_ref`` (run id / directory name) or ``None``.
+    Runs are read through :func:`evidencell.at_runs.scan_runs`, which raises
+    :class:`~evidencell.at_runs.ATRunError` for any run it can't read: an
+    unreadable run can't be ruled out, so it is never skipped (#288).
+    ``(dataset_accession, target_taxonomy)`` is a coarse filter; the key is
+    ``source_label``, matched exactly against the run's default result file
+    (a run with several variant files and no ``at_results.yaml`` raises, as
+    which file to read is not stated). Several matching runs: the latest by
+    date-stamped run id, with a warning. None: returns ``None``; use
+    :func:`resolve_source` to learn why.
     """
-    runs_root = runs_root or (repo_root() / "kb" / "annotation_transfer_runs")
-    if not runs_root.is_dir():
-        return None
-
-    # 1 + 2a: coarse filter on (dataset_accession, target_taxonomy) by
-    # scanning manifests directly.
-    coarse: list[str] = []
-    for manifest in sorted(runs_root.glob("*/manifest.yaml")):
-        try:
-            data = yaml.safe_load(manifest.read_text(encoding="utf-8")) or {}
-        except Exception:  # noqa: BLE001 — skip unreadable manifest
-            continue
-        if (
-            data.get("source_dataset_accession") == dataset_accession
-            and data.get("target_taxonomy_id") == target_taxonomy
-        ):
-            run_id = data.get("id") or manifest.parent.name
-            coarse.append(run_id)
-
-    if not coarse:
-        return None
-
-    # 2b: keep only runs whose result set actually contains source_label.
-    survivors: list[str] = []
-    for run_ref in coarse:
-        try:
-            rs = load_result_set(run_ref, runs_root=runs_root)
-        except Exception:  # noqa: BLE001 — un-migrated / missing YAML
-            continue
-        if any(row.source_label == source_label for row in rs.rows):
-            survivors.append(run_ref)
-
+    survivors = [
+        run.run_id for run in _coarse_runs(dataset_accession, runs_root)
+        if run.target_taxonomy == target_taxonomy and source_label in run.labels()
+    ]
     if not survivors:
         return None
     if len(survivors) == 1:
         return survivors[0]
 
-    # 3: multiple survivors — deterministic latest-by-date-stamped-id, warn.
     chosen = sorted(survivors)[-1]
     print(
         f"WARNING: resolve_run_for_source({dataset_accession!r}, "
@@ -798,6 +767,60 @@ def resolve_run_for_source(
         file=sys.stderr,
     )
     return chosen
+
+
+def _coarse_runs(dataset_accession: str, runs_root: Path | None):
+    from .at_runs import scan_runs
+
+    runs_root = runs_root or (repo_root() / "kb" / "annotation_transfer_runs")
+    return [run for run in scan_runs(runs_root).values()
+            if run.dataset_accession == dataset_accession]
+
+
+#: :func:`resolve_source` statuses.
+RESOLVED = "RESOLVED"
+NO_RUN = "NO_RUN"                          # no run of the dataset at all
+NO_RUN_ON_TAXONOMY = "NO_RUN_ON_TAXONOMY"  # label found, but only on other taxonomies
+LABEL_NOT_MATCHED = "LABEL_NOT_MATCHED"    # runs of the dataset exist; none has the label
+
+
+def resolve_source(
+    dataset_accession: str,
+    target_taxonomy: str,
+    source_label: str,
+    *,
+    runs_root: Path | None = None,
+) -> dict:
+    """:func:`resolve_run_for_source` plus the reason when it finds nothing.
+
+    Returns ``{status, run_ref, other_taxonomy_runs, close_labels}``.
+    ``LABEL_NOT_MATCHED`` (the dataset has runs but no run has this exact
+    label: usually a spelling or decoration mismatch) lists the closest
+    labels the runs do have.
+    """
+    from .at_runs import close_labels
+
+    out = {"status": RESOLVED, "run_ref": None, "other_taxonomy_runs": [],
+           "close_labels": []}
+    run_ref = resolve_run_for_source(dataset_accession, target_taxonomy, source_label,
+                                     runs_root=runs_root)
+    if run_ref:
+        out["run_ref"] = run_ref
+        return out
+    coarse = _coarse_runs(dataset_accession, runs_root)
+    if not coarse:
+        out["status"] = NO_RUN
+        return out
+    other = runs_on_other_taxonomies(dataset_accession, target_taxonomy, source_label,
+                                     runs_root=runs_root)
+    if other:
+        out["status"] = NO_RUN_ON_TAXONOMY
+        out["other_taxonomy_runs"] = other
+        return out
+    out["status"] = LABEL_NOT_MATCHED
+    labels = frozenset().union(*(run.all_labels() for run in coarse))
+    out["close_labels"] = close_labels(source_label, labels)
+    return out
 
 
 def runs_on_other_taxonomies(
@@ -818,30 +841,12 @@ def runs_on_other_taxonomies(
 
     Returns ``[{taxonomy_id, run_ref}]`` sorted by taxonomy then run id.
     """
-    runs_root = runs_root or (repo_root() / "kb" / "annotation_transfer_runs")
-    if not runs_root.is_dir():
-        return []
-
-    found: list[dict] = []
-    for manifest in sorted(runs_root.glob("*/manifest.yaml")):
-        try:
-            data = yaml.safe_load(manifest.read_text(encoding="utf-8")) or {}
-        except Exception:  # noqa: BLE001 — skip unreadable manifest
-            continue
-        taxonomy = data.get("target_taxonomy_id")
-        if (
-            data.get("source_dataset_accession") != dataset_accession
-            or not taxonomy
-            or taxonomy == target_taxonomy
-        ):
-            continue
-        run_ref = data.get("id") or manifest.parent.name
-        try:
-            rs = load_result_set(run_ref, runs_root=runs_root)
-        except Exception:  # noqa: BLE001 — un-migrated / missing YAML
-            continue
-        if any(row.source_label == source_label for row in rs.rows):
-            found.append({"taxonomy_id": taxonomy, "run_ref": run_ref})
+    found = [
+        {"taxonomy_id": run.target_taxonomy, "run_ref": run.run_id}
+        for run in _coarse_runs(dataset_accession, runs_root)
+        if run.target_taxonomy and run.target_taxonomy != target_taxonomy
+        and source_label in run.labels()
+    ]
     return sorted(found, key=lambda r: (r["taxonomy_id"], r["run_ref"]))
 
 
@@ -1066,6 +1071,17 @@ def compute_edge_metrics(
     }
 
 
+def variant_for_relpath(relpath: str | None) -> str | None:
+    """``at_results_by_class.yaml`` → ``"by_class"``; ``at_results.yaml`` or
+    None → None (the default file)."""
+    if not relpath or relpath == "at_results.yaml":
+        return None
+    m = re.fullmatch(r"at_results_(.+)\.yaml", Path(relpath).name)
+    if not m:
+        raise ATRunError(f"f1_source_relpath {relpath!r} is not an at_results file name.")
+    return m.group(1)
+
+
 def _yaml_relpath_for(rs: AnnotationTransferResultSet) -> str:
     """Reconstruct the at_results filename from a loaded result set."""
     if rs.normalisation:
@@ -1264,8 +1280,10 @@ def refresh_kb(
                     )
                     continue
                 try:
-                    rs_check = load_result_set(run_ref, runs_root=runs_root)
-                except (FileNotFoundError, ValueError) as exc:
+                    variant = variant_for_relpath(ev.get("f1_source_relpath"))
+                    rs_check = load_result_set(run_ref, variant=variant,
+                                               runs_root=runs_root)
+                except (FileNotFoundError, ValueError, ATRunError) as exc:
                     rows.append(
                         {
                             "edge_id": edge.get("id"),
@@ -1301,6 +1319,7 @@ def refresh_kb(
                     run_ref=run_ref,
                     source_label=src,
                     edge_target=edge_target,
+                    variant=variant,
                     runs_root=runs_root,
                 )
                 old_levels = ev.get("metrics_by_level") or []
@@ -1461,11 +1480,12 @@ def at_coverage(
     id in scope, ``undeclared`` those declaring no ``at_source_sets`` (an
     evidence-extraction gap, listed so it is not mistaken for coverage), and
     ``rows`` one dict per declared source set,
-    ``{node_id, dataset_accession, source_label, run_ref,
-    other_taxonomy_runs}``, where ``run_ref`` is the resolved run id or
-    ``None`` (UNRESOLVED) and ``other_taxonomy_runs`` is
-    ``[{taxonomy_id, run_ref}]`` for an unresolved source that has runs
-    against other taxonomies (empty otherwise).
+    ``{node_id, dataset_accession, source_label, status, run_ref,
+    other_taxonomy_runs, close_labels}`` (see :func:`resolve_source`):
+    ``status`` RESOLVED, NO_RUN (no run of the dataset), NO_RUN_ON_TAXONOMY
+    (``other_taxonomy_runs`` lists where it ran) or LABEL_NOT_MATCHED (the
+    dataset has runs but none has this exact label; ``close_labels`` lists
+    the nearest). A run that can't be read raises ATRunError.
     """
     from . import paths
     from .kb_index import get_index
@@ -1518,24 +1538,18 @@ def at_coverage(
         for src in sources:
             dataset_accession = src.get("dataset_accession")
             source_label = src.get("source_label")
-            run_ref = None
-            other_taxonomy_runs: list[dict] = []
+            resolution = {"status": NO_RUN, "run_ref": None,
+                          "other_taxonomy_runs": [], "close_labels": []}
             if dataset_accession and source_label:
-                run_ref = resolve_run_for_source(
+                resolution = resolve_source(
                     dataset_accession, taxonomy_id, source_label,
                     runs_root=runs_root,
                 )
-                if run_ref is None:
-                    other_taxonomy_runs = runs_on_other_taxonomies(
-                        dataset_accession, taxonomy_id, source_label,
-                        runs_root=runs_root,
-                    )
             rows.append({
                 "node_id": node_id,
                 "dataset_accession": dataset_accession,
                 "source_label": source_label,
-                "run_ref": run_ref,
-                "other_taxonomy_runs": other_taxonomy_runs,
+                **resolution,
             })
     return {"scope": scope, "checked": checked, "undeclared": undeclared, "rows": rows}
 
@@ -1572,6 +1586,9 @@ def format_at_coverage(report: dict, taxonomy_id: str) -> str:
                     for o in r["other_taxonomy_runs"]
                 )
                 run = f"✗ NO RUN ON {taxonomy_id} (run on {others})"
+            elif r.get("status") == LABEL_NOT_MATCHED:
+                close = ", ".join(repr(c) for c in r.get("close_labels") or [])
+                run = "✗ LABEL NOT IN ANY RUN" + (f" (close: {close})" if close else "")
             else:
                 run = "✗ UNRESOLVED"
             lines.append(
@@ -1588,7 +1605,15 @@ def format_at_coverage(report: dict, taxonomy_id: str) -> str:
         )
     missing = [r for r in rows if not r["run_ref"]]
     elsewhere = [r for r in missing if r.get("other_taxonomy_runs")]
-    unresolved = [r for r in missing if not r.get("other_taxonomy_runs")]
+    mismatched = [r for r in missing if r.get("status") == LABEL_NOT_MATCHED]
+    unresolved = [r for r in missing
+                  if not r.get("other_taxonomy_runs") and r not in mismatched]
+    if mismatched:
+        lines.append(
+            f"{len(mismatched)} LABEL NOT IN ANY RUN → the dataset has runs, but "
+            f"none has this exact label. Fix the at_source_sets label to the run's "
+            f"(see 'close'); running annotation-transfer again will not help."
+        )
     if unresolved:
         lines.append(
             f"{len(unresolved)} UNRESOLVED → run `annotation-transfer` for "
@@ -1714,7 +1739,7 @@ def main(argv: list[str] | None = None) -> int:
             report = at_coverage(
                 args.taxonomy_id, node_ids=args.node_ids, region=args.region,
             )
-        except ValueError as exc:
+        except (ValueError, ATRunError) as exc:
             print(f"ERROR: {exc}", file=sys.stderr)
             return 2
         print(format_at_coverage(report, args.taxonomy_id))

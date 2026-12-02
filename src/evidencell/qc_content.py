@@ -46,6 +46,8 @@ from pathlib import Path
 
 import yaml
 
+from evidencell.at_runs import ERROR as AT_ERROR
+from evidencell.at_runs import check_at_consistency
 from evidencell.paths import at_run_index_path, repo_root
 from evidencell.references import load_store, store_exists
 from evidencell.validate import (
@@ -228,6 +230,11 @@ def sweep_kb_file(path: Path, root: Path) -> list[Finding]:
 
     for msg in check_subtype_parents(doc, path):
         findings.append(Finding(rel, ERROR, "subtype_parent", msg))
+
+    # AT evidence and at_source_sets against the stored runs (#288).
+    for at in check_at_consistency(doc):
+        findings.append(Finding(rel, ERROR if at.severity == AT_ERROR else WARN,
+                                "at_consistency", str(at)))
 
     region = _region_of(path, root)
     if region is not None:
@@ -713,6 +720,7 @@ _SUBJECT_PATTERNS: dict[str, tuple[str, ...]] = {
     "flat_citation":       (r"'((?:PMID|DOI):[^']+)'",),
     "ref_pmid":            (r"'((?:PMID|DOI):[^']+)'",),
     "run_ref":             (r"run_ref '([^']+)'",),
+    "at_consistency":      (r"^\[(\w+)\] (\S+) \((.*)\): ",),
     # child -> parent pair: a child may name several parents.
     "subtype_parent":      (r"Node '([^']+)': subtype_of parent '([^']+)'",
                             r"Node '([^']+)'", r"(Cannot resolve subtype_of parents)"),

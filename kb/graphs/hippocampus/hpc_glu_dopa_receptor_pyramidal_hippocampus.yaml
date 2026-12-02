@@ -154,24 +154,44 @@ edges:
       - evidence_type: ANNOTATION_TRANSFER
         run_ref: at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1
         supports: PARTIAL
-        explanation: 'SUPT_0069 (0069 CA1-ProS Glut_1) is the highest-scoring candidate for ventral CA1 pyramidal cells in WMBv1 (shared target with ca1_pc_hippocampus). Yao 2021 CA1-ProS cells (n=1704) map to SUPT_0069 with 59.3% purity and F1=0.744. The ventral CA1 / ventral subiculum location of hpc_glu_dopa_receptor_pyramidal cells suggests they are a subpopulation within CA1-ProS or SUB-ProS supertypes. Without Drd1/Drd2-specific expression data in the atlas, it is not possible to determine which specific supertype(s) capture the dopamine receptor-expressing subset. This edge is provisional and should be upgraded once AT evidence from a ventral hippocampus dataset with D1R/D2R labelling is available.
+        explanation: 'SUPT_0069 (0069 CA1-ProS Glut_1) is the highest-scoring candidate for ventral CA1 pyramidal cells in WMBv1 (shared target with ca1_pc_hippocampus). Yao 2021 CA1-ProS cells (n=1590) map to SUPT_0069 with coverage=0.654, purity=0.999 and F1=0.790 (CA1-ProS Glut subclass F1=0.995). The ventral CA1 / ventral subiculum location of hpc_glu_dopa_receptor_pyramidal cells suggests they are a subpopulation within CA1-ProS or SUB-ProS supertypes. Without Drd1/Drd2-specific expression data in the atlas, it is not possible to determine which specific supertype(s) capture the dopamine receptor-expressing subset. This edge is provisional and should be upgraded once AT evidence from a ventral hippocampus dataset with D1R/D2R labelling is available.
 
           '
         source_dataset_accession: GEO:GSE185862
-        source_cluster_label: CA1-ProS (Yao 2021 subclass)
-        n_cells_total: 1704
+        source_cluster_label: CA1-ProS
+        n_cells_total: 1590
         target_atlas: WMBv1 (CCN20230722)
         method: MapMyCells local (precomputed_stats CCN20230722)
+        f1_source_relpath: at_results.yaml
         metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 01 IT-ET Glut
+            best_target_accession: CS20230722_CLAS_01
+            coverage: 1.0
+            purity: 0.8075165058405281
+            f1_score: 0.8935094127563922
+            n_cells_mapped: 1590
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 016 CA1-ProS Glut
+            best_target_accession: CS20230722_SUBC_016
+            coverage: 0.9936868686868687
+            purity: 0.9962025316455696
+            f1_score: 0.9949431099873578
+            n_cells_mapped: 1574
+            median_bootstrap: 1.0
           - taxonomy_level: SUPERTYPE
-            best_target_name: 0069 CA1-ProS Glut_1
-            f1_score: 0.744
-            n_cells_mapped: 1011
             taxonomy_rank: 1
+            best_target_name: 0069 CA1-ProS Glut_1
             best_target_accession: CS20230722_SUPT_0069
-            coverage: 0.593
-            purity: 0.999
-        best_mapping_rank: 1
+            coverage: 0.6535380507343124
+            purity: 0.9989795918367347
+            f1_score: 0.7901533494753834
+            n_cells_mapped: 979
+            median_bootstrap: 1.0
+        best_mapping_rank: 2
     property_comparisons:
       - property: nt_type
         node_a_value: glutamatergic

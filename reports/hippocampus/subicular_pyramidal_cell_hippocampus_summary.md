@@ -1,6 +1,8 @@
 # subicular pyramidal cell — WMBv1 (CCN20230722) Mapping Report
 *2026-04-27 · Source: `kb/graphs/hippocampus/hippocampus_glutamatergic.yaml`*
 
+**Superseded AT figures (2026-12-01, #288).** The Yao 2021 SUB-ProS figures below (n=471, CS20230722_SUPT_0096 F1=0.798) came from an AT session whose output was never stored. The stored run has 33 SUB-ProS cells, which support the SUB-ProS Glut subclass (F1=0.930) but have no row for CS20230722_SUPT_0096; the KB evidence item now says so and is PARTIAL. Regenerate this report.
+
 ## Introduction
 
 Subicular pyramidal cells are the principal glutamatergic projection neurons of the subiculum, the main output structure of the hippocampal formation. They convey hippocampal output to entorhinal cortex and provide excitatory feedback to CA1, with three electrophysiologically distinct firing classes (regular-firing, weak-burst, strong-burst) described in the classical literature.
