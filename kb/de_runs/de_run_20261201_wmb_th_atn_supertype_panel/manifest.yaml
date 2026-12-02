@@ -1,0 +1,250 @@
+id: de_run_20261201_wmb_th_atn_supertype_panel
+record_type: DifferentialExpressionRun
+kind: DIFFERENTIAL_EXPRESSION
+tool: cap-client 0.4.0 (cap degs)
+taxonomy_id: CCN20230722
+scope:
+  dataset_accession: https://celltype.info/project/803/dataset/2365
+  dataset_name: Whole Mouse Brain Taxonomy, Thalamic excitatory neurons
+cell_sets:
+- id: st0641
+  kind: LABEL
+  labelset: supertype
+  label: 0641 AD Serpinb7 Glut_1
+  accession: CS20230722_SUPT_0641
+  n_cells: 720
+- id: st0642
+  kind: LABEL
+  labelset: supertype
+  label: 0642 AV Col27a1 Glut_1
+  accession: CS20230722_SUPT_0642
+  n_cells: 7531
+- id: st0662
+  kind: LABEL
+  labelset: supertype
+  label: 0662 TH Prkcd Grin2c Glut_9
+  accession: CS20230722_SUPT_0662
+  n_cells: 2900
+- id: rest
+  kind: REST
+  description: 'Every other cell of CAP dataset 2365, the WMBv1 thalamic excitatory neurons partition, which is class [18 TH Glut](CS20230722_CLAS_18) (115,401 cells, 35 supertypes): the 34 supertypes other than the foreground. Not the whole brain.'
+design: PAIRWISE_AND_REST
+comparisons:
+- {id: st0641_vs_st0642, foreground: st0641, background: st0642}
+- {id: st0641_vs_st0662, foreground: st0641, background: st0662}
+- {id: st0641_vs_rest, foreground: st0641, background: rest}
+- {id: st0642_vs_st0641, foreground: st0642, background: st0641}
+- {id: st0642_vs_st0662, foreground: st0642, background: st0662}
+- {id: st0642_vs_rest, foreground: st0642, background: rest}
+- {id: st0662_vs_st0641, foreground: st0662, background: st0641}
+- {id: st0662_vs_st0642, foreground: st0662, background: st0642}
+- {id: st0662_vs_rest, foreground: st0662, background: rest}
+parameters:
+  rankings_fetched:
+  - SCORE
+  - LOG_FOLD_CHANGE
+  limit_per_ranking: 200
+  max_pvalue: 0.01
+  seed: 42
+raw_calls:
+- file: raw/0641_vs_0642_logfc.json
+  sha256: 94a559374db59db8a7a5fa6bb726f2ab716908cf25f50b375bc2bb77d1f1c6b4
+- file: raw/0641_vs_0642_score.json
+  sha256: 59b285b3ee336bab92911fbd39bae045a889a3fd23dd25bc72925e79de2c4427
+- file: raw/0641_vs_0662_logfc.json
+  sha256: 8fc107a98d7b2c6e7fa69773d61dca8877a2df75aea095cb22e209e2aa1845bf
+- file: raw/0641_vs_0662_score.json
+  sha256: 949f40eaf6f2d12d76fe6325f9c827c3586cf8877aefea5540a190b3ca4f5ba6
+- file: raw/0641_vs_rest_logfc.json
+  sha256: 87a35c1d723f03c67b20f3c21f5ce0d676065199668e1a88f31503b15ceb1e9d
+- file: raw/0641_vs_rest_score.json
+  sha256: dc655c169281cdc3ac9c994eb438fbeb63ee756a694870ce1b83af08ea42ac99
+- file: raw/0642_vs_0641_logfc.json
+  sha256: ad1436324de50ce9ec7601871bd28dda54fb84a34da9f10984071816206444d0
+- file: raw/0642_vs_0641_score.json
+  sha256: c537a564af26f4993edee8c9ad87d52d3d36bdca41d8383cef01ccc7b3913fa7
+- file: raw/0642_vs_0662_logfc.json
+  sha256: 455a3b2df442c9e1b83c6d051384e4e9a8f00b56213c9b107376fde51f74ca41
+- file: raw/0642_vs_0662_score.json
+  sha256: 762f2b8689bf21a91dc81899fbb305fa8e6d3eef1e81744907647b244d1781bf
+- file: raw/0642_vs_rest_logfc.json
+  sha256: 86273268c1e32841ebe559116dfb31d3662f6c3288f79c50cf4abd8db240570d
+- file: raw/0642_vs_rest_score.json
+  sha256: 8e40a2e38789f699580b257e8a8c3306aa46a359b9406900230c4d85ef8b9bf2
+- file: raw/0662_vs_0641_logfc.json
+  sha256: 22987c041fd923b0dafbf3e84fb25967d6be43f6a01b4ec096d6729ff18d93e0
+- file: raw/0662_vs_0641_score.json
+  sha256: 0f597ad70cb91e15f62004e17fa0e6d4cfaa843ea515d3b510e51d08eb1c7bbe
+- file: raw/0662_vs_0642_logfc.json
+  sha256: 1214dc70cbdc543d1bfe400525a8761094b3758558e62cf2369d70c16ae391b3
+- file: raw/0662_vs_0642_score.json
+  sha256: 12bd0f394718d42b836b80a4ac5f3fa24b3e239b616fa3ff5466c168013b411c
+- file: raw/0662_vs_rest_logfc.json
+  sha256: 433562fc653bc16aec245f5ac476856be2679245ad574fa41ed92cc51f1bff6c
+- file: raw/0662_vs_rest_score.json
+  sha256: 57ce6a8671cf04afecab358eb4bd384c9ba2e21dc67be719b018dc6938e52a09
+genes_unresolved:
+- name_in_run: 4930426D05Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 4933411O13Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 6330411D24Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 9130017K11Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 9330121J05Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 9330185C12Rik
+  reason: NO_NCBI_GENE
+- name_in_run: B230209E15Rik
+  reason: NO_NCBI_GENE
+- name_in_run: C130073E24Rik
+  reason: NO_NCBI_GENE
+- name_in_run: C230034O21Rik
+  reason: NO_NCBI_GENE
+- name_in_run: Gm10649
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12198
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12703
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12963
+  reason: NO_NCBI_GENE
+- name_in_run: Gm13561
+  reason: NO_NCBI_GENE
+- name_in_run: Gm13816
+  reason: NO_NCBI_GENE
+- name_in_run: Gm14066
+  reason: NO_NCBI_GENE
+- name_in_run: Gm14866
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15270
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15398
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15563
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15577
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15584
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15680
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15918
+  reason: NO_NCBI_GENE
+- name_in_run: Gm16083
+  reason: NO_NCBI_GENE
+- name_in_run: Gm16263
+  reason: NO_NCBI_GENE
+- name_in_run: Gm16267
+  reason: NO_NCBI_GENE
+- name_in_run: Gm19744
+  reason: NO_NCBI_GENE
+- name_in_run: Gm26771
+  reason: NO_NCBI_GENE
+- name_in_run: Gm26871
+  reason: NO_NCBI_GENE
+- name_in_run: Gm27040
+  reason: NO_NCBI_GENE
+- name_in_run: Gm27153
+  reason: NO_NCBI_GENE
+- name_in_run: Gm27246
+  reason: NO_NCBI_GENE
+- name_in_run: Gm28172
+  reason: NO_MATCH
+- name_in_run: Gm28523
+  reason: NO_NCBI_GENE
+- name_in_run: Gm28905
+  reason: NO_NCBI_GENE
+- name_in_run: Gm29088
+  reason: NO_NCBI_GENE
+- name_in_run: Gm29478
+  reason: NO_NCBI_GENE
+- name_in_run: Gm29530
+  reason: NO_NCBI_GENE
+- name_in_run: Gm29695
+  reason: NO_NCBI_GENE
+- name_in_run: Gm30085
+  reason: NO_NCBI_GENE
+- name_in_run: Gm30382
+  reason: NO_NCBI_GENE
+- name_in_run: Gm31087
+  reason: NO_NCBI_GENE
+- name_in_run: Gm31946
+  reason: NO_NCBI_GENE
+- name_in_run: Gm32647
+  reason: NO_NCBI_GENE
+- name_in_run: Gm35438-118020
+  reason: NO_MATCH
+- name_in_run: Gm36903
+  reason: NO_NCBI_GENE
+- name_in_run: Gm37459
+  reason: NO_NCBI_GENE
+- name_in_run: Gm4128
+  reason: NO_NCBI_GENE
+- name_in_run: Gm42901
+  reason: NO_NCBI_GENE
+- name_in_run: Gm43016
+  reason: NO_NCBI_GENE
+- name_in_run: Gm43445
+  reason: NO_NCBI_GENE
+- name_in_run: Gm43647
+  reason: NO_NCBI_GENE
+- name_in_run: Gm44643
+  reason: NO_MATCH
+- name_in_run: Gm44644
+  reason: NO_NCBI_GENE
+- name_in_run: Gm45323
+  reason: NO_MATCH
+- name_in_run: Gm45341
+  reason: NO_NCBI_GENE
+- name_in_run: Gm45353
+  reason: NO_NCBI_GENE
+- name_in_run: Gm45470
+  reason: NO_NCBI_GENE
+- name_in_run: Gm46102
+  reason: NO_NCBI_GENE
+- name_in_run: Gm46212
+  reason: NO_NCBI_GENE
+- name_in_run: Gm47033
+  reason: NO_NCBI_GENE
+- name_in_run: Gm47352
+  reason: NO_NCBI_GENE
+- name_in_run: Gm47405
+  reason: NO_NCBI_GENE
+- name_in_run: Gm47990
+  reason: NO_NCBI_GENE
+- name_in_run: Gm48003
+  reason: NO_NCBI_GENE
+- name_in_run: Gm48091
+  reason: NO_NCBI_GENE
+- name_in_run: Gm48623
+  reason: NO_NCBI_GENE
+- name_in_run: Gm49445
+  reason: NO_NCBI_GENE
+- name_in_run: Gm49698
+  reason: NO_NCBI_GENE
+- name_in_run: Gm49708
+  reason: NO_NCBI_GENE
+- name_in_run: Gm50100
+  reason: NO_NCBI_GENE
+- name_in_run: Gm5149
+  reason: NO_NCBI_GENE
+- name_in_run: Gm9885
+  reason: NO_NCBI_GENE
+- name_in_run: Gm9967
+  reason: NO_NCBI_GENE
+- name_in_run: Kctd16-118202
+  reason: NO_NCBI_GENE
+- name_in_run: Lrrc7-104597
+  reason: NO_NCBI_GENE
+- name_in_run: Pde2a
+  reason: NO_NCBI_GENE
+- name_in_run: Ppp1r18os
+  reason: NO_NCBI_GENE
+- name_in_run: Ptchd1as
+  reason: NO_NCBI_GENE
+- name_in_run: Sox5os2
+  reason: NO_NCBI_GENE
+retrieved_at: '2026-12-01T18:08:16+00:00'
+notes: 'Supertypes of the three anterior thalamic nuclei as WMBv1 names them (0641 AD, 0642 AV; 0662 is one of the Prkcd Grin2c supertypes, the one #279 maps to AM). Migrated (#295 rework) from the 18 v1 runs de_run_20261201_wmb_th_supertype_{A}_vs_{B}_{score|logfc}; raw outputs unchanged, renamed {A}_vs_{B}_{ranking}.json. 0641 and 0662 vs rest fell back to on-demand (no precomputed DE); 0642 vs rest is CAP precomputed, so its logFC is on a different scale from the other eight comparisons.'

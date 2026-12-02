@@ -1,4 +1,5 @@
-"""Rank of each ATN node marker in the 18 WMB TH-Glut supertype DE runs, and its
+"""Rank of each ATN node marker in the WMB TH-Glut supertype DE panel run
+(de_run_20261201_wmb_th_atn_supertype_panel: 9 comparisons x 2 rankings), and its
 atlas expression from TaxonomyDB.expression(). Writes marker_check.tsv next to
 this script. Run from the repo root: uv run python research/thalamus/de_atn_supertypes_20261201/marker_check.py
 """
@@ -26,11 +27,13 @@ CONTEXT = ["Grp", "Serpinb7", "Col27a1", "Npsr1", "Calca", "Calb1", "Col5a1", "C
            "Col25a1", "Cbln1", "Rgs6", "Foxp1", "Ramp3", "Nms", "Klhl14", "Dkk3", "Wnt16",
            "Steap3", "Slc44a5", "Prkca", "Galntl6", "Syndig1l"]
 
-runs = {}
-for d in sorted(Path("kb/de_runs").glob("de_run_20261201_wmb_th_supertype_*")):
-    rows = yaml.safe_load((d / "de_results.yaml").read_text())["rows"]
-    runs[d.name.replace("de_run_20261201_wmb_th_supertype_", "")] = {
-        r["gene"]["name_in_source"]: r for r in rows}
+RUN = Path("kb/de_runs/de_run_20261201_wmb_th_atn_supertype_panel")
+RANK_COL = {"score": "rank_score", "logfc": "rank_log_fold_change"}
+
+# comparison id (st0641_vs_st0642, st0641_vs_rest, ...) -> {gene name in run: row}
+runs = {
+    c["comparison"]: {r["name_in_run"]: r for r in c["genes"]}
+    for c in yaml.safe_load((RUN / "de_results.yaml").read_text())["comparisons"]}
 
 db_path = require_taxonomy_db("CCN20230722")
 db = TaxonomyDB(db_path)
@@ -47,9 +50,9 @@ names = list(genes) + CONTEXT
 ex = db.expression(names, accessions=th_supts, gene_ids=genes)
 
 
-def rank(run, g):
-    r = runs[run].get(g)
-    return str(r["rank"]) if r else "-"
+def rank(comparison, ranking, g):
+    r = runs[comparison].get(g)
+    return str(r[RANK_COL[ranking]]) if r and r.get(RANK_COL[ranking]) else "-"
 
 
 out = []
@@ -70,9 +73,9 @@ for g in names:
         for b in list(CODE) + ["rest"]:
             if a == b:
                 continue
-            bb = CODE.get(b, "rest")
+            bb = f"st{CODE[b]}" if b in CODE else "rest"
             for s in ("score", "logfc"):
-                row[f"{a}>{b}_{s}"] = rank(f"{CODE[a]}_vs_{bb}_{s}", g)
+                row[f"{a}>{b}_{s}"] = rank(f"st{CODE[a]}_vs_{bb}", s, g)
     out.append(row)
 
 cols = list(dict.fromkeys(k for r in out for k in r))

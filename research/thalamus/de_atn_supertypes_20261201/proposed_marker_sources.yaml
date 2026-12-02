@@ -1,119 +1,111 @@
-# Proposed DE-cited MarkerSource entries for the ATN child nodes.
-# NOT applied: the node files are under review on evidencell_3's branch
-# (Kapustina per-nucleus AT). Apply in that PR's gate or after it merges.
+# DE-cited MarkerSource entries for the ATN child nodes, in the v2 shape (#302):
+# cell_set / comparator_set (CellSetSpec) / de_ranking. The hook resolves each to
+# a row of de_run_20261201_wmb_th_atn_supertype_panel ranked under de_ranking;
+# ranks are not copied here (see notes.md for them).
 #
-# Each entry: node file, marker (by symbol / ncbi_gene_id, as on the node),
-# condition, and the MarkerSource to append to that marker's `sources`.
-# Ranks quoted in `notes` are from the stored runs (kb/de_runs/...), named in
-# `notes` because MarkerSource has no field for the ranking or run (see
-# notes.md, tool feedback). Dry-run against the pre-edit hook: see notes.md.
+# status APPLIED: added to the node in PR #295 (additive; the literature source
+#   stays first). status CONDITIONAL: not applied; needs the condition first.
 #
-# ref is the WMBv1 publication (Yao et al. 2023). It is not yet in
-# references/thalamus; add it through the reference ingest path first, or the
-# hook's DOI check blocks the write.
+# ref is the WMBv1 publication (Yao et al. 2023), cited by DOI URL as in
+# kb/graphs/cerebellum and kb/graphs/BG (the thalamus reference store has no
+# entry for it; URL refs are not checked against the store).
 
 proposals:
 
-  # ── AD: Htr2a (supported) ────────────────────────────────────────────────
+  # ── AD: Htr2a — supported (logFC ranking: no score hit in any comparison) ──
   - node_file: kb/graphs/thalamus/anterodorsal_thalamic_nucleus_excitatory_neuron.yaml
     node_id: anterodorsal_thalamic_nucleus_excitatory_neuron
     marker: {symbol: Htr2a, ncbi_gene_id: "NCBIGene:15558"}
-    condition: none (keep existing literature source 281327532_26dbfa46)
+    status: APPLIED
+    literature_source: 281327532_26dbfa46
     sources:
       - ref: https://doi.org/10.1038/s41586-023-06812-z
         marker_type: TRANSCRIPT
         evidence_type: DIFFERENTIAL_EXPRESSION
-        method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0), ranked by log fold change"
+        method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
         scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365)"
-        dataset_accession: https://celltype.info/project/803/dataset/2365
-        labelset: supertype
-        source_label: 0641 AD Serpinb7 Glut_1
+        cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0641 AD Serpinb7 Glut_1, accession: CS20230722_SUPT_0641}
+        comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0642 AV Col27a1 Glut_1, accession: CS20230722_SUPT_0642}
         comparator: "cells of supertype [0642 AV Col27a1 Glut_1](CS20230722_SUPT_0642)"
-        notes: "rank 45/200 by log fold change (run de_run_20261201_wmb_th_supertype_0641_vs_0642_logfc); not in the top 200 by score. Mean expression 2.88 in 0641 vs 0.01 in 0642 (TaxonomyDB.expression)."
+        de_ranking: LOG_FOLD_CHANGE
       - ref: https://doi.org/10.1038/s41586-023-06812-z
         marker_type: TRANSCRIPT
         evidence_type: DIFFERENTIAL_EXPRESSION
-        method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0), ranked by log fold change"
+        method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
         scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365)"
-        dataset_accession: https://celltype.info/project/803/dataset/2365
-        labelset: supertype
-        source_label: 0641 AD Serpinb7 Glut_1
+        cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0641 AD Serpinb7 Glut_1, accession: CS20230722_SUPT_0641}
+        comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0662 TH Prkcd Grin2c Glut_9, accession: CS20230722_SUPT_0662}
         comparator: "cells of supertype [0662 TH Prkcd Grin2c Glut_9](CS20230722_SUPT_0662)"
-        notes: "rank 56/200 by log fold change (run de_run_20261201_wmb_th_supertype_0641_vs_0662_logfc); not in the top 200 by score. Mean expression 2.88 in 0641 vs 0.00 in 0662."
+        de_ranking: LOG_FOLD_CHANGE
       - ref: https://doi.org/10.1038/s41586-023-06812-z
         marker_type: TRANSCRIPT
         evidence_type: DIFFERENTIAL_EXPRESSION
-        method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0), ranked by log fold change"
+        method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
         scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365)"
-        dataset_accession: https://celltype.info/project/803/dataset/2365
-        labelset: supertype
-        source_label: 0641 AD Serpinb7 Glut_1
+        cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0641 AD Serpinb7 Glut_1, accession: CS20230722_SUPT_0641}
         comparator: "all other cells in [WMB Thalamic excitatory neurons](https://celltype.info/project/803/dataset/2365)"
-        notes: "rank 12/200 by log fold change (run de_run_20261201_wmb_th_supertype_0641_vs_rest_logfc). 0641 has the highest Htr2a mean of the 35 TH-Glut supertypes."
+        de_ranking: LOG_FOLD_CHANGE
 
-  # ── AM: Tnnt1 (supported against the ATN siblings, not against the rest of TH-Glut) ──
+  # ── AM: Tnnt1 — supported against the ATN siblings (score), not vs the rest of TH-Glut ──
   - node_file: kb/graphs/thalamus/anteromedial_thalamic_nucleus_excitatory_neuron.yaml
     node_id: anteromedial_thalamic_nucleus_excitatory_neuron
     marker: {symbol: Tnnt1, ncbi_gene_id: "NCBIGene:21955"}
-    condition: none
+    status: APPLIED
+    literature_source: 279797062_7b604467, 279797062_289edc65
     sources:
       - ref: https://doi.org/10.1038/s41586-023-06812-z
         marker_type: TRANSCRIPT
         evidence_type: DIFFERENTIAL_EXPRESSION
-        method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0), ranked by score"
+        method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
         scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365)"
-        dataset_accession: https://celltype.info/project/803/dataset/2365
-        labelset: supertype
-        source_label: 0662 TH Prkcd Grin2c Glut_9
+        cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0662 TH Prkcd Grin2c Glut_9, accession: CS20230722_SUPT_0662}
+        comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0641 AD Serpinb7 Glut_1, accession: CS20230722_SUPT_0641}
         comparator: "cells of supertype [0641 AD Serpinb7 Glut_1](CS20230722_SUPT_0641)"
-        notes: "rank 97/200 by score (run de_run_20261201_wmb_th_supertype_0662_vs_0641_score), 54/200 by log fold change. Mean expression 6.24 in 0662 vs 0.77 in 0641."
+        de_ranking: SCORE
       - ref: https://doi.org/10.1038/s41586-023-06812-z
         marker_type: TRANSCRIPT
         evidence_type: DIFFERENTIAL_EXPRESSION
-        method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0), ranked by score"
+        method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
         scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365)"
-        dataset_accession: https://celltype.info/project/803/dataset/2365
-        labelset: supertype
-        source_label: 0662 TH Prkcd Grin2c Glut_9
+        cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0662 TH Prkcd Grin2c Glut_9, accession: CS20230722_SUPT_0662}
+        comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0642 AV Col27a1 Glut_1, accession: CS20230722_SUPT_0642}
         comparator: "cells of supertype [0642 AV Col27a1 Glut_1](CS20230722_SUPT_0642)"
-        notes: "rank 85/200 by score (run de_run_20261201_wmb_th_supertype_0662_vs_0642_score); not in the top 200 by log fold change. Mean expression 6.24 in 0662 vs 3.68 in 0642. Not in 0662 vs all other TH-Glut cells: 0662 ranks 6th of 35 TH-Glut supertypes for Tnnt1."
+        de_ranking: SCORE
 
-  # ── C1ql2: move AV → AD, CONDITIONAL on a literature quote placing it on AD ──
-  # Remove from the AV node (DE and expression agree it is an AD gene).
-  # Add to the AD node only with a literature quote; the DE below is then
-  # supporting evidence, never the sole citation.
+  # ── C1ql2: an AD gene by DE and expression. CONDITIONAL, not applied. ──
+  # The AV node lists C1ql2 from pending ASTA quote 279797062_7b604467.
+  # Whatever PR verifies that quote against Hintiryan et al. 2025
+  # (PMID:40593635) decides AV's C1ql2; these sources go on AD only with a
+  # literature quote placing C1ql2 there (DE never stands alone).
   - node_file: kb/graphs/thalamus/anterodorsal_thalamic_nucleus_excitatory_neuron.yaml
     node_id: anterodorsal_thalamic_nucleus_excitatory_neuron
     marker: {symbol: C1ql2, ncbi_gene_id: "NCBIGene:226359"}
-    condition: "only once a literature quote placing C1ql2 on AD is added (new marker on this node)"
+    status: CONDITIONAL
+    condition: "a literature quote placing C1ql2 on AD (new marker on this node)"
     sources:
       - ref: https://doi.org/10.1038/s41586-023-06812-z
         marker_type: TRANSCRIPT
         evidence_type: DIFFERENTIAL_EXPRESSION
-        method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0), ranked by score"
+        method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
         scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365)"
-        dataset_accession: https://celltype.info/project/803/dataset/2365
-        labelset: supertype
-        source_label: 0641 AD Serpinb7 Glut_1
+        cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0641 AD Serpinb7 Glut_1, accession: CS20230722_SUPT_0641}
+        comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0642 AV Col27a1 Glut_1, accession: CS20230722_SUPT_0642}
         comparator: "cells of supertype [0642 AV Col27a1 Glut_1](CS20230722_SUPT_0642)"
-        notes: "rank 5/200 by score (run de_run_20261201_wmb_th_supertype_0641_vs_0642_score), 66/200 by log fold change. Mean expression 8.74 in 0641 vs 1.01 in 0642."
+        de_ranking: SCORE
       - ref: https://doi.org/10.1038/s41586-023-06812-z
         marker_type: TRANSCRIPT
         evidence_type: DIFFERENTIAL_EXPRESSION
-        method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0), ranked by score"
+        method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
         scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365)"
-        dataset_accession: https://celltype.info/project/803/dataset/2365
-        labelset: supertype
-        source_label: 0641 AD Serpinb7 Glut_1
+        cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0641 AD Serpinb7 Glut_1, accession: CS20230722_SUPT_0641}
+        comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0662 TH Prkcd Grin2c Glut_9, accession: CS20230722_SUPT_0662}
         comparator: "cells of supertype [0662 TH Prkcd Grin2c Glut_9](CS20230722_SUPT_0662)"
-        notes: "rank 4/200 by score (run de_run_20261201_wmb_th_supertype_0641_vs_0662_score), 25/200 by log fold change. Mean expression 8.74 in 0641 vs 0.11 in 0662."
+        de_ranking: SCORE
       - ref: https://doi.org/10.1038/s41586-023-06812-z
         marker_type: TRANSCRIPT
         evidence_type: DIFFERENTIAL_EXPRESSION
-        method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0), ranked by score"
+        method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
         scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365)"
-        dataset_accession: https://celltype.info/project/803/dataset/2365
-        labelset: supertype
-        source_label: 0641 AD Serpinb7 Glut_1
+        cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0641 AD Serpinb7 Glut_1, accession: CS20230722_SUPT_0641}
         comparator: "all other cells in [WMB Thalamic excitatory neurons](https://celltype.info/project/803/dataset/2365)"
-        notes: "rank 1/200 by score (run de_run_20261201_wmb_th_supertype_0641_vs_rest_score), 10/200 by log fold change. 0641 has the highest C1ql2 mean of the 35 TH-Glut supertypes."
+        de_ranking: SCORE
