@@ -85,12 +85,38 @@ Proposed `at_source_sets` (quotes verified verbatim; in PR #211 body):
 - `dlgn_relay_neuron`: Visual, SUPERSET; quotes `202579938_7a08d6ac`, `202579938_08d61862`.
 - `thalamic_glutamatergic_projection_neuron`: all 5 systems, SUBSET; quotes `7a08d6ac`, `0401b688`, `9ec9148a`, `8271cf07`.
 
+## Decision as declared (2026-11-27, PR #265; supersedes the #211 proposal above)
+
+- **`thalamic_glutamatergic_projection_neuron`: one pooled entry, SUBSET.**
+  - Label `cortex-projecting TC (all 5 systems)`, 1,952 cells.
+  - Source: new derived run `at_run_20261127_phillips2019_pooled_mmc_wmbv1`, which shares the projection run's `mmc_results.csv`.
+  - Quotes: `202579938_fb2109fd`, `717ed27e`, `7a08d6ac`, `0401b688`, `9ec9148a`.
+  - Results:
+    - Coverage 0.991 at class 18 TH Glut (F1 0.996).
+    - Coverage 0.865 at subclass 151 TH Prkcd Grin2c Glut (F1 0.928).
+    - Purity is 1.0 by construction (one label, whole dataset), so read coverage.
+  - Why not five per-system SUBSET entries:
+    - Each system's class purity (0.15–0.25) is diluted by the other four systems, which are also members of the umbrella.
+    - The low per-system F1 (0.26–0.40) would understate the umbrella → 18 TH Glut evidence.
+    - Five correlated AT items would land on one edge.
+  - Why SUBSET, not EXACT: only the major complex for five cortical targets was sampled, and midline cells were avoided.
+- **`dlgn_relay_neuron`: nothing declared.** The Visual-SUPERSET proposal above is dropped. Visual spans LGd, LP and probably LD, and the nucleus is not recorded.
+- **Per-system and per-cluster labels: not declared on any node.**
+
+Follow-ups. Each is also recorded in the node's `at_source_sets` notes.
+- **Nucleus-level nodes (MGB, MD, VA/VL, VB/PO).** None exist yet. Declare per system only if the paper names the dissected nuclei.
+  - Auditory → MGB is the closest to paper-only support.
+  - Motor → VA/VL and Somatosensory → VB+PO would be PARTIAL at best.
+- **Prefrontal → MD: not supported by the paper.** Do not infer it from WMB landings (PVT-PT); that would be circular.
+- **Per-system clusters (Vis_1…Pfr_4): never declare on nucleus nodes.** They were defined "irrespective of nuclear boundaries".
+- **GSE133911** (pooled cells per dissected nucleus × target) is the route to nucleus-level declarations, including dLGN.
+
 ## Status / TODO
 
 - [x] MapMyCells + F1 scoring (both label schemes)
 - [x] Manifests written, `at_metrics migrate`, `just register-at-run`, `just validate-at-results-all` (after #209 fix, merged in #212)
-- [ ] F1 [GATE] review (PR #211)
-- [ ] Author `at_source_sets` + quotes on the two nodes (no edges exist yet, so no edge/confidence changes)
+- [x] F1 [GATE] review (curator-requested declarations, PR #265)
+- [x] Author `at_source_sets` + quotes: umbrella only (pooled SUBSET, PR #265); `dlgn_relay_neuron` deliberately not declared
 - [ ] GSE133911 pooled correlation run (own record)
 - [ ] Follow-ups:
   - PVT (Pfr_3 → CLUS_2621)

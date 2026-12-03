@@ -1,0 +1,355 @@
+{
+  "classical_node_id": "trn_spp1_core_neuron",
+  "classical_node_name": "TRN Spp1+ core GABAergic neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 2,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Spp1": {
+      "method": "PINNED_ID",
+      "symbol": "Spp1",
+      "ncbi_gene_id": "NCBIGene:20750"
+    },
+    "Ecel1": {
+      "method": "PINNED_ID",
+      "symbol": "Ecel1",
+      "ncbi_gene_id": "NCBIGene:13599"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUBC_093",
+      "label": "093 RT-ZI Gnb3 Gaba",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": "GABA",
+      "parent_id": "CS20230722_CLAS_12",
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 3,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:262",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Spp1",
+            "val": 0.4128355208838153,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.529,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.846
+              }
+            ],
+            "coverage": 0.28
+          },
+          {
+            "gene": "-Ecel1",
+            "val": 6.0635353182453535,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.923
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.82,
+        "region_fraction_100um": 0.923,
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.5671321160042965,
+          "n_cells": 264,
+          "target_level": "subclass",
+          "target_name": "093 RT-ZI Gnb3 Gaba",
+          "score": 3
+        }
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "Spp1",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 0.413,
+          "sibling_pct": 0.974
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUBC_331",
+      "label": "331 Peri NN",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": null,
+      "parent_id": "CS20230722_CLAS_33",
+      "discovery_score": {
+        "score": 3,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 3,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:262",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Spp1",
+            "val": 0.5442410395841555,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.885
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "-Ecel1",
+            "val": 0.0395651718566112,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.038
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.002,
+        "region_fraction_100um": 0.005,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUBC_321",
+      "label": "321 Astroependymal NN",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": null,
+      "parent_id": "CS20230722_CLAS_30",
+      "discovery_score": {
+        "score": 3,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 3,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:262",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Spp1",
+            "val": 0.11388468979280338,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.577,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.808
+              }
+            ],
+            "coverage": 0.333
+          },
+          {
+            "gene": "-Ecel1",
+            "val": 0.043794700446737056,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.077
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.007,
+        "region_fraction_100um": 0.025,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "Spp1",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 0.114,
+          "sibling_pct": 0.95
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUBC_330",
+      "label": "330 VLMC NN",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": null,
+      "parent_id": "CS20230722_CLAS_33",
+      "discovery_score": {
+        "score": 3,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 3,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:262",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Spp1",
+            "val": 4.760053748987173,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.962
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "-Ecel1",
+            "val": 0.09591777269961084,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.154
+              }
+            ]
+          }
+        ],
+        "region_evidence": "DESCENDANT_ONLY"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUBC_337",
+      "label": "337 DC NN",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": null,
+      "parent_id": "CS20230722_CLAS_34",
+      "discovery_score": {
+        "score": 1,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 3,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:262",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Spp1",
+            "val": 0.8823343432427522,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.816,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.923
+              }
+            ],
+            "coverage": 0.667
+          },
+          {
+            "gene": "-Ecel1",
+            "val": 0.06384997265388433,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.115
+              }
+            ]
+          }
+        ],
+        "region_evidence": "DESCENDANT_ONLY"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}

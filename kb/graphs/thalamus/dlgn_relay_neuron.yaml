@@ -432,4 +432,1326 @@ nodes:
 
       Member of the thalamic_glutamatergic_projection_neuron family (primary
       end of the trans-thalamic transcriptional axis).
-edges: []
+  - id: CS20230722_CLUS_2650
+    name: 2650 TH Prkcd Grin2c Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2650
+  - id: CS20230722_CLUS_2649
+    name: 2649 TH Prkcd Grin2c Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2649
+  - id: CS20230722_CLUS_2672
+    name: 2672 TH Prkcd Grin2c Glut_8
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2672
+  - id: CS20230722_CLUS_2651
+    name: 2651 TH Prkcd Grin2c Glut_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2651
+  - id: CS20230722_CLUS_2656
+    name: 2656 TH Prkcd Grin2c Glut_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2656
+  - id: CS20230722_SUPT_0655
+    name: 0655 TH Prkcd Grin2c Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0655
+  - id: CS20230722_SUPT_0654
+    name: 0654 TH Prkcd Grin2c Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0654
+  - id: CS20230722_SUPT_0872
+    name: 0872 SCsg Gabrr2 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0872
+  - id: CS20230722_SUPT_0658
+    name: 0658 TH Prkcd Grin2c Glut_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0658
+  - id: CS20230722_SUPT_0657
+    name: 0657 TH Prkcd Grin2c Glut_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0657
+edges:
+  - id: edge_dlgn_relay_neuron_to_CS20230722_CLUS_2650
+    lit_type: dlgn_relay_neuron
+    taxonomy_type: CS20230722_CLUS_2650
+    relationship: skos:closeMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2650 TH Prkcd Grin2c Glut_2; region_fraction_100um=0.646; strict region_fraction=0.476.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: SUPPORT
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGd
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGd to CS20230722_CLUS_2650 — best F1 0.998 at cluster level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 1.0
+            purity: 0.8398340248962656
+            f1_score: 0.9129454217410915
+            n_cells_mapped: 1012
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 1.0
+            purity: 0.8398340248962656
+            f1_score: 0.9129454217410915
+            n_cells_mapped: 1012
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0655 TH Prkcd Grin2c Glut_2
+            best_target_accession: CS20230722_SUPT_0655
+            coverage: 0.9937952430196484
+            purity: 1.0
+            f1_score: 0.9968879668049793
+            n_cells_mapped: 961
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 2650 TH Prkcd Grin2c Glut_2
+            best_target_accession: CS20230722_CLUS_2650
+            coverage: 0.9968879668049793
+            purity: 1.0
+            f1_score: 0.9984415584415585
+            n_cells_mapped: 961
+            median_bootstrap: 1.0
+        best_mapping_rank: 0
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: dorsal lateral geniculate nucleus [UBERON:0002479]
+        node_b_value: Thalamus [MBA:549] count_100um=3549 [painted]; Dorsal part of the lateral geniculate complex [MBA:170] count_100um=2328 [painted]; Dorsal part of the lateral geniculate complex, core [MBA:496345668] count_100um=1841 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.646; strict region_fraction: 0.476; region_evidence: SELF'
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 3.08; cohort_pct 0.867; atlas category: MERFISH'
+        alignment: CONSISTENT
+        notes: val=3.08; cohort percentile 0.867; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 3.28; cohort_pct 0.233'
+        alignment: APPROXIMATE
+        notes: val=3.28; cohort percentile 0.233; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 2.83; cohort_pct 0.200'
+        alignment: APPROXIMATE
+        notes: val=2.83; cohort percentile 0.200; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: MERFISH_REGISTRATION_UNCERTAINTY
+        description: Strict in-region fraction is 0.476 versus 0.646 within 100 um, so the cluster extends beyond the dLGN and is not claimed to be exclusive to it.
+      - caveat_type: SINGLE_DATASET
+        description: Annotation transfer rests on one SMART-seq v4 dataset mapped as raw counts against a UMI-based reference, which could affect cluster-level assignments.
+      - caveat_type: MARKER_NOT_SPECIFIC
+        description: Calb1 and Necab1 are graded shell-enriched genes, so they are APPROXIMATE at population level.
+    discovery_score:
+      score: 9
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:170
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Pvalb
+          val: 3.08445933586891
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.867
+        - gene: Calb1
+          val: 3.27964307678476
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.233
+        - gene: Necab1
+          val: 2.82880882167722
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.2
+      region_fraction: 0.476
+      region_fraction_100um: 0.646
+      region_evidence: SELF
+      at_signal:
+        f1: 0.9984415584415585
+        n_cells: 961
+        target_level: cluster
+        target_name: 2650 TH Prkcd Grin2c Glut_2
+        score: 3
+    confidence: MODERATE
+    confidence_score: 0.65
+    rationale: "[tier:STRONGEST] Annotation transfer of dLGN-microdissected SMART-seq v4 cells gives F1=1.00 to CS20230722_CLUS_2650 in at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1, with location in the dorsal lateral geniculate complex (region_fraction_100um: 0.646, strict region_fraction 0.476); 1 of 3 markers CONSISTENT (Pvalb), Calb1 and Necab1 APPROXIMATE.\n"
+    reconciliation_note: "Paired with the 0655 TH Prkcd Grin2c Glut_2 supertype edge (CS20230722_SUPT_0655); the supertype and this cluster carry the same 8341 cells, so they are the same population at two levels.\n"
+    mapping_cardinality: "1:1"
+    proposed_experiments:
+      - Map an independent UMI-based dLGN dataset onto the taxonomy and target F1 of at least 0.75 at cluster level, attaching AnnotationTransferEvidence.
+      - In situ hybridisation of Pvalb, Calb1 and Necab1 across dLGN core and shell to test whether the cluster spans both zones.
+    rationale_generated_at: '2026-12-01T11:26:40+00:00'
+    report_path: reports/thalamus/dlgn_relay_neuron_summary.md
+    unresolved_questions:
+      - Does the cluster cover both dLGN core and shell given the graded Pvalb versus Calb1/Necab1 axis?
+    rationale_source_hash: b3dfa3e3
+  - id: edge_dlgn_relay_neuron_to_CS20230722_CLUS_2649
+    lit_type: dlgn_relay_neuron
+    taxonomy_type: CS20230722_CLUS_2649
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2649 TH Prkcd Grin2c Glut_1; region_fraction_100um=0.112; strict region_fraction=0.086.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGd
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGd to CS20230722_CLUS_2649 — best F1 0.913 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 1.0
+            purity: 0.8398340248962656
+            f1_score: 0.9129454217410915
+            n_cells_mapped: 1012
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 1.0
+            purity: 0.8398340248962656
+            f1_score: 0.9129454217410915
+            n_cells_mapped: 1012
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0654 TH Prkcd Grin2c Glut_1
+            best_target_accession: CS20230722_SUPT_0654
+            coverage: 0.001034126163391934
+            purity: 0.3333333333333333
+            f1_score: 0.002061855670103093
+            n_cells_mapped: 1
+            median_bootstrap: 0.85
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: dorsal lateral geniculate nucleus [UBERON:0002479]
+        node_b_value: Thalamus [MBA:549] count_100um=6233 [painted]; Ventral posteromedial nucleus of the thalamus [MBA:733] count_100um=4862 [painted]; Ventral posterolateral nucleus of the thalamus [MBA:718] count_100um=1762 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.112; strict region_fraction: 0.086; region_evidence: SELF'
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 7.60; cohort_pct 0.967'
+        alignment: CONSISTENT
+        notes: val=7.60; cohort percentile 0.967; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 1.40; cohort_pct 0.200'
+        alignment: APPROXIMATE
+        notes: val=1.40; cohort percentile 0.200; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 0.21; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.21; cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:170
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Pvalb
+          val: 7.59653504750442
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.967
+        - gene: Calb1
+          val: 1.39746804527729
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.2
+        - gene: Necab1
+          val: 0.211876641285406
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.086
+      region_fraction_100um: 0.112
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] Location is concentrated in the ventral posteromedial thalamus (region_fraction_100um: 0.112) and annotation transfer of the dLGN cells does not reach this cluster at the supertype level.\n"
+    rationale_generated_at: '2026-12-01T11:26:40+00:00'
+    report_path: reports/thalamus/dlgn_relay_neuron_summary.md
+    rationale_source_hash: 2bf95343
+  - id: edge_dlgn_relay_neuron_to_CS20230722_CLUS_2672
+    lit_type: dlgn_relay_neuron
+    taxonomy_type: CS20230722_CLUS_2672
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2672 TH Prkcd Grin2c Glut_8; region_fraction_100um=0.017; strict region_fraction=0.010.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGd
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGd to CS20230722_CLUS_2672 — best F1 0.913 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 1.0
+            purity: 0.8398340248962656
+            f1_score: 0.9129454217410915
+            n_cells_mapped: 1012
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 1.0
+            purity: 0.8398340248962656
+            f1_score: 0.9129454217410915
+            n_cells_mapped: 1012
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: dorsal lateral geniculate nucleus [UBERON:0002479]
+        node_b_value: Thalamus [MBA:549] count_100um=294 [painted]; Lateral posterior nucleus of the thalamus [MBA:218] count_100um=230 [painted]; Hippocampal formation [MBA:1089] count_100um=93 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.017; strict region_fraction: 0.010; region_evidence: SELF'
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 0.34; cohort_pct 0.300'
+        alignment: APPROXIMATE
+        notes: val=0.34; cohort percentile 0.300; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 5.57; cohort_pct 0.400'
+        alignment: APPROXIMATE
+        notes: val=5.57; cohort percentile 0.400; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 9.98; cohort_pct 0.967'
+        alignment: CONSISTENT
+        notes: 'val=9.98; cohort percentile 0.967; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 5
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:170
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Pvalb
+          val: 0.336918883375699
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.3
+        - gene: Calb1
+          val: 5.57266406638967
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.4
+        - gene: Necab1
+          val: 9.98043153081008
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.967
+      region_fraction: 0.01
+      region_fraction_100um: 0.017
+      region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.1
+    rationale: "[tier:CUT] Location is discordant: cells lie mainly in the lateral posterior nucleus (region_fraction_100um: 0.017) and annotation transfer does not reach this cluster.\n"
+    rationale_generated_at: '2026-12-01T11:26:40+00:00'
+    report_path: reports/thalamus/dlgn_relay_neuron_summary.md
+    rationale_source_hash: cf9902ee
+  - id: edge_dlgn_relay_neuron_to_CS20230722_CLUS_2651
+    lit_type: dlgn_relay_neuron
+    taxonomy_type: CS20230722_CLUS_2651
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2651 TH Prkcd Grin2c Glut_3; region_fraction_100um=0.131; strict region_fraction=0.041.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGd
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGd to CS20230722_CLUS_2651 — best F1 0.913 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 1.0
+            purity: 0.8398340248962656
+            f1_score: 0.9129454217410915
+            n_cells_mapped: 1012
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 1.0
+            purity: 0.8398340248962656
+            f1_score: 0.9129454217410915
+            n_cells_mapped: 1012
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: dorsal lateral geniculate nucleus [UBERON:0002479]
+        node_b_value: Thalamus [MBA:549] count_100um=889 [painted]; Medial geniculate complex [MBA:475] count_100um=617 [painted]; Medial geniculate complex, ventral part [MBA:1079] count_100um=409 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.131; strict region_fraction: 0.041; region_evidence: SELF'
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 1.90; cohort_pct 0.733'
+        alignment: CONSISTENT
+        notes: val=1.90; cohort percentile 0.733; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 7.22; cohort_pct 0.700'
+        alignment: CONSISTENT
+        notes: val=7.22; cohort percentile 0.700; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 1.06; cohort_pct 0.133'
+        alignment: APPROXIMATE
+        notes: val=1.06; cohort percentile 0.133; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:170
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Pvalb
+          val: 1.90105710931314
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.733
+        - gene: Calb1
+          val: 7.21626315211981
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.7
+        - gene: Necab1
+          val: 1.0550941079328
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.133
+      region_fraction: 0.041
+      region_fraction_100um: 0.131
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] Location is concentrated in the medial geniculate complex (region_fraction_100um: 0.131) rather than the dLGN, and annotation transfer of the dLGN cells does not reach this cluster.\n"
+    rationale_generated_at: '2026-12-01T11:26:40+00:00'
+    report_path: reports/thalamus/dlgn_relay_neuron_summary.md
+    rationale_source_hash: '09699749'
+  - id: edge_dlgn_relay_neuron_to_CS20230722_CLUS_2656
+    lit_type: dlgn_relay_neuron
+    taxonomy_type: CS20230722_CLUS_2656
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2656 TH Prkcd Grin2c Glut_5; region_fraction_100um=0.408; strict region_fraction=0.200.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGd
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGd to CS20230722_CLUS_2656 — best F1 0.913 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 1.0
+            purity: 0.8398340248962656
+            f1_score: 0.9129454217410915
+            n_cells_mapped: 1012
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 1.0
+            purity: 0.8398340248962656
+            f1_score: 0.9129454217410915
+            n_cells_mapped: 1012
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0658 TH Prkcd Grin2c Glut_5
+            best_target_accession: CS20230722_SUPT_0658
+            coverage: 0.004136504653567736
+            purity: 0.25
+            f1_score: 0.008138351983723296
+            n_cells_mapped: 4
+            median_bootstrap: 0.96
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 2656 TH Prkcd Grin2c Glut_5
+            best_target_accession: CS20230722_CLUS_2656
+            coverage: 0.002074688796680498
+            purity: 0.6666666666666666
+            f1_score: 0.004136504653567735
+            n_cells_mapped: 2
+            median_bootstrap: 0.9099999999999999
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: dorsal lateral geniculate nucleus [UBERON:0002479]
+        node_b_value: Thalamus [MBA:549] count_100um=99 [painted]; Lateral dorsal nucleus of thalamus [MBA:155] count_100um=42 [painted]; Dorsal part of the lateral geniculate complex [MBA:170] count_100um=42 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.408; strict region_fraction: 0.200; region_evidence: SELF'
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 0.92; cohort_pct 0.667'
+        alignment: CONSISTENT
+        notes: val=0.92; cohort percentile 0.667; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 4.50; cohort_pct 0.300'
+        alignment: APPROXIMATE
+        notes: val=4.50; cohort percentile 0.300; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 7.92; cohort_pct 0.533'
+        alignment: CONSISTENT
+        notes: val=7.92; cohort percentile 0.533; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:170
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Pvalb
+          val: 0.91834297862254
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.667
+        - gene: Calb1
+          val: 4.50465634827241
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.3
+        - gene: Necab1
+          val: 7.91796082303716
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.533
+      region_fraction: 0.2
+      region_fraction_100um: 0.408
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] Only 2 mapped cells reach this cluster from the dLGN-microdissected cells and region_fraction_100um is 0.408, with the lateral dorsal nucleus leading.\n"
+    rationale_generated_at: '2026-12-01T11:26:40+00:00'
+    report_path: reports/thalamus/dlgn_relay_neuron_summary.md
+    rationale_source_hash: bf7304fd
+  - id: edge_dlgn_relay_neuron_to_CS20230722_SUPT_0655
+    lit_type: dlgn_relay_neuron
+    taxonomy_type: CS20230722_SUPT_0655
+    relationship: skos:closeMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0655 TH Prkcd Grin2c Glut_2; region_fraction_100um=0.646; strict region_fraction=0.476.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: SUPPORT
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGd
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGd to CS20230722_SUPT_0655 — best F1 0.997 at supertype level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 1.0
+            purity: 0.8398340248962656
+            f1_score: 0.9129454217410915
+            n_cells_mapped: 1012
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 1.0
+            purity: 0.8398340248962656
+            f1_score: 0.9129454217410915
+            n_cells_mapped: 1012
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0655 TH Prkcd Grin2c Glut_2
+            best_target_accession: CS20230722_SUPT_0655
+            coverage: 0.9937952430196484
+            purity: 1.0
+            f1_score: 0.9968879668049793
+            n_cells_mapped: 961
+            median_bootstrap: 1.0
+        best_mapping_rank: 1
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dorsal lateral geniculate nucleus [UBERON:0002479]
+        node_b_value: Thalamus [MBA:549] count_100um=3549 [painted]; Dorsal part of the lateral geniculate complex [MBA:170] count_100um=2328 [painted]; Dorsal part of the lateral geniculate complex, core [MBA:496345668] count_100um=1841 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.646; strict region_fraction: 0.476; region_evidence: SELF'
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 3.08; cohort_pct 0.882; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.08; cohort percentile 0.882; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 3.28; cohort_pct 0.353; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=3.28; cohort percentile 0.353; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 2.83; cohort_pct 0.294; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=2.83; cohort percentile 0.294; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: MERFISH_REGISTRATION_UNCERTAINTY
+        description: Strict in-region fraction is 0.476 versus 0.646 within 100 um, so spatial registration could account for part of the soma spread beyond the dLGN.
+      - caveat_type: SINGLE_DATASET
+        description: Annotation transfer rests on one SMART-seq v4 dataset mapped as raw counts against a UMI-based reference.
+      - caveat_type: MARKER_NOT_SPECIFIC
+        description: Calb1 and Necab1 are graded shell-enriched genes, so they are APPROXIMATE at population level.
+    discovery_score:
+      score: 9
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:170
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Pvalb
+          val: 3.08445933586891
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.882
+          coverage: 1.0
+        - gene: Calb1
+          val: 3.27964307678476
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.353
+          coverage: 1.0
+        - gene: Necab1
+          val: 2.82880882167722
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.294
+          coverage: 1.0
+      region_fraction: 0.476
+      region_fraction_100um: 0.646
+      region_evidence: SELF
+      at_signal:
+        f1: 0.9968879668049793
+        n_cells: 961
+        target_level: supertype
+        target_name: 0655 TH Prkcd Grin2c Glut_2
+        score: 3
+    confidence: MODERATE
+    confidence_score: 0.65
+    rationale: "[tier:STRONGEST] Annotation transfer of dLGN-microdissected SMART-seq v4 cells gives F1=1.00 to CS20230722_SUPT_0655 in at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1, with location in the dorsal lateral geniculate complex (region_fraction_100um: 0.646); 1 of 3 markers CONSISTENT (Pvalb) while Calb1 and Necab1 are APPROXIMATE as graded shell-enriched genes.\n"
+    reconciliation_note: "Paired with its single best child cluster edge (2650 TH Prkcd Grin2c Glut_2); both carry the same 8341 cells and child-cluster coverage 1.000, so the supertype behaves as one cluster and is written as closeMatch 1:1 rather than broadMatch.\n"
+    mapping_cardinality: "1:1"
+    proposed_experiments:
+      - Map an independent UMI-based dLGN dataset onto the taxonomy and target F1 of at least 0.75 at supertype level, attaching AnnotationTransferEvidence.
+      - In situ hybridisation of Pvalb, Calb1 and Necab1 across dLGN core and shell to test whether the supertype spans both zones.
+    rationale_generated_at: '2026-12-01T11:26:40+00:00'
+    report_path: reports/thalamus/dlgn_relay_neuron_summary.md
+    unresolved_questions:
+      - Does the supertype cover both dLGN core and shell given the graded Pvalb versus Calb1/Necab1 axis?
+      - Trawl literature for quantitative Calb1 and Necab1 gradients along the mouse dLGN core-shell axis to anchor the single-source marker evidence.
+    rationale_source_hash: 2d0c4c50
+  - id: edge_dlgn_relay_neuron_to_CS20230722_SUPT_0654
+    lit_type: dlgn_relay_neuron
+    taxonomy_type: CS20230722_SUPT_0654
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0654 TH Prkcd Grin2c Glut_1; region_fraction_100um=0.103; strict region_fraction=0.065.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGd
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGd to CS20230722_SUPT_0654 — best F1 0.913 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 1.0
+            purity: 0.8398340248962656
+            f1_score: 0.9129454217410915
+            n_cells_mapped: 1012
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 1.0
+            purity: 0.8398340248962656
+            f1_score: 0.9129454217410915
+            n_cells_mapped: 1012
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0654 TH Prkcd Grin2c Glut_1
+            best_target_accession: CS20230722_SUPT_0654
+            coverage: 0.001034126163391934
+            purity: 0.3333333333333333
+            f1_score: 0.002061855670103093
+            n_cells_mapped: 1
+            median_bootstrap: 0.85
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dorsal lateral geniculate nucleus [UBERON:0002479]
+        node_b_value: Thalamus [MBA:549] count_100um=17353 [painted]; Ventral posteromedial nucleus of the thalamus [MBA:733] count_100um=8283 [painted]; Posterior complex of the thalamus [MBA:1020] count_100um=4813 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.103; strict region_fraction: 0.065; region_evidence: SELF'
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 5.77; cohort_pct 0.941; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=5.77; cohort percentile 0.941; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.964)'
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 3.60; cohort_pct 0.412; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=3.60; cohort percentile 0.412; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 0.25; cohort_pct 0.000; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.25; cohort percentile 0.000; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:170
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Pvalb
+          val: 5.77242979458627
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.941
+          coverage: 1.0
+        - gene: Calb1
+          val: 3.59789066899518
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.412
+          coverage: 1.0
+        - gene: Necab1
+          val: 0.24892018645108552
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+          coverage: 1.0
+      region_fraction: 0.065
+      region_fraction_100um: 0.103
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] Location is concentrated in the ventral posteromedial thalamus (region_fraction_100um: 0.103) and dLGN cells barely transfer to this supertype.\n"
+    rationale_generated_at: '2026-12-01T11:26:40+00:00'
+    report_path: reports/thalamus/dlgn_relay_neuron_summary.md
+    rationale_source_hash: 0a47cbd5
+  - id: edge_dlgn_relay_neuron_to_CS20230722_SUPT_0872
+    lit_type: dlgn_relay_neuron
+    taxonomy_type: CS20230722_SUPT_0872
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0872 SCsg Gabrr2 Gaba_1; region_fraction_100um=0.132; strict region_fraction=0.108.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: NO_EVIDENCE
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGd
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: Declared AT source 'LGd' does not transfer to CS20230722_SUPT_0872 — no metrics rows in at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 reach this target's lineage.
+        correspondence: EXACT
+        run_ref: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dorsal lateral geniculate nucleus [UBERON:0002479]
+        node_b_value: Midbrain [MBA:313] count_100um=613 [painted]; Superior colliculus, sensory related [MBA:302] count_100um=358 [painted]; Superior colliculus, superficial gray layer [MBA:842] count_100um=300 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.132; strict region_fraction: 0.108; region_evidence: SELF'
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 0.24; cohort_pct 0.118; child-coverage 0.727'
+        alignment: APPROXIMATE
+        notes: val=0.24; cohort percentile 0.118; child-cluster coverage 0.727; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 0.19; cohort_pct 0.000; child-coverage 0.818'
+        alignment: CONSISTENT
+        notes: val=0.19; cohort percentile 0.000; child-cluster coverage 0.818; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 0.50; cohort_pct 0.118; child-coverage 0.909'
+        alignment: APPROXIMATE
+        notes: val=0.50; cohort percentile 0.118; child-cluster coverage 0.909; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:170
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Pvalb
+          val: 0.24071068164501366
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.853
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.118
+          coverage: 0.727
+        - gene: Calb1
+          val: 0.18582931670793074
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.905
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+          coverage: 0.818
+        - gene: Necab1
+          val: 0.4994622423226417
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.953
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.118
+          coverage: 0.909
+      region_fraction: 0.108
+      region_fraction_100um: 0.132
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] Superficial superior colliculus GABAergic population (region_fraction_100um: 0.132) with no transfer of dLGN cells to this supertype.\n"
+    rationale_generated_at: '2026-12-01T11:26:40+00:00'
+    report_path: reports/thalamus/dlgn_relay_neuron_summary.md
+    rationale_source_hash: 45edf04d
+  - id: edge_dlgn_relay_neuron_to_CS20230722_SUPT_0658
+    lit_type: dlgn_relay_neuron
+    taxonomy_type: CS20230722_SUPT_0658
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0658 TH Prkcd Grin2c Glut_5; region_fraction_100um=0.077; strict region_fraction=0.028.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGd
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGd to CS20230722_SUPT_0658 — best F1 0.913 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 1.0
+            purity: 0.8398340248962656
+            f1_score: 0.9129454217410915
+            n_cells_mapped: 1012
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 1.0
+            purity: 0.8398340248962656
+            f1_score: 0.9129454217410915
+            n_cells_mapped: 1012
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0658 TH Prkcd Grin2c Glut_5
+            best_target_accession: CS20230722_SUPT_0658
+            coverage: 0.004136504653567736
+            purity: 0.25
+            f1_score: 0.008138351983723296
+            n_cells_mapped: 4
+            median_bootstrap: 0.96
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dorsal lateral geniculate nucleus [UBERON:0002479]
+        node_b_value: Thalamus [MBA:549] count_100um=2256 [painted]; Lateral dorsal nucleus of thalamus [MBA:155] count_100um=1952 [painted]; medial forebrain bundle system [MBA:991] count_100um=710 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.077; strict region_fraction: 0.028; region_evidence: SELF'
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 1.43; cohort_pct 0.765; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=1.43; cohort percentile 0.765; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 4.87; cohort_pct 0.471; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=4.87; cohort percentile 0.471; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 7.32; cohort_pct 0.706; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.32; cohort percentile 0.706; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 4
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:170
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Pvalb
+          val: 1.4285997655744322
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.765
+          coverage: 1.0
+        - gene: Calb1
+          val: 4.8696576139104
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.471
+          coverage: 1.0
+        - gene: Necab1
+          val: 7.319870543620082
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.706
+          coverage: 1.0
+      region_fraction: 0.028
+      region_fraction_100um: 0.077
+      region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.1
+    rationale: "[tier:CUT] Location is discordant: cells lie mainly in the lateral dorsal nucleus (region_fraction_100um: 0.077) and dLGN cells barely transfer to this supertype.\n"
+    rationale_generated_at: '2026-12-01T11:26:40+00:00'
+    report_path: reports/thalamus/dlgn_relay_neuron_summary.md
+    rationale_source_hash: 870868f2
+  - id: edge_dlgn_relay_neuron_to_CS20230722_SUPT_0657
+    lit_type: dlgn_relay_neuron
+    taxonomy_type: CS20230722_SUPT_0657
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0657 TH Prkcd Grin2c Glut_4; region_fraction_100um=0.024; strict region_fraction=0.005.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGd
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGd to CS20230722_SUPT_0657 — best F1 0.913 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 1.0
+            purity: 0.8398340248962656
+            f1_score: 0.9129454217410915
+            n_cells_mapped: 1012
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 1.0
+            purity: 0.8398340248962656
+            f1_score: 0.9129454217410915
+            n_cells_mapped: 1012
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dorsal lateral geniculate nucleus [UBERON:0002479]
+        node_b_value: Thalamus [MBA:549] count_100um=585 [painted]; Submedial nucleus of the thalamus [MBA:366] count_100um=322 [painted]; Lateral posterior nucleus of the thalamus [MBA:218] count_100um=301 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.024; strict region_fraction: 0.005; region_evidence: SELF'
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 0.81; cohort_pct 0.588; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.81; cohort percentile 0.588; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 7.92; cohort_pct 0.765; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.92; cohort percentile 0.765; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 6.13; cohort_pct 0.588; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.13; cohort percentile 0.588; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 4
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:170
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Pvalb
+          val: 0.8144342605872426
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.588
+          coverage: 1.0
+        - gene: Calb1
+          val: 7.9242555941762545
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.765
+          coverage: 1.0
+        - gene: Necab1
+          val: 6.133134354968689
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.588
+          coverage: 1.0
+      region_fraction: 0.005
+      region_fraction_100um: 0.024
+      region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.1
+    rationale: "[tier:CUT] Location is discordant: cells lie mainly in the submedial and lateral posterior nuclei (region_fraction_100um: 0.024).\n"
+    rationale_generated_at: '2026-12-01T11:26:40+00:00'
+    report_path: reports/thalamus/dlgn_relay_neuron_summary.md
+    rationale_source_hash: 78d994de

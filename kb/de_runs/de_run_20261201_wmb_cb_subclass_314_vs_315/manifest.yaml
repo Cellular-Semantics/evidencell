@@ -1,0 +1,60 @@
+id: de_run_20261201_wmb_cb_subclass_314_vs_315
+record_type: DifferentialExpressionRun
+kind: DIFFERENTIAL_EXPRESSION
+tool: cap-client 0.4.0 (cap degs)
+taxonomy_id: CCN20230722
+scope:
+  dataset_accession: https://celltype.info/project/803/dataset/2364
+  dataset_name: Whole Mouse Brain Taxonomy, Cerebellar neurons
+cell_sets:
+- id: granule
+  kind: LABEL
+  labelset: subclass
+  label: 314 CB Granule Glut
+  accession: CS20230722_SUBC_314
+  n_cells: 133778
+- id: ubc
+  kind: LABEL
+  labelset: subclass
+  label: 315 DCO UBC Glut
+  accession: CS20230722_SUBC_315
+design: CUSTOM
+comparisons:
+- {id: granule_vs_ubc, foreground: granule, background: ubc}
+parameters:
+  rankings_fetched:
+  - SCORE
+  - LOG_FOLD_CHANGE
+  limit_per_ranking: 50
+  max_pvalue: 0.01
+  seed: 42
+raw_calls:
+- file: raw/vs_315_score.json
+  sha256: 7b3cf7217609c6f4b9ca7299a51bfd8182fd1861d6b9798471c397a6c63f02f4
+- file: raw/vs_315_logfc.json
+  sha256: aad7f5d65d01f1ad9ae8853141820d91f2ed18549c6f741f6900a9336434e70d
+genes_unresolved:
+- name_in_run: 4930473D10Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 6530403H02Rik
+  reason: NO_NCBI_GENE
+- name_in_run: A330070K13Rik
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12027
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15520
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15680
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15723
+  reason: NO_NCBI_GENE
+- name_in_run: Gm26543
+  reason: NO_NCBI_GENE
+- name_in_run: Gm35438-118020
+  reason: NO_MATCH
+- name_in_run: Gm42912
+  reason: NO_NCBI_GENE
+- name_in_run: Gm48091
+  reason: NO_NCBI_GENE
+retrieved_at: '2026-12-01T11:00:04+00:00'
+notes: WMBv1 cerebellar neurons partition (one of 16 WMB partitions on CAP). Migrated (#302) from the v1 runs de_run_20261201_wmb_cb_subclass_314_vs_315_score and _logfc; raw outputs unchanged.

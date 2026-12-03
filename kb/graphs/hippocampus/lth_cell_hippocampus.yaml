@@ -17,6 +17,17 @@ nodes:
       id: NCBITaxon:10090
       label: Mus musculus
       name_in_source: "Mice (MeSH organisms of cited primary papers; inferred, #216)"
+    at_source_sets:
+      - dataset_accession: GEO:GSE185862
+        source_label: Sst
+        correspondence: SUPERSET
+        sources:
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_067bdbb3
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: The Sst subclass is the main MGE Sst subclass (11 supertypes, distinct from long-range Sst Chodl). The node's only defining marker is Sst and it sits in stratum oriens, so it falls inside this broad subclass.
     anatomical_location:
       - id: UBERON:0014552
         label: CA1 stratum oriens
@@ -47,8 +58,7 @@ nodes:
     negative_markers: []
     neuropeptides: []
     cl_mapping:
-    definition_references:
-      - PMID:34250732
+    definition_references: []
     is_terminal: false
     notes: 'Stub from cite-traverse (2026-04-10). THIN EVIDENCE — single study (Hewitt et al. 2021) using physiological clustering of SST-Cre Ai14 cells. May overlap with oriens-oriens or other SST+ subtypes. Needs targeted lit search.
 

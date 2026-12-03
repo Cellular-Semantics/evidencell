@@ -378,7 +378,7 @@ nodes:
             quote_key: "247159795_aeeef91c"
     at_source_sets:
       - dataset_accession: GEO:GSE182211
-        source_label: LGv/IGL GABA (GABA2-6)
+        source_label: LGv/IGL GABA (GABA3-6)
         correspondence: SUBSET
         sources:
           - ref: "PMID:34473054"
@@ -394,12 +394,21 @@ nodes:
             scope: "mouse, macaque and human GABAergic types"
             quote_key: "237389962_23c05f79"
         notes: >
-          Pooled label over the five published GEO clusters GABA2 (26), GABA3
-          (42), GABA4 (19), GABA5 (126) and GABA6 (82); 295 cells, scored in
-          derived run at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1.
-          Figure 4C places G2, G3 and G5 in LGv, G6 in IGL and G4 in both; the
-          text also lists LP, but no GABA2-6 dot is in LP and only 3 of 295
-          cells came from the LP dissection. SUBSET because Figure 4C also
+          Pooled label over four published GEO clusters, GABA3 (42), GABA4
+          (19), GABA5 (126) and GABA6 (82); 269 cells, scored in derived run
+          at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1. Figure 4C places
+          G3 and G5 in LGv, G6 in IGL and G4 in both; the text also lists LP,
+          but no GABA2-6 dot is in LP and only 3 of 269 cells came from the
+          LP dissection. GABA2 EXCLUDED (curator decision 2026-12-01,
+          #249/#262/#283; label was "LGv/IGL GABA (GABA2-6)", 295 cells):
+          although Figure 4C places G2 in LGv, only 3 of its 26 cells came
+          from the LGv dissection and 24/26 land in WMBv1 0465 ZI Pax6
+          Gaba_7 (F1 0.96, purity 1.0), so it is most likely zona incerta
+          contamination. Dropping it removes the spurious ZI Pax6 component
+          from this pool (101 ZI Pax6 Gaba 46 -> 20 cells) and raises best
+          subclass F1 (203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba) from 0.66 to
+          0.70; best targets are unchanged. GABA2 is also not declared on
+          vlgn_gabaergic_neuron. SUBSET because Figure 4C also
           places Chrna2 (Sox14+ dLGN interneuron cluster, kept in the dLGN
           interneuron pool) in LGv. Label key:
           planning/content-notes/thalamus_bakken2021_labels.md.
@@ -465,4 +474,1503 @@ nodes:
       occupy both vLGNe and vLGNi, and vLGNe has four subtype-specific
       sublaminae (Sabbagh et al., 2020; PMID:32497303, quote
       219328889_a1d23e11). Properties recorded here pool these populations.
-edges: []
+  - id: CS20230722_CLUS_3652
+    name: 3652 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_3652
+  - id: CS20230722_CLUS_3649
+    name: 3649 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_3649
+  - id: CS20230722_CLUS_3655
+    name: 3655 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_3655
+  - id: CS20230722_CLUS_3654
+    name: 3654 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_3654
+  - id: CS20230722_CLUS_3644
+    name: 3644 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_3644
+  - id: CS20230722_SUPT_0837
+    name: 0837 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0837
+  - id: CS20230722_SUPT_0840
+    name: 0840 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0840
+  - id: CS20230722_SUPT_0838
+    name: 0838 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0838
+  - id: CS20230722_SUPT_0835
+    name: 0835 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0835
+  - id: CS20230722_SUPT_0872
+    name: 0872 SCsg Gabrr2 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0872
+  - id: CS20230722_SUBC_203
+    name: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUBC_203
+  - id: CS20230722_SUBC_109
+    name: 109 LGv-ZI Otx2 Gaba
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUBC_109
+edges:
+  - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_CLUS_3652
+    lit_type: lgv_igl_gabaergic_neuron
+    taxonomy_type: CS20230722_CLUS_3652
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 3652 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3; region_fraction_100um=0.889; strict region_fraction=0.667.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGv/IGL GABA (GABA3-6)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGv/IGL GABA (GABA3-6) to CS20230722_CLUS_3652 — best F1 0.699 at subclass level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 0.5430711610486891
+            purity: 0.24288107202680068
+            f1_score: 0.3356481481481482
+            n_cells_mapped: 145
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
+            best_target_accession: CS20230722_SUBC_203
+            coverage: 0.5375939849624061
+            purity: 1.0
+            f1_score: 0.6992665036674817
+            n_cells_mapped: 143
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0836 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3
+            best_target_accession: CS20230722_SUPT_0836
+            coverage: 0.06640625
+            purity: 1.0
+            f1_score: 0.12454212454212454
+            n_cells_mapped: 17
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 3652 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3
+            best_target_accession: CS20230722_CLUS_3652
+            coverage: 0.004464285714285714
+            purity: 1.0
+            f1_score: 0.008888888888888887
+            n_cells_mapped: 1
+            median_bootstrap: 1.0
+        best_mapping_rank: 2
+        f1_source_relpath: at_results.yaml
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: ventral lateral geniculate nucleus [UBERON:0002480]; intergeniculate leaflet of the lateral geniculate complex [UBERON:0035975]
+        node_b_value: Thalamus [MBA:549] count_100um=9 [painted]; Intergeniculate leaflet of the lateral geniculate complex [MBA:27] count_100um=8 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=6 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.889; strict region_fraction: 0.667; region_evidence: SELF'
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 5.60; cohort_pct 0.952; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=5.60; cohort percentile 0.952; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gata2
+        node_a_value: Gata2 — defining marker
+        node_b_value: 'Gata2: 5.34; cohort_pct 0.988'
+        alignment: CONSISTENT
+        notes: 'val=5.34; cohort percentile 0.988; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+    caveats: []
+    discovery_score:
+      score: 7
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:178,MBA:27
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sox14
+          val: 5.60172020766749
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.952
+        - gene: Gata2
+          val: 5.33536839023374
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.988
+      region_fraction: 0.667
+      region_fraction_100um: 0.889
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.05
+    rationale: "[tier:CUT] A single source cell lands on this cluster (F1=0.01); IGL-located with high Sox14 and Gata2, but no transfer support.\n"
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
+    report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
+    rationale_source_hash: b75c02f4
+  - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_CLUS_3649
+    lit_type: lgv_igl_gabaergic_neuron
+    taxonomy_type: CS20230722_CLUS_3649
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 3649 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3; region_fraction_100um=0.727; strict region_fraction=0.406.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGv/IGL GABA (GABA3-6)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGv/IGL GABA (GABA3-6) to CS20230722_CLUS_3649 — best F1 0.699 at subclass level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 0.5430711610486891
+            purity: 0.24288107202680068
+            f1_score: 0.3356481481481482
+            n_cells_mapped: 145
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
+            best_target_accession: CS20230722_SUBC_203
+            coverage: 0.5375939849624061
+            purity: 1.0
+            f1_score: 0.6992665036674817
+            n_cells_mapped: 143
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0836 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3
+            best_target_accession: CS20230722_SUPT_0836
+            coverage: 0.06640625
+            purity: 1.0
+            f1_score: 0.12454212454212454
+            n_cells_mapped: 17
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 3649 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3
+            best_target_accession: CS20230722_CLUS_3649
+            coverage: 0.03125
+            purity: 1.0
+            f1_score: 0.06060606060606061
+            n_cells_mapped: 7
+            median_bootstrap: 1.0
+        best_mapping_rank: 2
+        f1_source_relpath: at_results.yaml
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: ventral lateral geniculate nucleus [UBERON:0002480]; intergeniculate leaflet of the lateral geniculate complex [UBERON:0035975]
+        node_b_value: Thalamus [MBA:549] count_100um=32 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=24 [painted]; Dorsal part of the lateral geniculate complex [MBA:170] count_100um=21 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.727; strict region_fraction: 0.406; region_evidence: SELF'
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 3.56; cohort_pct 0.774; atlas category: TF'
+        alignment: CONSISTENT
+        notes: val=3.56; cohort percentile 0.774; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gata2
+        node_a_value: Gata2 — defining marker
+        node_b_value: 'Gata2: 4.22; cohort_pct 0.976'
+        alignment: CONSISTENT
+        notes: val=4.22; cohort percentile 0.976; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:178,MBA:27
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sox14
+          val: 3.56316140606847
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.774
+        - gene: Gata2
+          val: 4.21740830063113
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.976
+      region_fraction: 0.406
+      region_fraction_100um: 0.727
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.05
+    rationale: "[tier:CUT] Almost no source cells land on this cluster (F1=0.06, Coverage 0.03).\n"
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
+    report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
+    rationale_source_hash: a69e0836
+  - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_CLUS_3655
+    lit_type: lgv_igl_gabaergic_neuron
+    taxonomy_type: CS20230722_CLUS_3655
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 3655 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4; region_fraction_100um=0.619; strict region_fraction=0.350.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGv/IGL GABA (GABA3-6)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGv/IGL GABA (GABA3-6) to CS20230722_CLUS_3655 — best F1 0.699 at subclass level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 0.5430711610486891
+            purity: 0.24288107202680068
+            f1_score: 0.3356481481481482
+            n_cells_mapped: 145
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
+            best_target_accession: CS20230722_SUBC_203
+            coverage: 0.5375939849624061
+            purity: 1.0
+            f1_score: 0.6992665036674817
+            n_cells_mapped: 143
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0837 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
+            best_target_accession: CS20230722_SUPT_0837
+            coverage: 0.12890625
+            purity: 1.0
+            f1_score: 0.22837370242214533
+            n_cells_mapped: 33
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 3655 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
+            best_target_accession: CS20230722_CLUS_3655
+            coverage: 0.03571428571428571
+            purity: 1.0
+            f1_score: 0.0689655172413793
+            n_cells_mapped: 8
+            median_bootstrap: 1.0
+        best_mapping_rank: 2
+        f1_source_relpath: at_results.yaml
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: ventral lateral geniculate nucleus [UBERON:0002480]; intergeniculate leaflet of the lateral geniculate complex [UBERON:0035975]
+        node_b_value: Thalamus [MBA:549] count_100um=41 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=26 [painted]; Intergeniculate leaflet of the lateral geniculate complex [MBA:27] count_100um=21 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.619; strict region_fraction: 0.350; region_evidence: SELF'
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 5.31; cohort_pct 0.940; atlas category: TF'
+        alignment: CONSISTENT
+        notes: val=5.31; cohort percentile 0.940; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gata2
+        node_a_value: Gata2 — defining marker
+        node_b_value: 'Gata2: 3.97; cohort_pct 0.952'
+        alignment: CONSISTENT
+        notes: val=3.97; cohort percentile 0.952; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:178,MBA:27
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sox14
+          val: 5.30982477014025
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.94
+        - gene: Gata2
+          val: 3.97480430759567
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.952
+      region_fraction: 0.35
+      region_fraction_100um: 0.619
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.05
+    rationale: "[tier:CUT] Almost no source cells land on this cluster (F1=0.07, Coverage 0.04).\n"
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
+    report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
+    rationale_source_hash: 895c7b95
+  - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_CLUS_3654
+    lit_type: lgv_igl_gabaergic_neuron
+    taxonomy_type: CS20230722_CLUS_3654
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 3654 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4; region_fraction_100um=0.774; strict region_fraction=0.429.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGv/IGL GABA (GABA3-6)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGv/IGL GABA (GABA3-6) to CS20230722_CLUS_3654 — best F1 0.699 at subclass level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 0.5430711610486891
+            purity: 0.24288107202680068
+            f1_score: 0.3356481481481482
+            n_cells_mapped: 145
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
+            best_target_accession: CS20230722_SUBC_203
+            coverage: 0.5375939849624061
+            purity: 1.0
+            f1_score: 0.6992665036674817
+            n_cells_mapped: 143
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0837 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
+            best_target_accession: CS20230722_SUPT_0837
+            coverage: 0.12890625
+            purity: 1.0
+            f1_score: 0.22837370242214533
+            n_cells_mapped: 33
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 3654 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
+            best_target_accession: CS20230722_CLUS_3654
+            coverage: 0.017857142857142856
+            purity: 1.0
+            f1_score: 0.03508771929824561
+            n_cells_mapped: 4
+            median_bootstrap: 1.0
+        best_mapping_rank: 2
+        f1_source_relpath: at_results.yaml
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: ventral lateral geniculate nucleus [UBERON:0002480]; intergeniculate leaflet of the lateral geniculate complex [UBERON:0035975]
+        node_b_value: Thalamus [MBA:549] count_100um=30 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=24 [painted]; Intergeniculate leaflet of the lateral geniculate complex [MBA:27] count_100um=15 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.774; strict region_fraction: 0.429; region_evidence: SELF'
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 3.28; cohort_pct 0.750; atlas category: TF'
+        alignment: CONSISTENT
+        notes: val=3.28; cohort percentile 0.750; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gata2
+        node_a_value: Gata2 — defining marker
+        node_b_value: 'Gata2: 3.99; cohort_pct 0.964'
+        alignment: CONSISTENT
+        notes: val=3.99; cohort percentile 0.964; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:178,MBA:27
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sox14
+          val: 3.28149918083268
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.75
+        - gene: Gata2
+          val: 3.98900625237049
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.964
+      region_fraction: 0.429
+      region_fraction_100um: 0.774
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.05
+    rationale: "[tier:CUT] Almost no source cells land on this cluster (4 cells, Coverage 0.02).\n"
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
+    report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
+    rationale_source_hash: 89dbcd67
+  - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_CLUS_3644
+    lit_type: lgv_igl_gabaergic_neuron
+    taxonomy_type: CS20230722_CLUS_3644
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 3644 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2; region_fraction_100um=0.935; strict region_fraction=0.600.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGv/IGL GABA (GABA3-6)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGv/IGL GABA (GABA3-6) to CS20230722_CLUS_3644 — best F1 0.699 at subclass level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 0.5430711610486891
+            purity: 0.24288107202680068
+            f1_score: 0.3356481481481482
+            n_cells_mapped: 145
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
+            best_target_accession: CS20230722_SUBC_203
+            coverage: 0.5375939849624061
+            purity: 1.0
+            f1_score: 0.6992665036674817
+            n_cells_mapped: 143
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0835 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2
+            best_target_accession: CS20230722_SUPT_0835
+            coverage: 0.0625
+            purity: 1.0
+            f1_score: 0.11764705882352941
+            n_cells_mapped: 16
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 3644 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2
+            best_target_accession: CS20230722_CLUS_3644
+            coverage: 0.008928571428571428
+            purity: 1.0
+            f1_score: 0.017699115044247787
+            n_cells_mapped: 2
+            median_bootstrap: 1.0
+        best_mapping_rank: 2
+        f1_source_relpath: at_results.yaml
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: ventral lateral geniculate nucleus [UBERON:0002480]; intergeniculate leaflet of the lateral geniculate complex [UBERON:0035975]
+        node_b_value: Thalamus [MBA:549] count_100um=30 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=29 [painted]; cerebrum related [MBA:768] count_100um=17 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.935; strict region_fraction: 0.600; region_evidence: SELF'
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 5.31; cohort_pct 0.929; atlas category: TF'
+        alignment: CONSISTENT
+        notes: val=5.31; cohort percentile 0.929; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gata2
+        node_a_value: Gata2 — defining marker
+        node_b_value: 'Gata2: 2.52; cohort_pct 0.786'
+        alignment: CONSISTENT
+        notes: 'val=2.52; cohort percentile 0.786; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:178,MBA:27
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sox14
+          val: 5.30794201134856
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.929
+        - gene: Gata2
+          val: 2.52133398572514
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.786
+      region_fraction: 0.6
+      region_fraction_100um: 0.935
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.05
+    rationale: "[tier:CUT] Almost no source cells land on this cluster (F1=0.02, Coverage 0.01).\n"
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
+    report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
+    rationale_source_hash: 4fcb886b
+  - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_SUPT_0837
+    lit_type: lgv_igl_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0837
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0837 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4; region_fraction_100um=0.789; strict region_fraction=0.527.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGv/IGL GABA (GABA3-6)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGv/IGL GABA (GABA3-6) to CS20230722_SUPT_0837 — best F1 0.699 at subclass level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 0.5430711610486891
+            purity: 0.24288107202680068
+            f1_score: 0.3356481481481482
+            n_cells_mapped: 145
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
+            best_target_accession: CS20230722_SUBC_203
+            coverage: 0.5375939849624061
+            purity: 1.0
+            f1_score: 0.6992665036674817
+            n_cells_mapped: 143
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0837 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
+            best_target_accession: CS20230722_SUPT_0837
+            coverage: 0.12890625
+            purity: 1.0
+            f1_score: 0.22837370242214533
+            n_cells_mapped: 33
+            median_bootstrap: 1.0
+        best_mapping_rank: 2
+        f1_source_relpath: at_results.yaml
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: ventral lateral geniculate nucleus [UBERON:0002480]; intergeniculate leaflet of the lateral geniculate complex [UBERON:0035975]
+        node_b_value: Thalamus [MBA:549] count_100um=165 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=135 [painted]; Intergeniculate leaflet of the lateral geniculate complex [MBA:27] count_100um=67 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.789; strict region_fraction: 0.527; region_evidence: SELF'
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 3.39; cohort_pct 0.833; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.39; cohort percentile 0.833; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gata2
+        node_a_value: Gata2 — defining marker
+        node_b_value: 'Gata2: 3.35; cohort_pct 0.867; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.35; cohort percentile 0.867; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:178,MBA:27
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sox14
+          val: 3.386343398750644
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.833
+          coverage: 1.0
+        - gene: Gata2
+          val: 3.3462981586074476
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.867
+          coverage: 1.0
+      region_fraction: 0.527
+      region_fraction_100um: 0.789
+      region_evidence: SELF
+      at_signal:
+        f1: 0.2095238095238095
+        n_cells: 33
+        target_level: supertype
+        target_name: 0837 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
+        score: 1
+    confidence: LOW
+    confidence_score: 0.15
+    rationale: "[tier:CUT] Minor share of source cells within CS20230722_SUBC_203 (F1=0.23, Coverage 0.13); markers concordant but no distinguishing support at supertype level.\n"
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
+    report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
+    rationale_source_hash: 7ebcc7dc
+  - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_SUPT_0840
+    lit_type: lgv_igl_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0840
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0840 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7; region_fraction_100um=0.940; strict region_fraction=0.833.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGv/IGL GABA (GABA3-6)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGv/IGL GABA (GABA3-6) to CS20230722_SUPT_0840 — best F1 0.699 at subclass level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 0.5430711610486891
+            purity: 0.24288107202680068
+            f1_score: 0.3356481481481482
+            n_cells_mapped: 145
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
+            best_target_accession: CS20230722_SUBC_203
+            coverage: 0.5375939849624061
+            purity: 1.0
+            f1_score: 0.6992665036674817
+            n_cells_mapped: 143
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0840 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7
+            best_target_accession: CS20230722_SUPT_0840
+            coverage: 0.16015625
+            purity: 1.0
+            f1_score: 0.2760942760942761
+            n_cells_mapped: 41
+            median_bootstrap: 1.0
+        best_mapping_rank: 2
+        f1_source_relpath: at_results.yaml
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: ventral lateral geniculate nucleus [UBERON:0002480]; intergeniculate leaflet of the lateral geniculate complex [UBERON:0035975]
+        node_b_value: Thalamus [MBA:549] count_100um=113 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=109 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=34 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.940; strict region_fraction: 0.833; region_evidence: SELF'
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 0.16; cohort_pct 0.700; child-coverage 0.500'
+        alignment: CONSISTENT
+        notes: val=0.16; cohort percentile 0.700; child-cluster coverage 0.500; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gata2
+        node_a_value: Gata2 — defining marker
+        node_b_value: 'Gata2: 2.94; cohort_pct 0.833; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.94; cohort percentile 0.833; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:178,MBA:27
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sox14
+          val: 0.16367179471288035
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.707
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.7
+          coverage: 0.5
+        - gene: Gata2
+          val: 2.942073863842335
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.833
+          coverage: 1.0
+      region_fraction: 0.833
+      region_fraction_100um: 0.94
+      region_evidence: SELF
+      at_signal:
+        f1: 0.25386996904024767
+        n_cells: 41
+        target_level: supertype
+        target_name: 0840 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7
+        score: 1
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] Leading supertype within CS20230722_SUBC_203 by annotation transfer but holds only a minority of source cells (F1=0.28, Coverage 0.16), and Sox14 is low despite an LGv-restricted location.\n"
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
+    report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
+    rationale_source_hash: 42e601a3
+  - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_SUPT_0838
+    lit_type: lgv_igl_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0838
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0838 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_5; region_fraction_100um=0.547; strict region_fraction=0.368.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGv/IGL GABA (GABA3-6)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGv/IGL GABA (GABA3-6) to CS20230722_SUPT_0838 — best F1 0.699 at subclass level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 0.5430711610486891
+            purity: 0.24288107202680068
+            f1_score: 0.3356481481481482
+            n_cells_mapped: 145
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
+            best_target_accession: CS20230722_SUBC_203
+            coverage: 0.5375939849624061
+            purity: 1.0
+            f1_score: 0.6992665036674817
+            n_cells_mapped: 143
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0838 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_5
+            best_target_accession: CS20230722_SUPT_0838
+            coverage: 0.1015625
+            purity: 1.0
+            f1_score: 0.18439716312056736
+            n_cells_mapped: 26
+            median_bootstrap: 1.0
+        best_mapping_rank: 2
+        f1_source_relpath: at_results.yaml
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: ventral lateral geniculate nucleus [UBERON:0002480]; intergeniculate leaflet of the lateral geniculate complex [UBERON:0035975]
+        node_b_value: Thalamus [MBA:549] count_100um=209 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=129 [painted]; Midbrain [MBA:313] count_100um=74 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.547; strict region_fraction: 0.368; region_evidence: SELF'
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 4.23; cohort_pct 0.933; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=4.23; cohort percentile 0.933; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.929)'
+      - property: marker_Gata2
+        node_a_value: Gata2 — defining marker
+        node_b_value: 'Gata2: 1.80; cohort_pct 0.733; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=1.80; cohort percentile 0.733; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:178,MBA:27
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sox14
+          val: 4.227253148694252
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.933
+          coverage: 1.0
+        - gene: Gata2
+          val: 1.7964556956795739
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.733
+          coverage: 1.0
+      region_fraction: 0.368
+      region_fraction_100um: 0.547
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.15
+    rationale: "[tier:CUT] Minor share of source cells within CS20230722_SUBC_203 (F1=0.18, Coverage 0.10); markers concordant but no distinguishing support at supertype level.\n"
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
+    report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
+    rationale_source_hash: 4dcecf1d
+  - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_SUPT_0835
+    lit_type: lgv_igl_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0835
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0835 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2; region_fraction_100um=0.566; strict region_fraction=0.289.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGv/IGL GABA (GABA3-6)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGv/IGL GABA (GABA3-6) to CS20230722_SUPT_0835 — best F1 0.699 at subclass level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 0.5430711610486891
+            purity: 0.24288107202680068
+            f1_score: 0.3356481481481482
+            n_cells_mapped: 145
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
+            best_target_accession: CS20230722_SUBC_203
+            coverage: 0.5375939849624061
+            purity: 1.0
+            f1_score: 0.6992665036674817
+            n_cells_mapped: 143
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0835 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2
+            best_target_accession: CS20230722_SUPT_0835
+            coverage: 0.0625
+            purity: 1.0
+            f1_score: 0.11764705882352941
+            n_cells_mapped: 16
+            median_bootstrap: 1.0
+        best_mapping_rank: 2
+        f1_source_relpath: at_results.yaml
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: ventral lateral geniculate nucleus [UBERON:0002480]; intergeniculate leaflet of the lateral geniculate complex [UBERON:0035975]
+        node_b_value: Thalamus [MBA:549] count_100um=417 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=303 [painted]; Hypothalamus [MBA:1097] count_100um=213 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.566; strict region_fraction: 0.289; region_evidence: SELF'
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 4.14; cohort_pct 0.900; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=4.14; cohort percentile 0.900; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gata2
+        node_a_value: Gata2 — defining marker
+        node_b_value: 'Gata2: 1.65; cohort_pct 0.700; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=1.65; cohort percentile 0.700; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:178,MBA:27
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sox14
+          val: 4.136992424452532
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.9
+          coverage: 1.0
+        - gene: Gata2
+          val: 1.6482943000275698
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.7
+          coverage: 1.0
+      region_fraction: 0.289
+      region_fraction_100um: 0.566
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.1
+    rationale: "[tier:CUT] Minor share of source cells within CS20230722_SUBC_203 (F1=0.12, Coverage 0.06).\n"
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
+    report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
+    rationale_source_hash: 3c3db933
+  - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_SUPT_0872
+    lit_type: lgv_igl_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0872
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0872 SCsg Gabrr2 Gaba_1; region_fraction_100um=0.032; strict region_fraction=0.013.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGv/IGL GABA (GABA3-6)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGv/IGL GABA (GABA3-6) to CS20230722_SUPT_0872 — best F1 0.336 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 0.5430711610486891
+            purity: 0.24288107202680068
+            f1_score: 0.3356481481481482
+            n_cells_mapped: 145
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 213 SCsg Gabrr2 Gaba
+            best_target_accession: CS20230722_SUBC_213
+            coverage: 0.0037593984962406013
+            purity: 0.002207505518763797
+            f1_score: 0.0027816411682892906
+            n_cells_mapped: 1
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0872 SCsg Gabrr2 Gaba_1
+            best_target_accession: CS20230722_SUPT_0872
+            coverage: 0.00390625
+            purity: 0.0022522522522522522
+            f1_score: 0.002857142857142857
+            n_cells_mapped: 1
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+        f1_source_relpath: at_results.yaml
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: ventral lateral geniculate nucleus [UBERON:0002480]; intergeniculate leaflet of the lateral geniculate complex [UBERON:0035975]
+        node_b_value: Midbrain [MBA:313] count_100um=613 [painted]; Superior colliculus, sensory related [MBA:302] count_100um=358 [painted]; Superior colliculus, superficial gray layer [MBA:842] count_100um=300 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.032; strict region_fraction: 0.013; region_evidence: SELF'
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 5.46; cohort_pct 0.967; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.46; cohort percentile 0.967; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gata2
+        node_a_value: Gata2 — defining marker
+        node_b_value: 'Gata2: 0.35; cohort_pct 0.667; child-coverage 0.909'
+        alignment: CONSISTENT
+        notes: val=0.35; cohort percentile 0.667; child-cluster coverage 0.909; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 4
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:178,MBA:27
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sox14
+          val: 5.460019833585214
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.967
+          coverage: 1.0
+        - gene: Gata2
+          val: 0.3524270276331685
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.953
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.667
+          coverage: 0.909
+      region_fraction: 0.013
+      region_fraction_100um: 0.032
+      region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] Superior colliculus GABAergic supertype: location DISCORDANT (region_fraction_100um: 0.032) and a single source cell lands here; the superior colliculus is an LGv/IGL axon target, not a soma location.\n"
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
+    report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
+    rationale_source_hash: b562e8d7
+  - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_SUBC_203
+    lit_type: lgv_igl_gabaergic_neuron
+    taxonomy_type: CS20230722_SUBC_203
+    relationship: skos:closeMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba; region_fraction_100um=0.348; strict region_fraction=0.201.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: SUPPORT
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGv/IGL GABA (GABA3-6)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGv/IGL GABA (GABA3-6) to CS20230722_SUBC_203 — best F1 0.699 at subclass level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 0.5430711610486891
+            purity: 0.24288107202680068
+            f1_score: 0.3356481481481482
+            n_cells_mapped: 145
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
+            best_target_accession: CS20230722_SUBC_203
+            coverage: 0.5375939849624061
+            purity: 1.0
+            f1_score: 0.6992665036674817
+            n_cells_mapped: 143
+            median_bootstrap: 1.0
+        best_mapping_rank: 2
+        f1_source_relpath: at_results.yaml
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: ventral lateral geniculate nucleus [UBERON:0002480]; intergeniculate leaflet of the lateral geniculate complex [UBERON:0035975]
+        node_b_value: Thalamus [MBA:549] count_100um=1704 [painted]; Midbrain [MBA:313] count_100um=932 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=751 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.348; strict region_fraction: 0.201; region_evidence: SELF'
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 2.53; cohort_pct 0.833; child-coverage 0.833'
+        alignment: CONSISTENT
+        notes: val=2.53; cohort percentile 0.833; child-cluster coverage 0.833; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gata2
+        node_a_value: Gata2 — defining marker
+        node_b_value: 'Gata2: 3.01; cohort_pct 0.833; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.01; cohort percentile 0.833; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: The source group pools four published transcriptomic clusters (GABA3, GABA4, GABA5, GABA6) from LGv and IGL; transfer peaks at subclass level and splits across subclasses, and within this subclass the cells scatter over several supertypes and clusters.
+      - caveat_type: DISCORDANT_ANATOMY
+        description: region_fraction_100um is 0.348 (strict 0.201); the subclass also covers the subparafascicular nuclei and midbrain, so it is broader than LGv/IGL.
+      - caveat_type: SINGLE_DATASET
+        description: Annotation transfer rests on one dataset with a derived pooled label; about half of the pooled cells came from the dLGN dissection and the reads are SMART-seq counts against a UMI-based reference.
+    discovery_score:
+      score: 6
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 3
+      rank: 2
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 2
+          n_members: 5
+          filters:
+            - region=MBA:178,MBA:27
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sox14
+          val: 2.5327242121704767
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.913
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.833
+          coverage: 0.833
+        - gene: Gata2
+          val: 3.0130211477076534
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.833
+          coverage: 1.0
+      region_fraction: 0.201
+      region_fraction_100um: 0.348
+      region_evidence: SELF
+      at_signal:
+        f1: 0.6574712643678161
+        n_cells: 143
+        target_level: subclass
+        target_name: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
+        score: 3
+    confidence: MODERATE
+    confidence_score: 0.6
+    rationale: "[tier:STRONGEST] Annotation transfer of the pooled LGv/IGL GABA (GABA3-6) source group (at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1) gives its best F1 at any level on CS20230722_SUBC_203 (F1=0.70, Purity 1.00, Coverage 0.54; F1=0.34 at class CS20230722_CLAS_20), with 2 of 2 markers CONSISTENT (Sox14 and Gata2 expressed) and GABAergic identity concordant. The overlap is partial in both directions: the subclass also covers subparafascicular and midbrain cells (region_fraction_100um: 0.348), and about a third of the source cells go to the LGv-ZI Otx2 subclass instead.\n"
+    reconciliation_note: "Partial overlap in both directions, recorded as closeMatch (the rubric home for the deprecated partial-overlap relationship) with 1:n cardinality because the classical type also maps to the 109 LGv-ZI Otx2 Gaba subclass edge (Sox14-negative component). Within this subclass the cells scatter over supertypes and clusters, so no finer target is supported.\n"
+    mapping_cardinality: "1:n"
+    proposed_experiments:
+      - Attach the per-cluster scores of GABA3, GABA4 and GABA6 from the published-label run of the same dataset to the supertype edges of this subclass; target supertype-level F1 of at least 0.75 for any source cluster.
+      - Annotation transfer from a dataset with LGv and IGL labelled separately, scored against WMBv1, targeting F1 of at least 0.75 at subclass level.
+      - Targeted literature search for primary evidence of Gata2 expression in identified LGv/IGL neurons.
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
+    report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
+    unresolved_questions:
+      - Should LGv and IGL be separate nodes, given that the pooled source group spans several atlas subclasses?
+      - Which published source clusters (GABA3, GABA4, GABA6) correspond to which supertypes of this subclass?
+      - Why does the supertype receiving the most transferred cells (0840) show low Sox14 despite being the most LGv-restricted?
+      - What primary evidence supports Gata2 as a marker of LGv/IGL GABAergic neurons?
+    rationale_source_hash: 4ef68ad9
+  - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_SUBC_109
+    lit_type: lgv_igl_gabaergic_neuron
+    taxonomy_type: CS20230722_SUBC_109
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 109 LGv-ZI Otx2 Gaba; region_fraction_100um=0.556; strict region_fraction=0.291.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGv/IGL GABA (GABA3-6)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGv/IGL GABA (GABA3-6) to CS20230722_SUBC_109 — best F1 0.506 at subclass level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 12 HY GABA
+            best_target_accession: CS20230722_CLAS_12
+            coverage: 0.4157303370786517
+            purity: 0.581151832460733
+            f1_score: 0.4847161572052402
+            n_cells_mapped: 111
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 109 LGv-ZI Otx2 Gaba
+            best_target_accession: CS20230722_SUBC_109
+            coverage: 0.3383458646616541
+            purity: 1.0
+            f1_score: 0.5056179775280898
+            n_cells_mapped: 90
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+        f1_source_relpath: at_results.yaml
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: ventral lateral geniculate nucleus [UBERON:0002480]; intergeniculate leaflet of the lateral geniculate complex [UBERON:0035975]
+        node_b_value: Thalamus [MBA:549] count_100um=1140 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=772 [painted]; Hypothalamus [MBA:1097] count_100um=615 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.556; strict region_fraction: 0.291; region_evidence: SELF'
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 0.03; cohort_pct 0.583'
+        alignment: DISCORDANT
+        notes: val=0.03; below MIN_DETECTABLE (0.1); cohort percentile 0.583; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gata2
+        node_a_value: Gata2 — defining marker
+        node_b_value: 'Gata2: 0.02; cohort_pct 0.417'
+        alignment: DISCORDANT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.417; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: MARKER_NOT_SPECIFIC
+        description: Sox14 and Gata2 are both below the minimum detectable level on this subclass; the classical markers were established on the pTH-R-derived population only.
+      - caveat_type: DISCORDANT_ANATOMY
+        description: The subclass also extends into zona incerta and hypothalamus; zona incerta is an LGv/IGL axon target, not a soma location.
+      - caveat_type: SINGLE_DATASET
+        description: All transferred cells come from one published cluster (GABA5) of one dataset, part of which also lands on a zona incerta subclass.
+    discovery_score:
+      score: 3
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 3
+      rank: 2
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 2
+          n_members: 5
+          filters:
+            - region=MBA:178,MBA:27
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sox14
+          val: 0.03293303336608334
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.583
+        - gene: Gata2
+          val: 0.02457828932888192
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.417
+      region_fraction: 0.291
+      region_fraction_100um: 0.556
+      region_evidence: SELF
+      at_signal:
+        f1: 0.4712041884816754
+        n_cells: 90
+        target_level: subclass
+        target_name: 109 LGv-ZI Otx2 Gaba
+        score: 2
+    confidence: LOW
+    confidence_score: 0.35
+    rationale: "[tier:NEXT] Annotation transfer (at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1) places 90 cells of the pooled LGv/IGL GABA source group on CS20230722_SUBC_109 (F1=0.51, Purity 1.00, Coverage 0.34; F1=0.48 at class CS20230722_CLAS_12) with location CONSISTENT (region_fraction_100um: 0.556), but 0 of 2 markers CONSISTENT: Sox14 and Gata2 are both below detection. The gathered literature defines both markers only on the pTH-R-derived component and notes a prethalamic component of LGv/IGL whose marker status is unreported, so the absence is a lineage signal rather than a refutation.\n"
+    reconciliation_note: "Uncertain between narrowMatch (if the classical type is read as all LGv/IGL GABAergic neurons, this subclass holds its Sox14-negative component) and no correspondence (if it is read as the Sox14+ pTH-R population its defining markers describe). Paired with the 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba subclass edge, which carries the Sox14+ component.\n"
+    proposed_experiments:
+      - Test Sox14, Gata2 and Otx2 status of GABAergic LGv and IGL cells by in situ hybridisation to establish whether an Otx2-positive Sox14-negative population sits in LGv proper.
+      - Literature trawl for Sox14-negative (prethalamic-derived) GABAergic neurons in LGv and IGL and their markers.
+    rationale_generated_at: '2026-12-02T16:22:28+00:00'
+    report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
+    unresolved_questions:
+      - Trawl literature for Sox14-negative GABAergic neurons in LGv and IGL; the atlas-side marker absence may be a real subpopulation signal not yet captured in the synthesised evidence.
+      - Is this subclass the prethalamic-derived, Sox14-negative component of LGv/IGL, and should the node be split by lineage?
+    rationale_source_hash: b45c6886

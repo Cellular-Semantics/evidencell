@@ -14,6 +14,13 @@
 ##     sources/{source_id}.json   SourceDocument — deepsearch reports
 ##
 ## Version history:
+## Version: 0.3.0 (2026-12-02) — controlled vocabularies (#290): Quote.source_method
+##                               typed as SourceMethod (generic names: ASTA_REPORT
+##                               -> DEEPSEARCH_REPORT, ASTA_SNIPPET ->
+##                               EMBEDDED_SNIPPET_SEARCH, PRIMARY ->
+##                               CURATOR_TRANSCRIBED; TARGETED_FULLTEXT_RETRIEVAL
+##                               retired); Quote.status typed as the new
+##                               QuoteStatus; Quote.verified_against added.
 ## Version: 0.2.0 (2026-11-14) — removed StoreMeta and _meta.json: unused
 ##                               bookkeeping, rewritten on every quote append,
 ##                               so parallel same-region branches conflicted on
@@ -27,7 +34,7 @@
 
 id: https://bican.org/schema/celltype-evidence/references/v0.1
 name: EvidencellReferences
-version: 0.2.0
+version: 0.3.0
 description: >
   Schema for the evidencell reference store: papers, their verbatim quotes, and
   the deepsearch documents quotes were extracted from.
@@ -45,27 +52,77 @@ enums:
   SourceMethod:
     description: >
       How a quote's text was obtained. This is an evidence-strength
-      distinction, not bookkeeping: ASTA_REPORT text is ASTA's prose about a
-      paper, whereas the full-text and abstract methods are text from the paper
-      itself. A quote whose method is ASTA_REPORT should carry a
-      source_document identifying which report it came from.
+      distinction, not bookkeeping: DEEPSEARCH_REPORT text is a report's prose
+      about a paper, whereas the other methods give text from the paper
+      itself (or, for DATABASE_RECORD, from a curated resource). Values name
+      the kind of source, not the vendor; the specific report goes in
+      source_document. A quote whose method is DEEPSEARCH_REPORT should carry
+      a source_document identifying which report it came from.
     permissible_values:
-      ASTA_REPORT:
+      DEEPSEARCH_REPORT:
         description: >
-          Taken from an ASTA deep-research PDF, which summarises and paraphrases
-          the cited paper. Not necessarily verbatim from the paper.
-      ASTA_SNIPPET:
-        description: Retrieved via Semantic Scholar snippet_search over the ASTA corpus.
+          Taken from an AI deep-research report (ASTA, OpenAI or Gemini deep
+          research, Elicit, ...), which summarises and may paraphrase the cited
+          paper. Not necessarily verbatim from the paper.
+      EMBEDDED_SNIPPET_SEARCH:
+        description: >
+          A passage of the paper returned by an embedding-based snippet search
+          over paper text (the Semantic Scholar / ASTA snippet API).
       EUROPEPMC_FULLTEXT:
-        description: Retrieved from the paper's full text via Europe PMC.
-      TARGETED_FULLTEXT_RETRIEVAL:
-        description: Retrieved from the paper's full text by a targeted follow-up fetch.
+        description: Taken from the paper's full text (JATS) via Europe PMC.
+      PREPRINT_FULLTEXT:
+        description: Taken from a preprint server's full text (JATS), e.g. bioRxiv.
+      PUBLISHER_FULLTEXT:
+        description: Taken from the publisher's own full text, via its site or text-mining API.
+      PDF_FULLTEXT:
+        description: >
+          Taken from text extracted from the paper's PDF. Extraction can break
+          words, ligatures and column order, so a check against this text is
+          weaker than one against JATS.
+      ADOPTED_FULLTEXT:
+        description: >
+          Taken from a full text added to the local paper store by hand
+          (`paper-access adopt`), not fetched by an automated route.
+      SUPPLEMENTARY:
+        description: Taken from the paper's supplementary files.
       ABSTRACT_ONLY:
         description: Taken from the paper's abstract, full text being unavailable.
-      PRIMARY:
+      DATABASE_RECORD:
         description: >
-          Transcribed from the primary paper by a curator, where no automated
-          retrieval path was available.
+          Taken from a curated resource rather than a paper: a dataset
+          description (CELLxGENE, CAP, GEO), NeuroMorpho, an Allen cell-type
+          page. Not usable yet: the quote store is keyed by paper corpus ID.
+      CURATOR_TRANSCRIBED:
+        description: >
+          Transcribed from the paper by a curator, where no automated retrieval
+          path was available.
+      UNRECORDED:
+        description: >
+          The route was never recorded. Legacy quotes only; a new quote must
+          name its route.
+
+  QuoteStatus:
+    description: >
+      Whether a quote's text has been checked against its source, and the
+      outcome. A quote moves out of PENDING only by a check; who ran it and
+      against what is in verified_against.
+    permissible_values:
+      PENDING:
+        description: Not yet checked against the paper's own text.
+      VERIFIED:
+        description: >
+          Found in the paper's text as written. verified_against records the
+          text it was found in.
+      PARTIAL:
+        description: >
+          Part of the quote was found as written and part was not, e.g. two
+          sentences spliced together or a sentence paraphrased.
+      NOT_FOUND:
+        description: >
+          Not found in a text that should contain it. Due for replacement or
+          removal; a KB citation must not rely on it.
+      UNCHECKABLE:
+        description: No text of the paper is available to check against.
 
   ResolutionConfidence:
     description: >
@@ -174,19 +231,12 @@ classes:
           are real headings from papers and ASTA reports, and no closed
           vocabulary describes them honestly.
       source_method:
-        description: >
-          How the text was obtained; see the SourceMethod enum for the intended
-          vocabulary. Deliberately typed as a string rather than the enum: 22
-          legacy quotes record an experimental method here instead of a
-          retrieval method (e.g. "patch-clamp (rat hippocampal slice)"), and
-          mapping those onto retrieval values would fabricate provenance that
-          was never recorded. `just qc-content` reports non-conforming values
-          so the backlog is visible and shrinks, while a newly written wrong
-          value fails immediately.
+        description: How the text was obtained.
+        range: SourceMethod
       source_document:
         description: >
           Identifier of the SourceDocument this passage came from. Expected
-          whenever source_method is ASTA_REPORT. Optional because some early
+          whenever source_method is DEEPSEARCH_REPORT. Optional because some early
           deepsearch PDFs were never committed and may not be recoverable; the
           content sweep reports absences rather than blocking on them.
       claims:
@@ -199,7 +249,15 @@ classes:
           the vocabulary is settled.
         multivalued: true
       status:
-        description: Curation state of this quote. Free text pending a defined vocabulary.
+        description: Verification state of the quote's text.
+        range: QuoteStatus
+      verified_against:
+        description: >
+          The text a VERIFIED or PARTIAL quote was checked against. For a quote
+          whose own text came from the paper, its source_method. UNRECORDED
+          for legacy quotes marked verified by a check that left no record.
+          Set together with status, by the check; absent while PENDING.
+        range: SourceMethod
       added_by:
         description: >
           Identifier of the run that added this quote. The only per-quote link

@@ -899,7 +899,9 @@ def test_at_coverage_run_on_another_taxonomy_is_flagged_not_resolved(cov_kb):
 
     out = at_metrics.format_at_coverage(report, "CCN20230722")
     assert "NO RUN ON CCN20230722 (run on CCN20250428: at_run_20260201_b_mmc_hmba)" in out
-    assert "1 UNRESOLVED" in out
+    # GSE1 has runs, none with "NopeLabel": a label mismatch, not a missing run (#288).
+    assert by_node["no_run_type"]["status"] == "LABEL_NOT_MATCHED"
+    assert "1 LABEL NOT IN ANY RUN" in out
     assert "1 with NO RUN ON CCN20230722" in out
     assert "All declared AT sources resolve" not in out
 
@@ -1177,3 +1179,76 @@ def test_strip_then_apply_round_trips():
     assert at_metrics.strip_query_norm_caveat(method, expl) == (
         "base method", "Base explanation."
     )
+
+
+# ─── at_best_targets (AT-best guarantee, at_linking_proposal fix 1) ───
+
+
+def _rows_run(tmp_path, run_id, rows):
+    run = tmp_path / run_id
+    _write(
+        run / "manifest.yaml",
+        f"id: {run_id}\nrecord_type: AnnotationTransferRun\n"
+        "target_taxonomy_id: CCN20230722\nsource_dataset_accession: GEO:GSE1\n",
+    )
+    _write(run / "f1_matrix.csv",
+           "source_label,level,target_name,n_cells,coverage,purity,f1,mean_boot,median_boot\n"
+           + "".join(r + ",0.9,0.9\n" for r in rows))
+    at_metrics.migrate_run(run)
+
+
+def test_at_best_targets_takes_every_rank_that_passes(tmp_path):
+    _rows_run(tmp_path, "at_run_20260101_best_mmc_wmbv1", [
+        "Foo,class,07 CTX-MGE GABA,20,1.0,0.3,0.46",
+        "Foo,subclass,053 Sst Gaba,20,1.0,0.9,0.95",
+        "Foo,supertype,0216 Sst Gaba_3,19,0.95,0.8,0.87",
+        "Foo,cluster,0768 Sst Gaba_3,10,0.5,0.9,0.64",
+    ])
+    best = at_metrics.at_best_targets(
+        [{"dataset_accession": "GEO:GSE1", "source_label": "Foo"}],
+        "CCN20230722", runs_root=tmp_path)
+    # Cluster fails coverage; supertype (rank 1) passes; subclass is rank 2.
+    assert list(best) == ["CS20230722_SUPT_0216"]
+    assert best["CS20230722_SUPT_0216"]["taxonomy_rank"] == 1
+    assert best["CS20230722_SUPT_0216"]["source_label"] == "Foo"
+
+
+def test_at_best_targets_gives_the_nested_pair(tmp_path):
+    _rows_run(tmp_path, "at_run_20260101_pair_mmc_wmbv1", [
+        "Foo,supertype,0216 Sst Gaba_3,20,1.0,0.8,0.89",
+        "Foo,cluster,0768 Sst Gaba_3,16,0.8,0.9,0.85",
+        "Foo,cluster,0769 Sst Gaba_3,4,0.2,0.9,0.33",
+    ])
+    best = at_metrics.at_best_targets(
+        [{"dataset_accession": "GEO:GSE1", "source_label": "Foo"}],
+        "CCN20230722", runs_root=tmp_path)
+    assert sorted(best) == ["CS20230722_CLUS_0768", "CS20230722_SUPT_0216"]
+
+
+@pytest.mark.parametrize("rows", [
+    # Only coarse ranks reach coverage: the source is coarser than the node.
+    ["Foo,subclass,053 Sst Gaba,20,1.0,0.9,0.95",
+     "Foo,supertype,0216 Sst Gaba_3,12,0.6,0.9,0.72"],
+    # Coverage passes but the target is mostly other cells.
+    ["Foo,supertype,0216 Sst Gaba_3,20,1.0,0.06,0.11"],
+])
+def test_at_best_targets_no_guarantee(tmp_path, rows):
+    _rows_run(tmp_path, "at_run_20260101_none_mmc_wmbv1", rows)
+    assert at_metrics.at_best_targets(
+        [{"dataset_accession": "GEO:GSE1", "source_label": "Foo"}],
+        "CCN20230722", runs_root=tmp_path) == {}
+
+
+def test_keep_with_at_best_readmits_below_the_cut():
+    from evidencell.taxonomy_db import keep_with_at_best
+
+    cands = [{"node_id": f"N{i}"} for i in range(8)]
+    hit = {"taxonomy_rank": 1, "source_label": "Foo"}
+    kept, missing = keep_with_at_best(
+        cands, 3, {"N6": hit, "N1": hit, "GONE": hit,
+                   "N7": {**hit, "taxonomy_rank": 0}}, rank=1)
+    assert [c["node_id"] for c in kept] == ["N0", "N1", "N2", "N6"]
+    assert kept[-1]["_cohort_position"] == 6
+    assert "_cohort_position" not in kept[1] and kept[1]["_at_guaranteed"] == hit
+    assert missing == ["GONE"]  # N7 is at another rank: not this run's business
+

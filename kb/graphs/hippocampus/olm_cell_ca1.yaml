@@ -188,6 +188,47 @@ nodes:
           pending a PMID/DOI for this reference (references.json currently
           holds only its CorpusId, which the PropertySource.ref pattern
           does not accept).
+        sources:
+          - ref: PMID:31420995
+            method: reading of the dataset's describing paper (full text)
+            scope: mouse CA1 OLM interneurons, Patch-seq (Winterer et al. 2019)
+            quote_key: 201041756_fe3386da
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:31420995
+            method: reading of the dataset's describing paper (full text)
+            scope: mouse CA1 OLM interneurons, Patch-seq (Winterer et al. 2019)
+            quote_key: 201041756_dbb275ad
+            added_by: at_source_sets_backfill_185_2026-12-03
+      - dataset_accession: GEO:GSE124847
+        source_label: Htr3a-OLM
+        correspondence: EXACT
+        sources:
+          - ref: PMID:31420995
+            method: reading of the dataset's describing paper (full text)
+            scope: mouse CA1 OLM interneurons, Patch-seq (Winterer et al. 2019)
+            quote_key: 201041756_fe3386da
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:31420995
+            method: reading of the dataset's describing paper (full text)
+            scope: mouse CA1 OLM interneurons, Patch-seq (Winterer et al. 2019)
+            quote_key: 201041756_a89675af
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: Htr3a-OLM cells are CA1 stratum oriens neurons from Htr3a-Cre::Ai14 mice, each kept only if post hoc reconstruction showed OLM morphology. The authors find them morphologically, biophysically and transcriptomically indistinguishable from SstCre-OLMs. The only difference they report is Htr3b, which they attribute to the BAC transgene. So every cell in the group is a bona fide O-LM cell, and the group is not a distinct subtype. This is the same reasoning as the existing Sst-OLM EXACT entry.
+      - dataset_accession: GEO:GSE185862
+        source_label: Sst
+        correspondence: SUPERSET
+        sources:
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_067bdbb3
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_2a77622c
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: "The paper names OLM cells explicitly: the HPF Sst Myh8 and Etv1 clusters (within the Sst subclass) are 'likely the Martinotti-like oriens lacunosum-moleculare (OLM) cells'. The Sst subclass has 11 supertypes, so it is broader than OLM."
     anatomical_location:
       - id: UBERON:0014552
         label: CA1 stratum oriens
@@ -809,6 +850,7 @@ edges:
         f1_source_relpath: at_results_harris_class.yaml
       - evidence_type: ANNOTATION_TRANSFER
         run_ref: at_run_20260512_chamberland_subfamily_mmc_wmbv1
+        f1_source_relpath: at_results_chamberland_by_class.yaml
         supports: SUPPORT
         target_atlas: WMBv1
         method: MapMyCells local (cell_type_mapper v1.7.1, default parameters, raw normalization, bootstrap_iteration=100)
@@ -3017,6 +3059,7 @@ edges:
     evidence:
       - evidence_type: ANNOTATION_TRANSFER
         run_ref: at_run_20260512_chamberland_subfamily_mmc_wmbv1
+        f1_source_relpath: at_results_chamberland_by_class.yaml
         supports: SUPPORT
         target_atlas: WMBv1
         method: MapMyCells local (cell_type_mapper v1.7.1, default parameters, raw normalization, bootstrap_iteration=100)
@@ -3134,6 +3177,7 @@ edges:
     evidence:
       - evidence_type: ANNOTATION_TRANSFER
         run_ref: at_run_20260512_chamberland_subfamily_mmc_wmbv1
+        f1_source_relpath: at_results_chamberland_by_class.yaml
         supports: PARTIAL
         target_atlas: WMBv1
         method: MapMyCells local (cell_type_mapper v1.7.1, default parameters, raw normalization, bootstrap_iteration=100)

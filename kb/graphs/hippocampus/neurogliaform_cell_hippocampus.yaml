@@ -17,6 +17,22 @@ nodes:
       id: NCBITaxon:39107
       label: Murinae
       name_in_source: "Mice; Rats (MeSH organisms of cited primary papers; inferred, #216)"
+    at_source_sets:
+      - dataset_accession: GEO:GSE185862
+        source_label: Lamp5
+        correspondence: SUPERSET
+        sources:
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_d2077176
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_9af6af6b
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: The paper describes the Lamp5 subclass as 'mostly neurogliaform cells'. It also holds the HIP-enriched Lamp5 Lhx6 supertype (likely MGE-derived, plausibly including ivy cells), so it is broader than NGFCs alone.
     anatomical_location:
       - id: UBERON:0014557
         label: CA1 stratum lacunosum moleculare

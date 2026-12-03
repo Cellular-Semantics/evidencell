@@ -8,6 +8,8 @@ convention.
 
 import json
 
+import pytest
+
 from evidencell.references import compute_quote_key, write_quote_to_refs
 from evidencell.validate import check_quote_key_integrity, check_store_append_only
 
@@ -26,7 +28,9 @@ def _store(**quotes):
 
 
 def _quote(text):
-    return compute_quote_key("11290620", text), {"text": text, "section": "Results"}
+    return compute_quote_key("11290620", text), {
+        "text": text, "section": "Results",
+        "source_method": "DEEPSEARCH_REPORT", "status": "PENDING"}
 
 
 # ── quote-key integrity ───────────────────────────────────────────────────────
@@ -139,7 +143,7 @@ def test_write_quote_to_refs_produces_integrity_clean_output(tmp_path):
     from evidencell.references import load_store
     p = tmp_path
     write_quote_to_refs(p, "11290620", "A verbatim passage.", "Results",
-                        "ASTA_SNIPPET", "test_run", paper_meta={"title": "T"})
+                        "EMBEDDED_SNIPPET_SEARCH", "test_run", paper_meta={"title": "T"})
     assert check_quote_key_integrity(load_store(p)) == []
 
 
@@ -147,10 +151,10 @@ def test_write_quote_to_refs_is_append_only(tmp_path):
     p = tmp_path
     from evidencell.references import load_store
     write_quote_to_refs(p, "11290620", "First passage.", "Results",
-                        "ASTA_SNIPPET", "run1", paper_meta={"title": "T"})
+                        "EMBEDDED_SNIPPET_SEARCH", "run1", paper_meta={"title": "T"})
     before = load_store(p)
     write_quote_to_refs(p, "11290620", "Second passage, later deepsearch.", "Methods",
-                        "ASTA_SNIPPET", "run2")
+                        "EMBEDDED_SNIPPET_SEARCH", "run2")
     after = load_store(p)
     assert check_store_append_only(before, after) == []
     assert len(after["11290620"]["quotes"]) == 2
@@ -158,7 +162,7 @@ def test_write_quote_to_refs_is_append_only(tmp_path):
 
 def test_re_adding_the_same_quote_changes_nothing(tmp_path):
     p = tmp_path
-    args = (p, "11290620", "A verbatim passage.", "Results", "ASTA_SNIPPET")
+    args = (p, "11290620", "A verbatim passage.", "Results", "EMBEDDED_SNIPPET_SEARCH")
     from evidencell.references import load_store
     write_quote_to_refs(*args, "run1", paper_meta={"title": "T"})
     before = load_store(p)
@@ -242,7 +246,7 @@ def test_writer_routes_to_split_and_never_recreates_the_monolith(tmp_path):
     from evidencell.references import load_store, write_quote_to_refs
     d = _split_region(tmp_path)
     key = write_quote_to_refs(d, "11290620",
-                              "Routed passage.", "Results", "ASTA_SNIPPET", "run")
+                              "Routed passage.", "Results", "EMBEDDED_SNIPPET_SEARCH", "run")
     assert not (d / "references.json").exists()
     assert key in load_store(d)["11290620"]["quotes"]
 
@@ -251,7 +255,7 @@ def test_writer_creates_a_new_paper_in_split_layout(tmp_path):
     from evidencell.references import load_store, write_quote_to_refs
     d = _split_region(tmp_path)
     write_quote_to_refs(d, "999", "New paper passage.",
-                        "Results", "ASTA_SNIPPET", "run",
+                        "Results", "EMBEDDED_SNIPPET_SEARCH", "run",
                         paper_meta={"title": "New", "pmid": "1"})
     assert (d / "papers" / "999.json").exists()
     assert load_store(d)["999"]["title"] == "New"
@@ -262,7 +266,7 @@ def test_split_store_stays_integrity_clean_through_the_writer(tmp_path):
     d = _split_region(tmp_path)
     for i in range(3):
         write_quote_to_refs(d, "11290620", f"Passage {i}.",
-                            "Results", "ASTA_SNIPPET", f"run{i}")
+                            "Results", "EMBEDDED_SNIPPET_SEARCH", f"run{i}")
     assert check_quote_key_integrity(load_store(d)) == []
 
 
@@ -363,7 +367,7 @@ def test_new_region_is_born_split(tmp_path):
     from evidencell.references import write_quote_to_refs
     d = tmp_path / "references" / "BG"
     write_quote_to_refs(d, "123", "A passage.", "Results",
-                        "ASTA_SNIPPET", "run", paper_meta={"title": "T"})
+                        "EMBEDDED_SNIPPET_SEARCH", "run", paper_meta={"title": "T"})
     assert (d / "papers" / "123.json").exists()
     assert not (d / "references.json").exists()
 
@@ -441,50 +445,82 @@ def _with_quote(**q):
     return s
 
 
-def test_canonical_source_methods_pass():
-    from evidencell.validate import SOURCE_METHODS, check_source_methods
-    for m in SOURCE_METHODS:
-        assert check_source_methods(_with_quote(source_method=m)) == []
+def test_every_source_method_passes_the_schema():
+    from evidencell._refs_models import SourceMethod
+    from evidencell.validate import check_store_records
+    for m in SourceMethod:
+        assert check_store_records(_with_quote(source_method=m.value)) == []
 
 
-def test_experimental_method_in_source_method_is_flagged():
-    from evidencell.validate import check_source_methods
-    errors = check_source_methods(
+def test_experimental_method_in_source_method_is_rejected():
+    from evidencell.validate import check_store_records
+    errors = check_store_records(
         _with_quote(source_method="patch-clamp (rat hippocampal slice)"))
-    assert len(errors) == 1
-    assert "not a retrieval method" in errors[0]
+    assert any("source_method" in e for e in errors)
 
 
-def test_absent_source_method_is_not_flagged():
-    from evidencell.validate import check_source_methods
-    assert check_source_methods(_with_quote()) == []
+def test_legacy_status_is_rejected_on_write():
+    """The hook validates the raw payload; only the read path maps old values."""
+    from evidencell.validate import check_store_records
+    assert any("status" in e for e in check_store_records(_with_quote(status="pending")))
+
+
+def test_absent_source_method_and_status_pass_the_schema():
+    from evidencell.validate import check_store_records
+    assert check_store_records(_with_quote()) == []
+
+
+@pytest.mark.parametrize("status", ["VERIFIED", "PARTIAL", "NOT_FOUND"])
+def test_checked_status_needs_verified_against(status):
+    from evidencell.validate import check_store_records
+    errors = check_store_records(_with_quote(status=status))
+    assert any("needs verified_against" in e for e in errors)
+    assert check_store_records(
+        _with_quote(status=status, verified_against="EUROPEPMC_FULLTEXT")) == []
+
+
+@pytest.mark.parametrize("status", ["PENDING", "UNCHECKABLE", None])
+def test_unchecked_status_must_not_claim_a_comparison(status):
+    from evidencell.validate import check_store_records
+    q = {"verified_against": "EUROPEPMC_FULLTEXT"}
+    if status:
+        q["status"] = status
+    assert any("only VERIFIED, PARTIAL or NOT_FOUND" in e
+               for e in check_store_records(_with_quote(**q)))
+
+
+def test_checking_against_a_deepsearch_report_verifies_nothing():
+    from evidencell.validate import check_store_records
+    errors = check_store_records(
+        _with_quote(status="VERIFIED", verified_against="DEEPSEARCH_REPORT"))
+    assert any("paraphrases" in e for e in errors)
 
 
 # ── source_document linkage ───────────────────────────────────────────────────
 
 def test_asta_report_quote_without_source_document_is_flagged():
     from evidencell.validate import check_source_documents
-    errors = check_source_documents(_with_quote(source_method="asta_report"), set())
+    errors = check_source_documents(_with_quote(source_method="DEEPSEARCH_REPORT"), set())
     assert len(errors) == 1
     assert "unrecorded" in errors[0]
 
 
 def test_asta_report_quote_with_known_source_passes():
     from evidencell.validate import check_source_documents
-    s = _with_quote(source_method="asta_report", source_document="a_report")
+    s = _with_quote(source_method="DEEPSEARCH_REPORT", source_document="a_report")
     assert check_source_documents(s, {"a_report"}) == []
 
 
 def test_source_document_pointing_at_nothing_is_flagged():
     from evidencell.validate import check_source_documents
-    s = _with_quote(source_method="asta_report", source_document="ghost")
+    s = _with_quote(source_method="DEEPSEARCH_REPORT", source_document="ghost")
     assert any("no record" in e for e in check_source_documents(s, {"a_report"}))
 
 
 def test_non_asta_quote_needs_no_source_document():
     """Full-text quotes come from the paper itself; the paper is the source."""
     from evidencell.validate import check_source_documents
-    s = _with_quote(source_method="europepmc_fulltext")
+    s = _with_quote(source_method="EUROPEPMC_FULLTEXT")
     assert check_source_documents(s, set()) == []
 
 
@@ -535,7 +571,7 @@ def test_retired_monolith_path_is_rejected_not_silently_honoured(tmp_path):
     d = tmp_path / "references" / "hippocampus"
     with pytest.raises(ValueError, match="retired monolith path"):
         write_quote_to_refs(d / "references.json", "123", "A passage.",
-                            "Results", "ASTA_SNIPPET", "run")
+                            "Results", "EMBEDDED_SNIPPET_SEARCH", "run")
     assert not (d / "references.json").exists()
 
 

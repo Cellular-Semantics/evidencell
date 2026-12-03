@@ -17,6 +17,17 @@ nodes:
       id: NCBITaxon:10090
       label: Mus musculus
       name_in_source: "Mice (MeSH organisms of cited primary papers; inferred, #216)"
+    at_source_sets:
+      - dataset_accession: GEO:GSE185862
+        source_label: Sst
+        correspondence: SUPERSET
+        sources:
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_067bdbb3
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: The node is an Sst+ (Nos1+) stratum-oriens interneuron, and the Sst subclass is the broad MGE Sst subclass with 11 supertypes. The node falls within it.
     anatomical_location:
       - id: UBERON:0014552
         label: CA1 stratum oriens
