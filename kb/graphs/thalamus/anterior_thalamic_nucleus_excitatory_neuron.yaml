@@ -449,11 +449,19 @@ edges:
         target_level: cluster
         target_name: 2616 AV Col27a1 Glut_1
         score: 2
+    confidence: LOW
+    confidence_score: 0.25
+    rationale: "[tier:CUT] CS20230722_CLUS_2616 is a weaker sibling of the leading AV child cluster, with lower transfer coverage (F1=0.42).\n"
+    rationale_generated_at: '2026-12-01T11:27:03+00:00'
+    report_path: reports/thalamus/anterior_thalamic_nucleus_excitatory_neuron_summary.md
+    unresolved_questions:
+      - Whether CS20230722_CLUS_2616 and its sibling child cluster are distinct AV subtypes is not resolved.
+    rationale_source_hash: db3bf9a3
   - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2615
     lit_type: anterior_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2615
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -533,7 +541,9 @@ edges:
         notes: val=7.93; cohort percentile 0.909; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
-        description: AT cluster-level F1 = 0.455 is below the 0.5 threshold — source cells are scattered across multiple atlas clusters rather than concentrated here. Cleaner AT signal may live at a coarser taxonomy level.
+        description: Cluster-level F1 is below 0.5; source cells are scattered across sibling clusters.
+      - caveat_type: TAXONOMY_LEVEL_MISMATCH
+        description: The pooled ATN source label spans several nuclei, so a single AV cluster cannot represent it.
     discovery_score:
       score: 8
       rank_in_cohort: 2
@@ -586,6 +596,18 @@ edges:
         target_level: cluster
         target_name: 2615 AV Col27a1 Glut_1
         score: 2
+    confidence: LOW
+    confidence_score: 0.35
+    rationale: "[tier:NEXT] CS20230722_CLUS_2615 leads the child clusters under its supertype in at_run_20261117_kapustina2024_atn_mmc_wmbv1 with F1=0.46; location is CONSISTENT and 3 of 3 markers CONSISTENT. Transfer is scattered across sibling clusters, so this is a low-confidence narrow match.\n"
+    reconciliation_note: "Paired with the parent supertype edge, which carries the AV-dominated mapping; this child is the leading cluster of several that share the transfer.\n"
+    mapping_cardinality: "n:1"
+    proposed_experiments:
+      - Annotation transfer with nucleus-resolved source labels from GEO:GSE227627, targeting cluster-level F1 of at least 0.5 for AV.
+    rationale_generated_at: '2026-12-01T11:27:03+00:00'
+    report_path: reports/thalamus/anterior_thalamic_nucleus_excitatory_neuron_summary.md
+    unresolved_questions:
+      - Does the transfer scatter across the AV clusters reflect subtype structure within AV or noise in the pooled source label?
+    rationale_source_hash: f5ebf9a6
   - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_5238
     lit_type: anterior_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_5238
@@ -688,6 +710,12 @@ edges:
       region_fraction_100um: 0.144
       region_count_completeness: exact
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.02
+    rationale: "[tier:CUT] CS20230722_CLUS_5238 is an astroependymal non-neuronal cluster with Slc17a6 near zero and no annotation transfer from the ATN source group.\n"
+    rationale_generated_at: '2026-12-01T11:27:03+00:00'
+    report_path: reports/thalamus/anterior_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: c872afe0
   - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_5237
     lit_type: anterior_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_5237
@@ -790,6 +818,12 @@ edges:
       region_fraction_100um: 0.158
       region_count_completeness: exact
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.02
+    rationale: "[tier:CUT] CS20230722_CLUS_5237 is an astroependymal non-neuronal cluster with Slc17a6 near zero and no annotation transfer from the ATN source group.\n"
+    rationale_generated_at: '2026-12-01T11:27:03+00:00'
+    report_path: reports/thalamus/anterior_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 08d31bbe
   - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_5257
     lit_type: anterior_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_5257
@@ -894,11 +928,17 @@ edges:
       region_fraction_100um: 0.063
       region_count_completeness: exact
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.02
+    rationale: "[tier:CUT] CS20230722_CLUS_5257 is an ependymal cluster located around the ventricles, with Slc17a6 near zero and no annotation transfer from the ATN source group.\n"
+    rationale_generated_at: '2026-12-01T11:27:03+00:00'
+    report_path: reports/thalamus/anterior_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 37cc5c93
   - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0642
     lit_type: anterior_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0642
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -967,7 +1007,13 @@ edges:
         node_b_value: 'Cadm1: 7.69; cohort_pct 0.500; child-coverage 1.000'
         alignment: CONSISTENT
         notes: val=7.69; cohort percentile 0.500; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats: []
+    caveats:
+      - caveat_type: TAXONOMY_LEVEL_MISMATCH
+        description: The classical ATN node spans three nuclei while this supertype is AV-dominated; only part of the ATN is represented.
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: Annotation transfer is spread across child clusters, with cluster-level F1 below 0.5.
+      - caveat_type: SINGLE_DATASET
+        description: All annotation transfer evidence comes from one microdissected dataset with a pooled source label.
     discovery_score:
       score: 9
       rank_in_cohort: 1
@@ -1023,11 +1069,23 @@ edges:
         target_level: supertype
         target_name: 0642 AV Col27a1 Glut_1
         score: 3
+    confidence: LOW
+    confidence_score: 0.45
+    rationale: "[tier:STRONGEST] Annotation transfer of the pooled ATN source group in at_run_20261117_kapustina2024_atn_mmc_wmbv1 lands on CS20230722_SUPT_0642 with F1=0.68; location is CONSISTENT and 2 of 3 markers CONSISTENT. The atlas type is narrower than the ATN scaffold (AD and AM fall elsewhere), so the call is a narrow match at low confidence.\n"
+    reconciliation_note: "Paired with the best child-cluster edge under this supertype; the source label mixes AD, AV and AM, so supertype F1 describes the AV-dominated share of the ATN, not an AV-only result. Cluster-level transfer is distributed across sibling clusters.\n"
+    mapping_cardinality: "n:1"
+    proposed_experiments:
+      - Annotation transfer not yet resolved by nucleus - retrieve GEO:GSE227627, score nucleus-resolved source labels (AD, AV, AM) against CCN20230722, and attach the AnnotationTransferEvidence to the nucleus-level child nodes; target F1 of at least 0.75 at supertype level.
+    rationale_generated_at: '2026-12-01T11:27:03+00:00'
+    report_path: reports/thalamus/anterior_thalamic_nucleus_excitatory_neuron_summary.md
+    unresolved_questions:
+      - Which atlas supertype corresponds to AD and to AM, given the pooled ATN source label under-samples AD and leaves AM unresolved?
+    rationale_source_hash: a7ed8da7
   - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0662
     lit_type: anterior_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0662
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -1096,7 +1154,11 @@ edges:
         node_b_value: 'Cadm1: 8.23; cohort_pct 0.667; child-coverage 1.000'
         alignment: CONSISTENT
         notes: val=8.23; cohort percentile 0.667; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats: []
+    caveats:
+      - caveat_type: TAXONOMY_LEVEL_MISMATCH
+        description: Only the AM portion of the ATN scaffold is represented by this supertype.
+      - caveat_type: SINGLE_DATASET
+        description: Supported only by one pooled-label annotation transfer run.
     discovery_score:
       score: 8
       rank_in_cohort: 2
@@ -1152,6 +1214,18 @@ edges:
         target_level: supertype
         target_name: 0662 TH Prkcd Grin2c Glut_9
         score: 2
+    confidence: LOW
+    confidence_score: 0.3
+    rationale: "[tier:WEAKEST] CS20230722_SUPT_0662 receives a minor share of the pooled ATN source group in at_run_20261117_kapustina2024_atn_mmc_wmbv1 (F1=0.38); location is CONSISTENT and 2 of 3 markers CONSISTENT. It is the AM-region supertype, so it is a plausible narrow match for the AM portion of the ATN at low confidence.\n"
+    reconciliation_note: "Secondary to the AV-dominated supertype; the pooled source label cannot resolve AM from adjacent medial nuclei.\n"
+    mapping_cardinality: "n:1"
+    proposed_experiments:
+      - Annotation transfer with an AM-resolved source label from GEO:GSE227627 against CCN20230722, targeting F1 of at least 0.5 at supertype level.
+    rationale_generated_at: '2026-12-01T11:27:03+00:00'
+    report_path: reports/thalamus/anterior_thalamic_nucleus_excitatory_neuron_summary.md
+    unresolved_questions:
+      - Is the AM portion of the ATN carried by this supertype alone or also by neighbouring medial thalamic supertypes?
+    rationale_source_hash: b3cbcd7c
   - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_1160
     lit_type: anterior_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_1160
@@ -1268,6 +1342,12 @@ edges:
       region_fraction_100um: 0.019
       region_count_completeness: exact
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.01
+    rationale: "[tier:CUT] CS20230722_SUPT_1160 is a brain-wide astrocyte supertype with Slc17a6 near zero and no annotation transfer from the ATN source group.\n"
+    rationale_generated_at: '2026-12-01T11:27:03+00:00'
+    report_path: reports/thalamus/anterior_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 05fa973d
   - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_1175
     lit_type: anterior_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_1175
@@ -1375,6 +1455,12 @@ edges:
       region_fraction_100um: 0.024
       region_count_completeness: exact
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.01
+    rationale: "[tier:CUT] CS20230722_SUPT_1175 is an ependymal supertype around the ventricles, with Slc17a6 near zero and no annotation transfer from the ATN source group.\n"
+    rationale_generated_at: '2026-12-01T11:27:03+00:00'
+    report_path: reports/thalamus/anterior_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 18c4830c
   - id: edge_anterior_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_1176
     lit_type: anterior_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_1176
@@ -1482,3 +1568,9 @@ edges:
       region_fraction_100um: 0.029
       region_count_completeness: exact
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.01
+    rationale: "[tier:CUT] CS20230722_SUPT_1176 is an ependymal supertype at the ventricles and choroid plexus, with Slc17a6 near zero and no annotation transfer from the ATN source group.\n"
+    rationale_generated_at: '2026-12-01T11:27:03+00:00'
+    report_path: reports/thalamus/anterior_thalamic_nucleus_excitatory_neuron_summary.md
+    rationale_source_hash: 69bce9da

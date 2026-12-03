@@ -348,4 +348,1648 @@ nodes:
       species is in its scope. Previously the clade Euarchontoglires, inferred from the MeSH
       organisms of the cited primary papers (#216); narrowed to the species of the defining
       description per the schema's species rule.
-edges: []
+  - id: CS20230722_CLUS_3798
+    name: 3798 SCsg Gabrr2 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_3798
+  - id: CS20230722_CLUS_3799
+    name: 3799 SCsg Gabrr2 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_3799
+  - id: CS20230722_CLUS_3797
+    name: 3797 SCsg Gabrr2 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_3797
+  - id: CS20230722_CLUS_3801
+    name: 3801 SCsg Gabrr2 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_3801
+  - id: CS20230722_CLUS_3800
+    name: 3800 SCsg Gabrr2 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_3800
+  - id: CS20230722_SUPT_0872
+    name: 0872 SCsg Gabrr2 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0872
+  - id: CS20230722_SUPT_0840
+    name: 0840 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0840
+  - id: CS20230722_SUPT_0838
+    name: 0838 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0838
+  - id: CS20230722_SUPT_0837
+    name: 0837 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0837
+  - id: CS20230722_SUPT_0836
+    name: 0836 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0836
+edges:
+  - id: edge_dlgn_gabaergic_interneuron_to_CS20230722_CLUS_3798
+    lit_type: dlgn_gabaergic_interneuron
+    taxonomy_type: CS20230722_CLUS_3798
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 3798 SCsg Gabrr2 Gaba_1; region_fraction_100um=0.282; strict region_fraction=0.214.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: dLGN GABA (Chrna1-3)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of dLGN GABA (Chrna1-3) to CS20230722_CLUS_3798 — best F1 0.999 at subclass level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 1.0
+            purity: 0.7571189279731994
+            f1_score: 0.8617731172545281
+            n_cells_mapped: 452
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 213 SCsg Gabrr2 Gaba
+            best_target_accession: CS20230722_SUBC_213
+            coverage: 1.0
+            purity: 0.9977924944812362
+            f1_score: 0.9988950276243094
+            n_cells_mapped: 452
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0872 SCsg Gabrr2 Gaba_1
+            best_target_accession: CS20230722_SUPT_0872
+            coverage: 0.9977477477477478
+            purity: 0.9977477477477478
+            f1_score: 0.9977477477477478
+            n_cells_mapped: 443
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 3798 SCsg Gabrr2 Gaba_1
+            best_target_accession: CS20230722_CLUS_3798
+            coverage: 0.3370165745856354
+            purity: 1.0
+            f1_score: 0.5041322314049588
+            n_cells_mapped: 122
+            median_bootstrap: 1.0
+        best_mapping_rank: 2
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: dorsal lateral geniculate nucleus [UBERON:0002479]
+        node_b_value: Midbrain [MBA:313] count_100um=99 [painted]; Thalamus [MBA:549] count_100um=91 [painted]; Superior colliculus, motor related, intermediate gray layer [MBA:10] count_100um=63 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.282; strict region_fraction: 0.214; region_evidence: SELF'
+      - property: marker_Gad1
+        node_a_value: Gad1 — defining marker
+        node_b_value: 'Gad1: 10.35; cohort_pct 0.918'
+        alignment: CONSISTENT
+        notes: val=10.35; cohort percentile 0.918; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 6.09; cohort_pct 0.951'
+        alignment: CONSISTENT
+        notes: val=6.09; cohort percentile 0.951; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Otx2
+        node_a_value: Otx2 — defining marker
+        node_b_value: 'Otx2: 8.50; cohort_pct 0.967'
+        alignment: CONSISTENT
+        notes: val=8.50; cohort percentile 0.967; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Grm5
+        node_a_value: Grm5 — defining marker
+        node_b_value: 'Grm5: 11.41; cohort_pct 0.885'
+        alignment: CONSISTENT
+        notes: val=11.41; cohort percentile 0.885; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Hcn3
+        node_a_value: Hcn3 — defining marker
+        node_b_value: 'Hcn3: 0.36; cohort_pct 0.033'
+        alignment: CONSISTENT
+        notes: val=0.36; cohort percentile 0.033; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: Only 0.34 of source cells land on this cluster; the three published subtypes are pooled in the source group.
+      - caveat_type: SINGLE_DATASET
+        description: Single source dataset.
+    discovery_score:
+      score: 12
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 11
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:170
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Gad1
+          val: 10.3539220373871
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.918
+        - gene: Sox14
+          val: 6.09396205611463
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.951
+        - gene: Otx2
+          val: 8.49948724220089
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.967
+        - gene: Grm5
+          val: 11.4143201492056
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.885
+        - gene: Hcn3
+          val: 0.357375881058244
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.033
+      region_fraction: 0.214
+      region_fraction_100um: 0.282
+      region_evidence: SELF
+      at_signal:
+        f1: 0.5041322314049588
+        n_cells: 122
+        target_level: cluster
+        target_name: 3798 SCsg Gabrr2 Gaba_1
+        score: 3
+    confidence: LOW
+    confidence_score: 0.4
+    rationale: "[tier:NEXT] Best child cluster of CS20230722_SUPT_0872 in annotation transfer (at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1; F1=0.50, Purity 1.00, Coverage 0.34), with 5 of 5 markers CONSISTENT in atlas expression and the strongest thalamic signal among the supertype's children (region_fraction_100um: 0.282). Only about a third of source cells land here, so the cluster is a part of the classical type.\n"
+    reconciliation_note: "Paired with the parent supertype edge (CS20230722_SUPT_0872, broadMatch): the classical type spreads over several child clusters of that supertype, of which this cluster is the leading one by a slim margin.\n"
+    mapping_cardinality: "n:1"
+    proposed_experiments:
+      - Per-subtype annotation transfer (Chrna1, Chrna2, Chrna3) to test whether subtypes resolve to distinct child clusters; target cluster-level F1 >= 0.75.
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_gabaergic_interneuron_summary.md
+    unresolved_questions:
+      - Do the three published dLGN interneuron subtypes correspond to distinct child clusters of the 0872 supertype?
+    rationale_source_hash: a95f13b8
+  - id: edge_dlgn_gabaergic_interneuron_to_CS20230722_CLUS_3799
+    lit_type: dlgn_gabaergic_interneuron
+    taxonomy_type: CS20230722_CLUS_3799
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 3799 SCsg Gabrr2 Gaba_1; region_fraction_100um=0.132; strict region_fraction=0.117.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: dLGN GABA (Chrna1-3)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of dLGN GABA (Chrna1-3) to CS20230722_CLUS_3799 — best F1 0.999 at subclass level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 1.0
+            purity: 0.7571189279731994
+            f1_score: 0.8617731172545281
+            n_cells_mapped: 452
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 213 SCsg Gabrr2 Gaba
+            best_target_accession: CS20230722_SUBC_213
+            coverage: 1.0
+            purity: 0.9977924944812362
+            f1_score: 0.9988950276243094
+            n_cells_mapped: 452
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0872 SCsg Gabrr2 Gaba_1
+            best_target_accession: CS20230722_SUPT_0872
+            coverage: 0.9977477477477478
+            purity: 0.9977477477477478
+            f1_score: 0.9977477477477478
+            n_cells_mapped: 443
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 3799 SCsg Gabrr2 Gaba_1
+            best_target_accession: CS20230722_CLUS_3799
+            coverage: 0.1712707182320442
+            purity: 1.0
+            f1_score: 0.29245283018867924
+            n_cells_mapped: 62
+            median_bootstrap: 1.0
+        best_mapping_rank: 2
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: dorsal lateral geniculate nucleus [UBERON:0002479]
+        node_b_value: Midbrain [MBA:313] count_100um=137 [painted]; Thalamus [MBA:549] count_100um=68 [painted]; Nucleus of the optic tract [MBA:628] count_100um=52 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.132; strict region_fraction: 0.117; region_evidence: SELF'
+      - property: marker_Gad1
+        node_a_value: Gad1 — defining marker
+        node_b_value: 'Gad1: 10.40; cohort_pct 0.934'
+        alignment: CONSISTENT
+        notes: val=10.40; cohort percentile 0.934; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 6.29; cohort_pct 0.967; atlas category: TF'
+        alignment: CONSISTENT
+        notes: val=6.29; cohort percentile 0.967; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Otx2
+        node_a_value: Otx2 — defining marker
+        node_b_value: 'Otx2: 8.45; cohort_pct 0.951'
+        alignment: CONSISTENT
+        notes: val=8.45; cohort percentile 0.951; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Grm5
+        node_a_value: Grm5 — defining marker
+        node_b_value: 'Grm5: 11.60; cohort_pct 0.951'
+        alignment: CONSISTENT
+        notes: val=11.60; cohort percentile 0.951; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Hcn3
+        node_a_value: Hcn3 — defining marker
+        node_b_value: 'Hcn3: 0.45; cohort_pct 0.049'
+        alignment: CONSISTENT
+        notes: val=0.45; cohort percentile 0.049; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: AT cluster-level F1 = 0.292 is below the 0.5 threshold — source cells are scattered across multiple atlas clusters rather than concentrated here. Cleaner AT signal may live at a coarser taxonomy level.
+    discovery_score:
+      score: 11
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 11
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:170
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Gad1
+          val: 10.3977872047622
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.934
+        - gene: Sox14
+          val: 6.29141539193502
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.967
+        - gene: Otx2
+          val: 8.45473760885872
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.951
+        - gene: Grm5
+          val: 11.5992416862023
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.951
+        - gene: Hcn3
+          val: 0.45102574437013
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.049
+      region_fraction: 0.117
+      region_fraction_100um: 0.132
+      region_evidence: SELF
+      at_signal:
+        f1: 0.29245283018867924
+        n_cells: 62
+        target_level: cluster
+        target_name: 3799 SCsg Gabrr2 Gaba_1
+        score: 1
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] Minor share of source cells (F1=0.29, Coverage 0.17) on this child cluster of CS20230722_SUPT_0872, with markers concordant but no distinguishing support.\n"
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_gabaergic_interneuron_summary.md
+    rationale_source_hash: cd622abb
+  - id: edge_dlgn_gabaergic_interneuron_to_CS20230722_CLUS_3797
+    lit_type: dlgn_gabaergic_interneuron
+    taxonomy_type: CS20230722_CLUS_3797
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 3797 SCsg Gabrr2 Gaba_1; region_fraction_100um=0.138; strict region_fraction=0.139.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: dLGN GABA (Chrna1-3)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of dLGN GABA (Chrna1-3) to CS20230722_CLUS_3797 — best F1 0.999 at subclass level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 1.0
+            purity: 0.7571189279731994
+            f1_score: 0.8617731172545281
+            n_cells_mapped: 452
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 213 SCsg Gabrr2 Gaba
+            best_target_accession: CS20230722_SUBC_213
+            coverage: 1.0
+            purity: 0.9977924944812362
+            f1_score: 0.9988950276243094
+            n_cells_mapped: 452
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0872 SCsg Gabrr2 Gaba_1
+            best_target_accession: CS20230722_SUPT_0872
+            coverage: 0.9977477477477478
+            purity: 0.9977477477477478
+            f1_score: 0.9977477477477478
+            n_cells_mapped: 443
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 3797 SCsg Gabrr2 Gaba_1
+            best_target_accession: CS20230722_CLUS_3797
+            coverage: 0.31215469613259667
+            purity: 1.0
+            f1_score: 0.4757894736842105
+            n_cells_mapped: 113
+            median_bootstrap: 1.0
+        best_mapping_rank: 2
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: dorsal lateral geniculate nucleus [UBERON:0002479]
+        node_b_value: Midbrain [MBA:313] count_100um=194 [painted]; Superior colliculus, sensory related [MBA:302] count_100um=91 [painted]; Superior colliculus, superficial gray layer [MBA:842] count_100um=79 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.138; strict region_fraction: 0.139; region_evidence: SELF'
+      - property: marker_Gad1
+        node_a_value: Gad1 — defining marker
+        node_b_value: 'Gad1: 10.34; cohort_pct 0.902'
+        alignment: CONSISTENT
+        notes: val=10.34; cohort percentile 0.902; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 5.89; cohort_pct 0.934'
+        alignment: CONSISTENT
+        notes: val=5.89; cohort percentile 0.934; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Otx2
+        node_a_value: Otx2 — defining marker
+        node_b_value: 'Otx2: 8.36; cohort_pct 0.902'
+        alignment: CONSISTENT
+        notes: val=8.36; cohort percentile 0.902; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Grm5
+        node_a_value: Grm5 — defining marker
+        node_b_value: 'Grm5: 11.43; cohort_pct 0.918'
+        alignment: CONSISTENT
+        notes: val=11.43; cohort percentile 0.918; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Hcn3
+        node_a_value: Hcn3 — defining marker
+        node_b_value: 'Hcn3: 0.63; cohort_pct 0.098'
+        alignment: CONSISTENT
+        notes: val=0.63; cohort percentile 0.098; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: Only 0.31 of source cells land on this cluster.
+      - caveat_type: DISCORDANT_ANATOMY
+        description: region_fraction_100um 0.138 with a mainly collicular location; boundary-level overlap with the dorsal lateral geniculate nucleus.
+    discovery_score:
+      score: 9
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 11
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:170
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Gad1
+          val: 10.3384985299648
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.902
+        - gene: Sox14
+          val: 5.89394273325844
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.934
+        - gene: Otx2
+          val: 8.36451799188067
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.902
+        - gene: Grm5
+          val: 11.4251410843614
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.918
+        - gene: Hcn3
+          val: 0.634077703724671
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.098
+      region_fraction: 0.139
+      region_fraction_100um: 0.138
+      region_evidence: SELF
+      at_signal:
+        f1: 0.4757894736842105
+        n_cells: 113
+        target_level: cluster
+        target_name: 3797 SCsg Gabrr2 Gaba_1
+        score: 2
+    confidence: LOW
+    confidence_score: 0.35
+    rationale: "[tier:NEXT] Second-ranked child cluster of CS20230722_SUPT_0872 in annotation transfer (at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1; F1=0.48, Purity 1.00, Coverage 0.31) with 5 of 5 markers CONSISTENT, but located mainly in the superior colliculus (region_fraction_100um: 0.138).\n"
+    reconciliation_note: "Near-tied with the leading child cluster of the same supertype; the classical type spreads over several clusters of CS20230722_SUPT_0872.\n"
+    mapping_cardinality: "n:1"
+    proposed_experiments:
+      - Per-subtype annotation transfer (Chrna1, Chrna2, Chrna3) to test whether subtypes resolve to distinct child clusters; target cluster-level F1 >= 0.75.
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_gabaergic_interneuron_summary.md
+    unresolved_questions:
+      - Which child clusters of the 0872 supertype are LGd-resident?
+    rationale_source_hash: 2b86ca84
+  - id: edge_dlgn_gabaergic_interneuron_to_CS20230722_CLUS_3801
+    lit_type: dlgn_gabaergic_interneuron
+    taxonomy_type: CS20230722_CLUS_3801
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 3801 SCsg Gabrr2 Gaba_1; region_fraction_100um=0.167; strict region_fraction=0.095.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: dLGN GABA (Chrna1-3)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of dLGN GABA (Chrna1-3) to CS20230722_CLUS_3801 — best F1 0.999 at subclass level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 1.0
+            purity: 0.7571189279731994
+            f1_score: 0.8617731172545281
+            n_cells_mapped: 452
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 213 SCsg Gabrr2 Gaba
+            best_target_accession: CS20230722_SUBC_213
+            coverage: 1.0
+            purity: 0.9977924944812362
+            f1_score: 0.9988950276243094
+            n_cells_mapped: 452
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0872 SCsg Gabrr2 Gaba_1
+            best_target_accession: CS20230722_SUPT_0872
+            coverage: 0.9977477477477478
+            purity: 0.9977477477477478
+            f1_score: 0.9977477477477478
+            n_cells_mapped: 443
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 3801 SCsg Gabrr2 Gaba_1
+            best_target_accession: CS20230722_CLUS_3801
+            coverage: 0.03038674033149171
+            purity: 1.0
+            f1_score: 0.058981233243967826
+            n_cells_mapped: 11
+            median_bootstrap: 1.0
+        best_mapping_rank: 2
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: dorsal lateral geniculate nucleus [UBERON:0002479]
+        node_b_value: Midbrain [MBA:313] count_100um=20 [painted]; Superior colliculus, sensory related [MBA:302] count_100um=15 [painted]; Superior colliculus, optic layer [MBA:851] count_100um=13 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.167; strict region_fraction: 0.095; region_evidence: SELF'
+      - property: marker_Gad1
+        node_a_value: Gad1 — defining marker
+        node_b_value: 'Gad1: 10.48; cohort_pct 0.951'
+        alignment: CONSISTENT
+        notes: val=10.48; cohort percentile 0.951; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 5.06; cohort_pct 0.787'
+        alignment: CONSISTENT
+        notes: val=5.06; cohort percentile 0.787; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Otx2
+        node_a_value: Otx2 — defining marker
+        node_b_value: 'Otx2: 8.41; cohort_pct 0.934'
+        alignment: CONSISTENT
+        notes: val=8.41; cohort percentile 0.934; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Grm5
+        node_a_value: Grm5 — defining marker
+        node_b_value: 'Grm5: 11.74; cohort_pct 0.967'
+        alignment: CONSISTENT
+        notes: 'val=11.74; cohort percentile 0.967; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.955)'
+      - property: marker_Hcn3
+        node_a_value: Hcn3 — defining marker
+        node_b_value: 'Hcn3: 0.54; cohort_pct 0.082'
+        alignment: CONSISTENT
+        notes: val=0.54; cohort percentile 0.082; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 9
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 11
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:170
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Gad1
+          val: 10.4750711444989
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.951
+        - gene: Sox14
+          val: 5.05581290378121
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.787
+        - gene: Otx2
+          val: 8.40979634142986
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.934
+        - gene: Grm5
+          val: 11.7351428842723
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.967
+        - gene: Hcn3
+          val: 0.537647843333733
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.082
+      region_fraction: 0.095
+      region_fraction_100um: 0.167
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.1
+    rationale: "[tier:CUT] Almost no source cells land on this child cluster (F1=0.06, Coverage 0.03).\n"
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_gabaergic_interneuron_summary.md
+    rationale_source_hash: 6c335b28
+  - id: edge_dlgn_gabaergic_interneuron_to_CS20230722_CLUS_3800
+    lit_type: dlgn_gabaergic_interneuron
+    taxonomy_type: CS20230722_CLUS_3800
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 3800 SCsg Gabrr2 Gaba_1; region_fraction_100um=0.022; strict region_fraction=0.023.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: dLGN GABA (Chrna1-3)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of dLGN GABA (Chrna1-3) to CS20230722_CLUS_3800 — best F1 0.999 at subclass level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 1.0
+            purity: 0.7571189279731994
+            f1_score: 0.8617731172545281
+            n_cells_mapped: 452
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 213 SCsg Gabrr2 Gaba
+            best_target_accession: CS20230722_SUBC_213
+            coverage: 1.0
+            purity: 0.9977924944812362
+            f1_score: 0.9988950276243094
+            n_cells_mapped: 452
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0872 SCsg Gabrr2 Gaba_1
+            best_target_accession: CS20230722_SUPT_0872
+            coverage: 0.9977477477477478
+            purity: 0.9977477477477478
+            f1_score: 0.9977477477477478
+            n_cells_mapped: 443
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 3800 SCsg Gabrr2 Gaba_1
+            best_target_accession: CS20230722_CLUS_3800
+            coverage: 0.013812154696132596
+            purity: 1.0
+            f1_score: 0.027247956403269755
+            n_cells_mapped: 5
+            median_bootstrap: 0.93
+        best_mapping_rank: 2
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: dorsal lateral geniculate nucleus [UBERON:0002479]
+        node_b_value: Midbrain [MBA:313] count_100um=84 [painted]; Thalamus [MBA:549] count_100um=58 [painted]; Superior colliculus, motor related [MBA:294] count_100um=25 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.022; strict region_fraction: 0.023; region_evidence: SELF'
+      - property: marker_Gad1
+        node_a_value: Gad1 — defining marker
+        node_b_value: 'Gad1: 9.92; cohort_pct 0.852'
+        alignment: CONSISTENT
+        notes: val=9.92; cohort percentile 0.852; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 6.59; cohort_pct 0.984'
+        alignment: CONSISTENT
+        notes: 'val=6.59; cohort percentile 0.984; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.955)'
+      - property: marker_Otx2
+        node_a_value: Otx2 — defining marker
+        node_b_value: 'Otx2: 8.65; cohort_pct 0.984'
+        alignment: CONSISTENT
+        notes: 'val=8.65; cohort percentile 0.984; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.955)'
+      - property: marker_Grm5
+        node_a_value: Grm5 — defining marker
+        node_b_value: 'Grm5: 11.22; cohort_pct 0.803'
+        alignment: CONSISTENT
+        notes: val=11.22; cohort percentile 0.803; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Hcn3
+        node_a_value: Hcn3 — defining marker
+        node_b_value: 'Hcn3: 0.45; cohort_pct 0.066'
+        alignment: CONSISTENT
+        notes: val=0.45; cohort percentile 0.066; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 8
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 11
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:170
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Gad1
+          val: 9.92426752557122
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.852
+        - gene: Sox14
+          val: 6.59099095401197
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.984
+        - gene: Otx2
+          val: 8.64690479575513
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.984
+        - gene: Grm5
+          val: 11.2235592852647
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.803
+        - gene: Hcn3
+          val: 0.452351028850859
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.066
+      region_fraction: 0.023
+      region_fraction_100um: 0.022
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.1
+    rationale: "[tier:CUT] Almost no source cells land on this child cluster (F1=0.03, Coverage 0.01) and location is discordant (region_fraction_100um: 0.022).\n"
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_gabaergic_interneuron_summary.md
+    rationale_source_hash: e731079f
+  - id: edge_dlgn_gabaergic_interneuron_to_CS20230722_SUPT_0872
+    lit_type: dlgn_gabaergic_interneuron
+    taxonomy_type: CS20230722_SUPT_0872
+    relationship: skos:broadMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0872 SCsg Gabrr2 Gaba_1; region_fraction_100um=0.132; strict region_fraction=0.108.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: SUPPORT
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: dLGN GABA (Chrna1-3)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of dLGN GABA (Chrna1-3) to CS20230722_SUPT_0872 — best F1 0.999 at subclass level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 1.0
+            purity: 0.7571189279731994
+            f1_score: 0.8617731172545281
+            n_cells_mapped: 452
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 213 SCsg Gabrr2 Gaba
+            best_target_accession: CS20230722_SUBC_213
+            coverage: 1.0
+            purity: 0.9977924944812362
+            f1_score: 0.9988950276243094
+            n_cells_mapped: 452
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0872 SCsg Gabrr2 Gaba_1
+            best_target_accession: CS20230722_SUPT_0872
+            coverage: 0.9977477477477478
+            purity: 0.9977477477477478
+            f1_score: 0.9977477477477478
+            n_cells_mapped: 443
+            median_bootstrap: 1.0
+        best_mapping_rank: 2
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dorsal lateral geniculate nucleus [UBERON:0002479]
+        node_b_value: Midbrain [MBA:313] count_100um=613 [painted]; Superior colliculus, sensory related [MBA:302] count_100um=358 [painted]; Superior colliculus, superficial gray layer [MBA:842] count_100um=300 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.132; strict region_fraction: 0.108; region_evidence: SELF'
+      - property: marker_Gad1
+        node_a_value: Gad1 — defining marker
+        node_b_value: 'Gad1: 10.26; cohort_pct 0.905; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=10.26; cohort percentile 0.905; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 5.46; cohort_pct 0.952; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.46; cohort percentile 0.952; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Otx2
+        node_a_value: Otx2 — defining marker
+        node_b_value: 'Otx2: 8.15; cohort_pct 0.952; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.15; cohort percentile 0.952; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Grm5
+        node_a_value: Grm5 — defining marker
+        node_b_value: 'Grm5: 11.32; cohort_pct 0.905; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=11.32; cohort percentile 0.905; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Hcn3
+        node_a_value: Hcn3 — defining marker
+        node_b_value: 'Hcn3: 0.67; cohort_pct 0.048; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.67; cohort percentile 0.048; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: Source cells spread across several child clusters; best child-cluster F1 is well below the supertype F1=1.00.
+      - caveat_type: DISCORDANT_ANATOMY
+        description: region_fraction_100um 0.132 and strict region_fraction 0.108; the supertype is mainly superior colliculus rather than the dorsal lateral geniculate nucleus.
+      - caveat_type: SINGLE_DATASET
+        description: Annotation transfer rests on a single source dataset with a derived pooled label.
+      - caveat_type: TAXONOMY_LEVEL_MISMATCH
+        description: Best mapping is at supertype level rather than cluster.
+    discovery_score:
+      score: 12
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 7
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:170
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Gad1
+          val: 10.258913453132937
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.905
+          coverage: 1.0
+        - gene: Sox14
+          val: 5.460019833585214
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.952
+          coverage: 1.0
+        - gene: Otx2
+          val: 8.149832189505458
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.952
+          coverage: 1.0
+        - gene: Grm5
+          val: 11.317894107534629
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.905
+          coverage: 1.0
+        - gene: Hcn3
+          val: 0.6677249432755393
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.048
+          coverage: 1.0
+      region_fraction: 0.108
+      region_fraction_100um: 0.132
+      region_evidence: SELF
+      at_signal:
+        f1: 0.9977477477477478
+        n_cells: 443
+        target_level: supertype
+        target_name: 0872 SCsg Gabrr2 Gaba_1
+        score: 3
+    confidence: MODERATE
+    confidence_score: 0.65
+    rationale: "[tier:STRONGEST] Annotation transfer of the dLGN GABA (Chrna1-3) source group (at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1) lands on CS20230722_SUPT_0872 with F1=1.00 and on its parent subclass with F1=1.00, and 5 of 5 markers CONSISTENT in atlas expression. The supertype is broader than the classical type (it also holds superior colliculus superficial-grey neurons) and region_fraction_100um: 0.132 shows only boundary-level overlap with the dorsal lateral geniculate nucleus, so the supportable call is a broader match.\n"
+    reconciliation_note: "Paired with the best child-cluster edge: the same annotation transfer distributes cells across child clusters (best child-cluster F1 is well below the supertype F1), so the supertype is the resolution at which the mapping is clean.\n"
+    mapping_cardinality: "1:n"
+    proposed_experiments:
+      - Score the Chrna1, Chrna2 and Chrna3 source clusters separately against the taxonomy to test whether subtypes resolve to distinct child clusters.
+      - Repeat annotation transfer with an independent dLGN interneuron dataset; target F1 >= 0.75 at supertype level.
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_gabaergic_interneuron_summary.md
+    unresolved_questions:
+      - Do the three published dLGN interneuron subtypes correspond to distinct child clusters of the 0872 supertype?
+      - Why is Hcn3 low in the atlas for a classical defining marker of this type?
+    rationale_source_hash: eae65cc4
+  - id: edge_dlgn_gabaergic_interneuron_to_CS20230722_SUPT_0840
+    lit_type: dlgn_gabaergic_interneuron
+    taxonomy_type: CS20230722_SUPT_0840
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0840 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7; region_fraction_100um=0.095; strict region_fraction=0.009.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: dLGN GABA (Chrna1-3)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of dLGN GABA (Chrna1-3) to CS20230722_SUPT_0840 — best F1 0.862 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 1.0
+            purity: 0.7571189279731994
+            f1_score: 0.8617731172545281
+            n_cells_mapped: 452
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dorsal lateral geniculate nucleus [UBERON:0002479]
+        node_b_value: Thalamus [MBA:549] count_100um=113 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=109 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=34 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.095; strict region_fraction: 0.009; region_evidence: SELF'
+      - property: marker_Gad1
+        node_a_value: Gad1 — defining marker
+        node_b_value: 'Gad1: 6.20; cohort_pct 0.095; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.20; cohort percentile 0.095; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 0.16; cohort_pct 0.571; child-coverage 0.500'
+        alignment: CONSISTENT
+        notes: val=0.16; cohort percentile 0.571; child-cluster coverage 0.500; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Otx2
+        node_a_value: Otx2 — defining marker
+        node_b_value: 'Otx2: 5.82; cohort_pct 0.857; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=5.82; cohort percentile 0.857; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.929)'
+      - property: marker_Grm5
+        node_a_value: Grm5 — defining marker
+        node_b_value: 'Grm5: 11.81; cohort_pct 0.952; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=11.81; cohort percentile 0.952; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.929)'
+      - property: marker_Hcn3
+        node_a_value: Hcn3 — defining marker
+        node_b_value: 'Hcn3: 1.78; cohort_pct 0.190; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=1.78; cohort percentile 0.190; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 7
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 7
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:170
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Gad1
+          val: 6.19925093898779
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.095
+          coverage: 1.0
+        - gene: Sox14
+          val: 0.16367179471288035
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.707
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.571
+          coverage: 0.5
+        - gene: Otx2
+          val: 5.8156710984367805
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.857
+          coverage: 1.0
+        - gene: Grm5
+          val: 11.80724498778605
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.952
+          coverage: 1.0
+        - gene: Hcn3
+          val: 1.7840667210539851
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.19
+          coverage: 1.0
+      region_fraction: 0.009
+      region_fraction_100um: 0.095
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.1
+    rationale: "[tier:CUT] Ventral lateral geniculate identity with transfer only at class level (F1=0.86 at class); Sox14 near absent and location discordant (region_fraction_100um: 0.095).\n"
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_gabaergic_interneuron_summary.md
+    rationale_source_hash: f926242c
+  - id: edge_dlgn_gabaergic_interneuron_to_CS20230722_SUPT_0838
+    lit_type: dlgn_gabaergic_interneuron
+    taxonomy_type: CS20230722_SUPT_0838
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0838 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_5; region_fraction_100um=0.131; strict region_fraction=0.067.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: dLGN GABA (Chrna1-3)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of dLGN GABA (Chrna1-3) to CS20230722_SUPT_0838 — best F1 0.862 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 1.0
+            purity: 0.7571189279731994
+            f1_score: 0.8617731172545281
+            n_cells_mapped: 452
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dorsal lateral geniculate nucleus [UBERON:0002479]
+        node_b_value: Thalamus [MBA:549] count_100um=209 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=129 [painted]; Midbrain [MBA:313] count_100um=74 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.131; strict region_fraction: 0.067; region_evidence: SELF'
+      - property: marker_Gad1
+        node_a_value: Gad1 — defining marker
+        node_b_value: 'Gad1: 8.78; cohort_pct 0.619; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.78; cohort percentile 0.619; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 4.23; cohort_pct 0.905; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=4.23; cohort percentile 0.905; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.929)'
+      - property: marker_Otx2
+        node_a_value: Otx2 — defining marker
+        node_b_value: 'Otx2: 2.01; cohort_pct 0.571; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.01; cohort percentile 0.571; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Grm5
+        node_a_value: Grm5 — defining marker
+        node_b_value: 'Grm5: 10.00; cohort_pct 0.524; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=10.00; cohort percentile 0.524; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Hcn3
+        node_a_value: Hcn3 — defining marker
+        node_b_value: 'Hcn3: 2.95; cohort_pct 0.571; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.95; cohort percentile 0.571; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 7
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 7
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:170
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Gad1
+          val: 8.775752959628829
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.619
+          coverage: 1.0
+        - gene: Sox14
+          val: 4.227253148694252
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.905
+          coverage: 1.0
+        - gene: Otx2
+          val: 2.0146912773471333
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.571
+          coverage: 1.0
+        - gene: Grm5
+          val: 9.998469568824506
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.524
+          coverage: 1.0
+        - gene: Hcn3
+          val: 2.9548030393125524
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.571
+          coverage: 1.0
+      region_fraction: 0.067
+      region_fraction_100um: 0.131
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.15
+    rationale: "[tier:CUT] Ventral lateral geniculate identity with transfer only at class level (F1=0.86 at class); Otx2 low relative to the tectal-like candidates.\n"
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_gabaergic_interneuron_summary.md
+    rationale_source_hash: d8271b70
+  - id: edge_dlgn_gabaergic_interneuron_to_CS20230722_SUPT_0837
+    lit_type: dlgn_gabaergic_interneuron
+    taxonomy_type: CS20230722_SUPT_0837
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0837 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4; region_fraction_100um=0.351; strict region_fraction=0.171.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: dLGN GABA (Chrna1-3)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of dLGN GABA (Chrna1-3) to CS20230722_SUPT_0837 — best F1 0.862 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 1.0
+            purity: 0.7571189279731994
+            f1_score: 0.8617731172545281
+            n_cells_mapped: 452
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dorsal lateral geniculate nucleus [UBERON:0002479]
+        node_b_value: Thalamus [MBA:549] count_100um=165 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=135 [painted]; Intergeniculate leaflet of the lateral geniculate complex [MBA:27] count_100um=67 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.351; strict region_fraction: 0.171; region_evidence: SELF'
+      - property: marker_Gad1
+        node_a_value: Gad1 — defining marker
+        node_b_value: 'Gad1: 8.32; cohort_pct 0.286; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=8.32; cohort percentile 0.286; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 3.39; cohort_pct 0.762; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.39; cohort percentile 0.762; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Otx2
+        node_a_value: Otx2 — defining marker
+        node_b_value: 'Otx2: 2.99; cohort_pct 0.667; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.99; cohort percentile 0.667; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Grm5
+        node_a_value: Grm5 — defining marker
+        node_b_value: 'Grm5: 10.85; cohort_pct 0.810; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=10.85; cohort percentile 0.810; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Hcn3
+        node_a_value: Hcn3 — defining marker
+        node_b_value: 'Hcn3: 3.00; cohort_pct 0.667; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.00; cohort percentile 0.667; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 7
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 7
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:170
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Gad1
+          val: 8.320823490633074
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.286
+          coverage: 1.0
+        - gene: Sox14
+          val: 3.386343398750644
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.762
+          coverage: 1.0
+        - gene: Otx2
+          val: 2.9918602951289843
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.667
+          coverage: 1.0
+        - gene: Grm5
+          val: 10.84629070472538
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.81
+          coverage: 1.0
+        - gene: Hcn3
+          val: 3.002227165433548
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.667
+          coverage: 1.0
+      region_fraction: 0.171
+      region_fraction_100um: 0.351
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.15
+    rationale: "[tier:CUT] Ventral lateral geniculate identity with transfer only at class level (F1=0.86 at class); Gad1 alignment only approximate.\n"
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_gabaergic_interneuron_summary.md
+    rationale_source_hash: 4ad69197
+  - id: edge_dlgn_gabaergic_interneuron_to_CS20230722_SUPT_0836
+    lit_type: dlgn_gabaergic_interneuron
+    taxonomy_type: CS20230722_SUPT_0836
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0836 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3; region_fraction_100um=0.280; strict region_fraction=0.134.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: dLGN GABA (Chrna1-3)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of dLGN GABA (Chrna1-3) to CS20230722_SUPT_0836 — best F1 0.862 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 1.0
+            purity: 0.7571189279731994
+            f1_score: 0.8617731172545281
+            n_cells_mapped: 452
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dorsal lateral geniculate nucleus [UBERON:0002479]
+        node_b_value: Thalamus [MBA:549] count_100um=145 [painted]; Midbrain [MBA:313] count_100um=62 [painted]; Peripeduncular nucleus [MBA:1044] count_100um=58 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.280; strict region_fraction: 0.134; region_evidence: SELF'
+      - property: marker_Gad1
+        node_a_value: Gad1 — defining marker
+        node_b_value: 'Gad1: 5.66; cohort_pct 0.048; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.66; cohort percentile 0.048; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 3.93; cohort_pct 0.810; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=3.93; cohort percentile 0.810; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Otx2
+        node_a_value: Otx2 — defining marker
+        node_b_value: 'Otx2: 0.23; cohort_pct 0.333; child-coverage 0.333'
+        alignment: APPROXIMATE
+        notes: val=0.23; cohort percentile 0.333; child-cluster coverage 0.333; HIDDEN-1:1 signal — concentrated in a subset of children; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Grm5
+        node_a_value: Grm5 — defining marker
+        node_b_value: 'Grm5: 9.95; cohort_pct 0.429; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=9.95; cohort percentile 0.429; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Hcn3
+        node_a_value: Hcn3 — defining marker
+        node_b_value: 'Hcn3: 3.49; cohort_pct 0.905; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=3.49; cohort percentile 0.905; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.929)'
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 7
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:170
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Gad1
+          val: 5.658151328046096
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.048
+          coverage: 1.0
+        - gene: Sox14
+          val: 3.932950686020575
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.81
+          coverage: 1.0
+        - gene: Otx2
+          val: 0.22933919855757348
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.577
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.333
+          coverage: 0.333
+        - gene: Grm5
+          val: 9.949475834769174
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.429
+          coverage: 1.0
+        - gene: Hcn3
+          val: 3.494122948164227
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.905
+          coverage: 1.0
+      region_fraction: 0.134
+      region_fraction_100um: 0.28
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.1
+    rationale: "[tier:CUT] Ventral lateral geniculate identity with transfer only at class level (F1=0.86 at class); Otx2 near absent.\n"
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_gabaergic_interneuron_summary.md
+    rationale_source_hash: '28945910'
