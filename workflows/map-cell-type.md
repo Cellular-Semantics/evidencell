@@ -250,7 +250,7 @@ warning.
 - `id`, `lit_type`, `taxonomy_type`, `mapping_justification:
   semapv:UnreviewedManualMapping`.
 - `relationship: evidencell:UncertainRelationship` (default;
-  gen-report's verdict block overrides at write-back with the
+  gen-report's verdict (sidecar) overrides at write-back with the
   predicate the report-time agent picks).
 - `discovery_score` — verbatim copy from the discovery JSON entry
   (score, region_fraction_100um, region_count_completeness,
@@ -335,7 +335,7 @@ warning.
     taxonomy level).
 - **No `unresolved_questions`, `proposed_experiments`,
   `confidence`, `confidence_score`, or `rationale`** — these are
-  gen-report's territory (written via the verdict block at
+  gen-report's territory (written via the verdict sidecar at
   writeback time; see Phase 3 design and `workflows/gen-report.md`).
 
 The emitter's structural rules are unit-tested in

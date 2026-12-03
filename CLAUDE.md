@@ -359,7 +359,7 @@ The human is the top-level coordinator. Run each orchestrator when ready, review
 | `cite-traverse` | `workflows/cite-traverse.md` | Literature | **Needs re-engineering** | Citation traversal + synthesis. Removed from the `asta-report-ingest` handoff (2026-10-27) — it is not in the regular path. May be folded back in later; do not wire new workflows to it |
 | `evidence-extraction` | `workflows/evidence-extraction.md` | Literature | **Ready** | After survey or asta-report-ingest — writes PropertySource entries with quote_key to KB YAML |
 | `map-cell-type` | `workflows/map-cell-type.md` | Mapping | **Ready** | Discovery mode: queries taxonomy DB at multiple ranks (0=leaf, 1, 2…) for candidate atlas matches; hypothesis mode: tests curator's proposed mapping. Uses `just find-candidates` with rank parameter. Produces MappingEdge YAML with property comparisons. Can run on stubs (LOW confidence) or after lit review. |
-| `gen-report` | `workflows/gen-report.md` | Reporting | **Ready** | Single agentic session does filter (top-K → ≤ 3 survivors via evidence-hierarchy rubric) + AT-pooling decisions + paper-style report on survivors. Writes verdicts back for ALL top-K edges (survivors get SSSOM trio + caveats + proposed_experiments; cuts get confidence + tier:CUT rationale). LLM synthesis with hallucination guard (ID/quote/PMID/accession validation via pre-write hook + post-write structured-claims check). Reports open with an Introduction section surfacing `cl_mapping` + `proposed_cl_term`. |
+| `gen-report` | `workflows/gen-report.md` | Reporting | **Ready** | Single agentic session does filter (top-K → ≤ 3 survivors via evidence-hierarchy rubric) + AT-pooling decisions + paper-style report on survivors. Writes verdicts back for ALL top-K edges (survivors get SSSOM trio + caveats + proposed_experiments; cuts get confidence + tier:CUT rationale). LLM synthesis with hallucination guard (ID/quote/PMID/accession validation via pre-write hook + post-write structured-claims check). Report layout (#310): Abstract with an at-a-glance table → Introduction (classical type incl. morphology/ephys and marker evidence quality; `cl_mapping` + `proposed_cl_term`; Available data) → Results (marker table with DE, figure slots, other modalities, candidates) → Discussion → Methods → References. Verdicts go in a sidecar `reports/{region}/{node}_verdicts.yaml`, not in the report. |
 | `cl-term-request` | `workflows/cl-term-request.md` | Reporting | **Ready** | Draft a CL new term request for a node with BROAD/RELATED/null `cl_mapping`. Reads facts via `just gen-facts`, applies CL definition + relations guidelines (`docs/LLM_prompt_guidelines_for_CL_definitions.md`, `docs/relations_guide.md`), emits issue-ready markdown. Posting is gated: `just preview-cl-ntr` then `just post-cl-ntr`. |
 | `annotation-transfer` | `workflows/annotation-transfer.md` | Evidence transfer | **Pipeline ready** | Dataset retrieval → MapMyCells → F1 matrix → AnnotationTransferEvidence; marker assessment moved to `map-cell-type` |
 
@@ -406,6 +406,10 @@ explicit emergency bypass. CI runs the same check on every push/PR.
 **Markdown reports** (`reports/{region}/*.md`) — blocks writes with: blockquote blocks
 missing a `<!-- quote_key: X -->` attribution annotation, quote keys or PMIDs absent
 from `references/{region}/references.json`.
+
+**Verdict sidecars** (`reports/{region}/*_verdicts.yaml`) — blocks writes with: a
+malformed sidecar, invalid enum values, an `edge_id` that is not an edge in
+`kb/graphs/{region}/`, or a `PMID:` / quote key absent from the reference store.
 
 See [`.claude/anti-hallucination-hooks.md`](.claude/anti-hallucination-hooks.md) for
 the full specification and correction loop protocol.
