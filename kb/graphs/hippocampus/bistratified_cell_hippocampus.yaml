@@ -17,6 +17,22 @@ nodes:
       id: NCBITaxon:10090
       label: Mus musculus
       name_in_source: "Mice (MeSH organisms of cited primary papers; inferred, #216)"
+    at_source_sets:
+      - dataset_accession: GEO:GSE142546
+        source_label: BIC
+        correspondence: EXACT
+        sources:
+          - ref: PMID:33398060
+            method: reading of the dataset's describing paper (full text)
+            scope: mouse CA1 parvalbumin interneurons, Patch-seq (Que et al. 2021)
+            quote_key: 230508306_81cce51b
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:33398060
+            method: reading of the dataset's describing paper (full text)
+            scope: mouse CA1 parvalbumin interneurons, Patch-seq (Que et al. 2021)
+            quote_key: 230508306_0f2fd799
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: "Labels are the paper's three axo-morphological PV classes (AAC/BC/BIC), each pooling vertical and horizontal dendritic subtypes; the AT run label pools these (paper's own grouping: 'three axo-morphological types (AAC, BC, and BIC)'). Cells are PV-Cre::Ai14 tdTomato+ CA1 interneurons classified post hoc by biocytin-filled axonal morphology. BIC is defined by axons targeting distal dendrites in strata oriens and radiatum, matching the node's bistratified cell (CA1, axon in oriens and radiatum; Pvalb/Sst markers). The paper also reports Sst and Npy enrichment in BIC, consistent with the…"
     anatomical_location:
       - id: UBERON:0014548
         label: pyramidal layer of CA1

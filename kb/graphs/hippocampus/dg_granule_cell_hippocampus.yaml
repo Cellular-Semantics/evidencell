@@ -25,6 +25,37 @@ nodes:
       id: NCBITaxon:10090
       label: Mus musculus
       name_in_source: Mus musculus
+    at_source_sets:
+      - dataset_accession: GEO:GSE95315
+        source_label: Granule-immature
+        correspondence: SUBSET
+        sources:
+          - ref: PMID:29335606
+            method: reading of the dataset's describing paper (full text)
+            scope: juvenile mouse dentate gyrus (P12–P35), 10x scRNA-seq, Dataset A (Hochgerner et al. 2018)
+            quote_key: 3300765_854e5184
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:29335606
+            method: reading of the dataset's describing paper (full text)
+            scope: juvenile mouse dentate gyrus (P12–P35), 10x scRNA-seq, Dataset A (Hochgerner et al. 2018)
+            quote_key: 3300765_a3276c36
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: The authors define Granule-immature as a distinct stage in the granule cell lineage, after Neuroblast 2 and before mature granule cells. It is Prox1+ (pan-GC) and Fxyd7-enriched. The broad node covers all DG granule cells, so this source cluster is one maturational subtype within it.
+      - dataset_accession: GEO:GSE95315
+        source_label: Granule-mature
+        correspondence: SUBSET
+        sources:
+          - ref: PMID:29335606
+            method: reading of the dataset's describing paper (full text)
+            scope: juvenile mouse dentate gyrus (P12–P35), 10x scRNA-seq, Dataset A (Hochgerner et al. 2018)
+            quote_key: 3300765_854e5184
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:29335606
+            method: reading of the dataset's describing paper (full text)
+            scope: juvenile mouse dentate gyrus (P12–P35), 10x scRNA-seq, Dataset A (Hochgerner et al. 2018)
+            quote_key: 3300765_a3276c36
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: 'Granule-mature is the terminal stage of the lineage: Prox1+ (pan-GC), Plk5+/Ntng1+. The broad node also includes immature granule cells, so the source cluster is a subset (the mature stage).'
     anatomical_location:
       - id: UBERON:0005381
         label: dentate gyrus granule cell layer

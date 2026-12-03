@@ -18,7 +18,23 @@ target_atlas: WMBv1 (CCN20230722)
 species:
 creation_date: '2026-04-27'
 nodes:
-  - anatomical_location:
+  - at_source_sets:
+      - dataset_accession: GEO:GSE185862
+        source_label: CA1-ProS
+        correspondence: PARTIAL
+        sources:
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_5c15dc39
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_68c4e654
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: The node is ventral CA1 / ventral subiculum glutamatergic neurons defined by Drd1/Drd2. CA1-ProS covers CA1 (including the ventral CA1-ve Gpc3 supertype) and ProS clusters, and ventral CA1 and ProS converge. The node's ventral-subiculum part would fall in SUB-ProS instead, and the label also covers dorsal CA1. So the overlap is partial, not containment either way.
+    anatomical_location:
       - compartment: SOMA
         id: UBERON:0002421
         label: hippocampal formation
