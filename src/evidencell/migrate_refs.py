@@ -19,7 +19,9 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
+from evidencell._refs_models import SourceMethod
 from evidencell.paths import repo_root
+from evidencell.quote_vocab import normalise_source_method
 from evidencell.references import (
     _PAPERS_DIR,
     _QUOTES_DIR,
@@ -320,7 +322,7 @@ def build_source_documents(root: Path | None = None, *, dry_run: bool = False) -
             run = q.get("added_by")
             pdf = runs.get(run) if run else None
             if not pdf:
-                if (q.get("source_method") or "").lower() == "asta_report":
+                if normalise_source_method(q.get("source_method")) is SourceMethod.DEEPSEARCH_REPORT:
                     unlinked += 1
                 continue
             sid = _source_id(pdf)

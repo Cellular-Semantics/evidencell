@@ -47,6 +47,8 @@ OLM_DISCOVERY_RANK0 = (
         (0.00, "SELF", "DISCORDANT"),     # zero
         (None, "SELF", "NOT_ASSESSED"),
         (0.30, "DESCENDANT_ONLY", "DISCORDANT"),  # rescue → DISCORDANT
+        # The rescue path has no own proximity rows, so rf100 is None there.
+        (None, "DESCENDANT_ONLY", "DISCORDANT"),
     ],
 )
 def test_location_alignment_tiers(rf100, evidence, expected):
@@ -617,3 +619,12 @@ def test_at_evidence_rejects_unknown_normalization(monkeypatch):
 def test_at_evidence_tolerates_whitespace_in_normalization(monkeypatch):
     item = _norm_item(monkeypatch, " log2CPM ")
     assert item["query_normalization"] == "log2CPM"
+
+
+def test_select_candidates_keeps_at_guaranteed_below_top_k():
+    from evidencell.stage_b_emit import _select_candidates
+
+    cands = [{"node_id": f"N{i}"} for i in range(6)]
+    cands[5]["at_guaranteed"] = {"source_label": "Foo"}
+    assert [c["node_id"] for c in _select_candidates(cands, 2)] == ["N0", "N1", "N5"]
+

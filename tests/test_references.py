@@ -88,8 +88,8 @@ def existing_refs(tmp_path, write_store):
                     "text": "existing quote text",
                     "section": "Results",
                     "claims": [],
-                    "source_method": "asta_report",
-                    "status": "validated",
+                    "source_method": "DEEPSEARCH_REPORT",
+                    "status": "VERIFIED", "verified_against": "UNRECORDED",
                     "added_by": "prior_run",
                 }
             },
@@ -105,7 +105,7 @@ def test_write_quote_creates_file(tmp_refs):
         corpus_id="100",
         quote_text="A new quote from the paper.",
         section="Results",
-        source_method="asta_snippet",
+        source_method="EMBEDDED_SNIPPET_SEARCH",
         added_by="test_run",
     )
     # A region with no store is created in the split layout: papers/ + quotes/.
@@ -123,7 +123,7 @@ def test_write_quote_returns_correct_key(tmp_refs):
         corpus_id="200",
         quote_text="Quote for key check.",
         section="Methods",
-        source_method="europepmc_fulltext",
+        source_method="EUROPEPMC_FULLTEXT",
         added_by="test_run",
     )
     assert key == compute_quote_key("200", "Quote for key check.")
@@ -135,7 +135,7 @@ def test_write_quote_idempotent(tmp_refs):
         corpus_id="300",
         quote_text="Same quote written twice.",
         section="Discussion",
-        source_method="asta_snippet",
+        source_method="EMBEDDED_SNIPPET_SEARCH",
         added_by="test_run",
     )
     key1 = write_quote_to_refs(**kwargs)
@@ -151,7 +151,7 @@ def test_write_quote_preserves_existing_paper(existing_refs):
         corpus_id="42",
         quote_text="New quote for existing paper.",
         section="Introduction",
-        source_method="asta_snippet",
+        source_method="EMBEDDED_SNIPPET_SEARCH",
         added_by="test_run",
     )
     data = load_store(existing_refs)
@@ -168,7 +168,7 @@ def test_write_quote_preserves_existing_entries(existing_refs):
         corpus_id="99",
         quote_text="New paper entry.",
         section="Results",
-        source_method="asta_snippet",
+        source_method="EMBEDDED_SNIPPET_SEARCH",
         added_by="test_run",
     )
     data = load_store(existing_refs)
@@ -189,7 +189,7 @@ def test_write_quote_uses_paper_meta(tmp_refs):
         corpus_id="500",
         quote_text="Quote with metadata.",
         section="Results",
-        source_method="europepmc_fulltext",
+        source_method="EUROPEPMC_FULLTEXT",
         added_by="test_run",
         paper_meta=meta,
     )
@@ -208,11 +208,11 @@ def test_write_quote_status_pending(tmp_refs):
         corpus_id="600",
         quote_text="Status check quote.",
         section="Results",
-        source_method="asta_snippet",
+        source_method="EMBEDDED_SNIPPET_SEARCH",
         added_by="test_run",
     )
     data = load_store(tmp_refs)
-    assert data["600"]["quotes"][key]["status"] == "pending"
+    assert data["600"]["quotes"][key]["status"] == "PENDING"
 
 
 def test_write_quote_touches_only_paper_and_quote_files(tmp_refs):
@@ -223,7 +223,7 @@ def test_write_quote_touches_only_paper_and_quote_files(tmp_refs):
         corpus_id="700",
         quote_text="Only per-paper files change.",
         section="Results",
-        source_method="asta_snippet",
+        source_method="EMBEDDED_SNIPPET_SEARCH",
         added_by="my_extraction_run",
     )
     written = sorted(str(p.relative_to(tmp_refs)) for p in tmp_refs.rglob("*") if p.is_file())

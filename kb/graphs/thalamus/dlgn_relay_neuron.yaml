@@ -486,8 +486,8 @@ edges:
   - id: edge_dlgn_relay_neuron_to_CS20230722_CLUS_2650
     lit_type: dlgn_relay_neuron
     taxonomy_type: CS20230722_CLUS_2650
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:closeMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -565,7 +565,13 @@ edges:
         node_b_value: 'Necab1: 2.83; cohort_pct 0.200'
         alignment: APPROXIMATE
         notes: val=2.83; cohort percentile 0.200; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats: []
+    caveats:
+      - caveat_type: MERFISH_REGISTRATION_UNCERTAINTY
+        description: Strict in-region fraction is 0.476 versus 0.646 within 100 um, so the cluster extends beyond the dLGN and is not claimed to be exclusive to it.
+      - caveat_type: SINGLE_DATASET
+        description: Annotation transfer rests on one SMART-seq v4 dataset mapped as raw counts against a UMI-based reference, which could affect cluster-level assignments.
+      - caveat_type: MARKER_NOT_SPECIFIC
+        description: Calb1 and Necab1 are graded shell-enriched genes, so they are APPROXIMATE at population level.
     discovery_score:
       score: 9
       rank_in_cohort: 1
@@ -617,6 +623,19 @@ edges:
         target_level: cluster
         target_name: 2650 TH Prkcd Grin2c Glut_2
         score: 3
+    confidence: MODERATE
+    confidence_score: 0.65
+    rationale: "[tier:STRONGEST] Annotation transfer of dLGN-microdissected SMART-seq v4 cells gives F1=1.00 to CS20230722_CLUS_2650 in at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1, with location in the dorsal lateral geniculate complex (region_fraction_100um: 0.646, strict region_fraction 0.476); 1 of 3 markers CONSISTENT (Pvalb), Calb1 and Necab1 APPROXIMATE.\n"
+    reconciliation_note: "Paired with the 0655 TH Prkcd Grin2c Glut_2 supertype edge (CS20230722_SUPT_0655); the supertype and this cluster carry the same 8341 cells, so they are the same population at two levels.\n"
+    mapping_cardinality: "1:1"
+    proposed_experiments:
+      - Map an independent UMI-based dLGN dataset onto the taxonomy and target F1 of at least 0.75 at cluster level, attaching AnnotationTransferEvidence.
+      - In situ hybridisation of Pvalb, Calb1 and Necab1 across dLGN core and shell to test whether the cluster spans both zones.
+    rationale_generated_at: '2026-12-01T11:26:40+00:00'
+    report_path: reports/thalamus/dlgn_relay_neuron_summary.md
+    unresolved_questions:
+      - Does the cluster cover both dLGN core and shell given the graded Pvalb versus Calb1/Necab1 axis?
+    rationale_source_hash: b3dfa3e3
   - id: edge_dlgn_relay_neuron_to_CS20230722_CLUS_2649
     lit_type: dlgn_relay_neuron
     taxonomy_type: CS20230722_CLUS_2649
@@ -736,6 +755,12 @@ edges:
       region_fraction: 0.086
       region_fraction_100um: 0.112
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] Location is concentrated in the ventral posteromedial thalamus (region_fraction_100um: 0.112) and annotation transfer of the dLGN cells does not reach this cluster at the supertype level.\n"
+    rationale_generated_at: '2026-12-01T11:26:40+00:00'
+    report_path: reports/thalamus/dlgn_relay_neuron_summary.md
+    rationale_source_hash: 2bf95343
   - id: edge_dlgn_relay_neuron_to_CS20230722_CLUS_2672
     lit_type: dlgn_relay_neuron
     taxonomy_type: CS20230722_CLUS_2672
@@ -848,6 +873,12 @@ edges:
       region_fraction: 0.01
       region_fraction_100um: 0.017
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.1
+    rationale: "[tier:CUT] Location is discordant: cells lie mainly in the lateral posterior nucleus (region_fraction_100um: 0.017) and annotation transfer does not reach this cluster.\n"
+    rationale_generated_at: '2026-12-01T11:26:40+00:00'
+    report_path: reports/thalamus/dlgn_relay_neuron_summary.md
+    rationale_source_hash: cf9902ee
   - id: edge_dlgn_relay_neuron_to_CS20230722_CLUS_2651
     lit_type: dlgn_relay_neuron
     taxonomy_type: CS20230722_CLUS_2651
@@ -958,6 +989,12 @@ edges:
       region_fraction: 0.041
       region_fraction_100um: 0.131
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] Location is concentrated in the medial geniculate complex (region_fraction_100um: 0.131) rather than the dLGN, and annotation transfer of the dLGN cells does not reach this cluster.\n"
+    rationale_generated_at: '2026-12-01T11:26:40+00:00'
+    report_path: reports/thalamus/dlgn_relay_neuron_summary.md
+    rationale_source_hash: '09699749'
   - id: edge_dlgn_relay_neuron_to_CS20230722_CLUS_2656
     lit_type: dlgn_relay_neuron
     taxonomy_type: CS20230722_CLUS_2656
@@ -1086,11 +1123,17 @@ edges:
       region_fraction: 0.2
       region_fraction_100um: 0.408
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] Only 2 mapped cells reach this cluster from the dLGN-microdissected cells and region_fraction_100um is 0.408, with the lateral dorsal nucleus leading.\n"
+    rationale_generated_at: '2026-12-01T11:26:40+00:00'
+    report_path: reports/thalamus/dlgn_relay_neuron_summary.md
+    rationale_source_hash: bf7304fd
   - id: edge_dlgn_relay_neuron_to_CS20230722_SUPT_0655
     lit_type: dlgn_relay_neuron
     taxonomy_type: CS20230722_SUPT_0655
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:closeMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -1159,7 +1202,13 @@ edges:
         node_b_value: 'Necab1: 2.83; cohort_pct 0.294; child-coverage 1.000'
         alignment: APPROXIMATE
         notes: val=2.83; cohort percentile 0.294; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats: []
+    caveats:
+      - caveat_type: MERFISH_REGISTRATION_UNCERTAINTY
+        description: Strict in-region fraction is 0.476 versus 0.646 within 100 um, so spatial registration could account for part of the soma spread beyond the dLGN.
+      - caveat_type: SINGLE_DATASET
+        description: Annotation transfer rests on one SMART-seq v4 dataset mapped as raw counts against a UMI-based reference.
+      - caveat_type: MARKER_NOT_SPECIFIC
+        description: Calb1 and Necab1 are graded shell-enriched genes, so they are APPROXIMATE at population level.
     discovery_score:
       score: 9
       rank_in_cohort: 1
@@ -1214,6 +1263,20 @@ edges:
         target_level: supertype
         target_name: 0655 TH Prkcd Grin2c Glut_2
         score: 3
+    confidence: MODERATE
+    confidence_score: 0.65
+    rationale: "[tier:STRONGEST] Annotation transfer of dLGN-microdissected SMART-seq v4 cells gives F1=1.00 to CS20230722_SUPT_0655 in at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1, with location in the dorsal lateral geniculate complex (region_fraction_100um: 0.646); 1 of 3 markers CONSISTENT (Pvalb) while Calb1 and Necab1 are APPROXIMATE as graded shell-enriched genes.\n"
+    reconciliation_note: "Paired with its single best child cluster edge (2650 TH Prkcd Grin2c Glut_2); both carry the same 8341 cells and child-cluster coverage 1.000, so the supertype behaves as one cluster and is written as closeMatch 1:1 rather than broadMatch.\n"
+    mapping_cardinality: "1:1"
+    proposed_experiments:
+      - Map an independent UMI-based dLGN dataset onto the taxonomy and target F1 of at least 0.75 at supertype level, attaching AnnotationTransferEvidence.
+      - In situ hybridisation of Pvalb, Calb1 and Necab1 across dLGN core and shell to test whether the supertype spans both zones.
+    rationale_generated_at: '2026-12-01T11:26:40+00:00'
+    report_path: reports/thalamus/dlgn_relay_neuron_summary.md
+    unresolved_questions:
+      - Does the supertype cover both dLGN core and shell given the graded Pvalb versus Calb1/Necab1 axis?
+      - Trawl literature for quantitative Calb1 and Necab1 gradients along the mouse dLGN core-shell axis to anchor the single-source marker evidence.
+    rationale_source_hash: 2d0c4c50
   - id: edge_dlgn_relay_neuron_to_CS20230722_SUPT_0654
     lit_type: dlgn_relay_neuron
     taxonomy_type: CS20230722_SUPT_0654
@@ -1336,6 +1399,12 @@ edges:
       region_fraction: 0.065
       region_fraction_100um: 0.103
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] Location is concentrated in the ventral posteromedial thalamus (region_fraction_100um: 0.103) and dLGN cells barely transfer to this supertype.\n"
+    rationale_generated_at: '2026-12-01T11:26:40+00:00'
+    report_path: reports/thalamus/dlgn_relay_neuron_summary.md
+    rationale_source_hash: 0a47cbd5
   - id: edge_dlgn_relay_neuron_to_CS20230722_SUPT_0872
     lit_type: dlgn_relay_neuron
     taxonomy_type: CS20230722_SUPT_0872
@@ -1429,6 +1498,12 @@ edges:
       region_fraction: 0.108
       region_fraction_100um: 0.132
       region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] Superficial superior colliculus GABAergic population (region_fraction_100um: 0.132) with no transfer of dLGN cells to this supertype.\n"
+    rationale_generated_at: '2026-12-01T11:26:40+00:00'
+    report_path: reports/thalamus/dlgn_relay_neuron_summary.md
+    rationale_source_hash: 45edf04d
   - id: edge_dlgn_relay_neuron_to_CS20230722_SUPT_0658
     lit_type: dlgn_relay_neuron
     taxonomy_type: CS20230722_SUPT_0658
@@ -1553,6 +1628,12 @@ edges:
       region_fraction: 0.028
       region_fraction_100um: 0.077
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.1
+    rationale: "[tier:CUT] Location is discordant: cells lie mainly in the lateral dorsal nucleus (region_fraction_100um: 0.077) and dLGN cells barely transfer to this supertype.\n"
+    rationale_generated_at: '2026-12-01T11:26:40+00:00'
+    report_path: reports/thalamus/dlgn_relay_neuron_summary.md
+    rationale_source_hash: 870868f2
   - id: edge_dlgn_relay_neuron_to_CS20230722_SUPT_0657
     lit_type: dlgn_relay_neuron
     taxonomy_type: CS20230722_SUPT_0657
@@ -1668,3 +1749,9 @@ edges:
       region_fraction: 0.005
       region_fraction_100um: 0.024
       region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.1
+    rationale: "[tier:CUT] Location is discordant: cells lie mainly in the submedial and lateral posterior nuclei (region_fraction_100um: 0.024).\n"
+    rationale_generated_at: '2026-12-01T11:26:40+00:00'
+    report_path: reports/thalamus/dlgn_relay_neuron_summary.md
+    rationale_source_hash: 78d994de

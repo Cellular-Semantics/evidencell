@@ -99,6 +99,8 @@ refresh-at-metrics *ARGS:
 # Pre-mapping check: which classical nodes' declared at_source_sets have an
 # AT run (resolved) vs not (UNRESOLVED). Report-only; exits non-zero if any
 # UNRESOLVED. Run before map-cell-type; for UNRESOLVED rows run annotation-transfer.
+# "LABEL NOT IN ANY RUN" means the dataset has runs but none has that exact
+# label: fix the label (the closest run labels are shown), don't re-run AT.
 # Scope: named node ids, --region REGION, or (neither) the whole KB.
 # Every row is checked against the one TAXONOMY_ID given. A source whose run
 # targets a different taxonomy shows as "NO RUN ON {taxonomy_id}" and still
@@ -106,6 +108,15 @@ refresh-at-metrics *ARGS:
 # not a gate: gate on named nodes or a single-taxonomy region.
 # Usage: just at-coverage CCN20230722 olm_cell_ca1
 #        just at-coverage CCN20230722 --region hippocampus
+# Reverse AT lookup: every stored AT result whose target is this atlas
+# accession, across all runs, best F1 first, with the lit nodes declaring each
+# source in at_source_sets. Reads runs directly, not mapping edges.
+# Usage: just at-landing CS20230722_SUPT_0036
+#        just at-landing CS20230722_SUPT_0036 --min-f1 0.5
+[group('at_metrics')]
+at-landing accession *ARGS:
+    uv run python -m evidencell.at_runs landing {{accession}} {{ARGS}}
+
 [group('at_metrics')]
 at-coverage taxonomy_id *ARGS:
     uv run python -m evidencell.at_metrics at-coverage {{taxonomy_id}} {{ARGS}}
@@ -251,6 +262,15 @@ qc-content *ARGS:
 migrate-refs-split *ARGS:
     uv run python -m evidencell.migrate_refs {{ARGS}}
 
+# Rewrite quote files in the pre-#290 source_method/status vocabulary to the
+# current one (schema/references.yaml v0.3.0). Idempotent; reports what moved.
+# `just qc-content` flags any file that still needs it.
+# Usage: just migrate-quote-vocab --dry-run
+#        just migrate-quote-vocab
+[group('references')]
+migrate-quote-vocab *ARGS:
+    uv run python -m evidencell.migrate_quote_vocab {{ARGS}}
+
 # Resolve Semantic Scholar corpus IDs to PMID/DOI, offline-first (validated
 # reference stores, then cached paper catalogues, then the S2 API). Use this
 # instead of reading a catalogue by hand — it is the step that stops a
@@ -261,6 +281,18 @@ migrate-refs-split *ARGS:
 [group('references')]
 fetch-reference *ARGS:
     uv run python -m evidencell.fetch {{ARGS}}
+
+# Primary-text passages per node: S2 snippet search over the node's papers (the
+# report's corpus IDs + every paper the node cites), trimmed per paper and to a
+# token budget, with a full-text fallback (paper-access) for papers the snippet
+# index lacks. Writes {out}/raw_snippets/, {out}/snippets/ and a manifest.
+# Needs ASTA_API_KEY.
+# Usage: just asta-snippets --plan {run_dir}/ingest_plan.yaml \
+#            --corpus-ids {run_dir}/pdf_corpus_ids.json --out {run_dir}/survey
+#        just asta-snippets --node vlgni_gabaergic_neuron --out research/thalamus/x
+[group('references')]
+asta-snippets *ARGS:
+    uv run python -m evidencell.asta_snippets {{ARGS}}
 
 # Drop baseline entries whose findings no longer occur. Removes only — it can
 # never accept a new failure. Run after fixing content; a stale entry would
@@ -566,6 +598,19 @@ query-gene-expression taxonomy_id accessions genes:
 
 # ── Reports ────────────────────────────────────────────────────────────────────
 
+# Heat-map of a node's anatomical-location distribution painted onto the brain
+# anatomy ontology hierarchy. Regions clearing --cutoff (default 5%) are shown
+# with connecting ancestors; colour encodes the share of soma strictly in each
+# region. Prints ANSI by default; pass --figure-dir DIR to emit a content-hashed
+# PNG (+ .meta.yaml) for embedding in a report. --summary prints JSON instead;
+# add --target MBA:xxx for the in-region / within-100µm / beyond split.
+# Usage: just anat-heatmap CS20230722_CLUS_0998 CCN20230722 --cutoff 0.05 --root MBA:567
+#        just anat-heatmap CS20230722_CLUS_0998 CCN20230722 --summary --target MBA:1105
+#        just anat-heatmap CS20230722_CLUS_0998 CCN20230722 --root MBA:567 --figure-dir reports/wmb/figures
+[group('reports')]
+anat-heatmap node_id taxonomy_id *ARGS:
+    uv run python -m evidencell.anat_heatmap {{node_id}} {{taxonomy_id}} {{ARGS}}
+
 # Extract structured report facts JSON (input to synthesis subagent in gen-report workflow)
 [group('reports')]
 gen-facts GRAPH_FILE NODE_ID:
@@ -771,6 +816,45 @@ at-test:
 [group('annotation-transfer')]
 register-at-run:
     uv run python -m evidencell.taxonomy_ops build-at-index
+
+# ── Differential expression runs ───────────────────────────────────────────────
+
+# Store several `cap degs` outputs as one panel run in kb/de_runs/{run_id}/ (#302):
+# the cell sets they name and every comparison between them. Each file is one
+# call (cell types, one comparator, one ranking); every comparison must be
+# fetched by every ranking used. Never overwrites a run.
+#   just import-de-run raw/*.json --run-id de_run_20261202_wmb_th_atn_panel \
+#     --dataset https://celltype.info/project/803/dataset/2365 --taxonomy-id CCN20230722 \
+#     --tool "cap-client 0.4.1 (cap degs)" --cell-set-id "0641 AD Serpinb7 Glut_1=ad" \
+#     --rest-description "All other cells of dataset 2365 (WMB TH Glut), …"
+[group('differential-expression')]
+[positional-arguments]
+import-de-run +args:
+    uv run python -m evidencell.de_runs import "$@"
+
+# DE rows for one cell set against a comparator (default: the rest of the
+# dataset). NO_RUN is a normal answer (exit 0).
+#   just de-lookup --dataset URL --labelset supertype --label "0641 AD Serpinb7 Glut_1" \
+#     --vs "0642 AV Col27a1 Glut_1" --ranking SCORE
+[group('differential-expression')]
+[positional-arguments]
+de-lookup +args:
+    uv run python -m evidencell.de_runs lookup "$@"
+
+# Fill gene ids for a run's unresolved genes (e.g. after Translator was down at
+# import). The only permitted rewrite of a stored run. A run with no taxonomy
+# needs --taxon NCBITaxon:….
+[group('differential-expression')]
+[positional-arguments]
+de-refresh-genes *args:
+    uv run python -m evidencell.de_runs refresh-genes "$@"
+
+# Check every stored run (references, results vs manifest, file hashes,
+# [name](ID) links in descriptions). qc-content runs the same check.
+[group('differential-expression')]
+[positional-arguments]
+check-de-runs *args:
+    uv run python -m evidencell.de_runs check "$@"
 
 # ── Utilities ──────────────────────────────────────────────────────────────────
 

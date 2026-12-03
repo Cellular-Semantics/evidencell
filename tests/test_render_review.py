@@ -19,7 +19,7 @@ def _store(tmp_path, region="testregion"):
     }))
     (d / "quotes" / "123.json").write_text(json.dumps({
         "123_aaaaaaaa": {"text": "Cells are Th positive.",
-                         "source_method": "ASTA_REPORT", "status": "pending"},
+                         "source_method": "DEEPSEARCH_REPORT", "status": "PENDING"},
     }))
     return d
 
