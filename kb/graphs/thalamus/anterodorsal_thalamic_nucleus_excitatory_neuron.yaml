@@ -132,6 +132,33 @@ nodes:
         No nucleus-specific CL term (searched anterior/anterodorsal thalamic,
         head direction cell); broad parent only. Mapping confidence MEDIUM.
         Potential CL contribution; CL has no head-direction cell term.
+    at_source_sets:
+      - dataset_accession: GEO:GSE227627
+        source_label: AD
+        correspondence: EXACT
+        sources:
+          - ref: "PMID:38427564"
+            method: "full text (VOR PDF) — scRNA-seq cluster 1 markers C1ql2 and Slc17a7 localise to AD by ISH"
+            scope: "adult male mouse ATN scRNA-seq (GEO:GSE227627)"
+            quote_key: "268122794_994e0038"
+          - ref: "PMID:38427564"
+            method: "full text (VOR PDF) — mFISH across the anterior-posterior axis confines C1ql2 to AD"
+            scope: "adult male mouse ATN, mFISH"
+            quote_key: "268122794_9df39bc3"
+          - ref: "PMID:38427564"
+            method: "full text (VOR PDF) — scRNA-seq, ST and mFISH converge on three discrete ATN cell types"
+            scope: "adult male mouse ATN"
+            quote_key: "268122794_5b4ed2e9"
+        notes: >
+          The paper's scRNA-seq cluster 1, identified as AD. EXACT because the
+          paper states each excitatory cluster corresponds to one ATN nucleus.
+          GEO deposits no per-cell labels, so the "AD" label is DERIVED: it
+          re-creates the paper's clustering from its stated QC and methods,
+          is named only by the paper's AD markers (C1ql2, Slc17a7), and is
+          validated on the paper's 10 held-out Xenium AD markers (all
+          enriched). 39 of 697 cells. AT run
+          at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1 (supertype 0641
+          AD Serpinb7 Glut_1: F1 0.96, coverage 0.95, purity 0.97).
     definition_references:
       - "PMID:40593635"
       - "PMID:38427564"

@@ -135,6 +135,37 @@ nodes:
       mapping_notes: >
         No nucleus-specific CL term (searched anterior/anteromedial thalamic);
         broad parent only. Mapping confidence MEDIUM. Potential CL contribution.
+    at_source_sets:
+      - dataset_accession: GEO:GSE227627
+        source_label: AM
+        correspondence: EXACT
+        sources:
+          - ref: "PMID:38427564"
+            method: "full text (VOR PDF) — scRNA-seq cluster 3 markers Rreb1 and Foxp1 localise to AM by ISH"
+            scope: "adult male mouse ATN scRNA-seq (GEO:GSE227627)"
+            quote_key: "268122794_5c9f0a4a"
+          - ref: "PMID:38427564"
+            method: "full text (VOR PDF) — mFISH across the anterior-posterior axis confines Foxp1 to AM"
+            scope: "adult male mouse ATN, mFISH"
+            quote_key: "268122794_9df39bc3"
+          - ref: "PMID:38427564"
+            method: "full text (VOR PDF) — scRNA-seq, ST and mFISH converge on three discrete ATN cell types"
+            scope: "adult male mouse ATN"
+            quote_key: "268122794_5b4ed2e9"
+        notes: >
+          The paper's scRNA-seq cluster 3, identified as AM. EXACT because the
+          paper states each excitatory cluster corresponds to one ATN nucleus.
+          GEO deposits no per-cell labels, so the "AM" label is DERIVED: it
+          re-creates the paper's clustering from its stated QC and methods,
+          is named only by the paper's AM markers (Rreb1, Foxp1), and is
+          validated on the paper's 12 held-out Xenium AM markers (11 highest
+          in AM; Khdrbs2 highest in AD). 150 of 697 cells. The AM boundary
+          with the paper's peri-ATN cluster 4 is the least stable across
+          clustering settings, and several AM markers (Calb1, Zcchc12,
+          Cpne6) are as high in peri-ATN. AT run
+          at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1 (supertype 0662
+          TH Prkcd Grin2c Glut_9: F1 0.82, coverage 0.80, purity 0.84; a
+          further 10% of AM cells reach 0652 CM-IAD-CL-PCN).
     definition_references:
       - "PMID:40593635"
       - "PMID:38427564"
