@@ -2,8 +2,10 @@
 holistic verdict back to the corresponding ``MappingEdge`` YAML.
 
 The Phase 3 ``gen-report`` orchestrator runs the synthesis subagent to
-produce a Markdown report. At the end of the report (after References),
-the synthesis subagent emits one fenced YAML ``verdict:`` block per
+produce a Markdown report and, beside it, a verdict sidecar
+``{node}_verdicts.yaml`` holding one verdict per covered edge (#310; see
+"Verdict sidecar" below). Reports written before #310 carry the verdicts
+inline instead: after References, one fenced YAML ``verdict:`` block per
 covered edge, each wrapped by HTML comment delimiters:
 
     <!-- verdict-block-start: edge_olm_cell_ca1_to_CS20230722_SUPT_0216 -->
@@ -29,7 +31,8 @@ covered edge, each wrapped by HTML comment delimiters:
 
 This module:
 
-1. Parses verdict blocks from the report Markdown.
+1. Reads the verdicts from the report's sidecar, or from inline blocks in
+   a pre-#310 report (``load_verdicts``).
 2. Verifies the rationale prose's quantitative claims against the
    edge's structured data — F1 values, taxonomy accessions, marker
    counts, ``run_ref`` citations, evidence modality citations
@@ -181,6 +184,162 @@ def parse_verdict_blocks(report_text: str) -> list[dict[str, Any]]:
             out.append({"edge_id": edge_id, "verdict": verdict})
         pos = end_idx + len(_VERDICT_END)
     return out
+
+
+# ─── Verdict sidecar (#310) ──────────────────────────────────────────────────
+#
+# Paper-style reports keep the verdict blocks out of the reader-facing
+# Markdown: they go in a sidecar next to the report,
+# ``reports/{region}/{node}_verdicts.yaml``:
+#
+#     verdicts:
+#       - edge_id: edge_olm_cell_ca1_to_CS20230722_SUPT_0216
+#         verdict: {confidence: MODERATE, rationale: ..., ...}
+#     source_groups_rationale:          # optional
+#       - edge_id: ...
+#         entries: [{source_group_label: ..., rationale: ...}]
+#
+# Reports written before #310 carry the same content as inline
+# ``<!-- verdict-block-start -->`` blocks; ``load_verdicts`` still reads
+# those. A report with both is refused: which one is current is not stated.
+
+VERDICTS_SUFFIX = "_verdicts.yaml"
+_SIDECAR_KEYS = frozenset({"verdicts", "source_groups_rationale"})
+
+
+class VerdictSourceError(ValueError):
+    """A verdict sidecar is malformed, or a report has both a sidecar and
+    inline verdict blocks."""
+
+
+def verdicts_path(report_path: Path) -> Path:
+    """The sidecar for a report: ``X_summary.md`` → ``X_verdicts.yaml``."""
+    name = report_path.name
+    stem = name[: -len("_summary.md")] if name.endswith("_summary.md") else report_path.stem
+    return report_path.with_name(stem + VERDICTS_SUFFIX)
+
+
+def parse_verdict_sidecar(text: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """``(verdicts, source_groups_blocks)`` from a sidecar's YAML text, in the
+    shapes :func:`parse_verdict_blocks` and
+    :func:`parse_source_groups_rationale_blocks` return.
+
+    Unlike the inline parser, nothing is skipped: any malformed entry raises
+    :class:`VerdictSourceError` naming every problem found.
+    """
+    try:
+        doc = yaml.safe_load(text)
+    except yaml.YAMLError as exc:
+        raise VerdictSourceError(f"verdict sidecar is not valid YAML: {exc}") from exc
+    if not isinstance(doc, dict):
+        raise VerdictSourceError("verdict sidecar must be a mapping with a `verdicts` list.")
+    problems: list[str] = []
+    unknown = set(doc) - _SIDECAR_KEYS
+    if unknown:
+        problems.append(f"unknown top-level key(s) {sorted(unknown)}; "
+                        f"expected {sorted(_SIDECAR_KEYS)}.")
+    verdicts: list[dict[str, Any]] = []
+    raw = doc.get("verdicts")
+    if not isinstance(raw, list):
+        problems.append("`verdicts` must be a list.")
+        raw = []
+    seen: set[str] = set()
+    for i, item in enumerate(raw):
+        edge_id = item.get("edge_id") if isinstance(item, dict) else None
+        verdict = item.get("verdict") if isinstance(item, dict) else None
+        if not isinstance(edge_id, str) or not edge_id:
+            problems.append(f"verdicts[{i}] has no edge_id.")
+            continue
+        if not isinstance(verdict, dict):
+            problems.append(f"verdicts[{i}] ({edge_id}) has no `verdict` mapping.")
+            continue
+        if edge_id in seen:
+            problems.append(f"edge_id {edge_id} has more than one verdict.")
+        seen.add(edge_id)
+        verdicts.append({"edge_id": edge_id, "verdict": verdict})
+    groups: list[dict[str, Any]] = []
+    for i, item in enumerate(doc.get("source_groups_rationale") or []):
+        edge_id = item.get("edge_id") if isinstance(item, dict) else None
+        entries = item.get("entries") if isinstance(item, dict) else None
+        if not isinstance(edge_id, str) or not isinstance(entries, list):
+            problems.append(f"source_groups_rationale[{i}] needs edge_id and an entries list.")
+            continue
+        groups.append({"edge_id": edge_id, "entries": entries})
+    if problems:
+        raise VerdictSourceError("verdict sidecar: " + " ".join(problems))
+    return verdicts, groups
+
+
+def load_verdicts(
+    report_path: Path,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], Path]:
+    """``(verdicts, source_groups_blocks, origin)`` for a report: from its
+    sidecar when one exists, else from inline blocks in the report (reports
+    written before #310). ``origin`` is the file they were read from.
+
+    Raises :class:`VerdictSourceError` if both exist, or the sidecar is
+    malformed.
+    """
+    sidecar = verdicts_path(report_path)
+    text = report_path.read_text(encoding="utf-8") if report_path.is_file() else ""
+    inline = parse_verdict_blocks(text)
+    inline_groups = parse_source_groups_rationale_blocks(text)
+    if sidecar.is_file():
+        if inline or inline_groups:
+            raise VerdictSourceError(
+                f"{report_path.name} has inline verdict blocks and a sidecar "
+                f"{sidecar.name}; keep only the sidecar."
+            )
+        verdicts, groups = parse_verdict_sidecar(sidecar.read_text(encoding="utf-8"))
+        return verdicts, groups, sidecar
+    return inline, inline_groups, report_path
+
+
+_TEXT_PMID_RE = re.compile(r"\bPMID:\s*(\d+)", re.IGNORECASE)
+_TEXT_QUOTE_KEY_RE = re.compile(r"\b(\d{4,}_[0-9a-f]{8})\b")
+
+
+def check_verdict_sidecar(
+    text: str,
+    refs_path: Path,
+    edge_ids: set[str] | None = None,
+) -> tuple[list[str], list[str]]:
+    """``(errors, not_run)`` for a verdict sidecar, for the pre-edit hook.
+
+    Structure (:func:`parse_verdict_sidecar`), enum values
+    (:func:`validate_verdict_enums`), edge ids (when ``edge_ids`` — the
+    region's graph edges — is given), and every ``PMID:`` and quote key
+    mentioned anywhere in the text against the region's reference store.
+    ``not_run`` names checks that could not run (no reference store), so
+    the hook can say so instead of passing silently. The rationale's claims
+    against the edge's data are checked by ``rationale-writeback``
+    (gen-report Step 4b), not here.
+    """
+    from evidencell.references import load_quotes, store_exists
+    from evidencell.validate import _known_identifiers
+
+    try:
+        verdicts, groups = parse_verdict_sidecar(text)
+    except VerdictSourceError as exc:
+        return [str(exc)], []
+    errors: list[str] = []
+    for vb in verdicts:
+        errors.extend(f"{vb['edge_id']}: {e}" for e in validate_verdict_enums(vb["verdict"]))
+    if edge_ids is not None:
+        for eid in sorted({vb["edge_id"] for vb in verdicts} | {g["edge_id"] for g in groups}):
+            if eid not in edge_ids:
+                errors.append(f"edge_id {eid} is not an edge in this region's graphs.")
+    if not store_exists(refs_path):
+        return errors, [f"PMID, quote_key — no reference store at {refs_path}"]
+    pmids, _dois = _known_identifiers(refs_path)
+    quote_keys = set(load_quotes(refs_path))
+    for pmid in sorted(set(_TEXT_PMID_RE.findall(text))):
+        if pmid not in pmids:
+            errors.append(f"PMID:{pmid} is not in the reference store.")
+    for qk in sorted(set(_TEXT_QUOTE_KEY_RE.findall(text))):
+        if qk not in quote_keys:
+            errors.append(f"quote key {qk} is not in the reference store.")
+    return errors, []
 
 
 def parse_source_groups_rationale_blocks(
@@ -871,13 +1030,12 @@ def write_back(
     On ``verify=True`` (default), any verification failure on any block
     blocks the entire write (atomic — partial writes are confusing).
     """
-    report_text = report_path.read_text(encoding="utf-8")
-    verdicts = parse_verdict_blocks(report_text)
-    source_groups_blocks = parse_source_groups_rationale_blocks(report_text)
+    verdicts, source_groups_blocks, origin = load_verdicts(report_path)
 
     yaml_rt, doc = _load_yaml_rt(graph_path)
     summary: dict[str, Any] = {
         "report": str(report_path),
+        "verdicts_from": str(origin),
         "graph": str(graph_path),
         "parsed": len(verdicts),
         "source_groups_blocks_parsed": len(source_groups_blocks),
@@ -1167,12 +1325,19 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     import json as _json
 
+    try:
+        return _run(args, _json)
+    except VerdictSourceError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+
+
+def _run(args: argparse.Namespace, _json) -> int:
     if args.correction_mode:
         # Structured failure report. Re-parse the report's verdict
         # blocks, find each edge, run the structured check, and emit
         # a JSON payload that a correction subagent can read directly.
-        report_text = args.report_file.read_text(encoding="utf-8")
-        verdicts = parse_verdict_blocks(report_text)
+        verdicts, _groups, origin = load_verdicts(args.report_file)
         _yaml_rt, doc = _load_yaml_rt(args.graph_file)
 
         per_edge: list[dict] = []
@@ -1214,6 +1379,7 @@ def main(argv: list[str] | None = None) -> int:
 
         payload = {
             "report": str(args.report_file),
+            "verdicts_from": str(origin),
             "graph": str(args.graph_file),
             "verdict_blocks_parsed": len(verdicts),
             "verdict_blocks_verified": sum(
