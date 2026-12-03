@@ -18,7 +18,23 @@ target_atlas: WMBv1 (CCN20230722)
 species:
 creation_date: '2026-04-27'
 nodes:
-  - anatomical_location:
+  - at_source_sets:
+      - dataset_accession: GEO:GSE185862
+        source_label: DG
+        correspondence: SUPERSET
+        sources:
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_5c15dc39
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_f74e7f86
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: 'The DG subclass is the Prox1+ dentate glutamatergic principal-cell subclass, dominated by cluster #363 (most granule cells). Semilunar granule cells are a minor granule-cell variant in the dentate inner molecular layer, so they fall inside this broader subclass.'
+    anatomical_location:
       - compartment: SOMA
         id: UBERON:0005381
         label: dentate gyrus granule cell layer
