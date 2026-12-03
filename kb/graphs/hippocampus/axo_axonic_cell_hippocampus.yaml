@@ -17,6 +17,37 @@ nodes:
       id: NCBITaxon:39107
       label: Murinae
       name_in_source: "Mice; Rats (MeSH organisms of cited primary papers; inferred, #216)"
+    at_source_sets:
+      - dataset_accession: GEO:GSE142546
+        source_label: AAC
+        correspondence: EXACT
+        sources:
+          - ref: PMID:33398060
+            method: reading of the dataset's describing paper (full text)
+            scope: mouse CA1 parvalbumin interneurons, Patch-seq (Que et al. 2021)
+            quote_key: 230508306_60151e0e
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:33398060
+            method: reading of the dataset's describing paper (full text)
+            scope: mouse CA1 parvalbumin interneurons, Patch-seq (Que et al. 2021)
+            quote_key: 230508306_0f2fd799
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: "Labels are the paper's three axo-morphological PV classes (AAC/BC/BIC), each pooling vertical and horizontal dendritic subtypes; the AT run label pools these (paper's own grouping: 'three axo-morphological types (AAC, BC, and BIC)'). Cells are PV-Cre::Ai14 tdTomato+ CA1 interneurons classified post hoc by biocytin-filled axonal morphology. The paper defines AAC by axon-initial-segment targeting of pyramidal cells, which is the defining feature of the node (PV+ chandelier/axo-axonic cell, CA1 stratum pyramidale; CL:4023036). Identity is established morphologically on each cell, so the label…"
+      - dataset_accession: GEO:GSE185862
+        source_label: Pvalb
+        correspondence: SUPERSET
+        sources:
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_067bdbb3
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_f5e3c317
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: Pvalb is one of the three MGE GABAergic subclasses (3 supertypes). The paper places a HIP-specific Pvalb chandelier cell cluster (#122; Ntf3, Sntb1) inside it. Chandelier = axo-axonic cell, so the node is one part of the broader Pvalb subclass.
     anatomical_location:
       - id: UBERON:0014548
         label: pyramidal layer of CA1

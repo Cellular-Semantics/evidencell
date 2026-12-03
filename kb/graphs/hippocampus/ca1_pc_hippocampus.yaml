@@ -25,6 +25,22 @@ nodes:
       id: NCBITaxon:10090
       label: Mus musculus
       name_in_source: Mus musculus
+    at_source_sets:
+      - dataset_accession: GEO:GSE185862
+        source_label: CA1-ProS
+        correspondence: SUPERSET
+        sources:
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_5c15dc39
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_d43acc59
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: CA1-ProS is a region-specific glutamatergic subclass of the DG/SUB/CA neighborhood that holds the CA1 principal-cell supertypes (CA1-ve Gpc3, CA1 Lefty1, CA1-do Plekhg1) plus prosubiculum (ProS) clusters. It covers CA1 pyramidal cells and also ProS cells, so it is broader than the node.
     anatomical_location:
       - id: UBERON:0014548
         label: pyramidal layer of CA1

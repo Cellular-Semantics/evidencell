@@ -1,0 +1,123 @@
+{
+  "classical_node_id": "dlgn_core_relay_neuron",
+  "classical_node_name": "dLGN core relay neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 1,
+  "n_candidates": 2,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Pvalb": {
+      "method": "PINNED_ID",
+      "symbol": "Pvalb",
+      "ncbi_gene_id": "NCBIGene:19293"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUPT_0655",
+      "label": "0655 TH Prkcd Grin2c Glut_2",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_151",
+      "discovery_score": {
+        "score": 7,
+        "rank_in_cohort": 1,
+        "cohort_size": 2,
+        "next_best_score": 2,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 2,
+            "filters": [
+              "region=MBA:496345668",
+              "nt_type=excitatory"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Pvalb",
+            "val": 3.08445933586891,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.667
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.221,
+        "region_fraction_100um": 0.511,
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.793512164691204,
+          "n_cells": 636,
+          "target_level": "supertype",
+          "target_name": "0655 TH Prkcd Grin2c Glut_2",
+          "score": 3
+        }
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0872",
+      "label": "0872 SCsg Gabrr2 Gaba_1",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_213",
+      "discovery_score": {
+        "score": 2,
+        "rank_in_cohort": 2,
+        "cohort_size": 2,
+        "next_best_score": 2,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 2,
+            "filters": [
+              "region=MBA:496345668",
+              "nt_type=excitatory"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Pvalb",
+            "val": 0.24071068164501366,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.853,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.333
+              }
+            ],
+            "coverage": 0.727
+          }
+        ],
+        "region_fraction": 0.064,
+        "region_fraction_100um": 0.125,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}

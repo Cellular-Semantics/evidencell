@@ -25,6 +25,22 @@ nodes:
       id: NCBITaxon:10090
       label: Mus musculus
       name_in_source: Mus musculus
+    at_source_sets:
+      - dataset_accession: GEO:GSE185862
+        source_label: CA2-IG-FC
+        correspondence: SUPERSET
+        sources:
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_5c15dc39
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_e5cda525
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: The label is the CA2 subclass. The paper says it also contains cells from the indusium griseum (IG) and fasciola cinereum (FC), hence the label CA2-IG-FC. CA2 pyramidal cells plus the IG/FC cells make it slightly broader than the node.
     anatomical_location:
       - id: UBERON:0014549
         label: pyramidal layer of CA2

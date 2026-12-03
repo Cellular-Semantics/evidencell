@@ -18,7 +18,23 @@ target_atlas: WMBv1 (CCN20230722)
 species:
 creation_date: '2026-04-27'
 nodes:
-  - anatomical_location:
+  - at_source_sets:
+      - dataset_accession: GEO:GSE185862
+        source_label: SUB-ProS
+        correspondence: PARTIAL
+        sources:
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_5c15dc39
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_5b7f10ef
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: SUB-ProS is the region-specific subclass holding SUB and ProS clusters, so it adds prosubiculum cells beyond SUB. But the paper also puts subicular cells in NP/CT/L6b-type subclasses (NP SUB, CT SUB, L6b), which SUB-ProS does not include. Neither contains the other, hence PARTIAL.
+    anatomical_location:
       - compartment: SOMA
         id: UBERON:0002191
         label: subiculum
@@ -165,25 +181,36 @@ edges:
     evidence:
       - evidence_type: ANNOTATION_TRANSFER
         run_ref: at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1
-        supports: SUPPORT
-        explanation: 'Annotation transfer of Yao 2021 (GSE185862) SSv4 hippocampal cells onto WMBv1 (CCN20230722) via local MapMyCells. Yao 2021 SUB-ProS subclass cells (n=471) representing IT subicular pyramidal neurons map to three SUB-ProS supertypes: SUPT_0096 (66.5%, F1=0.798), SUPT_0097 (14.6%, F1=0.253), SUPT_0098 (18.0%, F1=0.305). Together these three supertypes account for 99.1% of SUB-ProS cells. SUPT_0096 has the highest group purity (0.665) and near-perfect target purity (1.000), indicating all cells assigned to SUPT_0096 originate from subicular neurons. The TYPE_A_SPLITS relationship reflects that the classical subicular pyramidal cell encompasses all three IT subicular supertypes; this edge targets SUPT_0096 as the primary and most abundant mapping.
+        supports: PARTIAL
+        explanation: 'Annotation transfer of Yao 2021 (GSE185862) SSv4 hippocampal cells onto WMBv1 (CCN20230722) via local MapMyCells. The stored run has only 33 Yao 2021 SUB-ProS cells. They map to the SUB-ProS Glut subclass (SUBC_023, the parent of SUPT_0096) with coverage=1.000 and F1=0.930, but no supertype row targets SUPT_0096: the source''s best supertype is SUPT_0098 (13 cells, F1=0.578). The AT therefore supports the subclass, not SUPT_0096 specifically. Earlier SUPT_0096 figures (n=471, F1=0.798) came from an AT session whose output was not stored and were removed 2026-12-01 (#288).
 
           '
         source_dataset_accession: GEO:GSE185862
-        source_cluster_label: SUB-ProS (Yao 2021 subclass)
-        n_cells_total: 471
+        source_cluster_label: SUB-ProS
+        n_cells_total: 33
         target_atlas: WMBv1 (CCN20230722)
         method: MapMyCells local (precomputed_stats CCN20230722)
+        f1_source_relpath: at_results.yaml
         metrics_by_level:
-          - taxonomy_level: SUPERTYPE
-            best_target_name: 0096 SUB-ProS Glut_1
-            f1_score: 0.798
-            n_cells_mapped: 313
-            taxonomy_rank: 1
-            best_target_accession: CS20230722_SUPT_0096
-            coverage: 0.665
-            purity: 1.0
-        best_mapping_rank: 1
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 01 IT-ET Glut
+            best_target_accession: CS20230722_CLAS_01
+            coverage: 1.0
+            purity: 0.01675977653631285
+            f1_score: 0.03296703296703297
+            n_cells_mapped: 33
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 023 SUB-ProS Glut
+            best_target_accession: CS20230722_SUBC_023
+            coverage: 1.0
+            purity: 0.868421052631579
+            f1_score: 0.9295774647887324
+            n_cells_mapped: 33
+            median_bootstrap: 1.0
+        best_mapping_rank: 2
     property_comparisons: &id001
       - property: nt_type
         node_a_value: glutamatergic
@@ -202,7 +229,7 @@ edges:
         notes: val=8.60; cohort percentile 0.243; child-cluster coverage 1.000
     caveats:
       - caveat_type: AMBIGUOUS_MAPPING
-        description: "Classical subicular pyramidal cells encompass three SUB-ProS supertypes (SUPT_0096/0097/0098 together absorb 99.1% of Yao 2021 SUB-ProS source cells) plus the projection-defined CT SUB (SUPT_0121) and NP SUB (SUPT_0128) supertypes. This edge targets SUPT_0096 as the IT-primary; full coverage requires edges to SUPT_0097 and SUPT_0098.\n"
+        description: "Classical subicular pyramidal cells encompass three SUB-ProS supertypes (SUPT_0096/0097/0098) plus the projection-defined CT SUB (SUPT_0121) and NP SUB (SUPT_0128) supertypes. This edge targets SUPT_0096 as the IT-primary; full coverage requires edges to SUPT_0097 and SUPT_0098.\n"
       - caveat_type: NO_DISCRIMINATING_MARKER
         description: "The single defining marker Np65 (mean 8.60, cohort percentile 0.243) is expressed across the subiculum-glutamatergic cohort and does not uniquely identify SUPT_0096.\n"
     unresolved_questions:

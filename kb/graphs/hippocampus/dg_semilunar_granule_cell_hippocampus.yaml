@@ -18,7 +18,23 @@ target_atlas: WMBv1 (CCN20230722)
 species:
 creation_date: '2026-04-27'
 nodes:
-  - anatomical_location:
+  - at_source_sets:
+      - dataset_accession: GEO:GSE185862
+        source_label: DG
+        correspondence: SUPERSET
+        sources:
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_5c15dc39
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_f74e7f86
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: 'The DG subclass is the Prox1+ dentate glutamatergic principal-cell subclass, dominated by cluster #363 (most granule cells). Semilunar granule cells are a minor granule-cell variant in the dentate inner molecular layer, so they fall inside this broader subclass.'
+    anatomical_location:
       - compartment: SOMA
         id: UBERON:0005381
         label: dentate gyrus granule cell layer
@@ -137,24 +153,44 @@ edges:
       - evidence_type: ANNOTATION_TRANSFER
         run_ref: at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1
         supports: PARTIAL
-        explanation: 'Annotation transfer of Yao 2021 (GSE185862) SSv4 hippocampal cells onto WMBv1 (CCN20230722) via local MapMyCells. Yao 2021 DG subclass cells (n=2473) map to SUPT_0137 with coverage=0.878 and F1=0.935, confirming SUPT_0137 as the dominant DG glutamatergic supertype. SUPT_0137 is shared between dg_granule_cell_hippocampus and this node (dg_semilunar_granule_cell_hippocampus); the semilunar granule cell is a morpho-physiologically distinct DG subpopulation for which no transcriptome-specific markers are available in this dataset. PARTIAL_SUPPORT reflects that this edge targets the same atlas node as the regular granule cell — a more specific sub-supertype mapping requires either molecular markers (see gaps in validation_notes.json) or the Bhatt 2025 (GSE280167) SGC snRNA-seq data.
+        explanation: 'Annotation transfer of Yao 2021 (GSE185862) SSv4 hippocampal cells onto WMBv1 (CCN20230722) via local MapMyCells. Yao 2021 DG cells (n=2473) map to SUPT_0137 with coverage=0.898, purity=1.000 and F1=0.946 (DG Glut subclass F1=1.000), confirming SUPT_0137 as the dominant DG glutamatergic supertype. SUPT_0137 is shared between dg_granule_cell_hippocampus and this node (dg_semilunar_granule_cell_hippocampus); the semilunar granule cell is a morpho-physiologically distinct DG subpopulation for which no transcriptome-specific markers are available in this dataset. PARTIAL_SUPPORT reflects that this edge targets the same atlas node as the regular granule cell — a more specific sub-supertype mapping requires either molecular markers (see gaps in validation_notes.json) or the Bhatt 2025 (GSE280167) SGC snRNA-seq data.
 
           '
         source_dataset_accession: GEO:GSE185862
-        source_cluster_label: DG (Yao 2021 subclass)
+        source_cluster_label: DG
         n_cells_total: 2473
         target_atlas: WMBv1 (CCN20230722)
         method: MapMyCells local (precomputed_stats CCN20230722)
+        f1_source_relpath: at_results.yaml
         metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 04 DG-IMN Glut
+            best_target_accession: CS20230722_CLAS_04
+            coverage: 1.0
+            purity: 0.9991919191919192
+            f1_score: 0.9995957962813258
+            n_cells_mapped: 2473
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 037 DG Glut
+            best_target_accession: CS20230722_SUBC_037
+            coverage: 1.0
+            purity: 0.9991919191919192
+            f1_score: 0.9995957962813258
+            n_cells_mapped: 2473
+            median_bootstrap: 1.0
           - taxonomy_level: SUPERTYPE
-            best_target_name: 0137 DG Glut_2
-            f1_score: 0.935
-            n_cells_mapped: 2172
             taxonomy_rank: 1
+            best_target_name: 0137 DG Glut_2
             best_target_accession: CS20230722_SUPT_0137
-            coverage: 0.878
+            coverage: 0.8978288633461047
             purity: 1.0
-        best_mapping_rank: 1
+            f1_score: 0.946164199192463
+            n_cells_mapped: 2109
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
     property_comparisons: &id003
       - property: nt_type
         node_a_value: glutamatergic
@@ -221,7 +257,7 @@ edges:
 
           '
         source_dataset_accession: GEO:GSE280167
-        source_cluster_label: DG Glut (Bhatt 2025 snRNA-seq, VV wild-type)
+        source_cluster_label: 'DG Glut subclass assignment (CS20230722_SUBC_037) used as source group proxy. No published per-cell cluster labels in GEO raw data. 4 VV condition samples merged: GSM8643987, GSM8643988, GSM8643989, GSM8643990 (Bhatt 2025).'
         n_cells_total: 11327
         target_atlas: WMBv1 (CCN20230722)
         method: MapMyCells local (precomputed_stats CCN20230722)

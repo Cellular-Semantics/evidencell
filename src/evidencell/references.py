@@ -15,6 +15,9 @@ import hashlib
 import json
 from pathlib import Path
 
+from evidencell._refs_models import QuoteStatus, SourceMethod
+from evidencell.quote_vocab import LEGACY_SOURCE_METHODS, normalise_quote
+
 
 def compute_quote_key(corpus_id: str, text: str) -> str:
     """Return the content-hashed quote key for a given corpus_id and quote text.
@@ -40,7 +43,7 @@ def write_quote_to_refs(
     corpus_id: str,
     quote_text: str,
     section: str,
-    source_method: str,
+    source_method: SourceMethod | str,
     added_by: str,
     paper_meta: dict | None = None,
 ) -> str:
@@ -58,8 +61,8 @@ def write_quote_to_refs(
         corpus_id: Semantic Scholar numerical corpus ID (string).
         quote_text: Verbatim quote text.
         section: Section of the source document the passage came from.
-        source_method: How the text was obtained; see SourceMethod in
-            schema/references.yaml.
+        source_method: How the text was obtained: a SourceMethod value
+            (schema/references.yaml). Legacy spellings are refused.
         added_by: Identifier of the run adding this quote.
         paper_meta: Metadata used only when creating a new paper record.
 
@@ -76,13 +79,26 @@ def write_quote_to_refs(
             f"quotes/, not a single file."
         )
 
+    try:
+        method = SourceMethod(source_method)
+    except ValueError:
+        current = LEGACY_SOURCE_METHODS.get(str(source_method).strip().lower())
+        hint = f" The current name is {current.value!r}." if current else ""
+        raise ValueError(
+            f"source_method {source_method!r} is not a SourceMethod value.{hint} "
+            f"Expected one of {[m.value for m in SourceMethod]}."
+        ) from None
+    if method is SourceMethod.UNRECORDED:
+        raise ValueError("source_method UNRECORDED is for legacy quotes only; "
+                         "name the route the text came from.")
+
     quote_key = compute_quote_key(corpus_id, quote_text)
     quote_record = {
         "text": quote_text,
         "section": section,
         "claims": [],
-        "source_method": source_method,
-        "status": "pending",
+        "source_method": method.value,
+        "status": QuoteStatus.PENDING.value,
         "added_by": added_by,
     }
 
@@ -285,7 +301,7 @@ def load_quotes(refs_path: Path) -> dict[str, dict]:
         return {}
     out: dict[str, dict] = {}
     for f in sorted(quotes_dir.glob("*.json")):
-        payload = json.loads(f.read_text(encoding="utf-8"))
+        payload = _read_quote_file(f)
         if isinstance(payload, dict):
             out.update(payload)
     return out
@@ -307,11 +323,23 @@ def _load_split(d: Path) -> dict:
         entry = json.loads(paper_file.read_text(encoding="utf-8"))
         quote_file = quotes_dir / f"{corpus_id}.json"
         entry["quotes"] = (
-            json.loads(quote_file.read_text(encoding="utf-8"))
-            if quote_file.exists() else {}
+            _read_quote_file(quote_file) if quote_file.exists() else {}
         )
         store[corpus_id] = entry
     return store
+
+
+def _normalised(quotes: dict) -> dict:
+    """Quotes with legacy source_method/status values mapped to the current
+    vocabulary (#290). The committed store is migrated; this is the read path
+    for files written before the cutover, e.g. on another branch."""
+    return {k: normalise_quote(q) if isinstance(q, dict) else q
+            for k, q in quotes.items()}
+
+
+def _read_quote_file(path: Path) -> dict:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return _normalised(payload) if isinstance(payload, dict) else payload
 
 
 def _write_json(path: Path, payload: dict) -> None:
@@ -347,7 +375,8 @@ def append_quote(refs_path: Path, corpus_id: str, quote_key: str, quote: dict) -
     later deepsearch surfacing the same passage cannot alter what is recorded.
     """
     path = refs_path / _QUOTES_DIR / f"{corpus_id}.json"
-    quotes = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    # Normalised so a pre-cutover file is not rewritten half old, half new.
+    quotes = _read_quote_file(path) if path.exists() else {}
     if quote_key in quotes:
         return False
     quotes[quote_key] = quote

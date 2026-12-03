@@ -36,14 +36,17 @@ enums:
       LOW: {}
 
   SourceMethod:
-    description: How the literature summary was retrieved.
+    description: >
+      How the literature summary was retrieved. Values are a subset of the
+      quote store's SourceMethod (schema/references.yaml), so evidence-extraction
+      can pass them to write_quote_to_refs() unchanged.
     permissible_values:
-      ASTA_SNIPPET:
+      EMBEDDED_SNIPPET_SEARCH:
         description: Retrieved via Semantic Scholar snippet_search against ASTA corpus paper IDs
       EUROPEPMC_FULLTEXT:
         description: Retrieved via EuropePMC full-text fetch (fallback for gap papers)
-      ASTA_REPORT:
-        description: Derived from the ASTA deep research PDF report (asta-report-ingest)
+      DEEPSEARCH_REPORT:
+        description: Derived from a deep-research report (asta-report-ingest)
 
 classes:
 

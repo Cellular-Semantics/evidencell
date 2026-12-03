@@ -22,6 +22,7 @@ dependencies = [
   "ipython>=9.12.0",
   "matplotlib>=3.8",
   "anthropic>=0.40.0",
+  "paper-access[text-access]",
 ]
 
 [project.optional-dependencies]
@@ -31,11 +32,19 @@ kg = ["neo4j>=5.0"]
 
 [dependency-groups]
 dev = [
+  "cs-plugin",
   "pytest>=8.0",
   "pytest-cov>=5.0",
   "ruff>=0.16.7,<0.17",
   "mypy>=1.10",
 ]
+
+# cs-plugin is not on PyPI yet, so take it from its release tag.
+[tool.uv.sources]
+cs-plugin = { git = "https://github.com/ubyndr/cs-plugin", tag = "pkg-cs-plugin--v0.1.5", subdirectory = "packages/cs-plugin" }
+# paper-access (atlas-skills) fetches full text for papers with no snippets; pinned
+# to its package release tag, never a branch.
+paper-access = { git = "https://github.com/Cellular-Semantics/atlas-skills", tag = "pkg-paper-access--v0.3.3", subdirectory = "packages/paper-access" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
