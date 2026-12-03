@@ -1,0 +1,209 @@
+# Proposed fixes for Hintiryan et al. 2025 (corpus 279797062, PMID:40593635,
+# PMC12216302) quotes from 20261115_thalamus_atn_report_ingest.
+# PROPOSALS ONLY. Nothing in kb/ or references/ has been changed.
+# Verification source: Europe PMC JATS full text of PMC12216302 (all body,
+# figure captions and back matter; the Supplementary Information PDF was not
+# read). Verbatim text below is copied from that JATS, citation superscripts
+# included as they appear in the XML text.
+# action vocabulary: REATTRIBUTE | REPLACE | KEEP_AND_VERIFY | RETRACT
+# marker_type vocabulary: TRANSCRIPT | PROTEIN | TRANSGENE_REPORTER | NOT_STATED
+
+verification:
+  attributed_paper:
+    corpus_id: "279797062"
+    pmid: "40593635"
+    pmcid: PMC12216302
+    full_text_checked: true
+    gene_symbols_in_full_text: none   # Pvalb, C1ql2, Rspo2, Bdnf, Tnnt1, Col5a1, Cacna2d1, Calb1: 0 hits each
+    transcript_assays_in_full_text: none  # no in situ / RNAscope / MERFISH / transcriptom* / scRNA-seq
+    subtype_labels_AD1_AD2_AV1_AM3_AMdc: absent  # paper uses connectional domains (AD.medial, AV.dorsal, AMd.dm, ...)
+  kapustina_2024:
+    corpus_id: "268122794"
+    pmid: "38427564"
+    full_text_checked: false
+    reason: >-
+      Not in PMC or Europe PMC full text; Cell Press and ScienceDirect return
+      HTTP 403 to automated fetch; Asta snippet index holds only title and
+      abstract; browser extension not connected. Only the abstract was read.
+
+quotes:
+
+  - quote_key: 279797062_7b604467
+    stored_text: ". the superior marker genes identified for each ATN subnuclei were Pvalb for the AD, C1ql2 for the AV, and Rspo2 for the AM, while Bdnf and Tnnt1 mark the AV and AM, respectively"
+    found_in_attributed_paper: ABSENT
+    quote_store_action: >-
+      Set status to rejected (or equivalent); note "not in PMID:40593635 full
+      text (PMC12216302); ASTA evidence snippet with no locatable source".
+    markers:
+      - node: anterodorsal_thalamic_nucleus_excitatory_neuron
+        marker: Pvalb
+        action: RETRACT
+        marker_type: NOT_STATED
+        justification: >-
+          No source located. Not in Hintiryan 2025; Kapustina 2024 full text
+          unreadable here, so REATTRIBUTE cannot be proposed with verbatim text.
+          Note that the 2026-12-03 marker experiment found contradicting
+          literature (Pvalb+ anterior-thalamus cells described as GABAergic
+          interneurons; Clasca 2012 "virtually no cell in the dorsal thalamus
+          expresses parvalbumin"). Check WMB atlas expression before any re-add.
+        follow_up: >-
+          If Kapustina 2024 full text is obtained, look for a nucleus-level
+          marker statement for AD; REATTRIBUTE only with its verbatim sentence
+          and the assay it states (scRNA-seq cluster DE vs. FISH).
+      - node: anteroventral_thalamic_nucleus_excitatory_neuron
+        marker: C1ql2
+        action: RETRACT
+        marker_type: NOT_STATED
+        justification: No source located (as for Pvalb/AD); no literature snippet names C1ql2 in any ATN nucleus.
+        follow_up: Same Kapustina check; otherwise settle with atlas expression (TaxonomyDB.expression).
+      - node: anteroventral_thalamic_nucleus_excitatory_neuron
+        marker: Bdnf
+        action: RETRACT
+        marker_type: NOT_STATED
+        justification: >-
+          No source located. Prior experiment found contradicting primary
+          evidence in rat (Conner 1997: almost no cellular BDNF hybridization
+          or immunoreactivity in AV/AM).
+        follow_up: Same Kapustina check.
+      - node: anteromedial_thalamic_nucleus_excitatory_neuron
+        marker: Rspo2
+        action: RETRACT
+        marker_type: NOT_STATED
+        justification: No source located.
+        follow_up: Same Kapustina check.
+      - node: anteromedial_thalamic_nucleus_excitatory_neuron
+        marker: Tnnt1
+        action: RETRACT
+        marker_type: NOT_STATED
+        justification: >-
+          No source located; second source 279797062_289edc65 is also absent
+          from the paper (below).
+        follow_up: Same Kapustina check.
+
+  - quote_key: 279797062_289edc65
+    stored_text_start: ". Within the AM, Tnnt1 labels two distinct populations, one in the principal AM and another in the AM dorsal cap."
+    found_in_attributed_paper: ABSENT
+    kb_uses: [anteromedial_thalamic_nucleus_excitatory_neuron defining_markers Tnnt1]
+    action: RETRACT
+    marker_type: NOT_STATED
+    justification: >-
+      No gene names and no AM3/AMdc types exist in PMID:40593635. The passage
+      ties Tnnt1 to projection-defined types, which a nucleus-level
+      transcriptomic study would not name, so Kapustina is an unlikely source.
+
+  - quote_key: 279797062_33751aaa
+    found_in_attributed_paper: VERBATIM
+    kb_uses:
+      - anterior_thalamic_nucleus_excitatory_neuron anatomical_location
+      - anterodorsal/anteroventral/anteromedial subtype_of
+    action: KEEP_AND_VERIFY
+    verified_text: "The anterior thalamic nuclei (ATN), a Papez circuit component, encompass the anterodorsal (AD), anteroventral (AV), and anteromedial (AM) thalamic nuclei. Structurally, the ATN facilitate communication among the neocortex, hippocampus, amygdala, and hypothalamus. Functionally, they play pivotal roles in learning, memory, spatial navigation, and goal-directed behaviors."
+    section: Abstract
+    marker_type: NOT_STATED
+    justification: Not a marker assertion; anatomy only. Can be promoted from pending to verified.
+
+  - quote_key: 279797062_9833fcee
+    stored_text: ". all 13 projection-defined ATN cell types are glutamatergic neurons, distinct in local morphology and topological organization"
+    found_in_attributed_paper: ABSENT   # "glutamatergic" has 0 hits in the paper
+    kb_uses: [nt_type sources on parent, AD, AV, AM]
+    action: RETRACT
+    marker_type: NOT_STATED
+    justification: >-
+      The paper never states transmitter identity. The closest genuine text,
+      "These images showcased sparsely labeled excitatory ATN projection
+      neurons with detailed dendritic morphology (Fig. 10a–d), which were then
+      digitally reconstructed (Fig. 10e)." (Results > ATN dendritic morphology),
+      calls the neurons excitatory without evidence of glutamate, so it is not
+      proposed as an nt_type source. nt_type keeps its other sources.
+
+  - quote_key: 279797062_6369b05f
+    stored_text_start: ". We found specific morphological and topological features characterize all ATN neurons, including a small number of primary dendrites (3.8 ± 0.1), absence of local axons"
+    found_in_attributed_paper: ABSENT   # "3.8" and "local axon" have 0 hits
+    kb_uses: [anterior_thalamic_nucleus_excitatory_neuron morphology]
+    action: REPLACE
+    replacement:
+      paper: PMID:40593635
+      section: Results > ATN dendritic morphology
+      verbatim:
+        - "These images showcased sparsely labeled excitatory ATN projection neurons with detailed dendritic morphology (Fig. 10a–d), which were then digitally reconstructed (Fig. 10e)."
+        - "All ATN neurons could be distinguished into two morphological types using K-means clustering."
+        - "All Type 2 neurons belonged to the AM region, whereas Type 1 neurons were from all three ATN nuclei."
+    marker_type: NOT_STATED
+    justification: >-
+      Morphology, not a marker. The morphology text in the KB must drop the
+      unsupported "3.8 ± 0.1 primary dendrites" and "absence of local axons".
+
+  - quote_key: 279797062_79c8b7ec
+    stored_text_start: ". First, the AD contains two highly distinct neuron types: AD1 and AD2."
+    found_in_attributed_paper: ABSENT
+    kb_uses:
+      - anterodorsal anatomical_location + morphology
+      - anteroventral anatomical_location + morphology
+      - anteromedial morphology
+      - AD/AV/AM notes (AD1/AD2, AV1-AV3, AM1-AM3/ADP/AMd/AMv/AMdc/AMV subtypes)
+    action: REPLACE
+    replacements:
+      - node: anterodorsal_thalamic_nucleus_excitatory_neuron
+        use: anatomical_location
+        section: Results > AD subnetworks
+        verbatim: "Within the AD, we identified the AD.medial (AD.m) and AD.lateral (AD.l) domains (Fig. 2a)."
+      - node: anterodorsal_thalamic_nucleus_excitatory_neuron
+        use: morphology
+        section: Results > ATN dendritic morphology
+        verbatim: "Comparative morphometrics suggest that AD neurons send out their dendritic arbor over specific directions in an asymmetric manner, whereas the AV neurons have a higher branch density closer to the cell body and sample the dendritic field more uniformly."
+      - node: anteroventral_thalamic_nucleus_excitatory_neuron
+        use: anatomical_location
+        section: Results > AV subnetworks
+        verbatim: "Four domains with distinct connectional properties were identified within the AV. These were the AV.dorsal (AV.d), AV.lateral (AV.l), AV.medial (AV.m), and AV.medial tip (AV.mt) (Fig. 3a)."
+      - node: anteroventral_thalamic_nucleus_excitatory_neuron
+        use: morphology
+        section: Results > ATN dendritic morphology
+        verbatim: "Comparative morphometrics suggest that AD neurons send out their dendritic arbor over specific directions in an asymmetric manner, whereas the AV neurons have a higher branch density closer to the cell body and sample the dendritic field more uniformly."
+      - node: anteromedial_thalamic_nucleus_excitatory_neuron
+        use: morphology
+        section: Results > ATN dendritic morphology
+        verbatim: "The results showed that AM dendritic arbors had greater dendritic length and a higher number of branches than both AD (p < 0.001 for both length and number of branches) and AV dendritic arbors (p < 0.001 for length and p < 0.01 for number for branches) (Supplementary Fig. 7a, b)."
+    marker_type: NOT_STATED
+    justification: >-
+      Not marker evidence. Node notes listing AD1/AD2, AV1-AV3 and the eight
+      AM types should be rewritten in the paper's domain terms or removed.
+
+  - quote_key: 279797062_049553b3
+    stored_text_start: ". Specifically, the AV contains AV1, AV2 and AV3 neuron types, while the AD contains AD1 and AD2 types."
+    found_in_attributed_paper: ABSENT
+    kb_uses: [anteromedial anatomical_location]
+    action: REPLACE
+    replacement:
+      paper: PMID:40593635
+      section: Results > AM subnetworks
+      verbatim: "Computational analysis of the AMd connectivity data revealed 5 domains within the AMd (Fig. 4b, c), namely the medial (AMd.m), dorsomedial (AMd.dm), dorsal (AMd.d), dorsolateral (AMd.dl), and lateral (AMd.l)."
+    marker_type: NOT_STATED
+    justification: Anatomy only.
+
+  - quote_key: 279797062_de94e1f6
+    stored_text_start: ". Overall, the resulting 13 ATN neuron types are highly distinct from each other in their brain-wide input-output connections."
+    found_in_attributed_paper: ABSENT
+    kb_uses: []
+    action: RETRACT
+    marker_type: NOT_STATED
+    justification: >-
+      Not cited in KB. The only "thirteen" in the paper is the editor's
+      summary: "Here, the authors show thirteen uniquely connected neuron
+      populations within the anterior thalamic nuclei, suggesting multiple
+      parallel subnetworks support its emotional and cognitive functions."
+
+  - quote_key: 279797062_228b8f25
+    stored_text: ". Of these, 13 pathway-defined neuron types can be segregated from each other based on combinations of molecular markers"
+    found_in_attributed_paper: ABSENT
+    kb_uses: []
+    action: RETRACT
+    marker_type: NOT_STATED
+    justification: Paper reports no molecular markers.
+
+  - quote_key: 279797062_d062691f
+    stored_text_start: ". Using these molecular markers, we were able to define all pathway-defined ATN types, except AM1."
+    found_in_attributed_paper: ABSENT
+    kb_uses: []
+    action: RETRACT
+    marker_type: NOT_STATED
+    justification: Paper reports no molecular markers and no AM1 type.

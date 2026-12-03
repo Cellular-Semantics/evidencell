@@ -1,0 +1,188 @@
+# Proposed fixes for quotes attributed to Clascá, Rubio-Garrido & Jabaudon 2012
+# (corpus 23594973, PMID:22606998, DOI:10.1111/j.1460-9568.2012.08033.x).
+# PROPOSALS ONLY: nothing here has been applied to kb/ or references/.
+#
+# Evidence used for every verdict (see README.md):
+#  - Clascá 2012 is fully indexed in the Asta snippet index (body offsets 0..~31k,
+#    all sections). Snippet searches restricted to CorpusId:23594973 return its
+#    real text; none of the RETRACT passages below is in it.
+#  - The real text uses its own vocabulary ("C-type"/"M-type"/"IL-type" neurons,
+#    "Calbindin 28K", "parvalbumin"), not "HO nuclei", "matrix-like", "PVALB and CALB",
+#    "pTH-C/pTH-R" or "Slc32a1".
+#  - Anachronism: cited year > 2012 (anachronism_check.py).
+#  - Self-citation: the passage cites "Clasca et al., 2012" itself.
+#
+# Action vocabulary: REATTRIBUTE (real source found and verified verbatim),
+# REPLACE (swap the KB source for a primary one), RETRACT (delete the quote and
+# every KB citation of it), KEEP (verified genuine; listed for completeness).
+#
+# kb_uses: every quote_key occurrence in kb/**/*.yaml on branch
+# content/thalamus-marker-provenance at 2026-12-03.
+
+corpus_id: "23594973"
+paper: {pmid: "22606998", doi: 10.1111/j.1460-9568.2012.08033.x, year: 2012, author_key: "Clascá et al., 2012"}
+
+fixes:
+
+- quote_key: 23594973_bfa534f8
+  added_by: 20261111_thalamus_report_ingest
+  action: KEEP
+  evidence: Verbatim match to the paper's abstract (snippet search, snippetKind abstract).
+  kb_uses: []
+
+- quote_key: 23594973_ad4db142
+  added_by: 20261115_thalamus_atn_report_ingest
+  action: RETRACT
+  confidence: MEDIUM
+  evidence: >-
+    Not returned by snippet search restricted to Clascá 2012 (query = the quote's own wording);
+    the paper's text on calcium-binding proteins and membrane properties is indexed and different.
+    No anachronism, so this rests on the negative search only. True source not found.
+  kb_uses: []
+
+- quote_key: 23594973_a7fbdba3
+  added_by: 20261115_thalamus_atn_report_ingest
+  action: REPLACE
+  confidence: HIGH (misattribution certain)
+  evidence: >-
+    Cites Jager et al., 2016 and Phillips et al., 2018 (CERTAIN anachronism, +6 years).
+    Not in Clascá 2012's indexed text. True source not found: open Asta snippet search,
+    Europe PMC full-text search and web search for the verbatim sentences returned nothing.
+    The wording ("TC neurons", Slc32a1/Gad1/Gad2 in LGN, MD and anterior nuclei, citing
+    Jager 2016 and Phillips 2018) points to a 2019-2022 review of thalamic neuron types or
+    development, probably paywalled.
+  quote_store_action: RETRACT (delete from references/thalamus/quotes/23594973.json)
+  kb_uses:
+  - file: kb/graphs/thalamus/anterior_thalamic_nucleus_excitatory_neuron.yaml
+    path: nodes/0/defining_markers/0/sources/0   # Slc17a6 (NCBIGene:140919); its ONLY source
+    proposed: >-
+      Replace this source with a primary one. The candidate below was found by the
+      marker-primary-evidence experiment (research/thalamus/marker_primary_evidence_experiment_20261203/findings.yaml)
+      and is not yet in references/thalamus; it needs ingest (just fetch-reference) before
+      the KB can cite it. It is a class-level statement (all thalamic nuclei except the
+      reticular nucleus), so the scope must say so. If no primary source is ingested,
+      the marker is left with no source and should be removed or set aside for curation.
+    replacement_candidate:
+      corpus_id: "13533856"
+      doi: 10.1523/JNEUROSCI.21-22-j0001.2001
+      pmid: null   # resolve at ingest
+      citation: Herzog et al. 2001, J Neurosci, "The Existence of a Second Vesicular Glutamate Transporter Specifies Subpopulations of Glutamatergic Neurons"
+      section: Regional distribution of VGLUTs
+      text: >-
+        VGLUT2 transcript is strongly expressed in all thalamus nuclei (except the reticular nucleus),
+        in hypothalamus, inferior and superior colliculi, deep cerebellar nuclei, and many neurons from the brainstem (Fig. 2 B).
+      marker_type: TRANSCRIPT
+      method: in situ hybridization
+      verified_by: Asta snippet_search (returned contiguous text); re-verify verbatim at ingest
+  - file: kb/graphs/thalamus/anterior_thalamic_nucleus_excitatory_neuron.yaml
+    path: nodes/0/nt_type/sources/3
+    proposed: >-
+      Delete this source entry. nt_type keeps PMID:36476860 (254404676_a0c5ad08) and
+      PMID:38427564 (268122794_5c2e793b). Note that the remaining PMID:40593635 source
+      (279797062_9833fcee, "all 13 projection-defined ATN cell types are glutamatergic") is
+      itself suspect: the Europe PMC full text of Hintiryan et al. 2025 (PMC12216302)
+      contains no occurrence of "glutamatergic", "Slc17a6" or "Vglut2". Check it next.
+  - file: kb/graphs/thalamus/anterior_thalamic_nucleus_excitatory_neuron.yaml
+    path: nodes/0/subtype_of/0/notes
+    proposed: >-
+      Prose mention only (already records the misattribution). Leave, or drop the key
+      reference once the quote is deleted from the store.
+
+- quote_key: 23594973_50164a40
+  added_by: 20261115_thalamus_atn_report_ingest
+  action: RETRACT
+  confidence: HIGH
+  evidence: >-
+    Cites Martinez-de-la-Torre et al., 2013 and Puelles et al., 2013 (PROBABLE anachronism, +1).
+    Not in the indexed text, and it contradicts it: Clascá 2012 states "no marker or combination
+    of markers has been shown to identify neurons destined to populate specific thalamic nuclei"
+    (section "Molecular and genetic diversity of thalamocortical neurons"), whereas the quote
+    says Olig3/Dbx1 lineages populate complementary groups of nuclei. True source not found.
+  kb_uses: []
+
+- quote_key: 23594973_c1b76e2f
+  added_by: 20261114_thalamus_pvt_report_ingest
+  action: RETRACT
+  confidence: HIGH
+  evidence: >-
+    No anachronism (cites 1989/1998 work), but not in Clascá 2012: the paper's own passage on
+    calcium-binding proteins (body offsets ~16.6k-18.3k) is indexed and says "Calbindin 28K",
+    "parvalbumin" and "virtually no cell in the dorsal thalamus expresses parvalbumin" in
+    rodents; it uses neither "matrix-like" nor "PVALB and CALB" nor mentions PVT or Frassoni.
+    Same ASTA mechanism as the others (report Evidence block lists it under Clascá 2012).
+    True source not found (open snippet search returned Gao et al. 2023 text only as a
+    topical neighbour).
+  kb_uses:
+  - file: kb/graphs/thalamus/pvt_glutamatergic_neuron.yaml
+    path: nodes/0/defining_markers/0/sources/1   # Calb1 (NCBIGene:12307)
+    proposed: >-
+      Delete this source entry. Calb1 keeps PMID:41501055 (284543245_c5367a6e, human PVT
+      snRNA-seq) and PMID:36867023 (251021326_67fb2422, Gao et al. 2023 mouse PVT snRNA-seq),
+      already in the store. No replacement needed.
+    already_present_primary:
+      corpus_id: "251021326"
+      pmid: "36867023"
+      doi: 10.7554/eLife.81818
+      quote_key: 251021326_67fb2422
+      section: The five PVT subtypes have unique profiles of expression for neuromodulator receptors, neuromodulators, and ion channels
+      text: Notably, Calb1 expression was only found in PVT2 edge and PVT5 pan subtypes, with higher expression in PVT2 edge .
+
+- quote_key: 23594973_5352af27
+  added_by: 20261129_thalamus_po_report_ingest
+  action: RETRACT
+  confidence: HIGH
+  evidence: Cites "Clasca et al., 2012" itself (self-citation); not in the indexed text.
+  kb_uses: []
+
+- quote_key: 23594973_bfbe248f
+  added_by: 20261129_thalamus_po_report_ingest
+  action: RETRACT
+  confidence: MEDIUM
+  evidence: >-
+    Not in the indexed text (the PO survey's own verifier, survey_20261201_po/asta_quote_verification.json,
+    scored it PARTIAL 0.635 against an unrelated Clascá paragraph). Uses "Higher-order nuclei"
+    framing absent from Clascá 2012. Same run and pattern as the PO quotes proven misattributed.
+  kb_uses: []
+
+- quote_key: 23594973_9e2895dd
+  added_by: 20261129_thalamus_po_report_ingest
+  action: RETRACT
+  confidence: HIGH
+  evidence: Anachronistic (Groh 2014, Jouhanneau 2014, Castejon 2016, Clasca 2016, Audette 2017, Mo 2017) and self-citing (Clasca et al., 2012).
+  kb_uses: []
+
+- quote_key: 23594973_e6723ea8
+  added_by: 20261129_thalamus_po_report_ingest
+  action: RETRACT
+  confidence: HIGH
+  evidence: Anachronistic (Bassetti et al., 2021).
+  kb_uses: []
+
+- quote_key: 23594973_70813252
+  added_by: 20261129_thalamus_po_report_ingest
+  action: RETRACT
+  confidence: HIGH
+  evidence: Self-citation ("Clasca et al., 2012; Jones, 2001"); not in the indexed text.
+  kb_uses: []
+
+- quote_key: 23594973_f24f2886
+  added_by: 20261129_thalamus_po_report_ingest
+  action: RETRACT
+  confidence: HIGH
+  evidence: Anachronistic (Phillips et al. 2019, Nagalski et al. 2020).
+  kb_uses: []
+
+- quote_key: 23594973_c3198976
+  added_by: 20261129_thalamus_po_report_ingest
+  action: RETRACT
+  confidence: HIGH
+  evidence: Anachronistic (Bassetti et al., 2021).
+  kb_uses: []
+
+summary:
+  keys: 12
+  KEEP: 1
+  REPLACE: 1        # a7fbdba3 (Slc17a6 on ATN; also delete from nt_type sources)
+  RETRACT: 10       # incl. c1b76e2f (delete from Calb1 on PVT; Gao 2023 already there)
+  REATTRIBUTE: 0    # no true source verified verbatim for any key
+  kb_edits_needed: 3   # ATN Slc17a6 source, ATN nt_type source, PVT Calb1 source

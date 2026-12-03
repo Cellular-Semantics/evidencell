@@ -1,0 +1,344 @@
+# Marker primary-evidence experiment, 2026-12-03
+# Branch read: origin/content/thalamus-de-atn-supertypes (kb/graphs/thalamus/, references/thalamus/)
+# Snippets are verbatim contiguous excerpts of the text returned by
+# mcp__Asta_semanticscholar__snippet_search (whitespace/newlines collapsed only;
+# OCR garbling in old PDFs kept as returned). Nothing here has been written to kb/ or references/.
+# strategy: S1 = snippet search restricted to the cited paper; S2 = open snippet search;
+#           S3 = snippet search restricted to papers the cited source cites.
+# in_reference_store: whether references/thalamus/papers/{corpus_id}.json exists on the branch.
+
+markers:
+
+- marker: Slc17a6
+  node: anterior_thalamic_nucleus_excitatory_neuron
+  existing_source: {ref: "PMID:22606998", quote_key: 23594973_a7fbdba3, kind: review (Clasca et al. 2012)}
+  outcome: NEW_PRIMARY_FOUND
+  provenance_problem: >-
+    The stored quote 23594973_a7fbdba3 cites Jager et al. 2016 and Phillips et al. 2018/2019,
+    which a 2012 paper cannot cite. S1 on Clasca 2012 did not return the passage, and an
+    open search for the passage did not find it either. The quote is almost certainly
+    attributed to the wrong paper. Fix this whether or not a new primary source is added.
+  strategies_tried: {S1: no, S2: yes, S3: not attempted (quote misattributed, so the real citing paper is unknown)}
+  candidates:
+  - corpus_id: "13533856"
+    pmid: null
+    doi: 10.1523/JNEUROSCI.21-22-j0001.2001
+    citation: Herzog et al. 2001, J Neurosci, "The Existence of a Second Vesicular Glutamate Transporter Specifies Subpopulations of Glutamatergic Neurons"
+    in_reference_store: false
+    snippet: >-
+      VGLUT2 transcript is strongly expressed in all thalamus nuclei (except the reticular nucleus),
+      in hypothalamus, inferior and superior colliculi, deep cerebellar nuclei, and many neurons from the brainstem (Fig. 2 B).
+    snippet_section: Regional distribution of VGLUTs
+    marker_type: TRANSCRIPT
+    assay: in situ hybridization ("The regional distributions of VGLUT1 and VGLUT2 transcripts were assessed by in situ hybridization." same snippet)
+    species_age: not stated in snippet (rat in the paper as recalled; unverified)
+    cell_identification: regional ISH, nucleus-level; ATN covered only by "all thalamus nuclei"
+    supports_or_contradicts: SUPPORTS
+    strategy: S2
+    confidence: MEDIUM. A class-level statement; it covers ATN only by implication.
+  - corpus_id: "2435804"
+    pmid: null
+    doi: 10.1523/JNEUROSCI.0012-07.2007
+    citation: Geisler et al. 2007, J Neurosci, "Glutamatergic Afferents of the Ventral Tegmental Area in the Rat"
+    in_reference_store: false
+    snippet: >-
+      Forebrain VGLUT2 mRNA was detected in the ventral endopiriform area; piriform cortex; claustrum;
+      [...] all thalamic nuclei, except the reticular nucleus (Fig. 1 B); and lateral and medial habenula.
+    snippet_note: The "[...]" marker elides the intervening list of the returned sentence; both parts are verbatim.
+    snippet_section: Distribution of VGLUT probes
+    marker_type: TRANSCRIPT
+    species_age: rat (title); age not stated
+    cell_identification: regional ISH
+    supports_or_contradicts: SUPPORTS
+    strategy: S2
+    confidence: LOW-MEDIUM. Also class-level, and incidental to a VTA-afferent study.
+
+- marker: Pvalb
+  node: anterodorsal_thalamic_nucleus_excitatory_neuron
+  existing_source: {ref: "PMID:40593635", quote_key: 279797062_7b604467, kind: primary (Hintiryan et al. 2025)}
+  outcome: CONTRADICTION_FOUND
+  strategies_tried: {S1: no (Hintiryan, 4 calls; marker passage never returned), S2: yes (contradicting), S3: not attempted}
+  note: >-
+    S1 on Hintiryan 2025 never returned the marker passage. Even querying with the stored
+    quote's own wording returned connectivity and morphology text. Either the passage is not
+    in the snippet index, or the quote does not come from this paper. Unresolved.
+  candidates:
+  - corpus_id: "261905263"
+    pmid: null
+    doi: null
+    pmcid: PMC7906600
+    citation: Jager et al. 2021, eLife, "Dual midbrain and forebrain origins of thalamic inhibitory interneurons"
+    in_reference_store: false
+    snippet: >-
+      Importantly, however, in the P14 mouse 93.9% of Pvalb + cells in TC regions co-expressed GABA
+      (n = 2 brains, Figure 8-figure supplement 1Aii, B) and none were labelled by the En1 Cre reporter
+      (0 out of 491 Pvalb + cells, n = 4 En1cre; Rosa26 lsl-GFP mice) or Sox14 GFP/+ reporter(0 out of 206 Pvalb + cells, n = 2 Sox14 GFP/+ mice).
+      Therefore, we define the mouse Sox14 -GABAergic cells as Pvalb + .
+      We found the presence of a minor population of Pvalb + interneurons in the anterior thalamus of the mouse intriguing.
+    snippet_section: Sox14-negative thalamic interneurons populating HO nuclei are born in the forebrain
+    marker_type: NOT_STATED in snippet (Pvalb detection method not named; transgenic reporters used for lineage only)
+    species_age: mouse, P14
+    cell_identification: Pvalb+ cells in thalamocortical regions scored for GABA co-expression and lineage reporters
+    supports_or_contradicts: CONTRADICTS
+    contradiction_detail: >-
+      In mouse anterior thalamus, Pvalb+ cells are described as a minor population of GABAergic
+      interneurons. That conflicts with Pvalb as a defining marker of AD glutamatergic projection
+      neurons. Caveat: P14, not adult. The assay (protein or transcript) is not stated in the
+      snippet. The atlas may still show low Pvalb transcript in AD excitatory clusters.
+    strategy: S2
+    confidence: MEDIUM. It concerns anterior-thalamus Pvalb+ cells directly, but AD is not named.
+  - corpus_id: "23594973"
+    pmid: "22606998"
+    citation: Clasca et al. 2012 (review, already in store)
+    in_reference_store: true
+    snippet: >-
+      However, this correlation cannot be extended to rodents, where virtually no cell in the dorsal thalamus
+      expresses parvalbumin, or to carnivores, where parvalbumin is expressed not by TC cells but by the intrinsic interneurons.
+    snippet_section: Molecular and genetic diversity of thalamocortical neurons
+    marker_type: NOT_STATED (review statement)
+    species_age: rodents (generic)
+    cell_identification: none (review)
+    supports_or_contradicts: CONTRADICTS
+    strategy: S1 (found incidentally while running S1 on Clasca 2012 for PVT Calb1)
+    confidence: LOW as evidence (review, uncited in snippet); notable because the same review is already cited elsewhere in the KB.
+  - corpus_id: "206566231"
+    pmcid: PMC5870827
+    citation: Kim et al. 2017, Cell, "Brain-wide Maps Reveal Stereotyped Cell Type-based Cortical Architecture and Subcortical Sexual Dimorphism"
+    in_reference_store: false
+    snippet: >-
+      Large PV+ neurons are found also in the RT and in the caudal thalamus in the ventral posteromedial nucleus (VPM),
+      in the VPL, and in the paracentral nucleus (PCN).
+    snippet_section: Thalamus
+    marker_type: TRANSGENE_REPORTER (PV-Cre:H2BGFP whole-brain mapping, per surrounding text)
+    species_age: mouse, adult
+    cell_identification: whole-brain STP tomography counts of reporter+ nuclei registered to atlas
+    supports_or_contradicts: WEAK_CONTRADICTION (AD absent from the list of PV+ thalamic nuclei; absence of mention, not a negative statement)
+    strategy: S2
+    confidence: LOW
+  - corpus_id: "13927191"
+    pmcid: PMC4588458
+    citation: Cork et al. 2015, Mol Metab, "Distribution and characterisation of Glucagon-like peptide-1 receptor expressing cells in the mouse brain"
+    in_reference_store: false
+    snippet: >-
+      Parvalbumin (PARV)-immunoreactive neurons were predominately found in the hippocampus, cortex and thalamus (Figure 5AeC).
+      In the thalamus, PARV staining was restricted to the reticular nucleus and superior colliculus.
+    snippet_section: Co-localisation with parvalbumin neurons
+    marker_type: PROTEIN
+    species_age: mouse (adult; age not in snippet)
+    cell_identification: IHC in sections examined for GLP-1R reporter co-localisation; not a thalamus mapping study
+    supports_or_contradicts: WEAK_CONTRADICTION
+    strategy: S2
+    confidence: LOW (incidental, only the sections they imaged)
+
+- marker: C1ql2
+  node: anteroventral_thalamic_nucleus_excitatory_neuron
+  existing_source: {ref: "PMID:40593635", quote_key: 279797062_7b604467}
+  outcome: NOTHING_FOUND
+  strategies_tried: {S1: no, S2: no (2 calls), S3: no (Phillips 2019 restricted search returned only abstract/title)}
+  note: >-
+    The suspected AD/AV contradiction (WMB lists C1ql2 as a defining marker of AD supertype
+    0641) could not be tested from the literature: no snippet mentions C1ql2 in any ATN
+    nucleus. The only near-miss was C1QL3 (a different gene), which an HA-tagged knock-in
+    shows is strongest in AD and IAD, with dimmer AV/AM signal (corpus 290867038). That is
+    not evidence about C1ql2. Check C1ql2 against the WMB expression accessor instead.
+  candidates: []
+
+- marker: Bdnf
+  node: anteroventral_thalamic_nucleus_excitatory_neuron
+  existing_source: {ref: "PMID:40593635", quote_key: 279797062_7b604467}
+  outcome: CONTRADICTION_FOUND
+  strategies_tried: {S1: no, S2: yes (contradicting), S3: not attempted}
+  candidates:
+  - corpus_id: "8653825"
+    doi: 10.1523/JNEUROSCI.17-07-02295.1997
+    citation: 'Conner et al. 1997, J Neurosci, "Distribution of Brain-Derived Neurotrophic Factor (BDNF) Protein and mRNA in the Normal Adult Rat CNS: Evidence for Anterograde Axonal Transport"'
+    in_reference_store: false
+    snippet: >-
+      In contrast, in the anteroventral and anteromedial nuclei there was moderate fiber immu- nostaining,
+      but there was almost no cellular hybridization or immunoreactivity (Fig. 7A,B).
+    snippet_section: RESULTS
+    marker_type: TRANSCRIPT and PROTEIN (cRNA in situ hybridization + IHC, per abstract snippet from same paper)
+    species_age: rat, adult
+    cell_identification: nucleus-level ISH and IHC mapping
+    supports_or_contradicts: CONTRADICTS
+    contradiction_detail: >-
+      Adult rat AV shows almost no BDNF mRNA or protein in cell bodies; the BDNF there is in
+      afferent fibres. The KB asserts Bdnf as a defining marker of adult mouse AV neurons. The
+      species differs, and 1997 radioactive ISH may miss low expression, but this is
+      direct negative evidence.
+    strategy: S2
+    confidence: HIGH that the snippet concerns AV; MEDIUM as a contradiction of the mouse claim.
+
+- marker: Rspo2
+  node: anteromedial_thalamic_nucleus_excitatory_neuron
+  existing_source: {ref: "PMID:40593635", quote_key: 279797062_7b604467}
+  outcome: NOTHING_FOUND
+  strategies_tried: {S1: no, S2: no, S3: not attempted}
+  candidates: []
+
+- marker: Tnnt1
+  node: anteromedial_thalamic_nucleus_excitatory_neuron
+  existing_source: {ref: "PMID:40593635", quote_keys: [279797062_7b604467, 279797062_289edc65]}
+  outcome: NOTHING_FOUND
+  strategies_tried: {S1: no (exact-wording query of 279797062_289edc65 did not retrieve it), S2: no, S3: no (Phillips 2019 body not indexed)}
+  candidates: []
+
+# ---- Review-sourced markers (test set 2) ----
+# Picked: TRN Pvalb and TRN Spp1 (both Flores et al. 2026 review; each names one or two primary papers);
+# TRN Gabrd/Gabra4 negative markers (Lee & Maguire 2014 review citing ephys papers, a two-hop chain);
+# PVT Calb1 (Clasca 2012 review citing Frassoni 1998 IHC).
+# These test S3 on a recent review, an old review, and negative markers.
+
+- marker: Pvalb
+  node: trn_gabaergic_neuron
+  existing_source: {ref: "PMID:41622438", quote_key: 285258741_478ed0bb, kind: review (Flores et al. 2026), cites Klimczak et al. 2024 for "~70%"}
+  outcome: NEW_PRIMARY_FOUND
+  strategies_tried: {S1: n/a (review), S2: not needed, S3: yes}
+  scope_note: >-
+    The primary data say "nearly all" somatosensory TRN cells are PV+ (IHC, ISH, PV-Cre).
+    The review's "approximately 70%" figure, attributed to Klimczak 2024, was not found in
+    Klimczak's indexed snippets. Review the KB scope note "not pan-TRN".
+  candidates:
+  - corpus_id: "216071449"
+    pmid: "32699410"
+    doi: 10.1038/s41586-020-2512-5
+    citation: Martinez-Garcia et al. 2020, Nature
+    in_reference_store: true
+    snippet: >-
+      Nearly all somatosensory TRN cells expressed PV 1,14 , whereas only subsets expressed SOM-tdT or CB (~64% and ~48%, respectively; Fig. 1c; Extended Data Fig. 1).
+    snippet_2: >-
+      To test this organization further, we used in situ hybridization to assay SOM, CB, and PV mRNA expression.
+      The highest SOM cell densities were again in the medial and lateral edge zones, CB cells were clustered centrally,
+      and nearly all cells were PV positive (Fig. 1b, d; Extended Data Fig. 2).
+    snippet_3: >-
+      In PV-Cre x tdT mice, 98.66% of TRN neurons were double-positive for tdT and PV, 0.34% were only positive for tdT and 0.34% were only positive for PV (1177 neurons, 2 sections, 1 mouse).
+    snippet_section: Two types of neurons in the somatosensory TRN; Data Analyses (extended data legend)
+    marker_type: PROTEIN (IHC), TRANSCRIPT (ISH), TRANSGENE_REPORTER (PV-Cre x tdT). Three separate sources could be recorded.
+    species_age: mouse (SOM-Cre x tdT, PV-Cre x tdT); age not in snippet
+    cell_identification: somatosensory sector of TRN delineated anatomically in sections
+    supports_or_contradicts: SUPPORTS (marker); contradicts the review's ~70% scope
+    strategy: S3. get_paper references resolved this citation only to its Publisher Correction (corpus 221347034); the real paper was found by title search.
+    confidence: HIGH
+  - corpus_id: "220696191"
+    pmid: "32699411"
+    doi: 10.1038/s41586-020-2504-5
+    citation: Li et al. 2020, Nature
+    in_reference_store: true
+    snippet: >-
+      TRN was performed manually and confirmed by the characteristic Pvalb expression pattern in this region with reference to the mouse brain atlas.
+    snippet_section: Multiplex Fluorescence In Situ Hybridization (FISH) and Image analysis
+    marker_type: TRANSCRIPT (smFISH)
+    species_age: mouse
+    cell_identification: TRN boundary drawn from the Pvalb FISH signal. This is circular as evidence that TRN is Pvalb+; it shows only that Pvalb is used to define TRN.
+    supports_or_contradicts: SUPPORTS (weak, circular)
+    strategy: S3
+    confidence: MEDIUM
+
+- marker: Spp1
+  node: trn_spp1_core_neuron
+  existing_source: {ref: "PMID:41622438", quote_key: 285258741_478ed0bb, kind: review citing Li et al. 2020}
+  outcome: NEW_PRIMARY_FOUND
+  strategies_tried: {S1: n/a, S2: not needed, S3: yes}
+  candidates:
+  - corpus_id: "220696191"
+    pmid: "32699411"
+    doi: 10.1038/s41586-020-2504-5
+    citation: Li et al. 2020, Nature, "Distinct subnetworks of the thalamic reticular nucleus"
+    in_reference_store: true
+    snippet: >-
+      Hence, to examine the spatial distribution of neurons within the TRN, we used Spp1 and Ecel1 as representative markers
+      for the two subpopulations and performed RNA-FISH using Ecel1, Spp1, and Pvalb probes. Consistent with snRNA-Seq data,
+      Spp1 + and Ecel1 + subpopulations exhibited largely non-overlapping expression patterns (Fig. 2). Remarkably, the Spp1
+      and Ecel1 expression patterns divided TRN into a core (Spp1 + ) and shell (Ecel1 + ) structure spanning the entire
+      anterior-posterior extent of the TRN, with DP and DN intermingled within the shell and core (Fig. 2a, b, Extended Data Fig. 3e, f).
+    snippet_section: A shell/core-like distribution
+    marker_type: TRANSCRIPT (snRNA-seq + RNA-FISH)
+    species_age: mouse; age not in snippet
+    cell_identification: snRNA-seq transcriptomic gradient, then RNA-FISH in Pvalb-delineated TRN with core/shell position
+    supports_or_contradicts: SUPPORTS
+    strategy: S3. The review's reference list held Li 2020 only as an unresolved stub (title "subnetworks", paperId null); it was found by title search.
+    confidence: HIGH
+
+- marker: Gabrd
+  node: trn_gabaergic_neuron
+  field: negative_markers
+  existing_source: {ref: "PMID:24550784", quote_key: 8097146_9fdcba62, kind: review (Lee & Maguire 2014) citing Cope 2005; Jia 2005}
+  outcome: NEW_PRIMARY_FOUND
+  strategies_tried: {S1: n/a, S2: found the review passage + Cope 2005, S3: yes (two hops)}
+  chain: >-
+    Lee & Maguire 2014 cites Cope 2005 (corpus 16581420, in store) and Jia 2005 (corpus 13969958),
+    found through the snippet's refMentions. Cope 2005 is electrophysiology and does not measure
+    expression. Its Introduction cites Wisden 1992 (36747569) and Pirker 2000 (54419857) for the
+    absence of α4 and δ subunits in NRT. The primary expression source is Wisden 1992.
+  candidates:
+  - corpus_id: "36747569"
+    doi: 10.1523/JNEUROSCI.12-03-01040.1992
+    citation: Wisden et al. 1992, J Neurosci, "The distribution of 13 GABAA receptor subunit mRNAs in the rat brain. I. Telencephalon, diencephalon, mesencephalon"
+    in_reference_store: false
+    snippet: >-
+      However, unlike the a4 mRNA, 6 mRNA is absent from the parafascicular thalamic nucleus (Fig. 9). The 6 mRNA also appears
+      to be absent from midline nuclei such as the paraventricular nucleus and rhomboid nucleus, and is also absent from the reticular nucleus (Fig. 7).
+    snippet_note: OCR of the 1992 PDF renders δ as "6" and α as "a"; the preceding sentence of the same snippet ("The b-subunit mRNA ...") is the δ paragraph. Verify against the PDF before ingest.
+    snippet_section: Thalamus
+    marker_type: TRANSCRIPT (in situ hybridization, per abstract)
+    species_age: rat, adult
+    cell_identification: nucleus-level ISH (reticular nucleus as an anatomical structure)
+    supports_or_contradicts: SUPPORTS (negative marker)
+    strategy: S3 (two hops)
+    confidence: HIGH that it concerns the reticular nucleus; quote text needs OCR clean-up/verification
+  - corpus_id: "16581420"
+    pmid: "16354913"
+    citation: Cope et al. 2005, J Neurosci (in store)
+    in_reference_store: true
+    snippet: >-
+      We also tested whether GABAergic neurons of the nucleus reticularis thalami (NRT), which do not express ␣4 and ␦ subunits (Wisden et al., 1992;Pirker et al., 2000), exhibit tonic inhibition.
+    marker_type: NOT_STATED (citing statement; this is a secondary source, not primary)
+    supports_or_contradicts: SUPPORTS
+    strategy: S2 then S3. Recorded to document the chain; do not use it as the upgrade.
+    confidence: HIGH (as a pointer)
+
+- marker: Gabra4
+  node: trn_gabaergic_neuron
+  field: negative_markers
+  existing_source: {ref: "PMID:24550784", quote_key: 8097146_9fdcba62}
+  outcome: NOTHING_FOUND
+  note: >-
+    The same Wisden 1992 Thalamus section addresses α-subunits in the reticular thalamus, but
+    the OCR is too garbled to tell which subunit is meant. It is recorded below for PDF checking,
+    not accepted. Pirker 2000 (54419857) is the other cited primary source; the restricted search
+    returned nothing from it.
+  candidates:
+  - corpus_id: "36747569"
+    status: REJECTED_PENDING_PDF_CHECK
+    snippet: >-
+      For example in the zona incerta, a part of the ventral thalamus, (Y, mRNA is the only a-variant present (Fig. 9),
+      while in the reticular thalamus q mRNA is absent but q mRNA is present (Figs. 7, 9).
+    marker_type: TRANSCRIPT
+    strategy: S3 (two hops)
+    confidence: LOW (subunit identity unreadable)
+
+- marker: Calb1
+  node: pvt_glutamatergic_neuron
+  existing_source: {ref: "PMID:22606998", quote_key: 23594973_c1b76e2f, kind: review (Clasca 2012) citing Frassoni 1998}
+  outcome: NEW_PRIMARY_FOUND
+  strategies_tried: {S1: no (stored passage not returned from Clasca 2012), S2: yes, S3: no (Frassoni 1998 not resolved; not attempted further)}
+  provenance_problem: >-
+    The second Clasca-attributed quote could not be retrieved from Clasca 2012 either. This one
+    is not proven misattributed, but check it together with 23594973_a7fbdba3.
+  candidates:
+  - corpus_id: "251021326"
+    pmid: "36867023"
+    doi: 10.7554/eLife.81818
+    citation: Gao et al. 2023, eLife, "Molecular and spatial profiling of the paraventricular nucleus of the thalamus"
+    in_reference_store: true
+    snippet: >-
+      Notably, Calb1 expression was only found in PVT2 edge and PVT5 pan subtypes, with higher expression in PVT2 edge .
+    snippet_2: >-
+      Consistent with descriptions of the PVT as a higher-order midline thalamic structure, all five PVT subtypes lacked Pvalb expression (Figure 4d; Jones and Hendry, 1989;Jones, 2001).
+    snippet_section: The five PVT subtypes have unique profiles of expression for neuromodulator receptors, neuromodulators, and ion channels
+    marker_type: TRANSCRIPT (snRNA-seq cluster expression; FISH validation not stated in this snippet)
+    species_age: mouse (paper); age not in snippet
+    cell_identification: PVT-dissected single-nucleus clusters (PVT1-5)
+    supports_or_contradicts: SUPPORTS, with scope "subset of PVT subtypes (PVT2 edge, PVT5 pan)", which matches the KB's "positive cells present" wording
+    strategy: S2 (found during the Pvalb/AD query)
+    confidence: HIGH
