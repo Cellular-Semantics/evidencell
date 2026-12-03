@@ -1130,3 +1130,91 @@ def test_rrid_checked_via_scicrunch(tmp_path: Path, rrid: str, ok: bool):
     else:
         assert r.returncode == 2, r.stderr
         assert f"{rrid} is not in the Antibody Registry" in r.stderr
+
+
+# ── Differential expression (#302) ────────────────────────────────────────────
+
+
+def test_de_only_marker_blocked():
+    """A marker whose only source is DE is blocked: DE never stands alone."""
+    doc = """\
+nodes:
+  - id: type_a
+    name: Type A
+    defining_markers:
+      - name_in_source: Gabra6
+        symbol: Gabra6
+        ncbi_gene_id: "NCBIGene:14399"
+        sources:
+          - ref: "https://doi.org/10.1038/s41586-023-06812-z"
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            de_ranking: SCORE
+            cell_set:
+              kind: LABEL
+              dataset_accession: https://celltype.info/project/803/dataset/2364
+              labelset: subclass
+              label: 314 CB Granule Glut
+            comparator_set:
+              kind: LABEL
+              dataset_accession: https://celltype.info/project/803/dataset/2364
+              labelset: subclass
+              label: 315 DCO UBC Glut
+"""
+    r = _run_hook(_write_payload(doc), env_extra={"EVIDENCELL_SKIP_GENE_CHECK": "1"})
+    assert r.returncode == 2, r.stderr
+    assert "every source is differential expression" in r.stderr
+
+
+@pytest.mark.parametrize("name", ["manifest.yaml", "de_results.yaml", "raw/vs_rest_score.json"])
+def test_any_hand_edit_to_a_de_run_is_blocked(tmp_path: Path, name: str):
+    """Runs are written by the importer only: results checked only for internal
+    consistency could be fabricated, so even a well-formed edit is blocked."""
+    target = tmp_path / "kb" / "de_runs" / "de_run_20261202_x" / name
+    r = _run_hook(_write_payload("run_id: de_run_20261202_x\n", file_path=str(target)))
+    assert r.returncode == 2, r.stderr
+    assert "written only by the importer" in r.stderr
+
+
+# ── AT evidence against stored runs (#288) ────────────────────────────────────
+
+_AT_RUN = "at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1"  # committed; labels incl. DG
+
+
+def _at_yaml(label: str, note: str = "x") -> str:
+    return f"""\
+nodes:
+  - id: type_a
+    name: Type A
+  - id: type_b
+    name: Type B
+edges:
+  - id: edge_1
+    type_a: type_a
+    type_b: type_b
+    evidence:
+      - evidence_type: ANNOTATION_TRANSFER
+        run_ref: {_AT_RUN}
+        source_dataset_accession: GEO:GSE185862
+        source_cluster_label: {label}
+        explanation: {note}
+"""
+
+
+def test_at_label_absent_from_run_blocked():
+    r = _run_hook(_write_payload(_at_yaml("L3 IT ENT")))
+    assert r.returncode == 2, r.stderr
+    assert "AT consistency errors (introduced by this edit)" in r.stderr
+    assert "NOT_IN_RUN" in r.stderr
+
+
+def test_at_finding_already_on_disk_does_not_block_unrelated_edit(tmp_path: Path):
+    kb = tmp_path / "kb" / "graphs" / "test_region"
+    kb.mkdir(parents=True)
+    path = kb / "test.yaml"
+    path.write_text(_at_yaml("L3 IT ENT", note="before"))
+    r = _run_hook({"tool_name": "Edit", "tool_input": {
+        "file_path": str(path), "old_string": "explanation: before",
+        "new_string": "explanation: after"}})
+    assert "AT consistency errors" not in r.stderr
+    assert "1 finding(s) already in this file, not blocking" in r.stderr

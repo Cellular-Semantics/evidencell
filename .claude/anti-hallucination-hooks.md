@@ -264,8 +264,10 @@ missing key at render time.
   `_LINKED_TEXT_FIELDS` in `validate.py`).
 - Each `[name](ID)` must parse; text that looks like a broken link
   (`[x](y]`) is an error.
-- An atlas accession (`CS20230722_SUBC_315`) must resolve through
-  `node_lookup.get_node()`, and the name must match the node's label.
+- An atlas accession (`CS20230722_SUBC_315`, `CS202106160_42`, or prefixed
+  `WMB:CS20230722_SUBC_315`) must resolve through `node_lookup.get_node()`
+  to an atlas node, and the name must match the node's label. Any ID that
+  is not a URL or an ontology CURIE is looked up this way.
 - An ontology CURIE must resolve through the OAK adapter for its prefix in
   `conf/oak_config.yaml`, and the name must match the label or a synonym
   (case-insensitive, plural "s" allowed). A prefix absent from the config
@@ -279,6 +281,82 @@ linked to `CL:0000540` (neuron).
 listed under "Checks NOT run".
 
 **Status:** Implemented in the hook. Not yet in the `qc-content` sweep.
+
+### Differential expression sources and runs (#302)
+
+**MarkerSource check** (`de_runs.check_de_sources`), on graph files:
+- A source with `evidence_type: DIFFERENTIAL_EXPRESSION` or
+  `EXPRESSION_COMPARISON` must resolve: its `cell_set` and
+  `comparator_set` (absent = the rest of `cell_set`'s dataset) match a
+  comparison in a stored run (`de_runs.lookup`, by canonical spec, latest
+  run wins). Statuses that block: `MISSING_FIELDS` (no `cell_set`, or a DE
+  source with no `de_ranking`), `NO_RUN`, `MISMATCH` (an `accession` on a
+  spec that isn't the run's), `NO_GENE_ID` (the marker has no
+  `ncbi_gene_id` to find its row by), `GENE_NOT_IN_ROWS`, `NOT_RANKED` (the
+  gene has no rank under `de_ranking`).
+- An atlas accession linked in the source's `comparator` prose must be one
+  of the comparator cell set's. A prefixed accession (`WMB:CS…`) is checked
+  without its prefix; only a prefix listed in `conf/oak_config.yaml` (an
+  ontology term) is exempt.
+- A stored run that fails its checks makes every source that consults it
+  an error, never a crash (the hook fails closed).
+- **DE never alone**: a marker whose sources are all DE /
+  expression comparison is blocked.
+- `cell_set`, `comparator_set`, `de_ranking` on any other source are errors.
+
+**No hand edits to `kb/de_runs/**`**: the hook blocks every Write/Edit
+there. Runs are written by the importer and `refresh-genes` only. Only
+`raw/` is hashed, so an internally consistent hand edit to the results (a
+changed value or rank) would pass the run check below.
+
+**Run check** (`de_runs.check_run`), in the importer before it writes, in
+`refresh-genes`, in `just check-de-runs`, and in `qc-content`:
+- schema conformance; unique cell set and comparison ids;
+- every `foreground`, `background` and `exclude` names a cell set of the
+  run; no `exclude` cycle;
+- kind-specific fields (LABEL: labelset + label; FILTER: where + resolved;
+  CELL_IDS: cells; REST: description);
+- REST is never a foreground, and only in a single-dataset scope;
+- the results hold exactly the manifest's comparisons; ranks only for
+  rankings fetched, no duplicates; `genes_unresolved` lists exactly the
+  genes with no `ncbi_gene_id`;
+- stored files (raw calls, cell id lists) exist and match their sha256.
+
+`[name](ID)` links in cell set descriptions are checked as above
+(`check_run_links`), and an atlas node must also belong to the run's
+taxonomy: in the importer, `just check-de-runs` and `qc-content`. A link
+that can't be looked up is printed as a warning, not passed.
+
+**Status:** Implemented in the hook (step 3g and the `kb/de_runs/` block),
+the importer, `just check-de-runs`, and the `qc-content` sweep (checks
+`de_source`, `de_run`).
+
+### Annotation-transfer evidence against stored runs
+
+**Check** (`at_runs.check_at_consistency`, #288)
+- An `ANNOTATION_TRANSFER` evidence item with a `run_ref`: the run exists;
+  its `source_dataset_accession` matches the item's; when the run has several
+  result files and no `at_results.yaml`, the item names one
+  (`f1_source_relpath`); `source_cluster_label` is a label in that file.
+- An item with no `run_ref` is checked against every run of its dataset.
+  When the dataset has no stored run, it is a warning (imported results that
+  can't be traced to a run), not an error.
+- An `at_source_sets` entry: when its dataset has runs, one of them has
+  exactly `source_label`, since the run lookup matches exactly.
+- Severity: ERROR for a missing run, a dataset mismatch, an unstated
+  variant, a label not in the run, or no dataset at all. WARN for a label
+  with a trailing note (`DG (Yao 2021 subclass)` for the run's `DG`), a
+  combined label (`A + B`, `A / B`, every part in the run), and items with
+  no stored run. The closest run labels are listed with each error.
+- A run that can't be read (no manifest, unparseable YAML, no result file)
+  is an error, never skipped.
+
+**In the hook, only findings the edit introduces block.** Findings already
+in the file on disk are counted, not blocking, so an unrelated edit to a
+file with a known backlog goes through. The `qc-content` sweep reports all
+of them; existing ones are in its baseline.
+
+**Status:** Implemented in the hook and in the `qc-content` sweep.
 
 ---
 

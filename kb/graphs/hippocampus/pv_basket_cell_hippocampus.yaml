@@ -17,6 +17,37 @@ nodes:
       id: NCBITaxon:39107
       label: Murinae
       name_in_source: "Mice; Rats (MeSH organisms of cited primary papers; inferred, #216)"
+    at_source_sets:
+      - dataset_accession: GEO:GSE142546
+        source_label: BC
+        correspondence: EXACT
+        sources:
+          - ref: PMID:33398060
+            method: reading of the dataset's describing paper (full text)
+            scope: mouse CA1 parvalbumin interneurons, Patch-seq (Que et al. 2021)
+            quote_key: 230508306_5a37e659
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:33398060
+            method: reading of the dataset's describing paper (full text)
+            scope: mouse CA1 parvalbumin interneurons, Patch-seq (Que et al. 2021)
+            quote_key: 230508306_0f2fd799
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: "Labels are the paper's three axo-morphological PV classes (AAC/BC/BIC), each pooling vertical and horizontal dendritic subtypes; the AT run label pools these (paper's own grouping: 'three axo-morphological types (AAC, BC, and BIC)'). Cells are PV-Cre::Ai14 tdTomato+ CA1 interneurons classified post hoc by biocytin-filled axonal morphology. BC is defined by perisomatic targeting with the axon restricted to the pyramidal layer, and the cells are PV-Cre tdTomato+, so the label is the PV+ basket cell, matching the node (PV+ perisomatic basket cell, Cnr1-negative)."
+      - dataset_accession: GEO:GSE185862
+        source_label: Pvalb
+        correspondence: SUPERSET
+        sources:
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_067bdbb3
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_f5e3c317
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: Pvalb is the MGE Pvalb subclass with 3 supertypes, and it includes chandelier cells as well as basket-type Pvalb cells. PV basket cells are part of it, but it is broader.
     anatomical_location:
       - id: UBERON:0014548
         label: pyramidal layer of CA1

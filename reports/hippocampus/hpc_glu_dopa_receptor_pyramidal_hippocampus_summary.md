@@ -1,6 +1,8 @@
 # ventral hippocampal dopamine receptor-expressing glutamatergic pyramidal neuron — WMBv1 (CCN20230722) Mapping Report
 *2026-04-27 · Source: `/Users/do12/Documents/GitHub/BICAN_agentic_framework_planning/evidencell/kb/graphs/hippocampus/hippocampus_glutamatergic.yaml`*
 
+**Updated AT figures (2026-12-01, #288).** The Yao 2021 CA1-ProS → CS20230722_SUPT_0069 figures below (n=1704, F1=0.744) came from an AT session whose output was never stored. The stored run gives n=1590, F1=0.790; the KB evidence item now carries the stored run's figures. Regenerate this report.
+
 ---
 
 ## Introduction

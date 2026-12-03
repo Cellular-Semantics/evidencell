@@ -178,7 +178,8 @@ stable they are:
      results. An annotation-transfer row is keyed by (source cell set,
      target cell set), so it can be found from either end; a run with many
      source labels contributes only the rows for the node's cell set. A
-     differential expression row is keyed by (cell set, comparator). Atlas
+     differential expression row is keyed by (cell set, comparator cell
+     set), both typed specs matched by `de_runs.canonical`. Atlas
      nodes are always reached this way, because taxonomy YAML is flushed on
      re-ingest and an atlas node can be the target of any number of runs.
    - Until cell-set nodes exist, lookup by key is the only mechanism (AT:
@@ -218,8 +219,10 @@ stable they are:
   hypotheses, and Stage B's top-K cutoff can leave the AT-best target
   without one
   (`planning/at_linking_proposal.md`).
-- The AT run lookup matches `dataset_accession` and `source_label` by
-  exact string and skips unreadable runs without saying so.
+- The AT run lookup matches `source_label` by exact string. Since #288 a
+  mismatch is caught (the consistency check in the hook and `qc-content`,
+  `LABEL NOT IN ANY RUN` in `at-coverage`) and unreadable runs raise, but
+  the string is still the key until cell-set nodes reference runs directly.
 - The KB index is rebuilt in memory on every run and covers only graph
   nodes and edges. Runs, references and taxonomy each have their own
   loader.

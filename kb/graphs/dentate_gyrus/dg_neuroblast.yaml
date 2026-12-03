@@ -17,6 +17,37 @@ nodes:
       id: NCBITaxon:10090
       label: Mus musculus
       name_in_source: "Mice (MeSH organisms of cited primary papers; inferred, #216)"
+    at_source_sets:
+      - dataset_accession: GEO:GSE95315
+        source_label: Neuroblast 1
+        correspondence: PARTIAL
+        sources:
+          - ref: PMID:29335606
+            method: reading of the dataset's describing paper (full text)
+            scope: juvenile mouse dentate gyrus (P12–P35), 10x scRNA-seq, Dataset A (Hochgerner et al. 2018)
+            quote_key: 3300765_ff282441
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:29335606
+            method: reading of the dataset's describing paper (full text)
+            scope: juvenile mouse dentate gyrus (P12–P35), 10x scRNA-seq, Dataset A (Hochgerner et al. 2018)
+            quote_key: 3300765_bd57a294
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: "The paper's neuroblasts are explicitly post-mitotic: defined as the step after nIPCs exit the cell cycle, and 'nIPC was the only cluster of cells that was proliferating'. The node is the type-3 neuroblast with Mki67 as a defining marker, so the proliferative part of the classical type is absent from this cluster. Neuroblast 1 is also Eomes+ (shared with nIPCs), which overlaps the dg_type2b_progenitor marker set (Nes/Dcx/Eomes). Dcx+ and Sox11+ match the node. The overlap is real but imperfect."
+      - dataset_accession: GEO:GSE95315
+        source_label: Neuroblast 2
+        correspondence: PARTIAL
+        sources:
+          - ref: PMID:29335606
+            method: reading of the dataset's describing paper (full text)
+            scope: juvenile mouse dentate gyrus (P12–P35), 10x scRNA-seq, Dataset A (Hochgerner et al. 2018)
+            quote_key: 3300765_bd57a294
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:29335606
+            method: reading of the dataset's describing paper (full text)
+            scope: juvenile mouse dentate gyrus (P12–P35), 10x scRNA-seq, Dataset A (Hochgerner et al. 2018)
+            quote_key: 3300765_7807d176
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: "Neuroblast 2 is Dcx+/Sox11+/Igfbpl1+/Gal+, Eomes-negative and post-mitotic: the later of 'two sequential steps in the maturation of migrating neuroblasts'. Dcx+ and NeuN-negative-like features fit the node, but the node's defining Mki67 does not, because only nIPCs proliferate. Neuroblast 2 also runs into the immature granule cell state, and the authors report immature pyramidal neurons branching 'at the late postmitotic neuroblast stage' in Dataset C."
     anatomical_location:
       - id: UBERON:0009952
         label: dentate gyrus subgranular zone
