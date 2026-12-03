@@ -975,3 +975,122 @@ def test_writeback_hash_unaffected_by_new_writeback_fields(tmp_path: Path):
         nodes_by_id[edge["lit_type"]],
         nodes_by_id[edge["taxonomy_type"]],
     )
+
+
+# ─── Verdict sidecar (#310) ─────────────────────────────────────────────────
+
+from evidencell.rationale_writeback import (  # noqa: E402
+    VerdictSourceError,
+    check_verdict_sidecar,
+    load_verdicts,
+    main,
+    parse_verdict_sidecar,
+    verdicts_path,
+)
+
+SIDECAR = {
+    "verdicts": [{
+        "edge_id": "edge_test",
+        "verdict": {
+            "confidence": "MODERATE",
+            "confidence_score": 0.65,
+            "rationale": "F1=0.65 to CS20230722_SUPT_0216 via at_run_test;\n"
+                         "1 of 1 markers CONSISTENT.",
+        },
+    }],
+}
+
+
+@pytest.fixture
+def sidecar_report(tiny_graph_files) -> tuple[Path, Path]:
+    """The tiny graph with a post-#310 report: prose only, verdicts in the sidecar."""
+    graph_path, _ = tiny_graph_files
+    report = graph_path.parent / "lit_x_summary.md"
+    report.write_text("# Report for lit_x\n\n## Abstract\n...\n")
+    verdicts_path(report).write_text(yaml.safe_dump(SIDECAR))
+    return graph_path, report
+
+
+def test_verdicts_path_naming():
+    assert verdicts_path(Path("reports/r/olm_summary.md")) == Path("reports/r/olm_verdicts.yaml")
+    assert verdicts_path(Path("x/report.md")) == Path("x/report_verdicts.yaml")
+
+
+def test_write_back_reads_sidecar(sidecar_report):
+    graph_path, report = sidecar_report
+    summary = write_back(report, graph_path, dry_run=False, verify=True)
+    assert summary["parsed"] == 1
+    assert summary["verdicts_from"].endswith("lit_x_verdicts.yaml")
+    assert summary["written"] == 1, summary["errors"]
+    edge = yaml.safe_load(graph_path.read_text())["edges"][0]
+    assert edge["confidence"] == "MODERATE"
+    assert edge["report_path"].endswith("lit_x_summary.md")  # the report, not the sidecar
+
+
+def test_load_verdicts_falls_back_to_inline_blocks(tiny_graph_files):
+    _graph, report = tiny_graph_files
+    verdicts, _groups, origin = load_verdicts(report)
+    assert [v["edge_id"] for v in verdicts] == ["edge_test"]
+    assert origin == report
+
+
+def test_sidecar_and_inline_blocks_together_are_refused(tiny_graph_files, capsys):
+    graph_path, report = tiny_graph_files  # report has inline blocks
+    verdicts_path(report).write_text(yaml.safe_dump(SIDECAR))
+    with pytest.raises(VerdictSourceError, match="keep only the sidecar"):
+        load_verdicts(report)
+    assert main([str(report), str(graph_path), "--dry-run"]) == 2
+    assert "keep only the sidecar" in capsys.readouterr().err
+
+
+def test_parse_verdict_sidecar_reports_every_problem():
+    bad = yaml.safe_dump({
+        "verdicts": [{"verdict": {}}, {"edge_id": "e2"},
+                     {"edge_id": "e3", "verdict": {}}, {"edge_id": "e3", "verdict": {}}],
+        "extra": 1,
+    })
+    with pytest.raises(VerdictSourceError) as exc:
+        parse_verdict_sidecar(bad)
+    msg = str(exc.value)
+    for want in ("unknown top-level key", "verdicts[0] has no edge_id",
+                 "verdicts[1] (e2) has no `verdict`", "e3 has more than one verdict"):
+        assert want in msg
+
+
+def _refs_store(root: Path) -> Path:
+    refs = root / "references" / "r"
+    (refs / "papers").mkdir(parents=True)
+    (refs / "quotes").mkdir()
+    (refs / "papers" / "111111.json").write_text(
+        '{"corpus_id": "111111", "pmid": "12345678", "doi": "10.1/x"}')
+    (refs / "quotes" / "111111.json").write_text(
+        '{"111111_abcdef12": {"text": "t", "section": "", "claims": [], '
+        '"source_method": "PRIMARY", "status": "verified", "added_by": "t"}}')
+    return refs
+
+
+def test_check_verdict_sidecar_clean(tmp_path):
+    refs = _refs_store(tmp_path)
+    text = yaml.safe_dump({"verdicts": [{"edge_id": "edge_test", "verdict": {
+        "confidence": "HIGH", "rationale": "PMID:12345678 (111111_abcdef12) supports it."}}]})
+    assert check_verdict_sidecar(text, refs, {"edge_test"}) == ([], [])
+
+
+def test_check_verdict_sidecar_flags_unknown_ids_and_enums(tmp_path):
+    refs = _refs_store(tmp_path)
+    text = yaml.safe_dump({"verdicts": [{"edge_id": "edge_missing", "verdict": {
+        "confidence": "SORT_OF", "rationale": "PMID:99999999 and 222222_deadbeef say so."}}]})
+    errs, not_run = check_verdict_sidecar(text, refs, {"edge_test"})
+    assert not_run == []
+    errors = " | ".join(errs)
+    assert "SORT_OF" in errors
+    assert "edge_missing is not an edge" in errors
+    assert "PMID:99999999 is not in the reference store" in errors
+    assert "quote key 222222_deadbeef is not in the reference store" in errors
+
+
+def test_check_verdict_sidecar_without_store_says_not_run(tmp_path):
+    text = yaml.safe_dump({"verdicts": [{"edge_id": "e", "verdict": {"rationale": "PMID:1"}}]})
+    errors, not_run = check_verdict_sidecar(text, tmp_path / "references" / "none")
+    assert errors == []
+    assert not_run and "no reference store" in not_run[0]
