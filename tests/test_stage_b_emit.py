@@ -619,3 +619,12 @@ def test_at_evidence_rejects_unknown_normalization(monkeypatch):
 def test_at_evidence_tolerates_whitespace_in_normalization(monkeypatch):
     item = _norm_item(monkeypatch, " log2CPM ")
     assert item["query_normalization"] == "log2CPM"
+
+
+def test_select_candidates_keeps_at_guaranteed_below_top_k():
+    from evidencell.stage_b_emit import _select_candidates
+
+    cands = [{"node_id": f"N{i}"} for i in range(6)]
+    cands[5]["at_guaranteed"] = {"source_label": "Foo"}
+    assert [c["node_id"] for c in _select_candidates(cands, 2)] == ["N0", "N1", "N5"]
+

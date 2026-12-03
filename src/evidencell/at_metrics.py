@@ -1186,6 +1186,88 @@ def at_hits_for_node(
     return hits
 
 
+#: AT-best guarantee (at_linking_proposal fix 1). Every target of a
+#: declared source at the taxonomy's two most specific ranks (0 = leaf, 1)
+#: with this coverage and purity always gets a candidate slot and an edge.
+#: Ranks, not level names, so the rule holds for any taxonomy.
+AT_GUARANTEE_MAX_RANK = 1
+AT_GUARANTEE_COVERAGE = 0.7
+AT_GUARANTEE_PURITY = 0.5
+
+
+def at_best_targets(
+    at_source_sets: list[dict],
+    taxonomy_id: str,
+    *,
+    coverage: float = AT_GUARANTEE_COVERAGE,
+    purity: float = AT_GUARANTEE_PURITY,
+    max_rank: int = AT_GUARANTEE_MAX_RANK,
+    runs_root: Path | None = None,
+) -> dict[str, dict]:
+    """``{atlas_accession → hit}``: per declared source, every target at a
+    taxonomy rank ``<= max_rank`` where at least ``coverage`` of the
+    source's cells land and at least ``purity`` of the target's mapped
+    cells are the source's. With coverage above 0.5 at most one target per
+    (source, rank) passes, so a source yields at most ``max_rank + 1``
+    targets, nested (a cluster and its supertype): the pair gen-report's
+    supertype + best-child verdict needs.
+
+    Coverage alone would pull in coarse targets the source shares with
+    everything (any source covers its class). Purity is relative to the
+    query: it can only see impurity from cells the AT run included, so a
+    query restricted to one region or cell class overstates it. It is a
+    floor against the obviously unspecific, not a measure of specificity.
+
+    A source whose best target reaches ``coverage`` only above
+    ``max_rank`` is coarser than the node; it gets no guarantee (the
+    source is the finding, not a mapping). Hits carry ``taxonomy_rank``,
+    ``source_label`` and ``source_dataset_accession``. Unresolvable sources
+    are skipped loudly, as in :func:`at_hits_for_node`.
+    """
+    out: dict[str, dict] = {}
+    for src in at_source_sets or []:
+        if not isinstance(src, dict):
+            continue
+        dataset_accession = src.get("dataset_accession")
+        source_label = src.get("source_label")
+        if not dataset_accession or not source_label:
+            continue
+        run_ref = resolve_run_for_source(
+            dataset_accession, taxonomy_id, source_label, runs_root=runs_root
+        )
+        if run_ref is None:
+            print(
+                f"WARNING: at_best_targets: no AT run resolves "
+                f"({dataset_accession}, {taxonomy_id}, {source_label}); "
+                f"no guaranteed edge from this source.",
+                file=sys.stderr,
+            )
+            continue
+        try:
+            rs = load_result_set(run_ref, runs_root=runs_root)
+        except Exception as exc:  # noqa: BLE001 — same handling as at_hits_for_node
+            print(
+                f"WARNING: at_best_targets: load_result_set({run_ref}) failed: "
+                f"{exc}; no guaranteed edge from {source_label!r}.",
+                file=sys.stderr,
+            )
+            continue
+        passing = [
+            row for row in rs.rows
+            if row.source_label == source_label
+            and row.taxonomy_rank is not None and row.taxonomy_rank <= max_rank
+            and (row.coverage or 0) >= coverage and (row.purity or 0) >= purity
+        ]
+        for row in passing:
+            hit = _project_hit(row)
+            hit.update(taxonomy_rank=row.taxonomy_rank, source_label=source_label,
+                       source_dataset_accession=dataset_accession, run_ref=run_ref)
+            prev = out.get(row.target_accession)
+            if prev is None or (hit["f1"] or 0) > (prev["f1"] or 0):
+                out[row.target_accession] = hit
+    return out
+
+
 # ─── KB sweep / refresh ───────────────────────────────────────────────
 
 

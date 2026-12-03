@@ -3457,6 +3457,31 @@ def _resolve_mba_by_name(con: "sqlite3.Connection", name: str) -> list[str]:
     return []
 
 
+def keep_with_at_best(
+    candidates: list[dict], top_k: int, at_best: dict[str, dict], rank: int,
+) -> tuple[list[dict], list[str]]:
+    """The top ``top_k`` candidates plus any AT-best target at ``rank``
+    (``at_metrics.at_best_targets``) that fell below the cut. A re-admitted
+    candidate keeps its true position (``_cohort_position``) and carries
+    the hit as ``_at_guaranteed``. Returns (kept, AT-best accessions at this
+    rank that are not candidates at all, e.g. filtered out)."""
+    kept = candidates[:top_k]
+    position = {c["node_id"]: i for i, c in enumerate(candidates)}
+    missing: list[str] = []
+    for acc, hit in sorted(at_best.items()):
+        if hit.get("taxonomy_rank") != rank:
+            continue
+        i = position.get(acc)
+        if i is None:
+            missing.append(acc)
+            continue
+        candidates[i]["_at_guaranteed"] = hit
+        if i >= top_k:
+            candidates[i]["_cohort_position"] = i
+            kept.append(candidates[i])
+    return kept, missing
+
+
 def _cmd_find_candidates(
     graph_file: str,
     node_id: str,
@@ -3653,7 +3678,7 @@ def _cmd_find_candidates(
     # AND exempt their target candidates from region/NT filters (direct
     # cell-assignment evidence overrides priors). Built directly from the
     # curated correspondence — no on-disk _f1.json artifact.
-    from evidencell.at_metrics import at_hits_for_node
+    from evidencell.at_metrics import at_best_targets, at_hits_for_node
 
     at_source_sets = classical.get("at_source_sets") or []
     at_hits: dict[str, dict] | None = None
@@ -3715,8 +3740,21 @@ def _cmd_find_candidates(
     # Trim to top K. Phase 1: top_k replaces top_n. Conservative default
     # (5) reflects the new gate-free flow — every above-cutoff candidate
     # spawns a Stage B mapping subagent, so K bounds subagent count.
-    # If qualifying pool < K, all are emitted.
-    candidates = candidates[:top_k]
+    # If qualifying pool < K, all are emitted. An AT-best target at this
+    # rank (at_metrics.at_best_targets) is kept whatever its position, so
+    # the edge the node's own AT points at always exists (fix 1 of
+    # planning/at_linking_proposal.md).
+    at_best = at_best_targets(at_source_sets, taxonomy_id) if at_source_sets else {}
+    candidates, at_best_missing = keep_with_at_best(candidates, top_k, at_best, rank)
+    for c in candidates[top_k:]:
+        hit = c["_at_guaranteed"]
+        print(f"  AT-best target kept below top-{top_k}: {c['node_id']} "
+              f"(position {c['_cohort_position'] + 1}; {hit['source_label']!r} "
+              f"coverage {hit['coverage']:.2f}, purity {hit['purity']:.2f})", file=sys.stderr)
+    for acc in at_best_missing:
+        print(f"  WARNING: AT-best target {acc} ({at_best[acc]['source_label']!r}) is not "
+              "a candidate at this rank at all; emit it in hypothesis mode or check "
+              "the filters.", file=sys.stderr)
 
     print("  Marker discrepancies (metadata lists vs expression; not scored):",
           file=sys.stderr)
@@ -3739,7 +3777,7 @@ def _cmd_find_candidates(
         for k, v in optional_criteria.items():
             cohort_filters.append(f"{k}={v}")
 
-    cohort_size = len(candidates)
+    cohort_size = len([c for c in candidates if "_cohort_position" not in c])
     next_best_score = (
         int(candidates[1]["_score"]) if cohort_size >= 2 else 0
     )
@@ -3789,7 +3827,7 @@ def _cmd_find_candidates(
 
         block: dict = {
             "score": int(c["_score"]),
-            "rank_in_cohort": idx + 1,
+            "rank_in_cohort": c.get("_cohort_position", idx) + 1,
             "cohort_size": cohort_size,
             "next_best_score": next_best_score,
             "rank": rank,
@@ -3851,6 +3889,10 @@ def _cmd_find_candidates(
                 **({"criteria_applied": c["_criteria_applied"]}
                    if c.get("_criteria_applied") else {}),
                 "discovery_score": _build_discovery_score(c, i),
+                **({"at_guaranteed": {k: c["_at_guaranteed"][k] for k in (
+                    "source_label", "source_dataset_accession", "run_ref",
+                    "taxonomy_rank", "coverage", "purity", "f1")}}
+                   if c.get("_at_guaranteed") else {}),
                 "marker_discrepancies": c.get("_marker_discrepancies") or [],
                 # Stats file behind this candidate's expression values;
                 # Stage B carries it onto the edge's marker comparisons.
