@@ -1,0 +1,121 @@
+{
+  "classical_node_id": "dlgn_core_relay_neuron",
+  "classical_node_name": "dLGN core relay neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 2,
+  "n_candidates": 2,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Pvalb": {
+      "method": "PINNED_ID",
+      "symbol": "Pvalb",
+      "ncbi_gene_id": "NCBIGene:19293"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUBC_151",
+      "label": "151 TH Prkcd Grin2c Glut",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_CLAS_18",
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 1,
+        "cohort_size": 2,
+        "next_best_score": 0,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 2,
+            "filters": [
+              "region=MBA:496345668",
+              "nt_type=excitatory"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Pvalb",
+            "val": 1.3953198149433201,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.964,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.5
+              }
+            ],
+            "coverage": 0.929
+          }
+        ],
+        "region_fraction": 0.038,
+        "region_fraction_100um": 0.096,
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.8051948051948052,
+          "n_cells": 682,
+          "target_level": "subclass",
+          "target_name": "151 TH Prkcd Grin2c Glut",
+          "score": 3
+        }
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUBC_330",
+      "label": "330 VLMC NN",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": null,
+      "parent_id": "CS20230722_CLAS_33",
+      "discovery_score": {
+        "score": 0,
+        "rank_in_cohort": 2,
+        "cohort_size": 2,
+        "next_best_score": 0,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 2,
+            "filters": [
+              "region=MBA:496345668",
+              "nt_type=excitatory"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Pvalb",
+            "val": 0.17776913620342433,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.791,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ],
+            "coverage": 0.625
+          }
+        ],
+        "region_evidence": "DESCENDANT_ONLY"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}

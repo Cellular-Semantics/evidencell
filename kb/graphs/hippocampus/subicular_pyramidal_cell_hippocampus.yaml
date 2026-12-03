@@ -18,7 +18,23 @@ target_atlas: WMBv1 (CCN20230722)
 species:
 creation_date: '2026-04-27'
 nodes:
-  - anatomical_location:
+  - at_source_sets:
+      - dataset_accession: GEO:GSE185862
+        source_label: SUB-ProS
+        correspondence: PARTIAL
+        sources:
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_5c15dc39
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:34004146
+            method: reading of the dataset's describing paper (full text)
+            scope: adult mouse isocortex and hippocampal formation, SMART-Seq v4 (Yao et al. 2021)
+            quote_key: 286074921_5b7f10ef
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: SUB-ProS is the region-specific subclass holding SUB and ProS clusters, so it adds prosubiculum cells beyond SUB. But the paper also puts subicular cells in NP/CT/L6b-type subclasses (NP SUB, CT SUB, L6b), which SUB-ProS does not include. Neither contains the other, hence PARTIAL.
+    anatomical_location:
       - compartment: SOMA
         id: UBERON:0002191
         label: subiculum

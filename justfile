@@ -262,6 +262,15 @@ qc-content *ARGS:
 migrate-refs-split *ARGS:
     uv run python -m evidencell.migrate_refs {{ARGS}}
 
+# Rewrite quote files in the pre-#290 source_method/status vocabulary to the
+# current one (schema/references.yaml v0.3.0). Idempotent; reports what moved.
+# `just qc-content` flags any file that still needs it.
+# Usage: just migrate-quote-vocab --dry-run
+#        just migrate-quote-vocab
+[group('references')]
+migrate-quote-vocab *ARGS:
+    uv run python -m evidencell.migrate_quote_vocab {{ARGS}}
+
 # Resolve Semantic Scholar corpus IDs to PMID/DOI, offline-first (validated
 # reference stores, then cached paper catalogues, then the S2 API). Use this
 # instead of reading a catalogue by hand — it is the step that stops a
@@ -272,6 +281,18 @@ migrate-refs-split *ARGS:
 [group('references')]
 fetch-reference *ARGS:
     uv run python -m evidencell.fetch {{ARGS}}
+
+# Primary-text passages per node: S2 snippet search over the node's papers (the
+# report's corpus IDs + every paper the node cites), trimmed per paper and to a
+# token budget, with a full-text fallback (paper-access) for papers the snippet
+# index lacks. Writes {out}/raw_snippets/, {out}/snippets/ and a manifest.
+# Needs ASTA_API_KEY.
+# Usage: just asta-snippets --plan {run_dir}/ingest_plan.yaml \
+#            --corpus-ids {run_dir}/pdf_corpus_ids.json --out {run_dir}/survey
+#        just asta-snippets --node vlgni_gabaergic_neuron --out research/thalamus/x
+[group('references')]
+asta-snippets *ARGS:
+    uv run python -m evidencell.asta_snippets {{ARGS}}
 
 # Drop baseline entries whose findings no longer occur. Removes only — it can
 # never accept a new failure. Run after fixing content; a stale entry would

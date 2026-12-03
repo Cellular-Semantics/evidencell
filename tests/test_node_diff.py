@@ -167,8 +167,8 @@ def repo(tmp_path: Path) -> Path:
         "corpus_id": "123", "author_keys": ["Doe et al., 2020"], "title": "A paper",
         "year": 2020, "authors": ["Jane Doe"], "pmid": "11111111", "doi": "10.1/abc"}))
     (refs / "quotes" / "123.json").write_text(json.dumps({
-        "123_aaaaaaaa": {"text": QUOTE_TEXT, "source_method": "ASTA_REPORT",
-                         "status": "pending"}}))
+        "123_aaaaaaaa": {"text": QUOTE_TEXT, "source_method": "DEEPSEARCH_REPORT",
+                         "status": "PENDING"}}))
     _git(root, "add", "-A")
     _git(root, "commit", "-q", "-m", "base")
     _git(root, "checkout", "-q", "-b", "feature")
@@ -260,7 +260,7 @@ def test_reference_store_changes(repo: Path):
         "corpus_id": "789", "author_keys": ["Roe et al., 2021"], "title": "New paper",
         "year": 2021, "authors": ["R Roe"], "pmid": "33333333"}))
     (refs / "quotes/789.json").write_text(json.dumps({
-        "789_cccccccc": {"text": "Uncited quote.", "source_method": "ASTA_REPORT"}}))
+        "789_cccccccc": {"text": "Uncited quote.", "source_method": "DEEPSEARCH_REPORT"}}))
     p = json.loads((refs / "papers/123.json").read_text())
     p["pmid"] = "99999999"
     (refs / "papers/123.json").write_text(json.dumps(p))

@@ -49,6 +49,7 @@ import yaml
 from evidencell.at_runs import ERROR as AT_ERROR
 from evidencell.at_runs import check_at_consistency
 from evidencell.paths import at_run_index_path, repo_root
+from evidencell.quote_vocab import is_legacy
 from evidencell.references import load_store, store_exists
 from evidencell.validate import (
     _collect_flat_refs,
@@ -59,7 +60,6 @@ from evidencell.validate import (
     check_ontology_terms,
     check_quote_key_integrity,
     check_source_documents,
-    check_source_methods,
     check_store_records,
     check_quote_keys,
     check_rationale_currency,
@@ -397,10 +397,22 @@ def sweep_reference_store(path: Path, root: Path) -> list[Finding]:
         Finding(rel, ERROR, "store_schema", msg)
         for msg in check_store_records(store)
     ]
-    findings += [
-        Finding(rel, ERROR, "source_method", msg)
-        for msg in check_source_methods(store)
-    ]
+    # load_store() maps pre-#290 source_method/status values to the current
+    # vocabulary on read, so the checks above never see them. A file still
+    # holding them (merged from a branch older than the cutover) is caught here.
+    for quote_file in sorted((path / "quotes").glob("*.json")):
+        try:
+            raw = json.loads(quote_file.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+        n = sum(1 for q in (raw.values() if isinstance(raw, dict) else [])
+                if isinstance(q, dict) and is_legacy(q))
+        if n:
+            findings.append(Finding(
+                rel, ERROR, "legacy_vocab",
+                f"quotes/{quote_file.name} has {n} quote(s) in the pre-#290 "
+                f"source_method/status vocabulary. Run `just migrate-quote-vocab`.",
+            ))
     # Orphans: a quotes/{cid}.json with no papers/{cid}.json. load_store()
     # enumerates papers/, so these quotes are on disk yet never loaded, and
     # every quote_key in them reports "not found". The pre-edit hook only
@@ -724,7 +736,7 @@ _SUBJECT_PATTERNS: dict[str, tuple[str, ...]] = {
     # child -> parent pair: a child may name several parents.
     "subtype_parent":      (r"Node '([^']+)': subtype_of parent '([^']+)'",
                             r"Node '([^']+)'", r"(Cannot resolve subtype_of parents)"),
-    "source_method":       (r"quote '([^']+)'",),
+    "legacy_vocab":        (r"quotes/([^ ]+\.json) has",),
     "source_document":     (r"quote '([^']+)'", r"paper '([^']+)'"),
     "store_schema":        (r"(?:paper|quote) '([^']+)'",),
     "rationale_stale":     (r"Edge '([^']+)'",),

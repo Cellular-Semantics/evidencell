@@ -1,0 +1,18 @@
+uv run python -m evidencell.taxonomy_db find-candidates kb/graphs/thalamus/thalamic_glutamatergic_projection_neuron.yaml thalamic_glutamatergic_projection_neuron CCN20230722 3 5
+  Expression: 6/6 queried gene(s) measured in precomputed_stats_ABC_revision_230821.h5
+  WARNING: UBERON:0004703 (thalamus proper — central, exclusively excitatory regions (sensory, motor, anterior, midline/intralaminar nuclei)) has no MBA mapping — skipped
+  WARNING: UBERON:0001925 (motor thalamus (VL)) has no MBA mapping — skipped
+Classical node: thalamic_glutamatergic_projection_neuron (Thalamic glutamatergic projection (thalamocortical relay) neuron)
+  NT type: glutamatergic
+  Markers (defining + neuropeptides): ['Slc17a6', 'Pvalb', 'Tnnt1', 'Calb1', 'Calb2', 'Necab1']
+  Soma locations: ['UBERON:0004703', 'UBERON:0001925', 'UBERON:0002739']
+  Resolved MBA IDs: ['MBA:362']
+  Query rank: 3
+  Taxonomy: CCN20230722
+  AT signal: 5 hit(s) from 1 declared at_source_sets
+  Marker discrepancies (metadata lists vs expression; not scored):
+    CS20230722_CLAS_18 (18 TH Glut): expressed-not-listed: Slc17a6, Tnnt1, Calb1, Necab1
+    CS20230722_CLAS_17 (17 MH-LH Glut): expressed-not-listed: Calb2
+    CS20230722_CLAS_19 (19 MB Glut): expressed-not-listed: Slc17a6
+    CS20230722_CLAS_34 (34 Immune): no metadata/expression discrepancies
+    CS20230722_CLAS_30 (30 Astro-Epen): no metadata/expression discrepancies
