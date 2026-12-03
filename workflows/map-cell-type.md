@@ -76,6 +76,25 @@ just find-candidates {classical_node_file} {classical_node_id} {taxonomy_id} {ra
 Default: `top_k=5` per rank. Adjust ranks based on the taxonomy's
 level_hierarchy — some taxonomies have more or fewer levels.
 
+**AT-best targets are always kept.** For each declared `at_source_sets`
+entry, `find-candidates` finds every target at the taxonomy's two most
+specific ranks (0 and 1) that receives at least 70% of the source's cells
+(coverage ≥ 0.7) and of whose mapped cells at least half are the source's
+(purity ≥ 0.5) — `at_metrics.at_best_targets`. At most one target per rank
+passes, so a source gives at most two, nested: the supertype + best-child
+pair gen-report's paired verdict needs. Run at a target's rank,
+`find-candidates` keeps it even below the top-K cut; the candidate carries
+`at_guaranteed` and its true `rank_in_cohort`, and `emit-stage-b` emits it.
+Ranks, not level names, so the rule is the same for any taxonomy.
+
+- A source whose best target reaches 70% only at a coarser rank gets no
+  guaranteed edge: it is coarser than the node (see pooling), not a mapping.
+- Purity only sees impurity from cells the AT run included. A query
+  restricted to one region or class overstates it; it is a floor against
+  the obviously unspecific, not a measure of specificity.
+- An AT-best target that is not a candidate at all (filtered out) is
+  printed as a WARNING; emit it in hypothesis mode.
+
 **AT signal comes from the node's `at_source_sets`.** `find-candidates` reads the
 classical node's curated `at_source_sets` (the `(dataset_accession,
 source_label)` correspondences authored in evidence-extraction), resolves each to
@@ -205,7 +224,8 @@ specification):
 
 The Stage A→B curator gate has been removed (Phase 1). Top-K candidates
 from Step 0 — default `K=5`, configurable via the `top_k` arg to
-`just find-candidates` — feed Stage B mechanical-emitter spawning directly.
+`just find-candidates` — plus any AT-best targets kept below the cut (Step
+0) feed Stage B mechanical-emitter spawning directly.
 Every above-cutoff candidate gets a `MappingEdge` written; the report
 (generated downstream) is the human review point.
 

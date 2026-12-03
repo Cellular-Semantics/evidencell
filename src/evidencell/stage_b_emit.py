@@ -109,7 +109,7 @@ def emit_stage_b(
         taxonomy_id=taxonomy_id,
         rank=rank,
     )
-    candidates = candidates[:top_k]
+    candidates = _select_candidates(candidates, top_k)
 
     for c in candidates:
         c["_classical_cache"] = classical
@@ -141,6 +141,12 @@ def emit_stage_b(
         _write_back(graph_file, graph, edges, candidates, taxonomy_id, yaml_rt)
 
     return edges
+
+
+def _select_candidates(candidates: list[dict], top_k: int) -> list[dict]:
+    """Top K, plus AT-best targets find-candidates kept below the cut
+    (``at_guaranteed``): the edge the node's own AT points at always exists."""
+    return [c for i, c in enumerate(candidates) if i < top_k or c.get("at_guaranteed")]
 
 
 # ─── per-candidate edge construction ─────────────────────────────────────────

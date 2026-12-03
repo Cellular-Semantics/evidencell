@@ -281,13 +281,15 @@ didn't lead) collapse into the cuts section of the table normally.
 **Both targets MUST exist as edges in the graph for the
 two-survivor pattern to fire.** The synthesis subagent can only
 emit verdict blocks against edges that the graph actually carries.
-If the parent supertype OR the AT-best child cluster isn't
-currently in `graph.edges` (because the curator's original picks
-didn't include them, or because Stage A's prior run had a small
-top-K), the orchestrator MUST add them via
-`just emit-stage-b GRAPH NODE TAXONOMY RANK 5` (idempotent — won't
-overwrite existing edges) at both relevant ranks before dispatching
-the synth subagent. If a paired target is genuinely absent and
+Stage A keeps a declared source's AT-best targets at ranks 0 and 1
+(coverage ≥ 0.7, purity ≥ 0.5; map-cell-type Step 0), so a qualifying
+supertype and child cluster normally both have edges. If the parent supertype OR the AT-best child cluster
+still isn't in `graph.edges` (the node was mapped before that rule,
+or the target falls below its thresholds), the orchestrator MUST
+re-run `just find-candidates` and `just emit-stage-b` at that rank
+(idempotent — won't overwrite existing edges), or emit the target in
+map-cell-type hypothesis mode, before dispatching the synth subagent.
+Re-emitting the top K alone does not add a target below the cut. If a paired target is genuinely absent and
 cannot be emitted, fall back to a single-survivor verdict with the
 two-target story narrated in `reconciliation_note` + `Concerns`
 prose only.
