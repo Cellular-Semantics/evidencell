@@ -46,9 +46,9 @@ nodes:
         compartment: SOMA
         sources:
           - ref: "PMID:40593635"
-            method: "brain-wide connectomics + molecular markers"
-            scope: "adult mouse AM — AM1, AM2, AM3 throughout; ADP, AMd, AMv, AMdc, AMV in topographic domains"
-            quote_key: "279797062_049553b3"
+            method: "brain-wide connectomics (connectional domain analysis)"
+            scope: "adult mouse dorsal AM (AMd) — five connectional domains (medial, dorsomedial, dorsal, dorsolateral, lateral)"
+            quote_key: "279797062_44ee527b"
           - ref: "PMID:38427564"
             method: "scRNA-seq + spatial transcriptomics + multiplexed FISH"
             scope: "adult mouse — discrete excitatory cluster corresponding to AM"
@@ -64,51 +64,21 @@ nodes:
           label: "glutamatergic neuron"
           name_in_source: "glutamatergic"
       sources:
-        - ref: "PMID:40593635"
-          method: "projection-defined cell typing + molecular markers"
-          scope: "adult mouse — all 13 projection-defined ATN types (incl. 8 AM types) are glutamatergic"
-          quote_key: "279797062_9833fcee"
         - ref: "PMID:36476860"
           method: "embryonic scRNA-seq lineage trajectories"
           scope: "developing mouse — glutamatergic thalamic nuclei incl. AD/AV/AM differentiate first"
           quote_key: "254404676_7a6fba23"
-    defining_markers:
-      - name_in_source: Rspo2
-        symbol: Rspo2
-        ncbi_gene_id: "NCBIGene:239405"
-        sources:
-          - ref: "PMID:40593635"
-            marker_type: NOT_STATED
-            method: "marker statement (assay not stated)"
-            scope: "adult mouse AM"
-            quote_key: "279797062_7b604467"
-      - name_in_source: Tnnt1
-        symbol: Tnnt1
-        ncbi_gene_id: "NCBIGene:21955"
-        sources:
-          - ref: "PMID:40593635"
-            marker_type: NOT_STATED
-            method: "marker statement (assay not stated)"
-            scope: "adult mouse AM"
-            quote_key: "279797062_7b604467"
-          - ref: "PMID:40593635"
-            marker_type: NOT_STATED
-            method: "marker labelling (assay not stated)"
-            scope: "adult mouse AM — Tnnt1 labels principal-AM AM3 and dorsal-cap AMdc populations"
-            quote_key: "279797062_289edc65"
-            notes: "Tnnt1 marks two AM subpopulations (AM3, AMdc), not all AM neurons."
     morphology:
       description: >
-        Somatodendritic plan as for the parent ATN type. Axonal projections:
+        Dendrites: AM dendritic arbors are longer and more branched than those
+        of AD and AV; all dendritic Type 2 (large, highly branched) ATN
+        neurons are in AM (see parent). Axonal projections:
         of the principal anterior thalamic nuclei, only AM contains neurons
         bifurcating to both anterior cingulate cortex and adjacent prefrontal
         or retrosplenial cortex (modest numbers, rat). AM (with AV) has
         reciprocal connections with anterior cingulate, secondary motor and
         entorhinal cortex and contributes to prelimbic projections; AM is a
         principal thalamic source of input to mouse ACC areas 24a/24b.
-        Projection-defined AM types target combinations of prefrontal,
-        cingulate, retrosplenial, visual, orbital, insular and entorhinal
-        cortex (see notes).
       sources:
         - ref: "PMID:36089888"
           method: "dual retrograde tracing (collateral analysis)"
@@ -123,9 +93,9 @@ nodes:
           scope: "adult mouse"
           quote_key: "36563957_940b7323"
         - ref: "PMID:40593635"
-          method: "brain-wide connectomics"
-          scope: "adult mouse AM projection types"
-          quote_key: "279797062_79c8b7ec"
+          method: "single-neuron dendritic reconstruction; comparative morphometrics"
+          scope: "adult mouse AM vs AD and AV dendritic arbors"
+          quote_key: "279797062_ce51521a"
     cl_mapping:
       cl_term:
         id: CL:4023068
@@ -148,25 +118,27 @@ nodes:
       parent.
       Slc17a6 applies here by inheritance.
 
-      SUSPECTED HETEROGENEITY / SUBTYPES NOTED (not separate nodes): AM is
-      the most heterogeneous ATN nucleus. Hintiryan et al. (2025;
-      PMID:40593635) define at least eight projection-defined types: AM1
-      (throughout; cingulate + RSC; no marker), AM2 (ventrolateral;
-      prefrontal, prostriata, ventral visual), AM3 (throughout; Tnnt1+;
-      prefrontal, cingulate, RSC), ADP (dorsal posterior AM; Cacna2d1+;
-      prelimbic, cingulate, visual), AMd (dorsal middle AM; cingulate,
-      visual), AMv (ventral middle AM; prelimbic, cingulate), AMdc (rostral
-      dorsal cap; Tnnt1+; prelimbic, cingulate) and AMV (caudal ventral
-      border; Col5a1+; ventral orbital, agranular insular, entorhinal);
-      Calb1 marks at least one more broadly distributed AM type. Col5a1,
-      Cacna2d1 and Calb1 are subtype markers and are not asserted as
-      defining markers of the whole AM node. THALMANAC (Turner et al., 2025)
-      also resolves discrete transcriptomic subdomains within AM. May warrant
-      splitting if transcriptomic correspondence is established. Not split
-      into nodes (2026-11-26): the AM type and marker quotes
-      (279797062_79c8b7ec, _049553b3, _289edc65) are not in the text of
-      PMID:40593635, so their source is unverified; see
-      planning/content-notes/thalamus_atn_igl_subtypes_to_ingest.md.
+      SUSPECTED HETEROGENEITY (not separate nodes): Hintiryan et al. (2025;
+      PMID:40593635) divide dorsal AM (AMd) into five connectional domains,
+      and find the large, highly branched dendritic Type 2 neurons only in
+      AM; the paper names no projection-defined "AM1-AM3 / AMdc" types and
+      reports no marker genes. THALMANAC (Turner et al., 2025) resolves
+      discrete transcriptomic subdomains within AM. May warrant splitting if
+      transcriptomic correspondence is established.
+
+      REMOVED 2026-12-03 (research/thalamus/quote_provenance_20261203/hintiryan/):
+      the ASTA report (ATN_Glut.pdf) attributed passages to Hintiryan 2025
+      that are not in its full text (PMC12216302): Rspo2 and Tnnt1 as AM
+      markers (279797062_7b604467, 279797062_289edc65), eight projection-
+      defined AM types with Tnnt1 / Cacna2d1 / Col5a1 / Calb1 subtype
+      markers (279797062_79c8b7ec, 279797062_049553b3) and "all 13 ATN types
+      are glutamatergic" (279797062_9833fcee). Rspo2 and Tnnt1 were removed
+      with their only literature sources, leaving this node with no
+      literature defining marker. In WMBv1, Rspo2 is near-absent from every
+      AM candidate (it produced DISCORDANT comparisons on all edges), while
+      Tnnt1 is expressed in them. Whether Kapustina 2024 names either gene
+      for AM is unchecked (full text not obtained); re-add only with a
+      verbatim primary source.
 
       CONNECTIVITY: inputs from the ipsilateral medial mammillary nucleus
       (pars medialis; earliest mammillothalamic target, E20-21 in rat;

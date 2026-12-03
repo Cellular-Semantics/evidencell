@@ -121,24 +121,17 @@ nodes:
           method: "scRNA-seq"
           scope: "adult mouse ATN — excitatory cell-type clusters"
           quote_key: "268122794_5c2e793b"
-        - ref: "PMID:40593635"
-          method: "projection-defined cell typing + molecular markers"
-          scope: "adult mouse — all 13 projection-defined ATN types are glutamatergic"
-          quote_key: "279797062_9833fcee"
-        - ref: "PMID:22606998"
-          method: "review (vGluT2 expression; GABAergic marker expression)"
-          scope: "rodent anterior and mediodorsal nuclei TC neurons — vGluT2+, low Gad1/Gad2 transcript, no GABA transporter protein"
-          quote_key: "23594973_a7fbdba3"
     defining_markers:
       - name_in_source: Slc17a6
         symbol: Slc17a6
         ncbi_gene_id: "NCBIGene:140919"
         sources:
-          - ref: "PMID:22606998"
-            marker_type: NOT_STATED
-            method: "review statement (assay not stated)"
-            scope: "rodent anterior thalamic nuclei TC neurons"
-            quote_key: "23594973_a7fbdba3"
+          - ref: "PMID:11698619"
+            marker_type: TRANSCRIPT
+            method: "regional in situ hybridization ([35S]-oligonucleotide probe for VGLUT2/DNPI)"
+            scope: "adult rat brain — VGLUT2 mRNA strong in all thalamic nuclei except the reticular nucleus; ATN covered as part of 'all thalamus nuclei', not resolved by nucleus"
+            quote_key: "13533856_255f576d"
+            notes: "Replaces 23594973_a7fbdba3, which ASTA attributed to Clascá et al. 2012 (PMID:22606998) but which cites 2016–2018 work and is not in that paper (research/thalamus/quote_provenance_20261203/clasca/). Rat source on a mouse node; matched to mouse Slc17a6 by gene symbol."
       - name_in_source: Sox2
         symbol: Sox2
         ncbi_gene_id: "NCBIGene:20674"
@@ -161,18 +154,23 @@ nodes:
             notes: "Lineage-branch marker shared with VA/VL and VM; not ATN-specific."
     morphology:
       description: >
-        Thalamocortical relay-cell plan shared by all ATN projection neuron
-        types: a small number of primary dendrites (3.8 +/- 0.1), no local
-        axon, and elaborate tufted distal dendrites bearing spines. Axonal
-        projection: AV and AD neurons projecting to retrosplenial cortex (RSP)
-        are uniquely enriched in AV/AD transcriptomic clusters that share no
-        enriched clusters with other cortical projections; nucleus-specific
-        cortical output biases are recorded on the child nodes.
+        Dendritic morphology of reconstructed ATN projection neurons falls into
+        two types by K-means clustering: Type 1 (84 of 109; smaller, fewer
+        branches), found in all three nuclei, and Type 2 (25 of 109; larger,
+        more branched), found only in AM. Axonal projection: AV and AD neurons
+        projecting to retrosplenial cortex (RSP) are uniquely enriched in
+        AV/AD transcriptomic clusters that share no enriched clusters with
+        other cortical projections; nucleus-specific cortical output biases
+        are recorded on the child nodes.
       sources:
         - ref: "PMID:40593635"
-          method: "single-neuron reconstruction (morphological and topological analysis)"
-          scope: "adult mouse ATN projection neurons"
-          quote_key: "279797062_6369b05f"
+          method: "sparse labelling + single-neuron dendritic reconstruction; K-means clustering of morphometrics"
+          scope: "adult mouse ATN projection neurons (n=109) — two dendritic types"
+          quote_key: "279797062_fcf5c69f"
+        - ref: "PMID:40593635"
+          method: "sparse labelling + single-neuron dendritic reconstruction"
+          scope: "adult mouse ATN — Type 2 neurons all in AM; Type 1 in AD, AV and AM"
+          quote_key: "279797062_58a1b0dd"
         - ref: "https://doi.org/10.1101/2023.05.01.538832"
           method: "Epi-Retro-Seq (retrograde labelling + single-nucleus methylome)"
           scope: "adult mouse AV/AD RSP-projecting neurons"
@@ -220,9 +218,13 @@ nodes:
       PMID:38427564) identify three discrete excitatory clusters
       corresponding to AD, AV and AM, each with graded variation along a
       dorsomedial-ventrolateral axis; Hintiryan et al. (2025; PMID:40593635)
-      nest 13 projection-defined types within these nuclei. Nucleus-specific
-      markers (AD Pvalb/Htr2a; AV C1ql2/Bdnf; AM Rspo2/Tnnt1) are on the
-      child nodes. This node carries the shared scaffold; the per-nucleus
+      divide the nuclei into connectional domains. Nucleus-specific markers
+      are on the child nodes; only AD has one with a verified source
+      (Htr2a). The AD Pvalb, AV C1ql2/Bdnf and AM Rspo2/Tnnt1 markers were
+      removed on 2026-12-03 because their only source, attributed to
+      Hintiryan 2025 by the ASTA report, is not in that paper
+      (research/thalamus/quote_provenance_20261203/hintiryan/). This node
+      carries the shared scaffold; the per-nucleus
       anatomy entries above are retained from the first ingest.
 
       MARKERS: Slc17a6 (vGluT2) plus developmental lineage markers Sox2 and

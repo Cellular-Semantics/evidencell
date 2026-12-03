@@ -7,6 +7,23 @@ Source runs:
 - `research/thalamus/20261115_thalamus_atn_report_ingest/` (ATN_Glut.pdf)
 - `research/thalamus/20261112_thalamus_igl_report_ingest/` (IGL.pdf)
 
+**Update 2026-12-03 (branch `content/thalamus-marker-provenance`).** A check of
+the full text (PMC12216302) confirms that 9 of the 10 Hintiryan-attributed quotes
+are not in the paper: no marker genes, no in situ or transcriptomic assays, no
+"glutamatergic", no AD1/AV1/AM3/AMdc types. Only the abstract sentence
+`_33751aaa` is genuine. Every KB use has now been removed or replaced:
+
+- the AD Pvalb, AV C1ql2/Bdnf and AM Rspo2/Tnnt1 defining markers are removed;
+- `_9833fcee` is removed from all four `nt_type`s;
+- morphology and anatomy now cite verified Hintiryan sentences (connectional
+  domains, dendritic Types 1/2);
+- the 9 quotes are `superseded` in the store.
+
+The ATN rows 1–13 below rest only on those quotes, so they are **withdrawn**, not
+deferred. Row 18b, the published connectional domains, is now the only
+Hintiryan-based subdivision; the domains are recorded in node notes. Details:
+`research/thalamus/quote_provenance_20261203/hintiryan/`.
+
 **Status: stopped at the [GATE]. No nodes created.** Two problems block it.
 
 1. **The ATN subtype evidence fails primary verification (provenance problem).** The
