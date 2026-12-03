@@ -7,10 +7,10 @@ review; there is no separate draft/canonical tier.
 """
 
 from pathlib import Path
-import subprocess
 import yaml
 import pytest
 from evidencell.validate import structural_checks
+from evidencell.validate_batch import validate_files
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = REPO_ROOT / "schema" / "celltype_mapping.yaml"
@@ -35,25 +35,25 @@ def test_schema_exists():
 
 # ── KB files: strict validation ───────────────────────────────────────────────
 
+@pytest.fixture(scope="module")
+def linkml_results() -> dict[Path, list[str]]:
+    """Validate every KB graph file once, schema compiled once (#322).
+
+    Spawning linkml-validate per file recompiled the schema each time and
+    dominated the fast suite. Same checks as the CLI: closed-world jsonschema
+    against CellTypeMappingGraph.
+    """
+    return validate_files(SCHEMA, kb_files, target_class="CellTypeMappingGraph")
+
+
 @pytest.mark.parametrize(
     "kb_file", kb_files, ids=[f.name for f in kb_files]
 )
-def test_linkml_validate(kb_file: Path):
+def test_linkml_validate(kb_file: Path, linkml_results: dict[Path, list[str]]):
     """KB graph files must conform to the LinkML schema."""
-    result = subprocess.run(
-        [
-            "uv", "run", "linkml-validate",
-            "--schema", str(SCHEMA),
-            "--target-class", "CellTypeMappingGraph",
-            str(kb_file),
-        ],
-        capture_output=True,
-        text=True,
-        cwd=REPO_ROOT,
-    )
-    output = (result.stdout + result.stderr).strip()
-    assert result.returncode == 0, (
-        f"linkml-validate failed for {kb_file.name}:\n{output}"
+    messages = linkml_results[kb_file]
+    assert messages == [], (
+        f"linkml-validate failed for {kb_file.name}:\n" + "\n".join(messages)
     )
 
 

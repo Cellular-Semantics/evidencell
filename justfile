@@ -211,12 +211,14 @@ validate-terms:
     set -euo pipefail
     files=$(find {{kb_dir}} -name "*.yaml" 2>/dev/null)
     if [ -z "$files" ]; then echo "No files in {{kb_dir}} yet."; exit 0; fi
-    failed=0
-    for f in $files; do
-        echo "Validating terms in $f..."
-        uv run linkml-term-validator validate --config conf/oak_config.yaml --schema {{schema}} "$f" || failed=1
-    done
-    [ $failed -eq 0 ] && echo "All KB term references valid." || { echo "Term validation failed."; exit 1; }
+    # One process for all files (#322). Spawning the validator per file cost
+    # ~2.7s each in CI, almost all of it reloading the schema and OAK adapters.
+    # `validate-data` runs the same checks as `validate` in data mode, reports
+    # each file, and exits non-zero if any fails.
+    uv run linkml-term-validator validate-data --config conf/oak_config.yaml \
+        --schema {{schema}} --target-class CellTypeMappingGraph $files \
+        && echo "All KB term references valid." \
+        || { echo "Term validation failed."; exit 1; }
 
 # Validate ontology terms in a single file
 [group('validation')]
