@@ -1,0 +1,164 @@
+{
+  "classical_node_id": "lgv_igl_gabaergic_neuron",
+  "classical_node_name": "Ventral lateral geniculate nucleus / intergeniculate leaflet (LGv/IGL) GABAergic neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 2,
+  "n_candidates": 2,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Sox14": {
+      "method": "PINNED_ID",
+      "symbol": "Sox14",
+      "ncbi_gene_id": "NCBIGene:20669"
+    },
+    "Gata2": {
+      "method": "PINNED_ID",
+      "symbol": "Gata2",
+      "ncbi_gene_id": "NCBIGene:14461"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUBC_203",
+      "label": "203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": "GABA",
+      "parent_id": "CS20230722_CLAS_20",
+      "discovery_score": {
+        "score": 6,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 3,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:178,MBA:27",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Sox14",
+            "val": 2.5327242121704767,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.913,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.833
+              }
+            ],
+            "coverage": 0.833
+          },
+          {
+            "gene": "Gata2",
+            "val": 3.0130211477076534,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.833
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.201,
+        "region_fraction_100um": 0.348,
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.6574712643678161,
+          "n_cells": 143,
+          "target_level": "subclass",
+          "target_name": "203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba",
+          "score": 3
+        }
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUBC_109",
+      "label": "109 LGv-ZI Otx2 Gaba",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": "GABA",
+      "parent_id": "CS20230722_CLAS_12",
+      "discovery_score": {
+        "score": 3,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 3,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:178,MBA:27",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Sox14",
+            "val": 0.03293303336608334,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.583
+              }
+            ]
+          },
+          {
+            "gene": "Gata2",
+            "val": 0.02457828932888192,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.417
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.291,
+        "region_fraction_100um": 0.556,
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.4712041884816754,
+          "n_cells": 90,
+          "target_level": "subclass",
+          "target_name": "109 LGv-ZI Otx2 Gaba",
+          "score": 2
+        }
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ],
+  "notes": "Hypothesis-mode subset of genuine Stage A output (rank-2 top-5) for the AT-best subclass targets (203 F1 0.66, 109 F1 0.47); added for gen-report pairing (workflows/gen-report.md Step 3). 2026-12-01."
+}

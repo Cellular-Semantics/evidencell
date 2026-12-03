@@ -4,19 +4,23 @@ record_type: AnnotationTransferRun
 source_dataset_accession: "GEO:GSE182211"
 source_cluster_label: >
   DERIVED label scheme on Bakken et al. 2021 (PMID:34473054) mouse SMART-seq
-  v4 cells: the five published GABAergic clusters the authors place outside
-  dLGN, in IGL and LGv (GEO `cluster_label` GABA2 26, GABA3 42, GABA4 19,
+  v4 cells: four of the five published GABAergic clusters the authors place
+  outside dLGN, in IGL and LGv (GEO `cluster_label` GABA3 42, GABA4 19,
   GABA5 126, GABA6 82; Figure 4C; text "the mouse GABA2-6 types are not
   found in dLGN but are located only in the adjacent thalamic nuclei; IGL,
-  LGv, and LP") pooled as "LGv/IGL GABA (GABA2-6)" (295 cells). Every other
-  non-"Low Quality" cell is "other (non-LGv/IGL GABA)" (1,819 cells), so
-  purity is measured against the whole dataset. The pool is chosen from the
+  LGv, and LP") pooled as "LGv/IGL GABA (GABA3-6)" (269 cells). GABA2 (26)
+  is excluded from the pool as likely zona incerta contamination (see
+  caveat 0) and carries its own label, "GABA2 (excluded; likely ZI)" (26
+  cells). Every other non-"Low Quality" cell is "other (non-LGv/IGL GABA)"
+  (1,819 cells), so purity is measured against the whole dataset. The pool is chosen from the
   paper's anatomical assignment (Figure 4C, marker genes checked against
-  Allen Brain Atlas ISH), not from the WMBv1 mapping. Figure 4C places G2,
-  G3 and G5 in LGv, G6 in IGL and G4 in both; none in LP.
+  Allen Brain Atlas ISH), not from the WMBv1 mapping; the one exception
+  is the GABA2 exclusion (caveat 0), which also used the WMBv1 landing.
+  Figure 4C places G2, G3 and G5 in LGv, G6 in IGL and G4 in both; none in
+  LP.
   SOURCE-LABEL PURITY: pure by anatomical class (LGv/IGL GABAergic,
   forebrain-derived Sox14-negative branch, Npy/Nkx2-2/Dlx1/2/5/6) but
-  transcriptomically heterogeneous: five clusters. Expect F1 to peak at
+  transcriptomically heterogeneous: four clusters. Expect F1 to peak at
   subclass and to split across WMB subclasses.
 source_species: "NCBITaxon:10090"
 
@@ -29,7 +33,8 @@ method: >
   (mmc_results.csv lives in that run record). Labels derived from that
   run's labels_cluster.json with scripts/build_lgvigl_labels.py. F1 scored
   with `annotation-transfer score` at bootstrap threshold 0.8 against
-  labels_lgvigl.json.
+  labels_lgvigl.json. Re-derived and re-scored 2026-12-01 with GABA2
+  removed from the pool (caveat 0).
 tool_version: "cell_type_mapper v1.7.5"
 code_reference: https://github.com/AllenInstitute/cell_type_mapper
 bootstrap_threshold: 0.8
@@ -46,33 +51,50 @@ script:
   python_version: ">=3.12"
   packages: [cell_type_mapper, anndata, pandas, scipy, numpy]
   git_repo_url: https://github.com/Cellular-Semantics/evidencell
-  git_commit: "284638e (branch base; scored 2026-11-26)"
+  git_commit: "371bab9 (branch base; first scored 2026-11-26 on 284638e as GABA2-6, re-scored 2026-12-01 as GABA3-6)"
 
 output:
   relpath: f1_matrix.csv
   format: csv
 
 caveats: >
+  (0) AMENDED 2026-12-01 (curator decision, #249/#262/#283): GABA2 removed
+  from the pool; label renamed "LGv/IGL GABA (GABA2-6)" -> "LGv/IGL GABA
+  (GABA3-6)", same run id, rescored from the same mmc_results.csv. Reason:
+  only 3 of GABA2's 26 cells came from the LGv dissection (20 dLGN-core, 3
+  shell), and 24/26 land in WMBv1 supertype 0465 ZI Pax6 Gaba_7 (F1 0.96,
+  purity 1.0, cluster run), so the cluster is most likely zona incerta
+  contamination although Figure 4C places it in LGv. Effect: best subclass
+  (203) F1 0.66 -> 0.70; 101 ZI Pax6 Gaba 46 -> 20 cells (GABA5 only);
+  0465 ZI Pax6 Gaba_7 no longer receives pool cells; class 12 HY GABA F1
+  0.57 -> 0.48. Best targets at every rank unchanged. The GABA2-6 numbers
+  are in git history (commit 371bab9 and earlier). The GABA2 cells keep a
+  label of their own rather than being folded into "other" or dropped:
+  they stay in the purity denominator (dropping them would raise 101 ZI
+  Pax6 Gaba purity to 1.0 by hiding cells that share that target), and
+  their row records the evidence for the exclusion in this run (best
+  supertype 0465 ZI Pax6 Gaba_7, F1 0.96, purity 1.0; subclass 101 ZI Pax6
+  Gaba F1 0.72). Pool rows are identical under either labelling.
   (1) Derived pooled label, declared as the at_source_sets correspondence
   (SUBSET) of lgv_igl_gabaergic_neuron. Per-cluster numbers are in the
   published-label run at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1;
-  GABA2, GABA3, GABA5 (SUBSET) and GABA4 (PARTIAL) are declared there on
-  vlgn_gabaergic_neuron.
-  (2) The pool spans three WMB subclasses, each at purity 1.0 within this
-  dataset: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba (143 cells; GABA3, GABA4,
-  GABA6), 109 LGv-ZI Otx2 Gaba (90; GABA5) and 101 ZI Pax6 Gaba (46; GABA2
-  and part of GABA5). They sit in two WMB classes (20 MB GABA 145, 12 HY
-  GABA 137), so best class F1 is low (0.57) and best subclass F1 0.66. Read
-  this as LGv/IGL GABAergic neurons spanning several WMB subclasses, not as
-  a mismatch.
-  (3) Dissection support is uneven. Of the 295 cells, 126 came from the LGv
-  dissection, 166 from dLGN-core/shell (mainly GABA5, GABA6, GABA2) and 3 from LP. The
-  authors say mouse microdissections are imperfect and that GABA2-6 are not
-  found in dLGN. GABA2 (3/26 from LGv) and its landing in 101 ZI Pax6 Gaba
-  leave open that some GABA2 cells are zona incerta rather than LGv; the
-  paper itself places GABA2 in LGv.
+  GABA3, GABA5 (SUBSET) and GABA4 (PARTIAL) are declared there on
+  vlgn_gabaergic_neuron. GABA2 is declared on no node.
+  (2) The pool spans three WMB subclasses: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2
+  Gaba (143 cells, purity 1.0; GABA3, GABA4, GABA6), 109 LGv-ZI Otx2 Gaba
+  (90, purity 1.0; GABA5) and 101 ZI Pax6 Gaba (20, purity 0.43 because the
+  26 "GABA2 (excluded; likely ZI)" cells also land there; part of GABA5). They sit in two WMB
+  classes (20 MB GABA 145, 12 HY GABA 111), so best class F1 is low (0.48
+  for 12 HY GABA, 0.34 for 20 MB GABA) and best subclass F1 0.70. Read this
+  as LGv/IGL GABAergic neurons spanning several WMB subclasses, not as a
+  mismatch.
+  (3) Dissection support is uneven. Of the 269 cells, 123 came from the LGv
+  dissection, 143 from dLGN-core/shell (mainly GABA5 and GABA6) and 3 from
+  LP. The authors say mouse microdissections are imperfect and that GABA2-6
+  are not found in dLGN. GABA6 is an IGL type per Figure 4C, and IGL has no
+  dissection of its own, so its dLGN-dissection origin fits.
   (4) Text vs figure: the text lists LP among the locations of GABA2-6;
-  Figure 4C shows none in LP. Only 3 of the 295 cells came from the LP
+  Figure 4C shows none in LP. Only 3 of the 269 cells came from the LP
   dissection.
   (5) Not exhaustive for LGv/IGL GABA: Figure 4C also places Chrna2 (a
   Sox14+ dLGN interneuron cluster) in LGv; it is excluded here (it stays in

@@ -161,3 +161,21 @@ def test_verify_pmid_accepts_a_real_id():
     rec = _epmc("7472426")
     assert rec is not None
     assert "interneuron" in rec.title.lower()
+
+
+def test_legacy_s2_key_is_reported_not_silently_ignored(monkeypatch, capsys):
+    import urllib.request
+
+    from evidencell import fetch
+
+    monkeypatch.delenv("ASTA_API_KEY", raising=False)
+    monkeypatch.setenv("S2_API_KEY", "old")
+    seen = {}
+
+    def fake_urlopen(req, timeout):
+        seen["headers"] = dict(req.headers)
+        raise OSError("offline")
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    assert fetch._from_api(["1"]) == {}
+    assert "x-api-key" not in {k.lower() for k in seen["headers"]}
+    assert "S2_API_KEY is no longer read" in capsys.readouterr().err

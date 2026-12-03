@@ -1,73 +1,84 @@
 run_id: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1
 taxonomy_id: CCN20230722
 source_csv_relpath: f1_matrix.csv
-generated_at: '2026-11-26T16:11:24+00:00'
+generated_at: '2026-12-01T17:19:19+00:00'
 generator: src/evidencell/at_metrics.py::migrate_csv
 rows:
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: GABA2 (excluded; likely ZI)
+  taxonomy_level: CLASS
+  taxonomy_rank: 3
+  target_name: 12 HY GABA
+  target_accession: CS20230722_CLAS_12
+  n_cells: 26
+  coverage: 1.0
+  purity: 0.13612565445026178
+  f1: 0.23963133640552994
+  median_bootstrap: 1.0
+  mean_bootstrap: 1.0
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLASS
   taxonomy_rank: 3
   target_name: 02 NP-CT-L6b Glut
   target_accession: CS20230722_CLAS_02
   n_cells: 3
-  coverage: 0.010238907849829351
+  coverage: 0.011235955056179775
   purity: 1.0
-  f1: 0.02027027027027027
+  f1: 0.02222222222222222
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLASS
   taxonomy_rank: 3
   target_name: 06 CTX-CGE GABA
   target_accession: CS20230722_CLAS_06
   n_cells: 1
-  coverage: 0.0034129692832764505
+  coverage: 0.003745318352059925
   purity: 1.0
-  f1: 0.006802721088435374
+  f1: 0.007462686567164179
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLASS
   taxonomy_rank: 3
   target_name: 07 CTX-MGE GABA
   target_accession: CS20230722_CLAS_07
   n_cells: 1
-  coverage: 0.0034129692832764505
+  coverage: 0.003745318352059925
   purity: 1.0
-  f1: 0.006802721088435374
+  f1: 0.007462686567164179
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLASS
   taxonomy_rank: 3
   target_name: 12 HY GABA
   target_accession: CS20230722_CLAS_12
-  n_cells: 137
-  coverage: 0.46757679180887374
-  purity: 0.7172774869109948
-  f1: 0.5661157024793388
+  n_cells: 111
+  coverage: 0.4157303370786517
+  purity: 0.581151832460733
+  f1: 0.4847161572052402
   median_bootstrap: 1.0
-  mean_bootstrap: 0.9961313868613139
-- source_label: LGv/IGL GABA (GABA2-6)
+  mean_bootstrap: 0.9952252252252252
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLASS
   taxonomy_rank: 3
   target_name: 19 MB Glut
   target_accession: CS20230722_CLAS_19
   n_cells: 6
-  coverage: 0.020477815699658702
+  coverage: 0.02247191011235955
   purity: 1.0
-  f1: 0.04013377926421404
+  f1: 0.04395604395604395
   median_bootstrap: 1.0
   mean_bootstrap: 0.9700000000000001
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLASS
   taxonomy_rank: 3
   target_name: 20 MB GABA
   target_accession: CS20230722_CLAS_20
   n_cells: 145
-  coverage: 0.4948805460750853
+  coverage: 0.5430711610486891
   purity: 0.24288107202680068
-  f1: 0.32584269662921345
+  f1: 0.3356481481481482
   median_bootstrap: 1.0
   mean_bootstrap: 0.9999310344827587
 - source_label: other (non-LGv/IGL GABA)
@@ -125,103 +136,114 @@ rows:
   f1: 0.09728033472803346
   median_bootstrap: 1.0
   mean_bootstrap: 0.9996774193548387
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: GABA2 (excluded; likely ZI)
+  taxonomy_level: SUBCLASS
+  taxonomy_rank: 2
+  target_name: 101 ZI Pax6 Gaba
+  target_accession: CS20230722_SUBC_101
+  n_cells: 26
+  coverage: 1.0
+  purity: 0.5652173913043478
+  f1: 0.7222222222222222
+  median_bootstrap: 1.0
+  mean_bootstrap: 0.9996153846153846
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUBCLASS
   taxonomy_rank: 2
   target_name: 032 L5 NP CTX Glut
   target_accession: CS20230722_SUBC_032
   n_cells: 3
-  coverage: 0.010273972602739725
+  coverage: 0.011278195488721804
   purity: 1.0
-  f1: 0.02033898305084746
+  f1: 0.022304832713754646
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUBCLASS
   taxonomy_rank: 2
   target_name: 046 Vip Gaba
   target_accession: CS20230722_SUBC_046
   n_cells: 1
-  coverage: 0.003424657534246575
+  coverage: 0.0037593984962406013
   purity: 1.0
-  f1: 0.006825938566552901
+  f1: 0.00749063670411985
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUBCLASS
   taxonomy_rank: 2
   target_name: 053 Sst Gaba
   target_accession: CS20230722_SUBC_053
   n_cells: 1
-  coverage: 0.003424657534246575
+  coverage: 0.0037593984962406013
   purity: 1.0
-  f1: 0.006825938566552901
+  f1: 0.00749063670411985
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUBCLASS
   taxonomy_rank: 2
   target_name: 101 ZI Pax6 Gaba
   target_accession: CS20230722_SUBC_101
-  n_cells: 46
-  coverage: 0.15753424657534246
-  purity: 1.0
-  f1: 0.27218934911242604
+  n_cells: 20
+  coverage: 0.07518796992481203
+  purity: 0.43478260869565216
+  f1: 0.12820512820512817
   median_bootstrap: 1.0
-  mean_bootstrap: 0.9945652173913043
-- source_label: LGv/IGL GABA (GABA2-6)
+  mean_bootstrap: 0.9880000000000001
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUBCLASS
   taxonomy_rank: 2
   target_name: 109 LGv-ZI Otx2 Gaba
   target_accession: CS20230722_SUBC_109
   n_cells: 90
-  coverage: 0.3082191780821918
+  coverage: 0.3383458646616541
   purity: 1.0
-  f1: 0.4712041884816754
+  f1: 0.5056179775280898
   median_bootstrap: 1.0
   mean_bootstrap: 0.9996666666666667
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUBCLASS
   taxonomy_rank: 2
   target_name: 168 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut
   target_accession: CS20230722_SUBC_168
   n_cells: 6
-  coverage: 0.02054794520547945
+  coverage: 0.022556390977443608
   purity: 1.0
-  f1: 0.040268456375838924
+  f1: 0.04411764705882353
   median_bootstrap: 1.0
   mean_bootstrap: 0.9983333333333334
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUBCLASS
   taxonomy_rank: 2
   target_name: 202 PRT Tcf7l2 Gaba
   target_accession: CS20230722_SUBC_202
   n_cells: 1
-  coverage: 0.003424657534246575
+  coverage: 0.0037593984962406013
   purity: 1.0
-  f1: 0.006825938566552901
+  f1: 0.00749063670411985
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUBCLASS
   taxonomy_rank: 2
   target_name: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
   target_accession: CS20230722_SUBC_203
   n_cells: 143
-  coverage: 0.4897260273972603
+  coverage: 0.5375939849624061
   purity: 1.0
-  f1: 0.6574712643678161
+  f1: 0.6992665036674817
   median_bootstrap: 1.0
   mean_bootstrap: 0.9995104895104896
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUBCLASS
   taxonomy_rank: 2
   target_name: 213 SCsg Gabrr2 Gaba
   target_accession: CS20230722_SUBC_213
   n_cells: 1
-  coverage: 0.003424657534246575
+  coverage: 0.0037593984962406013
   purity: 0.002207505518763797
-  f1: 0.0026845637583892616
+  f1: 0.0027816411682892906
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -290,268 +312,279 @@ rows:
   f1: 0.06900212314225052
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
-  taxonomy_level: SUPERTYPE
-  taxonomy_rank: 1
-  target_name: 0124 L5 NP CTX Glut_3
-  target_accession: CS20230722_SUPT_0124
-  n_cells: 3
-  coverage: 0.010638297872340425
-  purity: 1.0
-  f1: 0.021052631578947368
-  median_bootstrap: 1.0
-  mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
-  taxonomy_level: SUPERTYPE
-  taxonomy_rank: 1
-  target_name: 0173 Vip Gaba_1
-  target_accession: CS20230722_SUPT_0173
-  n_cells: 1
-  coverage: 0.0035460992907801418
-  purity: 1.0
-  f1: 0.007067137809187279
-  median_bootstrap: 1.0
-  mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
-  taxonomy_level: SUPERTYPE
-  taxonomy_rank: 1
-  target_name: 0214 Sst Gaba_1
-  target_accession: CS20230722_SUPT_0214
-  n_cells: 1
-  coverage: 0.0035460992907801418
-  purity: 1.0
-  f1: 0.007067137809187279
-  median_bootstrap: 1.0
-  mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
-  taxonomy_level: SUPERTYPE
-  taxonomy_rank: 1
-  target_name: 0423 BST-MPN Six3 Nrgn Gaba_4
-  target_accession: CS20230722_SUPT_0423
-  n_cells: 1
-  coverage: 0.0035460992907801418
-  purity: 1.0
-  f1: 0.007067137809187279
-  median_bootstrap: 0.83
-  mean_bootstrap: 0.83
-- source_label: LGv/IGL GABA (GABA2-6)
-  taxonomy_level: SUPERTYPE
-  taxonomy_rank: 1
-  target_name: 0459 ZI Pax6 Gaba_1
-  target_accession: CS20230722_SUPT_0459
-  n_cells: 1
-  coverage: 0.0035460992907801418
-  purity: 1.0
-  f1: 0.007067137809187279
-  median_bootstrap: 1.0
-  mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: GABA2 (excluded; likely ZI)
   taxonomy_level: SUPERTYPE
   taxonomy_rank: 1
   target_name: 0461 ZI Pax6 Gaba_3
   target_accession: CS20230722_SUPT_0461
-  n_cells: 5
-  coverage: 0.01773049645390071
-  purity: 1.0
-  f1: 0.0348432055749129
+  n_cells: 2
+  coverage: 0.07692307692307693
+  purity: 0.4
+  f1: 0.12903225806451613
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: GABA2 (excluded; likely ZI)
   taxonomy_level: SUPERTYPE
   taxonomy_rank: 1
   target_name: 0465 ZI Pax6 Gaba_7
   target_accession: CS20230722_SUPT_0465
   n_cells: 24
-  coverage: 0.0851063829787234
+  coverage: 0.9230769230769231
   purity: 1.0
-  f1: 0.1568627450980392
+  f1: 0.9600000000000001
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
+  taxonomy_level: SUPERTYPE
+  taxonomy_rank: 1
+  target_name: 0124 L5 NP CTX Glut_3
+  target_accession: CS20230722_SUPT_0124
+  n_cells: 3
+  coverage: 0.01171875
+  purity: 1.0
+  f1: 0.023166023166023165
+  median_bootstrap: 1.0
+  mean_bootstrap: 1.0
+- source_label: LGv/IGL GABA (GABA3-6)
+  taxonomy_level: SUPERTYPE
+  taxonomy_rank: 1
+  target_name: 0173 Vip Gaba_1
+  target_accession: CS20230722_SUPT_0173
+  n_cells: 1
+  coverage: 0.00390625
+  purity: 1.0
+  f1: 0.007782101167315175
+  median_bootstrap: 1.0
+  mean_bootstrap: 1.0
+- source_label: LGv/IGL GABA (GABA3-6)
+  taxonomy_level: SUPERTYPE
+  taxonomy_rank: 1
+  target_name: 0214 Sst Gaba_1
+  target_accession: CS20230722_SUPT_0214
+  n_cells: 1
+  coverage: 0.00390625
+  purity: 1.0
+  f1: 0.007782101167315175
+  median_bootstrap: 1.0
+  mean_bootstrap: 1.0
+- source_label: LGv/IGL GABA (GABA3-6)
+  taxonomy_level: SUPERTYPE
+  taxonomy_rank: 1
+  target_name: 0423 BST-MPN Six3 Nrgn Gaba_4
+  target_accession: CS20230722_SUPT_0423
+  n_cells: 1
+  coverage: 0.00390625
+  purity: 1.0
+  f1: 0.007782101167315175
+  median_bootstrap: 0.83
+  mean_bootstrap: 0.83
+- source_label: LGv/IGL GABA (GABA3-6)
+  taxonomy_level: SUPERTYPE
+  taxonomy_rank: 1
+  target_name: 0459 ZI Pax6 Gaba_1
+  target_accession: CS20230722_SUPT_0459
+  n_cells: 1
+  coverage: 0.00390625
+  purity: 1.0
+  f1: 0.007782101167315175
+  median_bootstrap: 1.0
+  mean_bootstrap: 1.0
+- source_label: LGv/IGL GABA (GABA3-6)
+  taxonomy_level: SUPERTYPE
+  taxonomy_rank: 1
+  target_name: 0461 ZI Pax6 Gaba_3
+  target_accession: CS20230722_SUPT_0461
+  n_cells: 3
+  coverage: 0.01171875
+  purity: 0.6
+  f1: 0.022988505747126436
+  median_bootstrap: 1.0
+  mean_bootstrap: 1.0
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUPERTYPE
   taxonomy_rank: 1
   target_name: 0466 ZI Pax6 Gaba_8
   target_accession: CS20230722_SUPT_0466
   n_cells: 1
-  coverage: 0.0035460992907801418
+  coverage: 0.00390625
   purity: 1.0
-  f1: 0.007067137809187279
+  f1: 0.007782101167315175
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUPERTYPE
   taxonomy_rank: 1
   target_name: 0469 ZI Pax6 Gaba_11
   target_accession: CS20230722_SUPT_0469
   n_cells: 13
-  coverage: 0.04609929078014184
+  coverage: 0.05078125
   purity: 1.0
-  f1: 0.08813559322033898
+  f1: 0.09665427509293681
   median_bootstrap: 1.0
   mean_bootstrap: 0.9992307692307693
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUPERTYPE
   taxonomy_rank: 1
   target_name: 0496 LGv-ZI Otx2 Gaba_1
   target_accession: CS20230722_SUPT_0496
   n_cells: 17
-  coverage: 0.06028368794326241
+  coverage: 0.06640625
   purity: 1.0
-  f1: 0.11371237458193979
+  f1: 0.12454212454212454
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUPERTYPE
   taxonomy_rank: 1
   target_name: 0497 LGv-ZI Otx2 Gaba_2
   target_accession: CS20230722_SUPT_0497
   n_cells: 12
-  coverage: 0.0425531914893617
+  coverage: 0.046875
   purity: 1.0
-  f1: 0.08163265306122448
+  f1: 0.08955223880597014
   median_bootstrap: 1.0
   mean_bootstrap: 0.9966666666666667
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUPERTYPE
   taxonomy_rank: 1
   target_name: 0498 LGv-ZI Otx2 Gaba_3
   target_accession: CS20230722_SUPT_0498
   n_cells: 5
-  coverage: 0.01773049645390071
+  coverage: 0.01953125
   purity: 1.0
-  f1: 0.0348432055749129
+  f1: 0.038314176245210725
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUPERTYPE
   taxonomy_rank: 1
   target_name: 0499 LGv-ZI Otx2 Gaba_4
   target_accession: CS20230722_SUPT_0499
   n_cells: 19
-  coverage: 0.0673758865248227
+  coverage: 0.07421875
   purity: 1.0
-  f1: 0.12624584717607976
+  f1: 0.13818181818181818
   median_bootstrap: 1.0
   mean_bootstrap: 0.9931578947368421
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUPERTYPE
   taxonomy_rank: 1
   target_name: 0500 LGv-ZI Otx2 Gaba_5
   target_accession: CS20230722_SUPT_0500
   n_cells: 32
-  coverage: 0.11347517730496454
+  coverage: 0.125
   purity: 1.0
-  f1: 0.20382165605095542
+  f1: 0.2222222222222222
   median_bootstrap: 1.0
   mean_bootstrap: 0.9934375
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUPERTYPE
   taxonomy_rank: 1
   target_name: 0718 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut_1
   target_accession: CS20230722_SUPT_0718
   n_cells: 2
-  coverage: 0.0070921985815602835
+  coverage: 0.0078125
   purity: 1.0
-  f1: 0.014084507042253521
+  f1: 0.015503875968992248
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUPERTYPE
   taxonomy_rank: 1
   target_name: 0729 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut_12
   target_accession: CS20230722_SUPT_0729
   n_cells: 4
-  coverage: 0.014184397163120567
+  coverage: 0.015625
   purity: 1.0
-  f1: 0.027972027972027972
+  f1: 0.03076923076923077
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUPERTYPE
   taxonomy_rank: 1
   target_name: 0829 PRT Tcf7l2 Gaba_1
   target_accession: CS20230722_SUPT_0829
   n_cells: 2
-  coverage: 0.0070921985815602835
+  coverage: 0.0078125
   purity: 1.0
-  f1: 0.014084507042253521
+  f1: 0.015503875968992248
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUPERTYPE
   taxonomy_rank: 1
   target_name: 0834 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_1
   target_accession: CS20230722_SUPT_0834
   n_cells: 5
-  coverage: 0.01773049645390071
+  coverage: 0.01953125
   purity: 1.0
-  f1: 0.0348432055749129
+  f1: 0.038314176245210725
   median_bootstrap: 0.99
   mean_bootstrap: 0.986
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUPERTYPE
   taxonomy_rank: 1
   target_name: 0835 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2
   target_accession: CS20230722_SUPT_0835
   n_cells: 16
-  coverage: 0.05673758865248227
+  coverage: 0.0625
   purity: 1.0
-  f1: 0.10738255033557045
+  f1: 0.11764705882352941
   median_bootstrap: 1.0
   mean_bootstrap: 0.98625
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUPERTYPE
   taxonomy_rank: 1
   target_name: 0836 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3
   target_accession: CS20230722_SUPT_0836
   n_cells: 17
-  coverage: 0.06028368794326241
+  coverage: 0.06640625
   purity: 1.0
-  f1: 0.11371237458193979
+  f1: 0.12454212454212454
   median_bootstrap: 1.0
   mean_bootstrap: 0.998235294117647
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUPERTYPE
   taxonomy_rank: 1
   target_name: 0837 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
   target_accession: CS20230722_SUPT_0837
   n_cells: 33
-  coverage: 0.11702127659574468
+  coverage: 0.12890625
   purity: 1.0
-  f1: 0.2095238095238095
+  f1: 0.22837370242214533
   median_bootstrap: 1.0
   mean_bootstrap: 0.9981818181818181
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUPERTYPE
   taxonomy_rank: 1
   target_name: 0838 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_5
   target_accession: CS20230722_SUPT_0838
   n_cells: 26
-  coverage: 0.09219858156028368
+  coverage: 0.1015625
   purity: 1.0
-  f1: 0.1688311688311688
+  f1: 0.18439716312056736
   median_bootstrap: 1.0
   mean_bootstrap: 0.9942307692307693
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUPERTYPE
   taxonomy_rank: 1
   target_name: 0840 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7
   target_accession: CS20230722_SUPT_0840
   n_cells: 41
-  coverage: 0.1453900709219858
+  coverage: 0.16015625
   purity: 1.0
-  f1: 0.25386996904024767
+  f1: 0.2760942760942761
   median_bootstrap: 1.0
   mean_bootstrap: 0.9963414634146341
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: SUPERTYPE
   taxonomy_rank: 1
   target_name: 0872 SCsg Gabrr2 Gaba_1
   target_accession: CS20230722_SUPT_0872
   n_cells: 1
-  coverage: 0.0035460992907801418
+  coverage: 0.00390625
   purity: 0.0022522522522522522
-  f1: 0.0027548209366391185
+  f1: 0.002857142857142857
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
 - source_label: other (non-LGv/IGL GABA)
@@ -752,664 +785,675 @@ rows:
   f1: 0.052661064425770315
   median_bootstrap: 1.0
   mean_bootstrap: 0.9995744680851063
-- source_label: LGv/IGL GABA (GABA2-6)
-  taxonomy_level: CLUSTER
-  taxonomy_rank: 0
-  target_name: 0470 L5 NP CTX Glut_3
-  target_accession: CS20230722_CLUS_0470
-  n_cells: 1
-  coverage: 0.004048582995951417
-  purity: 1.0
-  f1: 0.00806451612903226
-  median_bootstrap: 0.99
-  mean_bootstrap: 0.99
-- source_label: LGv/IGL GABA (GABA2-6)
-  taxonomy_level: CLUSTER
-  taxonomy_rank: 0
-  target_name: 0624 Vip Gaba_1
-  target_accession: CS20230722_CLUS_0624
-  n_cells: 1
-  coverage: 0.004048582995951417
-  purity: 1.0
-  f1: 0.00806451612903226
-  median_bootstrap: 1.0
-  mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
-  taxonomy_level: CLUSTER
-  taxonomy_rank: 0
-  target_name: 0756 Sst Gaba_1
-  target_accession: CS20230722_CLUS_0756
-  n_cells: 1
-  coverage: 0.004048582995951417
-  purity: 1.0
-  f1: 0.00806451612903226
-  median_bootstrap: 1.0
-  mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
-  taxonomy_level: CLUSTER
-  taxonomy_rank: 0
-  target_name: 1724 ZI Pax6 Gaba_1
-  target_accession: CS20230722_CLUS_1724
-  n_cells: 1
-  coverage: 0.004048582995951417
-  purity: 1.0
-  f1: 0.00806451612903226
-  median_bootstrap: 1.0
-  mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: GABA2 (excluded; likely ZI)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1733 ZI Pax6 Gaba_3
   target_accession: CS20230722_CLUS_1733
-  n_cells: 2
-  coverage: 0.008097165991902834
-  purity: 1.0
-  f1: 0.01606425702811245
+  n_cells: 1
+  coverage: 0.043478260869565216
+  purity: 0.5
+  f1: 0.08
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: GABA2 (excluded; likely ZI)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1735 ZI Pax6 Gaba_3
   target_accession: CS20230722_CLUS_1735
   n_cells: 1
-  coverage: 0.004048582995951417
+  coverage: 0.043478260869565216
   purity: 1.0
-  f1: 0.00806451612903226
+  f1: 0.08333333333333333
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
-  taxonomy_level: CLUSTER
-  taxonomy_rank: 0
-  target_name: 1737 ZI Pax6 Gaba_3
-  target_accession: CS20230722_CLUS_1737
-  n_cells: 2
-  coverage: 0.008097165991902834
-  purity: 1.0
-  f1: 0.01606425702811245
-  median_bootstrap: 1.0
-  mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: GABA2 (excluded; likely ZI)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1758 ZI Pax6 Gaba_7
   target_accession: CS20230722_CLUS_1758
   n_cells: 3
-  coverage: 0.012145748987854251
+  coverage: 0.13043478260869565
   purity: 1.0
-  f1: 0.024
+  f1: 0.23076923076923078
   median_bootstrap: 1.0
   mean_bootstrap: 0.9700000000000001
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: GABA2 (excluded; likely ZI)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1759 ZI Pax6 Gaba_7
   target_accession: CS20230722_CLUS_1759
   n_cells: 4
-  coverage: 0.016194331983805668
+  coverage: 0.17391304347826086
   purity: 1.0
-  f1: 0.03187250996015936
+  f1: 0.29629629629629634
   median_bootstrap: 0.985
   mean_bootstrap: 0.9725
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: GABA2 (excluded; likely ZI)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1761 ZI Pax6 Gaba_7
   target_accession: CS20230722_CLUS_1761
   n_cells: 1
-  coverage: 0.004048582995951417
+  coverage: 0.043478260869565216
   purity: 1.0
-  f1: 0.00806451612903226
+  f1: 0.08333333333333333
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: GABA2 (excluded; likely ZI)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1763 ZI Pax6 Gaba_7
   target_accession: CS20230722_CLUS_1763
   n_cells: 1
-  coverage: 0.004048582995951417
+  coverage: 0.043478260869565216
   purity: 1.0
-  f1: 0.00806451612903226
+  f1: 0.08333333333333333
   median_bootstrap: 0.97
   mean_bootstrap: 0.97
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: GABA2 (excluded; likely ZI)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1764 ZI Pax6 Gaba_7
   target_accession: CS20230722_CLUS_1764
   n_cells: 12
-  coverage: 0.048582995951417005
+  coverage: 0.5217391304347826
   purity: 1.0
-  f1: 0.09266409266409266
+  f1: 0.6857142857142856
   median_bootstrap: 1.0
   mean_bootstrap: 0.9791666666666666
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
+  taxonomy_level: CLUSTER
+  taxonomy_rank: 0
+  target_name: 0470 L5 NP CTX Glut_3
+  target_accession: CS20230722_CLUS_0470
+  n_cells: 1
+  coverage: 0.004464285714285714
+  purity: 1.0
+  f1: 0.008888888888888887
+  median_bootstrap: 0.99
+  mean_bootstrap: 0.99
+- source_label: LGv/IGL GABA (GABA3-6)
+  taxonomy_level: CLUSTER
+  taxonomy_rank: 0
+  target_name: 0624 Vip Gaba_1
+  target_accession: CS20230722_CLUS_0624
+  n_cells: 1
+  coverage: 0.004464285714285714
+  purity: 1.0
+  f1: 0.008888888888888887
+  median_bootstrap: 1.0
+  mean_bootstrap: 1.0
+- source_label: LGv/IGL GABA (GABA3-6)
+  taxonomy_level: CLUSTER
+  taxonomy_rank: 0
+  target_name: 0756 Sst Gaba_1
+  target_accession: CS20230722_CLUS_0756
+  n_cells: 1
+  coverage: 0.004464285714285714
+  purity: 1.0
+  f1: 0.008888888888888887
+  median_bootstrap: 1.0
+  mean_bootstrap: 1.0
+- source_label: LGv/IGL GABA (GABA3-6)
+  taxonomy_level: CLUSTER
+  taxonomy_rank: 0
+  target_name: 1724 ZI Pax6 Gaba_1
+  target_accession: CS20230722_CLUS_1724
+  n_cells: 1
+  coverage: 0.004464285714285714
+  purity: 1.0
+  f1: 0.008888888888888887
+  median_bootstrap: 1.0
+  mean_bootstrap: 1.0
+- source_label: LGv/IGL GABA (GABA3-6)
+  taxonomy_level: CLUSTER
+  taxonomy_rank: 0
+  target_name: 1733 ZI Pax6 Gaba_3
+  target_accession: CS20230722_CLUS_1733
+  n_cells: 1
+  coverage: 0.004464285714285714
+  purity: 0.5
+  f1: 0.008849557522123894
+  median_bootstrap: 1.0
+  mean_bootstrap: 1.0
+- source_label: LGv/IGL GABA (GABA3-6)
+  taxonomy_level: CLUSTER
+  taxonomy_rank: 0
+  target_name: 1737 ZI Pax6 Gaba_3
+  target_accession: CS20230722_CLUS_1737
+  n_cells: 2
+  coverage: 0.008928571428571428
+  purity: 1.0
+  f1: 0.017699115044247787
+  median_bootstrap: 1.0
+  mean_bootstrap: 1.0
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1766 ZI Pax6 Gaba_8
   target_accession: CS20230722_CLUS_1766
   n_cells: 1
-  coverage: 0.004048582995951417
+  coverage: 0.004464285714285714
   purity: 1.0
-  f1: 0.00806451612903226
+  f1: 0.008888888888888887
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1782 ZI Pax6 Gaba_11
   target_accession: CS20230722_CLUS_1782
   n_cells: 1
-  coverage: 0.004048582995951417
+  coverage: 0.004464285714285714
   purity: 1.0
-  f1: 0.00806451612903226
+  f1: 0.008888888888888887
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1783 ZI Pax6 Gaba_11
   target_accession: CS20230722_CLUS_1783
   n_cells: 2
-  coverage: 0.008097165991902834
+  coverage: 0.008928571428571428
   purity: 1.0
-  f1: 0.01606425702811245
+  f1: 0.017699115044247787
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1784 ZI Pax6 Gaba_11
   target_accession: CS20230722_CLUS_1784
   n_cells: 8
-  coverage: 0.032388663967611336
+  coverage: 0.03571428571428571
   purity: 1.0
-  f1: 0.06274509803921569
+  f1: 0.0689655172413793
   median_bootstrap: 1.0
   mean_bootstrap: 0.99875
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1786 ZI Pax6 Gaba_11
   target_accession: CS20230722_CLUS_1786
   n_cells: 1
-  coverage: 0.004048582995951417
+  coverage: 0.004464285714285714
   purity: 1.0
-  f1: 0.00806451612903226
+  f1: 0.008888888888888887
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1972 LGv-ZI Otx2 Gaba_1
   target_accession: CS20230722_CLUS_1972
   n_cells: 4
-  coverage: 0.016194331983805668
+  coverage: 0.017857142857142856
   purity: 1.0
-  f1: 0.03187250996015936
+  f1: 0.03508771929824561
   median_bootstrap: 1.0
   mean_bootstrap: 0.9625
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1973 LGv-ZI Otx2 Gaba_1
   target_accession: CS20230722_CLUS_1973
   n_cells: 4
-  coverage: 0.016194331983805668
+  coverage: 0.017857142857142856
   purity: 1.0
-  f1: 0.03187250996015936
+  f1: 0.03508771929824561
   median_bootstrap: 0.985
   mean_bootstrap: 0.985
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1974 LGv-ZI Otx2 Gaba_1
   target_accession: CS20230722_CLUS_1974
   n_cells: 3
-  coverage: 0.012145748987854251
+  coverage: 0.013392857142857142
   purity: 1.0
-  f1: 0.024
+  f1: 0.026431718061674006
   median_bootstrap: 1.0
   mean_bootstrap: 0.9500000000000001
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1975 LGv-ZI Otx2 Gaba_1
   target_accession: CS20230722_CLUS_1975
   n_cells: 4
-  coverage: 0.016194331983805668
+  coverage: 0.017857142857142856
   purity: 1.0
-  f1: 0.03187250996015936
+  f1: 0.03508771929824561
   median_bootstrap: 1.0
   mean_bootstrap: 0.9575
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1977 LGv-ZI Otx2 Gaba_2
   target_accession: CS20230722_CLUS_1977
   n_cells: 8
-  coverage: 0.032388663967611336
+  coverage: 0.03571428571428571
   purity: 1.0
-  f1: 0.06274509803921569
+  f1: 0.0689655172413793
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1978 LGv-ZI Otx2 Gaba_2
   target_accession: CS20230722_CLUS_1978
   n_cells: 2
-  coverage: 0.008097165991902834
+  coverage: 0.008928571428571428
   purity: 1.0
-  f1: 0.01606425702811245
+  f1: 0.017699115044247787
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1979 LGv-ZI Otx2 Gaba_3
   target_accession: CS20230722_CLUS_1979
   n_cells: 5
-  coverage: 0.020242914979757085
+  coverage: 0.022321428571428572
   purity: 1.0
-  f1: 0.03968253968253968
+  f1: 0.043668122270742356
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1980 LGv-ZI Otx2 Gaba_4
   target_accession: CS20230722_CLUS_1980
   n_cells: 5
-  coverage: 0.020242914979757085
+  coverage: 0.022321428571428572
   purity: 1.0
-  f1: 0.03968253968253968
+  f1: 0.043668122270742356
   median_bootstrap: 1.0
   mean_bootstrap: 0.978
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1981 LGv-ZI Otx2 Gaba_4
   target_accession: CS20230722_CLUS_1981
   n_cells: 5
-  coverage: 0.020242914979757085
+  coverage: 0.022321428571428572
   purity: 1.0
-  f1: 0.03968253968253968
+  f1: 0.043668122270742356
   median_bootstrap: 1.0
   mean_bootstrap: 0.9560000000000001
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1982 LGv-ZI Otx2 Gaba_4
   target_accession: CS20230722_CLUS_1982
   n_cells: 4
-  coverage: 0.016194331983805668
+  coverage: 0.017857142857142856
   purity: 1.0
-  f1: 0.03187250996015936
+  f1: 0.03508771929824561
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1983 LGv-ZI Otx2 Gaba_4
   target_accession: CS20230722_CLUS_1983
   n_cells: 1
-  coverage: 0.004048582995951417
+  coverage: 0.004464285714285714
   purity: 1.0
-  f1: 0.00806451612903226
+  f1: 0.008888888888888887
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1984 LGv-ZI Otx2 Gaba_5
   target_accession: CS20230722_CLUS_1984
   n_cells: 7
-  coverage: 0.02834008097165992
+  coverage: 0.03125
   purity: 1.0
-  f1: 0.05511811023622048
+  f1: 0.06060606060606061
   median_bootstrap: 1.0
   mean_bootstrap: 0.9828571428571429
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1985 LGv-ZI Otx2 Gaba_5
   target_accession: CS20230722_CLUS_1985
   n_cells: 2
-  coverage: 0.008097165991902834
+  coverage: 0.008928571428571428
   purity: 1.0
-  f1: 0.01606425702811245
+  f1: 0.017699115044247787
   median_bootstrap: 0.99
   mean_bootstrap: 0.99
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1986 LGv-ZI Otx2 Gaba_5
   target_accession: CS20230722_CLUS_1986
   n_cells: 3
-  coverage: 0.012145748987854251
+  coverage: 0.013392857142857142
   purity: 1.0
-  f1: 0.024
+  f1: 0.026431718061674006
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1987 LGv-ZI Otx2 Gaba_5
   target_accession: CS20230722_CLUS_1987
   n_cells: 11
-  coverage: 0.044534412955465584
+  coverage: 0.049107142857142856
   purity: 1.0
-  f1: 0.08527131782945735
+  f1: 0.09361702127659575
   median_bootstrap: 1.0
   mean_bootstrap: 0.9690909090909091
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 1988 LGv-ZI Otx2 Gaba_5
   target_accession: CS20230722_CLUS_1988
   n_cells: 5
-  coverage: 0.020242914979757085
+  coverage: 0.022321428571428572
   purity: 1.0
-  f1: 0.03968253968253968
+  f1: 0.043668122270742356
   median_bootstrap: 1.0
   mean_bootstrap: 0.96
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 2935 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut_1
   target_accession: CS20230722_CLUS_2935
   n_cells: 1
-  coverage: 0.004048582995951417
+  coverage: 0.004464285714285714
   purity: 1.0
-  f1: 0.00806451612903226
+  f1: 0.008888888888888887
   median_bootstrap: 0.98
   mean_bootstrap: 0.98
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3004 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut_12
   target_accession: CS20230722_CLUS_3004
   n_cells: 2
-  coverage: 0.008097165991902834
+  coverage: 0.008928571428571428
   purity: 1.0
-  f1: 0.01606425702811245
+  f1: 0.017699115044247787
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3006 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut_12
   target_accession: CS20230722_CLUS_3006
   n_cells: 2
-  coverage: 0.008097165991902834
+  coverage: 0.008928571428571428
   purity: 1.0
-  f1: 0.01606425702811245
+  f1: 0.017699115044247787
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3606 PRT Tcf7l2 Gaba_1
   target_accession: CS20230722_CLUS_3606
   n_cells: 1
-  coverage: 0.004048582995951417
+  coverage: 0.004464285714285714
   purity: 1.0
-  f1: 0.00806451612903226
+  f1: 0.008888888888888887
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3637 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_1
   target_accession: CS20230722_CLUS_3637
   n_cells: 4
-  coverage: 0.016194331983805668
+  coverage: 0.017857142857142856
   purity: 1.0
-  f1: 0.03187250996015936
+  f1: 0.03508771929824561
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3639 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_1
   target_accession: CS20230722_CLUS_3639
   n_cells: 1
-  coverage: 0.004048582995951417
+  coverage: 0.004464285714285714
   purity: 1.0
-  f1: 0.00806451612903226
+  f1: 0.008888888888888887
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3643 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2
   target_accession: CS20230722_CLUS_3643
   n_cells: 1
-  coverage: 0.004048582995951417
+  coverage: 0.004464285714285714
   purity: 1.0
-  f1: 0.00806451612903226
+  f1: 0.008888888888888887
   median_bootstrap: 0.98
   mean_bootstrap: 0.98
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3644 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2
   target_accession: CS20230722_CLUS_3644
   n_cells: 2
-  coverage: 0.008097165991902834
+  coverage: 0.008928571428571428
   purity: 1.0
-  f1: 0.01606425702811245
+  f1: 0.017699115044247787
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3645 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2
   target_accession: CS20230722_CLUS_3645
   n_cells: 12
-  coverage: 0.048582995951417005
+  coverage: 0.05357142857142857
   purity: 1.0
-  f1: 0.09266409266409266
+  f1: 0.10169491525423728
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3646 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2
   target_accession: CS20230722_CLUS_3646
   n_cells: 1
-  coverage: 0.004048582995951417
+  coverage: 0.004464285714285714
   purity: 1.0
-  f1: 0.00806451612903226
+  f1: 0.008888888888888887
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3648 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3
   target_accession: CS20230722_CLUS_3648
   n_cells: 1
-  coverage: 0.004048582995951417
+  coverage: 0.004464285714285714
   purity: 1.0
-  f1: 0.00806451612903226
+  f1: 0.008888888888888887
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3649 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3
   target_accession: CS20230722_CLUS_3649
   n_cells: 7
-  coverage: 0.02834008097165992
+  coverage: 0.03125
   purity: 1.0
-  f1: 0.05511811023622048
+  f1: 0.06060606060606061
   median_bootstrap: 1.0
   mean_bootstrap: 0.9971428571428572
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3650 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3
   target_accession: CS20230722_CLUS_3650
   n_cells: 3
-  coverage: 0.012145748987854251
+  coverage: 0.013392857142857142
   purity: 1.0
-  f1: 0.024
+  f1: 0.026431718061674006
   median_bootstrap: 1.0
   mean_bootstrap: 0.9866666666666667
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3651 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3
   target_accession: CS20230722_CLUS_3651
   n_cells: 1
-  coverage: 0.004048582995951417
+  coverage: 0.004464285714285714
   purity: 1.0
-  f1: 0.00806451612903226
+  f1: 0.008888888888888887
   median_bootstrap: 0.96
   mean_bootstrap: 0.96
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3652 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3
   target_accession: CS20230722_CLUS_3652
   n_cells: 1
-  coverage: 0.004048582995951417
+  coverage: 0.004464285714285714
   purity: 1.0
-  f1: 0.00806451612903226
+  f1: 0.008888888888888887
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3653 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
   target_accession: CS20230722_CLUS_3653
   n_cells: 1
-  coverage: 0.004048582995951417
+  coverage: 0.004464285714285714
   purity: 1.0
-  f1: 0.00806451612903226
+  f1: 0.008888888888888887
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3654 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
   target_accession: CS20230722_CLUS_3654
   n_cells: 4
-  coverage: 0.016194331983805668
+  coverage: 0.017857142857142856
   purity: 1.0
-  f1: 0.03187250996015936
+  f1: 0.03508771929824561
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3655 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
   target_accession: CS20230722_CLUS_3655
   n_cells: 8
-  coverage: 0.032388663967611336
+  coverage: 0.03571428571428571
   purity: 1.0
-  f1: 0.06274509803921569
+  f1: 0.0689655172413793
   median_bootstrap: 1.0
   mean_bootstrap: 0.99
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3656 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
   target_accession: CS20230722_CLUS_3656
   n_cells: 10
-  coverage: 0.04048582995951417
+  coverage: 0.044642857142857144
   purity: 1.0
-  f1: 0.07782101167315175
+  f1: 0.08547008547008547
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3657 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
   target_accession: CS20230722_CLUS_3657
   n_cells: 7
-  coverage: 0.02834008097165992
+  coverage: 0.03125
   purity: 1.0
-  f1: 0.05511811023622048
+  f1: 0.06060606060606061
   median_bootstrap: 1.0
   mean_bootstrap: 0.9985714285714286
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3658 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_5
   target_accession: CS20230722_CLUS_3658
   n_cells: 2
-  coverage: 0.008097165991902834
+  coverage: 0.008928571428571428
   purity: 1.0
-  f1: 0.01606425702811245
+  f1: 0.017699115044247787
   median_bootstrap: 0.98
   mean_bootstrap: 0.98
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3659 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_5
   target_accession: CS20230722_CLUS_3659
   n_cells: 6
-  coverage: 0.024291497975708502
+  coverage: 0.026785714285714284
   purity: 1.0
-  f1: 0.04743083003952569
+  f1: 0.052173913043478265
   median_bootstrap: 1.0
   mean_bootstrap: 1.0
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3660 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_5
   target_accession: CS20230722_CLUS_3660
   n_cells: 5
-  coverage: 0.020242914979757085
+  coverage: 0.022321428571428572
   purity: 1.0
-  f1: 0.03968253968253968
+  f1: 0.043668122270742356
   median_bootstrap: 1.0
   mean_bootstrap: 0.9640000000000001
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3661 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_5
   target_accession: CS20230722_CLUS_3661
   n_cells: 2
-  coverage: 0.008097165991902834
+  coverage: 0.008928571428571428
   purity: 1.0
-  f1: 0.01606425702811245
+  f1: 0.017699115044247787
   median_bootstrap: 0.995
   mean_bootstrap: 0.995
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3662 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_5
   target_accession: CS20230722_CLUS_3662
   n_cells: 7
-  coverage: 0.02834008097165992
+  coverage: 0.03125
   purity: 1.0
-  f1: 0.05511811023622048
+  f1: 0.06060606060606061
   median_bootstrap: 1.0
   mean_bootstrap: 0.9714285714285714
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3667 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7
   target_accession: CS20230722_CLUS_3667
   n_cells: 19
-  coverage: 0.07692307692307693
+  coverage: 0.08482142857142858
   purity: 1.0
-  f1: 0.14285714285714288
+  f1: 0.15637860082304528
   median_bootstrap: 1.0
   mean_bootstrap: 0.9931578947368421
-- source_label: LGv/IGL GABA (GABA2-6)
+- source_label: LGv/IGL GABA (GABA3-6)
   taxonomy_level: CLUSTER
   taxonomy_rank: 0
   target_name: 3668 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7
   target_accession: CS20230722_CLUS_3668
   n_cells: 20
-  coverage: 0.08097165991902834
+  coverage: 0.08928571428571429
   purity: 1.0
-  f1: 0.14981273408239698
+  f1: 0.1639344262295082
   median_bootstrap: 1.0
   mean_bootstrap: 0.985
 - source_label: other (non-LGv/IGL GABA)

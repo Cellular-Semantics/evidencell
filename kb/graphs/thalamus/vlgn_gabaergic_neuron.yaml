@@ -278,28 +278,6 @@ nodes:
           authors note mouse microdissections are imperfect (quote
           237389962_93431f28). SUBSET: one of several LGv GABAergic clusters.
       - dataset_accession: GEO:GSE182211
-        source_label: GABA2
-        correspondence: SUBSET
-        sources:
-          - ref: "PMID:34473054"
-            method: "manual_full_text — Bakken et al. 2021 place mouse GABA2-6 outside dLGN, in IGL/LGv (Figure 4C); Figure 4C puts GABA2 (G2) in LGv only"
-            scope: "adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells"
-            quote_key: "237389962_6fbaf310"
-          - ref: "PMID:34473054"
-            method: "manual_full_text — Figure 4C legend: cluster locations from marker genes checked against Allen Brain Atlas ISH"
-            scope: "mouse dLGN and adjacent nuclei"
-            quote_key: "237389962_91b45608"
-        notes: >
-          Published GEO cluster_label GABA2 (26 cells; Figure 4A marker
-          Spata20; Supplementary file 4 lists Pax6 among its top markers;
-          2018 depositor label "vLGN Inh Spata20"). CAVEAT: only 3 of 26
-          cells came from the LGv dissection (20 dLGN-core, 3 shell), so the
-          dissection does not corroborate the paper's LGv placement. Pax6
-          marks prethalamic derivatives (LGv and zona incerta alike), so a
-          zona incerta identity for some GABA2 cells is not excluded. Declared
-          on the paper's Figure 4C assignment; drop this entry if a
-          paper-and-dissection-agree rule is preferred.
-      - dataset_accession: GEO:GSE182211
         source_label: GABA4
         correspondence: PARTIAL
         sources:
@@ -356,4 +334,18 @@ nodes:
       neurons, an excitatory output that does not fit a GABAergic population;
       the Re AXON_TARGET entry is therefore WEAK. Several projection targets
       (LHb, LPBN) are reported for vLGN/IGL pooled.
+
+      AT SOURCE SETS: Bakken et al. 2021 (GEO:GSE182211) cluster GABA2 is
+      deliberately not declared, although Figure 4C places it in LGv
+      (dropped 2026-11-30 at curator request, #249/#262). Only 3 of its 26
+      cells came from the LGv dissection (20 dLGN-core, 3 shell), so the
+      dissection does not corroborate the LGv placement, and 24 of 26 cells
+      land in WMBv1 supertype 0465 ZI Pax6 Gaba_7 (F1 0.96, purity 1.0, run
+      at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1). The cluster is most
+      likely zona incerta contamination rather than vLGN. The declared
+      clusters each have a large LGv-dissected share: GABA3 31/42, GABA5
+      65/126 (SUBSET) and GABA4 17/19 (PARTIAL). GABA2 was also removed
+      from the parent's pooled label (lgv_igl_gabaergic_neuron, now
+      "LGv/IGL GABA (GABA3-6)", 2026-12-01, #283). Details:
+      planning/content-notes/thalamus_bakken2021_labels.md.
 edges: []

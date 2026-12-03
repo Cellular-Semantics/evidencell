@@ -13,6 +13,8 @@ from pathlib import Path
 
 import yaml
 
+from evidencell._refs_models import SourceMethod
+from evidencell.quote_vocab import verification_errors
 from evidencell.references import (
     compute_quote_key,
     load_papers,
@@ -353,15 +355,6 @@ def check_quote_key_integrity(store: dict) -> list[str]:
 
 # ── Reference-store schema conformance ───────────────────────────────────────
 
-# The intended retrieval vocabulary. Held here rather than enforced as a schema
-# enum because 22 legacy quotes record an experimental method in this field;
-# mapping those onto retrieval values would invent provenance. Reported instead.
-SOURCE_METHODS = frozenset({
-    "asta_report", "asta_snippet", "europepmc_fulltext",
-    "targeted_fulltext_retrieval", "abstract_only", "primary",
-})
-
-
 def check_paper_record(corpus_id: str, record: dict) -> list[str]:
     """Validate one ``papers/{cid}.json`` payload as a `Paper`.
 
@@ -404,7 +397,7 @@ def _quote_schema_errors(quote_key: str, quote: object) -> list[str]:
             f"quote '{quote_key}': {'.'.join(str(x) for x in e['loc'])}: {e['msg']}"
             for e in exc.errors()
         ]
-    return []
+    return verification_errors(quote_key, quote)
 
 
 def check_quote_set(corpus_id: str, quotes: dict) -> list[str]:
@@ -445,30 +438,10 @@ def check_store_records(store: dict) -> list[str]:
     return errors
 
 
-def check_source_methods(store: dict) -> list[str]:
-    """Flag source_method values outside the intended vocabulary."""
-    errors: list[str] = []
-    for corpus_id, entry in store.items():
-        if corpus_id.startswith("_") or not isinstance(entry, dict):
-            continue
-        for quote_key, quote in (entry.get("quotes") or {}).items():
-            if not isinstance(quote, dict):
-                continue
-            value = quote.get("source_method")
-            if value and str(value).strip().lower() not in SOURCE_METHODS:
-                errors.append(
-                    f"quote '{quote_key}': source_method {value!r} is not a retrieval "
-                    f"method. Expected one of {sorted(SOURCE_METHODS)}. Experimental "
-                    f"methods describe how a finding was made, not how the text was "
-                    f"obtained."
-                )
-    return errors
-
-
 def check_source_documents(store: dict, known_sources: set[str]) -> list[str]:
-    """Report ASTA_REPORT quotes whose source document is unrecorded.
+    """Report DEEPSEARCH_REPORT quotes whose source document is unrecorded.
 
-    ASTA report text is ASTA's prose about a paper, not necessarily the paper's
+    Deep-research text is the report's prose about a paper, not necessarily the paper's
     own words, so knowing which report a passage came from is what makes it
     checkable at all.
 
@@ -495,7 +468,7 @@ def check_source_documents(store: dict, known_sources: set[str]) -> list[str]:
         for quote_key, quote in (entry.get("quotes") or {}).items():
             if not isinstance(quote, dict):
                 continue
-            if (quote.get("source_method") or "").lower() != "asta_report":
+            if quote.get("source_method") != SourceMethod.DEEPSEARCH_REPORT.value:
                 continue
             sid = quote.get("source_document")
             if not sid:
@@ -508,8 +481,8 @@ def check_source_documents(store: dict, known_sources: set[str]) -> list[str]:
 
     for corpus_id, n in sorted(unrecorded.items()):
         errors.append(
-            f"paper '{corpus_id}': {n} asta_report quote(s) with no "
-            f"source_document — the ASTA report they came from is unrecorded."
+            f"paper '{corpus_id}': {n} DEEPSEARCH_REPORT quote(s) with no "
+            f"source_document — the report they came from is unrecorded."
         )
     return errors
 
@@ -829,6 +802,14 @@ def _target_class_for_kb_path(file_path: Path) -> str | None:
     if sub == "annotation_transfer_runs":
         if name == "manifest.yaml":
             return "AnnotationTransferRun"
+        return None
+    if sub == "de_runs":
+        if name == "manifest.yaml":
+            return "DifferentialExpressionRun"
+        if name == "de_results.yaml":
+            return "DifferentialExpressionResultSet"
+        if name == "expr_results.yaml":
+            return "ExpressionComparisonResultSet"
         return None
     if sub == "taxonomy":
         # Per-level taxonomy YAMLs; gzipped variants supported.
@@ -1163,6 +1144,203 @@ def check_ontology_terms(
                 )
         errors.extend(prefix_errors)
     return errors, unavailable
+
+
+# ── Identifier links in free text ([name](ID)) ─────────────────────────────────
+
+# Fields whose free text may carry [name](ID) links that the hook checks.
+_LINKED_TEXT_FIELDS = ("comparator",)
+_LINK_RE = re.compile(r"\[([^\[\]]+)\]\(([^()\s]+)\)")
+# Leftovers that look like a link but did not parse as one, e.g. "[x](y]".
+_BROKEN_LINK_RE = re.compile(r"\[[^\[\]]*\]\s*\(|\]\(")
+_CURIE_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_.]*:[^\s]+$")
+
+
+def _linked_texts(obj, path: str = "") -> list[tuple[str, str]]:
+    """(path, text) for every _LINKED_TEXT_FIELDS string anywhere in obj."""
+    found: list[tuple[str, str]] = []
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            where = f"{path}.{key}" if path else str(key)
+            if key in _LINKED_TEXT_FIELDS and isinstance(value, str):
+                found.append((where, value))
+            else:
+                found.extend(_linked_texts(value, where))
+    elif isinstance(obj, list):
+        for i, item in enumerate(obj):
+            found.extend(_linked_texts(item, f"{path}[{i}]"))
+    return found
+
+
+def _names_match(name: str, labels: list[str]) -> bool:
+    """Case-insensitive match, allowing a plural "s" on either side."""
+    def norm(text: str) -> str:
+        return " ".join(text.casefold().split()).rstrip("s")
+    wanted = norm(name)
+    return any(norm(label) == wanted for label in labels if label)
+
+
+def check_identifier_links(
+    doc: dict,
+    oak_config_path: Path,
+) -> tuple[list[str], list[str]]:
+    """Check [name](ID) links in free-text fields such as MarkerSource.comparator.
+
+    Each link must parse; its ID must be a URL (not checked), an atlas
+    accession (resolved through node_lookup.get_node, name checked against the
+    taxonomy label) or an ontology CURIE (resolved through the OAK adapters in
+    conf/oak_config.yaml, name checked against the label and synonyms). An
+    ID is an atlas accession if node_lookup.get_node resolves it to an atlas
+    node, so any taxonomy's accession format works; a CURIE whose prefix is
+    not an ontology is tried as a prefixed accession (WMB:CS20230722_…). The
+    name check is what catches a real ID attached to the wrong name.
+
+    Returns (errors, unchecked). ``unchecked`` lists links whose ID could not
+    be looked up (no taxonomy DB, OAK data not on disk), for the hook's
+    "Checks NOT run" report: unresolvable is reported, never passed silently.
+    """
+    return check_link_texts(_linked_texts(doc), oak_config_path)
+
+
+def check_link_texts(
+    texts: list[tuple[str, str]],
+    oak_config_path: Path,
+    *,
+    taxonomy_id: str | None = None,
+) -> tuple[list[str], list[str]]:
+    """check_identifier_links over explicit (where, text) pairs. With
+    ``taxonomy_id``, an atlas accession must also belong to that taxonomy
+    (a DE run's cell set descriptions may only name its own taxonomy's
+    nodes)."""
+    errors: list[str] = []
+    unchecked: list[str] = []
+    curies: dict[str, list[tuple[str, str]]] = {}
+
+    for where, text in texts:
+        links = _LINK_RE.findall(text)
+        if _BROKEN_LINK_RE.search(_LINK_RE.sub("", text)):
+            errors.append(
+                f"{where}: malformed identifier link in {text!r}. "
+                "Write links as [name](ID)."
+            )
+        for name, target in links:
+            if target.startswith(("http://", "https://")):
+                continue
+            if _CURIE_RE.match(target):
+                curies.setdefault(target, []).append((where, name))
+            else:
+                _atlas_link_into(errors, unchecked, where, name, target, taxonomy_id)
+
+    if curies:
+        errors_c, unchecked_c = _check_curie_links(curies, oak_config_path, taxonomy_id)
+        errors.extend(errors_c)
+        unchecked.extend(unchecked_c)
+    return errors, unchecked
+
+
+def _atlas_link_into(errors: list[str], unchecked: list[str],
+                     where: str, name: str, target: str,
+                     taxonomy_id: str | None = None) -> None:
+    """Check [name](target) as an atlas-accession link; record the outcome."""
+    status, message = _check_atlas_link(name, target, taxonomy_id)
+    link = f"{where}: [{name}]({target})"
+    if status == "unchecked":
+        unchecked.append(f"{link} — {message}")
+    elif status == "not_found":
+        errors.append(f"{link} — the ID is not a URL, an atlas accession or an "
+                      f"ontology CURIE: {message}")
+    elif status == "error":
+        errors.append(f"{link} — {message}")
+
+
+def _check_atlas_link(name: str, accession: str,
+                      taxonomy_id: str | None = None) -> tuple[str, str]:
+    """(status, message) for one atlas-accession link. Status is "ok",
+    "unchecked" (taxonomy not available), "not_found" (no node has this id)
+    or "error".
+
+    Every failure of the lookup becomes a status, never an exception: the
+    pre-edit hook must return a verdict.
+    """
+    from evidencell import paths
+    from evidencell.kb_index import KbIndexError
+    from evidencell.node_lookup import NodeNotFoundError, get_node
+    from evidencell.taxonomy_db import TaxonomyDBUnavailable, UnknownTaxonomyError
+
+    try:
+        view = get_node(accession)
+    except NodeNotFoundError as exc:
+        return "not_found", str(exc)
+    except (UnknownTaxonomyError, paths.AmbiguousNodeError, KbIndexError) as exc:
+        return "error", str(exc)
+    except TaxonomyDBUnavailable:
+        return "unchecked", "taxonomy not available"
+    if view.kind != "atlas":
+        return "error", f"{accession!r} is a KB cell type node, not an atlas accession."
+    if taxonomy_id and view.taxonomy_id != taxonomy_id:
+        return "error", (f"{accession!r} is a node of {view.taxonomy_id}, not of this "
+                         f"run's taxonomy {taxonomy_id}.")
+    label = view.data.get("label") or ""
+    if not _names_match(name, [label]):
+        return "error", f"the name does not match the node's label {label!r}."
+    return "ok", ""
+
+
+def _check_curie_links(
+    curies: dict[str, list[tuple[str, str]]],
+    oak_config_path: Path,
+    taxonomy_id: str | None = None,
+) -> tuple[list[str], list[str]]:
+    errors: list[str] = []
+    unchecked: list[str] = []
+    adapters = _oak_adapters(oak_config_path)
+    if adapters is None:
+        return [], [f"{where}: [{name}]({curie}) — {oak_config_path} not found"
+                    for curie, uses in sorted(curies.items()) for where, name in uses]
+    project_root = oak_config_path.parent.parent
+    cache: dict[str, object] = {}
+    for curie, uses in sorted(curies.items()):
+        prefix = curie.split(":", 1)[0]
+        adapter_str = adapters.get(prefix)
+        if adapter_str is None:
+            # Not an ontology: a prefixed atlas accession (WMB:CS…), or wrong.
+            local = curie.split(":", 1)[1]
+            for where, name in uses:
+                status, message = _check_atlas_link(name, local, taxonomy_id)
+                link = f"{where}: [{name}]({curie})"
+                if status == "unchecked":
+                    unchecked.append(f"{link} — {message}")
+                elif status == "not_found":
+                    errors.append(f"{link} — prefix {prefix} is not an ontology in "
+                                  f"conf/oak_config.yaml, and {local!r} is not an "
+                                  "atlas accession.")
+                elif status == "error":
+                    errors.append(f"{link} — {message}")
+            continue
+        if not adapter_str or not _adapter_available(adapter_str, project_root):
+            unchecked.extend(f"{where}: [{name}]({curie}) — no OAK data for {prefix}"
+                             for where, name in uses)
+            continue
+        try:
+            if adapter_str not in cache:
+                from oaklib import get_adapter
+                cache[adapter_str] = get_adapter(adapter_str)
+            adapter = cache[adapter_str]
+            label = adapter.label(curie)
+            aliases = list(adapter.entity_aliases(curie) or []) if label else []
+        except Exception as exc:  # noqa: BLE001 - third-party adapter
+            unchecked.extend(f"{where}: [{name}]({curie}) — lookup failed: {exc}"
+                             for where, name in uses)
+            continue
+        for where, name in uses:
+            if not label:
+                errors.append(f"{where}: [{name}]({curie}) — the term does not resolve.")
+            elif not _names_match(name, [label, *aliases]):
+                errors.append(
+                    f"{where}: [{name}]({curie}) — the name matches neither the "
+                    f"label {label!r} nor a synonym."
+                )
+    return errors, unchecked
 
 
 # ── Markdown annotation parsing ────────────────────────────────────────────────

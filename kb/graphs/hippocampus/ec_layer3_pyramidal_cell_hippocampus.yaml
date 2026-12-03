@@ -50,6 +50,7 @@ nodes:
     definition_basis: CLASSICAL_MULTIMODAL
     id: ec_layer3_pyramidal_cell_hippocampus
     name: entorhinal cortex layer III PCP4-positive pyramidal cell
+    notes: 'AT evidence on the edges to CS20230722_SUPT_0036, CS20230722_SUPT_0037 withdrawn 2026-12-02 (#288): the Yao 2021 (GEO:GSE185862) "L3 IT ENT" F1 values came from an AT session whose output was never stored; the stored run at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1 has no L3 IT ENT cells. The edges are kept with their property comparisons; their verdicts are cleared. Re-run AT including entorhinal cells (#306), declare the source in at_source_sets, then re-map (#307).'
     nt_type:
       cl_terms:
         - id: CL:0000679
@@ -131,27 +132,9 @@ edges:
     taxonomy_type: CS20230722_SUPT_0036
     relationship: skos:closeMatch
     evidence:
-      - evidence_type: ANNOTATION_TRANSFER
-        run_ref: at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1
-        supports: SUPPORT
-        explanation: 'Annotation transfer of Yao 2021 (GSE185862) SSv4 hippocampal cells onto WMBv1 (CCN20230722) via local MapMyCells. Yao 2021 ''L3 IT ENT'' subclass cells (n=588), representing entorhinal cortex layer III IT projection neurons (including PCP4+ pyramidal cells projecting to CA1 and subiculum via the temporoammonic pathway), map to SUPT_0036 (L2/3 IT ENT Glut_4) with coverage=0.888 and F1=0.937. This is a strong, high-purity mapping. SUPT_0037 (L2/3 IT ENT Glut_5) accounts for a further 10.2% of L3 IT ENT cells. Together SUPT_0036+0037 cover 99.0% of L3 IT ENT cells.
-
-          '
-        source_dataset_accession: GEO:GSE185862
-        source_cluster_label: L3 IT ENT (Yao 2021 subclass)
-        n_cells_total: 588
-        target_atlas: WMBv1 (CCN20230722)
-        method: MapMyCells local (precomputed_stats CCN20230722)
-        metrics_by_level:
-          - taxonomy_level: SUPERTYPE
-            best_target_name: 0036 L2/3 IT ENT Glut_4
-            f1_score: 0.937
-            n_cells_mapped: 522
-            taxonomy_rank: 1
-            best_target_accession: CS20230722_SUPT_0036
-            coverage: 0.888
-            purity: 0.992
-        best_mapping_rank: 1
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0036 L2/3 IT ENT Glut_4; region_fraction_100um=0.984; strict region_fraction=0.937; completeness=exact.
     property_comparisons:
       - property: nt_type
         node_a_value: glutamatergic
@@ -168,14 +151,8 @@ edges:
         node_b_value: 'Pcp4: 10.57; cohort_pct 0.891; child-coverage 1.000'
         alignment: CONSISTENT
         notes: val=10.57; cohort percentile 0.891; child-cluster coverage 1.000
-    caveats:
-      - caveat_type: AMBIGUOUS_MAPPING
-        description: "CS20230722_SUPT_0036 and CS20230722_SUPT_0037 together capture 99.0% of Yao 2021 L3 IT ENT cells (TYPE_A_SPLITS). Secondary route to CS20230722_SUPT_0037 carries ).\n"
-      - caveat_type: OTHER
-        description: "NT type not asserted on CS20230722_SUPT_0036 — NT alignment NOT_ASSESSED. The mapping rests on annotation transfer (F1=0.94), region (region_fraction_100um=0.984), and Pcp4 transcript concordance; classical NT (glutamatergic) is inferred but not directly checkable on the atlas side.\n"
     unresolved_questions:
       - "Curator review of auto-repredication from deprecated evidencell:PartialOverlapMatch to skos:closeMatch (rule-3b, 2026-05-26) on edge_ec_layer3_pyramidal_cell_hippocampus_to_supt_0036.\n"
-      - "Whether the 10.2% L3 IT ENT split onto CS20230722_SUPT_0037 represents a lateral-vs-medial EC layer III subtype distinction or supertype-mean smoothing.\n"
     proposed_experiments:
       - "Cluster-level MapMyCells reanalysis targeting F1 >= 0.80 at CLUSTER level on rank-0 children of CS20230722_SUPT_0036 and CS20230722_SUPT_0037, to resolve whether a single child cluster carries the temporoammonic EC layer III population.\n"
       - "Retrograde-labelled CA1 stratum lacunosum-moleculare projecting EC layer III neurons subjected to targeted transcriptomic profiling or scRNA-seq (>=50 cells) to add projection-defined source provenance to the L3 IT ENT subclass identity.\n"
@@ -210,37 +187,18 @@ edges:
       region_fraction_100um: 0.984
       region_count_completeness: exact
       region_evidence: SELF
-    confidence: HIGH
-    confidence_score: 0.85
-    rationale: "[tier:STRONGEST] Yao 2021 L3 IT ENT subclass annotation transfer onto CS20230722_SUPT_0036 in at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1 gives F1=0.94 with coverage 0.888 and purity 0.992 (n=588 source cells); Pcp4 transcript on CS20230722_SUPT_0036 is in the top decile of the glutamatergic hippocampal cohort (mean 10.57, cohort_pct 0.891); MERFISH region_fraction_100um=0.984 places soma in entorhinal area medial part. 1 of 1 markers CONSISTENT.\n"
-    reconciliation_note: "Paired with edge_ec_layer3_pyramidal_cell_hippocampus_to_supt_0037 (10.2% secondary AT route; together 99.0% of L3 IT ENT cells) — kept as separate closeMatch edges rather than collapsing because the secondary route's \n"
-    rationale_generated_at: '2026-06-08T21:04:30+00:00'
     report_path: reports/hippocampus/ec_layer3_pyramidal_cell_hippocampus_summary.md
-    rationale_source_hash: b1ad5d07
+    caveats:
+      - caveat_type: OTHER
+        description: 'Annotation-transfer evidence withdrawn 2026-12-02 (#288): its Yao 2021 (GEO:GSE185862) "L3 IT ENT" figures came from an AT session whose output was never stored, and the stored run at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1 has no such cells. The gen-report verdict (confidence, rationale) rested on them and is cleared; re-run AT (#306), then re-map and regenerate the report (#307).'
   - id: edge_ec_layer3_pyramidal_cell_hippocampus_to_supt_0037
     lit_type: ec_layer3_pyramidal_cell_hippocampus
     taxonomy_type: CS20230722_SUPT_0037
     relationship: skos:closeMatch
     evidence:
-      - evidence_type: ANNOTATION_TRANSFER
-        run_ref: at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1
+      - evidence_type: ATLAS_METADATA
         supports: PARTIAL
-        explanation: 'Secondary target in Yao 2021 (GSE185862) SSv4 L3 IT ENT annotation transfer onto WMBv1 (CCN20230722) via local MapMyCells. SUPT_0037 (0037 L2/3 IT ENT Glut_5) captures 10.2% of L3 IT ENT cells (n≈60/588) with F1=0.177. Together with SUPT_0036 (F1=0.937, 88.8%), the two supertypes account for 99.0% of L3 IT ENT cells. Low F1 reflects lower coverage relative to SUPT_0036; purity is not separately reported for this secondary target in the available AT artifact.
-
-          '
-        source_dataset_accession: GEO:GSE185862
-        source_cluster_label: L3 IT ENT (Yao 2021 subclass)
-        n_cells_total: 588
-        target_atlas: WMBv1 (CCN20230722)
-        method: MapMyCells local (precomputed_stats CCN20230722)
-        metrics_by_level:
-          - taxonomy_level: SUPERTYPE
-            best_target_name: 0037 L2/3 IT ENT Glut_5
-            f1_score: 0.177
-            n_cells_mapped: 60
-            taxonomy_rank: 1
-            best_target_accession: CS20230722_SUPT_0037
-        best_mapping_rank: 1
+        explanation: Atlas node 0037 L2/3 IT ENT Glut_5; region_fraction_100um=0.943; strict region_fraction=0.906; completeness=exact.
     property_comparisons:
       - property: nt_type
         node_a_value: glutamatergic
@@ -257,15 +215,8 @@ edges:
         node_b_value: 'Pcp4: 9.44; cohort_pct 0.707; child-coverage 1.000'
         alignment: CONSISTENT
         notes: val=9.44; cohort percentile 0.707; child-cluster coverage 1.000
-    caveats:
-      - caveat_type: OTHER
-        description: "F1=0.18 is below the F1>=0.5 clean-mapping threshold; only 10.2% of L3 IT ENT cells route here and purity is not separately reported for this secondary target.\n"
-      - caveat_type: AMBIGUOUS_MAPPING
-        description: "Secondary route alongside primary CS20230722_SUPT_0036 route; the L3 IT ENT subclass splits across the two supertypes (TYPE_A_SPLITS).\n"
     unresolved_questions:
       - "Curator review of auto-repredication from deprecated evidencell:PartialOverlapMatch to skos:closeMatch (rule-3b, 2026-05-26) on edge_ec_layer3_pyramidal_cell_hippocampus_to_supt_0037.\n"
-    proposed_experiments:
-      - "Cluster-level MapMyCells on rank-0 children of CS20230722_SUPT_0037 (target F1 >= 0.50) to test whether the 10.2% split is concentrated on a single child cluster aligned with lateral EC layer 3 MERFISH localisation.\n"
     mapping_justification: semapv:ManualMappingCuration
     mapping_cardinality: "1:1"
     discovery_score:
@@ -297,13 +248,10 @@ edges:
       region_fraction_100um: 0.943
       region_count_completeness: exact
       region_evidence: SELF
-    confidence: MODERATE
-    confidence_score: 0.5
-    rationale: "[tier:NEXT] Secondary annotation transfer route in at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1: 10.2% of Yao 2021 L3 IT ENT cells route to CS20230722_SUPT_0037 with F1=0.18; together with the primary CS20230722_SUPT_0036 route the two supertypes account for 99.0% of L3 IT ENT cells. Pcp4 transcript mean 9.44 (cohort_pct 0.707); MERFISH region_fraction_100um=0.943 (entorhinal area, lateral part, layer 3). 1 of 1 markers CONSISTENT.\n"
-    reconciliation_note: "Paired with edge_ec_layer3_pyramidal_cell_hippocampus_to_supt_0036 as the primary route; predicate retained as closeMatch reflecting minority secondary mapping rather than collapsing to broadMatch because the two supertypes are siblings rather than supertype/parent.\n"
-    rationale_generated_at: '2026-06-08T21:04:30+00:00'
     report_path: reports/hippocampus/ec_layer3_pyramidal_cell_hippocampus_summary.md
-    rationale_source_hash: 13096dac
+    caveats:
+      - caveat_type: OTHER
+        description: 'Annotation-transfer evidence withdrawn 2026-12-02 (#288): its Yao 2021 (GEO:GSE185862) "L3 IT ENT" figures came from an AT session whose output was never stored, and the stored run at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1 has no such cells. The gen-report verdict (confidence, rationale) rested on them and is cleared; re-run AT (#306), then re-map and regenerate the report (#307).'
   - id: edge_ec_layer3_pyramidal_cell_hippocampus_to_CS20230722_CLUS_0014
     lit_type: ec_layer3_pyramidal_cell_hippocampus
     taxonomy_type: CS20230722_CLUS_0014

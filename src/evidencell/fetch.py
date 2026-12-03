@@ -19,7 +19,7 @@ Resolution is **offline-first**, in order:
 Layers 1–2 need no network, so the hook, CI and headless runs resolve without
 credentials. Layer 3 is best-effort: the keyless API is a shared, heavily
 rate-limited pool and returns 429 under normal load, so callers must treat a
-network miss as "unknown", never as "does not exist". Set `S2_API_KEY` to get a
+network miss as "unknown", never as "does not exist". Set `ASTA_API_KEY` (the Semantic Scholar / ASTA key) to get a
 private quota.
 
 `verify_pmid()` is a separate question — does this PMID exist at all? That goes
@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -161,8 +162,12 @@ def _from_api(corpus_ids: list[str], *, retries: int = 3) -> dict[str, Resolutio
     if not corpus_ids:
         return {}
     headers = {"Content-Type": "application/json"}
-    if key := os.environ.get("S2_API_KEY"):
+    if key := os.environ.get("ASTA_API_KEY"):
         headers["x-api-key"] = key
+    elif os.environ.get("S2_API_KEY"):
+        # The old name. Say so rather than drop to the keyless pool unnoticed.
+        print("WARNING: S2_API_KEY is no longer read; set ASTA_API_KEY instead "
+              "(same key). Using the keyless, rate-limited pool.", file=sys.stderr)
 
     body = json.dumps({"ids": [f"CorpusId:{c}" for c in corpus_ids]}).encode()
     url = f"{_S2_BATCH}?fields={urllib.parse.quote(_S2_FIELDS)}"

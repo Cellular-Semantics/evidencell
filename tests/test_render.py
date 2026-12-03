@@ -175,8 +175,8 @@ MINIMAL_REFS = {
                 "text": "Verbatim quote text from the paper.",
                 "section": "Results",
                 "claims": ["marker_Sst"],
-                "source_method": "asta_report",
-                "status": "validated",
+                "source_method": "DEEPSEARCH_REPORT",
+                "status": "VERIFIED", "verified_against": "UNRECORDED",
             }
         },
     },
@@ -194,8 +194,8 @@ MINIMAL_REFS = {
                 "text": "Another verbatim quote from a second paper.",
                 "section": "Discussion",
                 "claims": ["morphology"],
-                "source_method": "primary",
-                "status": "verified",
+                "source_method": "CURATOR_TRANSCRIBED",
+                "status": "VERIFIED", "verified_against": "CURATOR_TRANSCRIBED",
             }
         },
     },
