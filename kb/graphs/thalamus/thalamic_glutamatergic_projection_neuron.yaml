@@ -201,6 +201,78 @@ nodes:
           method: "transcriptomics integrated with anatomy and physiology"
           scope: "adult mouse thalamus — transcriptional identity tied to membrane properties"
           quote_key: "202579938_b1d68316"
+    at_source_sets:
+      - dataset_accession: GEO:GSE133912
+        source_label: cortex-projecting TC (all 5 systems)
+        correspondence: SUBSET
+        sources:
+          - ref: "PMID:31527803"
+            method: "manual_full_text — Methods: cells were labelled for manual dissection by retrograde viral or tracer injection into the projection field"
+            scope: "adult mouse thalamus, retrograde labelling from cortex"
+            quote_key: "202579938_fb2109fd"
+          - ref: "PMID:31527803"
+            method: "manual_full_text — Methods: only retrogradely labelled cells were collected for single-cell RNA-seq"
+            scope: "adult mouse thalamus, Smart-Seq2 single sorted cells"
+            quote_key: "202579938_717ed27e"
+          - ref: "PMID:31527803"
+            method: "manual_full_text — single-cell RNA-seq profiled thalamic neurons projecting to motor, somatosensory and visual cortex"
+            scope: "adult mouse thalamocortical projection systems"
+            quote_key: "202579938_7a08d6ac"
+          - ref: "PMID:31527803"
+            method: "manual_full_text — the single-cell set also covers the auditory and prefrontal projection systems"
+            scope: "adult mouse thalamocortical projection systems"
+            quote_key: "202579938_0401b688"
+          - ref: "PMID:31527803"
+            method: "manual_full_text — Figure 5 legend: only the major projection complex was collected per target; sparsely labelled midline cells avoided"
+            scope: "adult mouse thalamus, single-cell sampling"
+            quote_key: "202579938_9ec9148a"
+        notes: >
+          Derived label pooling all five published projection systems of
+          GSE133912 (metadata column Projection: Visual 429, Motor 477,
+          Prefrontal 388, Auditory 376, Somatosensory 282; 1,952 cells after
+          dropping 20 is_ODC cells), scored in run
+          at_run_20261127_phillips2019_pooled_mmc_wmbv1. Every cell was
+          retrogradely labelled from cortex and sorted, so every cell is a
+          thalamocortical projection neuron by design. SUBSET, not EXACT:
+          only the major projection complex for five cortical targets was
+          sampled, and sparse midline (tertiary) cells were avoided. The pool
+          therefore under-represents midline/intralaminar nuclei and omits
+          other cortical targets. The per-system labels are not declared on
+          nucleus-level nodes, because the nuclei dissected per system are
+          not recorded. Purity is 1.0 at every WMB target by construction,
+          since one label covers the whole dataset, so read coverage: 0.991
+          in class 18 TH Glut and 0.865 in subclass 151 TH Prkcd Grin2c Glut.
+          The rest of the confident subclass calls fall in other thalamic
+          glutamatergic subclasses.
+          WHY POOLED (2026-11-27, PR #265): this replaces the earlier
+          proposal of five per-system SUBSET entries (PR #211;
+          planning/content-notes/thalamus_phillips2019_at.md). Per-system
+          entries would each carry low class-level purity (18 TH Glut purity
+          0.15-0.25, F1 0.26-0.40). That dilution comes from the other four
+          systems, which are also members of this node, so it would understate
+          the node's correspondence to 18 TH Glut. They would also add five
+          correlated AT items to any one edge. The per-system and per-cluster
+          numbers stay available in runs
+          at_run_20261115_phillips2019_projection_mmc_wmbv1 and
+          at_run_20261115_phillips2019_syscluster_mmc_wmbv1, neither of which
+          is declared on any node.
+          FOLLOW-UPS (not declared):
+          (a) Nucleus-level nodes: per-system declarations wait for MGB, MD,
+          VA/VL and VB/PO nodes, and need the paper itself to name the
+          dissected nuclei, which its metadata and Supp. Table 3 do not.
+          Auditory -> MGB is the closest to paper-only support. Motor ->
+          VA/VL and Somatosensory -> VB+PO would be PARTIAL at best, since
+          each system spans 2+ nuclei.
+          (b) Not recommended: Visual on dlgn_relay_neuron, because Visual
+          spans LGd, LP and probably LD. Prefrontal -> MD, because the paper
+          does not establish it, and naming it from WMB landings (some
+          Prefrontal cells land in PVT-PT) would be circular.
+          (c) Per-system Seurat clusters (Vis_1...Pfr_4): never declare them
+          on nucleus nodes. The paper defines them "irrespective of nuclear
+          boundaries", and their nucleus readings come only from WMB.
+          (d) GEO:GSE133911 (same paper; pooled cells per dissected nucleus
+          and projection target) is the right AT source for nucleus-level
+          declarations, including dLGN.
     cl_mapping:
       cl_term:
         id: CL:4023068
@@ -255,4 +327,2818 @@ nodes:
       snRNA-seq is pooled for markers. Each source's species is in its scope. Previously the clade
       Euarchontoglires, inferred from the MeSH organisms of the cited primary papers (#216);
       narrowed to the species of the defining description per the schema's species rule.
-edges: []
+  - id: CS20230722_CLUS_2684
+    name: 2684 TH Prkcd Grin2c Glut_13
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2684
+  - id: CS20230722_CLUS_2635
+    name: 2635 CM-IAD-CL-PCN Sema5b Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2635
+  - id: CS20230722_CLUS_2677
+    name: 2677 TH Prkcd Grin2c Glut_10
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2677
+  - id: CS20230722_CLUS_2681
+    name: 2681 TH Prkcd Grin2c Glut_12
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2681
+  - id: CS20230722_CLUS_2682
+    name: 2682 TH Prkcd Grin2c Glut_12
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2682
+  - id: CS20230722_SUPT_0649
+    name: 0649 CM-IAD-CL-PCN Sema5b Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0649
+  - id: CS20230722_SUPT_0666
+    name: 0666 TH Prkcd Grin2c Glut_13
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0666
+  - id: CS20230722_SUPT_0665
+    name: 0665 TH Prkcd Grin2c Glut_12
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0665
+  - id: CS20230722_SUPT_0663
+    name: 0663 TH Prkcd Grin2c Glut_10
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0663
+  - id: CS20230722_SUPT_0654
+    name: 0654 TH Prkcd Grin2c Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0654
+  - id: CS20230722_SUBC_151
+    name: 151 TH Prkcd Grin2c Glut
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUBC_151
+  - id: CS20230722_SUBC_150
+    name: 150 CM-IAD-CL-PCN Sema5b Glut
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUBC_150
+  - id: CS20230722_SUBC_147
+    name: 147 AD Serpinb7 Glut
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUBC_147
+  - id: CS20230722_SUBC_154
+    name: 154 PF Fzd5 Glut
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUBC_154
+  - id: CS20230722_SUBC_146
+    name: 146 LH Pou4f1 Sox1 Glut
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUBC_146
+  - id: CS20230722_CLAS_18
+    name: 18 TH Glut
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLAS_18
+edges:
+  - id: edge_thalamic_glutamatergic_projection_neuron_to_CS20230722_CLUS_2684
+    lit_type: thalamic_glutamatergic_projection_neuron
+    taxonomy_type: CS20230722_CLUS_2684
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2684 TH Prkcd Grin2c Glut_13; region_fraction_100um=0.048; strict region_fraction=0.048.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE133912
+        source_cluster_label: cortex-projecting TC (all 5 systems)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of cortex-projecting TC (all 5 systems) to CS20230722_CLUS_2684 — best F1 0.996 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261127_phillips2019_pooled_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.9912008281573499
+            purity: 1.0
+            f1_score: 0.9955809721861191
+            n_cells_mapped: 1915
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 0.8652365236523653
+            purity: 1.0
+            f1_score: 0.927749926275435
+            n_cells_mapped: 1573
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0666 TH Prkcd Grin2c Glut_13
+            best_target_accession: CS20230722_SUPT_0666
+            coverage: 0.16760828625235405
+            purity: 1.0
+            f1_score: 0.2870967741935484
+            n_cells_mapped: 267
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 2684 TH Prkcd Grin2c Glut_13
+            best_target_accession: CS20230722_CLUS_2684
+            coverage: 0.0008278145695364238
+            purity: 1.0
+            f1_score: 0.0016542597187758478
+            n_cells_mapped: 1
+            median_bootstrap: 0.98
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: dorsal thalamus [UBERON:0004703]; ventral lateral nucleus of thalamus [UBERON:0001925]; medial dorsal nucleus of thalamus [UBERON:0002739]
+        node_b_value: Thalamus [MBA:549] count_100um=42 [painted]; Ventral anterior-lateral complex of the thalamus [MBA:629] count_100um=23 [painted]; Anteromedial nucleus [MBA:127] count_100um=21 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.048; strict region_fraction: 0.048; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.81; cohort_pct 0.953'
+        alignment: CONSISTENT
+        notes: val=9.81; cohort percentile 0.953; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 0.99; cohort_pct 0.806'
+        alignment: CONSISTENT
+        notes: val=0.99; cohort percentile 0.806; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 2.28; cohort_pct 0.698'
+        alignment: CONSISTENT
+        notes: val=2.28; cohort percentile 0.698; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 9.65; cohort_pct 0.992'
+        alignment: CONSISTENT
+        notes: val=9.65; cohort percentile 0.992; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb2
+        node_a_value: Calb2 — defining marker
+        node_b_value: 'Calb2: 0.31; cohort_pct 0.008'
+        alignment: CONSISTENT
+        notes: val=0.31; cohort percentile 0.008; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 10.11; cohort_pct 0.977'
+        alignment: CONSISTENT
+        notes: val=10.11; cohort percentile 0.977; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 10
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 10
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:362
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.80507138600184
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.953
+        - gene: Pvalb
+          val: 0.990368003293905
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.806
+        - gene: Tnnt1
+          val: 2.27673686889679
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.698
+        - gene: Calb1
+          val: 9.64846842324454
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.992
+        - gene: Calb2
+          val: 0.306305456728456
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.008
+        - gene: Necab1
+          val: 10.1116522801674
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.977
+      region_fraction: 0.048
+      region_fraction_100um: 0.048
+      region_evidence: SELF
+    confidence: UNCERTAIN
+    confidence_score: 0.15
+    rationale: "[tier:CUT] Only one cortex-projecting cell mapped to this cluster and its cells lie mostly outside the dorsal thalamic regions named for the classical type (region_fraction_100um 0.048); a single narrow cluster cannot stand for the family.\n"
+    rationale_generated_at: '2026-12-01T11:27:10+00:00'
+    report_path: reports/thalamus/thalamic_glutamatergic_projection_neuron_summary.md
+    rationale_source_hash: 81ef6d66
+  - id: edge_thalamic_glutamatergic_projection_neuron_to_CS20230722_CLUS_2635
+    lit_type: thalamic_glutamatergic_projection_neuron
+    taxonomy_type: CS20230722_CLUS_2635
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2635 CM-IAD-CL-PCN Sema5b Glut_1; region_fraction_100um=0.767; strict region_fraction=0.517.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE133912
+        source_cluster_label: cortex-projecting TC (all 5 systems)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of cortex-projecting TC (all 5 systems) to CS20230722_CLUS_2635 — best F1 0.996 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261127_phillips2019_pooled_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.9912008281573499
+            purity: 1.0
+            f1_score: 0.9955809721861191
+            n_cells_mapped: 1915
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 150 CM-IAD-CL-PCN Sema5b Glut
+            best_target_accession: CS20230722_SUBC_150
+            coverage: 0.04235423542354235
+            purity: 1.0
+            f1_score: 0.08126649076517149
+            n_cells_mapped: 77
+            median_bootstrap: 0.97
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0649 CM-IAD-CL-PCN Sema5b Glut_1
+            best_target_accession: CS20230722_SUPT_0649
+            coverage: 0.026365348399246705
+            purity: 1.0
+            f1_score: 0.05137614678899083
+            n_cells_mapped: 42
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 2635 CM-IAD-CL-PCN Sema5b Glut_1
+            best_target_accession: CS20230722_CLUS_2635
+            coverage: 0.012417218543046357
+            purity: 1.0
+            f1_score: 0.024529844644317247
+            n_cells_mapped: 15
+            median_bootstrap: 0.95
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: dorsal thalamus [UBERON:0004703]; ventral lateral nucleus of thalamus [UBERON:0001925]; medial dorsal nucleus of thalamus [UBERON:0002739]
+        node_b_value: Thalamus [MBA:549] count_100um=606 [painted]; Mediodorsal nucleus of thalamus [MBA:362] count_100um=465 [painted]; Central lateral nucleus of the thalamus [MBA:575] count_100um=306 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.767; strict region_fraction: 0.517; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.51; cohort_pct 0.775'
+        alignment: CONSISTENT
+        notes: val=9.51; cohort percentile 0.775; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 0.46; cohort_pct 0.636'
+        alignment: CONSISTENT
+        notes: val=0.46; cohort percentile 0.636; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 2.66; cohort_pct 0.713'
+        alignment: CONSISTENT
+        notes: val=2.66; cohort percentile 0.713; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 7.91; cohort_pct 0.721'
+        alignment: CONSISTENT
+        notes: val=7.91; cohort percentile 0.721; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb2
+        node_a_value: Calb2 — defining marker
+        node_b_value: 'Calb2: 2.89; cohort_pct 0.287'
+        alignment: APPROXIMATE
+        notes: val=2.89; cohort percentile 0.287; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 10.05; cohort_pct 0.961'
+        alignment: CONSISTENT
+        notes: val=10.05; cohort percentile 0.961; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 10
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 10
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:362
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.51302088434321
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.775
+        - gene: Pvalb
+          val: 0.456027923702008
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.636
+        - gene: Tnnt1
+          val: 2.65969858503622
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.713
+        - gene: Calb1
+          val: 7.91418360291951
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.721
+        - gene: Calb2
+          val: 2.88789404052214
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.287
+        - gene: Necab1
+          val: 10.0475418972615
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.961
+      region_fraction: 0.517
+      region_fraction_100um: 0.767
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] A single intralaminar/midline cluster; the pooled cells transfer to its subclass and supertype only marginally, so it is one narrow component of the family rather than the family.\n"
+    rationale_generated_at: '2026-12-01T11:27:10+00:00'
+    report_path: reports/thalamus/thalamic_glutamatergic_projection_neuron_summary.md
+    rationale_source_hash: 872d2f05
+  - id: edge_thalamic_glutamatergic_projection_neuron_to_CS20230722_CLUS_2677
+    lit_type: thalamic_glutamatergic_projection_neuron
+    taxonomy_type: CS20230722_CLUS_2677
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2677 TH Prkcd Grin2c Glut_10; region_fraction_100um=0.242; strict region_fraction=0.143.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE133912
+        source_cluster_label: cortex-projecting TC (all 5 systems)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of cortex-projecting TC (all 5 systems) to CS20230722_CLUS_2677 — best F1 0.996 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261127_phillips2019_pooled_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.9912008281573499
+            purity: 1.0
+            f1_score: 0.9955809721861191
+            n_cells_mapped: 1915
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 0.8652365236523653
+            purity: 1.0
+            f1_score: 0.927749926275435
+            n_cells_mapped: 1573
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0663 TH Prkcd Grin2c Glut_10
+            best_target_accession: CS20230722_SUPT_0663
+            coverage: 0.02573760200878845
+            purity: 1.0
+            f1_score: 0.05018359853121175
+            n_cells_mapped: 41
+            median_bootstrap: 0.97
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 2677 TH Prkcd Grin2c Glut_10
+            best_target_accession: CS20230722_CLUS_2677
+            coverage: 0.0016556291390728477
+            purity: 1.0
+            f1_score: 0.0033057851239669425
+            n_cells_mapped: 2
+            median_bootstrap: 0.96
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: dorsal thalamus [UBERON:0004703]; ventral lateral nucleus of thalamus [UBERON:0001925]; medial dorsal nucleus of thalamus [UBERON:0002739]
+        node_b_value: Thalamus [MBA:549] count_100um=697 [painted]; Parataenial nucleus [MBA:15] count_100um=554 [painted]; Paraventricular nucleus of the thalamus [MBA:149] count_100um=221 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.242; strict region_fraction: 0.143; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.52; cohort_pct 0.783'
+        alignment: CONSISTENT
+        notes: val=9.52; cohort percentile 0.783; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 3.46; cohort_pct 0.961'
+        alignment: CONSISTENT
+        notes: val=3.46; cohort percentile 0.961; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 8.31; cohort_pct 0.984; atlas category: MERFISH'
+        alignment: CONSISTENT
+        notes: val=8.31; cohort percentile 0.984; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 8.81; cohort_pct 0.915'
+        alignment: CONSISTENT
+        notes: val=8.81; cohort percentile 0.915; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb2
+        node_a_value: Calb2 — defining marker
+        node_b_value: 'Calb2: 2.89; cohort_pct 0.295'
+        alignment: APPROXIMATE
+        notes: val=2.89; cohort percentile 0.295; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 9.53; cohort_pct 0.767'
+        alignment: CONSISTENT
+        notes: val=9.53; cohort percentile 0.767; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 10
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 10
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:362
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.51760772598216
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.783
+        - gene: Pvalb
+          val: 3.46375484453271
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.961
+        - gene: Tnnt1
+          val: 8.30758787563375
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.984
+        - gene: Calb1
+          val: 8.81422753423034
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.915
+        - gene: Calb2
+          val: 2.892827964299
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.295
+        - gene: Necab1
+          val: 9.53204872015911
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.767
+      region_fraction: 0.143
+      region_fraction_100um: 0.242
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.15
+    rationale: "[tier:CUT] A single midline-region cluster receiving almost none of the pooled cortex-projecting cells; one narrow component of the family only.\n"
+    rationale_generated_at: '2026-12-01T11:27:10+00:00'
+    report_path: reports/thalamus/thalamic_glutamatergic_projection_neuron_summary.md
+    rationale_source_hash: 10a22a37
+  - id: edge_thalamic_glutamatergic_projection_neuron_to_CS20230722_CLUS_2681
+    lit_type: thalamic_glutamatergic_projection_neuron
+    taxonomy_type: CS20230722_CLUS_2681
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2681 TH Prkcd Grin2c Glut_12; region_fraction_100um=0.839; strict region_fraction=0.440.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE133912
+        source_cluster_label: cortex-projecting TC (all 5 systems)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of cortex-projecting TC (all 5 systems) to CS20230722_CLUS_2681 — best F1 0.996 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261127_phillips2019_pooled_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.9912008281573499
+            purity: 1.0
+            f1_score: 0.9955809721861191
+            n_cells_mapped: 1915
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 0.8652365236523653
+            purity: 1.0
+            f1_score: 0.927749926275435
+            n_cells_mapped: 1573
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0665 TH Prkcd Grin2c Glut_12
+            best_target_accession: CS20230722_SUPT_0665
+            coverage: 0.05524168236032643
+            purity: 1.0
+            f1_score: 0.10469958358120167
+            n_cells_mapped: 88
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 2681 TH Prkcd Grin2c Glut_12
+            best_target_accession: CS20230722_CLUS_2681
+            coverage: 0.023178807947019868
+            purity: 1.0
+            f1_score: 0.045307443365695796
+            n_cells_mapped: 28
+            median_bootstrap: 0.995
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: dorsal thalamus [UBERON:0004703]; ventral lateral nucleus of thalamus [UBERON:0001925]; medial dorsal nucleus of thalamus [UBERON:0002739]
+        node_b_value: Thalamus [MBA:549] count_100um=572 [painted]; Mediodorsal nucleus of thalamus [MBA:362] count_100um=480 [painted]; Intermediodorsal nucleus of the thalamus [MBA:59] count_100um=309 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.839; strict region_fraction: 0.440; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.47; cohort_pct 0.729'
+        alignment: CONSISTENT
+        notes: val=9.47; cohort percentile 0.729; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 0.11; cohort_pct 0.372'
+        alignment: APPROXIMATE
+        notes: val=0.11; cohort percentile 0.372; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 3.80; cohort_pct 0.806'
+        alignment: CONSISTENT
+        notes: val=3.80; cohort percentile 0.806; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 8.25; cohort_pct 0.798'
+        alignment: CONSISTENT
+        notes: val=8.25; cohort percentile 0.798; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb2
+        node_a_value: Calb2 — defining marker
+        node_b_value: 'Calb2: 6.39; cohort_pct 0.450'
+        alignment: APPROXIMATE
+        notes: val=6.39; cohort percentile 0.450; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 10.25; cohort_pct 0.992'
+        alignment: CONSISTENT
+        notes: val=10.25; cohort percentile 0.992; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 10
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 10
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:362
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.46879926923819
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.729
+        - gene: Pvalb
+          val: 0.11179313186566
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.372
+        - gene: Tnnt1
+          val: 3.7963058826162
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.806
+        - gene: Calb1
+          val: 8.25439800358464
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.798
+        - gene: Calb2
+          val: 6.38542221642817
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.45
+        - gene: Necab1
+          val: 10.2467758349
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.992
+      region_fraction: 0.44
+      region_fraction_100um: 0.839
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] A single mediodorsal-region cluster receiving a small share of the pooled cells; one narrow component of the family only.\n"
+    rationale_generated_at: '2026-12-01T11:27:10+00:00'
+    report_path: reports/thalamus/thalamic_glutamatergic_projection_neuron_summary.md
+    rationale_source_hash: dc8e3a14
+  - id: edge_thalamic_glutamatergic_projection_neuron_to_CS20230722_CLUS_2682
+    lit_type: thalamic_glutamatergic_projection_neuron
+    taxonomy_type: CS20230722_CLUS_2682
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2682 TH Prkcd Grin2c Glut_12; region_fraction_100um=0.700; strict region_fraction=0.409.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE133912
+        source_cluster_label: cortex-projecting TC (all 5 systems)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of cortex-projecting TC (all 5 systems) to CS20230722_CLUS_2682 — best F1 0.996 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261127_phillips2019_pooled_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.9912008281573499
+            purity: 1.0
+            f1_score: 0.9955809721861191
+            n_cells_mapped: 1915
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 0.8652365236523653
+            purity: 1.0
+            f1_score: 0.927749926275435
+            n_cells_mapped: 1573
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0665 TH Prkcd Grin2c Glut_12
+            best_target_accession: CS20230722_SUPT_0665
+            coverage: 0.05524168236032643
+            purity: 1.0
+            f1_score: 0.10469958358120167
+            n_cells_mapped: 88
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 2682 TH Prkcd Grin2c Glut_12
+            best_target_accession: CS20230722_CLUS_2682
+            coverage: 0.028145695364238412
+            purity: 1.0
+            f1_score: 0.05475040257648953
+            n_cells_mapped: 34
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: dorsal thalamus [UBERON:0004703]; ventral lateral nucleus of thalamus [UBERON:0001925]; medial dorsal nucleus of thalamus [UBERON:0002739]
+        node_b_value: Thalamus [MBA:549] count_100um=567 [painted]; Mediodorsal nucleus of thalamus [MBA:362] count_100um=397 [painted]; Paraventricular nucleus of the thalamus [MBA:149] count_100um=261 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.700; strict region_fraction: 0.409; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.61; cohort_pct 0.814'
+        alignment: CONSISTENT
+        notes: val=9.61; cohort percentile 0.814; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 0.24; cohort_pct 0.496'
+        alignment: APPROXIMATE
+        notes: val=0.24; cohort percentile 0.496; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 2.13; cohort_pct 0.690'
+        alignment: CONSISTENT
+        notes: val=2.13; cohort percentile 0.690; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 7.47; cohort_pct 0.636'
+        alignment: CONSISTENT
+        notes: val=7.47; cohort percentile 0.636; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb2
+        node_a_value: Calb2 — defining marker
+        node_b_value: 'Calb2: 8.02; cohort_pct 0.566; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=8.02; cohort percentile 0.566; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 10.21; cohort_pct 0.984'
+        alignment: CONSISTENT
+        notes: val=10.21; cohort percentile 0.984; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 10
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 10
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:362
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.61042906699478
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.814
+        - gene: Pvalb
+          val: 0.242073467734798
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.496
+        - gene: Tnnt1
+          val: 2.12794085623243
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.69
+        - gene: Calb1
+          val: 7.471097052672
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.636
+        - gene: Calb2
+          val: 8.02089522029319
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.566
+        - gene: Necab1
+          val: 10.210151205825
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.984
+      region_fraction: 0.409
+      region_fraction_100um: 0.7
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] A single mediodorsal-region cluster receiving a small share of the pooled cells; one narrow component of the family only.\n"
+    rationale_generated_at: '2026-12-01T11:27:10+00:00'
+    report_path: reports/thalamus/thalamic_glutamatergic_projection_neuron_summary.md
+    rationale_source_hash: 06f0dffe
+  - id: edge_thalamic_glutamatergic_projection_neuron_to_CS20230722_SUPT_0649
+    lit_type: thalamic_glutamatergic_projection_neuron
+    taxonomy_type: CS20230722_SUPT_0649
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0649 CM-IAD-CL-PCN Sema5b Glut_1; region_fraction_100um=0.751; strict region_fraction=0.472.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE133912
+        source_cluster_label: cortex-projecting TC (all 5 systems)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of cortex-projecting TC (all 5 systems) to CS20230722_SUPT_0649 — best F1 0.996 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261127_phillips2019_pooled_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.9912008281573499
+            purity: 1.0
+            f1_score: 0.9955809721861191
+            n_cells_mapped: 1915
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 150 CM-IAD-CL-PCN Sema5b Glut
+            best_target_accession: CS20230722_SUBC_150
+            coverage: 0.04235423542354235
+            purity: 1.0
+            f1_score: 0.08126649076517149
+            n_cells_mapped: 77
+            median_bootstrap: 0.97
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0649 CM-IAD-CL-PCN Sema5b Glut_1
+            best_target_accession: CS20230722_SUPT_0649
+            coverage: 0.026365348399246705
+            purity: 1.0
+            f1_score: 0.05137614678899083
+            n_cells_mapped: 42
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dorsal thalamus [UBERON:0004703]; ventral lateral nucleus of thalamus [UBERON:0001925]; medial dorsal nucleus of thalamus [UBERON:0002739]
+        node_b_value: Thalamus [MBA:549] count_100um=1328 [painted]; Mediodorsal nucleus of thalamus [MBA:362] count_100um=997 [painted]; Central lateral nucleus of the thalamus [MBA:575] count_100um=511 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.751; strict region_fraction: 0.472; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.58; cohort_pct 0.837; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.58; cohort percentile 0.837; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 0.83; cohort_pct 0.776; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.83; cohort percentile 0.776; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 2.46; cohort_pct 0.673; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.46; cohort percentile 0.673; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 7.72; cohort_pct 0.694; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.72; cohort percentile 0.694; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb2
+        node_a_value: Calb2 — defining marker
+        node_b_value: 'Calb2: 2.72; cohort_pct 0.204; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=2.72; cohort percentile 0.204; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 9.87; cohort_pct 0.959; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.87; cohort percentile 0.959; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 10
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 10
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:362
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.584448128599178
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.837
+          coverage: 1.0
+        - gene: Pvalb
+          val: 0.8251115644262803
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.776
+          coverage: 1.0
+        - gene: Tnnt1
+          val: 2.4614280765033447
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.673
+          coverage: 1.0
+        - gene: Calb1
+          val: 7.71823083214307
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.694
+          coverage: 1.0
+        - gene: Calb2
+          val: 2.7185746130985358
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.204
+          coverage: 1.0
+        - gene: Necab1
+          val: 9.86898007985351
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.959
+          coverage: 1.0
+      region_fraction: 0.472
+      region_fraction_100um: 0.751
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] An intralaminar/midline supertype receiving a small share of the pooled cells; it is one narrow component of the family rather than the family.\n"
+    rationale_generated_at: '2026-12-01T11:27:10+00:00'
+    report_path: reports/thalamus/thalamic_glutamatergic_projection_neuron_summary.md
+    rationale_source_hash: f791a3ac
+  - id: edge_thalamic_glutamatergic_projection_neuron_to_CS20230722_SUPT_0666
+    lit_type: thalamic_glutamatergic_projection_neuron
+    taxonomy_type: CS20230722_SUPT_0666
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0666 TH Prkcd Grin2c Glut_13; region_fraction_100um=0.113; strict region_fraction=0.059.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE133912
+        source_cluster_label: cortex-projecting TC (all 5 systems)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of cortex-projecting TC (all 5 systems) to CS20230722_SUPT_0666 — best F1 0.996 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261127_phillips2019_pooled_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.9912008281573499
+            purity: 1.0
+            f1_score: 0.9955809721861191
+            n_cells_mapped: 1915
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 0.8652365236523653
+            purity: 1.0
+            f1_score: 0.927749926275435
+            n_cells_mapped: 1573
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0666 TH Prkcd Grin2c Glut_13
+            best_target_accession: CS20230722_SUPT_0666
+            coverage: 0.16760828625235405
+            purity: 1.0
+            f1_score: 0.2870967741935484
+            n_cells_mapped: 267
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dorsal thalamus [UBERON:0004703]; ventral lateral nucleus of thalamus [UBERON:0001925]; medial dorsal nucleus of thalamus [UBERON:0002739]
+        node_b_value: Thalamus [MBA:549] count_100um=3328 [painted]; Ventral anterior-lateral complex of the thalamus [MBA:629] count_100um=1542 [painted]; Ventral medial nucleus of the thalamus [MBA:685] count_100um=1167 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.113; strict region_fraction: 0.059; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.53; cohort_pct 0.755; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.53; cohort percentile 0.755; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 3.62; cohort_pct 0.959; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.62; cohort percentile 0.959; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 2.67; cohort_pct 0.694; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.67; cohort percentile 0.694; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 7.36; cohort_pct 0.633; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.36; cohort percentile 0.633; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb2
+        node_a_value: Calb2 — defining marker
+        node_b_value: 'Calb2: 0.42; cohort_pct 0.082; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.42; cohort percentile 0.082; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 6.47; cohort_pct 0.571; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.47; cohort percentile 0.571; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 10
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 10
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:362
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.534229921963611
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.755
+          coverage: 1.0
+        - gene: Pvalb
+          val: 3.617483645357717
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.959
+          coverage: 1.0
+        - gene: Tnnt1
+          val: 2.666558541143596
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.694
+          coverage: 1.0
+        - gene: Calb1
+          val: 7.360947799410184
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.633
+          coverage: 1.0
+        - gene: Calb2
+          val: 0.4194528580413654
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.082
+          coverage: 1.0
+        - gene: Necab1
+          val: 6.468368004787386
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.571
+          coverage: 1.0
+      region_fraction: 0.059
+      region_fraction_100um: 0.113
+      region_evidence: SELF
+      at_signal:
+        f1: 0.2870967741935484
+        n_cells: 267
+        target_level: supertype
+        target_name: 0666 TH Prkcd Grin2c Glut_13
+        score: 1
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] The best-scoring supertype still captures only a minority of pooled cells (coverage 0.17) and its location is approximate; it is a component of the subclass-level mapping rather than an independent match.\n"
+    rationale_generated_at: '2026-12-01T11:27:10+00:00'
+    report_path: reports/thalamus/thalamic_glutamatergic_projection_neuron_summary.md
+    rationale_source_hash: 994799b8
+  - id: edge_thalamic_glutamatergic_projection_neuron_to_CS20230722_SUPT_0665
+    lit_type: thalamic_glutamatergic_projection_neuron
+    taxonomy_type: CS20230722_SUPT_0665
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0665 TH Prkcd Grin2c Glut_12; region_fraction_100um=0.770; strict region_fraction=0.424.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE133912
+        source_cluster_label: cortex-projecting TC (all 5 systems)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of cortex-projecting TC (all 5 systems) to CS20230722_SUPT_0665 — best F1 0.996 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261127_phillips2019_pooled_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.9912008281573499
+            purity: 1.0
+            f1_score: 0.9955809721861191
+            n_cells_mapped: 1915
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 0.8652365236523653
+            purity: 1.0
+            f1_score: 0.927749926275435
+            n_cells_mapped: 1573
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0665 TH Prkcd Grin2c Glut_12
+            best_target_accession: CS20230722_SUPT_0665
+            coverage: 0.05524168236032643
+            purity: 1.0
+            f1_score: 0.10469958358120167
+            n_cells_mapped: 88
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dorsal thalamus [UBERON:0004703]; ventral lateral nucleus of thalamus [UBERON:0001925]; medial dorsal nucleus of thalamus [UBERON:0002739]
+        node_b_value: Thalamus [MBA:549] count_100um=1139 [painted]; Mediodorsal nucleus of thalamus [MBA:362] count_100um=877 [painted]; Intermediodorsal nucleus of the thalamus [MBA:59] count_100um=488 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.770; strict region_fraction: 0.424; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.54; cohort_pct 0.776; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.54; cohort percentile 0.776; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 0.18; cohort_pct 0.449; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=0.18; cohort percentile 0.449; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 2.96; cohort_pct 0.714; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.96; cohort percentile 0.714; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 7.86; cohort_pct 0.776; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.86; cohort percentile 0.776; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb2
+        node_a_value: Calb2 — defining marker
+        node_b_value: 'Calb2: 7.20; cohort_pct 0.592; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=7.20; cohort percentile 0.592; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.964)'
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 10.23; cohort_pct 0.980; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=10.23; cohort percentile 0.980; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.964)'
+    caveats: []
+    discovery_score:
+      score: 10
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 10
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:362
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.539614168116485
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.776
+          coverage: 1.0
+        - gene: Pvalb
+          val: 0.17693329980022898
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.449
+          coverage: 1.0
+        - gene: Tnnt1
+          val: 2.962123369424315
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.714
+          coverage: 1.0
+        - gene: Calb1
+          val: 7.86274752812832
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.776
+          coverage: 1.0
+        - gene: Calb2
+          val: 7.20315871836068
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.592
+          coverage: 1.0
+        - gene: Necab1
+          val: 10.2284635203625
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.98
+          coverage: 1.0
+      region_fraction: 0.424
+      region_fraction_100um: 0.77
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] A mediodorsal-region supertype receiving a small share of the pooled cells; one narrow component of the family only.\n"
+    rationale_generated_at: '2026-12-01T11:27:10+00:00'
+    report_path: reports/thalamus/thalamic_glutamatergic_projection_neuron_summary.md
+    rationale_source_hash: 2dd31012
+  - id: edge_thalamic_glutamatergic_projection_neuron_to_CS20230722_SUPT_0663
+    lit_type: thalamic_glutamatergic_projection_neuron
+    taxonomy_type: CS20230722_SUPT_0663
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0663 TH Prkcd Grin2c Glut_10; region_fraction_100um=0.741; strict region_fraction=0.624.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE133912
+        source_cluster_label: cortex-projecting TC (all 5 systems)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of cortex-projecting TC (all 5 systems) to CS20230722_SUPT_0663 — best F1 0.996 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261127_phillips2019_pooled_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.9912008281573499
+            purity: 1.0
+            f1_score: 0.9955809721861191
+            n_cells_mapped: 1915
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 0.8652365236523653
+            purity: 1.0
+            f1_score: 0.927749926275435
+            n_cells_mapped: 1573
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0663 TH Prkcd Grin2c Glut_10
+            best_target_accession: CS20230722_SUPT_0663
+            coverage: 0.02573760200878845
+            purity: 1.0
+            f1_score: 0.05018359853121175
+            n_cells_mapped: 41
+            median_bootstrap: 0.97
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dorsal thalamus [UBERON:0004703]; ventral lateral nucleus of thalamus [UBERON:0001925]; medial dorsal nucleus of thalamus [UBERON:0002739]
+        node_b_value: Thalamus [MBA:549] count_100um=2980 [painted]; Mediodorsal nucleus of thalamus [MBA:362] count_100um=2209 [painted]; Parataenial nucleus [MBA:15] count_100um=562 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.741; strict region_fraction: 0.624; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.38; cohort_pct 0.714; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.38; cohort percentile 0.714; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 2.00; cohort_pct 0.918; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.00; cohort percentile 0.918; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 6.84; cohort_pct 0.918; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.84; cohort percentile 0.918; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 8.45; cohort_pct 0.959; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.45; cohort percentile 0.959; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb2
+        node_a_value: Calb2 — defining marker
+        node_b_value: 'Calb2: 2.98; cohort_pct 0.286; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=2.98; cohort percentile 0.286; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 9.61; cohort_pct 0.837; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.61; cohort percentile 0.837; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 10
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 10
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:362
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.379197670872545
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.714
+          coverage: 1.0
+        - gene: Pvalb
+          val: 1.9976047888898707
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.918
+          coverage: 1.0
+        - gene: Tnnt1
+          val: 6.83838620091921
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.918
+          coverage: 1.0
+        - gene: Calb1
+          val: 8.44732165764998
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.959
+          coverage: 1.0
+        - gene: Calb2
+          val: 2.97673649886305
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.286
+          coverage: 1.0
+        - gene: Necab1
+          val: 9.607564448180046
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.837
+          coverage: 1.0
+      region_fraction: 0.624
+      region_fraction_100um: 0.741
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.15
+    rationale: "[tier:CUT] A midline/mediodorsal-region supertype receiving almost none of the pooled cells; one narrow component of the family only.\n"
+    rationale_generated_at: '2026-12-01T11:27:10+00:00'
+    report_path: reports/thalamus/thalamic_glutamatergic_projection_neuron_summary.md
+    rationale_source_hash: 31ab141e
+  - id: edge_thalamic_glutamatergic_projection_neuron_to_CS20230722_SUPT_0654
+    lit_type: thalamic_glutamatergic_projection_neuron
+    taxonomy_type: CS20230722_SUPT_0654
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0654 TH Prkcd Grin2c Glut_1; region_fraction_100um=0.035; strict region_fraction=0.031.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE133912
+        source_cluster_label: cortex-projecting TC (all 5 systems)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of cortex-projecting TC (all 5 systems) to CS20230722_SUPT_0654 — best F1 0.996 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261127_phillips2019_pooled_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.9912008281573499
+            purity: 1.0
+            f1_score: 0.9955809721861191
+            n_cells_mapped: 1915
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 0.8652365236523653
+            purity: 1.0
+            f1_score: 0.927749926275435
+            n_cells_mapped: 1573
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0654 TH Prkcd Grin2c Glut_1
+            best_target_accession: CS20230722_SUPT_0654
+            coverage: 0.09918392969240426
+            purity: 1.0
+            f1_score: 0.18046830382638493
+            n_cells_mapped: 158
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dorsal thalamus [UBERON:0004703]; ventral lateral nucleus of thalamus [UBERON:0001925]; medial dorsal nucleus of thalamus [UBERON:0002739]
+        node_b_value: Thalamus [MBA:549] count_100um=17353 [painted]; Ventral posteromedial nucleus of the thalamus [MBA:733] count_100um=8283 [painted]; Posterior complex of the thalamus [MBA:1020] count_100um=4813 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.035; strict region_fraction: 0.031; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.01; cohort_pct 0.551; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.01; cohort percentile 0.551; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 5.77; cohort_pct 0.980; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=5.77; cohort percentile 0.980; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.964)'
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 8.52; cohort_pct 0.980; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.52; cohort percentile 0.980; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 3.60; cohort_pct 0.286; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=3.60; cohort percentile 0.286; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb2
+        node_a_value: Calb2 — defining marker
+        node_b_value: 'Calb2: 0.32; cohort_pct 0.041; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.32; cohort percentile 0.041; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 0.25; cohort_pct 0.020; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.25; cohort percentile 0.020; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 9
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 10
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:362
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.01187026786204
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.551
+          coverage: 1.0
+        - gene: Pvalb
+          val: 5.77242979458627
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.98
+          coverage: 1.0
+        - gene: Tnnt1
+          val: 8.5158935683636
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.98
+          coverage: 1.0
+        - gene: Calb1
+          val: 3.59789066899518
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.286
+          coverage: 1.0
+        - gene: Calb2
+          val: 0.3189768039272355
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.041
+          coverage: 1.0
+        - gene: Necab1
+          val: 0.24892018645108552
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.02
+          coverage: 1.0
+      region_fraction: 0.031
+      region_fraction_100um: 0.035
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.2
+    rationale: "[tier:CUT] A large somatosensory-thalamus supertype whose location is discordant with the dorsal-thalamic regions named for the classical type and which captures a small share of pooled cells.\n"
+    rationale_generated_at: '2026-12-01T11:27:10+00:00'
+    report_path: reports/thalamus/thalamic_glutamatergic_projection_neuron_summary.md
+    rationale_source_hash: fa984d36
+  - id: edge_thalamic_glutamatergic_projection_neuron_to_CS20230722_SUBC_151
+    lit_type: thalamic_glutamatergic_projection_neuron
+    taxonomy_type: CS20230722_SUBC_151
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 151 TH Prkcd Grin2c Glut; region_fraction_100um=0.121; strict region_fraction=0.087.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: SUPPORT
+        source_dataset_accession: GEO:GSE133912
+        source_cluster_label: cortex-projecting TC (all 5 systems)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of cortex-projecting TC (all 5 systems) to CS20230722_SUBC_151 — best F1 0.996 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261127_phillips2019_pooled_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.9912008281573499
+            purity: 1.0
+            f1_score: 0.9955809721861191
+            n_cells_mapped: 1915
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 0.8652365236523653
+            purity: 1.0
+            f1_score: 0.927749926275435
+            n_cells_mapped: 1573
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: dorsal thalamus [UBERON:0004703]; ventral lateral nucleus of thalamus [UBERON:0001925]; medial dorsal nucleus of thalamus [UBERON:0002739]
+        node_b_value: Thalamus [MBA:549] count_100um=39267 [painted]; Ventral posteromedial nucleus of the thalamus [MBA:733] count_100um=8726 [painted]; Posterior complex of the thalamus [MBA:1020] count_100um=7233 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.121; strict region_fraction: 0.087; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.19; cohort_pct 0.688; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.19; cohort percentile 0.688; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 1.40; cohort_pct 0.875; child-coverage 0.929'
+        alignment: CONSISTENT
+        notes: val=1.40; cohort percentile 0.875; child-cluster coverage 0.929; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 5.15; cohort_pct 0.938; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=5.15; cohort percentile 0.938; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.938)'
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 7.05; cohort_pct 0.812; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.05; cohort percentile 0.812; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb2
+        node_a_value: Calb2 — defining marker
+        node_b_value: 'Calb2: 3.63; cohort_pct 0.375; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=3.63; cohort percentile 0.375; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 7.04; cohort_pct 0.750; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.04; cohort percentile 0.750; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: SINGLE_DATASET
+        description: "Single retrograde-tracing dataset; only the major projection complex per cortical target was sampled, so the dominance of this subclass partly reflects sampling.\n"
+      - caveat_type: DISCORDANT_ANATOMY
+        description: "Atlas location is dominated by somatosensory-related nuclei, which are within the family but only approximately match the regions named on the classical node.\n"
+    discovery_score:
+      score: 10
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 8
+      rank: 2
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 2
+          n_members: 5
+          filters:
+            - region=MBA:362
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.18820978864026
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.688
+          coverage: 1.0
+        - gene: Pvalb
+          val: 1.3953198149433201
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.964
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.875
+          coverage: 0.929
+        - gene: Tnnt1
+          val: 5.153375142472154
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.938
+          coverage: 1.0
+        - gene: Calb1
+          val: 7.054686959892204
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.812
+          coverage: 1.0
+        - gene: Calb2
+          val: 3.6332212953314666
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.375
+          coverage: 1.0
+        - gene: Necab1
+          val: 7.039068555092012
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.75
+          coverage: 1.0
+      region_fraction: 0.087
+      region_fraction_100um: 0.121
+      region_evidence: SELF
+      at_signal:
+        f1: 0.927749926275435
+        n_cells: 1573
+        target_level: subclass
+        target_name: 151 TH Prkcd Grin2c Glut
+        score: 3
+    confidence: MODERATE
+    confidence_score: 0.55
+    rationale: "[tier:NEXT] Annotation transfer (at_run_20261127_phillips2019_pooled_mmc_wmbv1) places 1,573 of the pooled cortex-projecting cells on CS20230722_SUBC_151 (F1=0.93, coverage 0.87), the dominant subclass of the family; 5 of 6 markers CONSISTENT (Calb2 APPROXIMATE). The subclass is narrower than the family, which also includes midline and intralaminar subclasses, so the mapping is narrowMatch. Location is APPROXIMATE (region_fraction_100um: 0.12).\n"
+    reconciliation_note: "Paired with the class-level close match to CS20230722_CLAS_18; this subclass is the largest component of the family in the sampled cells, not the whole family.\n"
+    mapping_cardinality: "n:1"
+    proposed_experiments:
+      - "Repeat annotation transfer with a dataset sampling midline and intralaminar nuclei to estimate the share of the family outside this subclass.\n"
+    rationale_generated_at: '2026-12-01T11:27:10+00:00'
+    report_path: reports/thalamus/thalamic_glutamatergic_projection_neuron_summary.md
+    unresolved_questions:
+      - "Is the family better represented as several subclass-level nodes than as one node?\n"
+    rationale_source_hash: 24ac22ca
+  - id: edge_thalamic_glutamatergic_projection_neuron_to_CS20230722_SUBC_150
+    lit_type: thalamic_glutamatergic_projection_neuron
+    taxonomy_type: CS20230722_SUBC_150
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 150 CM-IAD-CL-PCN Sema5b Glut; region_fraction_100um=0.607; strict region_fraction=0.357.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE133912
+        source_cluster_label: cortex-projecting TC (all 5 systems)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of cortex-projecting TC (all 5 systems) to CS20230722_SUBC_150 — best F1 0.996 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261127_phillips2019_pooled_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.9912008281573499
+            purity: 1.0
+            f1_score: 0.9955809721861191
+            n_cells_mapped: 1915
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 150 CM-IAD-CL-PCN Sema5b Glut
+            best_target_accession: CS20230722_SUBC_150
+            coverage: 0.04235423542354235
+            purity: 1.0
+            f1_score: 0.08126649076517149
+            n_cells_mapped: 77
+            median_bootstrap: 0.97
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: dorsal thalamus [UBERON:0004703]; ventral lateral nucleus of thalamus [UBERON:0001925]; medial dorsal nucleus of thalamus [UBERON:0002739]
+        node_b_value: Thalamus [MBA:549] count_100um=3498 [painted]; Mediodorsal nucleus of thalamus [MBA:362] count_100um=2123 [painted]; Central medial nucleus of the thalamus [MBA:599] count_100um=1133 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.607; strict region_fraction: 0.357; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.66; cohort_pct 0.938; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=9.66; cohort percentile 0.938; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.938)'
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 0.28; cohort_pct 0.250; child-coverage 0.600'
+        alignment: APPROXIMATE
+        notes: val=0.28; cohort percentile 0.250; child-cluster coverage 0.600; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 1.32; cohort_pct 0.750; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=1.32; cohort percentile 0.750; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 8.04; cohort_pct 0.938; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.04; cohort percentile 0.938; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb2
+        node_a_value: Calb2 — defining marker
+        node_b_value: 'Calb2: 6.08; cohort_pct 0.688; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.08; cohort percentile 0.688; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 9.71; cohort_pct 0.938; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=9.71; cohort percentile 0.938; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.938)'
+    caveats: []
+    discovery_score:
+      score: 8
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 8
+      rank: 2
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 2
+          n_members: 5
+          filters:
+            - region=MBA:362
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.661780214388203
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.938
+          coverage: 1.0
+        - gene: Pvalb
+          val: 0.2800368768054478
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.775
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.25
+          coverage: 0.6
+        - gene: Tnnt1
+          val: 1.3168332547923993
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.75
+          coverage: 1.0
+        - gene: Calb1
+          val: 8.035565612754267
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.938
+          coverage: 1.0
+        - gene: Calb2
+          val: 6.084551348857712
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.688
+          coverage: 1.0
+        - gene: Necab1
+          val: 9.710459196643717
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.938
+          coverage: 1.0
+      region_fraction: 0.357
+      region_fraction_100um: 0.607
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.25
+    rationale: "[tier:CUT] The intralaminar/midline subclass is a genuine part of the family but received a small share of the pooled cells (coverage 0.04); it is one narrow component, not the match for the family.\n"
+    rationale_generated_at: '2026-12-01T11:27:10+00:00'
+    report_path: reports/thalamus/thalamic_glutamatergic_projection_neuron_summary.md
+    rationale_source_hash: a49325fc
+  - id: edge_thalamic_glutamatergic_projection_neuron_to_CS20230722_SUBC_147
+    lit_type: thalamic_glutamatergic_projection_neuron
+    taxonomy_type: CS20230722_SUBC_147
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 147 AD Serpinb7 Glut; region_fraction_100um=0.129; strict region_fraction=0.007.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE133912
+        source_cluster_label: cortex-projecting TC (all 5 systems)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of cortex-projecting TC (all 5 systems) to CS20230722_SUBC_147 — best F1 0.996 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261127_phillips2019_pooled_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.9912008281573499
+            purity: 1.0
+            f1_score: 0.9955809721861191
+            n_cells_mapped: 1915
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: dorsal thalamus [UBERON:0004703]; ventral lateral nucleus of thalamus [UBERON:0001925]; medial dorsal nucleus of thalamus [UBERON:0002739]
+        node_b_value: Thalamus [MBA:549] count_100um=1189 [painted]; Anterodorsal nucleus [MBA:64] count_100um=1181 [painted]; medial forebrain bundle system [MBA:991] count_100um=633 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.129; strict region_fraction: 0.007; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.34; cohort_pct 0.812; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.34; cohort percentile 0.812; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 1.06; cohort_pct 0.812; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=1.06; cohort percentile 0.812; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 0.77; cohort_pct 0.688; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.77; cohort percentile 0.688; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 0.61; cohort_pct 0.188; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=0.61; cohort percentile 0.188; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb2
+        node_a_value: Calb2 — defining marker
+        node_b_value: 'Calb2: 2.77; cohort_pct 0.250; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=2.77; cohort percentile 0.250; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 1.27; cohort_pct 0.250; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=1.27; cohort percentile 0.250; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 8
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 8
+      rank: 2
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 2
+          n_members: 5
+          filters:
+            - region=MBA:362
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.337004403812486
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.812
+          coverage: 1.0
+        - gene: Pvalb
+          val: 1.064474820396443
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.812
+          coverage: 1.0
+        - gene: Tnnt1
+          val: 0.7719557196288935
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.688
+          coverage: 1.0
+        - gene: Calb1
+          val: 0.610556382447065
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.188
+          coverage: 1.0
+        - gene: Calb2
+          val: 2.7671635978242826
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.25
+          coverage: 1.0
+        - gene: Necab1
+          val: 1.27268242141924
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.25
+          coverage: 1.0
+      region_fraction: 0.007
+      region_fraction_100um: 0.129
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.15
+    rationale: "[tier:CUT] The anterodorsal nucleus subclass received no transfer from the pooled cells beyond class level, and anterior-nucleus neurons are authored as a separate nucleus-specific type.\n"
+    rationale_generated_at: '2026-12-01T11:27:10+00:00'
+    report_path: reports/thalamus/thalamic_glutamatergic_projection_neuron_summary.md
+    rationale_source_hash: 8e172372
+  - id: edge_thalamic_glutamatergic_projection_neuron_to_CS20230722_SUBC_154
+    lit_type: thalamic_glutamatergic_projection_neuron
+    taxonomy_type: CS20230722_SUBC_154
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 154 PF Fzd5 Glut; region_fraction_100um=0.285; strict region_fraction=0.138.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE133912
+        source_cluster_label: cortex-projecting TC (all 5 systems)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of cortex-projecting TC (all 5 systems) to CS20230722_SUBC_154 — best F1 0.996 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261127_phillips2019_pooled_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.9912008281573499
+            purity: 1.0
+            f1_score: 0.9955809721861191
+            n_cells_mapped: 1915
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 154 PF Fzd5 Glut
+            best_target_accession: CS20230722_SUBC_154
+            coverage: 0.0022002200220022
+            purity: 1.0
+            f1_score: 0.0043907793633369925
+            n_cells_mapped: 4
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: dorsal thalamus [UBERON:0004703]; ventral lateral nucleus of thalamus [UBERON:0001925]; medial dorsal nucleus of thalamus [UBERON:0002739]
+        node_b_value: Thalamus [MBA:549] count_100um=4135 [painted]; Parafascicular nucleus [MBA:930] count_100um=3214 [painted]; Mediodorsal nucleus of thalamus [MBA:362] count_100um=1179 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.285; strict region_fraction: 0.138; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 8.67; cohort_pct 0.438; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=8.67; cohort percentile 0.438; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 1.70; cohort_pct 0.938; child-coverage 0.938'
+        alignment: CONSISTENT
+        notes: 'val=1.70; cohort percentile 0.938; child-cluster coverage 0.938; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.938)'
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 0.36; cohort_pct 0.500; child-coverage 0.938'
+        alignment: CONSISTENT
+        notes: val=0.36; cohort percentile 0.500; child-cluster coverage 0.938; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 4.10; cohort_pct 0.625; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=4.10; cohort percentile 0.625; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb2
+        node_a_value: Calb2 — defining marker
+        node_b_value: 'Calb2: 3.37; cohort_pct 0.312; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=3.37; cohort percentile 0.312; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 1.50; cohort_pct 0.375; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=1.50; cohort percentile 0.375; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 7
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 8
+      rank: 2
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 2
+          n_members: 5
+          filters:
+            - region=MBA:362
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Slc17a6
+          val: 8.669460997334467
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.438
+          coverage: 1.0
+        - gene: Pvalb
+          val: 1.7045629354617553
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.968
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.938
+          coverage: 0.938
+        - gene: Tnnt1
+          val: 0.35688756259221033
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.968
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.5
+          coverage: 0.938
+        - gene: Calb1
+          val: 4.099073164253438
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.625
+          coverage: 1.0
+        - gene: Calb2
+          val: 3.3747369174876347
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.312
+          coverage: 1.0
+        - gene: Necab1
+          val: 1.499355929012304
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.375
+          coverage: 1.0
+      region_fraction: 0.138
+      region_fraction_100um: 0.285
+      region_evidence: SELF
+    confidence: LOW
+    confidence_score: 0.15
+    rationale: "[tier:CUT] The parafascicular subclass received almost none of the pooled cells (coverage 0.002); it is a narrow component of the family only.\n"
+    rationale_generated_at: '2026-12-01T11:27:10+00:00'
+    report_path: reports/thalamus/thalamic_glutamatergic_projection_neuron_summary.md
+    rationale_source_hash: 1e243479
+  - id: edge_thalamic_glutamatergic_projection_neuron_to_CS20230722_SUBC_146
+    lit_type: thalamic_glutamatergic_projection_neuron
+    taxonomy_type: CS20230722_SUBC_146
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 146 LH Pou4f1 Sox1 Glut; region_fraction_100um=0.166; strict region_fraction=0.028.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: NO_EVIDENCE
+        source_dataset_accession: GEO:GSE133912
+        source_cluster_label: cortex-projecting TC (all 5 systems)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: Declared AT source 'cortex-projecting TC (all 5 systems)' does not transfer to CS20230722_SUBC_146 — no metrics rows in at_run_20261127_phillips2019_pooled_mmc_wmbv1 reach this target's lineage.
+        correspondence: SUBSET
+        run_ref: at_run_20261127_phillips2019_pooled_mmc_wmbv1
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: dorsal thalamus [UBERON:0004703]; ventral lateral nucleus of thalamus [UBERON:0001925]; medial dorsal nucleus of thalamus [UBERON:0002739]
+        node_b_value: Thalamus [MBA:549] count_100um=1508 [painted]; Lateral habenula [MBA:186] count_100um=1427 [painted]; hypothalamus related [MBA:824] count_100um=802 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.166; strict region_fraction: 0.028; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 8.42; cohort_pct 0.312; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=8.42; cohort percentile 0.312; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 0.34; cohort_pct 0.312; child-coverage 0.643'
+        alignment: APPROXIMATE
+        notes: val=0.34; cohort percentile 0.312; child-cluster coverage 0.643; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 0.21; cohort_pct 0.312; child-coverage 0.786'
+        alignment: APPROXIMATE
+        notes: val=0.21; cohort percentile 0.312; child-cluster coverage 0.786; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 3.75; cohort_pct 0.562; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.75; cohort percentile 0.562; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb2
+        node_a_value: Calb2 — defining marker
+        node_b_value: 'Calb2: 7.24; cohort_pct 0.750; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.24; cohort percentile 0.750; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 2.27; cohort_pct 0.438; child-coverage 0.929'
+        alignment: APPROXIMATE
+        notes: val=2.27; cohort percentile 0.438; child-cluster coverage 0.929; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 7
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 8
+      rank: 2
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 2
+          n_members: 5
+          filters:
+            - region=MBA:362
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Slc17a6
+          val: 8.423656857864293
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.312
+          coverage: 1.0
+        - gene: Pvalb
+          val: 0.34188658301406555
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.802
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.312
+          coverage: 0.643
+        - gene: Tnnt1
+          val: 0.21259393037900298
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.886
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.312
+          coverage: 0.786
+        - gene: Calb1
+          val: 3.7461850456049883
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.562
+          coverage: 1.0
+        - gene: Calb2
+          val: 7.236223688946802
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.75
+          coverage: 1.0
+        - gene: Necab1
+          val: 2.271970985811887
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.964
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.438
+          coverage: 0.929
+      region_fraction: 0.028
+      region_fraction_100um: 0.166
+      region_evidence: SELF
+    confidence: UNCERTAIN
+    confidence_score: 0.1
+    rationale: "[tier:CUT] This subclass is centred on the lateral habenula rather than thalamus proper, and no pooled cortex-projecting cells transferred to it.\n"
+    rationale_generated_at: '2026-12-01T11:27:10+00:00'
+    report_path: reports/thalamus/thalamic_glutamatergic_projection_neuron_summary.md
+    rationale_source_hash: 3887a5df
+  - id: edge_thalamic_glutamatergic_projection_neuron_to_CS20230722_CLAS_18
+    lit_type: thalamic_glutamatergic_projection_neuron
+    taxonomy_type: CS20230722_CLAS_18
+    relationship: skos:closeMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 18 TH Glut; region_fraction_100um=0.160; strict region_fraction=0.096.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: SUPPORT
+        source_dataset_accession: GEO:GSE133912
+        source_cluster_label: cortex-projecting TC (all 5 systems)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of cortex-projecting TC (all 5 systems) to CS20230722_CLAS_18 — best F1 0.996 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261127_phillips2019_pooled_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.9912008281573499
+            purity: 1.0
+            f1_score: 0.9955809721861191
+            n_cells_mapped: 1915
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dorsal thalamus [UBERON:0004703]; ventral lateral nucleus of thalamus [UBERON:0001925]; medial dorsal nucleus of thalamus [UBERON:0002739]
+        node_b_value: Thalamus [MBA:549] count_100um=58635 [painted]; Mediodorsal nucleus of thalamus [MBA:362] count_100um=9393 [painted]; Ventral posteromedial nucleus of the thalamus [MBA:733] count_100um=8739 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.160; strict region_fraction: 0.096; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.15; cohort_pct 0.857; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=9.15; cohort percentile 0.857; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.956)'
+      - property: marker_Pvalb
+        node_a_value: Pvalb — defining marker
+        node_b_value: 'Pvalb: 0.92; cohort_pct 0.857; child-coverage 0.699'
+        alignment: CONSISTENT
+        notes: val=0.92; cohort percentile 0.857; child-cluster coverage 0.699; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tnnt1
+        node_a_value: Tnnt1 — defining marker
+        node_b_value: 'Tnnt1: 2.78; cohort_pct 0.857; child-coverage 0.929'
+        alignment: CONSISTENT
+        notes: 'val=2.78; cohort percentile 0.857; child-cluster coverage 0.929; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.985)'
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 6.59; cohort_pct 0.857; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=6.59; cohort percentile 0.857; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.926)'
+      - property: marker_Calb2
+        node_a_value: Calb2 — defining marker
+        node_b_value: 'Calb2: 5.52; cohort_pct 0.571; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.52; cohort percentile 0.571; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 6.93; cohort_pct 0.857; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=6.93; cohort percentile 0.857; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.956)'
+    caveats:
+      - caveat_type: SINGLE_DATASET
+        description: "All annotation transfer evidence derives from one retrograde-tracing dataset (GEO:GSE133912, Phillips et al. 2019) with a single pooled source label, so purity is 1.0 at every target and carries no information; only coverage discriminates.\n"
+      - caveat_type: TAXONOMY_LEVEL_MISMATCH
+        description: "The classical node is a heterogeneous family, so resolution below the class is not supported; supertype and cluster transfer is low because cells spread across many nuclei.\n"
+    discovery_score:
+      score: 10
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 6
+      rank: 3
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 3
+          n_members: 5
+          filters:
+            - region=MBA:362
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.15237127823158
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.857
+          coverage: 1.0
+        - gene: Pvalb
+          val: 0.9206811033427992
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.836
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.857
+          coverage: 0.699
+        - gene: Tnnt1
+          val: 2.7784695099864445
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.964
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.857
+          coverage: 0.929
+        - gene: Calb1
+          val: 6.5891202183121935
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.857
+          coverage: 1.0
+        - gene: Calb2
+          val: 5.522930141697633
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.571
+          coverage: 1.0
+        - gene: Necab1
+          val: 6.930378753061751
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.857
+          coverage: 1.0
+      region_fraction: 0.096
+      region_fraction_100um: 0.16
+      region_evidence: SELF
+      at_signal:
+        f1: 0.9955809721861191
+        n_cells: 1915
+        target_level: class
+        target_name: 18 TH Glut
+        score: 3
+    confidence: MODERATE
+    confidence_score: 0.65
+    rationale: "[tier:STRONGEST] Annotation transfer of retrogradely labelled thalamocortical neurons (at_run_20261127_phillips2019_pooled_mmc_wmbv1) lands on CS20230722_CLAS_18 with coverage 0.99; purity is 1.0 by construction because a single pooled source label was scored, so only coverage is informative. 6 of 6 markers CONSISTENT with the family, and Slc17a6 is the only pan-family marker. Location is APPROXIMATE (region_fraction_100um: 0.16) because the class spans every thalamic nucleus.\n"
+    reconciliation_note: "Class-level close match for a family node; paired with the subclass edge to CS20230722_SUBC_151, which carries 87% of the sampled cells. Predicate is closeMatch rather than exactMatch because the pooled source under-represents midline/intralaminar nuclei and location is only approximate.\n"
+    mapping_cardinality: "1:1"
+    proposed_experiments:
+      - "Score nucleus-resolved retrograde-tracing datasets against CCN20230722 supertypes with a per-nucleus source label to test whether supertype-level transfer improves once the pool is split.\n"
+    rationale_generated_at: '2026-12-01T11:27:10+00:00'
+    report_path: reports/thalamus/thalamic_glutamatergic_projection_neuron_summary.md
+    unresolved_questions:
+      - "Which thalamic nuclei were dissected for each projection system in GEO:GSE133912 is not recorded.\n"
+      - "Pvalb and Calb1 are subpopulation markers; whether the primate core/matrix correspondence holds in mouse remains unresolved.\n"
+    rationale_source_hash: afdeddb7

@@ -63,6 +63,7 @@ nodes:
     definition_basis: CLASSICAL_MULTIMODAL
     id: ec_layer2_pyramidal_cell_hippocampus
     name: entorhinal cortex layer II calbindin-positive pyramidal cell
+    notes: 'AT evidence on the edge to CS20230722_SUPT_0052 withdrawn 2026-12-02 (#288): the Yao 2021 (GEO:GSE185862) "L2 IT ENTm" F1 values came from an AT session whose output was never stored; the stored run at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1 has no L2 IT ENTm cells. The edge is kept with its property comparisons; its verdict is cleared. Re-run AT including entorhinal cells (#306), declare the source in at_source_sets, then re-map (#307).'
     nt_type:
       cl_terms:
         - id: CL:0000679
@@ -153,27 +154,9 @@ edges:
     taxonomy_type: CS20230722_SUPT_0052
     relationship: skos:closeMatch
     evidence:
-      - evidence_type: ANNOTATION_TRANSFER
-        run_ref: at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1
-        supports: SUPPORT
-        explanation: 'Annotation transfer of Yao 2021 (GSE185862) SSv4 hippocampal cells onto WMBv1 (CCN20230722) via local MapMyCells. Yao 2021 ''L2 IT ENTm'' subclass cells (n=42), representing medial entorhinal cortex layer II IT neurons (principally calbindin-positive pyramidal cells), map to SUPT_0052 (L2 IT ENT-po Glut_2) with coverage=0.595 and F1=0.694. SUPT_0054 (L2 IT ENT-po Glut_4) accounts for a further 33.3% of L2 IT ENTm cells. Together SUPT_0052 and SUPT_0054 cover 92.8% of L2 IT ENTm cells. Note: n=42 is a small sample; results should be interpreted with appropriate caution. The ''ENT-po'' designation (entorhinal postrhinal) encompasses medial EC and postrhinal cortex layer II populations.
-
-          '
-        source_dataset_accession: GEO:GSE185862
-        source_cluster_label: L2 IT ENTm (Yao 2021 subclass)
-        n_cells_total: 42
-        target_atlas: WMBv1 (CCN20230722)
-        method: MapMyCells local (precomputed_stats CCN20230722)
-        metrics_by_level:
-          - taxonomy_level: SUPERTYPE
-            best_target_name: 0052 L2 IT ENT-po Glut_2
-            f1_score: 0.694
-            n_cells_mapped: 25
-            taxonomy_rank: 1
-            best_target_accession: CS20230722_SUPT_0052
-            coverage: 0.595
-            purity: 0.833
-        best_mapping_rank: 1
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0052 L2 IT ENT-po Glut_2; region_fraction_100um=1.000; strict region_fraction=0.933; completeness=exact.
     property_comparisons:
       - property: nt_type
         node_a_value: glutamatergic
@@ -191,15 +174,14 @@ edges:
         alignment: CONSISTENT
         notes: val=7.14; cohort percentile 0.913; child-cluster coverage 1.000
     caveats:
-      - caveat_type: AMBIGUOUS_MAPPING
-        description: "Small AT sample (n=42) limits statistical confidence; CS20230722_SUPT_0052 and CS20230722_SUPT_0054 together cover 92.8% of L2 IT ENTm cells (59.5% + 33.3%), so the classical EC layer II calbindin pyramidal cell splits across these two supertypes rather than mapping cleanly to either alone.\n"
+      - caveat_type: OTHER
+        description: 'Annotation-transfer evidence withdrawn 2026-12-02 (#288): its Yao 2021 (GEO:GSE185862) "L2 IT ENTm" figures came from an AT session whose output was never stored, and the stored run at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1 has no such cells. The gen-report verdict (confidence, rationale) rested on them and is cleared; re-run AT (#306), then re-map and regenerate the report (#307).'
       - caveat_type: AMBIGUOUS_MAPPING
         description: "Supertype NT label is not asserted in WMBv1 metadata; NT alignment is inferred from the Glut subclass naming and from the source-side glutamatergic assertion in Naumann 2015.\n"
     unresolved_questions:
       - 'Does Calb1 expression distinguish SUPT_0052 from SUPT_0042 (stellate)? Precomputed expression check for Calb1 and Reln in SUBT_011 (ENT-po) vs SUBC_009 (PIR-ENTl) supertypes would resolve the stellate/pyramidal distinction at the atlas level.
 
         '
-      - "Within the L2 IT ENTm AT cohort, which source-cell subpopulation drives the SUPT_0054 scatter versus the SUPT_0052 majority?\n"
     proposed_experiments:
       - "Larger medial-EC layer II scRNA-seq cohort using targeted transcriptomic profiling with Cre-driver targeting (e.g. Wfs1-Cre) or anatomically restricted medial-EC dissection, mapped via MapMyCells; target F1 >= 0.80 at supertype level with explicit SUPT_0052/SUPT_0054 partition reporting.\n"
       - "Precomputed expression check of Calb1 and Reln across the SUPT_0052, SUPT_0054, and stellate-associated supertype child clusters to anchor the pyramidal/stellate distinction at atlas resolution.\n"
@@ -234,13 +216,7 @@ edges:
       region_fraction_100um: 1.0
       region_count_completeness: exact
       region_evidence: SELF
-    confidence: MODERATE
-    confidence_score: 0.65
-    rationale: "[tier:STRONGEST] Annotation transfer from Yao 2021 medial-EC L2 IT cells (n=42) places 59.5% of source cells on CS20230722_SUPT_0052 with F1=0.69 at supertype level (run_ref: at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1); location region_fraction_100um=1.000 and Calb1=7.14 (cohort_pct 0.913) are both CONSISTENT. 1 of 1 marker CONSISTENT (Calb1); location separately CONSISTENT; NT NOT_ASSESSED on the supertype side. 33% AT scatter onto sibling CS20230722_SUPT_0054 motivates 1:n cardinality.\n"
-    reconciliation_note: "Paired with CS20230722_SUPT_0054 as scatter partner; together the two ENT-po Glut supertypes absorb 92.8% of L2 IT ENTm AT source cells. The calbindin pyramidal patches likely partition across both supertypes rather than mapping cleanly to one.\n"
-    rationale_generated_at: '2026-06-08T21:04:28+00:00'
     report_path: reports/hippocampus/ec_layer2_pyramidal_cell_hippocampus_summary.md
-    rationale_source_hash: af8d3a61
   - id: edge_ec_layer2_pyramidal_cell_hippocampus_to_CS20230722_CLUS_0129
     lit_type: ec_layer2_pyramidal_cell_hippocampus
     taxonomy_type: CS20230722_CLUS_0129

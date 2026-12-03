@@ -81,7 +81,7 @@ INITIAL SUMMARIES FILE: {initial_summaries_file}   (empty string if not provided
    {
      "source_corpus_id": "...",
      "source_title": "...",
-     "source_method": "asta_snippet",
+     "source_method": "EMBEDDED_SNIPPET_SEARCH",
      "snippet_kind": "<snippet.snippetKind>",
      "section": "<snippet.section or 'unknown'>",
      "snippet_score": 0.57,
@@ -124,7 +124,7 @@ INITIAL SUMMARIES FILE: {initial_summaries_file}   (empty string if not provided
       relevant to the query AND node context. Prefer passages from Results or
       Discussion sections over Methods or Introduction.
       For each passage, produce a summary in the same format as step 3, but:
-        "source_method": "europepmc_fulltext",
+        "source_method": "EUROPEPMC_FULLTEXT",
         "section": "<actual section header from the Markdown>",
         "quotes": ["exact substring from the passage"]
 
@@ -136,7 +136,7 @@ INITIAL SUMMARIES FILE: {initial_summaries_file}   (empty string if not provided
 
 7. If INITIAL SUMMARIES FILE is non-empty AND depth == 0:
    - Read the file (JSON array of summary objects).
-   - These have source_method="asta_report" and already have verbatim quotes.
+   - These have source_method="DEEPSEARCH_REPORT" and already have verbatim quotes.
    - Append them to the summaries list WITHOUT re-fetching.
    - Do not call snippet_search or PMC for papers already covered here.
 
@@ -320,7 +320,7 @@ TASK:
 4. Group summaries by theme. Prioritise themes relevant to NODE CONTEXT.
    Identify 3-6 major themes. Note whether key claims come from
    Results sections (primary evidence) vs Introduction/Discussion (contextual).
-   Note source_method: asta_report items are report-derived and may need
+   Note source_method: DEEPSEARCH_REPORT items are report-derived and may need
    primary source verification.
 
 5. Write the report in this exact structure:
@@ -330,12 +330,12 @@ TASK:
    > **Query:** {query}
    > **Node context:** {node_context}
    > **Evidence:** M summaries from P unique papers
-   > **Sources:** X asta_snippet, Y europepmc_fulltext, Z asta_report
+   > **Sources:** X EMBEDDED_SNIPPET_SEARCH, Y EUROPEPMC_FULLTEXT, Z DEEPSEARCH_REPORT
 
    ## {Theme 1}
 
    {Narrative. Every factual claim backed by an inline quote and reference.
-   Flag source_method where relevant: [asta_report, 2] or [PMC fulltext, 3].}
+   Flag source_method where relevant: [DEEPSEARCH_REPORT, 2] or [PMC fulltext, 3].}
 
    > "exact quote from all_summaries.json" [N]
 
@@ -401,7 +401,7 @@ DO NOT:
    Nodes: {node_ids}
    Output: {output_dir}/
 
-   Traversal:  {D} depths, {N} summaries ({X} asta_snippet + {Y} PMC + {Z} asta_report)
+   Traversal:  {D} depths, {N} summaries ({X} snippet + {Y} PMC + {Z} report)
    Selection:  {selected}/{candidates} refs followed per depth (avg)
    Synthesis:  {N} themes, {N} papers cited, {N} quotes used
    Gaps:       {list}
@@ -450,7 +450,7 @@ DO NOT:
 - **NODE_CONTEXT guides relevance** but does not exclude snippets — low-relevance
   summaries remain in all_summaries.json for the human to assess.
 - **Stop early if diminishing returns.** Fewer than min_new_ids selected → stop.
-- **asta_report items need verification.** Quotes with source_method="asta_report"
+- **DEEPSEARCH_REPORT items need verification.** Quotes with source_method="DEEPSEARCH_REPORT"
   are from the discovery report, not primary literature. Flag in synthesis.
 - **Extract from summaries, not report.** evidence-extraction.md works from
   all_summaries.json, not report.md.

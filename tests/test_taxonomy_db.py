@@ -28,6 +28,7 @@ from evidencell.taxonomy_db import (
     _expression_percentile,
     _expression_score,
     _neg_expression_score,
+    _parse_mba_obograph,
     _freshness_at,
     _is_cas_format,
     _meta_to_dict,
@@ -326,6 +327,69 @@ def test_anat_sqlite_roundtrip_populates_all_columns(tmp_path):
     assert row["cell_ratio"] == 0.5
     assert row["count_in_or_near_100um"] == 95
     assert row["ratio_in_or_near_100um"] == 0.68
+
+
+def _two_dataset_yaml(tmp_path):
+    """One cluster with MBA:133 measured by two datasets, as YAML on disk."""
+    yao = "https://doi.org/10.1038/s41586-023-06812-z"
+    zhang = "https://doi.org/10.1038/s41586-023-06808-9"
+    fixture = [{
+        "cl": None,
+        "node": {
+            "labels": ["CCN20230722_cluster", "Individual"],
+            "properties": {
+                "curie": "WMB:CS20230722_CLUS_DS",
+                "short_form": "CS20230722_CLUS_DS",
+                "label": "DS cluster",
+            },
+        },
+        "parent_curie": None,
+        "level": "CCN20230722_cluster",
+        "anat": [{
+            "anat_id": "MBA:133",
+            "anat_label": "Periventricular preoptic",
+            "cell_count": [1, 135],
+            "cell_ratio": [0.2, 0.6],
+            "count_in_or_near_100um": [5, 180],
+            "ratio_in_or_near_100um": [0.022, 0.78],
+            "source": [yao, zhang],
+        }],
+    }]
+    src = tmp_path / "ds.json"
+    src.write_text(json.dumps(fixture))
+    out = tmp_path / "out"
+    out.mkdir()
+    ingest_to_yaml(src, "TEST_DS", out)
+    return out, yao, zhang
+
+
+def test_anat_rows_keep_their_dataset(tmp_path):
+    """#298: a region measured by two datasets keeps one row per dataset with
+    its DOI, so counts are never combined across datasets."""
+    out, yao, zhang = _two_dataset_yaml(tmp_path)
+    db = TaxonomyDB(out / "TEST_DS.db")
+    db.build_from_yaml(out)
+
+    rows = db.get_node_anat_rows("CS20230722_CLUS_DS")
+    by_ref = {r["source_ref"]: r for r in rows}
+    assert set(by_ref) == {yao, zhang}
+    assert by_ref[yao]["cell_count"] == 1
+    assert by_ref[zhang]["cell_count"] == 135
+    assert by_ref[zhang]["cell_ratio"] == 0.6
+
+
+def test_anat_entry_with_several_sources_is_refused(tmp_path):
+    """An entry naming two datasets can't be attributed to one; the build
+    stops rather than store an unattributable count."""
+    out, yao, zhang = _two_dataset_yaml(tmp_path)
+    path = out / "CCN20230722_cluster.yaml"
+    data = yaml.safe_load(path.read_text())
+    loc = data["nodes"][0]["anatomical_location"][0]
+    loc["sources"] = [{"ref": yao}, {"ref": zhang}]
+    path.write_text(yaml.safe_dump(data))
+
+    with pytest.raises(ValueError, match="2 sources"):
+        TaxonomyDB(out / "TEST_DS.db").build_from_yaml(out)
 
 
 def test_ingest_to_yaml_idempotent(tmp_path):
@@ -1882,3 +1946,31 @@ def test_gated_negative_marker_detail_keeps_raw_tier(tmp_path):
     d = cand["_expression_detail"]["-Pvalb"]
     assert (d["raw_tier"], d["score"]) == (1, 0)
     assert cand["_score"] == 0
+
+
+def test_parse_mba_obograph_uses_part_of_tree_only(tmp_path):
+    """MBA→MBA is_a edges (reasoner inferences via the Uberon bridge) must not
+    become hierarchy edges: they give regions a second parent outside the
+    Allen structure tree, which duplicated subtrees in the anat heat-map."""
+    mba = "https://purl.brain-bican.org/ontology/mbao/MBA_"
+    obo = "http://purl.obolibrary.org/obo/"
+    graph = {"graphs": [{
+        "nodes": [
+            {"id": f"{mba}8", "lbl": "Basic cell groups and regions", "type": "CLASS"},
+            {"id": f"{mba}695", "lbl": "Cortical plate", "type": "CLASS"},
+            {"id": f"{mba}698", "lbl": "Olfactory areas", "type": "CLASS"},
+        ],
+        "edges": [
+            {"sub": f"{mba}695", "pred": f"{obo}BFO_0000050", "obj": f"{mba}8"},
+            {"sub": f"{mba}698", "pred": f"{obo}BFO_0000050", "obj": f"{mba}695"},
+            {"sub": f"{mba}698", "pred": "is_a", "obj": f"{mba}8"},
+            {"sub": f"{mba}698", "pred": "is_a", "obj": f"{obo}UBERON_0002894"},
+        ],
+    }]}
+    path = tmp_path / "mbao.json"
+    path.write_text(json.dumps(graph))
+
+    terms, edges = _parse_mba_obograph(path)
+
+    assert sorted(edges) == [("MBA:695", "MBA:698"), ("MBA:8", "MBA:695")]
+    assert dict((t[0], t[2]) for t in terms)["MBA:698"] == "UBERON:0002894"

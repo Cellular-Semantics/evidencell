@@ -109,7 +109,7 @@ def emit_stage_b(
         taxonomy_id=taxonomy_id,
         rank=rank,
     )
-    candidates = candidates[:top_k]
+    candidates = _select_candidates(candidates, top_k)
 
     for c in candidates:
         c["_classical_cache"] = classical
@@ -141,6 +141,12 @@ def emit_stage_b(
         _write_back(graph_file, graph, edges, candidates, taxonomy_id, yaml_rt)
 
     return edges
+
+
+def _select_candidates(candidates: list[dict], top_k: int) -> list[dict]:
+    """Top K, plus AT-best targets find-candidates kept below the cut
+    (``at_guaranteed``): the edge the node's own AT points at always exists."""
+    return [c for i, c in enumerate(candidates) if i < top_k or c.get("at_guaranteed")]
 
 
 # ─── per-candidate edge construction ─────────────────────────────────────────
@@ -341,12 +347,13 @@ def _property_comparisons(
 
 def _location_alignment(rf100: float | None, region_evidence: str | None) -> str:
     """LOCATION alignment from region_fraction_100um tier rules."""
-    if rf100 is None:
-        return "NOT_ASSESSED"
     if region_evidence == "DESCENDANT_ONLY":
         # BCKG rescue path — own anat empty, only descendants survived.
         # Treat as DISCORDANT so the LLM at gen-report time can re-rank.
+        # Checked first: this path has no own proximity rows, so rf100 is None.
         return "DISCORDANT"
+    if rf100 is None:
+        return "NOT_ASSESSED"
     if rf100 >= LOC_TIER_CONSISTENT:
         return "CONSISTENT"
     if rf100 >= LOC_TIER_APPROXIMATE:

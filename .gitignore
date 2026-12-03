@@ -52,6 +52,10 @@ inputs/taxonomies/*.json
 # Re-include small test fixtures that are part of the test suite
 !inputs/taxonomies/test_single_row.json
 
+# Local paper full texts and supplements (publisher PDFs, open access or not).
+# Used for quoting; never redistributed through the repo.
+inputs/papers/
+
 # linkml-term-validator label cache (regenerated on each validator run)
 /cache/
 
@@ -65,3 +69,6 @@ research/**/node_review.md
 # Gene ID lookups made by the pre-edit hook (#216); rebuilt on demand
 conf/gene_id_cache.json
 conf/rrid_cache.json
+
+# Full text fetched by paper-access (asta-snippets fallback). Licences vary; not committed.
+references_cache/paper_access/

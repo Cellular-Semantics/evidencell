@@ -90,7 +90,7 @@ SNIPPET LIMIT:   {snippet_limit}
    {
      "source_corpus_id": "{corpus_id}",
      "source_title": "{paper title from snippet metadata}",
-     "source_method": "ASTA_SNIPPET",
+     "source_method": "EMBEDDED_SNIPPET_SEARCH",
      "snippet_kind": "{kind}",
      "section": "{section or 'unknown'}",
      "snippet_score": {score or null},

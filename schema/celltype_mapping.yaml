@@ -8,6 +8,20 @@
 # Non-terminal nodes = classical types, prior transcriptomic types, or intermediate types.
 # Edges = evidenced mapping assertions between nodes; can be chained transitively.
 #
+# Version: 0.10.0 (2026-12-02) — BREAKING: DE runs v2 (#302). A run is a panel of typed cell
+#                               sets (RunCellSet: LABEL / FILTER / CELL_IDS / REST) in a scope,
+#                               with comparisons between them; results per comparison with a rank
+#                               per ranking fetched, and gene ids (DEGeneRow). MarkerSource drops
+#                               dataset_accession / labelset / source_label for cell_set and
+#                               comparator_set (CellSetSpec) and de_ranking. EvidenceType gains
+#                               EXPRESSION_COMPARISON (ExpressionComparisonResultSet).
+# Version: 0.9.1 (2026-12-01) — ADDITIVE: differential expression as marker evidence.
+#                               EvidenceType gains DIFFERENTIAL_EXPRESSION; MarkerSource gains
+#                               evidence_type, dataset_accession, labelset, source_label and
+#                               comparator. New run store kb/de_runs/{run_id}/:
+#                               DifferentialExpressionRun (manifest) and
+#                               DifferentialExpressionResultSet (de_results.yaml). Source-neutral:
+#                               any single-cell dataset; reference-taxonomy fields optional.
 # Version: 0.9.0 (2026-11-24) — BREAKING: GeneDescriptor splits wording from identity (#244).
 #                               name_in_source (required) = the marker as the source writes it;
 #                               symbol (now optional) = official symbol of the ncbi_gene_id gene,
@@ -643,6 +657,97 @@ enums:
           cluster pseudobulks; the differential signal δ = ρ_A − ρ_B identifies
           clusters specifically tracking pool A. Backing record: a CorrelationRun
           (kb/correlation_runs/{run_id}/manifest.yaml) referenced by run_ref.
+
+      DIFFERENTIAL_EXPRESSION:
+        description: >
+          Genes differentially expressed between a cell set and a comparator
+          cell set in single-cell data. Backing record: a comparison in a
+          DifferentialExpressionRun (kb/de_runs/{run_id}/), looked up from the
+          MarkerSource's cell_set and comparator_set. The comparator decides
+          what the evidence means: DE against all other cells of a dataset
+          mostly shows lineage, DE against a sibling cell set separates close
+          types. Supports a marker; never its only source.
+      EXPRESSION_COMPARISON:
+        description: >
+          Expression of a gene in a cell set compared with a background cell
+          set (fold change in mean, fraction of cells detected), from an
+          EXPRESSION_COMPARISON run in kb/de_runs/. Looked up as for
+          DIFFERENTIAL_EXPRESSION; no ranking. Supports a marker; never its
+          only source.
+
+  DERanking:
+    description: The statistic a differential expression gene list was ranked by.
+    permissible_values:
+      LOG_FOLD_CHANGE:
+        description: Ranked by log fold change.
+      SCORE:
+        description: Ranked by the test score (e.g. Wilcoxon z-score).
+      P_VALUE:
+        description: Ranked by p-value.
+
+  CellSetKind:
+    description: How a cell set is defined.
+    permissible_values:
+      LABEL:
+        description: The cells with one value of one annotation field (labelset + label).
+      FILTER:
+        description: >
+          The intersection of where clauses, minus any excluded sets. Resolved
+          to cell ids locally (CAP unions multiple label selections).
+      CELL_IDS:
+        description: An explicit list of cell ids, stored with its hash.
+      REST:
+        description: >
+          Every cell of the scope not in the foreground. Single-dataset scope
+          only; needs a description.
+
+  CellSetRunKind:
+    description: What a cell-set comparison run holds.
+    permissible_values:
+      DIFFERENTIAL_EXPRESSION:
+        description: Ranked DE gene lists per comparison (de_results.yaml).
+      EXPRESSION_COMPARISON:
+        description: Per cell set expression summaries, n_cells / n_detected / sum_expr (expr_results.yaml).
+
+  CellSetDesign:
+    description: Shape of a run's comparisons (descriptive).
+    permissible_values:
+      PAIRWISE_AND_REST:
+        description: Every ordered pair of foreground sets, and each against the rest.
+      PAIRWISE:
+        description: Every ordered pair of foreground sets.
+      VS_REST:
+        description: Each set against the rest.
+      CUSTOM:
+        description: Any other set of comparisons.
+
+  GeneIdSource:
+    description: Where a run gene's ids came from.
+    permissible_values:
+      CAP:
+        description: The tool returned the gene id.
+      SUFFIX:
+        description: >
+          Decoded from CAP's suffix on a duplicated symbol ("Kctd16-51401" →
+          ENSMUSG00000051401) and confirmed in the taxonomy's gene table.
+      TAXONOMY_TABLE:
+        description: The taxonomy's gene identity table (kb/taxonomy/{id}/gene_ids.tsv.gz).
+      TRANSLATOR:
+        description: Translator, from the Ensembl id or from the symbol and taxon.
+
+  GeneUnresolvedReason:
+    description: Why a run gene has no NCBI Gene ID.
+    permissible_values:
+      NO_NCBI_GENE:
+        description: The gene was found but has no NCBI Gene record.
+      AMBIGUOUS:
+        description: Several genes claim the name.
+      NO_MATCH:
+        description: No gene of the species has the name.
+      NO_TAXON:
+        description: The run has no taxonomy or species to resolve names in.
+      TRANSLATOR_UNAVAILABLE:
+        description: Translator could not be reached; refill later from raw output.
 
   # ── Marker type ─────────────────────────────────────────────────
   MarkerType:
@@ -1440,6 +1545,48 @@ classes:
           quote_key: "<corpus_id>_<hash>"
           ref: "PMID:xxxxxxxx"
     attributes:
+      evidence_type:
+        range: EvidenceType
+        description: >
+          Kind of evidence. Absent means LITERATURE, cited by quote_key or
+          snippet. For DIFFERENTIAL_EXPRESSION set cell_set, de_ranking and
+          (unless the comparator is the rest of the dataset) comparator_set;
+          EXPRESSION_COMPARISON the same without de_ranking. ref is the
+          dataset's publication. The numbers are looked up in kb/de_runs from
+          the cell sets, not copied here. A marker needs at least one source
+          that is neither.
+      cell_set:
+        range: CellSetSpec
+        inlined: true
+        description: >
+          DIFFERENTIAL_EXPRESSION / EXPRESSION_COMPARISON: the cell set the
+          evidence is about, e.g. {kind: LABEL, dataset_accession:
+          https://celltype.info/project/803/dataset/2365, labelset: supertype,
+          label: 0641 AD Serpinb7 Glut_1}.
+      comparator_set:
+        range: CellSetSpec
+        inlined: true
+        description: >
+          What cell_set was compared with, as a cell set. Absent means the
+          rest of cell_set's dataset.
+      de_ranking:
+        range: DERanking
+        description: >
+          DIFFERENTIAL_EXPRESSION: the ranking cited, chosen by the curator
+          (score and log fold change surface different genes). The gene must
+          have a rank in it.
+      comparator:
+        description: >
+          What the marker separates this type's cells from, in plain words.
+          Identifiers go inline as Markdown links, [name](ID), and the
+          pre-edit hook checks that each ontology term or atlas accession exists
+          and that its name matches (URLs are not checked):
+          "other cells of subclass [314 CB Granule Glut](CS20230722_SUBC_314)",
+          "other [interneurons](CL:0000099) in [CA1](UBERON:0003881)",
+          "all other cells in [WMB Cerebellar neurons](https://celltype.info/project/803/dataset/2364)".
+          On a DE source, an atlas accession linked here must be one of
+          comparator_set's. Leave empty when the source does not say; do not
+          infer one. scope stays the sample (species, age, region, dataset).
       antibody:
         range: Antibody
         inlined: true
@@ -3805,3 +3952,367 @@ classes:
         description: Free-text caveats about run-specific findings
       metadata:
         description: Free-form name:value map for ancillary run-level notes
+
+  # ── Cell-set comparison runs (kb/de_runs/) ─────────────────────────────────
+  # One run = a panel of cell sets from one scope and the comparisons between
+  # them (#302). Cell sets are typed specs, so a label, an intersection of
+  # labels, a list of cell ids or the rest of the dataset all fit one shape.
+
+  CellSetFilterClause:
+    description: >
+      One condition of a FILTER cell set: the cells whose value in labelset is
+      label. A FILTER's clauses intersect. A tissue clause carries the
+      tissue's UBERON term, and matching uses the term; label is for display.
+    attributes:
+      labelset:
+        required: true
+        description: The annotation field, e.g. "cluster" or "tissue".
+      label:
+        required: true
+        description: The value, as the dataset writes it.
+      term:
+        description: >
+          Ontology term of the value, e.g. UBERON:0002421 for a tissue. When
+          set, it is the matching key instead of label.
+      accession:
+        description: Reference taxonomy accession of the value, when it is a taxonomy cell set.
+
+  CellIdList:
+    description: >
+      A stored list of cell ids (one per line) in the run's raw/ directory:
+      the cells of a CELL_IDS set, or what a FILTER set resolved to.
+    attributes:
+      file:
+        required: true
+        description: Path relative to the run directory, e.g. raw/cells_cr_hpf.txt.
+      sha256:
+        required: true
+        pattern: "^[0-9a-f]{64}$"
+      n_cells:
+        required: true
+        range: integer
+
+  CellSetScope:
+    description: >
+      The cells a run's cell sets are drawn from: one dataset, or several
+      datasets of one project. REST means the rest of this scope, so it is
+      allowed only for a single dataset.
+    attributes:
+      dataset_accession:
+        description: >
+          The dataset, e.g. "https://celltype.info/project/803/dataset/2365"
+          or "GEO:GSE142546". Set this or project_accession.
+      project_accession:
+        description: The project, for a scope spanning its datasets.
+      datasets:
+        multivalued: true
+        description: The project's datasets in scope (ids or accessions); with project_accession only.
+      dataset_name:
+        description: The dataset's title.
+      n_cells:
+        range: integer
+
+  RunCellSet:
+    description: >
+      A cell set defined inside one run, referred to by its run-local id.
+      Fields used depend on kind: LABEL (labelset, label, accession), FILTER
+      (where, exclude, resolved), CELL_IDS (cells), REST (description,
+      required).
+    attributes:
+      id:
+        identifier: true
+        required: true
+        pattern: "^[a-z0-9_]+$"
+        description: Local to the run, e.g. "ad" or "0641_ad_serpinb7_glut_1".
+      kind:
+        required: true
+        range: CellSetKind
+      labelset:
+        description: LABEL only. The annotation field, e.g. "supertype".
+      label:
+        description: LABEL only. The cell set as the dataset labels it.
+      accession:
+        description: LABEL only. Reference taxonomy accession, when the run has a taxonomy_id.
+      where:
+        multivalued: true
+        inlined_as_list: true
+        range: CellSetFilterClause
+        description: FILTER only. Clauses that intersect.
+      exclude:
+        multivalued: true
+        description: FILTER only. Ids of other cell sets of this run to subtract.
+      resolved:
+        range: CellIdList
+        inlined: true
+        description: FILTER only. The cell ids the filter resolved to when the run was made.
+      cells:
+        range: CellIdList
+        inlined: true
+        description: CELL_IDS only. The cells.
+      n_cells:
+        range: integer
+      description:
+        description: >
+          What the set is, in plain words. Required for REST. Name nodes as
+          [name](ID) links; each must resolve, its name must match, and an
+          atlas node must belong to the run's taxonomy.
+
+  CellComparison:
+    description: One comparison of a run, foreground against background, by run-local cell-set ids.
+    attributes:
+      id:
+        identifier: true
+        required: true
+        pattern: "^[a-z0-9_]+$"
+      foreground:
+        required: true
+        description: RunCellSet.id of the cell set the genes are reported for.
+      background:
+        required: true
+        description: RunCellSet.id of what it is compared with.
+
+  CellSetSpec:
+    description: >
+      A self-contained cell set: what a MarkerSource cites, matched against
+      the cell sets of stored runs (never by run id). Fields as RunCellSet,
+      plus the scope; exclude holds specs, not ids.
+    attributes:
+      kind:
+        required: true
+        range: CellSetKind
+      dataset_accession:
+        description: The dataset. Set this or project_accession.
+      project_accession:
+        description: The project, for a set drawn from several datasets.
+      labelset:
+        description: LABEL only.
+      label:
+        description: LABEL only.
+      accession:
+        description: LABEL only. Checked against the run's accession when set; not part of the key.
+      where:
+        multivalued: true
+        inlined_as_list: true
+        range: CellSetFilterClause
+        description: FILTER only.
+      exclude:
+        multivalued: true
+        inlined_as_list: true
+        range: CellSetSpec
+        description: FILTER only. Cell sets to subtract.
+      sha256:
+        pattern: "^[0-9a-f]{64}$"
+        description: CELL_IDS only. Hash of the cell id list.
+
+  DERunParameters:
+    description: Settings shared by every call of a run.
+    attributes:
+      rankings_fetched:
+        multivalued: true
+        range: DERanking
+        description: >
+          The rankings each comparison was fetched by. Every comparison was
+          fetched by every one, so a gene's null rank means it is not in
+          that ranking's top limit_per_ranking.
+      limit_per_ranking:
+        range: integer
+        description: Genes kept per comparison per ranking.
+      max_pvalue:
+        range: float
+      seed:
+        range: integer
+
+  RawCall:
+    description: One tool call whose output the run was built from.
+    attributes:
+      file:
+        required: true
+        description: Path relative to the run directory, e.g. raw/vs_rest_score.json.
+      command:
+        description: The command as run, when known.
+      sha256:
+        pattern: "^[0-9a-f]{64}$"
+
+  UnresolvedGene:
+    description: A gene name in a run that could not be given an NCBI Gene ID.
+    attributes:
+      name_in_run:
+        required: true
+      reason:
+        required: true
+        range: GeneUnresolvedReason
+
+  DifferentialExpressionRun:
+    tree_root: true
+    description: >
+      A panel of cell sets from one scope and the comparisons between them,
+      with differential expression (kind DIFFERENTIAL_EXPRESSION) or
+      expression summaries (kind EXPRESSION_COMPARISON) for each. Lives at
+      kb/de_runs/{run_id}/manifest.yaml next to de_results.yaml (or
+      expr_results.yaml) and raw/, the tool output verbatim. A run is an
+      immutable snapshot: re-running makes a new run. The one permitted
+      rewrite is filling in gene ids from the raw output. Nodes do not record
+      run ids: a MarkerSource names its cell sets (CellSetSpec) and the run is
+      looked up from them.
+    attributes:
+      id:
+        identifier: true
+        required: true
+        pattern: "^de_run_[0-9]{8}_[a-z0-9_]+$"
+        description: de_run_<YYYYMMDD>_<dataset>_<what>, e.g. de_run_20261202_wmb_th_atn_panel.
+      record_type:
+        required: true
+        equals_string: DifferentialExpressionRun
+      kind:
+        required: true
+        range: CellSetRunKind
+      tool:
+        required: true
+        description: Tool and version, e.g. "cap-client 0.4.0 (cap degs)".
+      taxonomy_id:
+        description: >
+          Set when the cell sets are cell sets of a reference taxonomy under
+          kb/taxonomy/ (e.g. CCN20230722): LABEL sets then carry accessions,
+          and genes are resolved through its gene tables.
+      scope:
+        required: true
+        range: CellSetScope
+        inlined: true
+      cell_sets:
+        required: true
+        multivalued: true
+        inlined_as_list: true
+        range: RunCellSet
+      design:
+        range: CellSetDesign
+        description: Descriptive; comparisons is the authority.
+      comparisons:
+        required: true
+        multivalued: true
+        inlined_as_list: true
+        range: CellComparison
+      parameters:
+        range: DERunParameters
+        inlined: true
+      raw_calls:
+        multivalued: true
+        inlined_as_list: true
+        range: RawCall
+      genes_unresolved:
+        multivalued: true
+        inlined_as_list: true
+        range: UnresolvedGene
+      retrieved_at:
+        required: true
+        description: ISO 8601 date-time of retrieval.
+      notes:
+        description: Free-text notes.
+
+  DifferentialExpressionResultSet:
+    tree_root: true
+    description: >
+      The gene lists of one DIFFERENTIAL_EXPRESSION run, at
+      kb/de_runs/{run_id}/de_results.yaml, one entry per comparison. Written
+      by an importer from the raw output; never by hand. Each list is the
+      union of the per-ranking top lists: a gene missing from it has not been
+      shown to be unexpressed.
+    attributes:
+      run_id:
+        required: true
+      comparisons:
+        required: true
+        multivalued: true
+        inlined_as_list: true
+        range: DEComparisonResult
+
+  DEComparisonResult:
+    description: The genes of one comparison.
+    attributes:
+      comparison:
+        required: true
+        description: CellComparison.id.
+      method:
+        required: true
+        description: >
+          How the comparison was computed, as the source reports it, e.g.
+          CAP's "precomputed" or "on-demand". One per comparison. Effect sizes
+          from different methods are on different scales.
+      fellback:
+        range: boolean
+        description: The requested method (CAP precomputed) was unavailable, so another was used.
+      genes:
+        required: true
+        multivalued: true
+        inlined_as_list: true
+        range: DEGeneRow
+
+  DEGeneRow:
+    description: >
+      One gene of one comparison. rank_* is the gene's 1-based position in
+      that ranking's list, null when it is not in that ranking's top
+      limit_per_ranking.
+    attributes:
+      name_in_run:
+        required: true
+        description: The tool's gene name verbatim, e.g. CAP's "Kctd16-51401".
+      symbol:
+        description: Official symbol of the resolved gene.
+      gene_id:
+        description: Ensembl gene id, e.g. ENSMUSG00000051401.
+      ncbi_gene_id:
+        description: NCBI Gene id of the resolved gene, e.g. NCBIGene:15558.
+      gene_id_source:
+        range: GeneIdSource
+      log_fold_change:
+        range: float
+      score:
+        range: float
+      p_value:
+        range: float
+      rank_log_fold_change:
+        range: integer
+      rank_score:
+        range: integer
+      rank_p_value:
+        range: integer
+
+  ExpressionComparisonResultSet:
+    tree_root: true
+    description: >
+      Expression summaries of one EXPRESSION_COMPARISON run, at
+      kb/de_runs/{run_id}/expr_results.yaml: per cell set and gene, enough
+      to derive means and the fraction of cells detected for any comparison.
+    attributes:
+      run_id:
+        required: true
+      rows:
+        required: true
+        multivalued: true
+        inlined_as_list: true
+        range: ExpressionSummaryRow
+
+  ExpressionSummaryRow:
+    description: One gene in one cell set.
+    attributes:
+      cell_set:
+        required: true
+        description: RunCellSet.id.
+      name_in_run:
+        required: true
+      symbol:
+        description: Official symbol of the resolved gene.
+      gene_id:
+        description: Ensembl gene id.
+      ncbi_gene_id:
+        description: NCBI Gene id.
+      gene_id_source:
+        range: GeneIdSource
+      n_cells:
+        required: true
+        range: integer
+      n_detected:
+        required: true
+        range: integer
+      sum_expr:
+        required: true
+        range: float

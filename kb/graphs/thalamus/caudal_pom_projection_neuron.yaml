@@ -1,0 +1,224 @@
+# Caudal POm projection neuron — thalamus
+# Source: ASTA deep research report — inputs/deepsearch/PO_excitatory.pdf
+# Ingestion date: 2026-11-29
+# Status: DRAFT — node metadata from ASTA report, pending primary verification
+# Property assertions reference quotes in references/thalamus/
+# Proposed by: asta-report-ingest
+
+name: "Caudal POm Projection Neuron"
+description: >
+  Evidence graph component for the projection neuron of the caudal posterior
+  medial thalamic nucleus (POm), which apparently lacks brainstem input and
+  innervates cortical layers 1 and 5A, proposed from the ASTA deep research
+  report PO_excitatory.pdf.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+  id: NCBITaxon:10090
+  label: "Mus musculus"
+  name_in_source: "mouse"
+creation_date: "2026-11-29"
+nodes:
+  - id: caudal_pom_projection_neuron
+    name: "Caudal POm projection neuron"
+    definition_basis: CLASSICAL_ANATOMICAL
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: thalamic excitatory neuron
+        name_in_source: "Caudal POm projection neuron"
+      mapping_type: BROAD
+      mapping_notes: >
+        Searched CL for thalamic, posterior nucleus and relay neuron terms; only CL:4023068
+        (thalamic excitatory neuron) contains this population. Shares the BROAD term of its parent
+        po_glutamatergic_projection_neuron; no CL term is restricted to caudal POm. EXACT would
+        need a dedicated CL term.
+    species:
+      id: NCBITaxon:10090
+      label: "Mus musculus"
+      name_in_source: "mouse"
+    synonyms:
+      - term: "POm-HO"
+        synonym_type: ABBREVIATION
+        sources:
+          - ref: "PMID:32620835"
+            quote_key: "220314164_46fcd463"
+            method: "label used throughout for the higher-order POm subdivision (Discussion)"
+            scope: "mouse POm — subdivision without Sp5i input, complementary to POm-FO"
+    subtype_of:
+      - parent: po_glutamatergic_projection_neuron
+        kind: DEFINITIONAL
+        confidence: MODERATE
+        sources:
+          - ref: "PMID:32620835"
+            method: "anterograde/retrograde tracing + in vivo recording (summary statement)"
+            scope: "mouse POm — caudal part, apparently without brainstem input, innervating layers 1 and 5A"
+            quote_key: "220314164_f4436905"
+          - ref: "PMID:32620835"
+            method: "introduction (review of prior evidence)"
+            scope: "mouse/rat POm — two populations along the rostro-caudal axis"
+            quote_key: "220314164_8317e792"
+        notes: >
+          Defined as the parent narrowed by subregion (caudal POm) and by
+          laminar target (cortical layers 1 and 5A). One study states the split
+          explicitly (Boustani et al., 2020), hence MODERATE. The absence of
+          brainstem input is qualified in the source ("apparently"); Groh et
+          al. (2013; quote 12787804_4485f4b9) report few or no subcortical
+          terminals over most of POm outside the rostral zone. Sibling of
+          rostral_pom_trigeminal_recipient_neuron; disjointness and coverage
+          are not stated.
+    anatomical_location:
+      - id: MBA:1020
+        label: "Posterior complex of the thalamus"
+        name_in_source: "caudal part of the POm"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:32620835"
+            method: "statement of finding in source (abstract; assay not given in quote)"
+            scope: "mouse POm — caudal part, apparently without brainstem input"
+            quote_key: "220314164_f4436905"
+          - ref: "PMID:23825316"
+            method: "vGluT2 immunolabelling of brainstem terminal fields in POm"
+            scope: "rat and mouse POm — brainstem terminals sparse in caudal POm; roughly two thirds to three quarters of POm has few or no subcortical inputs"
+            quote_key: "12787804_4485f4b9"
+            notes: >
+              Maps afferent terminal fields, not labelled somata; used here to
+              delimit the caudal POm sector in which the type's somata lie.
+              MBA has no term for caudal POm, so the whole posterior complex
+              is given.
+          - ref: "PMID:32620835"
+            method: "anterograde trans-synaptic AAV1-Cre from Sp5i + Cre-OFF eYFP in thalamus (labels POm neurons without Sp5i input)"
+            scope: "mouse POm — eYFP-labelled (POm-HO) somata in posterior POm"
+            quote_key: "220314164_d933a589"
+          - ref: "PMID:32620835"
+            method: "alignment of brain slices and two-photon tomography to a reference atlas"
+            scope: "mouse POm — POm-HO centred ~2.2 mm posterior, 1.2 mm lateral, 2.7 mm deep to bregma; little overlap with POm-FO"
+            quote_key: "220314164_8a843185"
+      - id: UBERON:0005390
+        label: "cortical layer I"
+        name_in_source: "layer 1"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:32620835"
+            method: "statement of finding in source (abstract; assay not given in quote)"
+            scope: "mouse caudal POm — innervates layer 1; cortical area not named in the quote"
+            quote_key: "220314164_f4436905"
+          - ref: "PMID:32620835"
+            method: "Cre-OFF eYFP anterograde labelling of POm-HO; laminar fluorescence profile in somatosensory cortex"
+            scope: "mouse POm-HO axons in wS1/wS2 — target L5A and L1 (not L4)"
+            quote_key: "220314164_75471d29"
+          - ref: "PMID:31860443"
+            method: "inferred: target reported for POm as a whole (broader class), not traced for caudal POm"
+            scope: "mouse barrel cortex — POm most densely innervates L1 and L5A"
+            quote_key: "209435595_1c4cd723"
+            support: WEAK
+      - id: UBERON:0005394
+        label: "cortical layer V"
+        name_in_source: "5A"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:32620835"
+            method: "statement of finding in source (abstract; assay not given in quote)"
+            scope: "mouse caudal POm — innervates layer 5A; cortical area not named in the quote"
+            quote_key: "220314164_f4436905"
+            notes: >
+              The source names sublayer 5A; no ontology term for layer 5A
+              exists, so layer V is given.
+          - ref: "PMID:32620835"
+            method: "ex vivo whole-cell recording with ChR2 stimulation of POm-HO axons in slices"
+            scope: "mouse wS2 — POm-HO input dominant onto L5A pyramidal cells, where main axonal innervation lies"
+            quote_key: "220314164_3799d929"
+            notes: >
+              Functional (monosynaptic EPSP) evidence of the L5A target. The
+              source names sublayer 5A; layer V is given.
+          - ref: "PMID:31860443"
+            method: "inferred: target reported for POm as a whole (broader class), not traced for caudal POm"
+            scope: "mouse barrel cortex — POm most densely innervates L1 and L5A"
+            quote_key: "209435595_1c4cd723"
+            support: WEAK
+    nt_type:
+      name_in_source: "glutamatergic"
+      cl_terms:
+        - id: CL:0000679
+          label: "glutamatergic neuron"
+          name_in_source: "excitatory glutamatergic"
+      sources:
+        - ref: "PMID:32620835"
+          method: "inferred: review statement that thalamus provides excitatory glutamatergic input to cortex; not shown for caudal POm"
+          scope: "thalamic projection to cortex generally (broader class)"
+          quote_key: "220314164_7dd67c33"
+        - ref: "PMID:28250409"
+          method: "inferred: most rodent thalamic nuclei (other than LGN and TRN) contain exclusively excitatory neurons"
+          scope: "rodent thalamus (broader class)"
+          quote_key: "3213892_f282a1a8"
+    electrophysiology:
+      description: >
+        In vivo sensory response (two-photon calcium imaging of POm-HO axons in
+        cortical layer 1, awake mice): whisker responses relatively unselective,
+        less whisker-tuned than POm-FO axons. No intrinsic (slice)
+        electrophysiology of POm-HO somata reported.
+      sources:
+        - ref: "PMID:32620835"
+          method: "two-photon GCaMP6s imaging of thalamocortical axons in L1 during passive whisker stimulation"
+          scope: "awake head-fixed mouse; POm-HO axons in somatosensory cortex L1"
+          quote_key: "220314164_a263f7bc"
+        - ref: "PMID:32620835"
+          method: "two-photon GCaMP6s axonal imaging; comparison of whisker tuning between pathways"
+          scope: "awake head-fixed mouse; POm-FO vs POm-HO thalamocortical axons"
+          quote_key: "220314164_648863b2"
+    morphology:
+      description: >
+        Thalamocortical projection neuron whose cortical axon terminates in
+        layer 1 and layer 5A, not in layer 4 (contrast: the rostral POm
+        population targets layer 4 of S2). The axons are of the matrix type,
+        spanning large regions of cortex horizontally (Boustani et al., 2020,
+        citing prior work). The same L1/L5A laminar pattern is
+        reported for POm axons in general. Somatodendritic morphology is not
+        described in the sources.
+      sources:
+        - ref: "PMID:32620835"
+          method: "statement of finding in source (abstract; assay not given in quote)"
+          scope: "mouse caudal POm — laminar cortical targets"
+          quote_key: "220314164_f4436905"
+        - ref: "PMID:31860443"
+          method: "statement in source"
+          scope: "mouse barrel cortex — POm as a whole (broader class) innervates L1 and L5A"
+          quote_key: "209435595_1c4cd723"
+        - ref: "PMID:16026180"
+          method: "statement in source citing single-axon tracing studies"
+          scope: "rodent Pom as a whole (broader class) — axons target layer 5A and supragranular layers including layer 1"
+          quote_key: "1537876_ef5f1eac"
+        - ref: "PMID:32620835"
+          method: "statement in source (Discussion), citing prior work for the matrix-type description"
+          scope: "mouse POm-HO thalamocortical axons — predominantly L1 and L5A, matrix type spanning large horizontal cortical regions"
+          quote_key: "220314164_b682f503"
+          notes: >
+            "These neurons" in the quote refers to the POm-HO neurons named in
+            the preceding sentence of the same paragraph.
+    definition_references:
+      - "PMID:32620835"
+      - "PMID:23825316"
+      - "PMID:31860443"
+    notes: >
+      Evidence for this subpopulation comes from one study (Boustani et al.,
+      2020), which calls it POm-HO: its summary statement (quote
+      220314164_f4436905) is backed in its Results by intersectional AAV
+      labelling (Cre-OFF eYFP in POm neurons lacking Sp5i input; posterior
+      POm, axons to L1 and L5A; quotes 220314164_d933a589, 220314164_75471d29),
+      slice optogenetics in wS2 (dominant L5A input; 220314164_3799d929) and
+      axonal calcium imaging (weak whisker tuning; 220314164_a263f7bc). The
+      authors note eYFP labelling of POm-HO could include some POm-FO neurons
+      if Sp5i transfection was incomplete. The lack of brainstem input is
+      hedged in that source ("apparently"); the
+      anatomical support (Groh et al., 2013; quote 12787804_4485f4b9) concerns
+      brainstem terminal fields rather than labelled neurons, pooled across rat
+      and mouse. The caudal sector has no atlas boundary; its soma location is
+      recorded as the whole posterior complex. The L1/L5A pattern is also
+      reported for POm as a whole, so it does not by itself distinguish this
+      population from the rest of POm. Glutamatergic identity is inferred
+      from the pan-thalamic rule, not shown for caudal POm. No markers are
+      reported for this subpopulation.
+edges: []

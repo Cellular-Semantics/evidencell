@@ -339,7 +339,7 @@ def _store_with_asta_quote(tmp_path, *, source_document=None):
     (d / "papers" / "11.json").write_text(_json.dumps(
         {"corpus_id": "11", "title": "T", "year": 2020, "authors": ["A"],
          "author_keys": ["A, 2020"], "resolution_confidence": "HIGH"}))
-    q = {"text": "t", "source_method": "asta_report"}
+    q = {"text": "t", "source_method": "DEEPSEARCH_REPORT"}
     if source_document:
         q["source_document"] = source_document
     (d / "quotes" / "11.json").write_text(_json.dumps({"11_aaaaaaaa": q}))
@@ -372,11 +372,11 @@ def test_gaps_are_collapsed_per_paper_not_per_quote(tmp_path):
     from evidencell.qc_content import sweep_reference_store
     d = _store_with_asta_quote(tmp_path)
     (d / "quotes" / "11.json").write_text(_json.dumps({
-        f"11_{i:08x}": {"text": f"t{i}", "source_method": "asta_report"}
+        f"11_{i:08x}": {"text": f"t{i}", "source_method": "DEEPSEARCH_REPORT"}
         for i in range(5)}))
     f = [x for x in sweep_reference_store(d, tmp_path) if x.check == "source_document"]
     assert len(f) == 1, "five affected quotes on one paper is one finding"
-    assert "5 asta_report quote(s)" in f[0].message
+    assert "5 DEEPSEARCH_REPORT quote(s)" in f[0].message
 
 
 def test_gaps_are_excluded_from_the_baseline(tmp_path):

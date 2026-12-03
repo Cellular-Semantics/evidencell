@@ -153,6 +153,65 @@ nodes:
           quote_key: "286491924_f2e9799b"
           method: "review statement — TRCs, including those of the shell region, are excitatory neurons; glutamatergic transmitter inferred, not shown directly for shell neurons"
           scope: "mouse dLGN thalamocortical relay cells"
+    at_source_sets:
+      - dataset_accession: GEO:GSE182211
+        source_label: LGd shell
+        correspondence: PARTIAL
+        sources:
+          - ref: "PMID:34473054"
+            method: "manual_full_text — Bakken et al. 2021 dissected mouse dLGN into core- and shell-enriched samples and state the microdissections are imperfect enrichments, not clean separations"
+            scope: "adult male mouse dLGN core and shell dissections, SMART-seq v4 single cells"
+            quote_key: "237389962_7f2e4fd0"
+          - ref: "PMID:34473054"
+            method: "manual_full_text — Methods: core/shell dissection boundaries drawn against the matched Allen CCFv3 plane"
+            scope: "adult mouse dLGN core vs shell dissection"
+            quote_key: "237389962_63fa365f"
+          - ref: "PMID:34473054"
+            method: "manual_full_text — all glutamatergic dLGN cells form one cluster ('dLGN'), whose main axis of variation follows core vs shell"
+            scope: "adult male mouse dLGN, SMART-seq v4 single cells"
+            quote_key: "237389962_45eeb70e"
+          - ref: "PMID:34473054"
+            method: "manual_full_text — RNAscope confirms shell Necab1/Calb1 vs core Pvalb/Scnn1a, with intermediate Pvalb+Necab1 cells"
+            scope: "adult mouse dLGN"
+            quote_key: "237389962_8e66b523"
+          - ref: "PMID:34473054"
+            method: "manual_full_text — authors note microdissections include neighbouring regions, especially for thin subdivisions (primate K layers)"
+            scope: "primate dLGN K/M/P layer and mouse dLGN core/shell microdissections"
+            quote_key: "237389962_dbdd05c3"
+        notes: >
+          Derived label: the 330 cells of the published glutamatergic dLGN
+          cluster (GEO cluster_label "LGd") that came from the dLGN-shell
+          dissection (GEO dissection_roi), scored in run
+          at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1. The paper
+          places every dLGN glutamatergic cell in that cluster, so these
+          cells are dLGN relay neurons. The label is a DISSECTION
+          ENRICHMENT, not a transcriptomic type. PARTIAL, not SUBSET: the
+          authors call the microdissections enrichments, and core/shell is a
+          graded axis with intermediate cells. Core relay cells in the shell
+          dissection are plausible. For the thin primate K layers the
+          authors say the dissections inevitably included neighbouring-layer
+          cells (quote 237389962_dbdd05c3). Applying this to the mouse shell
+          is an inference; the paper does not say it. Boundaries were drawn against CCFv3, the same shell
+          subdivision as this node's anatomical_location (MBA:496345664).
+          NEGATIVE RESULT: WMBv1 does not resolve shell from core. 99.7% of
+          the label's cells land in cluster 2650 TH Prkcd Grin2c Glut_2,
+          which also receives 97.2% of "LGd core". Purity of 2650 within
+          Bakken LGd cells is 0.33 (shell) vs 0.67 (core), which only
+          reflects the 1:2 shell:core cell ratio; F1 (0.51 at cluster) is
+          not evidence against the shell type, nor for a shell-specific WMB
+          type. This matches the paper's finding that mouse dLGN relay
+          neurons form one graded type, not discrete core and shell types.
+          Label key: planning/content-notes/thalamus_bakken2021_labels.md
+          (Q5).
+          USE IN MAPPING: do not use this entry to prefer one WMB cluster for
+          shell over core. A mapping of this node to 2650 means "same WMB
+          cluster as dlgn_core_relay_neuron", not a shell-specific match.
+          FOLLOW-UP: Bakken 2021 cannot resolve shell from core further. A
+          test needs cells whose shell identity is fixed independently of
+          dissection, e.g. spatial transcriptomics with CCF core/shell
+          registration, or cells retrogradely labelled from V1 layer 1 (the
+          shell's reported target). Phillips 2019 (GEO:GSE133912) Visual
+          cells do not help, because their nucleus is not recorded.
     definition_references:
       - "PMID:34473054"
       - "PMID:37913772"
@@ -173,4 +232,376 @@ nodes:
       non-direction-selective neurons (Marshel et al. 2012). The V1 layer-1
       target rests on a review of retrograde tracing; shell neurons are not
       shown to project only to L1.
-edges: []
+  - id: CS20230722_CLUS_2650
+    name: 2650 TH Prkcd Grin2c Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2650
+  - id: CS20230722_SUPT_0655
+    name: 0655 TH Prkcd Grin2c Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0655
+  - id: CS20230722_SUPT_0872
+    name: 0872 SCsg Gabrr2 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0872
+edges:
+  - id: edge_dlgn_shell_relay_neuron_to_CS20230722_CLUS_2650
+    lit_type: dlgn_shell_relay_neuron
+    taxonomy_type: CS20230722_CLUS_2650
+    relationship: skos:broadMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2650 TH Prkcd Grin2c Glut_2; region_fraction_100um=0.419; strict region_fraction=0.181.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGd shell
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGd shell to CS20230722_CLUS_2650 — best F1 0.505 at supertype level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: PARTIAL
+        run_ref: at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 1.0
+            purity: 0.32608695652173914
+            f1_score: 0.4918032786885246
+            n_cells_mapped: 330
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 1.0
+            purity: 0.32608695652173914
+            f1_score: 0.4918032786885246
+            n_cells_mapped: 330
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0655 TH Prkcd Grin2c Glut_2
+            best_target_accession: CS20230722_SUPT_0655
+            coverage: 1.0
+            purity: 0.3381893860561915
+            f1_score: 0.505443234836703
+            n_cells_mapped: 325
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 2650 TH Prkcd Grin2c Glut_2
+            best_target_accession: CS20230722_CLUS_2650
+            coverage: 1.0
+            purity: 0.3381893860561915
+            f1_score: 0.505443234836703
+            n_cells_mapped: 325
+            median_bootstrap: 1.0
+        best_mapping_rank: 1
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "excitatory"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Dorsal part of the lateral geniculate complex, shell [MBA:496345664]
+        node_b_value: Thalamus [MBA:549] count_100um=3549 [painted]; Dorsal part of the lateral geniculate complex [MBA:170] count_100um=2328 [painted]; Dorsal part of the lateral geniculate complex, core [MBA:496345668] count_100um=1841 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.419; strict region_fraction: 0.181; region_evidence: SELF'
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 3.28; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=3.28; cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 2.83; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=2.83; cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: Shell and core relay cells share CS20230722_CLUS_2650, so the cluster is broader than the classical shell type.
+      - caveat_type: MERFISH_REGISTRATION_UNCERTAINTY
+        description: 'Soma location is approximate (region_fraction_100um: 0.419; strict region_fraction 0.181).'
+      - caveat_type: SINGLE_DATASET
+        description: The only annotation transfer source is a dissection-derived relabel of one dataset.
+    discovery_score:
+      score: 7
+      rank_in_cohort: 1
+      cohort_size: 1
+      next_best_score: 0
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 1
+          filters:
+            - region=MBA:496345664
+            - nt_type=excitatory
+      expression_detail:
+        - gene: Calb1
+          val: 3.27964307678476
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: Necab1
+          val: 2.82880882167722
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.181
+      region_fraction_100um: 0.419
+      region_evidence: SELF
+      at_signal:
+        f1: 0.505443234836703
+        n_cells: 325
+        target_level: cluster
+        target_name: 2650 TH Prkcd Grin2c Glut_2
+        score: 3
+    confidence: LOW
+    confidence_score: 0.4
+    rationale: "[tier:NEXT] CS20230722_CLUS_2650 is the dominant child cluster for dissected shell cells (F1=0.51 in at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1) with Calb1 and Necab1 present (2 of 2 markers CONSISTENT), but core-dissected cells land here as well, so it represents the broader relay population.\n"
+    reconciliation_note: "Paired with edge_dlgn_shell_relay_neuron_to_CS20230722_SUPT_0655; the cluster-level and supertype-level F1 are identical because CS20230722_CLUS_2650 is the dominant child. Boundary location scatter (region_fraction_100um: 0.419).\n"
+    mapping_cardinality: "1:n"
+    proposed_experiments:
+      - Compare soma position and Calb1, Pvalb and Necab1 expression of shell-located and core-located cells within CS20230722_CLUS_2650 using spatially resolved data.
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_shell_relay_neuron_summary.md
+    unresolved_questions:
+      - Do shell-located cells in CS20230722_CLUS_2650 differ from core-located cells in expression?
+    rationale_source_hash: ec33c5e5
+  - id: edge_dlgn_shell_relay_neuron_to_CS20230722_SUPT_0655
+    lit_type: dlgn_shell_relay_neuron
+    taxonomy_type: CS20230722_SUPT_0655
+    relationship: skos:broadMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0655 TH Prkcd Grin2c Glut_2; region_fraction_100um=0.419; strict region_fraction=0.181.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGd shell
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of LGd shell to CS20230722_SUPT_0655 — best F1 0.505 at supertype level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: PARTIAL
+        run_ref: at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 1.0
+            purity: 0.32608695652173914
+            f1_score: 0.4918032786885246
+            n_cells_mapped: 330
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 151 TH Prkcd Grin2c Glut
+            best_target_accession: CS20230722_SUBC_151
+            coverage: 1.0
+            purity: 0.32608695652173914
+            f1_score: 0.4918032786885246
+            n_cells_mapped: 330
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0655 TH Prkcd Grin2c Glut_2
+            best_target_accession: CS20230722_SUPT_0655
+            coverage: 1.0
+            purity: 0.3381893860561915
+            f1_score: 0.505443234836703
+            n_cells_mapped: 325
+            median_bootstrap: 1.0
+        best_mapping_rank: 1
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "excitatory"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsal part of the lateral geniculate complex, shell [MBA:496345664]
+        node_b_value: Thalamus [MBA:549] count_100um=3549 [painted]; Dorsal part of the lateral geniculate complex [MBA:170] count_100um=2328 [painted]; Dorsal part of the lateral geniculate complex, core [MBA:496345668] count_100um=1841 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.419; strict region_fraction: 0.181; region_evidence: SELF'
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 3.28; cohort_pct 0.500; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.28; cohort percentile 0.500; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 2.83; cohort_pct 0.500; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.83; cohort percentile 0.500; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: Shell-dissected and core-dissected cells land on the same target (CS20230722_SUPT_0655), so the F1 of 0.51 reflects the core to shell cell ratio and not a shell-specific match.
+      - caveat_type: MERFISH_REGISTRATION_UNCERTAINTY
+        description: 'Soma location is approximate (region_fraction_100um: 0.419; strict region_fraction 0.181), with cells spread across the thalamus, the whole dLGN and the core.'
+      - caveat_type: SINGLE_DATASET
+        description: The only annotation transfer source is a dissection-derived relabel of one dataset, with read-count data mapped against a UMI reference.
+    discovery_score:
+      score: 7
+      rank_in_cohort: 1
+      cohort_size: 2
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 2
+          filters:
+            - region=MBA:496345664
+            - nt_type=excitatory
+      expression_detail:
+        - gene: Calb1
+          val: 3.27964307678476
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.5
+          coverage: 1.0
+        - gene: Necab1
+          val: 2.82880882167722
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.5
+          coverage: 1.0
+      region_fraction: 0.181
+      region_fraction_100um: 0.419
+      region_evidence: SELF
+      at_signal:
+        f1: 0.505443234836703
+        n_cells: 325
+        target_level: supertype
+        target_name: 0655 TH Prkcd Grin2c Glut_2
+        score: 3
+    confidence: MODERATE
+    confidence_score: 0.55
+    rationale: "[tier:STRONGEST] Dissected shell cells transfer to CS20230722_SUPT_0655 (F1=0.51 in at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1) and Calb1 and Necab1 are both enriched there (2 of 2 markers CONSISTENT); core-dissected cells land on the same target, so the type is a part of a broader supertype.\n"
+    reconciliation_note: "Paired with edge_dlgn_shell_relay_neuron_to_CS20230722_CLUS_2650, the dominant child cluster of CS20230722_SUPT_0655; shell and core cells share both targets, so the shell cannot be resolved from the core. Location is approximate (region_fraction_100um: 0.419).\n"
+    mapping_cardinality: "1:n"
+    proposed_experiments:
+      - Annotation transfer of a shell-specific source (retrograde-labelled L1-projecting dLGN neurons or Calb1-defined cells) to CCN20230722, targeting F1 of at least 0.75 for a target distinct from the core's.
+      - Compare Calb1, Necab1 and Pvalb expression across child clusters of CS20230722_SUPT_0655 to test for a graded shell to core axis.
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_shell_relay_neuron_summary.md
+    unresolved_questions:
+      - Is the dLGN shell resolvable from the core at any WMBv1 level, given both land on CS20230722_CLUS_2650?
+      - Are Calb1 and Necab1 graded across the child clusters of CS20230722_SUPT_0655?
+    rationale_source_hash: 9517fadb
+  - id: edge_dlgn_shell_relay_neuron_to_CS20230722_SUPT_0872
+    lit_type: dlgn_shell_relay_neuron
+    taxonomy_type: CS20230722_SUPT_0872
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0872 SCsg Gabrr2 Gaba_1; region_fraction_100um=0.053; strict region_fraction=0.021.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: NO_EVIDENCE
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: LGd shell
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: Declared AT source 'LGd shell' does not transfer to CS20230722_SUPT_0872 — no metrics rows in at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1 reach this target's lineage.
+        correspondence: PARTIAL
+        run_ref: at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "excitatory"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsal part of the lateral geniculate complex, shell [MBA:496345664]
+        node_b_value: Midbrain [MBA:313] count_100um=613 [painted]; Superior colliculus, sensory related [MBA:302] count_100um=358 [painted]; Superior colliculus, superficial gray layer [MBA:842] count_100um=300 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.053; strict region_fraction: 0.021; region_evidence: SELF'
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 0.19; cohort_pct 0.000; child-coverage 0.818'
+        alignment: CONSISTENT
+        notes: val=0.19; cohort percentile 0.000; child-cluster coverage 0.818; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Necab1
+        node_a_value: Necab1 — defining marker
+        node_b_value: 'Necab1: 0.50; cohort_pct 0.000; child-coverage 0.909'
+        alignment: CONSISTENT
+        notes: val=0.50; cohort percentile 0.000; child-cluster coverage 0.909; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: DISCORDANT_ANATOMY
+        description: 'Cells of CS20230722_SUPT_0872 lie in the superior colliculus, not the dLGN (region_fraction_100um: 0.053).'
+    discovery_score:
+      score: 3
+      rank_in_cohort: 2
+      cohort_size: 2
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 2
+          filters:
+            - region=MBA:496345664
+            - nt_type=excitatory
+      expression_detail:
+        - gene: Calb1
+          val: 0.18582931670793074
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.905
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+          coverage: 0.818
+        - gene: Necab1
+          val: 0.4994622423226417
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.953
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+          coverage: 0.909
+      region_fraction: 0.021
+      region_fraction_100um: 0.053
+      region_evidence: SELF
+    confidence: REFUTED
+    confidence_score: 0.05
+    rationale: "[tier:CUT] CS20230722_SUPT_0872 is a superior colliculus type with almost no cells near the dLGN shell (region_fraction_100um: 0.053) and no shell cells transferring to it.\n"
+    rationale_generated_at: '2026-12-01T11:27:02+00:00'
+    report_path: reports/thalamus/dlgn_shell_relay_neuron_summary.md
+    rationale_source_hash: 41df6f44

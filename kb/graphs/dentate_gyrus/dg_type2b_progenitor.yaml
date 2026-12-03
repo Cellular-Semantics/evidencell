@@ -17,6 +17,22 @@ nodes:
       id: NCBITaxon:10090
       label: Mus musculus
       name_in_source: "Mice (MeSH organisms of cited primary papers; inferred, #216)"
+    at_source_sets:
+      - dataset_accession: GEO:GSE95315
+        source_label: nIPC
+        correspondence: PARTIAL
+        sources:
+          - ref: PMID:29335606
+            method: reading of the dataset's describing paper (full text)
+            scope: juvenile mouse dentate gyrus (P12–P35), 10x scRNA-seq, Dataset A (Hochgerner et al. 2018)
+            quote_key: 3300765_5e1dd386
+            added_by: at_source_sets_backfill_185_2026-12-03
+          - ref: PMID:29335606
+            method: reading of the dataset's describing paper (full text)
+            scope: juvenile mouse dentate gyrus (P12–P35), 10x scRNA-seq, Dataset A (Hochgerner et al. 2018)
+            quote_key: 3300765_a486ee97
+            added_by: at_source_sets_backfill_185_2026-12-03
+        notes: "nIPC is the single proliferating cluster: cycling and Eomes+/Neurog2+/Neurod4+, which matches the type-2b Eomes criterion. The authors show it is heterogeneous. Most cells are neuroblast-like ('most nIPCs were now intermingled among the earliest neuroblasts'), but a small subset are dividing RGL-like cells (Hes5/Ascl1/Nes+, Eomes-negative), which classically falls under type-1/type-2a. The cluster therefore spans dividing RGLs (2a-like) and committed Eomes+ progenitors (2b), and possibly the dividing early type-3. The paper does not report Dcx for nIPCs (Dcx is given for the neuroblasts),…"
     anatomical_location:
       - id: UBERON:0009952
         label: dentate gyrus subgranular zone

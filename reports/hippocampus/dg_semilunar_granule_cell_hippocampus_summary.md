@@ -1,6 +1,8 @@
 # dentate gyrus semilunar granule cell — WMBv1 (CCN20230722) Mapping Report
 *2026-04-27 · Source: `/Users/do12/Documents/GitHub/BICAN_agentic_framework_planning/evidencell/kb/graphs/hippocampus/hippocampus_glutamatergic.yaml`*
 
+**Updated AT figures (2026-12-01, #288).** The Yao 2021 DG → CS20230722_SUPT_0137 F1 below (0.935) came from an AT session whose output was never stored. The stored run gives F1=0.946 (n=2473); the KB evidence item now carries the stored run's figures. Regenerate this report.
+
 ---
 
 ## Introduction

@@ -127,14 +127,15 @@ references and their associated quotes in a region. Multiple workflows
         "text": "Type I interneurons are located at the oriens-alveus border...",
         "section": "Anatomical Location and Morphology",
         "claims": ["soma_location_so", "sst_positive"],
-        "source_method": "asta_report",
-        "status": "pending",
+        "source_method": "DEEPSEARCH_REPORT",
+        "status": "PENDING",
         "added_by": "20260324_hippocampus_report_ingest"
       },
       "12345678_b7e4f912": {
         "text": "...",
-        "source_method": "primary",
-        "status": "verified",
+        "source_method": "EUROPEPMC_FULLTEXT",
+        "status": "VERIFIED",
+        "verified_against": "EUROPEPMC_FULLTEXT",
         "added_by": "20260325_hippocampus_cite_traverse"
       }
     }
@@ -156,14 +157,28 @@ the canonical implementation is a blocked write, not a silent inconsistency.
 - Slightly different extractions (whitespace, trailing period) → normalization handles it
 - ASTA paraphrase vs actual paper text → different hashes, both kept
 
-**Quote status values:**
+**Quote vocabulary** (`schema/references.yaml`; enforced by the hook):
+
+- `source_method` — where the text came from: `DEEPSEARCH_REPORT` (a
+  deep-research report's prose, which may paraphrase the paper; name the
+  report in `source_document`), `EMBEDDED_SNIPPET_SEARCH`,
+  `EUROPEPMC_FULLTEXT`, `PREPRINT_FULLTEXT`, `PUBLISHER_FULLTEXT`,
+  `PDF_FULLTEXT`, `ADOPTED_FULLTEXT`, `SUPPLEMENTARY`, `ABSTRACT_ONLY`,
+  `CURATOR_TRANSCRIBED`. `UNRECORDED` marks legacy quotes only and is refused
+  for new ones.
+- `status` — whether the text has been checked against the paper:
 
 | Status | Meaning |
 |--------|---------|
-| `pending` | Extracted from ASTA report, not yet verified against primary text |
-| `verified` | Confirmed verbatim against primary source by cite-traverse |
-| `superseded` | An ASTA quote that was found to be paraphrased; a `verified` quote exists |
-| `primary` | Quote extracted directly from primary literature (not via ASTA) |
+| `PENDING` | Not yet checked. Every new quote starts here; `write_quote_to_refs()` sets it |
+| `VERIFIED` | Found in the paper's text as written |
+| `PARTIAL` | Part found as written, part not (e.g. spliced or paraphrased sentences) |
+| `NOT_FOUND` | Not found in a text that should contain it; due for replacement or removal |
+| `UNCHECKABLE` | No text of the paper is available to check against |
+
+`VERIFIED`, `PARTIAL` and `NOT_FOUND` carry `verified_against`: the
+`source_method` of the text checked. A deep-research report is never a valid
+`verified_against`. Do not set either field by hand; the quote check sets them.
 
 **Merge protocol:** when appending to an existing store:
 1. Read existing file (or start with empty `{}` if first ingest for this region)
@@ -321,7 +336,7 @@ TASK:
        corpus_id="<digits-only>",
        quote_text="<exact verbatim quote>",
        section="Anatomical Location and Morphology",
-       source_method="ASTA_REPORT",      # SourceMethod enum, not free text
+       source_method="DEEPSEARCH_REPORT",  # SourceMethod enum, not free text
        added_by="{run_id}",
        paper_meta=meta,                  # used only when the paper is new
    )

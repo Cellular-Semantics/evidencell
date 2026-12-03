@@ -306,6 +306,8 @@ predominantly or incidentally of the requested NT type.
 - **Field coverage varies** between taxonomies. A taxonomy without `merfish_markers`
   or `np_markers` is not incomplete — those fields simply weren't part of its annotation.
   Do not report absences as errors.
-- **Score interpretation**: region match = 2 pts, NT match = 2 pts (cluster level),
-  each marker match = 1 pt. A score of 2 means region match only. Score of 4 means
-  region + NT. Higher scores indicate more overlapping evidence.
+- **Score interpretation**: the scoring rules are in `workflows/map-cell-type.md`
+  (Stage A). Region is graded from `region_fraction_100um` (+2 if ≥ 0.5, +1 if
+  ≥ 0.1, +0.5 if > 0) with +1 when cells sit strictly in a queried term; NT
+  is a filter only and scores no points. Higher scores mean more overlapping
+  evidence, relative to the cohort — not confidence.
