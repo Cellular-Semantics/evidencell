@@ -909,7 +909,7 @@ _PAPER = {
 
 
 def _quote(text: str, **over) -> tuple[str, dict]:
-    q = {"text": text, "section": "Results", "claims": [], "status": "pending"}
+    q = {"text": text, "section": "Results", "claims": [], "status": "PENDING"}
     q.update(over)
     return compute_quote_key(_CID, text), q
 

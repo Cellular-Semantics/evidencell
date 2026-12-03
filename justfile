@@ -262,6 +262,15 @@ qc-content *ARGS:
 migrate-refs-split *ARGS:
     uv run python -m evidencell.migrate_refs {{ARGS}}
 
+# Rewrite quote files in the pre-#290 source_method/status vocabulary to the
+# current one (schema/references.yaml v0.3.0). Idempotent; reports what moved.
+# `just qc-content` flags any file that still needs it.
+# Usage: just migrate-quote-vocab --dry-run
+#        just migrate-quote-vocab
+[group('references')]
+migrate-quote-vocab *ARGS:
+    uv run python -m evidencell.migrate_quote_vocab {{ARGS}}
+
 # Resolve Semantic Scholar corpus IDs to PMID/DOI, offline-first (validated
 # reference stores, then cached paper catalogues, then the S2 API). Use this
 # instead of reading a catalogue by hand — it is the step that stops a

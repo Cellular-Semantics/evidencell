@@ -14,7 +14,7 @@ import pytest
 
 from evidencell import asta_snippets as snip
 from evidencell.asta_snippets import (
-    SOURCE_ASTA_SNIPPET,
+    SOURCE_SNIPPET,
     SOURCE_EUROPEPMC_FULLTEXT,
     SOURCE_PDF_FULLTEXT,
     FullText,
@@ -90,7 +90,7 @@ def test_trim_drops_titles_sections_and_applies_caps():
     assert dict(t.dropped) == {"title_or_excluded_section": 2,
                                "per_paper_cap": 1, "token_budget": 1}
     first = t.snippets[0]
-    assert first["source_method"] == SOURCE_ASTA_SNIPPET
+    assert first["source_method"] == SOURCE_SNIPPET
     assert (first["corpus_id"], first["overall_rank"], first["paper_rank"]) == ("1", 2, 1)
 
 
@@ -215,7 +215,7 @@ def test_run_writes_files_reserves_budget_for_fulltext_and_lists_gaps(tmp_path, 
 
     doc = json.loads((tmp_path / "out" / "snippets" / "n1.json").read_text())
     methods = [s["source_method"] for s in doc["snippets"]]
-    assert methods.count(SOURCE_ASTA_SNIPPET) == 1
+    assert methods.count(SOURCE_SNIPPET) == 1
     assert methods.count(SOURCE_EUROPEPMC_FULLTEXT) == 2
     assert {s["licence"] for s in doc["snippets"] if "licence" in s} == {"cc by"}
     assert doc["dropped"] == {"token_budget": 1}
@@ -406,3 +406,12 @@ def test_adopted_jats_is_used(tmp_path, monkeypatch):
 def test_node_corpus_ids_uses_a_given_ref_index(tmp_path):
     node = {"definition_references": ["PMID:7"]}
     assert node_corpus_ids(node, by_ref={"PMID:7": "70"}) == ["70"]
+
+
+def test_labels_are_source_method_values():
+    """A passage's label must be writable to the quote store as is."""
+    from evidencell._refs_models import SourceMethod
+    for label in (snip.SOURCE_SNIPPET, snip.SOURCE_EUROPEPMC_FULLTEXT,
+                  snip.SOURCE_PREPRINT_FULLTEXT, snip.SOURCE_PDF_FULLTEXT,
+                  snip.SOURCE_ADOPTED_FULLTEXT):
+        SourceMethod(label)
