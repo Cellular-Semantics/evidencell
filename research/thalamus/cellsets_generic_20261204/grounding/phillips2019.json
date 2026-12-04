@@ -1,0 +1,464 @@
+{
+  "paper": {
+    "title": "A repeated molecular architecture across thalamic pathways",
+    "first_author": "Phillips JW",
+    "year": 2019,
+    "journal": "Nat Neurosci",
+    "pmid": "PMID:31527803",
+    "doi": "10.1038/s41593-019-0483-3",
+    "pmcid": "PMC6819258",
+    "s2_corpus_id": 202579938,
+    "datasets": [
+      "GEO:GSE133912",
+      "GEO:GSE133911"
+    ],
+    "code": "https://github.com/aschulmann/ThalamoSeq",
+    "sources_used": {
+      "EUROPEPMC_FULLTEXT": "Europe PMC REST fullTextXML PMC6819258 (NIHMS author manuscript), converted to text; research/thalamus/cellsets_generic_20261204/_fulltext/phillips2019.txt (first part)",
+      "SUPPLEMENTARY_PDF": "Nature ESM 41593_2019_483_MOESM1_ESM.pdf (Supplementary Figures + Tables 1-5), pdftotext with whitespace collapsed within paragraphs; appended to phillips2019.txt after the SUPPLEMENTARY INFORMATION marker. Table cells appear as separate paragraphs, so row names are given in \"section\".",
+      "GEO": "GEO SOFT text for GSE133911, GSE133912, GSM3929674, GSM3929794 (saved under _fulltext/geo/), plus series matrix and supplementary metadata CSVs",
+      "CODE_REPOSITORY": "thal_singlecell.Rmd from github.com/aschulmann/ThalamoSeq (HEAD, fetched 2026-12-04), saved as _fulltext/code/thal_singlecell.Rmd",
+      "SOURCE_DATA_3": "Nature ESM 41593_2019_483_MOESM5_ESM.xlsx = Source Data 3 (sheets sc_metadata, sc_cluster_markers, sc_joint_cluster_markers, sc_markers_mean_cpm); not quoted, used for cross-checks"
+    }
+  },
+  "quotes": [
+    {
+      "text": "To probe heterogeneity within projection systems at greater resolution, we profiled the transcriptomes of single thalamic neurons projecting to motor, somatosensory, and visual cortex (Supplementary Table 3; for quality control see Supplementary Fig. 10).",
+      "section": "Results — Single-cell heterogeneity within each projection system",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "a: Projection labelset (motor/somatosensory/visual)"
+    },
+    {
+      "text": "In addition, the single-cell approach allowed us to assess auditory and prefrontal projection systems, which we were not able to subdissect for pooled-cell approaches.",
+      "section": "Results — Single-cell heterogeneity within each projection system",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "a: Projection labelset (auditory/prefrontal); d: no nucleus-level subdissection for these"
+    },
+    {
+      "text": "Cells were fluorescently labeled to enable manual dissection. This was done through retrograde labelling via either viral or tracer injection into the major projection field of the nucleus of interest.",
+      "section": "Online Methods — Acquisition of samples",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "a: retrograde labelling"
+    },
+    {
+      "text": "Relevant regions were then microdissected, and the tissue dissociated.",
+      "section": "Online Methods — Sorted pooled-cell RNAseq (protocol reused for single cells)",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "a: microdissection"
+    },
+    {
+      "text": "Retrogradely labeled cells were isolated as described above, and collected separately into 8-well strips containing 3 μL Smart-Seq2 lysis buffer, flash-frozen on dry ice, and stored at −80°C until further use57.",
+      "section": "Online Methods — Sorted single-cell RNAseq",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "a: manual picking of individual labelled cells"
+    },
+    {
+      "text": "We referred to the Paxinos and Franklin mouse brain atlas to guide our dissections18.",
+      "section": "Online Methods — Acquisition of samples",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "a: dissection guidance"
+    },
+    {
+      "text": "Single cells were required to have more than 20,000 UMIs and more than 2,500 genes detected per cell, which yielded a total of 1,972 cells (Supplementary Fig. 10a). Of these, 20 cells were found to be significantly contaminated with oligodendroglial cell transcripts (Supplementary Fig. 10b), leaving 1,952 cells for all downstream analyses.",
+      "section": "Online Methods — Single-cell RNAseq analysis / Data processing and quality control",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "a: 1,972 deposited cells; is_ODC column (20 cells)"
+    },
+    {
+      "text": "The number of cells analyzed per projection area were 477 for motor, 282 for somatosensory, 429 for visual, 376 for auditory, and 388 for prefrontal.",
+      "section": "Figure 5 legend, panel e",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "a: per-Projection cell counts (after ODC removal)"
+    },
+    {
+      "text": "The regions dissected for each projection closely correspond to those depicted in Fig. 7a and Supplementary Fig. 13. The total number mice used for the single-cell RNAseq experiments was n=20. For further experimental details on each animal see Source Data 3.",
+      "section": "Supplementary Table 3 caption — Experimental approach for single-cell RNAseq",
+      "source_method": "SUPPLEMENTARY_PDF",
+      "supports": "a, d: dissected regions per projection; animal_id"
+    },
+    {
+      "text": "Single-cell transcriptome profiling of 5 thalamocortical projection systems, defined via retrograde labeling",
+      "section": "GEO GSE133912 Series_overall_design",
+      "source_method": "GEO",
+      "supports": "a: Projection labelset"
+    },
+    {
+      "text": "Cells of each projection system were retrogradely labeled from their cortical target area, microdissected, and collected individually.",
+      "section": "GEO GSE133912 Series_summary",
+      "source_method": "GEO",
+      "supports": "a"
+    },
+    {
+      "text": "Thalamic areas were microdissected and the tissue dissociated. Fluorescent neurons were manually sorted, washed, and collected into 8-well strips containing 3 µL Smart-seq2 lysis buffer and frozen at -80ºC.",
+      "section": "GEO GSM3929794 (Plate_1) Sample_extract_protocol",
+      "source_method": "GEO",
+      "supports": "a: manual sorting of fluorescent neurons"
+    },
+    {
+      "text": "We next sought to identify the major cell types within each projection system, irrespective of nuclear boundaries (Fig. 6). We therefore clustered each projection system separately, revealing that each projection was characterized by multiple clusters (Fig. 6a).",
+      "section": "Results — Single-cell heterogeneity within each projection system",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "b: cluster labelset (Vis_1 … Som_3)"
+    },
+    {
+      "text": "Single-cell clustering was performed for all cells combined together (Fig. 5a–c) and separately for each projection system (Fig. 6) using shared nearest neighbor clustering and limiting the analysis to the top 10 principal components for distance calculation. Clusters were defined by the Louvain algorithm, clustering resolution was set to 0.6.",
+      "section": "Online Methods — Single-cell clustering and marker genes",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "b, c: both cluster and joint_cluster labelsets"
+    },
+    {
+      "text": "Overview of single-cell clusters within each projection system visualized via tSNE. Cells colored by cluster identity. The cells included in this figure are the same as in Fig. 5.",
+      "section": "Figure 6 legend, panel a",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "b"
+    },
+    {
+      "text": "Marker genes for each cluster were required to be expressed in at least 80% of the cells in the cluster, to have a p-value <10−5 (likelihood ratio test), a log2 fold change > 0.5.",
+      "section": "Online Methods — Single-cell clustering and marker genes",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "b, c: marker criteria"
+    },
+    {
+      "text": "clust_LGLP=factor(as.character(plyr:::mapvalues(seurat_LGLP@ident,0:2,paste(\"Vis\",c(2,3,1),sep=\"_\"))))",
+      "section": "thal_singlecell.Rmd — Clustering by projection visualization",
+      "source_method": "CODE_REPOSITORY",
+      "supports": "b: Seurat clusters renamed to Vis_1..3 (same pattern for Mot/Som/Pfr/Aud)"
+    },
+    {
+      "text": "Analysis of single-cell RNAseq data from all projection systems together revealed many clusters (Fig. 5a, visualized by t-distributed stochastic neighbor embedding; tSNE). Most individual clusters were a mixture of different projection systems (Fig. 5b,c), with only one cluster being specific for a single projection target (Fig. 5c, cluster 9).",
+      "section": "Results — Single-cell heterogeneity within each projection system",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "c: joint_cluster labelset"
+    },
+    {
+      "text": "tSNE plot showing output of unsupervised single-cell clustering after combining neurons of all five projection types.",
+      "section": "Figure 5 legend, panel a",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "c"
+    },
+    {
+      "text": "Bubble plot showing distribution of clusters across cortical projection target types. All clusters contain cells from several projections, with the exception of cluster 9.",
+      "section": "Figure 5 legend, panel c",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "c"
+    },
+    {
+      "text": "sc_all=sc_counts_f[keep_cells,!idx_odc]",
+      "section": "thal_singlecell.Rmd — Clustering / Joint clusters",
+      "source_method": "CODE_REPOSITORY",
+      "supports": "c: joint clustering on all non-ODC cells"
+    },
+    {
+      "text": "# rename the clusters based on PC1 ordering",
+      "section": "thal_singlecell.Rmd — Joint clustering visualization",
+      "source_method": "CODE_REPOSITORY",
+      "supports": "c: joint cluster numbering = rank by mean pooled-cell PC1"
+    },
+    {
+      "text": "names_sc_all=plyr::mapvalues(seurat_all@ident, from = region.ord.pc1.sc_all, to = paste(\"cluster\",1:9,sep=\"_\"))",
+      "section": "thal_singlecell.Rmd — Joint clustering visualization",
+      "source_method": "CODE_REPOSITORY",
+      "supports": "c"
+    },
+    {
+      "text": "Mediodorsal (Prefrontal) Thalamus",
+      "section": "Supplementary Table 3 — Sample area row",
+      "source_method": "SUPPLEMENTARY_PDF",
+      "supports": "d: prefrontal set = mediodorsal thalamus"
+    },
+    {
+      "text": "The inset images for mediodorsal, reuniens/rhomboid/SMT (submedial thalamic nucleus) and visual/somatosensory thalamus are the same as in Fig. 7b.",
+      "section": "Supplementary Figure 13 legend",
+      "source_method": "SUPPLEMENTARY_PDF",
+      "supports": "d: regions in Fig. 7a/Supp Fig 13 referenced by Supp Table 3"
+    },
+    {
+      "text": "Single-cell and pooled-cell dissections were not precisely matched, for example motor-projecting midline nuclei were not dissected for single-cell RNAseq.",
+      "section": "Online Methods — Single-cell RNAseq analysis / Data processing and quality control",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "d, e: motor set excludes midline nuclei"
+    },
+    {
+      "text": "The prefrontal-projecting mediodorsal nucleus (left) and VL provide examples (right).",
+      "section": "Supplementary Figure 15 legend, panel b",
+      "source_method": "SUPPLEMENTARY_PDF",
+      "supports": "d, f: prefrontal -> MD"
+    },
+    {
+      "text": "cpm_LGLP=sc_counts.norm_f[keep_cells, sc_metadata_f$sample_names==\"Visual\" & !idx_odc]",
+      "section": "thal_singlecell.Rmd — Clustering by projection visualization",
+      "source_method": "CODE_REPOSITORY",
+      "supports": "d: code names the Visual set LGLP (LGd+LP); likewise VAL=Motor, VBPO=Somatosensory, MD=Prefrontal, MGB=Auditory"
+    },
+    {
+      "text": "cpm_VAL=sc_counts.norm_f[keep_cells, sc_metadata_f$sample_names==\"Motor\" & !idx_odc]",
+      "section": "thal_singlecell.Rmd",
+      "source_method": "CODE_REPOSITORY",
+      "supports": "d: Motor set named VAL (VA/VL) in code"
+    },
+    {
+      "text": "cpm_VBPO=sc_counts.norm_f[keep_cells, sc_metadata_f$sample_names==\"Somatosensory\" & !idx_odc]",
+      "section": "thal_singlecell.Rmd",
+      "source_method": "CODE_REPOSITORY",
+      "supports": "d: Somatosensory set named VBPO (VB+PO) in code"
+    },
+    {
+      "text": "cpm_MD=sc_counts.norm_f[keep_cells, sc_metadata_f$sample_names==\"Prefrontal\" & !idx_odc]",
+      "section": "thal_singlecell.Rmd",
+      "source_method": "CODE_REPOSITORY",
+      "supports": "d: Prefrontal set named MD in code"
+    },
+    {
+      "text": "cpm_MGB=sc_counts.norm_f[keep_cells, sc_metadata_f$sample_names==\"Auditory\" & !idx_odc]",
+      "section": "thal_singlecell.Rmd",
+      "source_method": "CODE_REPOSITORY",
+      "supports": "d: Auditory set named MGB in code"
+    },
+    {
+      "text": "For each projection target, only the major projection complex in thalamus was collected, avoiding the relatively sparsely labeled midline cells, which would impede cell sorting if collected. This likely explains lack of full PC1 coverage in all projection systems.",
+      "section": "Figure 5 legend, panel e",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "e"
+    },
+    {
+      "text": "We note that our single-cell collection was biased against tertiary nuclei due to issues related to sparsity (see Fig. 5 legend for more detail).",
+      "section": "Results — Single-cell heterogeneity within each projection system",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "e"
+    },
+    {
+      "text": "Thalamic nuclei were retrogradely labeled from forebrain areas, such as visual, somatosensory, and motor cortices.",
+      "section": "Results — A near-comprehensive transcriptomic atlas of thalamic pathways",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "f (pooled-cell)"
+    },
+    {
+      "text": "Retrograde DiI from visual cortex with anterograde CTB-488 tracer injected to retina (Cholera Toxin Subunit B, Alexa Fluor 488, Molecular Probes). [Validation: Slc6a5-Cre.KF109 and Gpr26Cre.KO250 transgenic lines]",
+      "section": "Supplementary Table 1 — row 'Lateral Geniculate (dorsal) nucleus (LGd)'",
+      "source_method": "SUPPLEMENTARY_PDF",
+      "supports": "f: LGd labelled from visual cortex"
+    },
+    {
+      "text": "Retrograde DiI from visual cortex with anterograde CTB-488 tracer injected to retina (Cholera Toxin Subunit B, Alexa Fluor 488, Molecular Probes).",
+      "section": "Supplementary Table 1 — row 'Lateral posterior nucleus (LP)' (same text also prefixes the LGd row)",
+      "source_method": "SUPPLEMENTARY_PDF",
+      "supports": "f: LP labelled from visual cortex"
+    },
+    {
+      "text": "Retrograde DiI from frontal cortex. Collected without subdividing the three subdivisions (central: MDc, medial: MDm, lateral: MDl).",
+      "section": "Supplementary Table 1 — row 'Mediodorsal nucleus (MD)'",
+      "source_method": "SUPPLEMENTARY_PDF",
+      "supports": "f: MD labelled from frontal cortex"
+    },
+    {
+      "text": "Retrograde DiI from somatosensory cortex. (CTB-488 tracer was injected into primary somatosensory cortex, but that did not lead to visible labeling and was not used to guide dissections.) [Validation: Gpr26-Cre.KO250 transgenic line]",
+      "section": "Supplementary Table 1 — row 'Posterior complex (PO)'",
+      "source_method": "SUPPLEMENTARY_PDF",
+      "supports": "f: PO labelled from somatosensory cortex"
+    },
+    {
+      "text": "Retrograde DiI from somatosensory cortex (CTB-488 tracer was injected into primary somatosensory cortex, but that did not lead to visible labeling and was not used to guide dissections.) [Validation: Grp-Cre.KH288 transgenic line for VPM]",
+      "section": "Supplementary Table 1 — row 'Ventrobasal complex (VB)'",
+      "source_method": "SUPPLEMENTARY_PDF",
+      "supports": "f: VB labelled from somatosensory cortex"
+    },
+    {
+      "text": "Retrograde DiI from motor cortex. Anterograde labelling of inputs from SNr and DCN with viral tracers (AAV2/1-CAGGFP and/or AAV2/1-CAG-BFP).",
+      "section": "Supplementary Table 1 — rows 'Ventral anterior nucleus (VA)' and 'Ventral medial nucleus (VM)'",
+      "source_method": "SUPPLEMENTARY_PDF",
+      "supports": "f: VA, VM labelled from motor cortex"
+    },
+    {
+      "text": "Not collected for pooled-cell RNAseq in this study. Consists of ventral (MGBv), dorsal (MGBd) and medial (MGBm) subdivisions.",
+      "section": "Supplementary Table 1 — row 'Medial geniculate body (MGB)'",
+      "source_method": "SUPPLEMENTARY_PDF",
+      "supports": "d, f: MGB only in single-cell set; no nucleus-level pooled sample"
+    },
+    {
+      "text": "distinguishing motor (VL,VA,VM; n=20) vs. sensory (LGd,LP,VB,PO; n=25) and visual (LGd,LP; n=14) vs. somatosensory (VB,PO; n=11) nuclei samples.",
+      "section": "Supplementary Figure 5 legend, panel a",
+      "source_method": "SUPPLEMENTARY_PDF",
+      "supports": "f: projection-system membership of nuclei (pooled-cell)"
+    },
+    {
+      "text": "Thalamic neurons projecting to a given cortical area are distributed across multiple nuclei (left), in this example, motor thalamus.",
+      "section": "Supplementary Figure 15 legend, panel a",
+      "source_method": "SUPPLEMENTARY_PDF",
+      "supports": "f, open: a projection set spans several nuclei"
+    },
+    {
+      "text": "These pooled strips were then combined to create the plate-level cDNA pool for tagmentation, and concentration was determined using Qubit High-Sensitivity DNA kit (Thermo Fisher Scientific).",
+      "section": "Online Methods — Sorted single-cell RNAseq",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "g: libraries are per plate"
+    },
+    {
+      "text": "6–10 plates were run on a NextSeq 550 high-output flow cell. Read 1 contained the cell barcode and unique molecular identifier (UMI). Read 2 contained a cDNA fragment from the 3’ end of the transcript.",
+      "section": "Online Methods — Sorted single-cell RNAseq",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "g: date_lib = sequencing run of 6-10 plates"
+    },
+    {
+      "text": "Data were not perfectly randomized in collection, but an effort was made to distribute biological replicates across batches. Source Data 1 and 3 include all the relevant sample metadata.",
+      "section": "Online Methods — Acquisition of samples",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "g"
+    },
+    {
+      "text": "sequencing_batch: batch1",
+      "section": "GEO GSM3929794 (Plate_1) Sample_characteristics_ch1",
+      "source_method": "GEO",
+      "supports": "g: GEO samples are plates with sequencing_batch batch1-3"
+    },
+    {
+      "text": "Raw and processed RNAseq data were deposited to the Gene Expression Omnibus (GSE133911 for pooled-cell thalamic nuclei-level RNAseq data and GSE133912 for the single-cell RNAseq data).",
+      "section": "Accession codes",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "GSE133911 identity"
+    },
+    {
+      "text": "The separate nuclei were then microdissected via comparison with the Paxinos Atlas18, cells pooled, and RNA isolated and sequenced (RNAseq for 8 projection targets, 22 nuclei, 120 samples; for information on labelling for each nucleus see Supplementary Tables 1 and 2).",
+      "section": "Results — A near-comprehensive transcriptomic atlas of thalamic pathways",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "GSE133911 design"
+    },
+    {
+      "text": "This pooled-cell approach gains greater sensitivity for detecting low-expressing genes such as receptors and ion channels, at the cost of averaging over cells19.",
+      "section": "Results — A near-comprehensive transcriptomic atlas of thalamic pathways",
+      "source_method": "EUROPEPMC_FULLTEXT",
+      "supports": "GSE133911 design"
+    },
+    {
+      "text": "We profiled the transcriptome of 22 thalamic nuclei. Nuclei were retrogradely labeled from their forebrain target areas, microdissected and fluorescent cells pooled. Anterograde tracing was used when identification of nuclear boundaries was ambiguous.",
+      "section": "GEO GSE133911 Series_summary",
+      "source_method": "GEO",
+      "supports": "GSE133911"
+    },
+    {
+      "text": "Transcriptome profiling of 22 thalamic nuclei, defined via projection labeling",
+      "section": "GEO GSE133911 Series_overall_design",
+      "source_method": "GEO",
+      "supports": "GSE133911"
+    },
+    {
+      "text": "thalamic_area: PVT",
+      "section": "GEO GSM3929674 Sample_characteristics_ch1",
+      "source_method": "GEO",
+      "supports": "GSE133911 per-sample nucleus label"
+    },
+    {
+      "text": "striatumics: injection_site: Striatum",
+      "section": "GEO GSM3929674 Sample_characteristics_ch1",
+      "source_method": "GEO",
+      "supports": "GSE133911 per-sample injection-site label (note garbled key)"
+    }
+  ],
+  "joint_cluster_meaning": "joint_cluster is the clustering of all projection systems together (paper Fig. 5a-c): Seurat v2 SNN/Louvain, top 10 PCs, resolution 0.6, run on the 1,952 non-ODC cells; it yielded 9 clusters. In the code (thal_singlecell.Rmd) the Seurat clusters were renamed cluster_1..cluster_9 in order of decreasing mean position on the pooled-cell PC1 (primary->tertiary axis), so cluster_1 is the most 'primary' and cluster_9 the most 'tertiary'. GEO stores it as the bare number (1..9; NA for the 20 ODC-contaminated cells); Source Data 3 stores 'cluster_1'..'cluster_9'. Cluster 9 is the only projection-specific cluster (Fig. 5c); in the data it is 99 Prefrontal cells and nothing else. Other joint clusters are dominated by one or two systems (e.g. 3: 313 Visual; 5: 289 Auditory; 7: 212 Prefrontal; 2: Motor 157 + Somatosensory 133; 8: 62 Auditory + 3 Visual). The per-system 'cluster' column (Vis_1 etc.) comes from separate per-projection Seurat runs with the same parameters; the numeric suffixes were assigned by hand in the code (e.g. Vis = Seurat 0,1,2 -> Vis_2, Vis_3, Vis_1), so they are not a PC1 rank by construction, though the paper says the per-system clusters occupy characteristic PC1 positions.",
+  "gse133911": {
+    "title": "Transcriptomic atlas of thalamic nuclei",
+    "type": "Pooled-cell bulk RNA-seq of manually sorted retrogradely labelled neurons (not single-cell, not single-nucleus); one sample = one pool of fluorescent cells from one microdissected nucleus",
+    "n_samples": 120,
+    "gsm_range": "GSM3929674-GSM3929793",
+    "n_nuclei": 22,
+    "n_mice_per_paper": 85,
+    "platform": "GPL17021 (Illumina HiSeq 2500); NuGEN Ovation RNA-seq v2 libraries; ERCC spike-ins",
+    "per_sample_labels": "GSM characteristics: thalamic_area (nucleus abbreviation, e.g. PVT) and injection_site (key garbled as \"striatumics: injection_site: Striatum\" in GSM3929674). Metadata CSV columns: region, genotype, reportrer, injection_site, axon_labeling, animal_id, age, sex, n_cells, is_pooled, hrs_to_freezer, batch_ovation_date, lib_conc_nM, reads_total, reads_after_trimming, reads_uniquely_mapped, mapping_rate. Sample names encode nucleus_tracer.target_replicate (e.g. PVT_AAV.st_1, LGd_DiI.v1_1).",
+    "region_counts": {
+      "LP": 9,
+      "VA": 8,
+      "RE": 8,
+      "AV": 8,
+      "CM": 7,
+      "PO": 7,
+      "VL": 6,
+      "VM": 6,
+      "VPMpc": 6,
+      "MD": 6,
+      "AM": 5,
+      "LD": 5,
+      "LGd": 5,
+      "IMD": 4,
+      "PCN": 4,
+      "CL": 4,
+      "PF": 4,
+      "SPA": 4,
+      "AD": 4,
+      "VB": 4,
+      "PVT": 3,
+      "IAD": 3
+    },
+    "injection_site_by_region": {
+      "LGd": "V1_Ctx",
+      "LP": "V1_Ctx",
+      "VA": "M1_Ctx",
+      "VL": "M1_Ctx",
+      "VM": "M1_Ctx",
+      "PO": "Barrel_Ctx",
+      "VB": "Barrel_Ctx",
+      "MD": "lc_Orb_Ctx",
+      "VPMpc": "Insula_Ctx",
+      "AD": "Rs_Ctx",
+      "AV": "Rs_Ctx (7) / RS-Ctx (1)",
+      "LD": "Rs_Ctx",
+      "AM": "Cg_Ctx",
+      "IAD": "Cg_Ctx",
+      "RE": "Cg_Ctx",
+      "CM": "St",
+      "CL": "St",
+      "PCN": "St",
+      "PF": "St",
+      "SPA": "St",
+      "IMD": "St",
+      "PVT": "St"
+    },
+    "sex": "mixed: M 61, F 46, plus 13 samples pooled from two animals (sex \"M,M\" 11, \"F,F\" 1, \"F,M\" 1; is_pooled=1, n_cells given as two numbers)",
+    "files": [
+      {
+        "name": "GSE133911_thal_nuclei_counts.csv.gz",
+        "size": "3.8M",
+        "content": "read counts per gene (genes with TPM>5 in >=3 samples)"
+      },
+      {
+        "name": "GSE133911_thal_nuclei_metadata.csv.gz",
+        "size": "5.2K",
+        "content": "120 sample rows"
+      }
+    ],
+    "raw": "SRA SRP213359; BioProject PRJNA552996",
+    "note": "Auditory (MGB) and prefrontal nuclei other than MD were not in the pooled set as projection systems; MGB \"Not collected for pooled-cell RNAseq\". GSE133912 (companion): 26 GSM samples = Plate_1..Plate_26, characteristic sequencing_batch batch1 (plates 1-6), batch2 (7-16), batch3 (17-26); files GSE133912_thal_singlecell_counts.csv.gz 17M, GSE133912_thal_singlecell_metadata.csv.gz 43K; GPL21626 (NextSeq 550); SRA SRP213360."
+  },
+  "cross_checks": {
+    "gse133912_vs_source_data_3": "Same 1,972 cell IDs; Projection, animal_id, cluster, joint_cluster (numeric vs cluster_N) and is_ODC (Source Data: contains_ODC) agree for every cell.",
+    "per_projection_counts_deposited": {
+      "Motor": 484,
+      "Visual": 435,
+      "Prefrontal": 388,
+      "Auditory": 380,
+      "Somatosensory": 285
+    },
+    "odc_by_projection": {
+      "Motor": 7,
+      "Visual": 6,
+      "Auditory": 4,
+      "Somatosensory": 3,
+      "Prefrontal": 0
+    },
+    "counts_match_paper_after_odc_removal": true,
+    "date_lib": "Three values = sequencing runs: 2017-06-12 (plates 1-6, GEO batch1, 443 cells), 2017-10-06 (plates 7-16, batch2, 778), 2018-02-21 (plates 17-26, batch3, 751 in Source Data 3). In the GEO metadata Plate_26 (51 cells) has date_lib \"NA\" and dates for batch3 are written M/D/YYYY while others are ISO.",
+    "batch_confounding": "Visual cells all in batch3; Somatosensory all in batch2; Motor/Auditory/Prefrontal spread over all three.",
+    "animal_id_anomaly": "animal_id ANM407216 is used for Visual cells (date_sort 12/5/2017) and Auditory cells (date_sort 11/14/2017). Different sort dates suggest a labelling error; 20 distinct IDs match the stated n=20 mice only if this is one animal. Also \"ANm399516\" has inconsistent case.",
+    "animal_age_days": "ages 64-112 (days) in metadata; paper: majority 8-12 weeks"
+  },
+  "open": [
+    "The nucleus of each single cell is not recorded in GSE133912 or Source Data 3; Projection is the only anatomical label per cell.",
+    "The nuclei included in each projection set are not listed for the single-cell experiment. Supplementary Table 3 gives only injection coordinates and sample-area names (Auditory Thalamus, Mediodorsal (Prefrontal) Thalamus, Motor Thalamus, Somatosensory Thalamus, Visual thalamus) and says the dissected regions correspond to Fig. 7a / Supp Fig. 13. Nucleus composition (Visual=LGd+LP, Motor=VA/VL(/VM?), Somatosensory=VB+PO, Prefrontal=MD, Auditory=MGB) is inferred from code variable names (LGLP, VAL, VBPO, MD, MGB) and from the pooled-cell Supp Table 1 that uses the same injection coordinates; the paper does not state it for the single-cell sets.",
+    "Cortical injection targets for the single-cell set are not named (only coordinates). The visual, motor, somatosensory and prefrontal coordinates equal the pooled-cell coordinates for LGd/LP (visual cortex), VA/VL/VM (motor cortex), PO/VB (somatosensory cortex) and MD (frontal cortex; GEO: lc_Orb_Ctx). Auditory coordinates (3.5/3.16 caudal, 4.5 lateral) have no pooled counterpart and the cortical area is not named.",
+    "Tracer type (DiI, retrobeads or rAAV2-retro) per single-cell animal is not in the deposited metadata.",
+    "Whether VM is part of the Motor single-cell set is not stated; only that motor-projecting midline nuclei were not dissected.",
+    "Which MGB subdivisions (MGBv/d/m) were in the Auditory set, and whether MD subdivisions were separated (pooled MD was not subdivided), is not stated.",
+    "The per-system cluster numbering (Vis_1..3 etc.) was assigned by hand in the code; the paper gives no rule for it and no cell-type names for clusters.",
+    "Joint clusters are numbered 1-9 by mean pooled-cell PC1 rank (code only; not stated in the paper).",
+    "The meaning of the date_lib NA for Plate_26 in GEO (Source Data 3 gives 2018-02-21) and the ANM407216 Visual/Auditory duplication are unexplained.",
+    "Mice are all male in the single-cell set; the paper does not comment on this (pooled set is mixed sex)."
+  ]
+}

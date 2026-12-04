@@ -1,0 +1,132 @@
+id: GSE182211
+record_type: Dataset
+accessions:
+- GEO:GSE182211
+describing_paper: PMID:34473054
+authors:
+- Bakken TE
+- van Velthoven CTJ
+- Menon V
+year: 2021
+title: Single-cell and single-nucleus RNA-seq uncovers shared and distinct axes of
+  variation in dorsal LGN neurons in mice, non-human primates, and humans
+assay: SMART-Seq v4, whole cells (plate-based, full length)
+species: NCBITaxon:10090
+n_cells: 2187
+labelsets:
+- name: dissection_roi
+  kind: OBSERVATION
+  origin: AUTHOR
+  meaning: >-
+    The microdissected region a cell came from: "dLGN - Core", "dLGN - Shell",
+    "LP" or "LGv". Core and shell dissections were drawn against CCFv3 on
+    block-face images; LP and LGv were sampled as controls for types the
+    authors suspected came from neighbouring nuclei.
+  sources:
+  - ref: PMID:34473054
+    method: microdissection against CCFv3
+    scope: mouse dLGN core- and shell-enriched dissections
+    quote_key: 237389962_82a3b7cf
+  - ref: PMID:34473054
+    method: microdissection against CCFv3
+    scope: mouse dLGN core/shell boundaries drawn by anatomists on block-face images
+    quote_key: 237389962_784fd1e5
+  - ref: PMID:34473054
+    method: microdissection
+    scope: mouse dLGN; dissections are enrichments, not pure regions
+    quote_key: 237389962_5b49dba8
+  - ref: PMID:34473054
+    method: microdissection
+    scope: mouse LP and LGv sampled as controls
+    quote_key: 237389962_93431f28
+  notes: >-
+    The dissections are leaky by the authors' own account: the dLGN-core
+    dissection holds 32 RT (GABA1), 38 GABA5, 42 GABA6, 20 GABA2 and 31 LP
+    cells. LP and LGv dissections are all from Snap25-IRES2-Cre mice and all in
+    batches R8S4-161028 and R8S4-190116, which hold no dLGN cell, so an LP- or
+    LGv-dissected vs dLGN-dissected contrast is confounded with batch and
+    collection year. The paper does not mention this. Core vs shell is not
+    confounded: both span six batches and three driver lines.
+- name: full_genotype
+  kind: OBSERVATION
+  origin: AUTHOR
+  meaning: >-
+    The Cre driver × Ai14 (tdTomato reporter) genotype of the donor; cells
+    were FACS-sorted for tdTomato. Snap25-IRES2-Cre is pan-neuronal,
+    Slc17a6-IRES-Cre pan-glutamatergic, Gad2-IRES-Cre and Slc32a1-IRES-Cre
+    pan-GABAergic. The selecting observation is reporter fluorescence, i.e.
+    cumulative Cre expression, not current transcript.
+  sources:
+  - ref: PMID:34473054
+    method: Cre driver × Ai14 reporter lines
+    scope: mouse dLGN, LP, LGv cells
+    quote_key: 237389962_54ea7e36
+  - ref: PMID:34473054
+    method: FACS of tdTomato+ cells
+    scope: mouse cells collected from Cre-driver lines that preferentially label neurons
+    quote_key: 237389962_b9c796ce
+  - ref: PMID:34473054
+    method: FACS of tdTomato+ cells
+    scope: mouse cells enriched for neurons by tdTomato labelling
+    quote_key: 237389962_2a3c92ac
+  - ref: PMID:34473054
+    method: Cre driver × Ai14 reporter lines
+    scope: heterozygous recombinase and reporter transgenes
+    quote_key: 237389962_f4e9f0f1
+  notes: >-
+    GEO writes Slc17a6-IRES-Cre, the paper Slc17a6-IRES2-Cre. The paper does
+    not say which line was used in which dissection; GEO shows LP and LGv
+    cells are Snap25-Cre only. No Slc17a6-Cre cell falls in a GABAergic
+    cluster and no Gad2/Slc32a1-Cre cell in LGd or LP, a sanity check that
+    the column is correct.
+- name: cluster_label
+  kind: CLUSTER
+  origin: AUTHOR
+  taxonomy_id: GSE182211
+  meaning: >-
+    The published mouse clusters (Seurat), named as in Figure 4A. The paper
+    writes the dLGN interneuron clusters Chrna6_1–3 in Fig 4B and
+    Supplementary file 1; GEO writes Chrna1–3. "Low Quality" is not a type.
+  sources:
+  - ref: PMID:34473054
+    method: Seurat clustering of SMART-seq v4 cells
+    scope: 12 neuronal and 3 non-neuronal mouse types
+    quote_key: 237389962_7235b008
+  - ref: PMID:34473054
+    method: marker genes checked against Allen ISH
+    scope: anatomical location assigned per cluster
+    quote_key: 237389962_838b9236
+  notes: >-
+    Use this column, not org_cl.lab (a permutation of the names that
+    contradicts Fig 4A) or cluster_label.int (the same labels with "_Mo").
+    See planning/content-notes/thalamus_bakken2021_labels.md.
+- name: batch
+  kind: TECHNICAL
+  meaning: Library/sequencing batch (R8S4-…). Ten batches.
+- name: donor
+  kind: TECHNICAL
+  meaning: Donor animal (29 values in GEO; the paper says eight donors).
+data_files:
+- relpath: GSE182211_bakken2021/GSE182211_mouse_LGN_2021_exon-matrix.csv.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/
+  sha256: fd6148767afee344aa5c169a2d0e5f271b6de0b4811df03dd9ef1182ef5423cb
+  keyed_by: gene_symbol
+  normalisation: raw_counts
+- relpath: GSE182211_bakken2021/GSE182211_mouse_LGN_2021_intron-matrix.csv.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/
+  sha256: 6f9ca915b441cbb2b84cab70d91211e31fdfdce55b0a79acab76aee320519ae2
+  keyed_by: gene_symbol
+  normalisation: raw_counts
+- relpath: GSE182211_bakken2021/GSE182211_mouse_LGN_2021_metadata.csv.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/
+  sha256: c99ab4f2224f357b8c5a8879c53558d40d07594533fa98e388d46bc979f45eee
+scope_note: >-
+  Observations: dissection_roi (anatomical dissection) and full_genotype (Cre
+  driver, FACS). Clusters: cluster_label, the small taxonomy GSE182211.
+  Technical: batch, donor. A dissection selects cells only within a cluster
+  (a whole dissection is not a node).
+notes: >-
+  Whole cells (cell_prep_type "Cells"), SMART-seq v4, all male. GEO holds 2,187
+  cells; the paper reports 2,118 QC-qualified mouse cells and 2,020 in Fig 4A.
+  Counts in GEO match Fig 4A cluster sizes within one cell (GABA5 126 vs 127,
+  LP 193 vs 194).

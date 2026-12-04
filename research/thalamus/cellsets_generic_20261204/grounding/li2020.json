@@ -1,0 +1,235 @@
+{
+  "paper": {
+    "citation": "Li Y, Lopez-Huerta VG, Adiconis X, ... Feng G. Distinct subnetworks of the thalamic reticular nucleus. Nature 2020;583:819-824",
+    "pmid": "PMID:32699411",
+    "pmcid": "PMC7394718",
+    "doi": "10.1038/s41586-020-2504-5",
+    "corpus_id": "220696191",
+    "geo": "GSE145273",
+    "deposited_vs_paper": {
+      "GSM_total": 3647,
+      "TPM.TRN_GSMs": 2400,
+      "TRN_NeuN+": 768,
+      "TRN_no_NeuN": 1249,
+      "TRN_adjacent": 383,
+      "TPM.nonTRN_GSMs": 1152,
+      "hippocampus": 672,
+      "SS_cortex": 192,
+      "M2": 192,
+      "striatum": 96,
+      "TPM.patch_GSMs": 95,
+      "paper_QC_nuclei": 1687,
+      "paper_TRN_Pvalb_neurons": 671,
+      "paper_patchseq_analyzed": 76,
+      "note": "Counts tallied from GEO GSM SOFT records."
+    }
+  },
+  "quotes": [
+    {
+      "text": "We used micro-dissected TRN tissue from Pvalb-tdTomato transgenic mice22 for single nucleus cDNA library preparation23,24 (Fig. 1a). We analyzed the transcriptomes of 1687 nuclei",
+      "section": "Results: Transcriptomic heterogeneity",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "Mouse line (Pvalb-tdTomato BAC transgenic, Kaiser et al. 2016 - not Cre;Ai14), microdissection, 1687 nuclei."
+    },
+    {
+      "text": "We used a transgenic Pvalb-tdTomato mouse line expressing tdTomato in TRN neurons22 and performed fluorescence-aided micro-dissection of tdTomato-positive TRN tissues under a stereo fluorescence microscope. To avoid batch effects due to gender differences, only female mice were included for the whole TRN section series. Female mice at 13-15 weeks p.n.",
+      "section": "Methods: Dissection of the TRN region",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "tdTomato used to guide dissection, not to sort; female; 13-15 wk."
+    },
+    {
+      "text": "In addition, we collected tissue from thalamus and globus pallidus, which are adjacent to TRN, as controls.",
+      "section": "Methods: Dissection of the TRN region",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "'TRN adjacent' plates in GEO."
+    },
+    {
+      "text": "Second, in one of the batches, neuronal nuclei were enriched by using NeuN antibody staining50.",
+      "section": "Methods: Single nuclei isolation and FACS",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "NeuN sorting in one batch."
+    },
+    {
+      "text": "We used an Astrios flow cytometry sorter (Beckman Coulter) to sort one nucleus into each well of 96-well plates",
+      "section": "Methods: Single nuclei isolation and FACS",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "FACS into plates."
+    },
+    {
+      "text": "We set fluorescence activated cell sorting (FACS) gating on forward scatter plot, side scatter plot and on fluorescent channels to include only Violet+ or Violet+ NeuN+ (for neuronal nuclei).",
+      "section": "Methods: Single nuclei isolation and FACS",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "Sort gate is DNA dye (+/-NeuN), NOT tdTomato."
+    },
+    {
+      "text": "Sequencing libraries were prepared using a Nextera XT kit (Illumina, #FC-131-1024) with 0.075 ng cDNA from each nucleus",
+      "section": "Methods: Single nucleus RNA library construction and sequencing",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "Plate-based full-length (Smart-seq2-derived) libraries."
+    },
+    {
+      "text": "TPM estimates were transformed to log-space by taking log (TPM+1). Genes were considered detected if their transformed expression levels are equal to or above 3 (1.1 in log (TPM+1) scale). A library was removed if it had less than 40% genome mapping rate or less than 1500 detected genes.",
+      "section": "Methods: Initial processing of sequencing reads",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "Only stated detection threshold (TPM>=3, ln(TPM+1)>=1.1); likely the on/off call for Spp1/Ecel1 but not stated explicitly."
+    },
+    {
+      "text": "Hence, this Pvalb+ cluster (a total of 671 neurons) represents inhibitory neurons of the TRN.",
+      "section": "Results",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "671 TRN neurons."
+    },
+    {
+      "text": "cells that express both Spp1 and Ecel1 or express neither (referred to as Spp1/Ecel1 double positive (DP) and Spp1/Ecel1 double negative (DN) subpopulations, respectively)",
+      "section": "Results",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "DP/DN definition."
+    },
+    {
+      "text": "We developed a classification approach to assign neurons’ identity along the gradient based on whether Spp1 or Ecel1 are expressed. We divided the gradient into three consecutive segments marked by Spp1 single positive (Spp1+), DP/DN, and Ecel1 single positive (Ecel1+) respectively",
+      "section": "Results: A shell/core-like distribution",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "Type = binary Spp1/Ecel1 expression; classifier validates segments."
+    },
+    {
+      "text": "n=671 nuclei total, nSpp1+=264, nDP+DN=195, nEcel1+=212 neurons.",
+      "section": "Extended Data Fig. 3d legend",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "Type counts in snRNA-seq."
+    },
+    {
+      "text": "To assign neuron identities along the gradient, a three-category classifier was constructed using Matlab function ‘fitcnb’ with weights of Spp1+, Ecel1+ samples set to 1 and weights of DP/DN samples weights set to 2 in order to normalize sample size.",
+      "section": "Methods: Analysis of nuclei clusters",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "Classifier."
+    },
+    {
+      "text": "Then, the first 5% and last 5% neurons along the pseudo-time were chosen as two representative populations for the gradient extremes.",
+      "section": "Methods: Analysis of nuclei clusters",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "Gradient score."
+    },
+    {
+      "text": "Stereotactic viral injections were performed on 8-10 week-old Pvalb-Cre mice (The Jackson Laboratory, stock #8069).",
+      "section": "Methods: Collection of Pvalb+ neurons from hippocampus, striatum, somatosensory and motor cortex",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "nonTRN table source: Pvalb-Cre + AAV DIO-EGFP-KASH."
+    },
+    {
+      "text": "The cre-mediated expression of the KASH domain directs the fused GFP protein to the outer nuclear membrane and enables sorting for Pvalb+ positive nuclei.",
+      "section": "Methods",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "nonTRN nuclei sorted on GFP (Pvalb+)."
+    },
+    {
+      "text": "Smart-seq2 data from non-TRN brain regions (hippocampus, motor cortex (M2), somatosensory cortex and striatum)",
+      "section": "Methods: Identification of genes enriched in Pvalb+ neurons in TRN",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "= TPM.nonTRN."
+    },
+    {
+      "text": "Three-month-old C57BL/6J mice were anesthetized with isoflurane and placed in a small animal stereotaxic apparatus (David Kopf Instruments). Animals were injected a volume of 60-80 nl red RetroBeads IX (Lumafluor)",
+      "section": "Methods: Connectivity mapping / Surgery",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "Retrograde tracing in separate C57BL/6J animals (read out by FISH), not the sequenced mice."
+    },
+    {
+      "text": "Fluorescent RetroBeads were injected into each thalamic nucleus to retrogradely label TRN and cortical inputs, and RNA-FISH was used to determine the molecular identity of labeled TRN neurons (Fig. 3a).",
+      "section": "Results: Hierarchical TRN-thalamic connectivity",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "Projection identity linked to type via FISH, not sequencing."
+    },
+    {
+      "text": "Strikingly, we found that the majority of TRN neurons retrogradely labeled by injection in FO nuclei were Spp1+ (85.7±3.8%) located in the core region of the TRN. By contrast, most TRN neurons retrogradely labeled from HO nuclei were Ecel1+ cells (86.0±1.3%) located in the shell region of the TRN (Fig. 3b, c). DP and DN TRN neurons did not exhibit an innervation bias (Fig. 3b).",
+      "section": "Results",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "FO->Spp1+ core; HO->Ecel1+ shell."
+    },
+    {
+      "text": "Retrograde tracing of TRN neurons by projecting to FO thalamic nuclei (dLGN, VPM and vMGN, left column) and HO nuclei (LP, POm and dMGN, right column)",
+      "section": "Fig. 3c legend",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "FO/HO nuclei injected."
+    },
+    {
+      "text": "the Spp1 and Ecel1 expression patterns divided TRN into a core (Spp1+) and shell (Ecel1+) structure spanning the entire anterior-posterior extent of the TRN, with DP and DN intermingled within the shell and core",
+      "section": "Results",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "Core/shell."
+    },
+    {
+      "text": "Spp1 positive and Ecel1 positive cells were identified as nuclei with a threshold of 10% (by area) co-localization with each respective signal.",
+      "section": "Methods: FISH image Analysis and Quantification",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "FISH positivity threshold (not the snRNA-seq call)."
+    },
+    {
+      "text": "Coronal slices (250 μm) were obtained from Pvalb-tdTomato mice at 25-30 p.n. days.",
+      "section": "Methods: Slice preparation for Patch-Seq",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "Patch-seq animals: juvenile, sex not stated."
+    },
+    {
+      "text": "We analyzed 76 neurons across the entire TRN (Fig. 4a, Extended Data Fig. 5a). For each neuron, we recorded its location and electrophysiological properties.",
+      "section": "Results: Molecular and physiological correlation",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "Patch-seq cells carry a recorded position (shown only in Extended Data Fig. 5a), no projection label."
+    },
+    {
+      "text": "The cells were labeled with different colored numbers as indicated (Spp1+, magenta, Ecel1+, green, DP, black and DN, blue). Numbers indicate cell id. Shown are n=76 cells/5 mice",
+      "section": "Extended Data Fig. 5a legend",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "Per-cell position + type exists only as a figure."
+    },
+    {
+      "text": "nEcel1+ = 15, nSpp1+ = 29, nDN = 9, nDP = 10 neurons.",
+      "section": "Extended Data Fig. 5c legend",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "Patch-seq type counts (63 of 76)."
+    },
+    {
+      "text": "Sequencing data for this study is available through the Gene Expression Omnibus GSE145273.",
+      "section": "Data availability",
+      "source_method": "Europe PMC REST fullTextXML (PMC7394718) -> _fulltext/li2020.txt",
+      "supports": "Accession; no mention of Single Cell Portal SCP344 in the paper."
+    },
+    {
+      "text": "The project involved 8 plates of TRN nuclei with NeuN selection, 9 plates of TRN nuclei without NeuN selection, 4 plates of TRN-adjacent (Thalamus and Globus Pallidus) nuclei, 7 plates hippocampus Pvalb+ nuclei, 2 plates somatosensory cortex Pvalb+ nuclei, 1 plate striatium Pvalb+ nuclei, 3 plates M2 cortex Pvalb+ nuclei, and 3 batches of Patch-seq samples.",
+      "section": "GEO Series overall design",
+      "source_method": "GEO GSE145273 series SOFT -> _fulltext/geo_GSE145273.soft.txt",
+      "supports": "Plate inventory (compare GSM counts)."
+    },
+    {
+      "text": "!Sample_characteristics_ch1 = facs sorting signal: Violet+, NeuN+",
+      "section": "GEO GSM characteristics",
+      "source_method": "GEO GSE145273 GSM SOFT records (3647 samples) -> _fulltext/geo_GSE145273_gsm.soft.txt",
+      "supports": "768 GSMs (8 plates) plate type 'TRN Neun+'."
+    },
+    {
+      "text": "!Sample_characteristics_ch1 = plate type: TRN no Neun selection",
+      "section": "GEO GSM characteristics",
+      "source_method": "GEO GSE145273 GSM SOFT records (3647 samples) -> _fulltext/geo_GSE145273_gsm.soft.txt",
+      "supports": "1249 GSMs (~13 plates, vs 9 in overall design)."
+    },
+    {
+      "text": "!Sample_characteristics_ch1 = plate type: TRN adjacent",
+      "section": "GEO GSM characteristics",
+      "source_method": "GEO GSE145273 GSM SOFT records (3647 samples) -> _fulltext/geo_GSE145273_gsm.soft.txt",
+      "supports": "383 GSMs; source_name 'TRN' and in TPM.TRN.tsv."
+    },
+    {
+      "text": "!Sample_extract_protocol_ch1 = Sucrose gradient nuclei isolation followed by FACS sorting for Violet+, Violet+ GFP+ or Violet+ NeuN+ nuclei",
+      "section": "GEO GSM extract protocol",
+      "source_method": "GEO GSE145273 GSM SOFT records (3647 samples) -> _fulltext/geo_GSE145273_gsm.soft.txt",
+      "supports": "Sorting."
+    }
+  ],
+  "open": [
+    "Exact expression threshold for the Spp1/Ecel1 on/off call in snRNA-seq is not stated; the only stated detection threshold is ln(TPM+1) >= 1.1 (TPM >= 3). Confirm against SCP344 'Type' or code (github.com/yinqingl).",
+    "GEO overall design says 9 no-NeuN TRN plates + 4 adjacent; GSM records have 1249 'TRN no Neun selection' (~13 plates) + 383 adjacent. TRN-adjacent (thalamus/GP) nuclei have source_name 'TRN' and sit in TPM.TRN.tsv - must be excluded via the cluster/Type label.",
+    "GEO patch table has 95 cells; paper analyzed 76 (63 typed in Ext Data Fig 5c). Per-cell position only in Ext Data Fig 5a (figure), not in GEO; no projection label for any sequenced cell.",
+    "Sequenced nuclei were not retrogradely labelled: FO/HO projection evidence is RetroBeads + FISH in separate 3-month C57BL/6J mice.",
+    "No sex/age/strain in GSM characteristics. Patch-seq sex not stated (P25-30 Pvalb-tdTomato). nonTRN Pvalb-Cre mice sex not stated.",
+    "SCP344 is not cited in the paper; its link to this dataset rests on the portal itself."
+  ]
+}

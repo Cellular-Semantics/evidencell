@@ -116,3 +116,70 @@ Bakken grounding (subagent) returned 41 verbatim quotes. Two existing quotes in
 whitespace (`db017a91` "Calb1-and"; `1dd0f6d1`). Not touched: quote texts are
 append-only; noted for a later pass. The paper never states which driver line
 went into which dissection; the Snap25-only LGv/LP pattern is visible only in GEO.
+
+## 1.0 Grounding results (four subagents, one per paper)
+
+Each agent fetched full text, saved it under `_fulltext/` (gitignored), and
+wrote `grounding/{paper}.json` with verbatim quotes checked character-for-
+character by script. What decides the cell-set design:
+
+| Dataset | Observation that chose the sequenced cells | Cell-set nodes possible? |
+|---|---|---|
+| Phillips GSE133912 | retrograde label from one cortical target per animal (Projection) | **yes**: Projection, Projection × cluster |
+| Bakken GSE182211 | dissection_roi; Cre-driver × Ai14 FACS (full_genotype) | **yes**: dissection within a cluster; driver within a cluster |
+| Kapustina GSE227627 | whole ATN microdissected in one piece, hand-picked "neuron-like" cells; no label, no per-nucleus dissection | **no** (a whole dissection is not a node) |
+| Gao GSE208707 | PVT punches covering the whole AP extent, pooled 4 mice/sample, no sorting | **no**; AP position of PVT1–5 is from ISH in separate mice |
+| Li GSE145273 | Pvalb-tdTomato (BAC) only *guided* TRN dissection; FACS on a DNA dye (± NeuN); retrograde tracing in separate animals | **no**; the projection link is indirect via FISH of Spp1/Ecel1 |
+
+Data-vs-paper discrepancies found (recorded in the dataset records' notes):
+- **GSE133911 is pooled-cell bulk RNA-seq** (120 samples, 22 nuclei, labels
+  `thalamic_area` × `injection_site`), not a single-nucleus companion as the
+  task brief says. Not usable for per-cell AT or `de-local`; it is a
+  correlation-route dataset. Not retrieved; decision: out of scope here, noted
+  as the route to nucleus-level declarations (it has PO and VB from barrel
+  cortex, VA/VL/VM from M1, LGd/LP from V1, MD from orbital cortex; no MGB).
+- Phillips: Plate_26 `date_lib` is NA in GEO (2018-02-21 in Source Data 3);
+  animal ANM407216 appears under both Visual and Auditory; `ANm399516` case.
+- Kapustina: key-resources table gives GSE227627, the methods paragraph
+  GSE255953; 165 empty metadata rows; `source` meaning not stated (inferred:
+  collection date + batch).
+- Gao: figure legends keep pre-revision counts (13,220 nuclei, 4,067 PVT);
+  female sample preparation not described; nuclei per sample 875–7,213.
+- Li: 383 control nuclei (thalamus, GP) sit inside the GEO "TRN" table; the
+  Spp1/Ecel1 on/off threshold is not stated (only ln(TPM+1) ≥ 1.1 elsewhere).
+- Bakken: 2,187 (GEO) vs 2,118 (text) vs 2,020 (Fig 4A) cells.
+
+Missing guidance: the quote store cannot hold GEO text (`DATABASE_RECORD` is
+"not usable yet": the store is keyed by paper corpus id). Facts that only the
+deposit states (driver × dissection allocation, batch confound) therefore live
+in `notes`, unquoted.
+
+## 1.1 Bakken records
+
+- Quotes added to `references/GSE182211/` with a script
+  (`scripts/add_quotes.py`) that refuses any quote not found verbatim in the
+  saved full text, then calls `write_quote_to_refs()` and sets
+  status VERIFIED / verified_against EUROPEPMC_FULLTEXT. Three quotes already in
+  `references/thalamus/` were re-added (same keys).
+- Generated YAML (taxonomy terms, cell sets) is written through
+  `scripts/hook_write.sh`, which feeds the file to the repo's pre-edit hook as a
+  simulated Write and copies it only on pass (tested on a broken file: blocked).
+  Reason: hand-retyping generated YAML into Write wastes effort and invites
+  typos; the validation is the same.
+- `kb/datasets/GSE182211/dataset.yaml`: OBSERVATION dissection_roi and
+  full_genotype; CLUSTER cluster_label; TECHNICAL batch, donor.
+- `kb/taxonomy/GSE182211/cluster.yaml`: 15 terms.
+- `cell_sets.yaml`: LGd × core, LGd × shell (FILTER, within LGd); Chrna1–3 pool
+  (SOURCE_STATES_EQUIVALENT); GABA3–6 pool (CURATOR_JUDGEMENT, GABA2 excluded
+  with reason and run).
+- Ambiguity: `label_origin` for a pool of AUTHOR clusters — set to
+  DERIVED_GROUPING ("our union of AUTHOR sets"). For a FILTER of two AUTHOR
+  columns, AUTHOR.
+
+**Exploration that will drive a new grouping (Q4).** GABA5 splits across WMB
+LGv-ZI Otx2 and ZI Pax6 supertypes. Cross-tabulated by dissection
+(`scripts/mmc_xtab.py`): LGv-dissected GABA5 → 52/63 LGv-ZI Otx2 (0496–0500),
+2/63 ZI Pax6; dLGN-dissected (core+shell, 58) → 33/58 LGv-ZI Otx2, 14/58 ZI Pax6
+(0469, 0461, 0466). The ZI landing concentrates in cells from the leaky dLGN
+dissection, as for GABA2. Caveat: dissection is confounded with batch for LGv.
+→ nodes and an AT run for GABA5 × dissection.

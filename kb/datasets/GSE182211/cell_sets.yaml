@@ -1,0 +1,172 @@
+dataset_id: GSE182211
+notes: >-
+  Cell sets of Bakken et al. 2021 mouse LGN (GEO:GSE182211) chosen for the
+  thalamus cell-set analysis of 2026-12-04
+  (research/thalamus/cellsets_generic_20261204/). Single clusters are terms of
+  the small taxonomy GSE182211, not nodes here.
+nodes:
+- id: bakken2021_lgd_core_dissected
+  name: dLGN glutamatergic cells (cluster LGd) from the dLGN-core dissection
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: FILTER
+    dataset_accession: GEO:GSE182211
+    where:
+    - labelset: cluster_label
+      label: LGd
+    - labelset: dissection_roi
+      label: dLGN - Core
+  within:
+  - GSE182211:LGd
+  identification:
+    basis:
+    - ANATOMICAL_DISSECTION
+    sources:
+    - ref: PMID:34473054
+      method: microdissection against CCFv3
+      scope: mouse dLGN core-enriched dissection
+      quote_key: 237389962_82a3b7cf
+    - ref: PMID:34473054
+      method: microdissection against CCFv3
+      scope: mouse dLGN core/shell boundaries drawn on block-face images
+      quote_key: 237389962_784fd1e5
+    - ref: PMID:34473054
+      method: microdissection
+      scope: dissections are enrichments for the region
+      quote_key: 237389962_5b49dba8
+    notes: >-
+      An enrichment for core, not a pure core sample. Where the core/shell
+      boundary was drawn in each slice, and how much shell each core
+      dissection held, is not recorded.
+  label_origin: AUTHOR
+  runs:
+  - run_id: at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: LGd core
+  notes: 682 cells; 6 batches; Slc17a6-Cre and Snap25-Cre donors.
+- id: bakken2021_lgd_shell_dissected
+  name: dLGN glutamatergic cells (cluster LGd) from the dLGN-shell dissection
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: FILTER
+    dataset_accession: GEO:GSE182211
+    where:
+    - labelset: cluster_label
+      label: LGd
+    - labelset: dissection_roi
+      label: dLGN - Shell
+  within:
+  - GSE182211:LGd
+  identification:
+    basis:
+    - ANATOMICAL_DISSECTION
+    sources:
+    - ref: PMID:34473054
+      method: microdissection against CCFv3
+      scope: mouse dLGN shell-enriched dissection
+      quote_key: 237389962_82a3b7cf
+    - ref: PMID:34473054
+      method: microdissection against CCFv3
+      scope: mouse dLGN core/shell boundaries drawn on block-face images
+      quote_key: 237389962_784fd1e5
+    - ref: PMID:34473054
+      method: microdissection
+      scope: dissections are enrichments for the region
+      quote_key: 237389962_5b49dba8
+    notes: >-
+      An enrichment for shell. The mouse shell is thin; how much core each
+      shell dissection held is not recorded.
+  label_origin: AUTHOR
+  runs:
+  - run_id: at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: LGd shell
+  notes: 330 cells; 6 batches; Slc17a6-Cre and Snap25-Cre donors.
+- id: bakken2021_dlgn_gabaergic_chrna1_3
+  name: dLGN GABAergic interneuron clusters Chrna1–3 (pooled)
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: ANY_OF
+    dataset_accession: GEO:GSE182211
+    members:
+    - kind: LABEL
+      labelset: cluster_label
+      label: Chrna1
+    - kind: LABEL
+      labelset: cluster_label
+      label: Chrna2
+    - kind: LABEL
+      labelset: cluster_label
+      label: Chrna3
+  label_origin: DERIVED_GROUPING
+  grouping_rationale:
+    basis:
+    - SOURCE_STATES_EQUIVALENT
+    sources:
+    - ref: PMID:34473054
+      method: marker genes checked against Allen ISH
+      scope: three GABAergic types assigned to mouse dLGN
+      quote_key: 237389962_d5bb7157
+    - ref: PMID:34473054
+      method: cross-species integration
+      scope: Chrna6/Sox14+ dLGN GABAergic types form one branch
+      quote_key: 237389962_35ac48b3
+    notes: >-
+      The paper assigns these three clusters, and only these, to dLGN among
+      the GABAergic types, and treats them together as the Sox14+ dLGN
+      interneurons. It gives no position, physiology or projection
+      difference between them.
+  runs:
+  - run_id: at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: dLGN GABA (Chrna1-3)
+  notes: 452 cells. Fig 4C also places Chrna2 in LGv; 4 of 452 cells came from the LGv dissection.
+- id: bakken2021_lgv_igl_gabaergic_gaba3_6
+  name: LGv/IGL GABAergic clusters GABA3–6 (pooled)
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: ANY_OF
+    dataset_accession: GEO:GSE182211
+    members:
+    - kind: LABEL
+      labelset: cluster_label
+      label: GABA3
+    - kind: LABEL
+      labelset: cluster_label
+      label: GABA4
+    - kind: LABEL
+      labelset: cluster_label
+      label: GABA5
+    - kind: LABEL
+      labelset: cluster_label
+      label: GABA6
+  label_origin: DERIVED_GROUPING
+  grouping_rationale:
+    basis:
+    - CURATOR_JUDGEMENT
+    sources:
+    - ref: PMID:34473054
+      method: marker genes checked against Allen ISH
+      scope: mouse GABA2-6 located only in IGL, LGv and LP
+      quote_key: 237389962_6fbaf310
+    notes: >-
+      The paper places GABA2–6 outside dLGN, in IGL, LGv and LP (and Fig 4C
+      puts GABA3, 5 in LGv, GABA6 in IGL, GABA4 in both). The pool is the
+      curator's (#249/#283): the LGv/IGL GABAergic clusters, minus GABA2.
+    excluded:
+    - cell_set:
+        kind: LABEL
+        dataset_accession: GEO:GSE182211
+        labelset: cluster_label
+        label: GABA2
+      reason: >-
+        23 of 26 cells come from dLGN dissections and 24 of 26 map to WMB
+        0465 ZI Pax6 Gaba_7 (F1 0.96, purity 1.0); likely zona incerta
+        cells entering through the leaky dLGN dissection.
+      runs:
+      - at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+  runs:
+  - run_id: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: LGv/IGL GABA (GABA3-6)
+  notes: 269 cells.

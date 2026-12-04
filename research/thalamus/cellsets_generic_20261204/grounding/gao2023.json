@@ -1,0 +1,210 @@
+{
+  "paper": {
+    "citation": "Gao C, Gohel CA, Leng Y, ... Penzo MA. Molecular and spatial profiling of the paraventricular nucleus of the thalamus. eLife 2023;12:e81818",
+    "pmid": "PMID:36867023",
+    "pmcid": "PMC10014079",
+    "doi": "10.7554/eLife.81818",
+    "corpus_id": "251021326",
+    "geo": "GSE208707",
+    "figshare": "e2918829cabfdd0392fb",
+    "deposited_vs_paper": {
+      "GEO_metadata_nuclei_by_sample": {
+        "CG5745_1": 895,
+        "CG5745_2": 875,
+        "CG6039_2": 4019,
+        "CG6978_3": 7213,
+        "1": 1381,
+        "2": 1150,
+        "3": 1211,
+        "4": 1049,
+        "5": 1615,
+        "6": 1095
+      },
+      "male_total": 13002,
+      "female_total": 7501,
+      "total": 20503,
+      "phase1_cluster_ids": 16,
+      "neurons_1_8_total_prefilter": 10410,
+      "note": "Counts computed from GSE208707_allnuclei_metadata.csv.gz (downloaded to scratchpad); match author response 13,002 + 7,501."
+    }
+  },
+  "quotes": [
+    {
+      "text": "Tissue punches from the entire antero-posterior PVT from four P90 adult C57BL/6 J mice (12 weeks) were dissected and pooled together for each individual sample and a total of four biological replicates were collected.",
+      "section": "Methods: Sample collection and single nucleus RNA sequencing",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "Dissection = punches spanning the whole AP extent of PVT (aPVT and pPVT not separated); 4 mice pooled per sample; 4 biological replicates; age 12 wk; strain. Describes only the original (male) samples."
+    },
+    {
+      "text": "single nuclei suspensions were first collected from tissue punches of the PVT and surrounding regions of the mouse brain and sequenced at the single-nuclei level",
+      "section": "Results: Single-nucleus RNA-sequencing in and around the mouse PVT",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "Punches include surrounding regions (MD, IMD, Hb, BSTpr neurons present); no labelling/sorting step described."
+    },
+    {
+      "text": "Nuclei were obtained using the mechanical-detergent lysis protocol described step-by-step in Matson et al., 2018.",
+      "section": "Methods: Sample collection and single nucleus RNA sequencing",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "Nuclei isolation; no FACS/reporter label."
+    },
+    {
+      "text": "processed for single-cell sequencing using the 10 X Genomics Chromium Single Cell 3’ Kit",
+      "section": "Methods: Sample collection and single nucleus RNA sequencing",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "Platform."
+    },
+    {
+      "text": "The following mouse lines were used: C57BL/6 J (The Jackson Laboratory). Male and female mice 8–12 weeks of age were used for all experiments.",
+      "section": "Methods: Mice",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "Strain/sex/age (paper-wide)."
+    },
+    {
+      "text": "in the revised manuscript we have added 7,501 nuclei collected from adult female mice to our original dataset of 13,002 nuclei collected from adult male mice, for a total of 20,503 nuclei.",
+      "section": "Author response (eLife peer review, Essential Revisions 1)",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "Male data first; female samples added in revision. Matches GEO metadata exactly (Male 13,002; Female 7,501)."
+    },
+    {
+      "text": "we found that each cell type contains a similar number of nuclei from both males and females and Esr1 still emerges as a top marker for PVT1 cell type.",
+      "section": "Author response (eLife peer review)",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "Sex balance across PVT types."
+    },
+    {
+      "text": "Clustering analyses were performed on 20,503 single-nuclei transcriptomes yielding a total of sixteen clusters visualized by uniform manifold approximation and projection (UMAP)",
+      "section": "Results: Single-nucleus RNA-sequencing in and around the mouse PVT",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "Phase-1: 16 clusters (= 16 cluster.ids values in GEO metadata)."
+    },
+    {
+      "text": "Clustering was performed in three phases on (1) all cell types, (2) all neurons, and (3) putative PVT neurons, based on the methods described in Russ et al., 2021 with the following adaptations (Russ et al., 2021).",
+      "section": "Methods: Clustering analysis",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "Three-phase clustering scheme."
+    },
+    {
+      "text": "18 PCs were used for clustering. To select cluster resolution, a range of values was tested from 0.1 to 0.8, and UMAPs and top differentially expressed gene lists were generated and visually inspected, and resolution 0.7 was selected.",
+      "section": "Methods: Clustering analysis (phase one)",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "Phase-1 parameters (cf. SCT_snn_res.0.7 column in GEO metadata)."
+    },
+    {
+      "text": "For phase 2, raw data from all cells in neuronal clusters were used, filtered for nuclei containing at least 1000 detected genes, re-scaled, re-normalized, and re-integrated. The top six PCs were selected and resolution 0.3 was selected, using the approach described above.",
+      "section": "Methods: Clustering analysis (phase 2)",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "Phase-2 neuron clustering; not deposited."
+    },
+    {
+      "text": "For phase 3, targeted sub-clustering was performed to investigate PVT-specific subtypes. The above procedure was repeated and 18 PCs and a resolution of 0.4 were used.",
+      "section": "Methods: Clustering analysis (phase 3)",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "PVT1-5 clustering; labels not deposited."
+    },
+    {
+      "text": "the eight clusters of neurons (1-8), containing a total of 9845 nuclei, were then filtered for nuclei containing greater than 1000 genes and re-clustered for further classification",
+      "section": "Results",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "Links phase-1 'Neurons (1)'..'Neurons (8)' to phase 2. NB GEO Neurons(1-8) sum = 10,410 (pre-filter)."
+    },
+    {
+      "text": "PVT neurons (5737 nuclei; 58.3% of all neurons) expressed markers such as Gck, C1ql3, and Hcn1, and were thus represented in neuron clusters 0, 2, 3, and 4",
+      "section": "Results",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "Phase-2 clusters 0,2,3,4 = PVT; others MD, IMD, BSTpr, Hb."
+    },
+    {
+      "text": "we removed all non-PVT neurons from subsequent analysis and focused our attention on the characterization of a total of 5737 PVT nuclei (see Methods). Clustering analysis of PVT neurons revealed five neuronal subtypes (PVT1-5), each expressing a unique genetic profile (Figure 2a).",
+      "section": "Results: Classification of PVT neuronal subtypes",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "PVT1-5 derivation."
+    },
+    {
+      "text": "Esr1 (PVT1), Col12a1 (PVT2), Npffr1 (PVT3), Hcrtr1 (PVT4), and Drd3 (PVT5)",
+      "section": "Results: Spatial distribution of five PVT neuron subtypes",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "Marker per subtype used for ISH."
+    },
+    {
+      "text": "We observed that PVT1/Esr1 and PVT2/Col12a1 were significantly expressed in the pPVT, with little to no expression in the aPVT. In contrast, we found that PVT3/Npffr1 and PVT4/Hcrtr1 represented two aPVT biased cell types",
+      "section": "Results: Spatial distribution of five PVT neuron subtypes",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "AP assignment: PVT1, PVT2 posterior; PVT3, PVT4 anterior-biased."
+    },
+    {
+      "text": "Finally, PVT5/Drd3 was expressed across both the aPVT and pPVT in a pan-PVT-like manner (PVT5pan)",
+      "section": "Results",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "PVT5 pan-PVT."
+    },
+    {
+      "text": "PVT4/Hcrtr1 cells were localized more antero-medially (PVT4AM), whereas PVT3/Npffr1 cells were expressed more antero-laterally (PVT3AL). Also, while PVT1/Esr1 cells were located across the dorso-ventral axis of the pPVT (PVT1P), PVT2/Col12a1 cells were restricted to the ventral portion of the pPVT and seemed to have the strongest expression at the bottom ‘edge’ of the pPVT (PVT2edge).",
+      "section": "Results",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "Finer positional labels PVT1P, PVT2edge, PVT3AL, PVT4AM."
+    },
+    {
+      "text": "Sections from bregma –0.22 to –0.34 were considered anterior PVT and sections from bregma –1.58 to –1.70 were considered posterior PVT.",
+      "section": "Methods: Signal detection and analysis",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "aPVT/pPVT definition for ISH only (not for the snRNA-seq dissection)."
+    },
+    {
+      "text": "Fresh-frozen brains from adult male C57BL/6 J mice (8–12 weeks) were sectioned at a thickness of 16 µm",
+      "section": "Methods: Sample preparation and ISH procedure (RNAscope)",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "ISH animals male only, separate from sequenced animals."
+    },
+    {
+      "text": "(b) Distribution of nuclei from four samples across all cell types. (c) The uniform manifold approximation and projection (UMAP) plot of all 13,220 nuclei from the combined dataset shows 14 cell clusters.",
+      "section": "Figure 1 legend",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "Stale legend from the male-only original: 4 samples / 13,220 nuclei / 14 clusters vs text 20,503 / 16."
+    },
+    {
+      "text": "(a) The uniform manifold approximation and projection (UMAP) plot of 4067 paraventricular nucleus of the thalamus (PVT) neuronal nuclei shows five clusters.",
+      "section": "Figure 2—figure supplement 1 legend",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "Stale PVT count (4067) vs 5737 in text/Fig 2."
+    },
+    {
+      "text": "All RNA-seq data generated in our study have been deposited into the Gene Expression Omnibus repository (GSE208707).",
+      "section": "Data availability",
+      "source_method": "Europe PMC REST fullTextXML (PMC10014079) -> _fulltext/gao2023.txt",
+      "supports": "Accession."
+    },
+    {
+      "text": "Nuclei suspensions were collected from bulk tissue punches of the mouse PVT were collected and processed using snRNAseq.",
+      "section": "GEO Series overall design",
+      "source_method": "GEO GSE208707 series SOFT (acc.cgi form=text) -> _fulltext/geo_GSE208707.soft.txt",
+      "supports": "Deposit description: bulk punches, no sorting."
+    },
+    {
+      "text": "Fresh PVT tissue punches were collected and mechanically lysed in lysis buffer using a Dounce homogenizer tube.",
+      "section": "GEO GSM extract protocol",
+      "source_method": "GEO GSE208707 GSM SOFT records -> _fulltext/geo_GSE208707_gsm.soft.txt",
+      "supports": "Nuclei prep."
+    },
+    {
+      "text": "!Sample_title = Sample 5, female biol rep 1, snRNAseq",
+      "section": "GEO GSM7062613 title",
+      "source_method": "GEO GSE208707 GSM SOFT records -> _fulltext/geo_GSE208707_gsm.soft.txt",
+      "supports": "Female samples GSM7062613-18 ('female biol rep 1-6', submitted Feb 24 2023); male GSM6364806-09 titled 'Sample 1-4, biol rep 1-4' (descriptions CG5745-1, CG5745-2, CG6039-2, CG6978-3), submitted Jul 20 2022."
+    },
+    {
+      "text": "!Sample_characteristics_ch1 = age: 12 weeks old",
+      "section": "GEO GSM characteristics",
+      "source_method": "GEO GSE208707 GSM SOFT records -> _fulltext/geo_GSE208707_gsm.soft.txt",
+      "supports": "Age for all 10 samples; no sex characteristic field in GSM records."
+    }
+  ],
+  "open": [
+    "Female sample prep (mice pooled per sample, dissection) is not described in Methods; Methods text describes only 4 male replicates of 4 pooled mice each. Female GEO samples have no CG-style IDs.",
+    "Nuclei per sample are very uneven (875-7213 male); not discussed in the paper.",
+    "No AP split of the snRNA-seq dissection: AP position of PVT1-5 comes only from ISH (separate male animals, bregma -0.22/-0.34 vs -1.58/-1.70).",
+    "Fig 1 and Fig 2-supp1 legends retain pre-revision numbers (4 samples, 13,220 nuclei, 14 clusters; 4067 PVT nuclei); text says 20,503 / 16 clusters / 5737 PVT nuclei.",
+    "Phase-2 and phase-3 (PVT1-5) labels not deposited; Supplementary file 1 carries marker lists only.",
+    "Methods says 'four P90 adult ... (12 weeks)' - P90 vs 12 wk (~P84) minor inconsistency.",
+    "No sex field in GSM characteristics; sex only in sample titles (female) and metadata 'Sex' column."
+  ]
+}
