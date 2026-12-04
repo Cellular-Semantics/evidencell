@@ -858,6 +858,19 @@ de-refresh-genes *args:
 check-de-runs *args:
     uv run python -m evidencell.de_runs check "$@"
 
+# Compute a retrieved dataset's within-dataset DE and expression summaries
+# from a panel spec (inputs/datasets/{dir}/de_panel.yaml) and store them as two
+# runs, {run-id}_de and {run-id}_expr. The markers of the nodes that declare
+# the dataset are always summarised; --region-markers thalamus adds every
+# classical marker of the region (#318). Spec format: src/evidencell/local_de.py.
+#   just de-local inputs/datasets/GSE182211_bakken2021/de_panel.yaml \
+#     --run-id de_run_20261204_bakken2021_lgn --notes "…"
+[group('differential-expression')]
+[positional-arguments]
+de-local +args:
+    uv run python -W ignore -m evidencell.local_de "$@"
+
+
 # ── Utilities ──────────────────────────────────────────────────────────────────
 
 # Pretty-print a KB file (YAML round-trip sanity check)
