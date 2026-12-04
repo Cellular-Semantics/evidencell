@@ -473,6 +473,15 @@ def import_cap_degs(
     if problems:
         raise DERunError(f"run {run_id} fails its checks:\n  " + "\n  ".join(problems))
 
+    return write_run(runs_root, manifest, result_set, raw_files)
+
+
+def write_run(runs_root: Path, manifest: dict, results: dict, raw_files: list[Path]) -> Path:
+    """Write a checked run atomically: into a temporary directory, checked
+    again with its stored files, then renamed into place. ``raw_files`` are
+    copied into raw/ under their own names."""
+    run_id = manifest["id"]
+    run_dir = runs_root / run_id
     runs_root.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix=f".{run_id}.", dir=runs_root))
     try:
@@ -480,8 +489,8 @@ def import_cap_degs(
         for f in raw_files:
             shutil.copyfile(f, tmp / "raw" / f.name)
         _dump(tmp / "manifest.yaml", manifest)
-        _dump(tmp / RESULTS_FILE[DE], result_set)
-        problems = check_run(manifest, result_set, run_dir=tmp)
+        _dump(tmp / RESULTS_FILE[manifest["kind"]], results)
+        problems = check_run(manifest, results, run_dir=tmp)
         if problems:
             raise DERunError(f"run {run_id} fails its checks:\n  " + "\n  ".join(problems))
         if run_dir.exists():

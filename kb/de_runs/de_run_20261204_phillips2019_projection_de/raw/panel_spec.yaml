@@ -1,0 +1,60 @@
+# Within-dataset DE panel for Phillips et al. 2019 (PMID:31527803), mouse
+# thalamic projection neurons, retrogradely labelled from five cortical areas
+# (#318). Read by src/evidencell/local_de.py.
+# Projection is set by the injection site, per cell (AUTHOR). The nuclei
+# dissected per system are not recorded.
+dataset_accession: "GEO:GSE133912"
+dataset_name: Phillips et al. 2019 thalamic projection neurons (retrograde, single-cell)
+taxon: "NCBITaxon:10090"
+gene_table: CCN20230722
+matrices:
+  - inputs/datasets/GSE133912_phillips2019/GSE133912_thal_singlecell_counts.csv.gz
+orientation: cells_by_genes
+metadata: inputs/datasets/GSE133912_phillips2019/GSE133912_thal_singlecell_metadata.csv.gz
+cell_id_column: null
+drop_genes: ["^ERCC-"]          # spike-in controls
+scope_exclude:
+  - {labelset: is_ODC, label: "1"}
+rest_description: >
+  All other cells of GSE133912 (retrogradely labelled thalamic neurons from
+  the four other cortical projection systems), excluding the 20 the authors
+  flag as oligodendrocytes (is_ODC).
+limit_per_ranking: 50
+max_pvalue: 0.01
+
+cell_sets:
+  - {id: motor,         kind: LABEL, labelset: Projection, label: Motor}
+  - {id: somatosensory, kind: LABEL, labelset: Projection, label: Somatosensory}
+  - {id: visual,        kind: LABEL, labelset: Projection, label: Visual}
+  - {id: auditory,      kind: LABEL, labelset: Projection, label: Auditory}
+  - {id: prefrontal,    kind: LABEL, labelset: Projection, label: Prefrontal}
+  # Projection is confounded with library batch (date_lib): every dated Visual
+  # cell is in the 2/21/2018 libraries, every Somatosensory cell in the
+  # 2017-10-06 libraries, so their vs-rest comparisons are partly batch. The
+  # sets below hold batch fixed.
+  - id: visual_lib20180221
+    kind: FILTER
+    where: [{labelset: Projection, label: Visual}, {labelset: date_lib, label: 2/21/2018}]
+  - id: others_lib20180221
+    kind: FILTER
+    where: [{labelset: date_lib, label: 2/21/2018}]
+    exclude: [visual_lib20180221]
+  - id: somatosensory_lib20171006
+    kind: FILTER
+    where: [{labelset: Projection, label: Somatosensory}, {labelset: date_lib, label: "2017-10-06"}]
+  - id: others_lib20171006
+    kind: FILTER
+    where: [{labelset: date_lib, label: "2017-10-06"}]
+    exclude: [somatosensory_lib20171006]
+
+vs_rest: [motor, somatosensory, visual, auditory, prefrontal]
+pairwise:
+  - [motor, somatosensory, visual, auditory, prefrontal]
+comparisons:
+  - {foreground: visual_lib20180221, background: others_lib20180221}
+  - {foreground: somatosensory_lib20171006, background: others_lib20171006}
+
+# at_source_sets labels that name a grouping → the cell sets above
+# (read by marker_check; a union is reported member by member until #317).
+at_labels:
+  "cortex-projecting TC (all 5 systems)": [motor, somatosensory, visual, auditory, prefrontal]
