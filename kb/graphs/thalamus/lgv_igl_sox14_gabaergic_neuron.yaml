@@ -120,34 +120,6 @@ nodes:
             quote_key: "247159795_aaf65bdf"
             notes: "Locates the SC innervation to the superficial gray and optic layers (SCs)."
             added_by: "evidence_extraction_lgv_igl_sox14_gabaergic_neuron_20261126"
-      - id: MBA:1100
-        label: "Pretectal region"
-        name_in_source: "pretectum / pretectal nuclei"
-        compartment: AXON_TARGET
-      - id: MBA:706
-        label: "Olivary pretectal nucleus"
-        name_in_source: "olivary pretectal nucleus"
-        compartment: AXON_TARGET
-      - id: MBA:701
-        label: "Vestibular nuclei"
-        name_in_source: "vestibular nuclei"
-        compartment: AXON_TARGET
-      - id: MBA:797
-        label: "Zona incerta"
-        name_in_source: "zona incerta"
-        compartment: AXON_TARGET
-      - id: MBA:347
-        label: "Subparaventricular zone"
-        name_in_source: "subparaventricular zone"
-        compartment: AXON_TARGET
-      - id: MBA:689
-        label: "Ventrolateral preoptic nucleus"
-        name_in_source: "ventrolateral preoptic area"
-        compartment: AXON_TARGET
-      - id: MBA:186
-        label: "Lateral habenula"
-        name_in_source: "lateral habenula"
-        compartment: AXON_TARGET
       - id: MBA:286
         label: "Suprachiasmatic nucleus"
         name_in_source: "SCN"
@@ -183,15 +155,15 @@ nodes:
             notes: "Replaces retracted 247159795_0eefb318 (ASTA misattribution; quote recheck 2026-12-04)."
             added_by: "vlgn_quote_recheck_20261204"
           - ref: "PMID:36280260"
-            marker_type: NOT_STATED
-            method: "statement citing prior work (thalamic GABAergic projection neurons can be defined by Sox14 expression); assay not named in quote"
-            scope: "mouse thalamic GABAergic projection neurons"
-            quote_key: "247159795_78658d85"
-            notes: "Replaces retracted 247159795_aeeef91c (ASTA misattribution; quote recheck 2026-12-04)."
-            added_by: "vlgn_quote_recheck_20261204"
-      - name_in_source: "Gata2"
-        ncbi_gene_id: "NCBIGene:14461"
-        symbol: "Gata2"
+            marker_type: TRANSGENE_REPORTER
+            method: "Sox14Gfp/+ reporter line used to label the thalamic IGL/LGv lineage (Results, Fig. 1D-G)"
+            scope: "mouse IGL and LGv — thalamic-lineage (Sox14+) neurons"
+            quote_key: "247159795_22435433"
+            notes: >
+              Replaces a NOT_STATED source citing 247159795_78658d85 (a statement
+              citing prior work, no assay named); marker assay upgrade #340,
+              2026-12-04. 247159795_78658d85 still supports nt_type.
+            added_by: "vlgn_followup_20261204"
     nt_type:
       name_in_source: "GABAergic"
       cl_terms:
@@ -231,20 +203,6 @@ nodes:
           quote_key: "247159795_a48b6e0b"
           notes: "Replaces retracted 247159795_fb7a534b (ASTA misattribution; IGL quote recheck 2026-12-04)."
           added_by: "vlgn_quote_recheck_20261204"
-    colocated_types:
-      - neighboring_type: "vlgni_gabaergic_neuron"
-        spatial_relationship: "INTERSPERSED"
-        notes: >
-          NO VERIFIED SOURCE: the only source, "Sox14+ cells are enriched in
-          vLGNi" (247159795_a2cf4a69, filed under Brock et al. 2022), was
-          retracted in the quote recheck of 2026-12-04; Brock et al. 2022 do
-          not describe the distribution of Sox14+ cells across LGv laminae.
-      - neighboring_type: "vlgne_gabaergic_neuron"
-        spatial_relationship: "INTERSPERSED"
-        notes: >
-          NO VERIFIED SOURCE: the only source, "Sox14+ cells are sparse in
-          vLGNe and IGL" (247159795_a2cf4a69, filed under Brock et al. 2022),
-          was retracted in the quote recheck of 2026-12-04.
     definition_references:
       - "PMID:36280260"
     notes: >
@@ -262,18 +220,37 @@ nodes:
       for the anatomically defined IGL and LGv (quote 247159795_5bb848a2).
       Targets were traced from Sox14+ neurons pooled across LGv and IGL.
 
-      RETRACTED (quote recheck 2026-12-04, research/thalamus/
-      survey_2026-12-04_vlgn-quote-recheck/quote_check.json): seven quotes
-      the vLGN_GABA ASTA report filed under Brock et al. 2022 are not in that
-      paper (J Neurosci JATS or bioRxiv preprint), and no source was found.
-      Claims that rested only on them are kept but now have NO VERIFIED
-      SOURCE (no sources listed): axon targets pretectal region, olivary
-      pretectal nucleus, vestibular nuclei, zona incerta, subparaventricular
-      zone, ventrolateral preoptic nucleus and lateral habenula; Gata2 as a
-      defining marker; and the INTERSPERSED colocations with
-      vlgni_gabaergic_neuron and vlgne_gabaergic_neuron (Sox14+ cells
-      "enriched in vLGNi, sparse in vLGNe"). The morphology "sparse local
-      arborization with a main projection extending ventrally" was dropped
-      from the description for the same reason. Brock et al. 2022 report
-      none of these. Confirm each with a verified primary quote or remove it.
+      REMOVED (follow-up 2026-12-04, #338; research/thalamus/
+      followup_2026-12-04_vlgn/yield.tsv): the quote recheck of 2026-12-04
+      retracted seven quotes that the vLGN_GABA ASTA report filed under Brock
+      et al. 2022. The claims that rested only on them had no verified source,
+      and the follow-up found none, so they are removed.
+
+      AXON TARGETS removed: pretectal region, olivary pretectal nucleus,
+      vestibular nuclei, zona incerta, subparaventricular zone, ventrolateral
+      preoptic nucleus and lateral habenula. A full-text read of Brock et al.
+      2022 (PMC9761691) names only the SC, the SCN edge, the AHN and the
+      contralateral LGN for Sox14+ axons. No other study traces Sox14+
+      IGL/LGv axons (Asta open search; Jager et al. 2016 and 2021 full text).
+      Several of these targets are recorded for the anatomically defined
+      LGv/IGL on lgv_igl_gabaergic_neuron.
+
+      GATA2 removed as a defining marker. Brock et al. 2022 do not mention
+      Gata2. Jager et al. 2016 (PMID:27929058, full text) place Gata2 in
+      embryonic pTh-R progenitors, "transiently co-expressed with Sox14 on
+      cell cycle exit", not in mature IGL/LGv neurons. Delogu et al. 2012 (no
+      open full text) and Virolainen et al. 2012 (not indexed) could not be
+      read.
+
+      COLOCATIONS removed: INTERSPERSED with vlgni_gabaergic_neuron and
+      vlgne_gabaergic_neuron (Sox14+ cells "enriched in vLGNi, sparse in
+      vLGNe"). No source places Sox14+ cells by LGv lamina (full text of Brock
+      2022, Sabbagh 2020, Stebbins 2026, Jager 2016, Fratzl 2021 and Salay
+      2021; Asta open search). Brock et al. 2022 report that thalamic and
+      prethalamic lineages contribute to IGL and LGv "without clear spatial
+      segregation", but say nothing about LGv laminae.
+
+      The morphology "sparse local arborization with a main projection
+      extending ventrally" was already dropped from the description for the
+      same reason.
 edges: []

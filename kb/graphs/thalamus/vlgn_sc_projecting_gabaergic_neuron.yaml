@@ -158,24 +158,32 @@ nodes:
         symbol: "Slc32a1"
         sources:
           - ref: "PMID:34610302"
-            marker_type: NOT_STATED
-            method: "retrograde labeling from SC combined with Vgat cell-type identification; assay (Cre line or ISH) not named in quote"
+            marker_type: TRANSGENE_REPORTER
+            method: "retrograde Cre-dependent colour-switch AAV (AAVretro-Nucflox(mCherry)-EGFP) injected into the SC of Vgat-Cre (Vgat-IRES-Cre) mice; Vgat+ SC-projecting vLGN cells counted"
             scope: "adult mouse vLGN, SC-projecting cells"
-            quote_key: "238410529_39b71db1"
+            quote_key: "238410529_1ddfa8a4"
             notes: >
               ~90% of SC-projecting vLGN cells are Vgat+; the population
-              includes both Gad2 and Gad1 cell types.
+              includes both Gad2 and Gad1 cell types. Replaces 238410529_39b71db1
+              (same sentence, now with the preceding one naming the Cre line);
+              marker assay upgrade #340, 2026-12-04. STAR Methods name the line
+              as Vgat-IRES-Cre (stock #028862).
+            added_by: "vlgn_followup_20261204"
       - name_in_source: "Gad2"
         ncbi_gene_id: "NCBIGene:14417"
         symbol: "Gad2"
         sources:
           - ref: "PMID:34610302"
-            marker_type: NOT_STATED
-            method: "retrograde labeling from SC combined with Gad2 cell-type identification; assay not named in quote"
+            marker_type: TRANSGENE_REPORTER
+            method: "retrograde Cre-dependent colour-switch AAV (AAVretro-Nucflox(mCherry)-EGFP) injected into the SC of Gad2-Cre (Gad2-IRES-Cre) mice; GFP marks Gad2+ SC-projecting vLGN cells"
             scope: "adult mouse vLGN, SC-projecting cells"
-            quote_key: "238410529_2ba8c879"
+            quote_key: "238410529_019874f9"
             notes: >
               Partial marker: ~65% of SC-projecting vLGN cells are Gad2+.
+              Replaces 238410529_2ba8c879 (same sentence, now with the
+              preceding one naming the Cre line); marker assay upgrade #340,
+              2026-12-04.
+            added_by: "vlgn_followup_20261204"
     morphology:
       description: >
         Long-range GABAergic projection neuron whose axons leave the vLGN and
