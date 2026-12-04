@@ -130,6 +130,28 @@ nodes:
             method: "MERFISH + Thalamoseq RNA-seq re-analysis, confirmed by RNAScope FISH"
             scope: "adult mouse — AD expresses Htr2a more highly than all other thalamic nuclei"
             quote_key: "281327532_1964f7ee"
+      - name_in_source: C1ql2
+        symbol: C1ql2
+        ncbi_gene_id: "NCBIGene:226359"
+        sources:
+          - ref: "PMID:38427564"
+            marker_type: TRANSCRIPT
+            method: "multiplexed FISH across the anterior-posterior axis of the ATN (Figures 4C-4E)"
+            scope: "adult male mouse ATN — C1ql2 confined to AD; AV marked by Gjc1, AM by Foxp1"
+            quote_key: "268122794_9df39bc3"
+            notes: >
+              Kapustina et al. 2024, read from the VOR PDF (no open full text);
+              the quote is PENDING in the store for that reason. Added
+              2026-12-04 (thalamus cleanup): C1ql2 was removed from AV in #315
+              and the literature places it in AD (#341 contradictions list).
+            added_by: "thalamus_cleanup_20261204"
+          - ref: "PMID:35537049"
+            marker_type: TRANSGENE_REPORTER
+            method: "C1QL2-Cre knock-in line; Cre expression in adult AD thalamus, matching Allen ISH"
+            scope: "adult mouse ATN — Cre in AD; AV is labelled as the C1QL2-negative (CreOff) population"
+            quote_key: "248694930_9264fc6f"
+            notes: "Roy et al. 2022, Results. The Fig. 1 legend (248694930_43dcda7b) states 'C1QL2 is a marker of AD thalamic neurons'. Added 2026-12-04 (thalamus cleanup)."
+            added_by: "thalamus_cleanup_20261204"
     electrophysiology:
       description: >
         In vivo: the anterodorsal nucleus contains head-direction cells — more
@@ -362,16 +384,16 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=715 [painted]; Anterodorsal nucleus [MBA:64] count_100um=715 [painted]; medial forebrain bundle system [MBA:991] count_100um=260 [painted]
         alignment: CONSISTENT
         notes: 'region_fraction_100um: 1.000; strict region_fraction: 0.963; region_evidence: SELF'
-      - property: marker_Pvalb
-        node_a_value: Pvalb — defining marker
-        node_b_value: 'Pvalb: 1.89; cohort_pct 0.826'
-        alignment: CONSISTENT
-        notes: val=1.89; cohort percentile 0.826; atlas expression from precomputed_stats_ABC_revision_230821.h5
       - property: marker_Htr2a
         node_a_value: Htr2a — defining marker
         node_b_value: 'Htr2a: 3.38; cohort_pct 0.913'
         alignment: CONSISTENT
         notes: val=3.38; cohort percentile 0.913; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_C1ql2
+        node_a_value: C1ql2 — defining marker
+        node_b_value: 'C1ql2: 9.09'
+        alignment: CONSISTENT
+        notes: val=9.09; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 5
@@ -429,16 +451,16 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=678 [painted]; Anterodorsal nucleus [MBA:64] count_100um=571 [painted]; medial forebrain bundle system [MBA:991] count_100um=458 [painted]
         alignment: CONSISTENT
         notes: 'region_fraction_100um: 0.842; strict region_fraction: 0.654; region_evidence: SELF'
-      - property: marker_Pvalb
-        node_a_value: Pvalb — defining marker
-        node_b_value: 'Pvalb: 0.24; cohort_pct 0.391'
-        alignment: APPROXIMATE
-        notes: val=0.24; cohort percentile 0.391; atlas expression from precomputed_stats_ABC_revision_230821.h5
       - property: marker_Htr2a
         node_a_value: Htr2a — defining marker
         node_b_value: 'Htr2a: 2.38; cohort_pct 0.870'
         alignment: CONSISTENT
         notes: val=2.38; cohort percentile 0.870; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_C1ql2
+        node_a_value: C1ql2 — defining marker
+        node_b_value: 'C1ql2: 8.38; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=8.38; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 5
@@ -496,16 +518,16 @@ edges:
         node_b_value: third ventricle [MBA:129] count_100um=399 [painted]; medial forebrain bundle system [MBA:991] count_100um=324 [painted]; Hippocampal formation [MBA:1089] count_100um=279 [painted]
         alignment: APPROXIMATE
         notes: 'region_fraction_100um: 0.122; strict region_fraction: 0.052; region_evidence: SELF'
-      - property: marker_Pvalb
-        node_a_value: Pvalb — defining marker
-        node_b_value: 'Pvalb: 0.81; cohort_pct 0.696'
-        alignment: CONSISTENT
-        notes: val=0.81; cohort percentile 0.696; atlas expression from precomputed_stats_ABC_revision_230821.h5
       - property: marker_Htr2a
         node_a_value: Htr2a — defining marker
         node_b_value: 'Htr2a: 0.12; cohort_pct 0.652'
         alignment: CONSISTENT
         notes: val=0.12; cohort percentile 0.652; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_C1ql2
+        node_a_value: C1ql2 — defining marker
+        node_b_value: 'C1ql2: 0.12'
+        alignment: CONSISTENT
+        notes: val=0.12; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 4
@@ -563,16 +585,16 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=195 [painted]; Parataenial nucleus [MBA:15] count_100um=140 [painted]; Interanterodorsal nucleus of the thalamus [MBA:1113] count_100um=138 [painted]
         alignment: DISCORDANT
         notes: 'region_fraction_100um: 0.062; strict region_fraction: 0.005; region_evidence: SELF'
-      - property: marker_Pvalb
-        node_a_value: Pvalb — defining marker
-        node_b_value: 'Pvalb: 0.12; cohort_pct 0.304'
-        alignment: APPROXIMATE
-        notes: val=0.12; cohort percentile 0.304; atlas expression from precomputed_stats_ABC_revision_230821.h5
       - property: marker_Htr2a
         node_a_value: Htr2a — defining marker
         node_b_value: 'Htr2a: 0.68; cohort_pct 0.826'
         alignment: CONSISTENT
         notes: val=0.68; cohort percentile 0.826; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_C1ql2
+        node_a_value: C1ql2 — defining marker
+        node_b_value: 'C1ql2: 0.11'
+        alignment: CONSISTENT
+        notes: val=0.11; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: AMBIGUOUS_MAPPING
         description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
@@ -632,16 +654,16 @@ edges:
         node_b_value: lateral ventricle [MBA:81] count_100um=499 [painted]; choroid plexus [MBA:108] count_100um=432 [painted]; medial forebrain bundle system [MBA:991] count_100um=411 [painted]
         alignment: DISCORDANT
         notes: 'region_fraction_100um: 0.038; strict region_fraction: 0.013; region_evidence: SELF'
-      - property: marker_Pvalb
-        node_a_value: Pvalb — defining marker
-        node_b_value: 'Pvalb: 2.54; cohort_pct 0.957'
-        alignment: CONSISTENT
-        notes: val=2.54; cohort percentile 0.957; atlas expression from precomputed_stats_ABC_revision_230821.h5
       - property: marker_Htr2a
         node_a_value: Htr2a — defining marker
         node_b_value: 'Htr2a: 0.00; cohort_pct 0.000'
         alignment: DISCORDANT
         notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_C1ql2
+        node_a_value: C1ql2 — defining marker
+        node_b_value: 'C1ql2: 0.15'
+        alignment: CONSISTENT
+        notes: val=0.15; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: AMBIGUOUS_MAPPING
         description: 'DISCORDANT property comparison(s): location, marker_Htr2a. Mapping has unresolved counter-evidence.'
@@ -701,16 +723,16 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=1189 [painted]; Anterodorsal nucleus [MBA:64] count_100um=1181 [painted]; medial forebrain bundle system [MBA:991] count_100um=633 [painted]
         alignment: CONSISTENT
         notes: 'region_fraction_100um: 0.992; strict region_fraction: 0.897; region_evidence: SELF'
-      - property: marker_Pvalb
-        node_a_value: Pvalb — defining marker
-        node_b_value: 'Pvalb: 1.06; cohort_pct 0.750; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=1.06; cohort percentile 0.750; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
       - property: marker_Htr2a
         node_a_value: Htr2a — defining marker
         node_b_value: 'Htr2a: 2.88; cohort_pct 0.875; child-coverage 1.000'
         alignment: CONSISTENT
         notes: val=2.88; cohort percentile 0.875; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_C1ql2
+        node_a_value: C1ql2 — defining marker
+        node_b_value: 'C1ql2: 8.74; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=8.74; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 5
@@ -770,16 +792,16 @@ edges:
         node_b_value: lateral ventricle [MBA:81] count_100um=1912 [painted]; choroid plexus [MBA:108] count_100um=1492 [painted]; medial forebrain bundle system [MBA:991] count_100um=945 [painted]
         alignment: DISCORDANT
         notes: 'region_fraction_100um: 0.011; strict region_fraction: 0.008; region_evidence: SELF'
-      - property: marker_Pvalb
-        node_a_value: Pvalb — defining marker
-        node_b_value: 'Pvalb: 0.44; cohort_pct 0.438; child-coverage 1.000'
-        alignment: APPROXIMATE
-        notes: val=0.44; cohort percentile 0.438; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
       - property: marker_Htr2a
         node_a_value: Htr2a — defining marker
         node_b_value: 'Htr2a: 0.11; cohort_pct 0.688; child-coverage 1.000'
         alignment: CONSISTENT
         notes: val=0.11; cohort percentile 0.688; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_C1ql2
+        node_a_value: C1ql2 — defining marker
+        node_b_value: 'C1ql2: 0.06'
+        alignment: DISCORDANT
+        notes: val=0.06; below MIN_DETECTABLE (0.1); atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: AMBIGUOUS_MAPPING
         description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
@@ -841,16 +863,16 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=403 [painted]; Lateral habenula [MBA:186] count_100um=378 [painted]; medial forebrain bundle system [MBA:991] count_100um=195 [painted]
         alignment: DISCORDANT
         notes: 'region_fraction_100um: 0.012; strict region_fraction: 0.000; region_evidence: SELF'
-      - property: marker_Pvalb
-        node_a_value: Pvalb — defining marker
-        node_b_value: 'Pvalb: 0.16; cohort_pct 0.250; child-coverage 0.500'
-        alignment: APPROXIMATE
-        notes: val=0.16; cohort percentile 0.250; child-cluster coverage 0.500; atlas expression from precomputed_stats_ABC_revision_230821.h5
       - property: marker_Htr2a
         node_a_value: Htr2a — defining marker
         node_b_value: 'Htr2a: 3.24; cohort_pct 0.938; child-coverage 1.000'
         alignment: CONSISTENT
         notes: val=3.24; cohort percentile 0.938; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_C1ql2
+        node_a_value: C1ql2 — defining marker
+        node_b_value: 'C1ql2: 0.01'
+        alignment: DISCORDANT
+        notes: val=0.01; below MIN_DETECTABLE (0.1); atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: AMBIGUOUS_MAPPING
         description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
@@ -912,16 +934,16 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=1722 [painted]; Anteroventral nucleus of thalamus [MBA:255] count_100um=1572 [painted]; Lateral dorsal nucleus of thalamus [MBA:155] count_100um=589 [painted]
         alignment: APPROXIMATE
         notes: 'region_fraction_100um: 0.242; strict region_fraction: 0.036; region_evidence: SELF'
-      - property: marker_Pvalb
-        node_a_value: Pvalb — defining marker
-        node_b_value: 'Pvalb: 1.05; cohort_pct 0.688; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=1.05; cohort percentile 0.688; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
       - property: marker_Htr2a
         node_a_value: Htr2a — defining marker
         node_b_value: 'Htr2a: 0.01; cohort_pct 0.312'
         alignment: DISCORDANT
         notes: val=0.01; below MIN_DETECTABLE (0.1); cohort percentile 0.312; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_C1ql2
+        node_a_value: C1ql2 — defining marker
+        node_b_value: 'C1ql2: 1.01'
+        alignment: CONSISTENT
+        notes: val=1.01; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: AMBIGUOUS_MAPPING
         description: 'DISCORDANT property comparison(s): marker_Htr2a. Mapping has unresolved counter-evidence.'
@@ -982,16 +1004,16 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=858 [painted]; Mediodorsal nucleus of thalamus [MBA:362] count_100um=519 [painted]; Interanterodorsal nucleus of the thalamus [MBA:1113] count_100um=507 [painted]
         alignment: APPROXIMATE
         notes: 'region_fraction_100um: 0.105; strict region_fraction: 0.014; region_evidence: SELF'
-      - property: marker_Pvalb
-        node_a_value: Pvalb — defining marker
-        node_b_value: 'Pvalb: 0.08; cohort_pct 0.188'
-        alignment: DISCORDANT
-        notes: val=0.08; below MIN_DETECTABLE (0.1); cohort percentile 0.188; atlas expression from precomputed_stats_ABC_revision_230821.h5
       - property: marker_Htr2a
         node_a_value: Htr2a — defining marker
         node_b_value: 'Htr2a: 0.29; cohort_pct 0.812; child-coverage 0.667'
         alignment: CONSISTENT
         notes: val=0.29; cohort percentile 0.812; child-cluster coverage 0.667; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_C1ql2
+        node_a_value: C1ql2 — defining marker
+        node_b_value: 'C1ql2: 0.06'
+        alignment: DISCORDANT
+        notes: val=0.06; below MIN_DETECTABLE (0.1); atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: AMBIGUOUS_MAPPING
         description: 'DISCORDANT property comparison(s): marker_Pvalb. Mapping has unresolved counter-evidence.'

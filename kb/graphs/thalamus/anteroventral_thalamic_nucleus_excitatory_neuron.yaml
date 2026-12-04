@@ -235,6 +235,18 @@ nodes:
       C1ql2 stays removed; the evidence on which nucleus expresses it is
       listed for the curator in the follow-up PR.
 
+      RETIRED 2026-12-04: C1ql2 as a defining marker of AV.
+      MOVED_TO:anterodorsal_thalamic_nucleus_excitatory_neuron. Kapustina et
+      al. 2024 mFISH confine C1ql2 to AD (268122794_9df39bc3), and Roy et al.
+      2022 label AV as the C1QL2-negative population of C1QL2-Cre mice
+      ("C1QL2 is a marker of AD thalamic neurons", 248694930_43dcda7b).
+      Nothing on C1ql2 remains on this node; the stale marker_C1ql2 edge
+      comparisons were refreshed away on 2026-12-04.
+
+      RETIRED 2026-12-04: Bdnf as a defining marker. REFUTED: Conner et al.
+      1997 (rat) find almost no cell-body BDNF mRNA or protein in AV, only
+      fibres (see above).
+
       TRANSGENE MARKER (not recorded as a gene marker): the Grp_KH288-Cre
       driver labels a subset of AV neurons but none in AD (PMID:30858601);
       this BAC-transgenic labelling does not establish endogenous Grp
@@ -329,16 +341,6 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=715 [painted]; Anterodorsal nucleus [MBA:64] count_100um=715 [painted]; medial forebrain bundle system [MBA:991] count_100um=260 [painted]
         alignment: APPROXIMATE
         notes: 'region_fraction_100um: 0.243; strict region_fraction: 0.066; region_evidence: SELF'
-      - property: marker_C1ql2
-        node_a_value: C1ql2 — defining marker
-        node_b_value: 'C1ql2: 9.09; cohort_pct 0.975'
-        alignment: CONSISTENT
-        notes: val=9.09; cohort percentile 0.975; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Bdnf
-        node_a_value: Bdnf — defining marker
-        node_b_value: 'Bdnf: 6.99; cohort_pct 0.975'
-        alignment: CONSISTENT
-        notes: val=6.99; cohort percentile 0.975; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 6
@@ -396,16 +398,6 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=678 [painted]; Anterodorsal nucleus [MBA:64] count_100um=571 [painted]; medial forebrain bundle system [MBA:991] count_100um=458 [painted]
         alignment: APPROXIMATE
         notes: 'region_fraction_100um: 0.332; strict region_fraction: 0.179; region_evidence: SELF'
-      - property: marker_C1ql2
-        node_a_value: C1ql2 — defining marker
-        node_b_value: 'C1ql2: 8.38; cohort_pct 0.950; atlas category: DEFINING'
-        alignment: CONSISTENT
-        notes: val=8.38; cohort percentile 0.950; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Bdnf
-        node_a_value: Bdnf — defining marker
-        node_b_value: 'Bdnf: 5.89; cohort_pct 0.925'
-        alignment: CONSISTENT
-        notes: val=5.89; cohort percentile 0.925; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 5
@@ -463,16 +455,6 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=901 [painted]; Anteroventral nucleus of thalamus [MBA:255] count_100um=837 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=235 [painted]
         alignment: CONSISTENT
         notes: 'region_fraction_100um: 0.929; strict region_fraction: 0.775; region_evidence: SELF'
-      - property: marker_C1ql2
-        node_a_value: C1ql2 — defining marker
-        node_b_value: 'C1ql2: 1.31; cohort_pct 0.925'
-        alignment: CONSISTENT
-        notes: val=1.31; cohort percentile 0.925; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Bdnf
-        node_a_value: Bdnf — defining marker
-        node_b_value: 'Bdnf: 3.26; cohort_pct 0.525'
-        alignment: CONSISTENT
-        notes: val=3.26; cohort percentile 0.525; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 5
@@ -530,16 +512,6 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=821 [painted]; Anteroventral nucleus of thalamus [MBA:255] count_100um=735 [painted]; Lateral dorsal nucleus of thalamus [MBA:155] count_100um=379 [painted]
         alignment: CONSISTENT
         notes: 'region_fraction_100um: 0.895; strict region_fraction: 0.659; region_evidence: SELF'
-      - property: marker_C1ql2
-        node_a_value: C1ql2 — defining marker
-        node_b_value: 'C1ql2: 0.72; cohort_pct 0.900'
-        alignment: CONSISTENT
-        notes: val=0.72; cohort percentile 0.900; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Bdnf
-        node_a_value: Bdnf — defining marker
-        node_b_value: 'Bdnf: 3.76; cohort_pct 0.625'
-        alignment: CONSISTENT
-        notes: val=3.76; cohort percentile 0.625; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 5
@@ -597,16 +569,6 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=268 [painted]; Mediodorsal nucleus of thalamus [MBA:362] count_100um=183 [painted]; Central medial nucleus of the thalamus [MBA:599] count_100um=158 [painted]
         alignment: APPROXIMATE
         notes: 'region_fraction_100um: 0.104; strict region_fraction: 0.019; region_evidence: SELF'
-      - property: marker_C1ql2
-        node_a_value: C1ql2 — defining marker
-        node_b_value: 'C1ql2: 0.40; cohort_pct 0.875'
-        alignment: CONSISTENT
-        notes: val=0.40; cohort percentile 0.875; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Bdnf
-        node_a_value: Bdnf — defining marker
-        node_b_value: 'Bdnf: 5.79; cohort_pct 0.900'
-        alignment: CONSISTENT
-        notes: val=5.79; cohort percentile 0.900; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 4
@@ -664,16 +626,6 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=1189 [painted]; Anterodorsal nucleus [MBA:64] count_100um=1181 [painted]; medial forebrain bundle system [MBA:991] count_100um=633 [painted]
         alignment: APPROXIMATE
         notes: 'region_fraction_100um: 0.288; strict region_fraction: 0.135; region_evidence: SELF'
-      - property: marker_C1ql2
-        node_a_value: C1ql2 — defining marker
-        node_b_value: 'C1ql2: 8.74; cohort_pct 0.958; child-coverage 1.000; atlas category: DEFINING'
-        alignment: CONSISTENT
-        notes: val=8.74; cohort percentile 0.958; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Bdnf
-        node_a_value: Bdnf — defining marker
-        node_b_value: 'Bdnf: 6.44; cohort_pct 0.958; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=6.44; cohort percentile 0.958; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 6
@@ -733,16 +685,6 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=1722 [painted]; Anteroventral nucleus of thalamus [MBA:255] count_100um=1572 [painted]; Lateral dorsal nucleus of thalamus [MBA:155] count_100um=589 [painted]
         alignment: CONSISTENT
         notes: 'region_fraction_100um: 0.913; strict region_fraction: 0.719; region_evidence: SELF'
-      - property: marker_C1ql2
-        node_a_value: C1ql2 — defining marker
-        node_b_value: 'C1ql2: 1.01; cohort_pct 0.917; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=1.01; cohort percentile 0.917; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Bdnf
-        node_a_value: Bdnf — defining marker
-        node_b_value: 'Bdnf: 3.51; cohort_pct 0.542; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=3.51; cohort percentile 0.542; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 5
@@ -802,16 +744,6 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=1348 [painted]; Anteromedial nucleus [MBA:127] count_100um=1149 [painted]; Anteromedial nucleus, dorsal part [MBA:1096] count_100um=940 [painted]
         alignment: APPROXIMATE
         notes: 'region_fraction_100um: 0.182; strict region_fraction: 0.070; region_evidence: SELF'
-      - property: marker_C1ql2
-        node_a_value: C1ql2 — defining marker
-        node_b_value: 'C1ql2: 0.11; cohort_pct 0.792; child-coverage 0.667'
-        alignment: CONSISTENT
-        notes: 'val=0.11; cohort percentile 0.792; child-cluster coverage 0.667; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.964)'
-      - property: marker_Bdnf
-        node_a_value: Bdnf — defining marker
-        node_b_value: 'Bdnf: 4.09; cohort_pct 0.708; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=4.09; cohort percentile 0.708; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 3
@@ -871,16 +803,6 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=1328 [painted]; Mediodorsal nucleus of thalamus [MBA:362] count_100um=997 [painted]; Central lateral nucleus of the thalamus [MBA:575] count_100um=511 [painted]
         alignment: DISCORDANT
         notes: 'region_fraction_100um: 0.047; strict region_fraction: 0.006; region_evidence: SELF'
-      - property: marker_C1ql2
-        node_a_value: C1ql2 — defining marker
-        node_b_value: 'C1ql2: 0.14; cohort_pct 0.833; child-coverage 0.250'
-        alignment: CONSISTENT
-        notes: val=0.14; cohort percentile 0.833; child-cluster coverage 0.250; HIDDEN-1:1 signal — concentrated in a subset of children; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Bdnf
-        node_a_value: Bdnf — defining marker
-        node_b_value: 'Bdnf: 5.41; cohort_pct 0.833; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=5.41; cohort percentile 0.833; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: AMBIGUOUS_MAPPING
         description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
@@ -942,19 +864,7 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=431 [painted]; medial forebrain bundle system [MBA:991] count_100um=287 [painted]; Pallidum [MBA:803] count_100um=259 [painted]
         alignment: APPROXIMATE
         notes: 'region_fraction_100um: 0.153; strict region_fraction: 0.012; region_evidence: SELF'
-      - property: marker_C1ql2
-        node_a_value: C1ql2 — defining marker
-        node_b_value: 'C1ql2: 0.00; cohort_pct 0.000'
-        alignment: DISCORDANT
-        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Bdnf
-        node_a_value: Bdnf — defining marker
-        node_b_value: 'Bdnf: 1.21; cohort_pct 0.250; child-coverage 1.000'
-        alignment: APPROXIMATE
-        notes: val=1.21; cohort percentile 0.250; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats:
-      - caveat_type: AMBIGUOUS_MAPPING
-        description: 'DISCORDANT property comparison(s): marker_C1ql2. Mapping has unresolved counter-evidence.'
+    caveats: []
     discovery_score:
       score: 2
       rank_in_cohort: 5
