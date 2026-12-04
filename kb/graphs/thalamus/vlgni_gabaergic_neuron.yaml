@@ -134,7 +134,6 @@ nodes:
       - name_in_source: "Sox14"
         ncbi_gene_id: "NCBIGene:20669"
         symbol: "Sox14"
-        modifier: "ENRICHED"
         sources:
           - ref: "PMID:36280260"
             marker_type: NOT_STATED
@@ -144,7 +143,10 @@ nodes:
             notes: >
               Region-level (IGL and LGv), not vLGNi-specific; adds that the
               Sox14+ cells are GABAergic. "Sox14 1" in the quote is the
-              source's rendering of "Sox14+".
+              source's rendering of "Sox14+". Kept NOT_STATED (#340,
+              2026-12-04): Brock et al. 2022 use Sox14Gfp and Sox14Cre lines,
+              but on IGL/LGv as a whole. No result ties them to vLGNi, so they
+              do not give an assay for this population.
             added_by: "evidence_extraction_vlgni_gabaergic_neuron_20261126"
     nt_type:
       name_in_source: "GABAergic"
@@ -209,14 +211,6 @@ nodes:
           quote 219328889_a1d23e11), and vLGNe is transcriptionally and
           cytoarchitectonically distinct from vLGNi (Govindaiah et al., 2023;
           PMID:36609305, quote 255502436_f820743a).
-      - neighboring_type: "lgv_igl_sox14_gabaergic_neuron"
-        spatial_relationship: "INTERSPERSED"
-        notes: >
-          NO VERIFIED SOURCE: the only source, "Sox14+ cells are enriched in
-          vLGNi" (quote 247159795_a2cf4a69, filed under Brock et al. 2022), was
-          retracted in the quote recheck of 2026-12-04 as an ASTA
-          misattribution; Brock et al. 2022 do not describe the distribution
-          of Sox14+ cells across LGv laminae.
     definition_references:
       - "PMID:32497303"
       - "PMID:36609305"
@@ -236,13 +230,20 @@ nodes:
       projections in vLGNi (247159795_a2cf4a69, filed under Brock et al.
       2022), was retracted in the quote recheck of 2026-12-04.
 
-      SOX14: the ENRICHED modifier has NO VERIFIED SOURCE. Its only source,
-      "Sox14+ cells are enriched in vLGNi, sparse in vLGNe and IGL"
-      (247159795_a2cf4a69), was retracted in the quote recheck of 2026-12-04
-      as an ASTA misattribution. The remaining source (247159795_fe42d942)
-      places Sox14+ GABAergic thalamic neurons in IGL and LGv as a whole, not
-      in vLGNi. Confirm the vLGNi enrichment with a verified primary quote, or
-      drop the modifier or the marker.
+      SOX14 (follow-up 2026-12-04, #338; research/thalamus/
+      followup_2026-12-04_vlgn/yield.tsv): the ENRICHED modifier and the
+      INTERSPERSED colocation with lgv_igl_sox14_gabaergic_neuron were
+      removed. Their only source, "Sox14+ cells are enriched in vLGNi, sparse
+      in vLGNe and IGL" (247159795_a2cf4a69), was retracted as an ASTA
+      misattribution, and no source places Sox14+ cells by LGv lamina.
+      Searched: full text of Brock 2022, Sabbagh 2020, Stebbins 2026, Jager
+      2016, Fratzl 2021 and Salay 2021; 2 Asta open searches. The remaining
+      source (247159795_fe42d942) places Sox14+ GABAergic thalamic neurons in
+      IGL and LGv as a whole, not in vLGNi. Brock et al. 2022 also describe
+      prethalamic precursors as generating "the bulk of the LGv" (Fig. 1A
+      legend), with Sox14 marking the thalamic lineage only. Sox14 as a
+      defining marker of all vLGNi GABAergic neurons is therefore doubtful;
+      it is kept pending curator review.
 
       LOCATION: the sources name the internal vLGN (vLGNi); MBA has no term by
       that name. MBA:316 (LGv medial zone) is used as the Allen counterpart of

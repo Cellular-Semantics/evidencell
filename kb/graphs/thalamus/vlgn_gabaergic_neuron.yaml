@@ -49,8 +49,6 @@ nodes:
             method: "primary label in abstract (vLGN-GABA, subscript in original)"
             scope: "adult mouse vLGN"
             quote_key: "238410529_5d954f1d"
-      - term: "LGv GABAergic projection neuron"
-        synonym_type: INFORMAL
     subtype_of:
       - parent: lgv_igl_gabaergic_neuron
         kind: DEFINITIONAL
@@ -225,10 +223,6 @@ nodes:
           method: "Gad67-GFP reporter labelling of interneurons compared with total GABAergic neurons"
           scope: "mouse vLGN; GFP+ interneurons are a fraction of all GABAergic neurons"
           quote_key: "210870509_4d64bdb2"
-    defining_markers:
-      - name_in_source: "Gata2"
-        ncbi_gene_id: "NCBIGene:14461"
-        symbol: "Gata2"
     at_source_sets:
       - dataset_accession: GEO:GSE182211
         source_label: GABA3
@@ -315,14 +309,26 @@ nodes:
       MARKERS: Sox14 is not recorded as a defining marker: it marks the
       thalamic-lineage component of IGL/LGv only (Brock et al., 2022, quote
       247159795_5d3817a9), and LGv also has a prethalamic (ventral)
-      developmental origin (quote 247159795_b5f78b2f). Gata2 has NO VERIFIED
-      SOURCE (no sources listed): its only source (247159795_aeeef91c, filed
-      under Brock et al. 2022) was retracted in the quote recheck of
-      2026-12-04 as an ASTA misattribution; Brock et al. 2022 do not mention
-      Gata2. The synonym "LGv GABAergic projection neuron" likewise lost its
-      only source (247159795_fb7a534b, retracted by the IGL recheck) and has
-      none. Statements that Sox14+ cells are enriched in vLGNi and sparse in
-      vLGNe (247159795_a2cf4a69) were retracted the same way and are not used.
+      developmental origin (quote 247159795_b5f78b2f). Statements that Sox14+
+      cells are enriched in vLGNi and sparse in vLGNe (247159795_a2cf4a69)
+      were retracted in the quote recheck of 2026-12-04 and are not used.
+
+      REMOVED (follow-up 2026-12-04, #338; research/thalamus/
+      followup_2026-12-04_vlgn/yield.tsv). Gata2 removed as a defining
+      marker. Its only source (247159795_aeeef91c) was retracted as an ASTA
+      misattribution, and no source places Gata2 in mature LGv neurons. The
+      search covered the same papers as for lgv_igl_gabaergic_neuron; Jager
+      et al. 2016 (PMID:27929058) describe Gata2 only in embryonic pTh-R
+      progenitors.
+
+      The synonym "LGv GABAergic projection neuron" was also removed. Its only
+      source (247159795_fb7a534b) was retracted by the IGL recheck. The term
+      also names a narrower population than this node: vLGN contains local
+      GABAergic interneurons (quote 210870509_8d95816d), recorded as
+      vlgn_local_gabaergic_interneuron. Salay et al. 2021 use "vLGN GABAergic
+      projection neurons" (STAR Methods) only for the SC- and Re-projecting
+      subsets, which are separate nodes here
+      (vlgn_sc_projecting_gabaergic_neuron, lgv_igl_reuniens_projecting_neuron).
 
       TRANSMITTER CAVEAT: Huang et al. 2020 (quote 226284065_1a0fdf10)
       describe CaMKIIα vLGN/IGL neurons that activate nucleus reuniens
