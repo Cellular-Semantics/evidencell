@@ -1,0 +1,20 @@
+{
+ "region": "thalamus",
+ "node_ids": [
+  "laterodorsal_thalamic_nucleus_excitatory_neuron",
+  "thalamic_glutamatergic_projection_neuron"
+ ],
+ "corpus_ids_file": {
+  "laterodorsal_thalamic_nucleus_excitatory_neuron": "research/thalamus/20261128_thalamus_report_ingest/pdf_corpus_ids.json",
+  "thalamic_glutamatergic_projection_neuron": "research/thalamus/20261111_thalamus_report_ingest/pdf_corpus_ids.json"
+ },
+ "open_search": "6 unrestricted LD-specific snippet_search queries (targeted LD literature search recommended in #276); papers kept only if a snippet names LD",
+ "model": "scripted (survey_build.py), as in the dLGN run",
+ "asta_access": "direct JSON-RPC to asta-tools.allen.ai/mcp/v1 (scripts/asta.py, logged to calls.jsonl)",
+ "queries": 18,
+ "snippet_limit": {
+  "restricted": 50,
+  "open": 30
+ },
+ "started_at": "2026-12-04T12:19:00+00:00"
+}
