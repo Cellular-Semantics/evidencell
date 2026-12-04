@@ -65,6 +65,25 @@ facts manually from YAML — the Python extractor enforces provenance labelling.
 
 Confirm the facts file exists and is valid JSON before proceeding to Step 2b.
 
+**What the facts carry for the report (#310).** Besides the per-edge data:
+- `classical_nodes[0]`:
+  - each of `defining_markers` / `negative_markers` / `neuropeptides` with
+    its `sources` (`marker_type`, method, scope, DE fields, `support`) and a
+    `reliability` summary;
+  - `morphology` and `electrophysiology`, each a `{description, sources}`
+    block, or null.
+- `edges[*].evidence_matrix`: per candidate, the lines of evidence (soma,
+  markers, annotation transfer, DE, literature, other) and their mechanical
+  reading.
+- `de_matrix`: every stored DE comparison with a candidate as foreground,
+  with each marker's ranks and values.
+- `available_data`: what the KB holds for this type, by kind, with `[n]`
+  labels, and a `gaps` list.
+- `quotes[*]`: now include `status` and `source_method`, so `pending`
+  ASTA-report text can be told apart from verified text.
+
+All of these are read from the KB and the run stores (`src/evidencell/report_facts.py`).
+
 **Phase 3 note (2026-05-13).** The facts extractor is responsible for stripping
 report-time output fields (`rationale`, `confidence`, `confidence_score`,
 `rationale_generated_at`, `rationale_source_hash`, `report_path`) from each
@@ -134,9 +153,10 @@ for an inline iteration ("let's draft this one ourselves to debug
 the prompt"), inline is fine; default behaviour is always dispatch.
 
 **Pre-flight cleanup before dispatch.** If the synthesis subagent
-will write to a `summary_file` that already exists on disk (from a
-prior synth run), the orchestrator MUST delete the existing file
-before dispatching the subagent. Reason: the Write tool requires
+will write to a `summary_file` or `verdicts_file` that already exists on disk (from a
+prior synth run), the orchestrator MUST delete the existing files
+before dispatching the subagent. `verdicts_file` is
+`reports/{region}/{node_id}_verdicts.yaml`, beside the report. Reason: the Write tool requires
 a Read-before-Write on existing files, but the synthesis prompt
 explicitly forbids reading any prior report draft (it would
 contaminate the context-isolation guarantee). A pre-delete from
@@ -148,7 +168,7 @@ deleting from `reports/{region}/`.
 
 Spawn the synthesis subagent with this exact prompt (substitute values
 for `{node_id}`, `{facts_file}`, `{pool_candidates_file}`,
-`{summary_file}`, `{region}`, `{graph_file}`):
+`{summary_file}`, `{verdicts_file}`, `{region}`, `{graph_file}`):
 
 ```
 You are a cell type mapping report writer. Write a biologist-readable
@@ -167,7 +187,10 @@ INPUTS YOU MUST NOT READ (Phase 3 loop avoidance):
   `rationale_generated_at`, `rationale_source_hash`, or `report_path`. The
   facts extractor strips these from {facts_file} so you cannot see them.
 
-OUTPUT FILE: {summary_file}
+OUTPUT FILES:
+- {summary_file}: the report (Markdown).
+- {verdicts_file}: the verdict sidecar (YAML; see "Phase 3 — Verdict
+  sidecar"). Verdicts never go in the report.
 
 First, read all inputs completely. Then complete the three internal
 judgement passes below, THEN draft the report body. The passes are
@@ -241,6 +264,9 @@ candidate's evidence items and ask:
    and negative markers fall on. Follow the skill's interpretation
    notes: say which ranking a gene list came from, and treat a marker
    missing from a list as unknown until expression says otherwise.
+   Comparisons already stored are in `facts.de_matrix`. After importing a
+   new run, re-run `just gen-facts` so it is there too. The result is
+   reported in the Marker evidence table, not in a section of its own.
 
 4. **Heterogeneity / contradictions.** Do the source quotes name
    subpopulations within the classical type that would predict
@@ -362,7 +388,7 @@ origin). Pooling without that supporting quote is a CASE B call
 
 ---
 
-## Internal pass 3 — Report body + verdict blocks
+## Internal pass 3 — Report body + verdict sidecar
 
 Write the paper-style report below for **SURVIVORS only**. CUT
 candidates do NOT get per-candidate paragraphs. They appear:
@@ -379,14 +405,14 @@ Do NOT write a separate "Eliminated at filter step" or
 "Eliminated candidates" subsection. The candidates table is the
 single place cuts surface in the body.
 
-Verdict blocks are emitted for **every top-K edge** — survivors get
+Verdicts are written to {verdicts_file} for **every top-K edge** — survivors get
 a full verdict (confidence + relationship + cardinality +
 justification + caveats + proposed_experiments + unresolved); cuts
 get a minimal verdict (confidence LOW/UNCERTAIN/REFUTED + rationale
 beginning with `[tier:CUT]` + a one-sentence biological reason;
 relationship stays `evidencell:UncertainRelationship` for cuts).
-The verdict-block YAML is read by the rationale-writeback tool; it
-is NOT rendered in the user-facing report.
+The sidecar is read by the rationale-writeback tool; nothing from it
+is rendered in the user-facing report.
 
 ---
 
@@ -433,7 +459,7 @@ restating numbers in prose.
   specific child."* — schema vocabulary in narrative. Write the
   biology ("OLM cells distribute across several Sst Gaba_3 child
   clusters; the supportable mapping is at supertype level"). The
-  SSSOM encoding lives in the verdict-block YAML, not in body
+  SSSOM encoding lives in the verdict sidecar, not in body
   prose.
 - *"Five candidate WMBv1 clusters were assessed. The primary
   mapping is to CLUS_0769 at MODERATE confidence."* — opens with a
@@ -444,7 +470,7 @@ restating numbers in prose.
 These words/phrases name the orchestrator's mechanism and MUST NOT
 appear in any user-facing body text (Introduction, Results,
 Methods, Discussion, References, or any per-survivor paragraph).
-They're fine inside the verdict-block YAML (which is not rendered).
+They're fine inside the verdict sidecar (which is not rendered).
 
 | Banned | Reason | Use instead |
 |---|---|---|
@@ -459,7 +485,7 @@ They're fine inside the verdict-block YAML (which is not rendered).
 | reconciliation_note / unresolved_questions (as field names) | schema vocabulary | write the substance directly |
 
 The `[tier:…]` token MUST still appear at the head of every
-verdict-block YAML `rationale` string (the rationale-writeback tool
+verdict sidecar's `rationale` string (the rationale-writeback tool
 needs it for audit). It MUST NOT appear in any other context.
 
 ### Figure legend rule
@@ -518,10 +544,25 @@ follows.
 ## Report structure (paper-style — follow exactly, in this order)
 
 The report uses paper-style top-level sections so it can be screenshotted
-into a publication. Sections appear in the order: Header → Introduction →
-Results → Methods → Discussion → References. Methods is a `<details>` fold
-to limit scrolling on screen review (it carries provenance receipts most
-readers don't need by default).
+into a publication. Sections appear in this order:
+
+Header → **Abstract** → **Introduction** (the cell type and its properties;
+Cell Ontology placement; available data) → **Results** (the mapping) →
+**Discussion** → **Methods** (`<details>` fold) → **References**.
+
+Verdicts are not part of the report: they go in {verdicts_file} (see
+"Phase 3 — Verdict sidecar"). Supporting quotes sit in `<details>` folds
+wherever they are relevant, as before.
+
+**One home per fact.** State each number, marker reading or claim once, in
+the section where it is argued, and refer back to it elsewhere ("see marker
+table", "Fig. 2"). In particular:
+- a statistic shown in a figure or table is not restated in prose;
+- the Abstract summarises in words and points to Results; it does not copy
+  Results' numbers wholesale;
+- the Discussion interprets; it does not re-list Results.
+
+The Step 4 validator flags a statistic stated in more than one section.
 
 ### 1. Header
 
@@ -532,38 +573,94 @@ readers don't need by default).
 
 ---
 
+## Abstract
+
+≤ 200 words of prose, then the at-a-glance table. `[n]` citations are
+allowed; quotes and figures are not, though the Abstract may point to a
+figure ("Fig. 2").
+
+1. **The cell type** in one or two sentences:
+   - soma location and NT type;
+   - defining markers;
+   - its most distinctive non-transcriptomic property, if any
+     (`classical_nodes[0].morphology` / `electrophysiology`; e.g. a
+     projection target or firing mode).
+2. **The best candidate mapping(s).** For each survivor: target, predicate
+   in words ("corresponds to", "is a subset of", "contains"), confidence.
+   One sentence on the lines of evidence that carry the call, and one on
+   the main caveat.
+3. **What is missing**, in one sentence, from `available_data.gaps` (e.g.
+   no annotation transfer from identified cells; markers resting on
+   sources that state no assay).
+
+**At-a-glance table** (directly under the Abstract prose; one row per
+survivor, in the same order as the Results candidate sections):
+
+```
+| Candidate | Soma location | Markers | Annotation transfer | DE | Other modalities | Confidence |
+|---|---|---|---|---|---|---|
+| {node_b_name} [{accession}] | ✅ 87% in AD | ✅ Htr2a top of 35 | — none | ✅ Htr2a separates | ⚪ anatomical only | 🟡 MODERATE |
+```
+
+Each cell is a symbol plus ≤ 6 words:
+- ✅ supports, ⚠️ mixed or partial, ❌ against, — no data;
+- ⚪ for Other modalities when the link is anatomical only (see Available
+  data).
+
+**Write every cell from `edges[*].evidence_matrix` of that candidate**, and
+nothing else:
+
+| Column | Read from | Symbol |
+|---|---|---|
+| Soma location | `soma` (`region_fraction`, `region_fraction_100um`, `alignment`) | `available: false` → — |
+| Markers | `markers.counts` / `alignments` | DISCORDANT on a defining marker → ❌ or ⚠️ |
+| Annotation transfer | `annotation_transfer` (items' `supports`, `best_target_here_at`, `at_signal`) | |
+| DE | `differential_expression` plus the `de_matrix` rows for that accession | no comparisons → — |
+| Other modalities | the bridge you assign in Available data | |
+
+The words may interpret (e.g. "present but not specific"), but the symbol
+must agree with the matrix. Step 4 checks every cell against it.
+
+---
+
 ## Introduction
 
-This top-level section bundles location note + classical type table + literature
-support. Open the `## Introduction` section with one or two sentences of biological
+This top-level section describes the classical cell type and what is known
+about it. Open the `## Introduction` section with one or two sentences of biological
 framing — what is this cell type, why does the mapping matter — drawn from the
 classical literature (LITERATURE evidence on the node). Use only facts present in
 the facts file; do not invent biological context.
 
-The Cell Ontology mapping line (see "### 4. Cell Ontology mapping" below) is
-emitted *after* the classical type description block, not in the framing
-paragraph — readers see the biology first, then the ontology placement.
-
-### 2. Location note (conditional)
-
-Emit only if `graph_meta.has_merfish_location` is true:
-
-> **Location note.** WMBv1 location data derives from MERFISH spatial
-> registration and records **soma position** only. Axonal and dendritic
-> projection targets are not reflected in atlas cluster location fields and
-> are not used in mapping assessments.
-
-Then explain briefly why this matters for this specific classical type (e.g. if the
-classical type has an axonal projection target that might be confused with soma location).
-Use only information from the facts file; do not invent projection targets.
+The Cell Ontology mapping line (see "Cell Ontology mapping" below) is
+emitted *after* the classical type description block, and the Available
+data section closes the Introduction.
 
 ### 3. Classical type table
 
-One row per property from `classical_nodes[0]`. Columns: Property | Value | References.
-Use `[n]` labels from `classical_nodes[0].location_refs`, `nt_refs`, marker `refs` etc.
+One row per property from `classical_nodes[0]`. Columns: Property | Value |
+Evidence quality | References. Use `[n]` labels from the `ref_label` on each
+source, or `location_refs` / `nt_refs` / each marker's `refs`.
 
-Include rows for: Soma location, NT, Markers, Negative markers, Neuropeptides.
-If CL term is present, include it. Omit empty rows.
+Include rows for:
+- soma location, NT, defining markers, negative markers, neuropeptides;
+- **morphology** and **electrophysiology**, from `classical_nodes[0].morphology` /
+  `.electrophysiology` (`description` + `sources`). A one-line summary goes
+  in the Value cell; the full description belongs in the Details fold.
+
+If a CL term is present, include it. Omit empty rows.
+
+**Markers get one row each** (not one row for all markers). The Evidence
+quality cell reads the marker's `reliability`:
+- `detection`: TRANSCRIPT / PROTEIN / TRANSGENE_REPORTER, or "assay not
+  stated" for NOT_STATED, or "no source";
+- the number of literature sources;
+- "+ DE" when `de_sources` > 0;
+- "⚠ refuted by [n]" when `refuting_sources` > 0.
+
+For each source, a quote whose `facts.quotes[key].status` is `pending` came
+from an ASTA report and has not been checked against the paper. Say "pending
+verification" in that source's Details bullet. For other properties, the
+cell gives the method types of the sources (e.g. "MERFISH; biocytin fill").
 
 **Direct expression evidence:** If any marker or neuropeptide has a source whose `method`
 contains "re-analysis" or "raw counts", note the quantitative detection rate in the Value
@@ -577,9 +674,10 @@ After the table, add a collapsible details block with per-property literature su
 <details>
 <summary>### Details — source evidence for classical type properties</summary>
 
-For each property in the table that has a source (from `classical_nodes[0]`), write
-one bullet per source entry:
-- **{Property}:** {method} · {species/scope if specified} · [{n}]
+For each property in the table that has a source (from `classical_nodes[0]`,
+including morphology and electrophysiology), write one bullet per source
+entry:
+- **{Property}:** {method} · {species/scope if specified} · {marker_type if a marker} · [{n}]
   If a verbatim quote is available in `facts.quotes` for this source, include it as a
   sub-blockquote with the required attribution line:
   > {quote text}
@@ -592,7 +690,9 @@ section. Do not invent sources or quotes not present in `facts.quotes`.
 
 ### 4. Cell Ontology mapping
 
-Closes the Introduction. Place this *after* the classical type table and its
+Follows the classical type table. Place this *after* the classical type table and its
+Details fold so the reader has the biological description in mind before the
+ontology placement. Place this *after* the classical type table and its
 Details fold so the reader has the biological description in mind before the
 ontology placement.
 
@@ -634,13 +734,61 @@ verdict context lives), not in the Introduction. The Introduction
 should stay biology-led; mapping-type interpretation is
 verdict-side material.
 
+### 5. Available data
+
+Closes the Introduction. It is an inventory of what the KB holds for this
+type, with references, read from `facts.available_data`, so the reader sees
+the evidence base before the mapping. Keep it to a short table plus the gaps
+line:
+
+```
+| Kind | What the KB holds | References |
+|---|---|---|
+| Literature | soma location, NT, markers (n sources: x transcript, y protein, z assay not stated), morphology, electrophysiology | [1]–[6] |
+| Annotation transfer | {dataset_accession} / {source_label} ({correspondence}): run {run_ref} or {status} | [n] |
+| Differential expression | {n_comparisons} stored comparisons in {runs}, or none | — |
+| Atlas soma position | MERFISH region fractions for {k} of {n} candidates | — |
+| Morphology | {bridge}: one-line summary | [n] |
+| Electrophysiology | {bridge}: one-line summary | [n] |
+```
+
+**Bridge, for each non-transcriptomic modality** (morphology,
+electrophysiology, projections). Say how the modality reaches the atlas
+candidates:
+- **DIRECT:** measured on cells whose transcriptome maps to a candidate
+  (patch-seq, projection-seq such as Epi-Retro-Seq) through annotation
+  transfer or a declared `at_source_sets` correspondence.
+- **MARKER_BRIDGE:** measured on cells identified by a marker or Cre line
+  whose `reliability.detection` is not NOT_STATED, and which the
+  candidate's expression and DE show to be specific.
+- **ANATOMICAL:** linked only by shared soma location.
+- **NONE:** the node records no such data.
+
+Name the bridge in the table cell. A DIRECT or MARKER_BRIDGE modality is
+then reported in Results ("Other modalities"); an ANATOMICAL or NONE one is
+not mentioned again.
+
+**The MERFISH location note** (if `graph_meta.has_merfish_location`) is one
+sentence under the table, not a section: *"WMBv1 location data are MERFISH
+soma positions; projection targets are not in them."*
+
+**Gaps:** one line listing `available_data.gaps` in plain words. These are
+the main inputs to the Discussion's proposed follow-ups.
+
 ---
 
 ## Results
 
-This top-level section bundles the AT figure, per-survivor property
-alignment + Evidence support tables, the per-survivor paragraph(s),
-and an under-fold candidates audit table at the end. Apply the
+This top-level section is the mapping. In order:
+1. the opener;
+2. **Annotation transfer** (run-level figure), if any;
+3. **Marker evidence** (one table, with DE in it);
+4. **Other modalities**, if any has a DIRECT or MARKER_BRIDGE link;
+5. one section per survivor (property alignment table, soma heat-map,
+   paragraph);
+6. the under-fold candidates audit table.
+
+Figures go in the slots the figure registry below assigns. Apply the
 "Voice and style" rules to all prose in this section (and the rest
 of the body). Two sentences are enough for the Results opener:
 one stating the primary mapping with the strongest evidence inline
@@ -653,6 +801,34 @@ schema-vocabulary verdict ("encoded as `skos:broadMatch + 1:n`").
 
 The Voice section's worked example serves as the model — match its
 shape, not the substance verbatim.
+
+### Figure slots and registry
+
+Each kind of evidence has a fixed figure slot. A slot is filled when its
+figure exists and passes its gate, and is otherwise left out without
+comment. Add a new figure type by adding a row here, not by changing the
+section prose.
+
+| Figure | Generator | Slot | Level | Gate | Caption numbers from |
+|---|---|---|---|---|---|
+| AT F1 tree / heat-map | `just gen-at-figure {run} --source … --emit-metrics …` | Results › Annotation transfer | run | an AT evidence item with `run_ref` | `--emit-metrics` JSON sidecar |
+| Soma-distribution heat-map | `just anat-heatmap {accession} {taxonomy} --figure-dir …` | survivor section, under its property table | candidate | informativeness gate (4b-ii) | `--summary` JSON + PNG `.meta.yaml` |
+| Bulk-correlation ranked bar | rendered by gen-facts (`fields.figure_relpath`) | survivor section, Supporting evidence | candidate | BULK_CORRELATION item with `top_n_hits` | `fields.figure_caption` |
+| Marker × candidate matrix (#310 follow-up) | not yet available | Results › Marker evidence | family / node | — | — |
+| Combinatorial marker figure (#124) | not yet available | Results › Marker evidence | node | — | — |
+| Modality bridge figure | not yet available | Results › Other modalities | node | — | — |
+
+Rules for every figure:
+- **Number figures** "Fig. 1", "Fig. 2", … in order of appearance, in the
+  caption's first words. Tables, the Abstract and the Discussion refer to
+  them by number.
+- **Caption numbers come from the figure's sidecar**, never from the edge
+  YAML or a recomputation (the AT "Caption grounding" rule applies to all).
+- **The figure is the home of its numbers.** Prose cites the figure; it
+  does not restate the values it shows.
+- **No figure in the Abstract.**
+
+### Annotation transfer
 
 **Annotation-transfer overview figure (run-level, filtered)**
 
@@ -753,6 +929,65 @@ Use a short interpretive line below the figure (≤2 sentences) drawing on
 run's `query_normalization` is not `raw`, name it there too — the figure
 shows F1 values whose provenance the caption is the last chance to state.
 
+### Marker evidence
+
+One table for all of the classical node's markers (defining, negative,
+neuropeptides), against the survivors. It replaces the separate "DE between
+siblings" section that earlier reports had: DE is evidence about each marker
+and goes in that marker's row.
+
+```
+| Marker | Role | Literature | {survivor 1} | {survivor 2} | DE | Reading |
+|---|---|---|---|---|---|---|
+| Htr2a | defining | transcript (2) [5] | 2.88 (1st of 35) | 0.01 | S— L12 vs rest; L45 vs AV; L56 vs AM | separates |
+| Pvalb | defining | assay not stated (1) [1] | 1.06 | 1.05 | not ranked | present, not specific |
+```
+
+- **Literature**: the marker's `reliability.detection` and source count
+  (as in the Introduction table), so the reader can weigh it here.
+- **One column per survivor**: atlas mean expression from that edge's
+  `property_comparisons[*].node_b_value`. "not measured" stays "not
+  measured" (a known gap, not absence).
+- **DE**: from `facts.de_matrix`, the rows whose foreground is a survivor.
+  - One compact code per comparison: `S{rank}` for score rank and
+    `L{rank}` for log-fold-change rank, `—` when not in that ranking's
+    top N. Then "vs {background label or rest}".
+  - `NOT_IN_ROWS` → "not ranked"; `NO_GENE_ID` → "gene not set"; no
+    comparisons → "—".
+  - Give the actual logFC only when it carries the argument.
+  - When `step 3c` fetched new comparisons, they are in a run by then:
+    re-run `just gen-facts` so they are in `de_matrix`.
+- **Reading**: one or two words, e.g. "separates", "present, not specific",
+  "absent", "contradicts", "not measured".
+- **Footnote** (one line under the table): the DE dataset, cell sets,
+  rankings, top-N limit and method (on-demand / precomputed / fell back),
+  and the reminder that absence from a top-N list is not absence of
+  expression. The full run receipt goes in Methods.
+
+**Atlas-side genes worth a literature search** (optional, a short box under
+the table). List genes that DE ranks highly for a survivor against its
+siblings but that are not markers on the node: from the run's top genes
+(`just de-lookup …`). Label them explicitly as *candidates for a literature
+search, not markers*. Never add them to the marker table.
+
+**Contradictions** between sources, or between the literature and the atlas,
+are read here using the marker's reliability. A TRANSCRIPT source on
+identified cells outweighs a source that states no assay; refuting
+sources are shown. Apply the Marker contradiction protocol, and state
+which side you take and why.
+
+### Other modalities
+
+Only for modalities the Available data table marks DIRECT or MARKER_BRIDGE.
+For each, one short paragraph:
+- what was measured (morphology, firing, projection target) and on which
+  cells, citing [n];
+- the link to the candidate (the AT result or correspondence, or the
+  marker or Cre line and its specificity in the marker table);
+- what it means for the mapping.
+
+ANATOMICAL / NONE modalities are not repeated here.
+
 ### 4. Per-survivor property alignment + Evidence support tables
 
 Property alignment + Evidence support tables go HERE in Results,
@@ -807,6 +1042,9 @@ Rules for Table 1:
 **Table 2 — Evidence support.** One row per evidence item on the edge,
 generated *generically* from `edges[*].evidence_items[*]`. NO per-evidence-type
 hard-coded rows or rules. New evidence types appear automatically.
+**Omit the table** when the edge's only evidence items are ATLAS_METADATA /
+ATLAS_QUERY: rows that all read "atlas metadata · PARTIAL · atlas-internal"
+carry nothing the property table doesn't.
 
 ```
 | Evidence | Type | Supports | Headline | Source |
@@ -942,7 +1180,7 @@ render one blindly. For each survivor whose target accession is set
      judgement: label it as such (*"the pallidum adjoins the striatum"*), and
      never present it as a measured value.
 
-Soma location is MERFISH soma position only (see the Location note); it does
+Soma location is MERFISH soma position only (see Available data); it does
 not capture projection targets. Keep the interpretive line to ≤ 2 sentences.
 
 **Subcluster concordance note (mandatory for supertype candidates):**
@@ -1072,10 +1310,15 @@ Each section must have:
   gap explicitly: "Source-side confirmed at N%; target-side still unresolvable from atlas
   metadata." This helps readers understand where remaining gaps lie.
 
-**Marker evidence provenance** (bulleted, one per defining_marker, negative_marker,
-and neuropeptide — omit if no provenance issues):
+**Marker evidence provenance** (bulleted; only what is specific to THIS
+candidate). How each marker was detected and how reliable its sources are
+is stated once, in the Introduction table and the Marker evidence table:
+refer to them and do not restate. Here, give only candidate-specific
+points: the atlas annotation/expression discrepancy check, the
+supertype-name circularity check, "not measured" gaps, and data-source
+discrepancies for this candidate. Omit the block if there are none.
 
-For each marker/neuropeptide on the classical node, assess the evidence chain:
+For background, the evidence chain the tables summarise:
 - **Method type**: Is the evidence protein-level (IHC, immunofluorescence),
   transcript-level (scRNA-seq, RT-PCR, ISH), or both? State which.
 - **Cell type specificity**: Did the study that established this marker actually
@@ -1212,11 +1455,101 @@ under-fold candidates audit table (§4c) with a biology-language
 verdict ("Eliminated (Chrna2 absent)" etc.) and once in the
 Methods evidence-base table. There is no separate "Eliminated" or
 "filter step" section anywhere in the body. The `[tier:CUT]` token
-lives only inside the verdict-block YAML, never in user-facing prose.
+lives only inside the verdict sidecar, never in user-facing prose.
 
 Survivors marked WEAKEST internally (kept when fewer than 3
 candidates have stronger evidence) still get a full per-candidate
 paragraph — they are survivors, not cuts.
+
+---
+
+## Discussion
+
+This top-level section bundles the "best candidate + caveats" headline,
+proposed experiments, and open questions. It interprets; it does not
+re-list Results' numbers (one home per fact). Refer to the marker table,
+figures and candidate sections instead.
+
+### 6. Best candidate + caveats summary
+
+Open the Discussion with one paragraph naming the primary candidate and
+its key caveats. Format as a normal paragraph with bold lead (NOT as a
+`> ...` blockquote — this is structural framework text, not a literature
+quote, so it has no `quote_key` and would fail the hook):
+
+```markdown
+**Primary mapping:** {classical_node.name} → {best_edge.node_b_name} [{accession}]
+at {confidence} confidence. Key support: {1-2 evidence types}. Key caveats:
+{1-2 caveat_type values from the edge's caveats}.
+```
+
+If `methods_summary.cl_mapping.cl_term_id` is non-empty, add a follow-up sentence
+naming the CL mapping and interpreting the mapping_type:
+- **EXACT**: "This classical type maps directly to the Cell Ontology term
+  {cl_term_label} [[{cl_term_id}]({ols_url})]."
+- **BROAD**: "The Cell Ontology has no specific term for this population;
+  {cl_term_label} [[{cl_term_id}]({ols_url})] is the closest ancestor.
+  {mapping_notes — verbatim if non-empty}."
+- **RELATED**: "{cl_term_label} [[{cl_term_id}]({ols_url})] is a related
+  but non-identical Cell Ontology term. {mapping_notes}"
+- **NARROW** / other: similar one-line interpretation; include `mapping_notes` verbatim.
+
+If `cl_mapping.cl_term_id` is empty (no CL term assigned), state:
+> No Cell Ontology term currently assigned. {Reason from `notes` on the
+> classical node, if available — e.g. "Candidate for CL contribution".}
+
+### 7. Proposed experiments and follow-ups
+
+**First, cross-check each proposed experiment against existing evidence items on the same
+edge.** If an evidence item already partially or fully addresses a proposed experiment
+(e.g. an ANNOTATION_TRANSFER item exists for a proposed "run MapMyCells" experiment),
+do NOT list the experiment as if it is still needed. Instead:
+- Note what was already done (dataset, method, result).
+- State what it resolved and what remains unresolved.
+- If a *refined* version of the experiment would still add value (e.g. different source
+  dataset, higher-resolution method, targeting a specific cell subset), propose that
+  refined version with clear justification for why the completed round was insufficient.
+
+Group remaining experiments by method across all edges. Do not repeat experiments that
+differ only in wording. Work from `available_data.gaps` as well as the edges:
+each gap is either addressed by a follow-up here or stated as accepted.
+
+For each group:
+- **What** (method)
+- **Target** (quantitative threshold, e.g. F1 ≥ 0.80 at CLUSTER level)
+- **Expected output** (which evidence type would be added to KB, e.g. AnnotationTransferEvidence)
+- **Resolves** (which edges / which open questions by number)
+
+For annotation transfer experiments: include atlas, tool, expected output format,
+and how results would feed back as `AnnotationTransferEvidence`.
+
+**AT punts must be specific, never "run MapMyCells if available".** When an edge
+carries an `ANNOTATION_TRANSFER` evidence item with `supports: NO_EVIDENCE` whose
+`source_dataset_accession` / `source_cluster_label` are populated, the node has
+*declared* a source correspondence (`at_source_sets`, issue #126) for which no AT
+run resolved (or which did not transfer). Author the proposed experiment straight
+from those fields — name the exact dataset, source label, and taxonomy:
+
+> Before:  "Run MapMyCells on Kozareva/Osorno data if available."
+> After:   "Annotation transfer not yet run: retrieve {source_dataset_accession},
+>           score source cluster {source_cluster_label} against {taxonomy}, and
+>           attach the resulting AnnotationTransferEvidence to this edge
+>           ({just at-coverage {taxonomy} {node_id}} lists it UNRESOLVED; run workflows/annotation-transfer.md)."
+
+Do not invent an accession — use only what is on the NO_EVIDENCE item. If no
+`source_dataset_accession` is present (no dataset was ever declared), the honest
+follow-up is an evidence-extraction gap ("no external dataset identified for this
+type"), not an AT run.
+
+### 8. Open questions
+
+Numbered list. Collect from `unresolved_questions[]` across all edges. Deduplicate.
+If a question appears on multiple edges, note that.
+
+> The Evidence base audit table previously at section 8 has moved into the
+> Methods fold (see "Evidence base table" subsection there). This keeps the
+> Discussion focused on interpretation and the audit table closer to its
+> reproducibility receipts.
 
 ---
 
@@ -1323,6 +1656,12 @@ For each run summary, render a compact table (or paragraph for a single run) wit
 The Script row builds a permalink from `git_repo_url + git_commit + relpath`;
 omit the link if any of those fields are empty (just print `relpath`).
 
+**Differential expression** *(only if `facts.de_matrix` is non-empty)*: one
+table per DE run cited in the Marker evidence table: run id (linked to its
+`manifest.yaml`), dataset, cell sets, comparisons, rankings and top-N limit,
+p-value cut-off, tool, method per comparison (on-demand / precomputed / fell
+back), and the `just de-lookup` command that reproduces a row.
+
 **Atlas data sources.** One row per entry in `methods_summary.atlas_data_sources`:
 - Atlas + taxonomy_id + pseudobulk_source path + SHA-256 (full).
 
@@ -1355,93 +1694,6 @@ Close the Methods fold:
 ```markdown
 </details>
 ```
-
----
-
-## Discussion
-
-This top-level section bundles the "best candidate + caveats" headline,
-proposed experiments, and open questions.
-
-### 6. Best candidate + caveats summary
-
-Open the Discussion with one paragraph naming the primary candidate and
-its key caveats. Format as a normal paragraph with bold lead (NOT as a
-`> ...` blockquote — this is structural framework text, not a literature
-quote, so it has no `quote_key` and would fail the hook):
-
-```markdown
-**Primary mapping:** {classical_node.name} → {best_edge.node_b_name} [{accession}]
-at {confidence} confidence. Key support: {1-2 evidence types}. Key caveats:
-{1-2 caveat_type values from the edge's caveats}.
-```
-
-If `methods_summary.cl_mapping.cl_term_id` is non-empty, add a follow-up sentence
-naming the CL mapping and interpreting the mapping_type:
-- **EXACT**: "This classical type maps directly to the Cell Ontology term
-  {cl_term_label} [[{cl_term_id}]({ols_url})]."
-- **BROAD**: "The Cell Ontology has no specific term for this population;
-  {cl_term_label} [[{cl_term_id}]({ols_url})] is the closest ancestor.
-  {mapping_notes — verbatim if non-empty}."
-- **RELATED**: "{cl_term_label} [[{cl_term_id}]({ols_url})] is a related
-  but non-identical Cell Ontology term. {mapping_notes}"
-- **NARROW** / other: similar one-line interpretation; include `mapping_notes` verbatim.
-
-If `cl_mapping.cl_term_id` is empty (no CL term assigned), state:
-> No Cell Ontology term currently assigned. {Reason from `notes` on the
-> classical node, if available — e.g. "Candidate for CL contribution".}
-
-### 7. Proposed experiments and follow-ups
-
-**First, cross-check each proposed experiment against existing evidence items on the same
-edge.** If an evidence item already partially or fully addresses a proposed experiment
-(e.g. an ANNOTATION_TRANSFER item exists for a proposed "run MapMyCells" experiment),
-do NOT list the experiment as if it is still needed. Instead:
-- Note what was already done (dataset, method, result).
-- State what it resolved and what remains unresolved.
-- If a *refined* version of the experiment would still add value (e.g. different source
-  dataset, higher-resolution method, targeting a specific cell subset), propose that
-  refined version with clear justification for why the completed round was insufficient.
-
-Group remaining experiments by method across all edges. Do not repeat experiments that
-differ only in wording.
-
-For each group:
-- **What** (method)
-- **Target** (quantitative threshold, e.g. F1 ≥ 0.80 at CLUSTER level)
-- **Expected output** (which evidence type would be added to KB, e.g. AnnotationTransferEvidence)
-- **Resolves** (which edges / which open questions by number)
-
-For annotation transfer experiments: include atlas, tool, expected output format,
-and how results would feed back as `AnnotationTransferEvidence`.
-
-**AT punts must be specific, never "run MapMyCells if available".** When an edge
-carries an `ANNOTATION_TRANSFER` evidence item with `supports: NO_EVIDENCE` whose
-`source_dataset_accession` / `source_cluster_label` are populated, the node has
-*declared* a source correspondence (`at_source_sets`, issue #126) for which no AT
-run resolved (or which did not transfer). Author the proposed experiment straight
-from those fields — name the exact dataset, source label, and taxonomy:
-
-> Before:  "Run MapMyCells on Kozareva/Osorno data if available."
-> After:   "Annotation transfer not yet run: retrieve {source_dataset_accession},
->           score source cluster {source_cluster_label} against {taxonomy}, and
->           attach the resulting AnnotationTransferEvidence to this edge
->           ({just at-coverage {taxonomy} {node_id}} lists it UNRESOLVED; run workflows/annotation-transfer.md)."
-
-Do not invent an accession — use only what is on the NO_EVIDENCE item. If no
-`source_dataset_accession` is present (no dataset was ever declared), the honest
-follow-up is an evidence-extraction gap ("no external dataset identified for this
-type"), not an AT run.
-
-### 8. Open questions
-
-Numbered list. Collect from `unresolved_questions[]` across all edges. Deduplicate.
-If a question appears on multiple edges, note that.
-
-> The Evidence base audit table previously at section 8 has moved into the
-> Methods fold (see "Evidence base table" subsection there). This keeps the
-> Discussion focused on interpretation and the audit table closer to its
-> reproducibility receipts.
 
 ---
 
@@ -1504,81 +1756,81 @@ Do not invent PMIDs or query URLs.
    accessions if you bracket them. Reference class/subclass levels
    by name only (e.g. "07 CTX-MGE GABA class" or "Sst Gaba
    subclass"); they may appear bracketed only inside the Methods
-   fold's AT table, the figure legend, and the verdict-block
-   YAML rationale (which has its own structured-data-grounded
+   fold's AT table, the figure legend, and the verdict sidecar's
+   rationale (which has its own structured-data-grounded
    accession check).
+9. **One home per fact.** A statistic (F1, expression mean, soma fraction,
+   DE rank) appears in one section only: its table, its figure, or the
+   paragraph that argues from it. Elsewhere, refer to it.
+10. **No verdict YAML in the report.** Verdicts go in {verdicts_file} only.
+    No `<!-- verdict-block-start -->` markers, no fenced `verdict:` blocks in
+    {summary_file}.
+11. **The at-a-glance table agrees with `evidence_matrix`.** A cell's symbol
+    must be the one its line of evidence supports, per the Abstract rules.
 
-## Phase 3 — Verdict block (emit at the end of the report)
+## Phase 3 — Verdict sidecar (write {verdicts_file}, never the report)
 
-After the References section, emit one fenced YAML `verdict:` block
-per top-K edge (BOTH survivors AND cuts). Each block is wrapped in
-HTML comment delimiters identifying the edge by id:
+Write one verdict per top-K edge (BOTH survivors AND cuts) to
+{verdicts_file}, a YAML file beside the report. Nothing of it appears in
+the report: no fenced verdict YAML, no `<!-- verdict-block-start -->`
+markers. (Reports written before #310 carried the verdicts inline; the
+writer still reads those, but refuses a report that has both.)
 
-```
-<!-- verdict-block-start: {edge_id} -->
-` ` `yaml
-verdict:
-  confidence: HIGH | MODERATE | LOW | UNCERTAIN | REFUTED
-  confidence_score: <float, 0.0–1.0>
-  # SSSOM trio — commit the predicate when evidence supports it.
-  # Omit (leaves existing edge value untouched) when uncertain;
-  # CUT edges should omit (leaves the Stage B
-  # evidencell:UncertainRelationship stub in place).
-  relationship: skos:exactMatch | skos:closeMatch | skos:broadMatch | skos:narrowMatch | evidencell:CrossCuttingMatch | evidencell:UncertainRelationship | evidencell:NoCorrespondence
-  mapping_cardinality: "1:1" | "1:n" | "n:1"
-  mapping_justification: semapv:ManualMappingCuration | semapv:CompositeMatching | semapv:LogicalReasoning | semapv:LexicalMatching | semapv:UnspecifiedMatching | semapv:UnreviewedManualMapping
-  rationale: >
-    [tier:STRONGEST|NEXT|WEAKEST|CUT] <one or two sentences;
-    format constraints below>
-  reconciliation_note: >
-    <optional; cross-edge note when calling indistinguishability,
-    OR predicate-uncertainty note when relationship is left as
-    UncertainRelationship between two live alternatives>
-  caveats:
-    # REPLACE semantics — emit the canonical post-synth set.
-    - caveat_type: <CaveatType enum value>
-      description: <prose; quantitative claims checked against
-                   structured data, same as rationale>
-  proposed_experiments:
-    # REPLACE semantics. Strings (free text), one per experiment.
-    - <prose; quantitative claims + modality citations checked>
-  unresolved_questions:
-    # APPEND semantics (preserves cross-run accumulation).
-    - <string; appended to existing list, not overwriting>
-  lit_to_lit_edges:
-    - lit_a: <node_id>
-      lit_b: <node_id>
-      mapping_justification: semapv:CompositeMatching
-` ` `
-<!-- verdict-block-end -->
-```
-
-(Replace the spaced backticks `` ` ` ` `` with actual fence backticks; the
-spacing here is only to keep the example readable inside this synthesis
-prompt.)
-
-### Source-groups-rationale block (optional, Act 2 output)
-
-When Act 2 reaches a CASE A pooling decision, emit a companion block
-next to the verdict block:
-
-```
-<!-- source-groups-rationale-start: {edge_id} -->
-` ` `yaml
+```yaml
+verdicts:
+  - edge_id: {edge_id}
+    verdict:
+      confidence: HIGH | MODERATE | LOW | UNCERTAIN | REFUTED
+      confidence_score: <float, 0.0–1.0>
+      # SSSOM trio — commit the predicate when evidence supports it.
+      # Omit (leaves existing edge value untouched) when uncertain;
+      # CUT edges should omit (leaves the Stage B
+      # evidencell:UncertainRelationship stub in place).
+      relationship: skos:exactMatch | skos:closeMatch | skos:broadMatch | skos:narrowMatch | evidencell:CrossCuttingMatch | evidencell:UncertainRelationship | evidencell:NoCorrespondence
+      mapping_cardinality: "1:1" | "1:n" | "n:1"
+      mapping_justification: semapv:ManualMappingCuration | semapv:CompositeMatching | semapv:LogicalReasoning | semapv:LexicalMatching | semapv:UnspecifiedMatching | semapv:UnreviewedManualMapping
+      rationale: >
+        [tier:STRONGEST|NEXT|WEAKEST|CUT] <one or two sentences;
+        format constraints below>
+      reconciliation_note: >
+        <optional; cross-edge note when calling indistinguishability,
+        OR predicate-uncertainty note when relationship is left as
+        UncertainRelationship between two live alternatives>
+      caveats:
+        # REPLACE semantics — emit the canonical post-synth set.
+        - caveat_type: <CaveatType enum value>
+          description: <prose; quantitative claims checked against
+                       structured data, same as rationale>
+      proposed_experiments:
+        # REPLACE semantics. Strings (free text), one per experiment.
+        - <prose; quantitative claims + modality citations checked>
+      unresolved_questions:
+        # APPEND semantics (preserves cross-run accumulation).
+        - <string; appended to existing list, not overwriting>
+      lit_to_lit_edges:
+        - lit_a: <node_id>
+          lit_b: <node_id>
+          mapping_justification: semapv:CompositeMatching
+  - edge_id: ...
+# Optional (Act 2 output): one entry per edge with a CASE A pooling decision.
 source_groups_rationale:
-  - source_group_label: <SourceGroup.label on the AT evidence item>
-    run_ref: <at_run_... id; optional, disambiguates when multiple
-              AT evidence items share an edge>
-    rationale: >
-      <multi-panel evidence statement justifying the pool reading;
-      cites AT run_id, paper PMID/DOI, edge id as appropriate>
-` ` `
-<!-- source-groups-rationale-end -->
+  - edge_id: {edge_id}
+    entries:
+      - source_group_label: <SourceGroup.label on the AT evidence item>
+        run_ref: <at_run_... id; optional, disambiguates when multiple
+                  AT evidence items share an edge>
+        rationale: >
+          <multi-panel evidence statement justifying the pool reading;
+          cites AT run_id, paper PMID/DOI, edge id as appropriate>
 ```
 
 The writer populates `source_groups[*].rationale` on the matched
 AT evidence item only if it's currently empty (existing entries are
 preserved without curator review).
+
+The pre-edit hook checks the sidecar as you write it: structure, enum
+values, that every `edge_id` is an edge in the region's graphs, and that
+every `PMID:` and quote key mentioned is in the reference store.
 
 ### Optional-field semantics summary
 
@@ -1944,6 +2196,25 @@ Read both files. Then perform these checks:
    with "*(note: ...)*") do not present factual assertions as verified (e.g. "the region
    IS distant" should be marked as interpretation if not stated in facts.quotes).
 
+6. **At-a-glance table**: for each row of the Abstract's table, find the edge in
+   facts.edges by accession and check each cell's symbol against that edge's
+   `evidence_matrix` (no data → "—"; DISCORDANT defining marker → not ✅; AT
+   with `supports: REFUTE` → not ✅). Flag any cell the matrix does not bear out.
+
+7. **One home per fact**: flag any statistic (F1, expression mean, soma
+   fraction, DE rank, cell count) stated in more than one section of the report
+   (Abstract excepted when it names the line of evidence without the number).
+
+8. **Structure**: the sections appear in the order Abstract → Introduction
+   (classical type table with morphology / electrophysiology rows when facts
+   have them; Available data) → Results (Marker evidence table present when
+   the node has markers) → Discussion → Methods → References. The report
+   contains no verdict YAML and no `verdict-block` markers.
+
+9. **Figures**: every figure is numbered, sits in its registry slot, and its
+   caption's numbers match its sidecar (AT metrics JSON, anat-heatmap
+   summary, or `fields.figure_caption`).
+
 Output format:
 
 VALIDATION REPORT
@@ -1956,7 +2227,7 @@ Accessions/IDs checked: {count}
 PASS items: {list by type}
 
 FAIL items:
-  - type: hallucinated_ref | fabricated_quote | pmid_mismatch | unknown_accession
+  - type: hallucinated_ref | fabricated_quote | pmid_mismatch | unknown_accession | glance_mismatch | duplicated_fact | structure | figure
     location: {section name + approximate text}
     expected: {what was expected}
     found: {what was in the report}
@@ -1966,17 +2237,18 @@ VERDICT: PASS | FAIL
 
 ---
 
-## Step 4b — Verdict-block anti-hallucination check (Phase 3)
+## Step 4b — Verdict anti-hallucination check (Phase 3)
 
 After Step 4 (the LLM validation subagent) PASSes, run the deterministic
-post-write check on the verdict blocks:
+post-write check on the verdicts in `{verdicts_file}`:
 
 ```bash
 just rationale-writeback {summary_file} {graph_file} --dry-run
 ```
 
 This:
-1. Parses each `verdict:` YAML block from the report.
+1. Reads each verdict from `{verdicts_file}` (the sidecar beside
+   `{summary_file}`; it finds it from the report's path).
 2. Verifies the rationale's quantitative claims (F1, accessions, run_refs,
    marker counts, modality tokens) against the edge's structured data.
 3. Reports what would be written; does not edit the graph.
@@ -2007,14 +2279,15 @@ loop instead:
    ```
    You are a focused-correction subagent for workflows/gen-report.md
    Step 4b. The deterministic anti-hallucination check found
-   factual errors in one or more verdict-block rationales.
+   factual errors in one or more verdict rationales.
 
    FAILURE REPORT (JSON, structured): {corrections_file}
    FACTS FILE: {facts_file}
-   REPORT FILE: {summary_file}  (edit in place)
+   VERDICTS FILE: {verdicts_file}  (edit in place)
+   REPORT FILE: {summary_file}  (edit only as below)
 
    For each entry in per_edge[*].errors:
-     - Locate the named edge_id's verdict block in {summary_file}.
+     - Locate the named edge_id's verdict in {verdicts_file}.
      - Fix only the cited factual error in the `rationale` string.
        Use `structured_truth` as the source of truth — that's the
        edge's actual structured data (e.g. marker_prefixed_consistent /
@@ -2024,7 +2297,7 @@ loop instead:
        Otherwise DO NOT TOUCH the body — Step 4 (LLM validation) has
        already passed and we don't want to introduce new validation
        failures.
-     - Do not edit other verdict blocks. Do not regenerate sections.
+     - Do not edit other verdicts. Do not regenerate sections.
      - Do not change `confidence` / `confidence_score` /
        `rationale_generated_at` values — only the rationale prose.
 
@@ -2095,9 +2368,11 @@ Write-back: {n_edges} verdict(s) written, {n_lit_to_lit} lit-to-lit edge(s) crea
 ```
 
 Delete the `{node_id}_facts.json` and `{node_id}_pool_candidates.json`
-intermediate files.
+intermediate files. **Keep `{verdicts_file}`**: it is the report's
+verdict record, committed beside the report (re-running write-back, and
+reviewing a verdict, read it).
 
-Print the full path of the generated report for the curator.
+Print the full paths of the generated report and its verdict sidecar for the curator.
 
 ### If validation verdict is FAIL:
 

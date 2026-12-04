@@ -1218,3 +1218,61 @@ def test_at_finding_already_on_disk_does_not_block_unrelated_edit(tmp_path: Path
         "new_string": "explanation: after"}})
     assert "AT consistency errors" not in r.stderr
     assert "1 finding(s) already in this file, not blocking" in r.stderr
+
+
+# ── Verdict sidecar hook tests (#310) ─────────────────────────────────────────
+
+
+def _sidecar_payload(tmp_path: Path, verdicts: dict, *, with_store: bool = True) -> dict:
+    """reports/{region}/x_verdicts.yaml beside a region graph with one edge."""
+    import yaml
+
+    region = "test_region"
+    reports_dir = tmp_path / "reports" / region
+    reports_dir.mkdir(parents=True)
+    graphs = tmp_path / "kb" / "graphs" / region
+    graphs.mkdir(parents=True)
+    (graphs / "g.yaml").write_text(yaml.safe_dump({"edges": [{"id": "edge_ok"}]}))
+    if with_store:
+        refs_dir = tmp_path / "references" / region
+        refs_dir.mkdir(parents=True)
+        _split(refs_dir, {"201041756": {
+            "corpus_id": "201041756", "pmid": "31420995", "doi": "10.1111/ejn.14606",
+            "quotes": {"201041756_aabb1234": {"text": "OLM cells express Sst.", "claims": []}},
+        }})
+    path = reports_dir / "x_verdicts.yaml"
+    return _write_payload(yaml.safe_dump(verdicts), file_path=str(path))
+
+
+def _verdict(edge_id: str, **fields) -> dict:
+    return {"verdicts": [{"edge_id": edge_id, "verdict": {"confidence": "MODERATE", **fields}}]}
+
+
+def test_verdict_sidecar_valid_passes(tmp_path: Path):
+    payload = _sidecar_payload(tmp_path, _verdict(
+        "edge_ok", rationale="PMID:31420995 (201041756_aabb1234) supports it."))
+    r = _run_hook(payload)
+    assert r.returncode == 0, r.stderr
+
+
+def test_verdict_sidecar_hallucinated_pmid_blocked(tmp_path: Path):
+    payload = _sidecar_payload(tmp_path, _verdict("edge_ok", rationale="See PMID:99999999."))
+    r = _run_hook(payload)
+    assert r.returncode == 2, r.stderr
+    assert "PMID:99999999" in r.stderr
+
+
+def test_verdict_sidecar_unknown_edge_and_bad_enum_blocked(tmp_path: Path):
+    payload = _sidecar_payload(tmp_path, {"verdicts": [
+        {"edge_id": "edge_invented", "verdict": {"confidence": "SORT_OF"}}]})
+    r = _run_hook(payload)
+    assert r.returncode == 2, r.stderr
+    assert "edge_invented" in r.stderr
+    assert "SORT_OF" in r.stderr
+
+
+def test_verdict_sidecar_without_store_says_checks_not_run(tmp_path: Path):
+    payload = _sidecar_payload(tmp_path, _verdict("edge_ok", rationale="PMID:1"), with_store=False)
+    r = _run_hook(payload)
+    assert r.returncode == 0, r.stderr
+    assert "Checks NOT run" in r.stderr

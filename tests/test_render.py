@@ -4,6 +4,7 @@ Unit tests for src/evidencell/render.py
 Run with: just test-fast (no OAK DB, no network)
 """
 
+import copy
 import json
 import tempfile
 
@@ -475,7 +476,7 @@ def test_group_experiments_deduplication():
 
 def test_collect_quotes_valid_key():
     """quote_key present in references.json → returns text verbatim."""
-    graph = dict(MINIMAL_GRAPH)
+    graph = copy.deepcopy(MINIMAL_GRAPH)  # never mutate the shared fixture
     # Add a quote_key to a node source
     graph["nodes"][0]["anatomical_location"][0]["sources"][0]["quote_key"] = "111111_abc12345"
     quotes = _collect_quotes(graph, MINIMAL_REFS, "test_classical")
@@ -485,7 +486,7 @@ def test_collect_quotes_valid_key():
 
 def test_collect_quotes_missing_key_raises():
     """quote_key present in YAML but absent from references.json → KeyError."""
-    graph = dict(MINIMAL_GRAPH)
+    graph = copy.deepcopy(MINIMAL_GRAPH)
     graph["nodes"][0]["anatomical_location"][0]["sources"][0]["quote_key"] = "111111_NONEXISTENT"
     with pytest.raises(KeyError, match="111111_NONEXISTENT"):
         _collect_quotes(graph, MINIMAL_REFS, "test_classical")
@@ -511,7 +512,7 @@ def test_extract_node_facts_classical_node():
     assert cn["name"] == "Test cell type"
     assert cn["nt"] == "GABAergic"
     assert any(m["marker"] == "Sst" for m in cn["defining_markers"])
-    assert "PV" in cn["negative_markers"]
+    assert any(m["marker"] == "PV" for m in cn["negative_markers"])
 
 
 def test_extract_node_facts_edges_sorted_by_confidence():
@@ -1313,3 +1314,20 @@ def test_methods_summary_cites_expression_stats_file(capsys):
     ms = extract_methods_summary(graph("Sst present"), "cl", Path("test.yaml"))
     assert ms["expression_sources"] == [{"taxonomy_id": "T1", "stats_file": None}]
     assert "refresh-property-comparisons" in capsys.readouterr().err
+
+
+def test_cli_summary_refuses_report_with_verdict_sidecar(tmp_path, capsys):
+    """A report whose verdicts live in a sidecar (#310) is paper-style even
+    when its Markdown has none of the other markers: never overwritten."""
+    graph_file, _ = _write_kb_files(tmp_path)
+    out_dir = tmp_path / "reports" / "testregion"
+    out_dir.mkdir(parents=True)
+    report = out_dir / "test_classical_summary.md"
+    report.write_text("# stub\n")
+    (out_dir / "test_classical_verdicts.yaml").write_text("verdicts: []\n")
+    with patch("evidencell.paths.repo_root", return_value=tmp_path):
+        with patch("sys.argv", ["render", "summary", str(graph_file), "--node", "test_classical"]):
+            from evidencell.render import main
+            main()
+    assert report.read_text() == "# stub\n"
+    assert "test_classical_verdicts.yaml" in capsys.readouterr().err

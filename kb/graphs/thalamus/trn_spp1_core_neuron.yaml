@@ -364,10 +364,12 @@ edges:
         alignment: DISCORDANT
         notes: val=0.88; cohort percentile 0.400; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
-      - caveat_type: AMBIGUOUS_MAPPING
-        description: Ecel1 expression 0.88 versus classical absence (DISCORDANT, cohort percentile 0.40); read as residual signal at a gradient pole.
-      - caveat_type: AMBIGUOUS_MAPPING
-        description: AT query was mapped as pre-normalised log2CPM with gene-length correction rather than counts; F1=0.86 is indicative, not counts-grade.
+      - caveat_type: OTHER
+        description: "Ecel1 mean 0.88 in this cluster against the classical negative marker (DISCORDANT, cohort percentile 0.40). Li et al. 2020 report mutually exclusive Spp1/Ecel1 expression only at the extremes of a continuous gradient (quote 220696191_0d9ab57d), so residual Ecel1 in a pole cluster that also receives intermediate cells is expected rather than contradictory.\n"
+      - caveat_type: SINGLE_STUDY
+        description: "Annotation transfer rests on one dataset (GEO:GSE145273, Li et al. 2020) mapped as pre-normalised log2CPM with gene-length correction, because no counts were deposited; F1=0.86 is indicative, not counts-grade.\n"
+      - caveat_type: OTHER
+        description: "The first-order projection bias of Spp1+ cells comes from retrograde labelling plus RNA-FISH in separate animals, not from the sequenced cells; it reaches this cluster only through the Spp1 marker.\n"
     discovery_score:
       score: 7
       rank_in_cohort: 1
@@ -412,18 +414,20 @@ edges:
         score: 3
     confidence: MODERATE
     confidence_score: 0.65
-    rationale: "[tier:STRONGEST] Spp1+ nuclei transfer to CS20230722_CLUS_1604 with F1=0.86 in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1; Spp1 is CONSISTENT and soma position is CONSISTENT (region_fraction_100um 0.976), while negative_marker_Ecel1 is DISCORDANT at low magnitude; 3 of 4 property comparisons CONSISTENT.\n"
-    reconciliation_note: "Paired with edge_trn_spp1_core_neuron_to_CS20230722_SUPT_0435 (broad supertype CS20230722_SUPT_0435); the cluster is the best child within it, and the supertype F1=0.67 is the broader view. Close rather than exact because Ecel1 is DISCORDANT and the transfer is indicative.\n"
+    rationale: "[tier:STRONGEST] MapMyCells annotation transfer of the Li et al. 2020 Spp1+ scRNA-seq cells (at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1) peaks at CS20230722_CLUS_1604 (F1=0.86, coverage 0.98, purity 0.76), rising from F1=0.67 at the parent CS20230722_SUPT_0435; Spp1 is CONSISTENT (mean 7.60, cohort percentile 0.994) and the cluster's soma lie in the reticular nucleus of the thalamus (region_fraction_100um 0.976). Close rather than exact: the query was mapped as log2CPM rather than counts, Ecel1 (0.88) is DISCORDANT with the classical negative marker, and purity 0.76 shows the cluster also takes intermediate cells of the Spp1/Ecel1 gradient, which Li et al. describe as mutually exclusive only at its extremes (quote 220696191_0d9ab57d).\n"
+    reconciliation_note: "Paired with edge_trn_spp1_core_neuron_to_CS20230722_SUPT_0435 (broadMatch 1:n to the parent supertype 0435 RT-ZI Gnb3 Gaba_5). The Spp1+ pole concentrates on this one child; the other children of the supertype assessed here (1601, 1602) are Ecel1-high.\n"
     mapping_cardinality: "1:1"
     proposed_experiments:
-      - Map TRN neurons by a counts-based method against CS20230722_CLUS_1604 with F1 target at least 0.75, attaching AnnotationTransferEvidence.
-      - Quantify Spp1 and Ecel1 co-expression in cells of CS20230722_CLUS_1604 in situ.
-    rationale_generated_at: '2026-11-29T19:49:10+00:00'
+      - "Repeat the annotation transfer from a counts-based TRN single-cell dataset (UMI counts, or Smart-seq counts rather than TPM), scoring the Spp1+ pole against CS20230722_CLUS_1604 with a target of F1 of at least 0.75 at cluster level, and attach the result as AnnotationTransferEvidence.\n"
+      - "Quantify Spp1 and Ecel1 co-expression per cell in the reticular nucleus core by multiplexed RNA-FISH, to test whether the Ecel1 signal in CS20230722_CLUS_1604 is carried by a minority of intermediate cells or graded across all cells.\n"
+      - "Fetch differential expression for CS20230722_CLUS_1604 against its sibling clusters in 0435 RT-ZI Gnb3 Gaba_5 (both directions, by score and by log fold change) and store it as a DE run, so Spp1 and Ecel1 carry DE support in the marker table.\n"
+      - "Combine retrograde labelling from first-order thalamic nuclei with single-cell transcriptomics of the labelled TRN cells and map them to the atlas, to test directly whether first-order-projecting neurons land on CS20230722_CLUS_1604.\n"
+    rationale_generated_at: '2026-12-03T15:46:19+00:00'
     report_path: reports/thalamus/trn_spp1_core_neuron_summary.md
     unresolved_questions:
       - Is the Ecel1 signal in CS20230722_CLUS_1604 carried by a minority of cells or graded across all cells?
       - Do first-order-projecting TRN neurons defined by projection land on CS20230722_CLUS_1604?
-    rationale_source_hash: a4cdd24c
+    rationale_source_hash: b8a0523c
   - id: edge_trn_spp1_core_neuron_to_CS20230722_CLUS_5316
     lit_type: trn_spp1_core_neuron
     taxonomy_type: CS20230722_CLUS_5316
@@ -505,8 +509,8 @@ edges:
       region_evidence: SELF
     confidence: REFUTED
     confidence_score: 0.02
-    rationale: "[tier:CUT] CS20230722_CLUS_5316 is a non-neuronal cluster with location DISCORDANT (region_fraction_100um 0.018) and no transfer from Spp1+ nuclei.\n"
-    rationale_generated_at: '2026-11-29T19:49:10+00:00'
+    rationale: "[tier:CUT] Non-neuronal cluster (DC NN) with soma outside the reticular nucleus (region_fraction_100um 0.018); no Spp1+ cells transfer to its lineage.\n"
+    rationale_generated_at: '2026-12-03T15:46:19+00:00'
     report_path: reports/thalamus/trn_spp1_core_neuron_summary.md
     rationale_source_hash: '28343714'
   - id: edge_trn_spp1_core_neuron_to_CS20230722_CLUS_1601
@@ -617,10 +621,10 @@ edges:
       region_fraction: 0.647
       region_fraction_100um: 0.877
       region_evidence: SELF
-    confidence: LOW
-    confidence_score: 0.2
-    rationale: "[tier:CUT] CS20230722_CLUS_1601 carries Ecel1 at 5.66 with Spp1 near background, an Ecel1-high shell-like profile rather than the Spp1 core pole.\n"
-    rationale_generated_at: '2026-11-29T19:49:10+00:00'
+    confidence: REFUTED
+    confidence_score: 0.1
+    rationale: "[tier:CUT] An Ecel1-high, Spp1-low cluster (Ecel1 5.66, Spp1 1.15) of the shell pole; no Spp1+ cells transfer to it at cluster level in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1.\n"
+    rationale_generated_at: '2026-12-03T15:46:19+00:00'
     report_path: reports/thalamus/trn_spp1_core_neuron_summary.md
     rationale_source_hash: a6ea9789
   - id: edge_trn_spp1_core_neuron_to_CS20230722_CLUS_1602
@@ -740,10 +744,10 @@ edges:
       region_fraction: 0.819
       region_fraction_100um: 0.946
       region_evidence: SELF
-    confidence: LOW
-    confidence_score: 0.15
-    rationale: "[tier:CUT] CS20230722_CLUS_1602 carries Ecel1 at 4.24 and received almost no Spp1+ nuclei in transfer (F1=0.01).\n"
-    rationale_generated_at: '2026-11-29T19:49:10+00:00'
+    confidence: REFUTED
+    confidence_score: 0.1
+    rationale: "[tier:CUT] An Ecel1-high cluster (Ecel1 4.24, Spp1 0.79) of the shell pole; a single Spp1+ cell transfers to it (F1=0.01 at cluster level).\n"
+    rationale_generated_at: '2026-12-03T15:46:19+00:00'
     report_path: reports/thalamus/trn_spp1_core_neuron_summary.md
     rationale_source_hash: a9e5e1a3
   - id: edge_trn_spp1_core_neuron_to_CS20230722_CLUS_5212
@@ -827,8 +831,8 @@ edges:
       region_evidence: SELF
     confidence: REFUTED
     confidence_score: 0.02
-    rationale: "[tier:CUT] CS20230722_CLUS_5212 is an astrocyte cluster in pons and medulla with location DISCORDANT (region_fraction_100um 0.033) and no transfer from Spp1+ nuclei.\n"
-    rationale_generated_at: '2026-11-29T19:49:10+00:00'
+    rationale: "[tier:CUT] Non-neuronal astrocyte cluster with soma in pons and medulla (region_fraction_100um 0.033); no Spp1+ cells transfer to its lineage.\n"
+    rationale_generated_at: '2026-12-03T15:46:19+00:00'
     report_path: reports/thalamus/trn_spp1_core_neuron_summary.md
     rationale_source_hash: dd1f2b07
   - id: edge_trn_spp1_core_neuron_to_CS20230722_SUPT_0435
@@ -901,10 +905,12 @@ edges:
         alignment: DISCORDANT
         notes: val=4.42; cohort percentile 0.740; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
-      - caveat_type: AMBIGUOUS_MAPPING
-        description: Ecel1 mean 4.42 versus classical absence (DISCORDANT); the supertype includes Ecel1-high children.
-      - caveat_type: AMBIGUOUS_MAPPING
-        description: AT query was mapped as pre-normalised log2CPM with gene-length correction rather than counts; F1=0.67 is indicative, not counts-grade.
+      - caveat_type: OTHER
+        description: "Ecel1 mean 4.42 versus classical absence (DISCORDANT); the supertype includes Ecel1-high children that receive the opposite (shell) pole of the gradient, so the supertype mean does not describe the Spp1+ cells.\n"
+      - caveat_type: OTHER
+        description: "The parent subclass, 093 RT-ZI Gnb3 Gaba, also contains zona incerta neurons; which children of CS20230722_SUPT_0435 are reticular and which are zona incerta is not yet resolved.\n"
+      - caveat_type: SINGLE_STUDY
+        description: "Annotation transfer rests on one dataset (GEO:GSE145273) mapped as pre-normalised log2CPM with gene-length correction rather than counts; F1=0.67 is indicative, not counts-grade.\n"
     discovery_score:
       score: 6
       rank_in_cohort: 1
@@ -949,17 +955,17 @@ edges:
         target_name: 0435 RT-ZI Gnb3 Gaba_5
         score: 3
     confidence: MODERATE
-    confidence_score: 0.55
-    rationale: "[tier:NEXT] Spp1+ nuclei transfer to CS20230722_SUPT_0435 with F1=0.67 in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1; soma position is CONSISTENT (region_fraction_100um 0.948) and Spp1 is CONSISTENT, but negative_marker_Ecel1 is DISCORDANT because the supertype mixes Ecel1-high children with the Spp1-high child.\n"
-    reconciliation_note: "Paired with edge_trn_spp1_core_neuron_to_CS20230722_CLUS_1604, the best child cluster 1604 RT-ZI Gnb3 Gaba_5; the supertype is the broader grouping and the cluster is the sharper address for the core pole.\n"
+    confidence_score: 0.6
+    rationale: "[tier:NEXT] Nearly all Li et al. 2020 Spp1+ scRNA-seq cells that map by MapMyCells (at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1) land in CS20230722_SUPT_0435 (F1=0.67, coverage 1.00, purity 0.50), and its soma lie in the reticular nucleus of the thalamus (region_fraction_100um 0.948). The supertype is broader than the Spp1+ pole: its Ecel1 mean (4.42) is DISCORDANT with the classical negative marker because it also holds Ecel1-high children, and purity 0.50 shows it also takes other TRN cells of the gradient.\n"
+    reconciliation_note: "Paired with edge_trn_spp1_core_neuron_to_CS20230722_CLUS_1604 (closeMatch 1:1 to the child cluster 1604 RT-ZI Gnb3 Gaba_5), which carries the Spp1+ pole at cluster resolution. This edge records the supertype that contains it.\n"
     mapping_cardinality: "1:n"
     proposed_experiments:
-      - Resolve which children of CS20230722_SUPT_0435 are TRN versus zona incerta using spatial transcriptomics.
-    rationale_generated_at: '2026-11-29T19:49:10+00:00'
+      - "Resolve which children of CS20230722_SUPT_0435 are reticular nucleus versus zona incerta from the atlas spatial transcriptomics soma positions of each child cluster.\n"
+    rationale_generated_at: '2026-12-03T15:46:19+00:00'
     report_path: reports/thalamus/trn_spp1_core_neuron_summary.md
     unresolved_questions:
       - Which children of CS20230722_SUPT_0435 are thalamic reticular and which are zona incerta?
-    rationale_source_hash: 3e4eb9d9
+    rationale_source_hash: f1b605e9
   - id: edge_trn_spp1_core_neuron_to_CS20230722_SUPT_1169
     lit_type: trn_spp1_core_neuron
     taxonomy_type: CS20230722_SUPT_1169
@@ -1042,8 +1048,8 @@ edges:
       region_evidence: SELF
     confidence: REFUTED
     confidence_score: 0.02
-    rationale: "[tier:CUT] CS20230722_SUPT_1169 is an astroependymal non-neuronal supertype with location DISCORDANT (region_fraction_100um 0.027) and no transfer from Spp1+ nuclei.\n"
-    rationale_generated_at: '2026-11-29T19:49:10+00:00'
+    rationale: "[tier:CUT] Non-neuronal astroependymal supertype with soma outside the reticular nucleus (region_fraction_100um 0.027); no Spp1+ cells transfer to its lineage.\n"
+    rationale_generated_at: '2026-12-03T15:46:19+00:00'
     report_path: reports/thalamus/trn_spp1_core_neuron_summary.md
     rationale_source_hash: f71a5b77
   - id: edge_trn_spp1_core_neuron_to_CS20230722_SUPT_0433
@@ -1155,10 +1161,10 @@ edges:
       region_fraction: 0.877
       region_fraction_100um: 0.947
       region_evidence: SELF
-    confidence: LOW
+    confidence: REFUTED
     confidence_score: 0.1
-    rationale: "[tier:CUT] CS20230722_SUPT_0433 is an Ecel1-high supertype (5.92) with Spp1 near background and no Spp1+ nuclei transferring to it (F1=0.01).\n"
-    rationale_generated_at: '2026-11-29T19:49:10+00:00'
+    rationale: "[tier:CUT] Ecel1-high, Spp1-absent supertype (Ecel1 5.92, Spp1 0.11); a single Spp1+ cell transfers to it (F1=0.01 at supertype level).\n"
+    rationale_generated_at: '2026-12-03T15:46:19+00:00'
     report_path: reports/thalamus/trn_spp1_core_neuron_summary.md
     rationale_source_hash: 17d43e05
   - id: edge_trn_spp1_core_neuron_to_CS20230722_SUPT_1197
@@ -1239,8 +1245,8 @@ edges:
       region_evidence: DESCENDANT_ONLY
     confidence: REFUTED
     confidence_score: 0.02
-    rationale: "[tier:CUT] CS20230722_SUPT_1197 is a non-neuronal supertype with a cortical, olfactory and hippocampal location and no transfer from Spp1+ nuclei.\n"
-    rationale_generated_at: '2026-11-29T19:49:10+00:00'
+    rationale: "[tier:CUT] Non-neuronal supertype (DC NN) reaching the reticular nucleus only through child clusters; no Spp1+ cells transfer to its lineage.\n"
+    rationale_generated_at: '2026-12-03T15:46:19+00:00'
     report_path: reports/thalamus/trn_spp1_core_neuron_summary.md
     rationale_source_hash: 2678ca5d
   - id: edge_trn_spp1_core_neuron_to_CS20230722_SUPT_1190
@@ -1325,7 +1331,7 @@ edges:
       region_evidence: SELF
     confidence: REFUTED
     confidence_score: 0.02
-    rationale: "[tier:CUT] CS20230722_SUPT_1190 is a non-neuronal VLMC supertype in hypothalamus with location DISCORDANT (region_fraction_100um 0.006) and no transfer from Spp1+ nuclei.\n"
-    rationale_generated_at: '2026-11-29T19:49:10+00:00'
+    rationale: "[tier:CUT] Non-neuronal vascular leptomeningeal supertype with soma in the hypothalamus and median eminence (region_fraction_100um 0.006); no Spp1+ cells transfer to its lineage.\n"
+    rationale_generated_at: '2026-12-03T15:46:19+00:00'
     report_path: reports/thalamus/trn_spp1_core_neuron_summary.md
     rationale_source_hash: 6628631b

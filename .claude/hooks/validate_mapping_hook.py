@@ -228,6 +228,12 @@ def main():
         "/reports/" in str(file_path)
         and file_path.suffix == ".md"
     )
+    # A report's verdict sidecar (#310): the verdict blocks moved out of the
+    # Markdown, so the checks they had there move with them.
+    is_verdicts = (
+        "/reports/" in str(file_path)
+        and file_path.name.endswith("_verdicts.yaml")
+    )
     # Reference-store writes, in either layout: the legacy monolith, a split
     # quotes/ or papers/ file. Matching only "references.json" would have
     # silently dropped this guard the moment the split landed.
@@ -237,7 +243,44 @@ def main():
         or (file_path.suffix == ".json" and file_path.parent.name in ("papers", "quotes"))
     )
 
-    if not is_yaml and not is_report and not is_refs:
+    if not is_yaml and not is_report and not is_refs and not is_verdicts:
+        sys.exit(0)
+
+    # ── Verdict sidecar ───────────────────────────────────────────────────
+    # reports/{region}/{node}_verdicts.yaml: structure, enum values, edge ids
+    # (against the region's graphs) and every PMID / quote key mentioned
+    # (against the region's reference store). The rationale's claims against
+    # the edge's data are rationale-writeback's check (gen-report Step 4b).
+    if is_verdicts:
+        from evidencell.rationale_writeback import check_verdict_sidecar
+
+        print("\n" + "=" * 60, file=sys.stderr)
+        print(f"Pre-Edit Validation: {file_path.name}", file=sys.stderr)
+        print("=" * 60, file=sys.stderr)
+        simulated = simulate_edit(tool_name, tool_input, file_path)
+        parts = file_path.resolve().parts
+        root = Path(*parts[:parts.index("reports")]) if "reports" in parts else _project_root
+        region = file_path.parent.name
+        edge_ids: set[str] = set()
+        for yf in sorted((root / "kb" / "graphs" / region).glob("*.yaml")):
+            try:
+                g = yaml.safe_load(yf.read_text(encoding="utf-8")) or {}
+            except yaml.YAMLError as exc:
+                print(f"Cannot read {yf.name} to check edge ids: {exc}", file=sys.stderr)
+                _emit_block()
+            edge_ids.update(e["id"] for e in g.get("edges") or [] if e.get("id"))
+        errors, not_run = check_verdict_sidecar(simulated, root / "references" / region, edge_ids)
+        if errors:
+            print("Verdict sidecar errors:", file=sys.stderr)
+            for e in errors:
+                print(f"  - {e}", file=sys.stderr)
+            _emit_block()
+        if not_run:
+            print("Checks NOT run for this file:", file=sys.stderr)
+            for s in not_run:
+                print(f"  - {s}", file=sys.stderr)
+        print("Validation passed - allowing edit", file=sys.stderr)
+        print("=" * 60 + "\n", file=sys.stderr)
         sys.exit(0)
 
     # ── Reference-store integrity ─────────────────────────────────────────

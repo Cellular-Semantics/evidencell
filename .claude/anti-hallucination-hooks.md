@@ -23,12 +23,23 @@ Agent attempts Edit/Write
         │     → PMID/DOI existence in references.json
         │     → LinkML schema conformance (subprocess; skipped if schema absent)
         │
-        └─ Report files (reports/{region}/*.md)
-              → unannotated blockquote detection
-              → quote_key existence in references.json
-              → PMID existence in references.json
-              → ontology CURIEs resolve via OAK (prefixes without data are reported)
-              → atlas accession existence in sibling KB nodes (if discoverable)
+        ├─ Report files (reports/{region}/*.md)
+        │     → unannotated blockquote detection
+        │     → quote_key existence in references.json
+        │     → PMID existence in references.json
+        │     → ontology CURIEs resolve via OAK (prefixes without data are reported)
+        │     → atlas accession existence in sibling KB nodes (if discoverable)
+        │
+        └─ Verdict sidecars (reports/{region}/*_verdicts.yaml; #310)
+              → structure (verdicts list, edge_id + verdict per entry, no duplicates)
+              → enum values (confidence, relationship, cardinality, justification,
+                caveat_type)
+              → every edge_id is an edge in kb/graphs/{region}/
+              → every PMID: and quote key mentioned anywhere is in the reference store
+                (store absent → listed under "Checks NOT run", not blocked)
+              Status: wired end-to-end; tests in tests/test_hook_integration.py
+              (test_verdict_sidecar_*). The rationale's claims against edge data
+              remain rationale-writeback's check (gen-report Step 4b).
         │
         ▼
 Write proceeds if all checks pass; blocked with structured error if any fail.
