@@ -120,6 +120,11 @@ def test_linkml_term_validator_validate_data_accepts_target_class():
             f"'{flag}' not found in linkml-term-validator validate-data --help.\n"
             "evidencell.validate.validate_terms depends on it."
         )
+    # `just validate-terms` passes every KB file to one call (#322).
+    assert "{data_paths}..." in combined, (
+        "linkml-term-validator validate-data no longer takes multiple data "
+        "paths; `just validate-terms` depends on it."
+    )
 
 
 # ── runoak (OAK) ──────────────────────────────────────────────────────────────
