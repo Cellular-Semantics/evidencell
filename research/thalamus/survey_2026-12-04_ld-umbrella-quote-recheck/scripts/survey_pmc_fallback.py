@@ -17,7 +17,7 @@ entry = {"source_corpus_id": "257406682",
          "snippet_score": None, "node_hint": "thalamic_glutamatergic_projection_neuron",
          "corpus": "tha_report", "node_relevance": "HIGH",
          "node_relevance_reason": "Whole-brain atlas: all thalamic glutamatergic subclasses form the TH Glut class.",
-         "summary": p, "quotes": [p],  # one paragraph: "Fig." breaks naive sentence splits
+         "summary": p, "quotes": [p],  # source_corpus_id later set to 266222435 (fix_yao2023_version.py)  # one paragraph: "Fig." breaks naive sentence splits
          "depth": 0, "synonyms_found": [],
          "fallback": "PMC10719114 JATS via Europe PMC (no snippet_search hits)"}
 assert p in ps
