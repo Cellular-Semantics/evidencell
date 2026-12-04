@@ -14,7 +14,7 @@ Dev work on `src/`, `schema/`, or the `justfile` is out of scope by default; see
 
 Writable zones in this session:
 
-- `kb/graphs/**`, `kb/taxonomy/**` — KB YAML under pre-edit validation
+- `kb/graphs/**`, `kb/taxonomy/**`, `kb/datasets/**` — KB YAML under pre-edit validation
 - `references/**` — reference stores under ingest-path governance
 - `reports/**` — generated reports under pre-edit validation
 - `research/**` — research artifacts (field mappings, summaries, traversals)
@@ -138,6 +138,27 @@ node is read on demand from the MapMyCells precomputed-stats HDF5 and cached
 in the taxonomy SQLite DB (see "Atlas expression" below). Leftover
 `precomputed_expression` blocks on stub nodes in a few `kb/graphs/` files are
 dead data — nothing reads them — and can be dropped in a content PR.
+
+### Cell-set nodes and dataset records (#317)
+
+Cells an external dataset chose **by observation** (retrograde label, Cre
+driver, dissection, patch-seq morphology) are cell-set nodes
+(`definition_basis: SELECTED_CELL_SET`) in
+`kb/datasets/{dataset_id}/cell_sets.yaml`, beside `dataset.yaml` (class
+`Dataset`: accessions and labelsets, each OBSERVATION / CLUSTER / TECHNICAL).
+A dataset's author **clusters** are not cell-set nodes: they are a small
+taxonomy under `kb/taxonomy/{dataset_id}/`, term ids `{dataset_id}:{label}`.
+A union of sets is a node with an `ANY_OF` cell set and a
+`grouping_rationale`. The quotes for a dataset's records live in
+`references/{dataset_id}/`.
+
+- Every OBSERVATION labelset and every observation node carries quoted
+  sources for how its cells were chosen (`identification`); the pre-edit
+  hook refuses one without them.
+- A classical node's `at_source_sets` entry points at its set with
+  `source_node`. `basis: CANDIDATE` marks a correspondence suggested by data
+  only; Stage B, Stage A scoring and at-coverage ignore it.
+- Design and worked examples: `planning/cell_set_nodes.md` (PR #326).
 
 ### Taxonomy update operations
 

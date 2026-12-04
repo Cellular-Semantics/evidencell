@@ -141,15 +141,19 @@ class SweepResult:
 
 
 def _region_of(path: Path, root: Path) -> str | None:
-    """Return the region for a kb/graphs or reports file, else None.
+    """Return the reference-store name for a kb/graphs, kb/datasets or reports file, else None.
 
-    kb/graphs/{region}/x.yaml → region;  reports/{region}/x.md → region.
+    kb/graphs/{region}/x.yaml → region;  reports/{region}/x.md → region;
+    kb/datasets/{dataset_id}/x.yaml → dataset_id (a dataset's quotes live in
+    references/{dataset_id}/, as the pre-edit hook derives them).
     """
     try:
         parts = path.resolve().relative_to(root.resolve()).parts
     except ValueError:
         return None
     if len(parts) >= 3 and parts[0] == "kb" and parts[1] == "graphs":
+        return parts[2]
+    if len(parts) == 4 and parts[0] == "kb" and parts[1] == "datasets":
         return parts[2]
     if len(parts) >= 2 and parts[0] == "reports":
         return parts[1]
@@ -230,6 +234,15 @@ def sweep_kb_file(path: Path, root: Path) -> list[Finding]:
 
     for msg in check_subtype_parents(doc, path):
         findings.append(Finding(rel, ERROR, "subtype_parent", msg))
+
+    # Dataset records and cell-set nodes (#317); source_node on at_source_sets.
+    from evidencell.cell_sets import CellSetError, check_dataset_file, check_source_nodes
+
+    try:
+        for msg in check_dataset_file(doc, path, root) + check_source_nodes(doc, root):
+            findings.append(Finding(rel, ERROR, "cell_set", msg))
+    except CellSetError as exc:
+        findings.append(Finding(rel, ERROR, "cell_set", str(exc)))
 
     # AT evidence and at_source_sets against the stored runs (#288).
     for at in check_at_consistency(doc):
@@ -750,6 +763,8 @@ _SUBJECT_PATTERNS: dict[str, tuple[str, ...]] = {
     "orphan_quotes":       (r"quotes/([^ ]+\.json) has no paper record",),
     "de_source":           (r"(Node '[^']+' marker '[^']+'(?: source\[\d+\])?)",),
     "de_run":              (r"^((?:cell set|comparison) '[^']+')", r"^(run [^:]+)"),
+    "cell_set":            (r"^(cell set '[^']+')", r"^(node '[^']+' at_source_sets '[^']+')",
+                            r"^(labelset '[^']+')"),
     "markdown": (
         r"(?:Atlas accession|PMID|quote_key) '([^']+)'",
         # Unannotated blockquote: the quoted line itself is the subject.

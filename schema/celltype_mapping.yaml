@@ -286,6 +286,14 @@ enums:
         description: >
           A type description being built up from multiple evidence types; may eventually
           become a new or revised CL term. Not yet anchored to a single classical or T-type definition.
+      SELECTED_CELL_SET:
+        description: >
+          Cells of one dataset chosen by an observation (retrograde label,
+          genetic driver, dissection, morphology, electrophysiology), or a
+          union of a dataset's sets. Not a transcriptomic type: Stage B never
+          maps it. Lives in kb/datasets/{dataset_id}/cell_sets.yaml; a
+          dataset's author clusters are a small taxonomy instead
+          (PRIOR_TRANSCRIPTOMIC terms under kb/taxonomy/{dataset_id}/).
 
   # ── Sex bias (classical nodes) ──────────────────────────────────
   SexBias:
@@ -577,6 +585,85 @@ enums:
           Source cluster is one molecular subtype within the classical type
           (e.g. one of several Foxp2 ITC clusters within intercalated cell).
 
+  CorrespondenceBasis:
+    description: >
+      What a correspondence between a classical type and an external cell set
+      rests on.
+    permissible_values:
+      LITERATURE:
+        description: >
+          Quote-backed: the describing paper (or another) says this cell set
+          is, or is part of, the classical type.
+      CANDIDATE:
+        description: >
+          Suggested by data (annotation transfer, expression); the evidence is
+          named in notes. Never treated as a curated link: Stage B, Stage A
+          scoring and at-coverage ignore it.
+
+  IdentificationBasis:
+    description: >
+      The observation that chose a cell-set node's cells. A cluster is not an
+      identification: author clusters are taxonomy terms, and a grouping of
+      clusters has no identification of its own.
+    permissible_values:
+      MORPHOLOGY:
+        description: Chosen by soma or arbor shape (e.g. patch-seq reconstructions).
+      ELECTROPHYSIOLOGY:
+        description: Chosen by recorded firing properties.
+      RETROGRADE_LABEL:
+        description: Labelled from a tracer or virus injected into a projection target.
+      GENETIC_DRIVER:
+        description: Labelled by a Cre or other transgenic driver line.
+      ANATOMICAL_DISSECTION:
+        description: Taken from a dissected region. The weakest observation; a whole dissection is not a node.
+      IN_SITU_POSITION:
+        description: Chosen by position measured in situ (spatial transcriptomics, imaging).
+
+  GroupingBasis:
+    description: Why the members of a union cell set were pooled.
+    permissible_values:
+      SOURCE_STATES_EQUIVALENT:
+        description: The describing paper treats the members as one type (quote in sources).
+      CURATOR_JUDGEMENT:
+        description: A curator pooled them; the reasoning is in notes.
+      FROM_RESULTS:
+        description: >
+          The members behaved alike in a run, named in runs. Pooled metrics
+          were chosen on that result, so they are read beside the members',
+          never alone.
+
+  LabelOrigin:
+    description: Who assigned a set's labels.
+    permissible_values:
+      AUTHOR:
+        description: The dataset's authors, in the published metadata.
+      DERIVED_GROUPING:
+        description: Our union or intersection of AUTHOR sets.
+      DERIVED_FROM_EXPRESSION:
+        description: >
+          We assigned cells from expression. Taxonomy terms only; never a
+          cell-set node, and never a source for marker checks.
+
+  LabelsetKind:
+    description: What a dataset's labelset (metadata column) records.
+    permissible_values:
+      OBSERVATION:
+        description: How cells were chosen or where they came from (projection target, driver line, dissection).
+      CLUSTER:
+        description: A transcriptomic clustering; its values are terms of a small taxonomy.
+      TECHNICAL:
+        description: A technical factor (library batch, sequencing run); used to hold confounds fixed.
+
+  CellSetRunRefKind:
+    description: The kind of run a cell-set node references.
+    permissible_values:
+      ANNOTATION_TRANSFER:
+        description: kb/annotation_transfer_runs/{run_id}/
+      DIFFERENTIAL_EXPRESSION:
+        description: kb/de_runs/{run_id}/ holding de_results.yaml
+      EXPRESSION_COMPARISON:
+        description: kb/de_runs/{run_id}/ holding expr_results.yaml
+
   QueryNormalization:
     description: >
       Normalisation of the query matrix handed to MapMyCells
@@ -700,6 +787,10 @@ enums:
         description: >
           Every cell of the scope not in the foreground. Single-dataset scope
           only; needs a description.
+      ANY_OF:
+        description: >
+          The union of member cell sets (CellSetSpec.members). Cell-set nodes
+          and run manifests' pooled sources only; not yet a run cell set.
 
   CellSetRunKind:
     description: What a cell-set comparison run holds.
@@ -1996,6 +2087,44 @@ classes:
           Examples: Sst, Vip, Cck, Npy, Pnoc.
         annotations:
           ingest_phase: properties
+      cell_set:
+        range: CellSetSpec
+        inlined: true
+        description: >
+          SELECTED_CELL_SET only. The node's exact membership in its dataset,
+          and the key annotation-transfer and DE runs match it by.
+      identification:
+        range: CellSetIdentification
+        inlined: true
+        description: >
+          SELECTED_CELL_SET only. The observation that chose the cells, with
+          the describing paper's (or GEO metadata's) words for it. Required
+          when the set uses an OBSERVATION labelset; absent on a grouping of
+          clusters, whose members say what it is.
+      within:
+        multivalued: true
+        description: >
+          SELECTED_CELL_SET only. Small-taxonomy terms ({taxonomy_id}:{label})
+          the set is restricted to. Every cell_set clause on a CLUSTER
+          labelset is named here, and nothing else.
+      label_origin:
+        range: LabelOrigin
+        description: >
+          SELECTED_CELL_SET and small-taxonomy terms. Who assigned the labels
+          the set is made of.
+      grouping_rationale:
+        range: GroupingRationale
+        inlined: true
+        description: >
+          SELECTED_CELL_SET with an ANY_OF cell_set only, where it is
+          required: why the members were pooled, and which were left out.
+      runs:
+        range: CellSetRunRef
+        multivalued: true
+        inlined_as_list: true
+        description: >
+          SELECTED_CELL_SET only. Annotation-transfer, DE and expression runs
+          that analysed this set. Each must exist and hold the set.
       at_source_sets:
         range: AtSourceSet
         multivalued: true
@@ -3435,37 +3564,182 @@ classes:
           When this graph represents cross-taxonomy annotation transfer,
           the atlas that nodes were transferred FROM (the source taxonomy).
           E.g. "WMBv1 (CCN20230722)" for WMB→CTX-HPF transfers.
-      annotation_transfer_datasets:
+
+  CellSetIdentification:
+    description: How a cell-set node's cells were chosen, with its evidence.
+    attributes:
+      basis:
+        required: true
+        multivalued: true
+        range: IdentificationBasis
+        description: The observation(s); patch-seq is [MORPHOLOGY, ELECTROPHYSIOLOGY].
+      sources:
+        required: true
+        range: PropertySource
         multivalued: true
         inlined_as_list: true
-        range: AnnotationTransferDataset
         description: >
-          Datasets used or planned for annotation transfer experiments
-          targeting cell types in this graph. Tracked at graph level so
-          multiple nodes can reference the same dataset.
+          The describing paper's methods (or the GEO metadata) saying how the
+          cells were chosen. Quote-backed, hook-validated like marker sources.
+      notes:
+        description: >
+          What the source leaves open (cells with no recorded value, unstated
+          boundaries). Say what is unknown; never fill it in.
 
-  AnnotationTransferDataset:
-    description: >
-      A dataset used for annotation transfer (MapMyCells or equivalent).
-      Tracked at graph level to avoid duplication across nodes.
+  GroupingRationale:
+    description: Why an ANY_OF cell-set node pools its members.
     attributes:
-      accession:
+      basis:
         required: true
-        description: >
-          Dataset accession, e.g. "GEO:GSE142546", "SCP795".
-      publication:
-        pattern: "^(PMID:[0-9]+|https://doi\\.org/.+)$"
-        description: DOI or PMID of the associated publication
-      description:
-        description: Free-text description of the dataset and its relevance
-      cell_types:
         multivalued: true
+        range: GroupingBasis
+      runs:
+        multivalued: true
+        description: FROM_RESULTS only (required there). Ids of the runs the members behaved alike in.
+      sources:
+        range: PropertySource
+        multivalued: true
+        inlined_as_list: true
+        description: Required for SOURCE_STATES_EQUIVALENT. The paper treating the members as one type.
+      excluded:
+        range: ExcludedMember
+        multivalued: true
+        inlined_as_list: true
+        description: Candidate members left out, each with its reason.
+      notes:
+        description: The reasoning, in plain words. Required for CURATOR_JUDGEMENT.
+
+  ExcludedMember:
+    description: A cell set considered for a union and left out.
+    attributes:
+      cell_set:
+        required: true
+        range: CellSetSpec
+        inlined: true
+      reason:
+        required: true
+        description: Why it was left out, e.g. "24 of 26 cells map to ZI Pax6 in the cluster run".
+      runs:
+        multivalued: true
+        description: Runs the decision rests on, when it was made on results.
+
+  CellSetRunRef:
+    description: A run that analysed a cell-set node.
+    attributes:
+      run_id:
+        required: true
+        description: Directory name under kb/annotation_transfer_runs/ or kb/de_runs/.
+      kind:
+        required: true
+        range: CellSetRunRefKind
+      source_label:
         description: >
-          Node IDs (within this graph) that this dataset targets.
-      status:
+          ANNOTATION_TRANSFER only. The label the run scored for this set,
+          when it differs from the set's own label (a pooled source).
+
+  Dataset:
+    tree_root: true
+    description: >
+      An external single-cell dataset whose cell sets the KB refers to. Lives
+      at kb/datasets/{id}/dataset.yaml, beside its cell_sets.yaml.
+    attributes:
+      id:
+        identifier: true
+        required: true
+        pattern: "^[A-Za-z0-9_]+$"
+        description: The directory name, e.g. GSE182211_mouse.
+      record_type:
+        required: true
+        equals_string: Dataset
+      accessions:
+        required: true
+        multivalued: true
+        description: Accessions, e.g. "GEO:GSE182211". A cell set's dataset_accession must be one of them.
+      describing_paper:
+        pattern: "^(PMID:[0-9]+|https://doi\\.org/.+)$"
+        description: PMID or DOI of the paper that describes the dataset.
+      authors:
+        multivalued: true
+      year:
+        range: integer
+      title:
+        description: Title of the describing paper.
+      assay:
+        description: The assay, as an EFO CURIE (e.g. EFO:0008931 Smart-seq2) or plain words when no term fits.
+      species:
+        description: NCBITaxon CURIE.
+      dissection:
+        range: AnatomicalLocation
+        multivalued: true
+        inlined_as_list: true
+        description: The regions dissected, with sources.
+      n_cells:
+        range: integer
+      labelsets:
+        required: true
+        range: Labelset
+        multivalued: true
+        inlined_as_list: true
+        description: The metadata columns cell sets are built from.
+      data_files:
+        range: BulkDataFile
+        multivalued: true
+        inlined_as_list: true
+        description: Matrices and metadata, relpath under inputs/datasets/.
+      scope_note:
+        description: Which labelsets are observations and which clusters, and the small taxonomy, if any.
+      notes:
+        description: Caveats (confounds, cells missing metadata).
+
+  Labelset:
+    description: One metadata column (obs column, SOFT field) of a Dataset.
+    attributes:
+      name:
+        identifier: true
+        required: true
+        description: The column name as the dataset writes it, e.g. "Projection", "date_lib".
+      kind:
+        required: true
+        range: LabelsetKind
+      meaning:
+        description: What the values are, in plain words.
+      origin:
+        range: LabelOrigin
+      parent_labelset:
+        description: A coarser labelset of the same kind whose values each hold this one's.
+      within_labelset:
         description: >
-          Processing status, e.g. "pending_retrieval", "processed",
-          "awaiting_sra_reprocessing". Free text.
+          CLUSTER only. An OBSERVATION labelset each of whose values was
+          clustered separately (Phillips cluster within Projection).
+      taxonomy_id:
+        description: CLUSTER only. The small taxonomy built from this column.
+      sources:
+        range: PropertySource
+        multivalued: true
+        inlined_as_list: true
+        description: >
+          Required for OBSERVATION: the describing paper on how the values
+          were assigned (injection site, driver line, dissection).
+      notes:
+        description: Values missing or unrecorded, known confounds.
+
+  CellSetCollection:
+    tree_root: true
+    description: >
+      The cell-set nodes of one Dataset, at kb/datasets/{dataset_id}/cell_sets.yaml.
+      Read like a graph file without edges.
+    attributes:
+      dataset_id:
+        required: true
+        description: The Dataset's id; must match the directory.
+      nodes:
+        required: true
+        multivalued: true
+        inlined_as_list: true
+        range: CellTypeNode
+        description: SELECTED_CELL_SET nodes only.
+      notes:
+        description: Free-text notes on the collection.
 
   AtSourceSet:
     description: >
@@ -3509,6 +3783,19 @@ classes:
           classical type". Same shape and validation as defining_markers /
           anatomical_location sources (hook-validated against references.json).
           The load-bearing justification lives here, not in notes.
+      basis:
+        range: CorrespondenceBasis
+        ifabsent: string(LITERATURE)
+        description: >
+          LITERATURE (the default) when sources quote the correspondence;
+          CANDIDATE when only data suggests it, which keeps the entry out of
+          Stage B, Stage A scoring and at-coverage.
+      source_node:
+        description: >
+          The cell-set node (kb/datasets/{dataset}/cell_sets.yaml) or
+          small-taxonomy term ({taxonomy_id}:{label}) that is this source
+          set. When it is a LABEL set, its dataset and label must match
+          dataset_accession and source_label.
       notes:
         description: >
           Free-text colour (heterogeneity observations, cross-references). Not
@@ -4103,6 +4390,13 @@ classes:
       sha256:
         pattern: "^[0-9a-f]{64}$"
         description: CELL_IDS only. Hash of the cell id list.
+      members:
+        multivalued: true
+        inlined_as_list: true
+        range: CellSetSpec
+        description: >
+          ANY_OF only. The cell sets united, at least two; each inherits the
+          parent's scope unless it states one. Order is not part of the key.
 
   DERunParameters:
     description: Settings shared by every call of a run.

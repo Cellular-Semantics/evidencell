@@ -57,6 +57,7 @@ from ._models import (
     AnnotationTransferResultSet,
 )
 from .at_runs import ATRunError
+from .cell_sets import curated_at_source_sets
 from .paths import repo_root
 
 # ─── Taxonomy ancestry lookup (lineage-aware mode) ────────────────────
@@ -1614,7 +1615,7 @@ def at_coverage(
         if node is None:
             continue
         checked.append(node_id)
-        sources = [s for s in node.get("at_source_sets") or [] if isinstance(s, dict)]
+        sources = curated_at_source_sets(node)
         if not sources:
             undeclared.append(node_id)
         for src in sources:

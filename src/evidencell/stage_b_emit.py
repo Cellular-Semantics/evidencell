@@ -36,6 +36,7 @@ from evidencell.at_metrics import (
     resolve_run_for_source,
     validate_query_normalization,
 )
+from evidencell.cell_sets import curated_at_source_sets
 from evidencell.expression_cache import ExpressionUnavailable
 from evidencell.kb_io import roundtrip_yaml
 from evidencell.gene_identity import Pin, marker_gene_ids, marker_name
@@ -120,7 +121,7 @@ def emit_stage_b(
     # The AT run supplying the numbers is resolved operationally at map time
     # (never stored on the node). Full cutover — nodes without at_source_sets
     # emit no ANNOTATION_TRANSFER evidence.
-    at_source_sets = classical.get("at_source_sets") or []
+    at_source_sets = curated_at_source_sets(classical)
 
     edges: list[dict] = []
     for cand in candidates:
@@ -1125,7 +1126,7 @@ def _cli() -> None:
     for c in candidates:
         c["_classical_cache"] = classical
 
-    at_source_sets = classical.get("at_source_sets") or []
+    at_source_sets = curated_at_source_sets(classical)
 
     edges: list[dict] = []
     try:
