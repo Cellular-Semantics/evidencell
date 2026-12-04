@@ -1,0 +1,328 @@
+dataset_id: dataset_GSE133912
+nodes:
+- id: phillips2019_motor
+  kind: observation set
+  name: Phillips 2019 thalamic neurons retrogradely labelled from motor cortex
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: LABEL
+    labelset: Projection
+    label: Motor
+  identification_basis:
+  - RETROGRADE_LABEL
+  label_origin: AUTHOR
+  n_cells: 477
+  anatomical_location:
+  - name_in_source: motor cortex
+    location_type: AXON_TARGET
+  library_batches:
+    2/21/2018: 150
+    '2017-06-12': 153
+    '2017-10-06': 165
+  clusters_within:
+  - Mot_1
+  - Mot_2
+  - Mot_3
+  - Mot_4
+  at:
+    source: existing run
+    run: at_run_20261115_phillips2019_projection_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 2687 TH Prkcd Grin2c Glut_13
+      n_cells: 84
+      coverage: 0.25
+      purity: 0.76
+      f1: 0.38
+    - rank: 1
+      level: supertype
+      target: 0666 TH Prkcd Grin2c Glut_13
+      n_cells: 215
+      coverage: 0.5
+      purity: 0.81
+      f1: 0.62
+    - rank: 2
+      level: subclass
+      target: 151 TH Prkcd Grin2c Glut
+      n_cells: 440
+      coverage: 0.96
+      purity: 0.28
+      f1: 0.43
+    - rank: 3
+      level: class
+      target: 18 TH Glut
+      n_cells: 477
+      coverage: 1.0
+      purity: 0.25
+      f1: 0.4
+- id: phillips2019_somatosensory
+  kind: observation set
+  name: Phillips 2019 thalamic neurons retrogradely labelled from somatosensory cortex
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: LABEL
+    labelset: Projection
+    label: Somatosensory
+  identification_basis:
+  - RETROGRADE_LABEL
+  label_origin: AUTHOR
+  n_cells: 282
+  anatomical_location:
+  - name_in_source: somatosensory cortex
+    location_type: AXON_TARGET
+  library_batches:
+    '2017-10-06': 282
+  clusters_within:
+  - Som_1
+  - Som_2
+  - Som_3
+  at:
+    source: existing run
+    run: at_run_20261115_phillips2019_projection_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 2663 TH Prkcd Grin2c Glut_6
+      n_cells: 75
+      coverage: 0.36
+      purity: 0.52
+      f1: 0.43
+    - rank: 1
+      level: supertype
+      target: 0659 TH Prkcd Grin2c Glut_6
+      n_cells: 91
+      coverage: 0.38
+      purity: 0.26
+      f1: 0.31
+    - rank: 2
+      level: subclass
+      target: 151 TH Prkcd Grin2c Glut
+      n_cells: 263
+      coverage: 0.95
+      purity: 0.17
+      f1: 0.28
+    - rank: 3
+      level: class
+      target: 18 TH Glut
+      n_cells: 282
+      coverage: 1.0
+      purity: 0.15
+      f1: 0.26
+- id: phillips2019_visual
+  kind: observation set
+  name: Phillips 2019 thalamic neurons retrogradely labelled from visual cortex
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: LABEL
+    labelset: Projection
+    label: Visual
+  identification_basis:
+  - RETROGRADE_LABEL
+  label_origin: AUTHOR
+  n_cells: 429
+  anatomical_location:
+  - name_in_source: visual cortex
+    location_type: AXON_TARGET
+  library_batches:
+    2/21/2018: 399
+  clusters_within:
+  - Vis_1
+  - Vis_2
+  - Vis_3
+  at:
+    source: existing run
+    run: at_run_20261115_phillips2019_projection_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 2655 TH Prkcd Grin2c Glut_5
+      n_cells: 38
+      coverage: 0.18
+      purity: 1.0
+      f1: 0.3
+    - rank: 1
+      level: supertype
+      target: 0659 TH Prkcd Grin2c Glut_6
+      n_cells: 113
+      coverage: 0.38
+      purity: 0.32
+      f1: 0.35
+    - rank: 2
+      level: subclass
+      target: 151 TH Prkcd Grin2c Glut
+      n_cells: 423
+      coverage: 1.0
+      purity: 0.27
+      f1: 0.42
+    - rank: 3
+      level: class
+      target: 18 TH Glut
+      n_cells: 424
+      coverage: 1.0
+      purity: 0.22
+      f1: 0.36
+- id: phillips2019_auditory
+  kind: observation set
+  name: Phillips 2019 thalamic neurons retrogradely labelled from auditory cortex
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: LABEL
+    labelset: Projection
+    label: Auditory
+  identification_basis:
+  - RETROGRADE_LABEL
+  label_origin: AUTHOR
+  n_cells: 376
+  anatomical_location:
+  - name_in_source: auditory cortex
+    location_type: AXON_TARGET
+  library_batches:
+    2/21/2018: 68
+    '2017-06-12': 148
+    '2017-10-06': 156
+  clusters_within:
+  - Aud_1
+  - Aud_2
+  - Aud_3
+  at:
+    source: existing run
+    run: at_run_20261115_phillips2019_projection_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 2665 TH Prkcd Grin2c Glut_7
+      n_cells: 84
+      coverage: 0.34
+      purity: 0.95
+      f1: 0.5
+    - rank: 1
+      level: supertype
+      target: 0660 TH Prkcd Grin2c Glut_7
+      n_cells: 150
+      coverage: 0.45
+      purity: 0.97
+      f1: 0.62
+    - rank: 2
+      level: subclass
+      target: 151 TH Prkcd Grin2c Glut
+      n_cells: 266
+      coverage: 0.78
+      purity: 0.17
+      f1: 0.28
+    - rank: 3
+      level: class
+      target: 18 TH Glut
+      n_cells: 346
+      coverage: 0.95
+      purity: 0.18
+      f1: 0.3
+- id: phillips2019_prefrontal
+  kind: observation set
+  name: Phillips 2019 thalamic neurons retrogradely labelled from prefrontal cortex
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: LABEL
+    labelset: Projection
+    label: Prefrontal
+  identification_basis:
+  - RETROGRADE_LABEL
+  label_origin: AUTHOR
+  n_cells: 388
+  anatomical_location:
+  - name_in_source: prefrontal cortex
+    location_type: AXON_TARGET
+  library_batches:
+    2/21/2018: 74
+    '2017-06-12': 138
+    '2017-10-06': 170
+  clusters_within:
+  - Pfr_1
+  - Pfr_2
+  - Pfr_3
+  - Pfr_4
+  at:
+    source: existing run
+    run: at_run_20261115_phillips2019_projection_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 2678 TH Prkcd Grin2c Glut_10
+      n_cells: 35
+      coverage: 0.17
+      purity: 1.0
+      f1: 0.3
+    - rank: 1
+      level: supertype
+      target: 0665 TH Prkcd Grin2c Glut_12
+      n_cells: 88
+      coverage: 0.29
+      purity: 1.0
+      f1: 0.45
+    - rank: 2
+      level: subclass
+      target: 151 TH Prkcd Grin2c Glut
+      n_cells: 181
+      coverage: 0.57
+      purity: 0.12
+      f1: 0.19
+    - rank: 3
+      level: class
+      target: 18 TH Glut
+      n_cells: 386
+      coverage: 1.0
+      purity: 0.2
+      f1: 0.34
+- id: phillips2019_cortex_projecting
+  kind: observation union
+  name: Phillips 2019 thalamic neurons projecting to any of five cortical areas
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: ANY_OF
+    members:
+    - phillips2019_motor
+    - phillips2019_somatosensory
+    - phillips2019_visual
+    - phillips2019_auditory
+    - phillips2019_prefrontal
+  identification_basis:
+  - RETROGRADE_LABEL
+  label_origin: DERIVED_GROUPING
+  grouping_rationale:
+    basis:
+    - CURATOR_JUDGEMENT
+    notes: The classical node covers all cortex-projecting thalamic glutamatergic neurons.
+  n_cells: 1952
+  at:
+    source: existing run
+    run: at_run_20261127_phillips2019_pooled_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 2663 TH Prkcd Grin2c Glut_6
+      n_cells: 145
+      coverage: 0.12
+      purity: 1.0
+      f1: 0.21
+    - rank: 1
+      level: supertype
+      target: 0659 TH Prkcd Grin2c Glut_6
+      n_cells: 350
+      coverage: 0.22
+      purity: 1.0
+      f1: 0.36
+    - rank: 2
+      level: subclass
+      target: 151 TH Prkcd Grin2c Glut
+      n_cells: 1573
+      coverage: 0.87
+      purity: 1.0
+      f1: 0.93
+    - rank: 3
+      level: class
+      target: 18 TH Glut
+      n_cells: 1915
+      coverage: 0.99
+      purity: 1.0
+      f1: 1.0
+    note: The pool is the whole dataset, so purity is 1 by construction.

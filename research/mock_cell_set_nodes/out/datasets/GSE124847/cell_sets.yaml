@@ -1,0 +1,149 @@
+dataset_id: dataset_GSE124847
+nodes:
+- id: winterer2019_sst_olm
+  kind: observation set
+  name: Winterer 2019 OLM-morphology cells from Sst-Cre mice
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: LABEL
+    labelset: source_label
+    label: Sst-OLM
+  identification_basis:
+  - GENETIC_DRIVER
+  - MORPHOLOGY
+  label_origin: AUTHOR
+  n_cells: 23
+  at:
+    source: existing run
+    run: at_run_20260408_winterer_olm_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 0768 Sst Gaba_3
+      n_cells: 10
+      coverage: 0.43
+      purity: 0.45
+      f1: 0.44
+    - rank: 1
+      level: supertype
+      target: 0216 Sst Gaba_3
+      n_cells: 22
+      coverage: 0.96
+      purity: 0.51
+      f1: 0.67
+    - rank: 2
+      level: subclass
+      target: 053 Sst Gaba
+      n_cells: 23
+      coverage: 1.0
+      purity: 0.51
+      f1: 0.68
+    - rank: 3
+      level: class
+      target: 07 CTX-MGE GABA
+      n_cells: 23
+      coverage: 1.0
+      purity: 0.51
+      f1: 0.68
+- id: winterer2019_htr3a_olm
+  kind: observation set
+  name: Winterer 2019 OLM-morphology cells from Htr3a-Cre mice
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: LABEL
+    labelset: source_label
+    label: Htr3a-OLM
+  identification_basis:
+  - GENETIC_DRIVER
+  - MORPHOLOGY
+  label_origin: AUTHOR
+  n_cells: 23
+  at:
+    source: existing run
+    run: at_run_20260408_winterer_olm_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 0768 Sst Gaba_3
+      n_cells: 12
+      coverage: 0.52
+      purity: 0.55
+      f1: 0.53
+    - rank: 1
+      level: supertype
+      target: 0216 Sst Gaba_3
+      n_cells: 21
+      coverage: 0.91
+      purity: 0.49
+      f1: 0.64
+    - rank: 2
+      level: subclass
+      target: 053 Sst Gaba
+      n_cells: 22
+      coverage: 0.96
+      purity: 0.49
+      f1: 0.65
+    - rank: 3
+      level: class
+      target: 07 CTX-MGE GABA
+      n_cells: 22
+      coverage: 0.96
+      purity: 0.49
+      f1: 0.65
+- id: winterer2019_olm
+  kind: observation union
+  name: Winterer 2019 OLM cells (Sst-Cre and Htr3a-Cre)
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: ANY_OF
+    members:
+    - winterer2019_sst_olm
+    - winterer2019_htr3a_olm
+  identification_basis:
+  - GENETIC_DRIVER
+  - MORPHOLOGY
+  label_origin: DERIVED_GROUPING
+  grouping_rationale:
+    basis:
+    - SOURCE_STATES_EQUIVALENT
+    - FROM_RESULTS
+    runs:
+    - at_run_20260408_winterer_olm_mmc_wmbv1
+    sources:
+    - ref: PMID:31420995
+      quote_key: 201041756_fe3386da
+    notes: The paper finds the two indistinguishable; the AT run split every target about 50/50.
+  n_cells: 46
+  at:
+    source: re-aggregated
+    run: at_run_20260408_winterer_olm_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 0768 Sst Gaba_3
+      n_cells: 22
+      coverage: 0.48
+      purity: 1.0
+      f1: 0.65
+    - rank: 1
+      level: supertype
+      target: 0216 Sst Gaba_3
+      n_cells: 43
+      coverage: 0.93
+      purity: 1.0
+      f1: 0.97
+    - rank: 2
+      level: subclass
+      target: 053 Sst Gaba
+      n_cells: 45
+      coverage: 0.98
+      purity: 1.0
+      f1: 0.99
+    - rank: 3
+      level: class
+      target: 07 CTX-MGE GABA
+      n_cells: 45
+      coverage: 0.98
+      purity: 1.0
+      f1: 0.99
+    note: The union is the whole dataset, so purity is 1 by construction.

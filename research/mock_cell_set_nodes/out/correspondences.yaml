@@ -1,0 +1,62 @@
+edges:
+- classical: dlgn_relay_neuron
+  target: GSE182211_mouse:LGd
+  correspondence: EXACT
+  status: from at_source_sets
+  basis: literature
+- classical: dlgn_core_relay_neuron
+  target: bakken2021_lgd_core
+  correspondence: PARTIAL
+  status: from at_source_sets
+  basis: literature
+- classical: dlgn_shell_relay_neuron
+  target: bakken2021_lgd_shell
+  correspondence: PARTIAL
+  status: from at_source_sets
+  basis: literature
+- classical: dlgn_gabaergic_interneuron
+  target: bakken2021_dlgn_gaba
+  correspondence: EXACT
+  status: from at_source_sets
+  basis: literature
+- classical: lgv_igl_gabaergic_neuron
+  target: bakken2021_lgv_igl_gaba
+  correspondence: SUBSET
+  status: from at_source_sets
+  basis: literature
+- classical: vlgn_gabaergic_neuron
+  target: GSE182211_mouse:GABA3
+  correspondence: SUBSET
+  status: from at_source_sets
+  basis: literature
+- classical: vlgn_gabaergic_neuron
+  target: GSE182211_mouse:GABA5
+  correspondence: SUBSET
+  status: from at_source_sets
+  basis: literature
+- classical: vlgn_gabaergic_neuron
+  target: GSE182211_mouse:GABA4
+  correspondence: PARTIAL
+  status: from at_source_sets
+  basis: literature
+- classical: thalamic_glutamatergic_projection_neuron
+  target: phillips2019_cortex_projecting
+  correspondence: SUBSET
+  status: from at_source_sets
+  basis: literature
+- classical: olm_cell_ca1
+  target: winterer2019_olm
+  correspondence: EXACT
+  status: replaces two EXACT at_source_sets entries
+  basis: literature
+- classical: dlgn_relay_neuron
+  target: phillips2019_visual
+  correspondence: PARTIAL
+  status: candidate
+  basis: 'projection: visual-cortex-projecting set contains dLGN and LP relay cells'
+- classical: dlgn_relay_neuron
+  target: GSE133912:Vis_1
+  correspondence: EXACT?
+  status: candidate
+  basis: 'AT convergence only: Vis_1 (clustered within visual-projecting) maps to the same WMB supertype as Bakken
+    LGd'

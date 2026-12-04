@@ -1,0 +1,488 @@
+dataset_id: dataset_GSE182211_mouse
+nodes:
+- id: bakken2021_dissection_dlgn_core
+  kind: observation set
+  name: Bakken 2021 cells from the dLGN - Core microdissection
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: LABEL
+    labelset: dissection_roi
+    label: dLGN - Core
+  identification_basis:
+  - ANATOMICAL_DISSECTION
+  label_origin: AUTHOR
+  n_cells: 1206
+  composition:
+    LGd: 682
+    Chrna2: 146
+    Chrna1: 126
+    GABA6: 42
+    GABA5: 38
+    Chrna3: 38
+    GABA1: 32
+    LP: 31
+    Oligo1: 22
+    GABA2: 20
+    Oligo2: 13
+    GABA3: 10
+    Oligo3: 6
+  at:
+    source: re-aggregated
+    run: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 2650 TH Prkcd Grin2c Glut_2
+      n_cells: 663
+      coverage: 0.55
+      purity: 0.67
+      f1: 0.6
+    - rank: 1
+      level: supertype
+      target: 0655 TH Prkcd Grin2c Glut_2
+      n_cells: 663
+      coverage: 0.55
+      purity: 0.67
+      f1: 0.6
+    - rank: 2
+      level: subclass
+      target: 151 TH Prkcd Grin2c Glut
+      n_cells: 713
+      coverage: 0.59
+      purity: 0.59
+      f1: 0.59
+    - rank: 3
+      level: class
+      target: 18 TH Glut
+      n_cells: 713
+      coverage: 0.59
+      purity: 0.59
+      f1: 0.59
+  notes: An enrichment, not a boundary (the paper).
+- id: bakken2021_dissection_dlgn_shell
+  kind: observation set
+  name: Bakken 2021 cells from the dLGN - Shell microdissection
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: LABEL
+    labelset: dissection_roi
+    label: dLGN - Shell
+  identification_basis:
+  - ANATOMICAL_DISSECTION
+  label_origin: AUTHOR
+  n_cells: 539
+  composition:
+    LGd: 330
+    Chrna2: 95
+    GABA6: 30
+    GABA5: 20
+    Chrna1: 19
+    Oligo1: 16
+    Oligo2: 10
+    LP: 7
+    Oligo3: 3
+    GABA2: 3
+    GABA1: 3
+    GABA4: 2
+    GABA3: 1
+  at:
+    source: re-aggregated
+    run: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 2650 TH Prkcd Grin2c Glut_2
+      n_cells: 330
+      coverage: 0.61
+      purity: 0.33
+      f1: 0.43
+    - rank: 1
+      level: supertype
+      target: 0655 TH Prkcd Grin2c Glut_2
+      n_cells: 330
+      coverage: 0.61
+      purity: 0.33
+      f1: 0.43
+    - rank: 2
+      level: subclass
+      target: 151 TH Prkcd Grin2c Glut
+      n_cells: 337
+      coverage: 0.63
+      purity: 0.28
+      f1: 0.39
+    - rank: 3
+      level: class
+      target: 18 TH Glut
+      n_cells: 337
+      coverage: 0.63
+      purity: 0.28
+      f1: 0.39
+  notes: An enrichment, not a boundary (the paper).
+- id: bakken2021_dissection_lp
+  kind: observation set
+  name: Bakken 2021 cells from the LP microdissection
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: LABEL
+    labelset: dissection_roi
+    label: LP
+  identification_basis:
+  - ANATOMICAL_DISSECTION
+  label_origin: AUTHOR
+  n_cells: 185
+  composition:
+    LP: 155
+    Chrna3: 14
+    Chrna2: 9
+    GABA5: 3
+    Oligo3: 1
+    Oligo2: 1
+    Oligo1: 1
+    Chrna1: 1
+  at:
+    source: re-aggregated
+    run: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 2664 TH Prkcd Grin2c Glut_6
+      n_cells: 57
+      coverage: 0.31
+      purity: 0.75
+      f1: 0.44
+    - rank: 1
+      level: supertype
+      target: 0659 TH Prkcd Grin2c Glut_6
+      n_cells: 88
+      coverage: 0.48
+      purity: 0.81
+      f1: 0.6
+    - rank: 2
+      level: subclass
+      target: 151 TH Prkcd Grin2c Glut
+      n_cells: 155
+      coverage: 0.84
+      purity: 0.13
+      f1: 0.22
+    - rank: 3
+      level: class
+      target: 18 TH Glut
+      n_cells: 155
+      coverage: 0.84
+      purity: 0.13
+      f1: 0.22
+  notes: An enrichment, not a boundary (the paper).
+- id: bakken2021_dissection_lgv
+  kind: observation set
+  name: Bakken 2021 cells from the LGv microdissection
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: LABEL
+    labelset: dissection_roi
+    label: LGv
+  identification_basis:
+  - ANATOMICAL_DISSECTION
+  label_origin: AUTHOR
+  n_cells: 184
+  composition:
+    GABA5: 65
+    GABA3: 31
+    GABA1: 19
+    GABA4: 17
+    LGv: 15
+    Oligo1: 14
+    GABA6: 10
+    Oligo2: 4
+    GABA2: 3
+    Chrna2: 2
+    Oligo3: 2
+    Chrna3: 2
+  at:
+    source: re-aggregated
+    run: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 3668 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7
+      n_cells: 18
+      coverage: 0.1
+      purity: 0.86
+      f1: 0.18
+    - rank: 1
+      level: supertype
+      target: 0840 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7
+      n_cells: 30
+      coverage: 0.16
+      purity: 0.71
+      f1: 0.27
+    - rank: 2
+      level: subclass
+      target: 109 LGv-ZI Otx2 Gaba
+      n_cells: 53
+      coverage: 0.29
+      purity: 0.59
+      f1: 0.39
+    - rank: 3
+      level: class
+      target: 12 HY GABA
+      n_cells: 79
+      coverage: 0.43
+      purity: 0.41
+      f1: 0.42
+  notes: An enrichment, not a boundary (the paper).
+- id: bakken2021_lgd_core
+  kind: observation set within a cluster
+  name: Bakken 2021 LGd cells from the dLGN - Core microdissection
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: FILTER
+    where:
+    - labelset: dissection_roi
+      label: dLGN - Core
+    - labelset: cluster_label
+      label: LGd
+  within:
+  - GSE182211_mouse:LGd
+  identification_basis:
+  - ANATOMICAL_DISSECTION
+  label_origin: DERIVED_GROUPING
+  n_cells: 682
+  at:
+    source: existing run
+    run: at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 2650 TH Prkcd Grin2c Glut_2
+      n_cells: 636
+      coverage: 1.0
+      purity: 0.66
+      f1: 0.8
+    - rank: 1
+      level: supertype
+      target: 0655 TH Prkcd Grin2c Glut_2
+      n_cells: 636
+      coverage: 0.99
+      purity: 0.66
+      f1: 0.79
+    - rank: 2
+      level: subclass
+      target: 151 TH Prkcd Grin2c Glut
+      n_cells: 682
+      coverage: 1.0
+      purity: 0.67
+      f1: 0.81
+    - rank: 3
+      level: class
+      target: 18 TH Glut
+      n_cells: 682
+      coverage: 1.0
+      purity: 0.67
+      f1: 0.81
+    note: Core and shell were scored against each other, so purity is their split of one target.
+- id: bakken2021_lgd_shell
+  kind: observation set within a cluster
+  name: Bakken 2021 LGd cells from the dLGN - Shell microdissection
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: FILTER
+    where:
+    - labelset: dissection_roi
+      label: dLGN - Shell
+    - labelset: cluster_label
+      label: LGd
+  within:
+  - GSE182211_mouse:LGd
+  identification_basis:
+  - ANATOMICAL_DISSECTION
+  label_origin: DERIVED_GROUPING
+  n_cells: 330
+  at:
+    source: existing run
+    run: at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 2650 TH Prkcd Grin2c Glut_2
+      n_cells: 325
+      coverage: 1.0
+      purity: 0.34
+      f1: 0.51
+    - rank: 1
+      level: supertype
+      target: 0655 TH Prkcd Grin2c Glut_2
+      n_cells: 325
+      coverage: 1.0
+      purity: 0.34
+      f1: 0.51
+    - rank: 2
+      level: subclass
+      target: 151 TH Prkcd Grin2c Glut
+      n_cells: 330
+      coverage: 1.0
+      purity: 0.33
+      f1: 0.49
+    - rank: 3
+      level: class
+      target: 18 TH Glut
+      n_cells: 330
+      coverage: 1.0
+      purity: 0.33
+      f1: 0.49
+    note: Core and shell were scored against each other, so purity is their split of one target.
+- id: bakken2021_dlgn_gaba
+  kind: cluster grouping
+  name: Bakken 2021 Chrna1-3 pooled (dLGN GABAergic)
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: ANY_OF
+    members:
+    - GSE182211_mouse:Chrna1
+    - GSE182211_mouse:Chrna2
+    - GSE182211_mouse:Chrna3
+  label_origin: DERIVED_GROUPING
+  grouping_rationale:
+    basis:
+    - SOURCE_STATES_EQUIVALENT
+    notes: The paper assigns Chrna1-3 to dLGN as its local interneurons.
+  n_cells: 452
+  at:
+    source: existing run
+    run: at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 3798 SCsg Gabrr2 Gaba_1
+      n_cells: 122
+      coverage: 0.34
+      purity: 1.0
+      f1: 0.5
+    - rank: 1
+      level: supertype
+      target: 0872 SCsg Gabrr2 Gaba_1
+      n_cells: 443
+      coverage: 1.0
+      purity: 1.0
+      f1: 1.0
+    - rank: 2
+      level: subclass
+      target: 213 SCsg Gabrr2 Gaba
+      n_cells: 452
+      coverage: 1.0
+      purity: 1.0
+      f1: 1.0
+    - rank: 3
+      level: class
+      target: 20 MB GABA
+      n_cells: 452
+      coverage: 1.0
+      purity: 0.76
+      f1: 0.86
+  member_at_supertype:
+    Chrna1:
+      rank: 1
+      level: supertype
+      target: 0872 SCsg Gabrr2 Gaba_1
+      n_cells: 146
+      coverage: 1.0
+      purity: 0.33
+      f1: 0.49
+    Chrna2:
+      rank: 1
+      level: supertype
+      target: 0872 SCsg Gabrr2 Gaba_1
+      n_cells: 243
+      coverage: 1.0
+      purity: 0.55
+      f1: 0.71
+    Chrna3:
+      rank: 1
+      level: supertype
+      target: 0872 SCsg Gabrr2 Gaba_1
+      n_cells: 54
+      coverage: 1.0
+      purity: 0.12
+      f1: 0.22
+- id: bakken2021_lgv_igl_gaba
+  kind: cluster grouping
+  name: Bakken 2021 GABA3-6 pooled (LGv/IGL GABAergic)
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: ANY_OF
+    members:
+    - GSE182211_mouse:GABA3
+    - GSE182211_mouse:GABA4
+    - GSE182211_mouse:GABA5
+    - GSE182211_mouse:GABA6
+  label_origin: DERIVED_GROUPING
+  grouping_rationale:
+    basis:
+    - CURATOR_JUDGEMENT
+    notes: Clusters the paper places in IGL/LGv, pooled to match the classical LGv/IGL GABAergic population; GABA2
+      left out as likely ZI.
+  n_cells: 269
+  at:
+    source: existing run
+    run: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 3668 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7
+      n_cells: 20
+      coverage: 0.09
+      purity: 1.0
+      f1: 0.16
+    - rank: 1
+      level: supertype
+      target: 0840 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7
+      n_cells: 41
+      coverage: 0.16
+      purity: 1.0
+      f1: 0.28
+    - rank: 2
+      level: subclass
+      target: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
+      n_cells: 143
+      coverage: 0.54
+      purity: 1.0
+      f1: 0.7
+    - rank: 3
+      level: class
+      target: 20 MB GABA
+      n_cells: 145
+      coverage: 0.54
+      purity: 0.24
+      f1: 0.34
+  member_at_supertype:
+    GABA3:
+      rank: 1
+      level: supertype
+      target: 0840 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7
+      n_cells: 40
+      coverage: 0.98
+      purity: 0.98
+      f1: 0.98
+    GABA4:
+      rank: 1
+      level: supertype
+      target: 0835 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2
+      n_cells: 13
+      coverage: 0.72
+      purity: 0.81
+      f1: 0.76
+    GABA5:
+      rank: 1
+      level: supertype
+      target: 0500 LGv-ZI Otx2 Gaba_5
+      n_cells: 32
+      coverage: 0.27
+      purity: 1.0
+      f1: 0.43
+    GABA6:
+      rank: 1
+      level: supertype
+      target: 0837 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
+      n_cells: 32
+      coverage: 0.41
+      purity: 0.97
+      f1: 0.57

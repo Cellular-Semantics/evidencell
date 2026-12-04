@@ -1,0 +1,18 @@
+id: dataset_GSE182211_mouse
+accessions:
+- GEO:GSE182211
+describing_paper: PMID:34473054
+n_cells: 2114
+labelsets:
+- name: class_label
+  kind: CLUSTER
+  origin: AUTHOR
+- name: cluster_label
+  kind: CLUSTER
+  origin: AUTHOR
+  parent_labelset: class_label
+- name: dissection_roi
+  kind: OBSERVATION
+  origin: AUTHOR
+  meaning: microdissection the cell was sorted from (an enrichment)
+small_taxonomy: GSE182211_mouse

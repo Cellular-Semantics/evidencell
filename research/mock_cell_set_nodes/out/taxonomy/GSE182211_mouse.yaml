@@ -1,0 +1,861 @@
+taxonomy_meta:
+  taxonomy_id: GSE182211_mouse
+  taxonomy_name: Bakken 2021 mouse LGN (SMART-seq v4)
+  dataset: dataset_GSE182211_mouse
+  species_id: NCBITaxon:10090
+  level_hierarchy:
+  - level_name: CLUSTER
+    rank: 0
+    labelset: cluster_label
+    count: 15
+    is_terminal: true
+  - level_name: CLASS
+    rank: 1
+    labelset: class_label
+    count: 3
+terms:
+- id: GSE182211_mouse:GABA
+  name: GABA
+  taxonomy_level: CLASS
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+- id: GSE182211_mouse:Glut
+  name: Glut
+  taxonomy_level: CLASS
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+- id: GSE182211_mouse:Non-Neuronal
+  name: Non-Neuronal
+  taxonomy_level: CLASS
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+- id: GSE182211_mouse:Chrna1
+  name: Chrna1
+  taxonomy_level: CLUSTER
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+  parent: GSE182211_mouse:GABA
+  n_cells: 146
+  anatomical_location:
+  - name_in_source: dLGN - Core
+    label: dorsal lateral geniculate nucleus (core)
+    cell_count: 126
+    cell_ratio: 0.86
+    method: dissection_roi (GEO metadata)
+  - name_in_source: dLGN - Shell
+    label: dorsal lateral geniculate nucleus (shell)
+    cell_count: 19
+    cell_ratio: 0.13
+    method: dissection_roi (GEO metadata)
+  - name_in_source: LP
+    label: lateral posterior nucleus of thalamus
+    cell_count: 1
+    cell_ratio: 0.01
+    method: dissection_roi (GEO metadata)
+  at:
+    source: existing run
+    run: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 3798 SCsg Gabrr2 Gaba_1
+      n_cells: 108
+      coverage: 0.87
+      purity: 0.89
+      f1: 0.88
+    - rank: 1
+      level: supertype
+      target: 0872 SCsg Gabrr2 Gaba_1
+      n_cells: 146
+      coverage: 1.0
+      purity: 0.33
+      f1: 0.49
+    - rank: 2
+      level: subclass
+      target: 213 SCsg Gabrr2 Gaba
+      n_cells: 146
+      coverage: 1.0
+      purity: 0.32
+      f1: 0.49
+    - rank: 3
+      level: class
+      target: 20 MB GABA
+      n_cells: 146
+      coverage: 1.0
+      purity: 0.24
+      f1: 0.39
+- id: GSE182211_mouse:Chrna2
+  name: Chrna2
+  taxonomy_level: CLUSTER
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+  parent: GSE182211_mouse:GABA
+  n_cells: 252
+  anatomical_location:
+  - name_in_source: dLGN - Core
+    label: dorsal lateral geniculate nucleus (core)
+    cell_count: 146
+    cell_ratio: 0.58
+    method: dissection_roi (GEO metadata)
+  - name_in_source: dLGN - Shell
+    label: dorsal lateral geniculate nucleus (shell)
+    cell_count: 95
+    cell_ratio: 0.38
+    method: dissection_roi (GEO metadata)
+  - name_in_source: LP
+    label: lateral posterior nucleus of thalamus
+    cell_count: 9
+    cell_ratio: 0.04
+    method: dissection_roi (GEO metadata)
+  - name_in_source: LGv
+    label: ventral lateral geniculate nucleus
+    cell_count: 2
+    cell_ratio: 0.01
+    method: dissection_roi (GEO metadata)
+  at:
+    source: existing run
+    run: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 3797 SCsg Gabrr2 Gaba_1
+      n_cells: 86
+      coverage: 0.45
+      purity: 0.76
+      f1: 0.56
+    - rank: 1
+      level: supertype
+      target: 0872 SCsg Gabrr2 Gaba_1
+      n_cells: 243
+      coverage: 1.0
+      purity: 0.55
+      f1: 0.71
+    - rank: 2
+      level: subclass
+      target: 213 SCsg Gabrr2 Gaba
+      n_cells: 252
+      coverage: 1.0
+      purity: 0.56
+      f1: 0.71
+    - rank: 3
+      level: class
+      target: 20 MB GABA
+      n_cells: 252
+      coverage: 1.0
+      purity: 0.42
+      f1: 0.59
+- id: GSE182211_mouse:Chrna3
+  name: Chrna3
+  taxonomy_level: CLUSTER
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+  parent: GSE182211_mouse:GABA
+  n_cells: 54
+  anatomical_location:
+  - name_in_source: dLGN - Core
+    label: dorsal lateral geniculate nucleus (core)
+    cell_count: 38
+    cell_ratio: 0.7
+    method: dissection_roi (GEO metadata)
+  - name_in_source: LP
+    label: lateral posterior nucleus of thalamus
+    cell_count: 14
+    cell_ratio: 0.26
+    method: dissection_roi (GEO metadata)
+  - name_in_source: LGv
+    label: ventral lateral geniculate nucleus
+    cell_count: 2
+    cell_ratio: 0.04
+    method: dissection_roi (GEO metadata)
+  at:
+    source: existing run
+    run: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 3797 SCsg Gabrr2 Gaba_1
+      n_cells: 21
+      coverage: 0.47
+      purity: 0.19
+      f1: 0.27
+    - rank: 1
+      level: supertype
+      target: 0872 SCsg Gabrr2 Gaba_1
+      n_cells: 54
+      coverage: 1.0
+      purity: 0.12
+      f1: 0.22
+    - rank: 2
+      level: subclass
+      target: 213 SCsg Gabrr2 Gaba
+      n_cells: 54
+      coverage: 1.0
+      purity: 0.12
+      f1: 0.21
+    - rank: 3
+      level: class
+      target: 20 MB GABA
+      n_cells: 54
+      coverage: 1.0
+      purity: 0.09
+      f1: 0.17
+- id: GSE182211_mouse:GABA1
+  name: GABA1
+  taxonomy_level: CLUSTER
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+  parent: GSE182211_mouse:GABA
+  n_cells: 54
+  anatomical_location:
+  - name_in_source: dLGN - Core
+    label: dorsal lateral geniculate nucleus (core)
+    cell_count: 32
+    cell_ratio: 0.59
+    method: dissection_roi (GEO metadata)
+  - name_in_source: LGv
+    label: ventral lateral geniculate nucleus
+    cell_count: 19
+    cell_ratio: 0.35
+    method: dissection_roi (GEO metadata)
+  - name_in_source: dLGN - Shell
+    label: dorsal lateral geniculate nucleus (shell)
+    cell_count: 3
+    cell_ratio: 0.06
+    method: dissection_roi (GEO metadata)
+  at:
+    source: existing run
+    run: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 1602 RT-ZI Gnb3 Gaba_5
+      n_cells: 21
+      coverage: 0.5
+      purity: 1.0
+      f1: 0.67
+    - rank: 1
+      level: supertype
+      target: 0435 RT-ZI Gnb3 Gaba_5
+      n_cells: 54
+      coverage: 1.0
+      purity: 1.0
+      f1: 1.0
+    - rank: 2
+      level: subclass
+      target: 093 RT-ZI Gnb3 Gaba
+      n_cells: 54
+      coverage: 1.0
+      purity: 1.0
+      f1: 1.0
+    - rank: 3
+      level: class
+      target: 12 HY GABA
+      n_cells: 54
+      coverage: 1.0
+      purity: 0.28
+      f1: 0.44
+- id: GSE182211_mouse:GABA2
+  name: GABA2
+  taxonomy_level: CLUSTER
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+  parent: GSE182211_mouse:GABA
+  n_cells: 26
+  anatomical_location:
+  - name_in_source: dLGN - Core
+    label: dorsal lateral geniculate nucleus (core)
+    cell_count: 20
+    cell_ratio: 0.77
+    method: dissection_roi (GEO metadata)
+  - name_in_source: dLGN - Shell
+    label: dorsal lateral geniculate nucleus (shell)
+    cell_count: 3
+    cell_ratio: 0.12
+    method: dissection_roi (GEO metadata)
+  - name_in_source: LGv
+    label: ventral lateral geniculate nucleus
+    cell_count: 3
+    cell_ratio: 0.12
+    method: dissection_roi (GEO metadata)
+  at:
+    source: existing run
+    run: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 1764 ZI Pax6 Gaba_7
+      n_cells: 12
+      coverage: 0.52
+      purity: 1.0
+      f1: 0.69
+    - rank: 1
+      level: supertype
+      target: 0465 ZI Pax6 Gaba_7
+      n_cells: 24
+      coverage: 0.92
+      purity: 1.0
+      f1: 0.96
+    - rank: 2
+      level: subclass
+      target: 101 ZI Pax6 Gaba
+      n_cells: 26
+      coverage: 1.0
+      purity: 0.57
+      f1: 0.72
+    - rank: 3
+      level: class
+      target: 12 HY GABA
+      n_cells: 26
+      coverage: 1.0
+      purity: 0.14
+      f1: 0.24
+- id: GSE182211_mouse:GABA3
+  name: GABA3
+  taxonomy_level: CLUSTER
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+  parent: GSE182211_mouse:GABA
+  n_cells: 42
+  anatomical_location:
+  - name_in_source: LGv
+    label: ventral lateral geniculate nucleus
+    cell_count: 31
+    cell_ratio: 0.74
+    method: dissection_roi (GEO metadata)
+  - name_in_source: dLGN - Core
+    label: dorsal lateral geniculate nucleus (core)
+    cell_count: 10
+    cell_ratio: 0.24
+    method: dissection_roi (GEO metadata)
+  - name_in_source: dLGN - Shell
+    label: dorsal lateral geniculate nucleus (shell)
+    cell_count: 1
+    cell_ratio: 0.02
+    method: dissection_roi (GEO metadata)
+  at:
+    source: existing run
+    run: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 3667 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7
+      n_cells: 19
+      coverage: 0.49
+      purity: 1.0
+      f1: 0.66
+    - rank: 1
+      level: supertype
+      target: 0840 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7
+      n_cells: 40
+      coverage: 0.98
+      purity: 0.98
+      f1: 0.98
+    - rank: 2
+      level: subclass
+      target: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
+      n_cells: 42
+      coverage: 1.0
+      purity: 0.29
+      f1: 0.45
+    - rank: 3
+      level: class
+      target: 20 MB GABA
+      n_cells: 42
+      coverage: 1.0
+      purity: 0.07
+      f1: 0.13
+- id: GSE182211_mouse:GABA4
+  name: GABA4
+  taxonomy_level: CLUSTER
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+  parent: GSE182211_mouse:GABA
+  n_cells: 19
+  anatomical_location:
+  - name_in_source: LGv
+    label: ventral lateral geniculate nucleus
+    cell_count: 17
+    cell_ratio: 0.89
+    method: dissection_roi (GEO metadata)
+  - name_in_source: dLGN - Shell
+    label: dorsal lateral geniculate nucleus (shell)
+    cell_count: 2
+    cell_ratio: 0.11
+    method: dissection_roi (GEO metadata)
+  at:
+    source: existing run
+    run: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 3645 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2
+      n_cells: 12
+      coverage: 0.67
+      purity: 1.0
+      f1: 0.8
+    - rank: 1
+      level: supertype
+      target: 0835 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2
+      n_cells: 13
+      coverage: 0.72
+      purity: 0.81
+      f1: 0.76
+    - rank: 2
+      level: subclass
+      target: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
+      n_cells: 19
+      coverage: 1.0
+      purity: 0.13
+      f1: 0.23
+    - rank: 3
+      level: class
+      target: 20 MB GABA
+      n_cells: 19
+      coverage: 1.0
+      purity: 0.03
+      f1: 0.06
+- id: GSE182211_mouse:GABA5
+  name: GABA5
+  taxonomy_level: CLUSTER
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+  parent: GSE182211_mouse:GABA
+  n_cells: 126
+  anatomical_location:
+  - name_in_source: LGv
+    label: ventral lateral geniculate nucleus
+    cell_count: 65
+    cell_ratio: 0.52
+    method: dissection_roi (GEO metadata)
+  - name_in_source: dLGN - Core
+    label: dorsal lateral geniculate nucleus (core)
+    cell_count: 38
+    cell_ratio: 0.3
+    method: dissection_roi (GEO metadata)
+  - name_in_source: dLGN - Shell
+    label: dorsal lateral geniculate nucleus (shell)
+    cell_count: 20
+    cell_ratio: 0.16
+    method: dissection_roi (GEO metadata)
+  - name_in_source: LP
+    label: lateral posterior nucleus of thalamus
+    cell_count: 3
+    cell_ratio: 0.02
+    method: dissection_roi (GEO metadata)
+  at:
+    source: existing run
+    run: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 1987 LGv-ZI Otx2 Gaba_5
+      n_cells: 11
+      coverage: 0.11
+      purity: 1.0
+      f1: 0.2
+    - rank: 1
+      level: supertype
+      target: 0500 LGv-ZI Otx2 Gaba_5
+      n_cells: 32
+      coverage: 0.27
+      purity: 1.0
+      f1: 0.43
+    - rank: 2
+      level: subclass
+      target: 109 LGv-ZI Otx2 Gaba
+      n_cells: 90
+      coverage: 0.73
+      purity: 1.0
+      f1: 0.84
+    - rank: 3
+      level: class
+      target: 12 HY GABA
+      n_cells: 111
+      coverage: 0.89
+      purity: 0.58
+      f1: 0.7
+- id: GSE182211_mouse:GABA6
+  name: GABA6
+  taxonomy_level: CLUSTER
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+  parent: GSE182211_mouse:GABA
+  n_cells: 82
+  anatomical_location:
+  - name_in_source: dLGN - Core
+    label: dorsal lateral geniculate nucleus (core)
+    cell_count: 42
+    cell_ratio: 0.51
+    method: dissection_roi (GEO metadata)
+  - name_in_source: dLGN - Shell
+    label: dorsal lateral geniculate nucleus (shell)
+    cell_count: 30
+    cell_ratio: 0.37
+    method: dissection_roi (GEO metadata)
+  - name_in_source: LGv
+    label: ventral lateral geniculate nucleus
+    cell_count: 10
+    cell_ratio: 0.12
+    method: dissection_roi (GEO metadata)
+  at:
+    source: existing run
+    run: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 3656 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
+      n_cells: 9
+      coverage: 0.13
+      purity: 0.9
+      f1: 0.23
+    - rank: 1
+      level: supertype
+      target: 0837 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
+      n_cells: 32
+      coverage: 0.41
+      purity: 0.97
+      f1: 0.57
+    - rank: 2
+      level: subclass
+      target: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
+      n_cells: 81
+      coverage: 1.0
+      purity: 0.57
+      f1: 0.72
+    - rank: 3
+      level: class
+      target: 20 MB GABA
+      n_cells: 81
+      coverage: 1.0
+      purity: 0.14
+      f1: 0.24
+- id: GSE182211_mouse:LGd
+  name: LGd
+  taxonomy_level: CLUSTER
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+  parent: GSE182211_mouse:Glut
+  n_cells: 1012
+  anatomical_location:
+  - name_in_source: dLGN - Core
+    label: dorsal lateral geniculate nucleus (core)
+    cell_count: 682
+    cell_ratio: 0.67
+    method: dissection_roi (GEO metadata)
+  - name_in_source: dLGN - Shell
+    label: dorsal lateral geniculate nucleus (shell)
+    cell_count: 330
+    cell_ratio: 0.33
+    method: dissection_roi (GEO metadata)
+  at:
+    source: existing run
+    run: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 2650 TH Prkcd Grin2c Glut_2
+      n_cells: 961
+      coverage: 1.0
+      purity: 1.0
+      f1: 1.0
+    - rank: 1
+      level: supertype
+      target: 0655 TH Prkcd Grin2c Glut_2
+      n_cells: 961
+      coverage: 0.99
+      purity: 1.0
+      f1: 1.0
+    - rank: 2
+      level: subclass
+      target: 151 TH Prkcd Grin2c Glut
+      n_cells: 1012
+      coverage: 1.0
+      purity: 0.84
+      f1: 0.91
+    - rank: 3
+      level: class
+      target: 18 TH Glut
+      n_cells: 1012
+      coverage: 1.0
+      purity: 0.84
+      f1: 0.91
+- id: GSE182211_mouse:LGv
+  name: LGv
+  taxonomy_level: CLUSTER
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+  parent: GSE182211_mouse:Glut
+  n_cells: 15
+  anatomical_location:
+  - name_in_source: LGv
+    label: ventral lateral geniculate nucleus
+    cell_count: 15
+    cell_ratio: 1.0
+    method: dissection_roi (GEO metadata)
+  at:
+    source: existing run
+    run: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 0071 L4/5 IT CTX Glut_1
+      n_cells: 7
+      coverage: 0.64
+      purity: 1.0
+      f1: 0.78
+    - rank: 1
+      level: supertype
+      target: 0023 L4/5 IT CTX Glut_1
+      n_cells: 8
+      coverage: 0.62
+      purity: 1.0
+      f1: 0.76
+    - rank: 2
+      level: subclass
+      target: 006 L4/5 IT CTX Glut
+      n_cells: 15
+      coverage: 1.0
+      purity: 1.0
+      f1: 1.0
+    - rank: 3
+      level: class
+      target: 01 IT-ET Glut
+      n_cells: 15
+      coverage: 1.0
+      purity: 1.0
+      f1: 1.0
+- id: GSE182211_mouse:LP
+  name: LP
+  taxonomy_level: CLUSTER
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+  parent: GSE182211_mouse:Glut
+  n_cells: 193
+  anatomical_location:
+  - name_in_source: LP
+    label: lateral posterior nucleus of thalamus
+    cell_count: 155
+    cell_ratio: 0.8
+    method: dissection_roi (GEO metadata)
+  - name_in_source: dLGN - Core
+    label: dorsal lateral geniculate nucleus (core)
+    cell_count: 31
+    cell_ratio: 0.16
+    method: dissection_roi (GEO metadata)
+  - name_in_source: dLGN - Shell
+    label: dorsal lateral geniculate nucleus (shell)
+    cell_count: 7
+    cell_ratio: 0.04
+    method: dissection_roi (GEO metadata)
+  at:
+    source: existing run
+    run: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 2664 TH Prkcd Grin2c Glut_6
+      n_cells: 67
+      coverage: 0.46
+      purity: 0.99
+      f1: 0.63
+    - rank: 1
+      level: supertype
+      target: 0659 TH Prkcd Grin2c Glut_6
+      n_cells: 99
+      coverage: 0.59
+      purity: 0.99
+      f1: 0.74
+    - rank: 2
+      level: subclass
+      target: 151 TH Prkcd Grin2c Glut
+      n_cells: 193
+      coverage: 1.0
+      purity: 0.16
+      f1: 0.28
+    - rank: 3
+      level: class
+      target: 18 TH Glut
+      n_cells: 193
+      coverage: 1.0
+      purity: 0.16
+      f1: 0.28
+- id: GSE182211_mouse:Oligo1
+  name: Oligo1
+  taxonomy_level: CLUSTER
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+  parent: GSE182211_mouse:Non-Neuronal
+  n_cells: 53
+  anatomical_location:
+  - name_in_source: dLGN - Core
+    label: dorsal lateral geniculate nucleus (core)
+    cell_count: 22
+    cell_ratio: 0.42
+    method: dissection_roi (GEO metadata)
+  - name_in_source: dLGN - Shell
+    label: dorsal lateral geniculate nucleus (shell)
+    cell_count: 16
+    cell_ratio: 0.3
+    method: dissection_roi (GEO metadata)
+  - name_in_source: LGv
+    label: ventral lateral geniculate nucleus
+    cell_count: 14
+    cell_ratio: 0.26
+    method: dissection_roi (GEO metadata)
+  - name_in_source: LP
+    label: lateral posterior nucleus of thalamus
+    cell_count: 1
+    cell_ratio: 0.02
+    method: dissection_roi (GEO metadata)
+  at:
+    source: existing run
+    run: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 5285 MOL NN_4
+      n_cells: 23
+      coverage: 0.52
+      purity: 1.0
+      f1: 0.69
+    - rank: 1
+      level: supertype
+      target: 1184 MOL NN_4
+      n_cells: 47
+      coverage: 0.9
+      purity: 1.0
+      f1: 0.95
+    - rank: 2
+      level: subclass
+      target: 327 Oligo NN
+      n_cells: 53
+      coverage: 1.0
+      purity: 0.82
+      f1: 0.9
+    - rank: 3
+      level: class
+      target: 31 OPC-Oligo
+      n_cells: 53
+      coverage: 1.0
+      purity: 0.57
+      f1: 0.73
+- id: GSE182211_mouse:Oligo2
+  name: Oligo2
+  taxonomy_level: CLUSTER
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+  parent: GSE182211_mouse:Non-Neuronal
+  n_cells: 28
+  anatomical_location:
+  - name_in_source: dLGN - Core
+    label: dorsal lateral geniculate nucleus (core)
+    cell_count: 13
+    cell_ratio: 0.46
+    method: dissection_roi (GEO metadata)
+  - name_in_source: dLGN - Shell
+    label: dorsal lateral geniculate nucleus (shell)
+    cell_count: 10
+    cell_ratio: 0.36
+    method: dissection_roi (GEO metadata)
+  - name_in_source: LGv
+    label: ventral lateral geniculate nucleus
+    cell_count: 4
+    cell_ratio: 0.14
+    method: dissection_roi (GEO metadata)
+  - name_in_source: LP
+    label: lateral posterior nucleus of thalamus
+    cell_count: 1
+    cell_ratio: 0.04
+    method: dissection_roi (GEO metadata)
+  at:
+    source: existing run
+    run: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 5269 OPC NN_1
+      n_cells: 24
+      coverage: 0.92
+      purity: 1.0
+      f1: 0.96
+    - rank: 1
+      level: supertype
+      target: 1179 OPC NN_1
+      n_cells: 27
+      coverage: 0.96
+      purity: 1.0
+      f1: 0.98
+    - rank: 2
+      level: subclass
+      target: 326 OPC NN
+      n_cells: 28
+      coverage: 1.0
+      purity: 1.0
+      f1: 1.0
+    - rank: 3
+      level: class
+      target: 31 OPC-Oligo
+      n_cells: 28
+      coverage: 1.0
+      purity: 0.3
+      f1: 0.46
+- id: GSE182211_mouse:Oligo3
+  name: Oligo3
+  taxonomy_level: CLUSTER
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+  parent: GSE182211_mouse:Non-Neuronal
+  n_cells: 12
+  anatomical_location:
+  - name_in_source: dLGN - Core
+    label: dorsal lateral geniculate nucleus (core)
+    cell_count: 6
+    cell_ratio: 0.5
+    method: dissection_roi (GEO metadata)
+  - name_in_source: dLGN - Shell
+    label: dorsal lateral geniculate nucleus (shell)
+    cell_count: 3
+    cell_ratio: 0.25
+    method: dissection_roi (GEO metadata)
+  - name_in_source: LGv
+    label: ventral lateral geniculate nucleus
+    cell_count: 2
+    cell_ratio: 0.17
+    method: dissection_roi (GEO metadata)
+  - name_in_source: LP
+    label: lateral posterior nucleus of thalamus
+    cell_count: 1
+    cell_ratio: 0.08
+    method: dissection_roi (GEO metadata)
+  at:
+    source: existing run
+    run: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    best_by_level:
+    - rank: 0
+      level: cluster
+      target: 5272 COP NN_1
+      n_cells: 2
+      coverage: 0.29
+      purity: 1.0
+      f1: 0.44
+    - rank: 1
+      level: supertype
+      target: 1181 COP NN_1
+      n_cells: 11
+      coverage: 0.92
+      purity: 1.0
+      f1: 0.96
+    - rank: 2
+      level: subclass
+      target: 327 Oligo NN
+      n_cells: 12
+      coverage: 1.0
+      purity: 0.18
+      f1: 0.31
+    - rank: 3
+      level: class
+      target: 31 OPC-Oligo
+      n_cells: 12
+      coverage: 1.0
+      purity: 0.13
+      f1: 0.23
