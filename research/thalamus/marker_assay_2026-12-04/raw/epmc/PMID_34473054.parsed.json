@@ -1,0 +1,830 @@
+{
+ "abstract": "AbstractAbundant evidence supports the presence of at least three distinct types of thalamocortical (TC) neurons in the primate dorsal lateral geniculate nucleus (dLGN) of the thalamus, the brain region that conveys visual information from the retina to the primary visual cortex (V1). Different types of TC neurons in mice, humans, and macaques have distinct morphologies, distinct connectivity patterns, and convey different aspects of visual information to the cortex. To investigate the molecular underpinnings of these cell types, and how these relate to differences in dLGN between human, macaque, and mice, we profiled gene expression in single nuclei and cells using RNA-sequencing. These efforts identified four distinct types of TC neurons in the primate dLGN: magnocellular (M) neurons, parvocellular (P) neurons, and two types of koniocellular (K) neurons. Despite extensively documented morphological and physiological differences between M and P neurons, we identified few genes with significant differential expression between transcriptomic cell types corresponding to these two neuronal populations. Likewise, the dominant feature of TC neurons of the adult mouse dLGN is high transcriptomic similarity, with an axis of heterogeneity that aligns with core vs. shell portions of mouse dLGN. Together, these data show that transcriptomic differences between principal cell types in the mature mammalian dLGN are subtle relative to the observed differences in morphology and cortical projection targets. Finally, alignment of transcriptome profiles across species highlights expanded diversity of GABAergic neurons in primate versus mouse dLGN and homologous types of TC neurons in primates that are distinct from TC neurons in mouse.Research organism: Human, Mouse, Other",
+ "paragraphs": [
+  {
+   "path": "Introduction",
+   "methods_like": false,
+   "text": "The dorsal lateral geniculate nucleus (dLGN/LGd) of the thalamus receives visual information from the retina and projects to the primary visual cortex (V1/VISp) (Jones, 2007) via excitatory thalamocortical (TC) projection neurons. In addition, the dLGN receives modulatory inputs from diverse structures including V1, thalamic reticular nucleus, and brainstem nuclei that play an important role in visual processing and spatial awareness (Saalmann and Kastner, 2011; Ling et al., 2015; Okigawa et al., 2021). dLGN also contains GABAergic interneurons, which tune visual responses by providing feedforward inhibition to TC neurons and have dual developmental origins (Jager et al., 2021) and variable electrophysiological properties (Leist et al., 2016)."
+  },
+  {
+   "path": "Introduction",
+   "methods_like": false,
+   "text": "In mammals with high visual acuity, including primates, carnivores, and some rodents (e.g., squirrel), dLGN is composed of three classes of TC neurons that are anatomically segregated into layers (Sherman, 2020). The three groups of TC neurons represent a well-documented example of distinct cell types that transmit parallel information streams in the central nervous system. In the non-human primate and cat, these cells differ dramatically in size, receive input from different types of retinal ganglion cells (RGCs), innervate different layers of V1, and respond preferentially to distinct features of visual stimuli (Livingstone and Hubel, 1988; Callaway, 2005). Magnocellular (M) TC neurons have large somata, receive input from rod photoreceptors, have larger receptive fields, provide higher contrast gain, and project to layer 4Cα of V1. In contrast, parvocellular (P) TC neurons receive input from cone photoreceptors, have smaller receptive fields, lower contrast gain, and project to layer 4Cβ of V1 (Reid and Shapley, 2002; Jeffries et al., 2014). The cell bodies of koniocellular (K) TC neurons reside in thin layers in between the M and P layers. At least some K neurons receive input from short-wavelength cones and project to layers 2–3 of V1 (Hendry and Reid, 2000). M, P, and K neurons express distinct marker genes in macaque, although M and P neurons are surprisingly similar based on bulk microarray profiling of dissected M and P layers (Murray et al., 2008)."
+  },
+  {
+   "path": "Introduction",
+   "methods_like": false,
+   "text": "Although macaque and human differ from mice in visual acuity and color vision, the structure of the visual system is broadly conserved across species (Huberman and Niell, 2011). Like in primates, RGCs provide convergent input to dLGN TC neurons in mice (Peng et al., 2019). The mouse dLGN is not clearly laminated but can be divided into two subregions – core and shell – that receive different retinal input and project to different layers of V1 (Román Rosón et al., 2019). Shell neurons preferentially receive input from direction-selective RGCs and project to layers 1–3 of V1, whereas core neurons mostly receive input from non-direction-selective RGCs and project to layer 4 (Cruz-Martín et al., 2014; Seabrook et al., 2017). In addition, based on their dendritic morphology, the dLGN neurons have been classified into X, Y, and W types (Krahe et al., 2011). The correspondence between projection targets and local dendritic morphology has not been established, and it is unknown whether transcriptomically distinct populations of TC neurons exist in mouse dLGN."
+  },
+  {
+   "path": "Introduction",
+   "methods_like": false,
+   "text": "Recent advances in single-cell and single-nucleus RNA-sequencing (scRNA-seq and snRNA-seq) provide a powerful, complementary approach to anatomical studies to delineate and distinguish types of neurons on the basis of their genome-wide gene expression profiles (Darmanis et al., 2015; Zeisel et al., 2015; Tasic et al., 2016; Saunders et al., 2018; Tasic et al., 2018; Zeisel et al., 2018; Hodge et al., 2019; Bakken et al., 2020). These techniques can be used to examine the conserved and unique features of cell types in different species (La Manno et al., 2016; Hodge et al., 2019; Bakken et al., 2020; Krienen et al., 2020). For this study, we profiled single-nucleus (sn) or single-cell (sc) transcriptomes of dLGN of adult human, macaque, and mouse. For each species, we defined transcriptomic cell types and characterized their proportions, spatial distributions, and marker genes by sc/snRNA-seq. We also aligned RNA-seq data across species to determine the conservation of GABAergic interneuron types, correspondence of mouse core- and shell-enriched TC neurons to primate M, P, and K types, and primate specializations associated with their exceptional vision."
+  },
+  {
+   "path": "Results > Single-cell and -nucleus transcriptomic profiling",
+   "methods_like": false,
+   "text": "We used our previously described experimental approach (Tasic et al., 2016; Bakken et al., 2018; Tasic et al., 2018; Hodge et al., 2019; Figure 1, Materials and methods) to isolate and transcriptomically profile nuclei from macaque (Macaca nemestrina and Macaca fascicularis) and human dLGN, as well as cells from mouse dLGN. Nuclei were collected from microdissected anatomically defined regions: M or P layers of non-human primate dLGN; K, M, or P layers of human dLGN; and shell or core of mouse dLGN. We note that the microdissections are imperfect and likely include neighboring regions. This is especially evident for the K layers, which are very thin; their dissections inevitably included cells from neighboring M and P layers. Adjacent thalamic nuclei were also sampled, including ventral pulvinar from a single macaque donor, and lateral posterior (LP) and ventral lateral geniculate (LGv) nuclei from several mice. Single cells or nuclei were isolated by Fluorescence-Activated Cell Sorting (FACS) and enriched for neurons based on labeling with neuronal markers (NeuN in primates and tdTomato [tdT] in mouse). All single cells and nuclei were processed with SMART-seq v4 (Clontech) and Nextera XT (Illumina) and sequenced on HiSeq 2500 (Illumina). RNA-seq reads were aligned to corresponding genomes using the STAR aligner (Dobin et al., 2013). Gene expression was quantified as the sum of intronic and exonic reads per gene, normalized as counts per million (CPM), and log2-transformed as previously described (Tasic et al., 2018; Hodge et al., 2019). The Seurat v3 R package was used for clustering (Butler et al., 2018; Stuart et al., 2019) (Materials and methods). We report on 2003 macaque, 1209 human, and 2118 mouse QC-qualified single-cell and -nucleus transcriptomes with cluster-assigned identity (Figure 1—figure supplement 1A, Supplementary file 1). Samples were sequenced to a median depth of 1.3 million reads/nucleus for macaque, 2.4 million reads/nucleus for human, and 2.5 million reads/cell for mouse (Figure 1—figure supplement 1B). Median gene detection in macaque and human nuclei (~6000 and 6200, respectively) is lower than in mouse cells (~9000, respectively) (Figure 1—figure supplement 1C)."
+  },
+  {
+   "path": "Results > Single-cell and -nucleus transcriptomic profiling > [figure caption]",
+   "methods_like": false,
+   "text": "Experimental and data analysis workflow.Dorsal lateral geniculate nucleus (dLGN) was dissected from postmortem human brain and acutely collected macaque and mouse brain according to the Allen Brain Atlas. Each sample was used to obtain single-cell or -nucleus suspensions. Individual cells or nuclei were sorted into eight-well strip PCR tubes by FACS and lysed. SMART-Seq v4 was used to reverse-transcribe and amplify full-length cDNAs. cDNAs were then tagmented by Nextera XT, PCR-amplified, and processed for Illumina sequencing. Initial clustering of single-cell or single-nucleus transcriptomes was performed independently for human, macaque and mouse. To further distinguish M and P types, the human data wereclustered with the macaque data. For cross-species comparison, macaque, human, and mouse data were co-clustered withSeurat v3."
+  },
+  {
+   "path": "Results > Transcriptomic cell types in macaque dLGN and pulvinar",
+   "methods_like": false,
+   "text": "Single nuclei were isolated from three macaque donors across two species from dLGN and pulvinar. The nuclei were subjected to snRNA-seq, mapped to the Macaca mulatta genome, clustered with Seurat, and the relationship among clusters was explored in 2D-UMAP projections. This projection revealed heterogeneity within clusters that is driven by donor identity (Figure 2—figure supplement 1A). 1026–1438 genes were significantly differentially expressed (greater than twofold change, FDR < 0.01) between pairs of donors for glutamatergic neurons. Based on ontology enrichment analysis, these genes were associated with neuronal signaling and connectivity and not with metabolic or activity-dependent processes (Supplementary files 2 and 3)."
+  },
+  {
+   "path": "Results > Transcriptomic cell types in macaque dLGN and pulvinar",
+   "methods_like": false,
+   "text": "To explore cell-type diversity shared across donors, we used the fastMNN implementation of Mutual Nearest Neighbors (MNN), which enables more accurate integration of imbalanced datasets compared to canonical correlation analysis (CCA) (Haghverdi et al., 2018; Figure 2—figure supplement 1B, Materials and methods). By removing donor-specific signatures, we defined nine shared neuronal types in macaque dLGN (Figure 2A, B, Figure 2—figure supplement 1C). We assigned cell-type identities based on known marker genes and dissection location (Figure 2—figure supplement 1D). The neuronal taxonomy has two major branches, GABAergic and glutamatergic (Figure 2A), that further branch into four and five types, respectively. We identified two distinct K types (Kap and Kp, Figure 2A) that express K-specific markers CAMK2A and PRKCG (Murray et al., 2008). The Kp-type selectively expresses PENK (Supplementary file 4). PENK-expressing cells are enriched in posterior K1 and K2 layers (Figure 2—figure supplement 1E)."
+  },
+  {
+   "path": "Results > Transcriptomic cell types in macaque dLGN and pulvinar > [figure caption]",
+   "methods_like": false,
+   "text": "Neuronal cell-type taxonomy of macaque dorsal lateral geniculate nucleus (dLGN) and pulvinar by snRNA-seq.(A) Top: Neuronal cell-type taxonomy based on median cluster gene expression of 2000 differentially expressed genes in 2003 nuclei from three donors across two macaque species. Known marker genes and dissection location were used to assign molecular cluster identity. Numbers of nuclei in each cluster are indicated at the bottom of the dendrogram. Bottom: gene expression dot plot showing the relative expression of marker genes (y-axis) across all clusters (x-axis). The color intensity of the dots represents the average expression level, whereas the size of the dot represents the proportion of cells expressing the gene. (B) UMAP representation of macaque dLGN neurons colored by cluster. (C) Heatmap of RNA-seq expression z-scores computed for the top 60 differentially expressed genes expressed (p adj<0.05, log2(fold change) > 1) between the M and P clusters. Each column in the heatmap is an individual nucleus."
+  },
+  {
+   "path": "Results > Transcriptomic cell types in macaque dLGN and pulvinar",
+   "methods_like": false,
+   "text": "The Pulv cluster corresponds to pulvinar TC neurons and expresses GRIK3 and LHX2 (Figure 2A, Supplementary file 4; Jones and Rubenstein, 2004). The M projection neurons express previously reported markers ABHD17A (FAM108A), BRD4, CRYAB, EEF1A2, IL15RA, KCNA1, NEFM, PPP2R2C, and SFRP2 (Murray et al., 2008), and P projection neurons express FOXP2 (Iwai et al., 2013) and TCF7L2 (Murray et al., 2008). We also identified many novel M and P markers that are shared across donors (Figure 2C)."
+  },
+  {
+   "path": "Results > Transcriptomic cell types in human dLGN",
+   "methods_like": false,
+   "text": "We define six neuronal and four non-neuronal types in human dLGN (Figure 3A, B, Figure 3—figure supplement 1A–C) by transcriptomically profiling individual nuclei isolated from three postmortem donors using the same methods as described above for macaque. The neuronal taxonomy has two major branches: GABAergic and glutamatergic, which further branch into three types each (Figure 3A). Based on the expression of glutamatergic markers and K-specific markers (CALB1, CAMK2A, and PRKCG, Figure 3A, Supplementary file 4), two K types, Kap and Kp, could be identified (Hendry and Reid, 2000; Murray et al., 2008). Similar to the K types identified in macaque, the PENK-expressing K type (Kp) is limited to posterior K1 and K2 layers (Figure 3—figure supplement 1D). The remaining glutamatergic nuclei belong to a single cluster to which we assign the MP projection neuron identity based on the following observations: (1) it is the most numerous glutamatergic type that expresses the known M/P marker gene PVALB (Figure 3A; Yan et al., 1996), (2) it does not express K markers CALB1, CAMK2A, and PRKCG, and (3) it contains cells derived from both M and P layer dissections (Figure 3—figure supplement 2A)."
+  },
+  {
+   "path": "Results > Transcriptomic cell types in human dLGN > [figure caption]",
+   "methods_like": false,
+   "text": "Neuronal cell-type taxonomy of human dorsal lateral geniculate nucleus (dLGN) by snRNA-seq.(A) Top: Cell-type taxonomy based on median cluster gene expression of 2000 differentially expressed genes and 946 nuclei from three donors. Known marker genes were used for cluster identity assignment. Numbers of nuclei in each cluster are indicated at the bottom of the dendrogram. Bottom: gene expression dot plot showing the relative expression of marker genes (y-axis) across all clusters (x-axis). (B) UMAP representation of human dLGN neurons colored by cluster. (C) UMAP representation of neurons within the MP cluster, colored by donor. (D) 32 single-nucleus marker genes show consistent enrichment between M and P dissections in three donors. Select marker genes that are differentially expressed (p adj<0.05, log2(fold change) > 1) are highlighted. (E) UMAP representation of joint analysis of human MP and macaque M and P nuclei using canonical correlation analysis (CCA). The macaque nuclei are labeled based on cluster identity defined by the macaque snRNA-seq clusteranalysis, whereas the human nuclei within the MP cluster are labeled by dissection ROI. (F, G) UMAP representation, as in panel (G), showing expression of the P marker FOXP2 (F) or the M marker ROBO2 in the macaque and human MP clusters (G)."
+  },
+  {
+   "path": "Results > Transcriptomic cell types in human dLGN",
+   "methods_like": false,
+   "text": "We detect donor-related heterogeneity in the human MP cluster (Figure 3C). This heterogeneity is unlikely due to sampling different subregions of dLGN across donors because we did not find any significantly differentially expressed genes between anterior and posterior dLGN dissected from individual donors (Figure 3—figure supplement 2B). 877–1324 genes were significantly differentially expressed genes between pairs of human donors and were associated with ribosomal processing rather than neuronal function (Supplementary files 2 and 3). 130 of these genes were reported as upregulated in postmortem versus acute neurosurgical tissue (Hodge et al., 2019). These results suggest that dLGN tissue had variable quality across human donors, which limited discrimination of M and P cell populations. We were able to directly compare donor effects on gene expression in dLGN and cortex because the same donor brains were sampled in this study and our published study on cortical middle temporal gyrus (Hodge et al., 2019). Interestingly, only 456 genes were differentially expressed between donors for the most variable glutamatergic subclass, L2/3 IT neurons. This represents 40% of the differences seen in dLGN excitatory neurons for the same donors. Many factors could contribute to regional differences in donor effects, including sensitivity to tissue processing, differential heterogeneity in cell states, or cell type-dependent effects of genetic background and environment."
+  },
+  {
+   "path": "Results > Transcriptomic cell types in human dLGN",
+   "methods_like": false,
+   "text": "Next, we looked for signatures of M and P types within individual donors. Among the MP nuclei from one donor, we observe a continuum of nuclei between M and P dissections (Figure 3—figure supplement 2C). To examine this continuum in more detail, we analyzed co-clustering matrices, which define how often nuclei are placed in the same cluster after 100 iterations of clustering. In all three donors, these co-clustering matrices show substructure within the MP type that corresponds to M and P dissections (Figure 3—figure supplement 2B). Examination of MP cells within each donor and comparison to joint donor signatures shows that many genes are consistently differentially expressed between M and P neurons (Figure 3D). We also confirmed expression of select marker genes in appropriate layers by RNA in situ hybridization (ISH) (Figure 3—figure supplement 2E, F), including newly discovered markers for M (CRH and SUSD2), P (EPHA7), or M and P (BTLN9) neurons."
+  },
+  {
+   "path": "Results > Transcriptomic cell types in human dLGN",
+   "methods_like": false,
+   "text": "The gene expression differences between glutamatergic neurons from M and P dissections in some of the human donors were subtle, but they were clearly observable in the macaque dataset (Figure 2D, Figure 3—figure supplement 2G). We therefore wondered if the MP continuum in human would align with the M and P cluster division in macaque. To investigate this possibility, we examined human nuclei and batch-corrected macaque nuclei together by employing CCA in Seurat v3. After the cross-species integration, the macaque M and P clusters remained well segregated, whereas the nuclei from the human MP cluster still formed a continuum. Encouragingly, the human MP continuum aligned with the macaque M and P clusters; that is, the human M-pole nuclei aligned with the macaque M cluster, and likewise, the human P-pole nuclei aligned with the macaque P cluster (Figure 3E). This alignment indicates that there is a shared signature between species in the M/P cell populations. FOXP2 is a robust marker of P neurons (Iwai et al., 2013) and is enriched in the macaque P cluster and overlapping nuclei in the human MP cluster (Figure 3F) compared to other nuclei. Likewise, ROBO2 is enriched in the macaque M cluster and overlapping human nuclei (Figure 3G). Despite the differences among donors, species, and nuclear quality, integration of transcriptomic data enabled us to identify a common axis of gene expression variation that is conserved among macaque and human and aligns with the previously defined M/P anatomical axis."
+  },
+  {
+   "path": "Results > Transcriptomic cell types in mouse dLGN, LP, and LGv",
+   "methods_like": false,
+   "text": "To profile cells from mouse dLGN while examining the reported diversity in TC neurons (Krahe et al., 2011; Cruz-Martín et al., 2014), we performed dissections that enriched for core and shell regions of dLGN. As noted before for macaque and human tissue, the microdissections are imperfect and should be considered enrichments for dissected regions of interest. We identified 12 neuronal and 3 non-neuronal types from mouse dLGN dissections (Figure 4A, B, Figure 4—figure supplement 1A–C). The 12 neuronal types could be further divided into 9 GABAergic and 3 glutamatergic types. However, due to the small size of dLGN in mice, we suspected that some of these types likely originated from neighboring areas that could not be clearly separated by microdissections. Therefore, as controls, we also profiled single cells from nearby thalamic nuclei, LP, and LGv. To assign anatomical location to clusters, we identified differentially expressed genes selective to each cluster and then examined expression patterns of these marker genes in the Allen Brain Atlas RNA ISH data (Lein et al., 2007; Supplementary file 4). Based on these marker genes, we assigned three GABAergic types to dLGN, whereas the remaining GABAergic types were likely from adjacent thalamic nuclei, including LP, LGv, and the reticular thalamic nucleus (RT, Figure 4C). Based on the dissection area as well as the differentially expressed genes, all glutamatergic cells from dLGN belong to a single cluster ‘dLGN’ (Figure 4A–C, Figure 4—figure supplement 1D). Cells within this cluster are not homogeneous, with the major axis of gene expression variation corresponding to the core vs. shell anatomical axis (Figure 4D, Supplementary file 5). These expression differences do not appear to be activity-dependent since there was minimal overlap with genes recently reported to be up- or downregulated in response to visual stimuli in mouse dLGN relay neurons (Cheadle et al., 2018). To confirm this anatomical and gene expression heterogeneity in situ, we identified differentially expressed genes between cells isolated from shell and core of dLGN (Figure 4E) and validated expression of a subset of genes by multiplexed RNA ISH (Figure 4F, Figure 4—figure supplement 1E, F). We confirm our scRNA-seq findings that neurons in the shell express higher levels of Necab1 and Calb1, and neurons in the core more highly express Pvalb and Scnn1a. A small subset of neurons co-express Pvalb and Necab1, suggesting that there are ‘intermediate’ cells in dLGN that share shell- and core-like properties. In agreement with this finding, Calb1 protein has been previously reported to be more highly expressed in the dLGN shell compared to the core as measured by immunohistochemical labeling (Grubb and Thompson, 2004)."
+  },
+  {
+   "path": "Results > Transcriptomic cell types in mouse dLGN, LP, and LGv > [figure caption]",
+   "methods_like": false,
+   "text": "Neuronal cell-type taxonomy of mouse dorsal lateral geniculate nucleus (dLGN) and nearby regions by scRNA-seq.(A) Top: hierarchical taxonomy based on median cluster gene expression of >2000 differentially expressed genes and 2020 cells. Known and newly discovered marker genes were used to assign molecular cluster identity. Bottom: gene expression dot plot showing the relative expression of marker genes (y-axis) across all clusters (x-axis). (B) UMAP representation of mouse dLGN neurons colored by cluster. (C) Schematic representation of the relevant thalamic nuclei in the mouse brain with colored dots representing cell types identified in this study. Based on cell-type-specific marker expression and using the Allen Brain Atlas in situ hybridization (ISH) data, the anatomical location of cell types could be determined. (D) UMAP representation of neurons from the dLGN cluster colored by dissection ROI. The density plot in the margin shows the distribution of cells dissected from mouse dLGN-core (dark purple) and mouse dLGN-shell (light purple) along the x- and y-axes. (E) Heatmap of RNA-seq expression z-scores computed for the top 30 differentially expressed genes expressed (p adj<0.05, log2(fold change) > 1) between cells obtained from dLGN shell and core dissections belonging to dLGN cluster. The gene highlighted in red is confirmed by ISH in panel F. Each column in the heatmap is an individual sample. (F) Confirmation of differential expression of Pvalb and Necab1 between shell and core of mouse dLGN by single-molecule fluorescence ISH by RNAscope."
+  },
+  {
+   "path": "Results > Cross-species analysis of neuronal cell types in dLGN",
+   "methods_like": false,
+   "text": "To examine cross-species correspondence of transcriptomic cell types, we integrated the macaque and human snRNA-seq datasets with the mouse scRNA-seq dataset using CCA in Seurat v3 (Figure 5A–C) for a dataset of n = 4979 neurons. We included data from all thalamic nuclei to assess similarities of cell populations across regions and species. 2D-UMAP projections show extensive intermingling of GABAergic types across the three species and more separation between glutamatergic types (Figure 5B, C). To assess the correspondence, we generated an integrated taxonomy of the cell types (n = 17) identified by analysis of each species independently and compared this to the integrated clustering result (n = 10 cell types, Figure 5D). The integrated taxonomy has two major branches: GABAergic and glutamatergic. The integrated GABAergic class contains 16 species-specific types that map to 4 integrated types (Figure 5D, Figure 5—figure supplement 1A). Cluster 8 from the integrated taxonomy contains only cells from the mouse GABA1 type. This type represents highly distinct RT neurons (Figure 4B, C) that were not sampled in primates and were profiled in mice likely due to imperfect dissections. The mouse GABAergic types can be roughly divided into two groups based on the expression of key transcriptional regulators (Sox14, Lef1, Otx2, Nkx2-2, and Dlx5) that reflect their developmental origin in the midbrain (Sox14+) or forebrain (Sox14-) (Scholpp and Lumsden, 2010; Jager et al., 2021). All mouse GABAergic types in dLGN and some types in the ventrolateral geniculate nucleus (LGv) and the intergeniculate leaflet (IGL) express Sox14, which is consistent with previous reports (Sellers et al., 2014; Jager et al., 2016). Similarly, two macaque and two human GABAergic types express SOX14 and are homologous to the Chrna6/Sox14-expressing GABAergic dLGN types in mouse and form a distinct branch in the integrated taxonomy (Figure 5D). A second GABAergic branch includes the macaque GABA1 type, human GABA1 type, and mouse GABA2-6 types that are defined by expression of Npy, Nkx2-2, and Dlx1/2/5/6 (Figure 5—figure supplement 1B–D). Interestingly, the mouse GABA2-6 types are not found in dLGN but are located only in the adjacent thalamic nuclei; IGL, LGv, and LP (Figure 4C). In human, the forebrain-derived GABA1 type was validated to be localized to dLGN based on RNA ISH (Figure 5—figure supplement 1E) and represents ~40% of GABAergic neurons. In contrast, in the macaque, the forebrain-derived GABA1 type represents only ~15% of GABAergic neurons in dLGN (Figure 2A, Figure 5—figure supplement 1F). In summary, we identify two major groups of GABAergic neurons that have distinct embryonic origins and are conserved across species with different proportions in dLGN."
+  },
+  {
+   "path": "Results > Cross-species analysis of neuronal cell types in dLGN > [figure caption]",
+   "methods_like": false,
+   "text": "Cross-species integrative analysis.(A–C) All 4978 neurons from macaque, human, and mouse were integrated using Seurat v3. UMAP representation of the integrative analysis colored by integrated cluster call (A), colored by species (B), or colored by species-independent cluster call (C). (D) Correspondence of species-specific clustering and integrative clustering. The heatmap illustrates the proportion of the species-specific cell types contributing to the integrated cluster. The region color bar indicates the location of cell types in dorsal lateral geniculate nucleus (dLGN) (black) or in adjacent thalamic nuclei (gray). (E) Representation of glutamatergic neurons selected from UMAP as represented in panels (A) and (B) colored by dissection ROI. The density plot in the margin shows the distribution of cells dissected from mouse dLGN-core (dark purple) and mouse dLGN-shell (light purple) along the x- and y-axes. (F) Heatmap showing the Spearman correlation coefficient of the gene expression along the UMAP axes represented in panel (C) per species. For each axis, the top 30 genes are shown."
+  },
+  {
+   "path": "Results > Cross-species analysis of neuronal cell types in dLGN",
+   "methods_like": false,
+   "text": "Glutamatergic types did not align as clearly across species as GABAergic types, and mouse types were particularly distinct (Figure 5C, D). Homologies between macaque and human types, including K subtypes, were better resolved when mouse cells were excluded (Figure 5—figure supplement 1G). As expected, glutamatergic mouse LGv neurons clustered separately because this region was not sampled in primates. Transcriptomic signatures of mouse LP neurons resembled macaque inferior pulvinar neurons, located in what is considered the homologous structure in primates (Harting et al., 1972; Baldwin et al., 2017), as well as closely related K neurons. Like the integration of human and macaque data shown in Figure 3F, the human MP cells form a gradient along one axis with the macaque M and P types populating the distinct ends of that same gradient (Figure 5C–E). However, the mouse dLGN cluster variation not only aligns with this gradient of macaque and human M/P types, but rather spans both the continuum between the M and P types along UMAP axis 2 and the continuum between M/P and K/pulvinar/LP types on UMAP axis 1 (Figure 5E). Intriguingly, more shell- than core-dissected neurons from mouse dLGN resembled K/pulvinar neurons, consistent with reported similarities in their connectivity (Bickford et al., 2015). For each species, we correlated gene expression with position along these axes and found many genes with graded expression changes along both axes. There is clear conservation in the expression pattern of genes like ROBO2, FOXP2, and CAMK2A along UMAP axis 1, corresponding to the M/P to K/pulvinar difference (Figure 5F). These data show that despite conservation of cell types in the mature dLGN across species, there exist prominent differences in gene expression and cell-type proportions."
+  },
+  {
+   "path": "Discussion",
+   "methods_like": false,
+   "text": "We used unsupervised clustering to define transcriptomic cell types in a well-studied part of the mammalian thalamus, dLGN, for human, macaque, and mouse. We examined the correspondence of excitatory TC neurons to previously described morphological, connectional, and physiological differences (Hendry and Reid, 2000; Krahe et al., 2011; Cruz-Martín et al., 2014) and identified cell-type homologies across species."
+  },
+  {
+   "path": "Discussion",
+   "methods_like": false,
+   "text": "We find that primate K neurons are transcriptomically clearly distinguishable from their M and P counterparts, consistent with previous results (reviewed in Hendry and Reid, 2000). Moreover, we identify two transcriptomic types of K neurons that may correspond to two populations reported in macaque that have distinct laminar distributions in dLGN and projection patterns in V1 (Casagrande et al., 2007). We also find that K neurons are more transcriptomically similar to inferior pulvinar neurons than to M or P neurons. This is consistent with their shared inputs from retina and superior colliculus and cortical projection targets (Huo et al., 2019) and supports a close functional relationship between K neurons and inferior pulvinar. M and P neurons are transcriptomically similar to each other in both macaque and human."
+  },
+  {
+   "path": "Discussion",
+   "methods_like": false,
+   "text": "In contrast to primate, TC neurons in mouse dLGN cannot be grouped into discrete types based on gene expression, although many genes show graded expression differences between core and shell regions. Similar graded expression heterogeneity has been reported within and across many first- and higher-order thalamic nuclei (Phillips et al., 2019). Alignment of primate and mouse TC neurons revealed cell-type homologies between pulvinar and LP neurons, as expected. Mouse shell neurons aligned more with primate K neurons and core neurons aligned with M and P neurons, and some marker genes were conserved across species. Genes for calcium binding proteins were expressed in opposing gradients in TC neurons across mouse dLGN: Pvalb-expressing neurons were enriched in the core (and primate M and P neurons), Calb1- and Necab1-expressing neurons were enriched in the shell (and K neurons)."
+  },
+  {
+   "path": "Discussion",
+   "methods_like": false,
+   "text": "Our data revealed two homologous subclasses of GABAergic interneurons across species: Sox14-positive interneurons were present in dLGN in all species, and Sox14-negative interneurons were present in dLGN in human and macaque and only in thalamic nuclei adjacent to dLGN in mouse (Figures 4C and 5D). Thus, primate dLGN exhibits increased diversity of GABAergic interneurons compared to mouse, potentially contributing to enhanced visual information processing required for more complex visually guided behaviors in primates. These two interneuron subclasses have consistent developmental origins across primates and rodents; Sox14-positive GABAergic neurons originate from midbrain, and Sox14-negative GABAergic neurons originate from forebrain (Golding et al., 2014; Jager et al., 2021). Interestingly, Sox14-negative, Dlx1/2-positive interneurons are progressively more common in larger-brained primates, representing less than 10% of GABAergic cells in marmoset dLGN (Jager et al., 2021), 15% in macaque, and 40% in human. This dramatic expansion in human may also be driven by human-specific migration of these interneurons from the ganglionic eminences that has not been observed in non-human primates, rodents, or other mammals (Letinic and Rakic, 2001)."
+  },
+  {
+   "path": "Discussion",
+   "methods_like": false,
+   "text": "Strong donor-specific molecular signatures were found in macaque and human datasets and could have several causes. Donor effects may be driven by the greater genetic diversity of primate donors than inbred mice. Alternatively, there may be donor differences in cell state, although differentially expressed genes were not enriched for previously identified activity-dependent genes (Supplementary file 2). Donor effects are unlikely due to profiling single nuclei versus single cells because we have previously shown excellent correspondence between cell-type taxonomies derived from cortical cells and nuclei (Bakken et al., 2018). M and P neurons could be more easily distinguished in macaque than human likely due to the use of acute surgical tissue in macaque versus frozen tissue with an 18.5–25 hr postmortem interval in human. Interestingly, primate donor effects were more prominent among TC neurons than GABAergic neurons in dLGN or human neocortex (Hodge et al., 2019), suggesting that cell types have different biological variability or robustness to technical artifacts."
+  },
+  {
+   "path": "Discussion",
+   "methods_like": false,
+   "text": "In adult mouse dLGN, three distinct neuronal types, X-, Y-, and W-like, can be identified based on their morphology but have similar electrophysiological properties (Krahe et al., 2011; Bickford et al., 2015). Based on the unsupervised clustering presented in this article, we did not identify distinct transcriptomic types that correspond to these previously described morphological cell types. Likewise, in macaque and human, M and P neurons have highly distinct morphologies, connections, and locations in the dLGN, yet are transcriptomically similar. Other groups have made similar observations where cell types can be clearly distinguished based only on some properties (Cadwell et al., 2016; Fuzik et al., 2016; Mayer et al., 2019). In two cases in the mouse cortex, neurons located within the same cortical area but with different cortico-cortical projection patterns display relatively subtle differences in transcriptomic profiles (Kim et al., 2020; Whitesell et al., 2021). One explanation for this apparent discrepancy is that genes that shape the morphology and connectivity of TC neurons are expressed transiently during development. Indeed, a recent single-cell RNA-seq study of postnatal development of mouse dLGN showed increased transcriptional heterogeneity between postnatal day (P)10 and P16 compared to adult (Kalish et al., 2018). These two timepoints flank the onset of visual experience at time of eye-opening, which typically occurs between P12 and P14, indicating that transcriptional heterogeneity may peak during synaptogenesis and synaptic partner matching (Hooks and Chen, 2006; Iwai et al., 2013). A similar phenomenon has been described in Drosophila where the transcriptomes of closely related types of projection neurons differ the most during circuit assembly and are highly similar in adult stage (Li et al., 2017; Kurmangaliyev et al., 2020; Özel et al., 2021). We speculate that maturing TC neurons during dLGN development may show more discrete transcriptomic signatures than we observe in the adult."
+  },
+  {
+   "path": "Discussion",
+   "methods_like": false,
+   "text": "The discrepancy between the clear morphological, electrophysiological, and positional distinctions, on the one hand, and the more nuanced transcriptional differences among cell types, on the other hand, reinforces the notion that cell-type identification is best addressed by taking a multimodal approach. For example, heterogeneity among mouse cerebellar molecular layer interneurons could only be clarified by joint characterization of gene expression, morphology, and physiological properties (Kozareva et al., 2020). This study reported continuous variation in gene expression in the unipolar brush cells that corresponded to distinct electrophysiological but not morphological properties. Multi-modal methods, such as Patch-seq (Cadwell et al., 2016; Fuzik et al., 2016), can define cell types based on morphology, connectivity, firing patterns, and other attributes relevant to their function in neural circuits (Gouwens et al., 2020; Peng et al., 2020; Scala et al., 2020). In the future, a clearer definition of discrete and continuous heterogeneity in transcriptomic landscapes may be enabled by new and improved experimental and analytical methods, such as spatial transcriptomics, that can comprehensively sample RNA transcripts from cells in situ (Lein et al., 2017; Close et al., 2021) and that could be performed after measurements of other neuronal properties such as morphology or in vivo activity."
+  },
+  {
+   "path": "Materials and methods > Overall procedures and data analysis",
+   "methods_like": true,
+   "text": "Full experimental and data processing procedures are available at the Allen Institute web site within a detailed white paper: http://help.brain-map.org/display/celltypes/Documentation?preview=/8323525/10813526/CellTypes_Transcriptomics_Overview.pdf. Below, we list specific aspects that pertain only to this study."
+  },
+  {
+   "path": "Materials and methods > Mouse breeding and husbandry",
+   "methods_like": true,
+   "text": "All procedures were carried out in accordance with the Institutional Animal Care and Use Committee protocols 1508, 1510, and 1511 at the Allen Institute for Brain Science. Animals were provided food and water ad libitum and were maintained on a regular 12 hr day/night cycle at no more than five adult animals per cage. Animals were maintained on the C57BL/6J background. Experimental animals were heterozygous for the recombinase transgenes and the reporter transgenes. We utilized four Cre lines crossed to the tdT-expressing Cre reporter Ai14 (Madisen et al., 2010): one pan-neuronal (Snap25-IRES2-Cre) (Harris et al., 2014), one pan-glutamatergic (Slc17a6-IRES2-Cre) (Vong et al., 2011), and two pan-GABAergic lines (Gad2-IRES-Cre and Slc32a1-IRES-Cre) (Tong et al., 2008; Taniguchi et al., 2011). Tissues were dissected from eight different donors. To dissect core and shell regions from mouse dLGN, block-face images were captured during slicing at 250 µm intervals. Slices were transferred into dissection dishes containing chilled, oxygenated ACSF. Brightfield and fluorescent images of each slice before and after ROI dissection were taken from the dissecting scope. To guide anatomical targeting of core- and/or shell-enriched dissections, boundaries were identified by trained anatomists, comparing the block-face image and the slice image to a matched plane of the Allen Mouse Brain Common Coordinate Framework version 3 (CCFv3) ontology Wang et al., 2020."
+  },
+  {
+   "path": "Materials and methods > Macaque tissue",
+   "methods_like": true,
+   "text": "The brain tissues of two adult M. nemestrina (southern pig-tailed macaque) and one M. fascicularis (crab-eating macaque) were obtained through the Tissue Distribution Program of the Washington National Primate Research Center and conformed to the guidelines provided by the US National Institutes of Health. All procedures were approved by the Institutional Animal Care and Use Committee of the University of Washington under protocol number 4277-01."
+  },
+  {
+   "path": "Materials and methods > Human tissue",
+   "methods_like": true,
+   "text": "Postmortem adult human brain tissue from three donors was collected after obtaining permission from decedent next-of kin. Postmortem tissue collection was performed in accordance with the provisions of the United States Uniform Anatomical Gift Act of 2006 described in the California Health and Safety Code section 7150 (effective 1/1/2008) and other applicable state and federal laws and regulations. The Western Institutional Review Board reviewed tissue collection processes and determined that they did not constitute human subjects research requiring institutional review board (IRB) review. In general, 3–5 slices were sufficient to capture the targeted region of interest, allowing for expression analysis along the anterior/posterior axis."
+  },
+  {
+   "path": "Materials and methods > Single-cell/-nucleus processing for sc/snRNA-seq",
+   "methods_like": true,
+   "text": "We used previously described procedures to perform single-cell and single-nucleus RNA-seq (Bakken et al., 2018; Tasic et al., 2018). In brief, cells and nuclei were isolated by FACS: macaque and human nuclei were stained with the neuronal marker NeuN and NeuN+ nuclei were sorted, whereas mouse cells were collected from several transgenic Cre-driver lines that preferentially label neuronal cells. We reverse-transcribed mRNA and amplified cDNA using Smart-seq V4 (Clontech), prepared sequencing libraries using Nextera XT (Illumina), and sequenced the libraries using HiSeq2500 (Illumina). We employed previously described quality control (QC) steps (Bakken et al., 2018; Tasic et al., 2018) to arrive to the final datasets (Figure 1—figure supplement 1)."
+  },
+  {
+   "path": "Materials and methods > Data processing and analysis",
+   "methods_like": true,
+   "text": "Processing of sequencing data was performed as described before (Bakken et al., 2018; Tasic et al., 2018; Hodge et al., 2019; Bakken et al., 2020). For mouse, raw read (fastq) files were aligned to the mm10 mouse genome sequence (Church et al., 2011) with the RefSeq transcriptome version GRCm38.p3 (current as of 01/15/2016) and updated by removing duplicate Entrez gene entries from the gtf reference file. For human, raw read files were aligned to the GRCh38 human genome sequence (Genome Reference Consortium, 2011) with the RefSeq transcriptome version GRCh38.p2 (current as of 4/13/2015) and likewise updated by removing duplicate Entrez gene entries from the gtf reference file. For analysis of transcriptomes of M. nemestrina (southern pig-tailed macaque) and M. fascicularis (crab-eating macaque), which are the species of macaque used for experiments, we used the genome assembly and annotation Mmul_10 of M. mulatta (rhesus macaque). Alignment to the genome was performed using STAR v2.5.3 (Dobin et al., 2013). Only uniquely aligned reads were used for gene quantification. The observed bimodal pattern in reads per cell for some of the mouse clusters is due to a higher rate of multiplexing, leading to lower sequencing depth, for one batch of cells (Figure 1—figure supplement 1B). This lower read depth, however, does not result in lower number of genes detected in these mouse cells (Figure 1—figure supplement 1C). Cells that met any one of the following criteria were removed from the dataset: <100,000 total reads, <1000 detected genes (counts per million > 0), <75% of reads aligned to genome, CG dinucleotide odds ratio > 0.5, or doublet score > 0.25."
+  },
+  {
+   "path": "Materials and methods > Data processing and analysis",
+   "methods_like": true,
+   "text": "Cells that passed quality control criteria were included in clustering analysis, which was performed using Seurat (Butler et al., 2018; Stuart et al., 2019). We first performed principal component analysis on the data matrix to construct a KNN graph using the FindNeighbors function in Seurat with k.param set to 20 and using the first 30 PCs. We then clustered the data using FindClusters in Seurat with the resolution parameter set to 0.2 for macaque and 0.4 for human and mouse datasets. The fastMNN implementation of the MNN method was used to correct for donor effects observed in the macaque dataset. Both CCA and fastMNN attempt PCA subspace alignment. The PCA axes with the highest variance can be lost when using CCA. In cases where cell types in different batches are extremely imbalanced, as is the case for macaque where neurons from pulvinar were collected from one donor, CCA might lead to incorrect alignment. The MNN procedure uses a different approach. It finds the nearest neighbors across batches. The difference between the paired cells is then used to infer the magnitude and direction of the batch effect across all PCA subspaces to correct the data. Clustering results from individual species were integrated by employing CCA in Seurat v3. The data was clustered using the first 10 PCs, k.param set to 8, and resolution set to 0.4. To determine robustness of cluster membership, the data was clustered a 100x using 80% of the cells . For every cell, the confidence score is calculated as the number of time it was classified to a particular cluster (Tasic et al., 2016)."
+  },
+  {
+   "path": "Materials and methods > Data processing and analysis",
+   "methods_like": true,
+   "text": "Differential expression between clusters was calculated with the R package limma using default settings and log2(CPM + 1) expression or using the Seurat ‘FindAllMarkers’ function. Significantly differentially expressed genes were defined as having greater than twofold change and a Benjamini–Hochberg corrected p-value<0.05 (p<0.01 for donor comparisons). Gene expression distributions of nuclei or cells within a cluster were visualized using dot plots, where the color intensity of the dots represents the average expression level and the size of the dot represents the proportion of cells expressing the gene. Gene Ontology enrichment analysis was performed using ToppGene (https://toppgene.cchmc.org/enrichment.jsp)."
+  },
+  {
+   "path": "Materials and methods > RNA ISH",
+   "methods_like": true,
+   "text": "Single-molecule RNA ISH by RNAscope (Advanced Cell Diagnostics, Newark, CA) was performed as previously described (Tasic et al., 2018) using fluorescent kits for mouse tissue and duplex chromogenic kits for human tissue according to the manufacturer’s instructions."
+  },
+  {
+   "path": "Acknowledgements",
+   "methods_like": false,
+   "text": "We thank the In Vivo Sciences team at the Allen Institute for mouse husbandry, the Tissue Procurement, Tissue Processing, and Facilities teams for assistance with the transport and processing of postmortem and neurosurgical brain specimens, the Molecular Biology department for processing samples for single-cell RNA-sequencing, and the Washington National Primate Research Center for macaque tissue (P51 OD010425). This work was funded by the Allen Institute for Brain Science. We thank the Allen Institute founder, Paul G Allen, for his vision, encouragement, and support."
+  },
+  {
+   "path": "Funding Statement",
+   "methods_like": false,
+   "text": "No external funding was received for this work."
+  },
+  {
+   "path": "Contributor Information",
+   "methods_like": false,
+   "text": "Bosiljka Tasic, Email: bosiljkat@alleninstitute.org."
+  },
+  {
+   "path": "Contributor Information",
+   "methods_like": false,
+   "text": "K VijayRaghavan, National Centre for Biological Sciences, Tata Institute of Fundamental Research, India."
+  },
+  {
+   "path": "Contributor Information",
+   "methods_like": false,
+   "text": "Paola Bovolenta, CSIC-UAM, Spain."
+  },
+  {
+   "path": "Additional information > Competing interests",
+   "methods_like": false,
+   "text": "No competing interests declared."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Conceptualization, Data curation, Formal analysis, Methodology, Writing - original draft, Writing - review and editing."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Data curation, Formal analysis, Visualization, Writing - original draft, Writing - review and editing."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Conceptualization, Data curation, Formal analysis, Visualization, Writing - original draft, Writing - review and editing."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Data curation, Formal analysis, Visualization, Methodology."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Data curation, Software, Formal analysis."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Data curation, Formal analysis, Investigation, Visualization."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Resources, Data curation, Software."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Resources, Data curation, Formal analysis, Writing - review and editing."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Data curation, Formal analysis, Investigation."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Data curation, Formal analysis."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Formal analysis, Investigation, Visualization."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Formal analysis, Investigation."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Investigation."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Investigation."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Investigation."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Investigation."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Data curation."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Methodology."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Investigation, Methodology."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Methodology."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Project administration."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Resources."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Resources."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Supervision."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Supervision, Funding acquisition, Writing - review and editing."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Conceptualization, Data curation, Writing - original draft."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Supervision."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Supervision, Writing - review and editing."
+  },
+  {
+   "path": "Additional information > Author contributions",
+   "methods_like": false,
+   "text": "Conceptualization, Data curation, Formal analysis, Supervision, Methodology, Writing - original draft, Writing - review and editing."
+  },
+  {
+   "path": "Additional information > Ethics",
+   "methods_like": false,
+   "text": "Human subjects: Postmortem adult human brain tissue was collected after obtaining permission from decedent next-of kin. Postmortem tissue collection was performed in accordance with the provisions of the United States Uniform Anatomical Gift Act of 2006 described in the California Health and Safety Code section 7150 (effective 1/1/2008) and other applicable state and federal laws and regulations. The Western Institutional Review Board reviewed tissue collection processes and determined that they did not constitute human subjects research requiring institutional review board (IRB) review."
+  },
+  {
+   "path": "Additional information > Ethics",
+   "methods_like": false,
+   "text": "Animal experimentation: The brain tissues of two adult Maccaca nemestrina (southern pig-tailed macaque) and one Macaca fascicularis were obtained through the Tissue Distribution Program of the Washington National Primate Research Center and conformed to the guidelines provided by the US National Institutes of Health. All procedures were approved by the Institutional Animal Care and Use Committee of the University of Washington under protocol number 4167-01. All mouse procedures were carried out in accordance with Institutional Animal Care and Use Committee protocols 1508, 1510, and 1511 at the Allen Institute for Brain Science."
+  },
+  {
+   "path": "Additional files",
+   "methods_like": false,
+   "text": "All specimens used in this study are listed with associated clustering, donor, and dissection annotations."
+  },
+  {
+   "path": "Additional files",
+   "methods_like": false,
+   "text": "Result of differential gene expression analysis of M vs. P neurons in macaque and human dorsal lateral geniculate nucleus (dLGN) per donor."
+  },
+  {
+   "path": "Additional files",
+   "methods_like": false,
+   "text": "Results of GO enrichment analysis of the union of all differentially expressed genes across donors."
+  },
+  {
+   "path": "Additional files",
+   "methods_like": false,
+   "text": "The table shows the top 20 differentially expressed genes between a given cluster and all other cell types."
+  },
+  {
+   "path": "Additional files",
+   "methods_like": false,
+   "text": "Result of differential gene expression analysis of core vs. shell dissected mouse dorsal lateral geniculate nucleus (dLGN) neurons."
+  },
+  {
+   "path": "Data availability",
+   "methods_like": false,
+   "text": "RNA-seq data has been deposited in GEO under accession number GSE182211. Processed count matrices from RNA-seq data are available at ALLEN Brain Map, URL: https://portal.brain-map.org/atlases-and-data/rnaseq/comparative-lgn. Raw sequencing files will be made available at NeMO, URL: https://assets.nemoarchive.org/dat-tfmg0va."
+  },
+  {
+   "path": "Data availability",
+   "methods_like": false,
+   "text": "The following datasets were generated:"
+  },
+  {
+   "path": "Data availability",
+   "methods_like": false,
+   "text": "Bakken TE, van Velthoven CT, Menon V, Tasic B. 2021. Single-cell RNA-seq uncovers shared and distinct axes of variation in dorsal LGN neurons in mice, non-human primates and humans. NCBI Gene Expression Omnibus. GSE182211"
+  },
+  {
+   "path": "Data availability",
+   "methods_like": false,
+   "text": "Bakken TE, van Velthoven CTJ, Menon V, Tasic B. 2021. Single-cell RNA-seq uncovers shared and distinct axes of variation in dorsal LGN neurons in mice, non-human primates and humans. NeMo archive. nemo:dat-tfmg0va"
+  },
+  {
+   "path": "Data availability",
+   "methods_like": false,
+   "text": "Bakken TE, van Velthoven CT, Menon V, Tasic B. 2021. Comparative LGN. ALLEN Brain Map. comparative-lgn"
+  }
+ ],
+ "tables": [
+  {
+   "path": "Materials and methods",
+   "caption": "Key resources table",
+   "reagent_table": true,
+   "rows": [
+    "Reagent type (species) or resource | Designation | Source or reference | Identifiers | Additional information",
+    "Strain, strain background (Mus musculus) | Mouse: B6.Cg-Gt(ROSA)26Sortm14(CAG-tdTomato)Hze/J, Ai14(RCL-tdT) | The Jackson Laboratory | RRID:IMSR_JAX:007914 | ",
+    "Strain, strain background (Mus musculus) | Mouse: B6J.Cg-Gad2tm2(cre)Zjh/MwarJ, Gad2-IRES-Cre | The Jackson Laboratory | RRID:IMSR_JAX:028867 | ",
+    "Strain, strain background (Mus musculus) | Mouse: B6J.129S6(FVB)-Slc17a6tm2(cre)Lowl/MwarJ, Slc17a6-IRES-Cre | The Jackson Laboratory | RRID:IMSR_JAX:028863 | ",
+    "Strain, strain background (Mus musculus) | Mouse: B6J.129S6(FVB)-Slc32a1tm2(cre)Lowl/MwarJ, Slc32a1-IRES-Cre | The Jackson Laboratory | RRID:IMSR_JAX:028862 | ",
+    "Strain, strain background (Mus musculus) | Mouse: B6;129S-Snap25tm2.1(cre)Hze/J, Snap25-IRES2-Cre | The Jackson Laboratory | RRID:IMSR_JAX:023525 | ",
+    "Commercial assay or kit | SMART-Seq v4 Ultra Low Input RNA Kit for Sequencing | Takara | 634894 | ",
+    "Commercial assay or kit | RNAscope Multiplex Fluorescent V2 Assay | Advanced Cell Diagnostics | 323100 | ",
+    "Commercial assay or kit | RNAscope 2.5 HD Duplex Assay Kit | Advanced Cell Diagnostics | 322435 | ",
+    "Software, algorithm | STAR 2.5.3 | PMID:23104886 | RRID:SCR_004463 | ",
+    "Software, algorithm | Seurat | PMID:29608179 | PMID:29608179 | ",
+    "Software, algorithm | fastMNN | PMID:29608177 | RRID:SCR_017351 | ",
+    "Software, algorithm | ToppGene | PMID:19465376 | RRID:SCR_005726 | "
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "id": "bib1",
+   "label": "",
+   "text": "Bakken TE, Hodge RD, Miller JA, Yao Z, Nguyen TN, Aevermann B, Barkan E, Bertagnolli D, Casper T, Dee N, Garren E, Goldy J, Graybuck LT, Kroll M, Lasken RS, Lathia K, Parry S, Rimorin C, Scheuermann RH, Schork NJ, Shehata SI, Tieu M, Phillips JW, Bernard A, Smith KA, Zeng H, Lein ES, Tasic B. Single-nucleus and single-cell transcriptomes compared in matched cortical cell types. PLOS ONE. 2018;13:e"
+  },
+  {
+   "id": "bib2",
+   "label": "",
+   "text": "Bakken TE, Jorstad NL, Hu Q, Lake BB, Tian W, Kalmbach BE, Crow M, Hodge RD, Krienen FM, Sorensen SA. Evolution of cellular diversity in primary motor cortex of human, marmoset monkey, and mouse. bioRxiv. 2020 doi: 10.1101/2020.03.31.016972."
+  },
+  {
+   "id": "bib3",
+   "label": "",
+   "text": "Baldwin MKL, Balaram P, Kaas JH. The evolution and functions of nuclei of the visual pulvinar in primates. Journal of Comparative Neurology. 2017;525:3207–3226. doi: 10.1002/cne.24272."
+  },
+  {
+   "id": "bib4",
+   "label": "",
+   "text": "Bickford ME, Zhou N, Krahe TE, Govindaiah G, Guido W. Retinal and tectal \"Driver-Like\" Inputs Converge in the Shell of the Mouse Dorsal Lateral Geniculate Nucleus. Journal of Neuroscience. 2015;35:10523–10534. doi: 10.1523/JNEUROSCI.3375-14.2015."
+  },
+  {
+   "id": "bib5",
+   "label": "",
+   "text": "Butler A, Hoffman P, Smibert P, Papalexi E, Satija R. Integrating single-cell transcriptomic data across different conditions, technologies, and species. Nature Biotechnology. 2018;36:411–420. doi: 10.1038/nbt.4096."
+  },
+  {
+   "id": "bib6",
+   "label": "",
+   "text": "Cadwell CR, Palasantza A, Jiang X, Berens P, Deng Q, Yilmaz M, Reimer J, Shen S, Bethge M, Tolias KF, Sandberg R, Tolias AS. Electrophysiological, transcriptomic and morphologic profiling of single neurons using Patch-seq. Nature Biotechnology. 2016;34:199–203. doi: 10.1038/nbt.3445."
+  },
+  {
+   "id": "bib7",
+   "label": "",
+   "text": "Callaway EM. Neural substrates within primary visual cortex for interactions between parallel visual pathways. Progress in Brain Research. 2005;149:59–64. doi: 10.1016/S0079-6123(05)49005-6."
+  },
+  {
+   "id": "bib8",
+   "label": "",
+   "text": "Casagrande VA, Yazar F, Jones KD, Ding Y. The morphology of the koniocellular axon pathway in the macaque monkey. Cerebral Cortex. 2007;17:2334–2345. doi: 10.1093/cercor/bhl142."
+  },
+  {
+   "id": "bib9",
+   "label": "",
+   "text": "Cheadle L, Tzeng CP, Kalish BT, Harmin DA, Rivera S, Ling E, Nagy MA, Hrvatin S, Hu L, Stroud H, Burkly LC, Chen C, Greenberg ME. Visual Experience-Dependent expression of Fn14 is required for retinogeniculate refinement. Neuron. 2018;99:525–539. doi: 10.1016/j.neuron.2018.06.036."
+  },
+  {
+   "id": "bib10",
+   "label": "",
+   "text": "Church DM, Schneider VA, Graves T, Auger K, Cunningham F, Bouk N, Chen HC, Agarwala R, McLaren WM, Ritchie GR, Albracht D, Kremitzki M, Rock S, Kotkiewicz H, Kremitzki C, Wollam A, Trani L, Fulton L, Fulton R, Matthews L, Whitehead S, Chow W, Torrance J, Dunn M, Harden G, Threadgold G, Wood J, Collins J, Heath P, Griffiths G, Pelan S, Grafham D, Eichler EE, Weinstock G, Mardis ER, Wilson RK, Howe "
+  },
+  {
+   "id": "bib11",
+   "label": "",
+   "text": "Close JL, Long BR, Zeng H. Spatially resolved transcriptomics in neuroscience. Nature Methods. 2021;18:23–25. doi: 10.1038/s41592-020-01040-z."
+  },
+  {
+   "id": "bib12",
+   "label": "",
+   "text": "Cruz-Martín A, El-Danaf RN, Osakada F, Sriram B, Dhande OS, Nguyen PL, Callaway EM, Ghosh A, Huberman AD. A dedicated circuit links direction-selective retinal ganglion cells to the primary visual cortex. Nature. 2014;507:358–361. doi: 10.1038/nature12989."
+  },
+  {
+   "id": "bib13",
+   "label": "",
+   "text": "Darmanis S, Sloan SA, Zhang Y, Enge M, Caneda C, Shuer LM, Hayden Gephart MG, Barres BA, Quake SR. A survey of human brain transcriptome diversity at the single cell level. PNAS. 2015;112:7285–7290. doi: 10.1073/pnas.1507125112."
+  },
+  {
+   "id": "bib14",
+   "label": "",
+   "text": "Dobin A, Davis CA, Schlesinger F, Drenkow J, Zaleski C, Jha S, Batut P, Chaisson M, Gingeras TR. STAR: ultrafast universal RNA-seq aligner. Bioinformatics. 2013;29:15–21. doi: 10.1093/bioinformatics/bts635."
+  },
+  {
+   "id": "bib15",
+   "label": "",
+   "text": "Fuzik J, Zeisel A, Máté Z, Calvigioni D, Yanagawa Y, Szabó G, Linnarsson S, Harkany T. Integration of electrophysiological recordings with single-cell RNA-seq data identifies neuronal subtypes. Nature Biotechnology. 2016;34:175–183. doi: 10.1038/nbt.3443."
+  },
+  {
+   "id": "bib16",
+   "label": "",
+   "text": "Golding B, Pouchelon G, Bellone C, Murthy S, Di Nardo AA, Govindan S, Ogawa M, Shimogori T, Lüscher C, Dayer A, Jabaudon D. Retinal input directs the recruitment of inhibitory interneurons into thalamic visual circuits. Neuron. 2014;81:1057–1069. doi: 10.1016/j.neuron.2014.01.032."
+  },
+  {
+   "id": "bib17",
+   "label": "",
+   "text": "Gouwens NW, Sorensen SA, Baftizadeh F, Budzillo A, Lee BR, Jarsky T, Alfiler L, Arkhipov A, Baker K, Barkan E. Toward an integrated classification of neuronal cell types: morphoelectric and transcriptomic characterization of individual GABAergic cortical neurons. bioRxiv. 2020 doi: 10.1101/2020.02.03.932244."
+  },
+  {
+   "id": "bib18",
+   "label": "",
+   "text": "Grubb MS, Thompson ID. Biochemical and anatomical subdivision of the dorsal lateral geniculate nucleus in normal mice and in mice lacking the beta2 subunit of the nicotinic acetylcholine receptor. Vision Research. 2004;44:3365–3376. doi: 10.1016/j.visres.2004.09.003."
+  },
+  {
+   "id": "bib19",
+   "label": "",
+   "text": "Haghverdi L, Lun ATL, Morgan MD, Marioni JC. Batch effects in single-cell RNA-sequencing data are corrected by matching mutual nearest neighbors. Nature Biotechnology. 2018;36:421–427. doi: 10.1038/nbt.4091."
+  },
+  {
+   "id": "bib20",
+   "label": "",
+   "text": "Harris JA, Hirokawa KE, Sorensen SA, Gu H, Mills M, Ng LL, Bohn P, Mortrud M, Ouellette B, Kidney J, Smith KA, Dang C, Sunkin S, Bernard A, Oh SW, Madisen L, Zeng H. Anatomical characterization of cre driver mice for neural circuit mapping and manipulation. Frontiers in Neural Circuits. 2014;8:76. doi: 10.3389/fncir.2014.00076."
+  },
+  {
+   "id": "bib21",
+   "label": "",
+   "text": "Harting JK, Hall WC, Diamond IT. Evolution of the pulvinar. Brain, Behavior and Evolution. 1972;6:424–452. doi: 10.1159/000123767."
+  },
+  {
+   "id": "bib22",
+   "label": "",
+   "text": "Hendry SH, Reid RC. The koniocellular pathway in primate vision. Annual Review of Neuroscience. 2000;23:127–153. doi: 10.1146/annurev.neuro.23.1.127."
+  },
+  {
+   "id": "bib23",
+   "label": "",
+   "text": "Hodge RD, Bakken TE, Miller JA, Smith KA, Barkan ER, Graybuck LT, Close JL, Long B, Johansen N, Penn O, Yao Z, Eggermont J, Höllt T, Levi BP, Shehata SI, Aevermann B, Beller A, Bertagnolli D, Brouner K, Casper T, Cobbs C, Dalley R, Dee N, Ding SL, Ellenbogen RG, Fong O, Garren E, Goldy J, Gwinn RP, Hirschstein D, Keene CD, Keshk M, Ko AL, Lathia K, Mahfouz A, Maltzer Z, McGraw M, Nguyen TN, Nyhus "
+  },
+  {
+   "id": "bib24",
+   "label": "",
+   "text": "Hooks BM, Chen C. Distinct roles for spontaneous and visual activity in remodeling of the retinogeniculate synapse. Neuron. 2006;52:281–291. doi: 10.1016/j.neuron.2006.07.007."
+  },
+  {
+   "id": "bib25",
+   "label": "",
+   "text": "Huberman AD, Niell CM. What can mice tell Us about how vision works? Trends in Neurosciences. 2011;34:464–473. doi: 10.1016/j.tins.2011.07.002."
+  },
+  {
+   "id": "bib26",
+   "label": "",
+   "text": "Huo BX, Zeater N, Lin MK, Takahashi YS, Hanada M, Nagashima J, Lee BC, Hata J, Zaheer A, Grünert U, Miller MI, Rosa MGP, Okano H, Martin PR, Mitra PP. Relation of koniocellular layers of dorsal lateral geniculate to inferior pulvinar nuclei in common marmosets. European Journal of Neuroscience. 2019;50:4004–4017. doi: 10.1111/ejn.14529."
+  },
+  {
+   "id": "bib27",
+   "label": "",
+   "text": "Iwai L, Ohashi Y, van der List D, Usrey WM, Miyashita Y, Kawasaki H. FoxP2 is a parvocellular-specific transcription factor in the visual thalamus of monkeys and ferrets. Cerebral Cortex. 2013;23:2204–2212. doi: 10.1093/cercor/bhs207."
+  },
+  {
+   "id": "bib28",
+   "label": "",
+   "text": "Jager P, Ye Z, Yu X, Zagoraiou L, Prekop H-T, Partanen J, Jessell TM, Wisden W, Brickley SG, Delogu A. Tectal-derived interneurons contribute to phasic and tonic inhibition in the visual thalamus. Nature Communications. 2016;7:13579. doi: 10.1038/ncomms13579."
+  },
+  {
+   "id": "bib29",
+   "label": "",
+   "text": "Jager P, Moore G, Calpin P, Durmishi X, Salgarella I, Menage L, Kita Y, Wang Y, Kim DW, Blackshaw S, Schultz SR, Brickley S, Shimogori T, Delogu A. Dual midbrain and forebrain origins of thalamic inhibitory interneurons. eLife. 2021;10:e59272. doi: 10.7554/eLife.59272."
+  },
+  {
+   "id": "bib30",
+   "label": "",
+   "text": "Jeffries AM, Killian NJ, Pezaris JS. Mapping the primate lateral geniculate nucleus: a review of experiments and methods. Journal of Physiology-Paris. 2014;108:3–10. doi: 10.1016/j.jphysparis.2013.10.001."
+  },
+  {
+   "id": "bib31",
+   "label": "",
+   "text": "Jones EG. The Thalamus. Cambridge: Cambridge University Press; 2007."
+  },
+  {
+   "id": "bib32",
+   "label": "",
+   "text": "Jones EG, Rubenstein JL. Expression of regulatory genes during differentiation of thalamic nuclei in mouse and monkey. The Journal of Comparative Neurology. 2004;477:55–80. doi: 10.1002/cne.20234."
+  },
+  {
+   "id": "bib33",
+   "label": "",
+   "text": "Kalish BT, Cheadle L, Hrvatin S, Nagy MA, Rivera S, Crow M, Gillis J, Kirchner R, Greenberg ME. Single-cell transcriptomics of the developing lateral geniculate nucleus reveals insights into circuit assembly and refinement. PNAS. 2018;115:E1051–E1060. doi: 10.1073/pnas.1717871115."
+  },
+  {
+   "id": "bib34",
+   "label": "",
+   "text": "Kim EJ, Zhang Z, Huang L, Ito-Cole T, Jacobs MW, Juavinett AL, Senturk G, Hu M, Ku M, Ecker JR, Callaway EM. Extraction of distinct neuronal cell types from within a genetically continuous population. Neuron. 2020;107:274–282. doi: 10.1016/j.neuron.2020.04.018."
+  },
+  {
+   "id": "bib35",
+   "label": "",
+   "text": "Kozareva V, Martin C, Osorno T, Rudolph S, Guo C, Vanderburg C, Nadaf N, Regev A, Regehr W, Macosko E. A transcriptomic atlas of the mouse cerebellum reveals regional specializations and novel cell types. bioRxiv. 2020 doi: 10.1101/2020.03.04.976407."
+  },
+  {
+   "id": "bib36",
+   "label": "",
+   "text": "Krahe TE, El-Danaf RN, Dilger EK, Henderson SC, Guido W. Morphologically distinct classes of relay cells exhibit regional preferences in the dorsal lateral geniculate nucleus of the mouse. Journal of Neuroscience. 2011;31:17437–17448. doi: 10.1523/JNEUROSCI.4370-11.2011."
+  },
+  {
+   "id": "bib37",
+   "label": "",
+   "text": "Krienen FM, Goldman M, Zhang Q, C H Del Rosario R, Florio M, Machold R, Saunders A, Levandowski K, Zaniewski H, Schuman B, Wu C, Lutservitz A, Mullally CD, Reed N, Bien E, Bortolin L, Fernandez-Otero M, Lin JD, Wysoker A, Nemesh J, Kulp D, Burns M, Tkachev V, Smith R, Walsh CA, Dimidschstein J, Rudy B, S Kean L, Berretta S, Fishell G, Feng G, McCarroll SA. Innovations present in the primate intern"
+  },
+  {
+   "id": "bib38",
+   "label": "",
+   "text": "Kurmangaliyev YZ, Yoo J, Valdes-Aleman J, Sanfilippo P, Zipursky SL. Transcriptional programs of circuit assembly in the Drosophila visual system. Neuron. 2020;108:1045–1057. doi: 10.1016/j.neuron.2020.10.006."
+  },
+  {
+   "id": "bib39",
+   "label": "",
+   "text": "La Manno G, Gyllborg D, Codeluppi S, Nishimura K, Salto C, Zeisel A, Borm LE, Stott SRW, Toledo EM, Villaescusa JC, Lönnerberg P, Ryge J, Barker RA, Arenas E, Linnarsson S. Molecular diversity of midbrain development in mouse, human, and stem cells. Cell. 2016;167:566–580. doi: 10.1016/j.cell.2016.09.027."
+  },
+  {
+   "id": "bib40",
+   "label": "",
+   "text": "Lein ES, Hawrylycz MJ, Ao N, Ayres M, Bensinger A, Bernard A, Boe AF, Boguski MS, Brockway KS, Byrnes EJ, Chen L, Chen L, Chen TM, Chin MC, Chong J, Crook BE, Czaplinska A, Dang CN, Datta S, Dee NR, Desaki AL, Desta T, Diep E, Dolbeare TA, Donelan MJ, Dong HW, Dougherty JG, Duncan BJ, Ebbert AJ, Eichele G, Estin LK, Faber C, Facer BA, Fields R, Fischer SR, Fliss TP, Frensley C, Gates SN, Glattfeld"
+  },
+  {
+   "id": "bib41",
+   "label": "",
+   "text": "Lein E, Borm LE, Linnarsson S. The promise of spatial transcriptomics for neuroscience in the era of molecular cell typing. Science. 2017;358:64–69. doi: 10.1126/science.aan6827."
+  },
+  {
+   "id": "bib42",
+   "label": "",
+   "text": "Leist M, Datunashvilli M, Kanyshkova T, Zobeiri M, Aissaoui A, Cerina M, Romanelli MN, Pape HC, Budde T. Two types of interneurons in the mouse lateral geniculate nucleus are characterized by different h-current density. Scientific Reports. 2016;6:24904. doi: 10.1038/srep24904."
+  },
+  {
+   "id": "bib43",
+   "label": "",
+   "text": "Letinic K, Rakic P. Telencephalic origin of human thalamic GABAergic neurons. Nature Neuroscience. 2001;4:931–936. doi: 10.1038/nn0901-931."
+  },
+  {
+   "id": "bib44",
+   "label": "",
+   "text": "Li H, Horns F, Wu B, Xie Q, Li J, Li T, Luginbuhl DJ, Quake SR, Luo L. Classifying Drosophila olfactory projection neuron subtypes by Single-Cell RNA sequencing. Cell. 2017;171:1206–1220. doi: 10.1016/j.cell.2017.10.019."
+  },
+  {
+   "id": "bib45",
+   "label": "",
+   "text": "Ling S, Pratte MS, Tong F. Attention alters orientation processing in the human lateral geniculate nucleus. Nature Neuroscience. 2015;18:496–498. doi: 10.1038/nn.3967."
+  },
+  {
+   "id": "bib46",
+   "label": "",
+   "text": "Livingstone M, Hubel D. Segregation of form, color, movement, and depth: anatomy, physiology, and perception. Science. 1988;240:740–749. doi: 10.1126/science.3283936."
+  },
+  {
+   "id": "bib47",
+   "label": "",
+   "text": "Madisen L, Zwingman TA, Sunkin SM, Oh SW, Zariwala HA, Gu H, Ng LL, Palmiter RD, Hawrylycz MJ, Jones AR, Lein ES, Zeng H. A robust and high-throughput cre reporting and characterization system for the whole mouse brain. Nature Neuroscience. 2010;13:133–140. doi: 10.1038/nn.2467."
+  },
+  {
+   "id": "bib48",
+   "label": "",
+   "text": "Mayer S, Chen J, Velmeshev D, Mayer A, Eze UC, Bhaduri A, Cunha CE, Jung D, Arjun A, Li E, Alvarado B, Wang S, Lovegren N, Gonzales ML, Szpankowski L, Leyrat A, West JAA, Panagiotakos G, Alvarez-Buylla A, Paredes MF, Nowakowski TJ, Pollen AA, Kriegstein AR. Multimodal Single-Cell analysis reveals physiological maturation in the developing human neocortex. Neuron. 2019;102:143–158. doi: 10.1016/j.n"
+  },
+  {
+   "id": "bib49",
+   "label": "",
+   "text": "Murray KD, Rubin CM, Jones EG, Chalupa LM. Molecular correlates of laminar differences in the macaque dorsal lateral geniculate nucleus. Journal of Neuroscience. 2008;28:12010–12022. doi: 10.1523/JNEUROSCI.3800-08.2008."
+  },
+  {
+   "id": "bib50",
+   "label": "",
+   "text": "Okigawa S, Yamaguchi M, Ito KN, Takeuchi RF, Morimoto N, Osakada F. Cell type- and layer-specific convergence in core and shell neurons of the dorsal lateral geniculate nucleus. Journal of Comparative Neurology. 2021;529:2099–2124. doi: 10.1002/cne.25075."
+  },
+  {
+   "id": "bib51",
+   "label": "",
+   "text": "Özel MN, Simon F, Jafari S, Holguera I, Chen YC, Benhra N, El-Danaf RN, Kapuralin K, Malin JA, Konstantinides N, Desplan C. Neuronal diversity and convergence in a visual system developmental atlas. Nature. 2021;589:88–95. doi: 10.1038/s41586-020-2879-3."
+  },
+  {
+   "id": "bib52",
+   "label": "",
+   "text": "Peng Y-R, Shekhar K, Yan W, Herrmann D, Sappington A, Bryman GS, van Zyl T, Do MTH, Regev A, Sanes JR. Molecular classification and comparative taxonomics of foveal and peripheral cells in primate retina. Cell. 2019;176:1222–1237. doi: 10.1016/j.cell.2019.01.004."
+  },
+  {
+   "id": "bib53",
+   "label": "",
+   "text": "Peng H, Xie P, Liu L, Kuang X, Wang Y, Qu L, Gong H, Jiang S, Li A, Ruan Z. Brain-wide single neuron reconstruction reveals morphological diversity in molecularly defined striatal, thalamic, cortical and claustral neuron types. bioRxiv. 2020 doi: 10.1101/675280."
+  },
+  {
+   "id": "bib54",
+   "label": "",
+   "text": "Phillips JW, Schulmann A, Hara E, Winnubst J, Liu C, Valakh V, Wang L, Shields BC, Korff W, Chandrashekar J, Lemire AL, Mensh B, Dudman JT, Nelson SB, Hantman AW. A repeated molecular architecture across thalamic pathways. Nature Neuroscience. 2019;22:1925–1935. doi: 10.1038/s41593-019-0483-3."
+  },
+  {
+   "id": "bib55",
+   "label": "",
+   "text": "Reid RC, Shapley RM. Space and time maps of cone photoreceptor signals in macaque lateral geniculate nucleus. The Journal of Neuroscience. 2002;22:6158–6175. doi: 10.1523/JNEUROSCI.22-14-06158.2002."
+  },
+  {
+   "id": "bib56",
+   "label": "",
+   "text": "Román Rosón M, Bauer Y, Kotkat AH, Berens P, Euler T, Busse L. Mouse dLGN receives functional input from a diverse population of retinal ganglion cells with limited convergence. Neuron. 2019;102:462–476. doi: 10.1016/j.neuron.2019.01.040."
+  },
+  {
+   "id": "bib57",
+   "label": "",
+   "text": "Saalmann YB, Kastner S. Cognitive and perceptual functions of the visual thalamus. Neuron. 2011;71:209–223. doi: 10.1016/j.neuron.2011.06.027."
+  },
+  {
+   "id": "bib58",
+   "label": "",
+   "text": "Saunders A, Macosko EZ, Wysoker A, Goldman M, Krienen FM, de Rivera H, Bien E, Baum M, Bortolin L, Wang S, Goeva A, Nemesh J, Kamitaki N, Brumbaugh S, Kulp D, McCarroll SA. Molecular diversity and specializations among the cells of the adult mouse brain. Cell. 2018;174:1015–1030. doi: 10.1016/j.cell.2018.07.028."
+  },
+  {
+   "id": "bib59",
+   "label": "",
+   "text": "Scala F, Kobak D, Bernabucci M, Bernaerts Y, Cadwell CR, Castro JR, Hartmanis L, Jiang X, Laturnus S, Miranda E, Mulherkar S, Tan ZH, Yao Z, Zeng H, Sandberg R, Berens P, Tolias AS. Phenotypic variation of transcriptomic cell types in mouse motor cortex. Nature. 2020;1:3. doi: 10.1038/s41586-020-2907-3."
+  },
+  {
+   "id": "bib60",
+   "label": "",
+   "text": "Scholpp S, Lumsden A. Building a bridal chamber: development of the thalamus. Trends in Neurosciences. 2010;33:373–380. doi: 10.1016/j.tins.2010.05.003."
+  },
+  {
+   "id": "bib61",
+   "label": "",
+   "text": "Seabrook TA, Burbridge TJ, Crair MC, Huberman AD. Architecture, function, and assembly of the mouse visual system. Annual Review of Neuroscience. 2017;40:499–538. doi: 10.1146/annurev-neuro-071714-033842."
+  },
+  {
+   "id": "bib62",
+   "label": "",
+   "text": "Sellers K, Zyka V, Lumsden AG, Delogu A. Transcriptional control of GABAergic neuronal subtype identity in the thalamus. Neural Development. 2014;9:14. doi: 10.1186/1749-8104-9-14."
+  },
+  {
+   "id": "bib63",
+   "label": "",
+   "text": "Sherman SM. In: The Senses: A Comprehensive Reference. Sherman S. M, editor. Academic Press; 2020. The Lateral Geniculate Nucleus and Pulvinar; pp. 369–391."
+  },
+  {
+   "id": "bib64",
+   "label": "",
+   "text": "Stuart T, Butler A, Hoffman P, Hafemeister C, Papalexi E, Mauck WM, Hao Y, Stoeckius M, Smibert P, Satija R. Comprehensive integration of Single-Cell data. Cell. 2019;177:1888–1902. doi: 10.1016/j.cell.2019.05.031."
+  },
+  {
+   "id": "bib65",
+   "label": "",
+   "text": "Taniguchi H, He M, Wu P, Kim S, Paik R, Sugino K, Kvitsiani D, Kvitsani D, Fu Y, Lu J, Lin Y, Miyoshi G, Shima Y, Fishell G, Nelson SB, Huang ZJ. A resource of cre driver lines for genetic targeting of GABAergic neurons in cerebral cortex. Neuron. 2011;71:995–1013. doi: 10.1016/j.neuron.2011.07.026."
+  },
+  {
+   "id": "bib66",
+   "label": "",
+   "text": "Tasic B, Menon V, Nguyen TN, Kim TK, Jarsky T, Yao Z, Levi B, Gray LT, Sorensen SA, Dolbeare T, Bertagnolli D, Goldy J, Shapovalova N, Parry S, Lee C, Smith K, Bernard A, Madisen L, Sunkin SM, Hawrylycz M, Koch C, Zeng H. Adult mouse cortical cell taxonomy revealed by single cell transcriptomics. Nature Neuroscience. 2016;19:335–346. doi: 10.1038/nn.4216."
+  },
+  {
+   "id": "bib67",
+   "label": "",
+   "text": "Tasic B, Yao Z, Graybuck LT, Smith KA, Nguyen TN, Bertagnolli D, Goldy J, Garren E, Economo MN, Viswanathan S, Penn O, Bakken T, Menon V, Miller J, Fong O, Hirokawa KE, Lathia K, Rimorin C, Tieu M, Larsen R, Casper T, Barkan E, Kroll M, Parry S, Shapovalova NV, Hirschstein D, Pendergraft J, Sullivan HA, Kim TK, Szafer A, Dee N, Groblewski P, Wickersham I, Cetin A, Harris JA, Levi BP, Sunkin SM, Ma"
+  },
+  {
+   "id": "bib68",
+   "label": "",
+   "text": "Tong Q, Ye CP, Jones JE, Elmquist JK, Lowell BB. Synaptic release of GABA by AgRP neurons is required for normal regulation of energy balance. Nature Neuroscience. 2008;11:998–1000. doi: 10.1038/nn.2167."
+  },
+  {
+   "id": "bib69",
+   "label": "",
+   "text": "Vong L, Ye C, Yang Z, Choi B, Chua S, Lowell BB. Leptin action on GABAergic neurons prevents obesity and reduces inhibitory tone to POMC neurons. Neuron. 2011;71:142–154. doi: 10.1016/j.neuron.2011.05.028."
+  },
+  {
+   "id": "bib70",
+   "label": "",
+   "text": "Wang Q, Ding SL, Li Y, Royall J, Feng D, Lesnar P, Graddis N, Naeemi M, Facer B, Ho A, Dolbeare T, Blanchard B, Dee N, Wakeman W, Hirokawa KE, Szafer A, Sunkin SM, Oh SW, Bernard A, Phillips JW, Hawrylycz M, Koch C, Zeng H, Harris JA, Ng L. The allen mouse brain common coordinate framework: a 3D reference atlas. Cell. 2020;181:936–953. doi: 10.1016/j.cell.2020.04.007."
+  },
+  {
+   "id": "bib71",
+   "label": "",
+   "text": "Whitesell JD, Liska A, Coletta L, Hirokawa KE, Bohn P, Williford A, Groblewski PA, Graddis N, Kuan L, Knox JE, Ho A, Wakeman W, Nicovich PR, Nguyen TN, van Velthoven CTJ, Garren E, Fong O, Naeemi M, Henry AM, Dee N, Smith KA, Levi B, Feng D, Ng L, Tasic B, Zeng H, Mihalas S, Gozzi A, Harris JA. Regional, layer, and Cell-Type-Specific connectivity of the mouse default mode network. Neuron. 2021;109"
+  },
+  {
+   "id": "bib72",
+   "label": "",
+   "text": "Yan YH, Winarto A, Mansjoer I, Hendrickson A. Parvalbumin, Calbindin, and calretinin mark distinct pathways during development of monkey dorsal lateral geniculate nucleus. Journal of Neurobiology. 1996;31:189–209. doi: 10.1002/(SICI)1097-4695(199610)31:2<189::AID-NEU5>3.0.CO;2-7."
+  },
+  {
+   "id": "bib73",
+   "label": "",
+   "text": "Zeisel A, Muñoz-Manchado AB, Codeluppi S, Lönnerberg P, La Manno G, Juréus A, Marques S, Munguba H, He L, Betsholtz C, Rolny C, Castelo-Branco G, Hjerling-Leffler J, Linnarsson S. Brain structure. Cell types in the mouse cortex and Hippocampus revealed by single-cell RNA-seq. Science. 2015;347:1138–1142. doi: 10.1126/science.aaa1934."
+  },
+  {
+   "id": "bib74",
+   "label": "",
+   "text": "Zeisel A, Hochgerner H, Lönnerberg P, Johnsson A, Memic F, van der Zwan J, Häring M, Braun E, Borm LE, La Manno G, Codeluppi S, Furlan A, Lee K, Skene N, Harris KD, Hjerling-Leffler J, Arenas E, Ernfors P, Marklund U, Linnarsson S. Molecular architecture of the mouse nervous system. Cell. 2018;174:999–1014. doi: 10.1016/j.cell.2018.06.021."
+  },
+  {
+   "id": "_dbx_ref_dataset1",
+   "label": "",
+   "text": "Bakken TE, van Velthoven CT, Menon V, Tasic B. 2021. Single-cell RNA-seq uncovers shared and distinct axes of variation in dorsal LGN neurons in mice, non-human primates and humans. NCBI Gene Expression Omnibus. GSE182211"
+  },
+  {
+   "id": "_dbx_ref_dataset2",
+   "label": "",
+   "text": "Bakken TE, van Velthoven CTJ, Menon V, Tasic B. 2021. Single-cell RNA-seq uncovers shared and distinct axes of variation in dorsal LGN neurons in mice, non-human primates and humans. NeMo archive. nemo:dat-tfmg0va"
+  },
+  {
+   "id": "_dbx_ref_dataset3",
+   "label": "",
+   "text": "Bakken TE, van Velthoven CT, Menon V, Tasic B. 2021. Comparative LGN. ALLEN Brain Map. comparative-lgn"
+  }
+ ],
+ "fulltext_id": "PMC8412930"
+}
