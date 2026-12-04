@@ -1,0 +1,49 @@
+# Q3 (dLGN core vs shell), Q4 (LGv/IGL GABA types), Q2 (LP by dissection) in Bakken 2021 mouse LGN.
+dataset_accession: GEO:GSE182211
+dataset_name: Bakken 2021 mouse LGN, SMART-seq v4 whole cells
+taxon: NCBITaxon:10090
+gene_table: CCN20230722
+matrices:
+  - inputs/datasets/GSE182211_bakken2021/GSE182211_mouse_LGN_2021_exon-matrix.csv.gz
+  - inputs/datasets/GSE182211_bakken2021/GSE182211_mouse_LGN_2021_intron-matrix.csv.gz
+combine: sum
+orientation: genes_by_cells
+metadata: inputs/datasets/GSE182211_bakken2021/GSE182211_mouse_LGN_2021_metadata.csv.gz
+cell_id_column: sample_name
+scope_exclude:
+  - {labelset: cluster_label, label: Low Quality}
+rest_description: All other cells of GSE182211 except "Low Quality".
+cell_sets:
+  # Q3: core vs shell within LGd; all, then batch R8S4-151102 x driver held fixed
+  - {id: lgd_core, kind: FILTER, where: [{labelset: cluster_label, label: LGd}, {labelset: dissection_roi, label: dLGN - Core}]}
+  - {id: lgd_shell, kind: FILTER, where: [{labelset: cluster_label, label: LGd}, {labelset: dissection_roi, label: dLGN - Shell}]}
+  - {id: lgd_core_b1102_snap25, kind: FILTER, where: [{labelset: cluster_label, label: LGd}, {labelset: dissection_roi, label: dLGN - Core}, {labelset: batch, label: R8S4-151102}, {labelset: full_genotype, label: "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt"}]}
+  - {id: lgd_shell_b1102_snap25, kind: FILTER, where: [{labelset: cluster_label, label: LGd}, {labelset: dissection_roi, label: dLGN - Shell}, {labelset: batch, label: R8S4-151102}, {labelset: full_genotype, label: "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt"}]}
+  - {id: lgd_core_b1102_vglut2, kind: FILTER, where: [{labelset: cluster_label, label: LGd}, {labelset: dissection_roi, label: dLGN - Core}, {labelset: batch, label: R8S4-151102}, {labelset: full_genotype, label: "Slc17a6-IRES-Cre/wt;Ai14(RCL-tdT)/wt"}]}
+  - {id: lgd_shell_b1102_vglut2, kind: FILTER, where: [{labelset: cluster_label, label: LGd}, {labelset: dissection_roi, label: dLGN - Shell}, {labelset: batch, label: R8S4-151102}, {labelset: full_genotype, label: "Slc17a6-IRES-Cre/wt;Ai14(RCL-tdT)/wt"}]}
+  - {id: lgd_core_b1012_snap25, kind: FILTER, where: [{labelset: cluster_label, label: LGd}, {labelset: dissection_roi, label: dLGN - Core}, {labelset: batch, label: R8S4-151012}, {labelset: full_genotype, label: "Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt"}]}
+  # Q4: LGv/IGL GABAergic clusters, and GABA5 by dissection
+  - {id: gaba3, kind: LABEL, labelset: cluster_label, label: GABA3}
+  - {id: gaba4, kind: LABEL, labelset: cluster_label, label: GABA4}
+  - {id: gaba5, kind: LABEL, labelset: cluster_label, label: GABA5}
+  - {id: gaba6, kind: LABEL, labelset: cluster_label, label: GABA6}
+  - {id: chrna2, kind: LABEL, labelset: cluster_label, label: Chrna2}
+  - {id: gaba5_lgv, kind: FILTER, where: [{labelset: cluster_label, label: GABA5}, {labelset: dissection_roi, label: LGv}]}
+  - {id: gaba5_dlgn_core, kind: FILTER, where: [{labelset: cluster_label, label: GABA5}, {labelset: dissection_roi, label: dLGN - Core}]}
+  # Q2: the authors' LP cluster by dissection
+  - {id: lp_lp, kind: FILTER, where: [{labelset: cluster_label, label: LP}, {labelset: dissection_roi, label: LP}]}
+  - {id: lp_dlgn_core, kind: FILTER, where: [{labelset: cluster_label, label: LP}, {labelset: dissection_roi, label: dLGN - Core}]}
+  - {id: lgd, kind: LABEL, labelset: cluster_label, label: LGd}
+pairwise:
+  - [lgd_core, lgd_shell]
+  - [lgd_core_b1102_snap25, lgd_shell_b1102_snap25]
+  - [lgd_core_b1102_vglut2, lgd_shell_b1102_vglut2]
+  - [gaba3, gaba4, gaba5, gaba6]
+  - [gaba5_lgv, gaba5_dlgn_core]
+  - [lp_lp, lp_dlgn_core]
+comparisons:
+  - {foreground: lgd_core_b1102_snap25, background: lgd_core_b1012_snap25}
+  - {foreground: gaba6, background: chrna2}
+  - {foreground: lp_lp, background: lgd}
+limit_per_ranking: 100
+max_pvalue: 0.01

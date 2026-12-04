@@ -1,9 +1,7 @@
 dataset_id: GSE182211
-notes: >-
-  Cell sets of Bakken et al. 2021 mouse LGN (GEO:GSE182211) chosen for the
-  thalamus cell-set analysis of 2026-12-04
-  (research/thalamus/cellsets_generic_20261204/). Single clusters are terms of
-  the small taxonomy GSE182211, not nodes here.
+notes: Cell sets of Bakken et al. 2021 mouse LGN (GEO:GSE182211) chosen for the thalamus cell-set analysis
+  of 2026-12-04 (research/thalamus/cellsets_generic_20261204/). Single clusters are terms of the small
+  taxonomy GSE182211, not nodes here.
 nodes:
 - id: bakken2021_lgd_core_dissected
   name: dLGN glutamatergic cells (cluster LGd) from the dLGN-core dissection
@@ -34,15 +32,17 @@ nodes:
       method: microdissection
       scope: dissections are enrichments for the region
       quote_key: 237389962_5b49dba8
-    notes: >-
-      An enrichment for core, not a pure core sample. Where the core/shell
-      boundary was drawn in each slice, and how much shell each core
-      dissection held, is not recorded.
+    notes: An enrichment for core, not a pure core sample. Where the core/shell boundary was drawn in
+      each slice, and how much shell each core dissection held, is not recorded.
   label_origin: AUTHOR
   runs:
   - run_id: at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1
     kind: ANNOTATION_TRANSFER
     source_label: LGd core
+  - run_id: de_run_20261204_bakken2021_lgn_sets_de
+    kind: DIFFERENTIAL_EXPRESSION
+  - run_id: de_run_20261204_bakken2021_lgn_sets_expr
+    kind: EXPRESSION_COMPARISON
   notes: 682 cells; 6 batches; Slc17a6-Cre and Snap25-Cre donors.
 - id: bakken2021_lgd_shell_dissected
   name: dLGN glutamatergic cells (cluster LGd) from the dLGN-shell dissection
@@ -73,14 +73,17 @@ nodes:
       method: microdissection
       scope: dissections are enrichments for the region
       quote_key: 237389962_5b49dba8
-    notes: >-
-      An enrichment for shell. The mouse shell is thin; how much core each
-      shell dissection held is not recorded.
+    notes: An enrichment for shell. The mouse shell is thin; how much core each shell dissection held
+      is not recorded.
   label_origin: AUTHOR
   runs:
   - run_id: at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1
     kind: ANNOTATION_TRANSFER
     source_label: LGd shell
+  - run_id: de_run_20261204_bakken2021_lgn_sets_de
+    kind: DIFFERENTIAL_EXPRESSION
+  - run_id: de_run_20261204_bakken2021_lgn_sets_expr
+    kind: EXPRESSION_COMPARISON
   notes: 330 cells; 6 batches; Slc17a6-Cre and Snap25-Cre donors.
 - id: bakken2021_dlgn_gabaergic_chrna1_3
   name: dLGN GABAergic interneuron clusters Chrna1–3 (pooled)
@@ -111,10 +114,8 @@ nodes:
       method: cross-species integration
       scope: Chrna6/Sox14+ dLGN GABAergic types form one branch
       quote_key: 237389962_35ac48b3
-    notes: >-
-      The paper assigns these three clusters, and only these, to dLGN among
-      the GABAergic types, and treats them together as the Sox14+ dLGN
-      interneurons. It gives no position, physiology or projection
+    notes: The paper assigns these three clusters, and only these, to dLGN among the GABAergic types,
+      and treats them together as the Sox14+ dLGN interneurons. It gives no position, physiology or projection
       difference between them.
   runs:
   - run_id: at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1
@@ -149,20 +150,17 @@ nodes:
       method: marker genes checked against Allen ISH
       scope: mouse GABA2-6 located only in IGL, LGv and LP
       quote_key: 237389962_6fbaf310
-    notes: >-
-      The paper places GABA2–6 outside dLGN, in IGL, LGv and LP (and Fig 4C
-      puts GABA3, 5 in LGv, GABA6 in IGL, GABA4 in both). The pool is the
-      curator's (#249/#283): the LGv/IGL GABAergic clusters, minus GABA2.
+    notes: 'The paper places GABA2–6 outside dLGN, in IGL, LGv and LP (and Fig 4C puts GABA3, 5 in LGv,
+      GABA6 in IGL, GABA4 in both). The pool is the curator''s (#249/#283): the LGv/IGL GABAergic clusters,
+      minus GABA2.'
     excluded:
     - cell_set:
         kind: LABEL
         dataset_accession: GEO:GSE182211
         labelset: cluster_label
         label: GABA2
-      reason: >-
-        23 of 26 cells come from dLGN dissections and 24 of 26 map to WMB
-        0465 ZI Pax6 Gaba_7 (F1 0.96, purity 1.0); likely zona incerta
-        cells entering through the leaky dLGN dissection.
+      reason: 23 of 26 cells come from dLGN dissections and 24 of 26 map to WMB 0465 ZI Pax6 Gaba_7 (F1
+        0.96, purity 1.0); likely zona incerta cells entering through the leaky dLGN dissection.
       runs:
       - at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
   runs:
@@ -170,3 +168,210 @@ nodes:
     kind: ANNOTATION_TRANSFER
     source_label: LGv/IGL GABA (GABA3-6)
   notes: 269 cells.
+- id: bakken2021_lp_lp_dissected
+  name: LP glutamatergic cells (cluster LP) from the LP dissection
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: FILTER
+    dataset_accession: GEO:GSE182211
+    where:
+    - labelset: cluster_label
+      label: LP
+    - labelset: dissection_roi
+      label: LP
+  within:
+  - GSE182211:LP
+  identification:
+    basis:
+    - ANATOMICAL_DISSECTION
+    sources:
+    - ref: PMID:34473054
+      method: microdissection
+      scope: mouse LP dissection
+      quote_key: 237389962_93431f28
+    - ref: PMID:34473054
+      method: microdissection
+      scope: dissections are enrichments for the region
+      quote_key: 237389962_5b49dba8
+    notes: 'Dissections are leaky by the authors'' account. LP and LGv dissections are Snap25-Cre only
+      and in batches R8S4-161028/R8S4-190116, which hold no dLGN-dissected cell: a difference between
+      dissections is also a batch difference.'
+  label_origin: AUTHOR
+  runs:
+  - run_id: at_run_20261204_bakken2021_lgn_dissection_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: LP | LP dissection
+  - run_id: de_run_20261204_bakken2021_lgn_sets_de
+    kind: DIFFERENTIAL_EXPRESSION
+  - run_id: de_run_20261204_bakken2021_lgn_sets_expr
+    kind: EXPRESSION_COMPARISON
+  notes: 155 cells. Land on WMB LP supertypes 0659 53%, 0657 19%, 0660 10%, 0661 6%.
+- id: bakken2021_lp_dlgn_dissected
+  name: Cells of cluster LP from the dLGN dissections
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: ANY_OF
+    dataset_accession: GEO:GSE182211
+    members:
+    - kind: FILTER
+      where:
+      - labelset: cluster_label
+        label: LP
+      - labelset: dissection_roi
+        label: dLGN - Core
+    - kind: FILTER
+      where:
+      - labelset: cluster_label
+        label: LP
+      - labelset: dissection_roi
+        label: dLGN - Shell
+  identification:
+    basis:
+    - ANATOMICAL_DISSECTION
+    sources:
+    - ref: PMID:34473054
+      method: microdissection
+      scope: mouse dLGN dissection
+      quote_key: 237389962_82a3b7cf
+    - ref: PMID:34473054
+      method: microdissection
+      scope: dissections are enrichments for the region
+      quote_key: 237389962_5b49dba8
+    notes: 'Dissections are leaky by the authors'' account. LP and LGv dissections are Snap25-Cre only
+      and in batches R8S4-161028/R8S4-190116, which hold no dLGN-dissected cell: a difference between
+      dissections is also a batch difference.'
+  label_origin: DERIVED_GROUPING
+  grouping_rationale: &id001
+    basis:
+    - CURATOR_JUDGEMENT
+    notes: Core and shell are both dLGN dissections; pooled to compare a cluster's dLGN-dissected cells
+      with its LGv- or LP-dissected cells. Chosen before results.
+  runs:
+  - run_id: at_run_20261204_bakken2021_lgn_dissection_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: LP | dLGN dissection
+  notes: '38 cells (31 core, 7 shell). 0659 45%, 0658 (LD-dominant in WMB MERFISH) 32%: the authors''
+    LP cluster holds LD-like cells that came in through the dLGN dissection.'
+- id: bakken2021_gaba5_lgv_dissected
+  name: GABAergic cluster GABA5 cells from the LGv dissection
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: FILTER
+    dataset_accession: GEO:GSE182211
+    where:
+    - labelset: cluster_label
+      label: GABA5
+    - labelset: dissection_roi
+      label: LGv
+  within:
+  - GSE182211:GABA5
+  identification:
+    basis:
+    - ANATOMICAL_DISSECTION
+    sources:
+    - ref: PMID:34473054
+      method: microdissection
+      scope: mouse LGv dissection
+      quote_key: 237389962_93431f28
+    - ref: PMID:34473054
+      method: microdissection
+      scope: dissections are enrichments for the region
+      quote_key: 237389962_5b49dba8
+    notes: 'Dissections are leaky by the authors'' account. LP and LGv dissections are Snap25-Cre only
+      and in batches R8S4-161028/R8S4-190116, which hold no dLGN-dissected cell: a difference between
+      dissections is also a batch difference.'
+  label_origin: AUTHOR
+  runs:
+  - run_id: at_run_20261204_bakken2021_lgn_dissection_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: GABA5 | LGv dissection
+  - run_id: de_run_20261204_bakken2021_lgn_sets_de
+    kind: DIFFERENTIAL_EXPRESSION
+  - run_id: de_run_20261204_bakken2021_lgn_sets_expr
+    kind: EXPRESSION_COMPARISON
+  notes: 65 cells. ~83% land on WMB LGv-ZI Otx2 supertypes (0496-0500), ~3% on ZI Pax6. Pax6 detected
+    in 42%.
+- id: bakken2021_gaba5_dlgn_dissected
+  name: GABAergic cluster GABA5 cells from the dLGN dissections
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: ANY_OF
+    dataset_accession: GEO:GSE182211
+    members:
+    - kind: FILTER
+      where:
+      - labelset: cluster_label
+        label: GABA5
+      - labelset: dissection_roi
+        label: dLGN - Core
+    - kind: FILTER
+      where:
+      - labelset: cluster_label
+        label: GABA5
+      - labelset: dissection_roi
+        label: dLGN - Shell
+  identification:
+    basis:
+    - ANATOMICAL_DISSECTION
+    sources:
+    - ref: PMID:34473054
+      method: microdissection
+      scope: mouse dLGN dissection
+      quote_key: 237389962_82a3b7cf
+    - ref: PMID:34473054
+      method: microdissection
+      scope: dissections are enrichments for the region
+      quote_key: 237389962_5b49dba8
+    notes: 'Dissections are leaky by the authors'' account. LP and LGv dissections are Snap25-Cre only
+      and in batches R8S4-161028/R8S4-190116, which hold no dLGN-dissected cell: a difference between
+      dissections is also a batch difference.'
+  label_origin: DERIVED_GROUPING
+  grouping_rationale: *id001
+  runs:
+  - run_id: at_run_20261204_bakken2021_lgn_dissection_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: GABA5 | dLGN dissection
+  notes: 58 cells. ~57% LGv-ZI Otx2, ~24% ZI Pax6 (0469 purity 0.86, 0461). Pax6 detected in 76% of the
+    core-dissected ones. The ZI-like part of GABA5 comes through the leaky dLGN dissection, as for GABA2.
+- id: bakken2021_gaba6_dlgn_dissected
+  name: GABAergic cluster GABA6 (IGL) cells from the dLGN dissections
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: ANY_OF
+    dataset_accession: GEO:GSE182211
+    members:
+    - kind: FILTER
+      where:
+      - labelset: cluster_label
+        label: GABA6
+      - labelset: dissection_roi
+        label: dLGN - Core
+    - kind: FILTER
+      where:
+      - labelset: cluster_label
+        label: GABA6
+      - labelset: dissection_roi
+        label: dLGN - Shell
+  identification:
+    basis:
+    - ANATOMICAL_DISSECTION
+    sources:
+    - ref: PMID:34473054
+      method: microdissection
+      scope: mouse dLGN dissection
+      quote_key: 237389962_82a3b7cf
+    - ref: PMID:34473054
+      method: microdissection
+      scope: dissections are enrichments for the region
+      quote_key: 237389962_5b49dba8
+    notes: 'Dissections are leaky by the authors'' account. LP and LGv dissections are Snap25-Cre only
+      and in batches R8S4-161028/R8S4-190116, which hold no dLGN-dissected cell: a difference between
+      dissections is also a batch difference.'
+  label_origin: DERIVED_GROUPING
+  grouping_rationale: *id001
+  runs:
+  - run_id: at_run_20261204_bakken2021_lgn_dissection_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: GABA6 | dLGN dissection
+  notes: 72 cells. IGL has no dissection of its own; it lies between dLGN and LGv. 0837 33%, 0838 28%,
+    0836 24%. Npy-high cells (a minority of GABA6) land mostly on 0836.

@@ -1,0 +1,666 @@
+id: de_run_20261204_bakken2021_lgn_sets_de
+record_type: DifferentialExpressionRun
+kind: DIFFERENTIAL_EXPRESSION
+tool: evidencell local_de (scanpy 1.13.0 rank_genes_groups wilcoxon)
+scope:
+  dataset_accession: GEO:GSE182211
+  n_cells: 2114
+  dataset_name: Bakken 2021 mouse LGN, SMART-seq v4 whole cells
+cell_sets:
+- id: lgd_core
+  kind: FILTER
+  where:
+  - labelset: cluster_label
+    label: LGd
+  - labelset: dissection_roi
+    label: dLGN - Core
+  resolved:
+    file: raw/cells_lgd_core.txt
+    sha256: 7737ed10289e100d9df3a6f790174f880aea6cc5d4d3c85528b2be1ff471efa9
+    n_cells: 682
+  n_cells: 682
+- id: lgd_shell
+  kind: FILTER
+  where:
+  - labelset: cluster_label
+    label: LGd
+  - labelset: dissection_roi
+    label: dLGN - Shell
+  resolved:
+    file: raw/cells_lgd_shell.txt
+    sha256: 8dd903e93537292a68be3d6aa06c74b3603f2c9c2cea30e42a5d81d67ea833fd
+    n_cells: 330
+  n_cells: 330
+- id: lgd_core_b1102_snap25
+  kind: FILTER
+  where:
+  - labelset: cluster_label
+    label: LGd
+  - labelset: dissection_roi
+    label: dLGN - Core
+  - labelset: batch
+    label: R8S4-151102
+  - labelset: full_genotype
+    label: Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt
+  resolved:
+    file: raw/cells_lgd_core_b1102_snap25.txt
+    sha256: 3f53059889445fb39205638a04e657a0f3f808b0a109d9d1d5fbcc945d6b7cb9
+    n_cells: 172
+  n_cells: 172
+- id: lgd_shell_b1102_snap25
+  kind: FILTER
+  where:
+  - labelset: cluster_label
+    label: LGd
+  - labelset: dissection_roi
+    label: dLGN - Shell
+  - labelset: batch
+    label: R8S4-151102
+  - labelset: full_genotype
+    label: Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt
+  resolved:
+    file: raw/cells_lgd_shell_b1102_snap25.txt
+    sha256: 4bdba42d088eeb932f3946feb2228aef3e2b174558b07fffb4f229d6907f5ed0
+    n_cells: 61
+  n_cells: 61
+- id: lgd_core_b1102_vglut2
+  kind: FILTER
+  where:
+  - labelset: cluster_label
+    label: LGd
+  - labelset: dissection_roi
+    label: dLGN - Core
+  - labelset: batch
+    label: R8S4-151102
+  - labelset: full_genotype
+    label: Slc17a6-IRES-Cre/wt;Ai14(RCL-tdT)/wt
+  resolved:
+    file: raw/cells_lgd_core_b1102_vglut2.txt
+    sha256: 649e832382144ae90645e960f785b05ceb8a7621392413a5358c9ab715dee1e7
+    n_cells: 135
+  n_cells: 135
+- id: lgd_shell_b1102_vglut2
+  kind: FILTER
+  where:
+  - labelset: cluster_label
+    label: LGd
+  - labelset: dissection_roi
+    label: dLGN - Shell
+  - labelset: batch
+    label: R8S4-151102
+  - labelset: full_genotype
+    label: Slc17a6-IRES-Cre/wt;Ai14(RCL-tdT)/wt
+  resolved:
+    file: raw/cells_lgd_shell_b1102_vglut2.txt
+    sha256: 39a30291f743fbf6e0e471cea7a367acf70e2feba96a4129a9ed9332a4b753fc
+    n_cells: 31
+  n_cells: 31
+- id: lgd_core_b1012_snap25
+  kind: FILTER
+  where:
+  - labelset: cluster_label
+    label: LGd
+  - labelset: dissection_roi
+    label: dLGN - Core
+  - labelset: batch
+    label: R8S4-151012
+  - labelset: full_genotype
+    label: Snap25-IRES2-Cre/wt;Ai14(RCL-tdT)/wt
+  resolved:
+    file: raw/cells_lgd_core_b1012_snap25.txt
+    sha256: 41b9aeabeb80e8806e20c7d5597076ec675f9a775bfce45240ff7a81369627c8
+    n_cells: 69
+  n_cells: 69
+- id: gaba3
+  kind: LABEL
+  labelset: cluster_label
+  label: GABA3
+  n_cells: 42
+- id: gaba4
+  kind: LABEL
+  labelset: cluster_label
+  label: GABA4
+  n_cells: 19
+- id: gaba5
+  kind: LABEL
+  labelset: cluster_label
+  label: GABA5
+  n_cells: 126
+- id: gaba6
+  kind: LABEL
+  labelset: cluster_label
+  label: GABA6
+  n_cells: 82
+- id: chrna2
+  kind: LABEL
+  labelset: cluster_label
+  label: Chrna2
+  n_cells: 252
+- id: gaba5_lgv
+  kind: FILTER
+  where:
+  - labelset: cluster_label
+    label: GABA5
+  - labelset: dissection_roi
+    label: LGv
+  resolved:
+    file: raw/cells_gaba5_lgv.txt
+    sha256: 013163b1e4eba0474ccf9a0d08e03aeb0ee4a8fb002aeb0ed2954acb8d3d0c58
+    n_cells: 65
+  n_cells: 65
+- id: gaba5_dlgn_core
+  kind: FILTER
+  where:
+  - labelset: cluster_label
+    label: GABA5
+  - labelset: dissection_roi
+    label: dLGN - Core
+  resolved:
+    file: raw/cells_gaba5_dlgn_core.txt
+    sha256: 0435ada16258d09b07bd78a5c2069c99e28e3c9cac9be69e154ece8d3c61577f
+    n_cells: 38
+  n_cells: 38
+- id: lp_lp
+  kind: FILTER
+  where:
+  - labelset: cluster_label
+    label: LP
+  - labelset: dissection_roi
+    label: LP
+  resolved:
+    file: raw/cells_lp_lp.txt
+    sha256: 607fe1b42fb6a7bec51287eda1b5fd7b99fbc3b0694088165e405e333070e0c9
+    n_cells: 155
+  n_cells: 155
+- id: lp_dlgn_core
+  kind: FILTER
+  where:
+  - labelset: cluster_label
+    label: LP
+  - labelset: dissection_roi
+    label: dLGN - Core
+  resolved:
+    file: raw/cells_lp_dlgn_core.txt
+    sha256: 6e2b9e2217c039bc122fce7917477e0b1b5ca2f14f1e83397a0e8db6f2c4324d
+    n_cells: 31
+  n_cells: 31
+- id: lgd
+  kind: LABEL
+  labelset: cluster_label
+  label: LGd
+  n_cells: 1012
+design: CUSTOM
+comparisons:
+- {id: lgd_core_vs_lgd_shell, foreground: lgd_core, background: lgd_shell}
+- {id: lgd_shell_vs_lgd_core, foreground: lgd_shell, background: lgd_core}
+- {id: lgd_core_b1102_snap25_vs_lgd_shell_b1102_snap25, foreground: lgd_core_b1102_snap25, background: lgd_shell_b1102_snap25}
+- {id: lgd_shell_b1102_snap25_vs_lgd_core_b1102_snap25, foreground: lgd_shell_b1102_snap25, background: lgd_core_b1102_snap25}
+- {id: lgd_core_b1102_vglut2_vs_lgd_shell_b1102_vglut2, foreground: lgd_core_b1102_vglut2, background: lgd_shell_b1102_vglut2}
+- {id: lgd_shell_b1102_vglut2_vs_lgd_core_b1102_vglut2, foreground: lgd_shell_b1102_vglut2, background: lgd_core_b1102_vglut2}
+- {id: gaba3_vs_gaba4, foreground: gaba3, background: gaba4}
+- {id: gaba3_vs_gaba5, foreground: gaba3, background: gaba5}
+- {id: gaba3_vs_gaba6, foreground: gaba3, background: gaba6}
+- {id: gaba4_vs_gaba3, foreground: gaba4, background: gaba3}
+- {id: gaba4_vs_gaba5, foreground: gaba4, background: gaba5}
+- {id: gaba4_vs_gaba6, foreground: gaba4, background: gaba6}
+- {id: gaba5_vs_gaba3, foreground: gaba5, background: gaba3}
+- {id: gaba5_vs_gaba4, foreground: gaba5, background: gaba4}
+- {id: gaba5_vs_gaba6, foreground: gaba5, background: gaba6}
+- {id: gaba6_vs_gaba3, foreground: gaba6, background: gaba3}
+- {id: gaba6_vs_gaba4, foreground: gaba6, background: gaba4}
+- {id: gaba6_vs_gaba5, foreground: gaba6, background: gaba5}
+- {id: gaba5_lgv_vs_gaba5_dlgn_core, foreground: gaba5_lgv, background: gaba5_dlgn_core}
+- {id: gaba5_dlgn_core_vs_gaba5_lgv, foreground: gaba5_dlgn_core, background: gaba5_lgv}
+- {id: lp_lp_vs_lp_dlgn_core, foreground: lp_lp, background: lp_dlgn_core}
+- {id: lp_dlgn_core_vs_lp_lp, foreground: lp_dlgn_core, background: lp_lp}
+- {id: lgd_core_b1102_snap25_vs_lgd_core_b1012_snap25, foreground: lgd_core_b1102_snap25, background: lgd_core_b1012_snap25}
+- {id: gaba6_vs_chrna2, foreground: gaba6, background: chrna2}
+- {id: lp_lp_vs_lgd, foreground: lp_lp, background: lgd}
+parameters:
+  rankings_fetched:
+  - SCORE
+  - LOG_FOLD_CHANGE
+  limit_per_ranking: 100
+  max_pvalue: 0.01
+raw_calls:
+- file: raw/panel_spec.yaml
+  sha256: 00867aa0a0baee00fb4883cb89f7aa56c51fcce826a90ac1e287c3a8a8aa2233
+- file: raw/de_lgd_core_vs_lgd_shell.json.gz
+  sha256: 03ace371fc207b12cde663ad8a7c11bf6826e52a8469ca76b904605f458dafd6
+- file: raw/de_lgd_shell_vs_lgd_core.json.gz
+  sha256: a5e479a61937cc3716237042cdcdd89d291c3aa884c55dad78bd26866d06043b
+- file: raw/de_lgd_core_b1102_snap25_vs_lgd_shell_b1102_snap25.json.gz
+  sha256: 5d43d1253bc08277fde8481d4b66e38a381f38e650e471d29580d30122dff181
+- file: raw/de_lgd_shell_b1102_snap25_vs_lgd_core_b1102_snap25.json.gz
+  sha256: 4b4e1b092de8eb5efa9412424e4292a1d5b8622861a55d0b680cbdfc262504e7
+- file: raw/de_lgd_core_b1102_vglut2_vs_lgd_shell_b1102_vglut2.json.gz
+  sha256: ed13a80434d6c15cfa70e7c0f6764d53d1fd4bcf5dfb07794608424e4ecaadb0
+- file: raw/de_lgd_shell_b1102_vglut2_vs_lgd_core_b1102_vglut2.json.gz
+  sha256: 9a8a682c4b9246976c2d41a99b71b325433157ca4bb8b4fcdbc5e31a0447a8de
+- file: raw/de_gaba3_vs_gaba4.json.gz
+  sha256: bada0dd8f08343cf33d75656d9a3b19c888f31cde121ba6db8b940d4152d450b
+- file: raw/de_gaba3_vs_gaba5.json.gz
+  sha256: ead3efe4f7bb0e0d319dbeb70b99aaab3e89c45ff38602198797c67e9c077949
+- file: raw/de_gaba3_vs_gaba6.json.gz
+  sha256: 5418c368cadeb2b0533cf7b09977653e046843618ce0b66195a7d79418fb7ba8
+- file: raw/de_gaba4_vs_gaba3.json.gz
+  sha256: 1d3cb9411fae13f685957263520b3f9b5b94e72de3c8725445b8867df782fb9f
+- file: raw/de_gaba4_vs_gaba5.json.gz
+  sha256: 281ebe8228bf80d022945ea0aec463ffaaab5e745625331d4c7961292675ed88
+- file: raw/de_gaba4_vs_gaba6.json.gz
+  sha256: 7db39905f7103b89a1a3113869c4f5a2e90e5e5d5abfd689727e33ba510ffecb
+- file: raw/de_gaba5_vs_gaba3.json.gz
+  sha256: 3473cc72130a378eb39583eb8fd8b1c587a789102391be128a8b60cd92655730
+- file: raw/de_gaba5_vs_gaba4.json.gz
+  sha256: 5d21e0278a457c89932c31b9cde0223d7843d09db6a36e18dc40669f19be99c5
+- file: raw/de_gaba5_vs_gaba6.json.gz
+  sha256: 98c4269580ae56d45a5b4fc4817fd482cdafc83bbf05afaf64d9e472dafcdde5
+- file: raw/de_gaba6_vs_gaba3.json.gz
+  sha256: fb246809f09b491644ae065ea9f4e60bc4876551d94d1ef810296d988b71ea87
+- file: raw/de_gaba6_vs_gaba4.json.gz
+  sha256: 7e7afa3fb7c8c2e4e9275bc4d645a74e411a5d96ad97cfc0e9e1ea00036642d2
+- file: raw/de_gaba6_vs_gaba5.json.gz
+  sha256: 7d67e215ca0714be90d80e32b63538761048cb2ca930d7d861b2200a2a77760f
+- file: raw/de_gaba5_lgv_vs_gaba5_dlgn_core.json.gz
+  sha256: b8296b345bd7c44632b7a6e02f061062d76bd94cee5cc1671e8c8f212f179f82
+- file: raw/de_gaba5_dlgn_core_vs_gaba5_lgv.json.gz
+  sha256: 739073d8ba16c95958c1b4e04417ef59ecb0520f45c3d789e2ddff17d5506156
+- file: raw/de_lp_lp_vs_lp_dlgn_core.json.gz
+  sha256: bca4f37611d324162fe78fd0b03fdbdec001a40ee365ea98373a221597ea9c76
+- file: raw/de_lp_dlgn_core_vs_lp_lp.json.gz
+  sha256: 8b059897c54bda6b6ab351ece5b5a66eae1beaabe0a7865387bca35363ce6bc6
+- file: raw/de_lgd_core_b1102_snap25_vs_lgd_core_b1012_snap25.json.gz
+  sha256: e874c0c4e4f97d7845adada6156bfa5796bc6e70ca3e35beb0f69d57fd35f5aa
+- file: raw/de_gaba6_vs_chrna2.json.gz
+  sha256: 51300b9cf890632fc12ccfb95b4938e4c4cb5232c14ccfad0a3dce510d712caf
+- file: raw/de_lp_lp_vs_lgd.json.gz
+  sha256: bb5f3ab4cdce8714b8cc1a0138839c606b3f5d37bfaa236abd11ce8180a6eae8
+- file: raw/cells_lgd_core.txt
+  sha256: 7737ed10289e100d9df3a6f790174f880aea6cc5d4d3c85528b2be1ff471efa9
+- file: raw/cells_lgd_shell.txt
+  sha256: 8dd903e93537292a68be3d6aa06c74b3603f2c9c2cea30e42a5d81d67ea833fd
+- file: raw/cells_lgd_core_b1102_snap25.txt
+  sha256: 3f53059889445fb39205638a04e657a0f3f808b0a109d9d1d5fbcc945d6b7cb9
+- file: raw/cells_lgd_shell_b1102_snap25.txt
+  sha256: 4bdba42d088eeb932f3946feb2228aef3e2b174558b07fffb4f229d6907f5ed0
+- file: raw/cells_lgd_core_b1102_vglut2.txt
+  sha256: 649e832382144ae90645e960f785b05ceb8a7621392413a5358c9ab715dee1e7
+- file: raw/cells_lgd_shell_b1102_vglut2.txt
+  sha256: 39a30291f743fbf6e0e471cea7a367acf70e2feba96a4129a9ed9332a4b753fc
+- file: raw/cells_lgd_core_b1012_snap25.txt
+  sha256: 41b9aeabeb80e8806e20c7d5597076ec675f9a775bfce45240ff7a81369627c8
+- file: raw/cells_gaba5_lgv.txt
+  sha256: 013163b1e4eba0474ccf9a0d08e03aeb0ee4a8fb002aeb0ed2954acb8d3d0c58
+- file: raw/cells_gaba5_dlgn_core.txt
+  sha256: 0435ada16258d09b07bd78a5c2069c99e28e3c9cac9be69e154ece8d3c61577f
+- file: raw/cells_lp_lp.txt
+  sha256: 607fe1b42fb6a7bec51287eda1b5fd7b99fbc3b0694088165e405e333070e0c9
+- file: raw/cells_lp_dlgn_core.txt
+  sha256: 6e2b9e2217c039bc122fce7917477e0b1b5ca2f14f1e83397a0e8db6f2c4324d
+genes_unresolved:
+- name_in_run: 1110028F11Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 4930412O13Rik
+  reason: NO_MATCH
+- name_in_run: 4930426D05Rik
+  reason: NO_NCBI_GENE
+- name_in_run: A330070K13Rik
+  reason: NO_NCBI_GENE
+- name_in_run: A330093E20Rik
+  reason: NO_NCBI_GENE
+- name_in_run: A730043L09Rik
+  reason: NO_NCBI_GENE
+- name_in_run: Aim1
+  reason: AMBIGUOUS
+- name_in_run: B230209E15Rik
+  reason: NO_NCBI_GENE
+- name_in_run: BC003331
+  reason: NO_MATCH
+- name_in_run: BC005561
+  reason: NO_MATCH
+- name_in_run: BC051628
+  reason: NO_MATCH
+- name_in_run: C330013E15Rik
+  reason: NO_NCBI_GENE
+- name_in_run: COX1
+  reason: AMBIGUOUS
+- name_in_run: COX3
+  reason: AMBIGUOUS
+- name_in_run: Cdr1
+  reason: NO_NCBI_GENE
+- name_in_run: Dlx6os1
+  reason: NO_NCBI_GENE
+- name_in_run: Erdr1
+  reason: NO_MATCH
+- name_in_run: Gimap1os
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12119
+  reason: NO_NCBI_GENE
+- name_in_run: Gm13067
+  reason: NO_NCBI_GENE
+- name_in_run: Gm13443
+  reason: NO_MATCH
+- name_in_run: Gm15723
+  reason: NO_NCBI_GENE
+- name_in_run: Gm16348
+  reason: NO_NCBI_GENE
+- name_in_run: Gm17171
+  reason: NO_NCBI_GENE
+- name_in_run: Gm1821
+  reason: NO_MATCH
+- name_in_run: Gm18680
+  reason: NO_MATCH
+- name_in_run: Gm20319
+  reason: NO_NCBI_GENE
+- name_in_run: Gm20387
+  reason: NO_NCBI_GENE
+- name_in_run: Gm21540
+  reason: NO_MATCH
+- name_in_run: Gm26793
+  reason: NO_NCBI_GENE
+- name_in_run: Gm26871
+  reason: NO_NCBI_GENE
+- name_in_run: Gm26911
+  reason: NO_NCBI_GENE
+- name_in_run: Gm28523
+  reason: NO_NCBI_GENE
+- name_in_run: Gm28784
+  reason: NO_NCBI_GENE
+- name_in_run: Gm29050
+  reason: NO_NCBI_GENE
+- name_in_run: Gm30340
+  reason: NO_NCBI_GENE
+- name_in_run: Gm30596
+  reason: NO_MATCH
+- name_in_run: Gm31522
+  reason: NO_NCBI_GENE
+- name_in_run: Gm31881
+  reason: NO_NCBI_GENE
+- name_in_run: Gm31887
+  reason: NO_NCBI_GENE
+- name_in_run: Gm32282
+  reason: NO_NCBI_GENE
+- name_in_run: Gm32647
+  reason: NO_NCBI_GENE
+- name_in_run: Gm32679
+  reason: NO_NCBI_GENE
+- name_in_run: Gm32710
+  reason: NO_NCBI_GENE
+- name_in_run: Gm34397
+  reason: NO_NCBI_GENE
+- name_in_run: Gm35082
+  reason: NO_NCBI_GENE
+- name_in_run: Gm3608
+  reason: NO_MATCH
+- name_in_run: Gm36368
+  reason: NO_NCBI_GENE
+- name_in_run: Gm4759
+  reason: NO_MATCH
+- name_in_run: Gm5514
+  reason: NO_MATCH
+- name_in_run: Gm5607
+  reason: NO_MATCH
+- name_in_run: Gm6251
+  reason: NO_MATCH
+- name_in_run: Gm6747
+  reason: NO_MATCH
+- name_in_run: Gm7256
+  reason: NO_MATCH
+- name_in_run: Gm9825
+  reason: NO_MATCH
+- name_in_run: LOC100503946
+  reason: NO_MATCH
+- name_in_run: LOC100534287
+  reason: NO_MATCH
+- name_in_run: LOC101055995
+  reason: NO_MATCH
+- name_in_run: LOC101056001
+  reason: NO_MATCH
+- name_in_run: LOC101056014
+  reason: NO_MATCH
+- name_in_run: LOC102631735
+  reason: NO_MATCH
+- name_in_run: LOC102631912
+  reason: NO_MATCH
+- name_in_run: LOC102632594
+  reason: NO_MATCH
+- name_in_run: LOC102633008
+  reason: NO_MATCH
+- name_in_run: LOC102633230
+  reason: NO_MATCH
+- name_in_run: LOC102633239
+  reason: NO_MATCH
+- name_in_run: LOC102633321
+  reason: NO_MATCH
+- name_in_run: LOC102633497
+  reason: NO_MATCH
+- name_in_run: LOC102634502
+  reason: NO_MATCH
+- name_in_run: LOC102636566
+  reason: NO_MATCH
+- name_in_run: LOC102636894
+  reason: NO_MATCH
+- name_in_run: LOC102637806
+  reason: NO_NCBI_GENE
+- name_in_run: LOC102638448
+  reason: NO_MATCH
+- name_in_run: LOC102638890
+  reason: NO_MATCH
+- name_in_run: LOC102639013
+  reason: NO_MATCH
+- name_in_run: LOC102639645
+  reason: NO_MATCH
+- name_in_run: LOC102640562
+  reason: NO_MATCH
+- name_in_run: LOC102640575
+  reason: NO_MATCH
+- name_in_run: LOC102642392
+  reason: NO_MATCH
+- name_in_run: LOC102643069
+  reason: NO_MATCH
+- name_in_run: LOC102643128
+  reason: NO_MATCH
+- name_in_run: LOC102643147
+  reason: NO_MATCH
+- name_in_run: LOC105242443
+  reason: NO_MATCH
+- name_in_run: LOC105242580
+  reason: NO_MATCH
+- name_in_run: LOC105242598
+  reason: NO_MATCH
+- name_in_run: LOC105242713
+  reason: NO_MATCH
+- name_in_run: LOC105242731
+  reason: NO_MATCH
+- name_in_run: LOC105242740
+  reason: NO_MATCH
+- name_in_run: LOC105242770
+  reason: NO_MATCH
+- name_in_run: LOC105242901
+  reason: NO_MATCH
+- name_in_run: LOC105242946
+  reason: NO_MATCH
+- name_in_run: LOC105242978
+  reason: NO_MATCH
+- name_in_run: LOC105242997
+  reason: NO_MATCH
+- name_in_run: LOC105243101
+  reason: NO_MATCH
+- name_in_run: LOC105243189
+  reason: NO_MATCH
+- name_in_run: LOC105243231
+  reason: NO_MATCH
+- name_in_run: LOC105243290
+  reason: NO_MATCH
+- name_in_run: LOC105243295
+  reason: NO_MATCH
+- name_in_run: LOC105243346
+  reason: NO_MATCH
+- name_in_run: LOC105243368
+  reason: NO_MATCH
+- name_in_run: LOC105243471
+  reason: NO_MATCH
+- name_in_run: LOC105243537
+  reason: NO_MATCH
+- name_in_run: LOC105243560
+  reason: NO_MATCH
+- name_in_run: LOC105243594
+  reason: NO_MATCH
+- name_in_run: LOC105243672
+  reason: NO_MATCH
+- name_in_run: LOC105243700
+  reason: NO_MATCH
+- name_in_run: LOC105243704
+  reason: NO_MATCH
+- name_in_run: LOC105243848
+  reason: NO_MATCH
+- name_in_run: LOC105244013
+  reason: NO_MATCH
+- name_in_run: LOC105244133
+  reason: NO_MATCH
+- name_in_run: LOC105244152
+  reason: NO_MATCH
+- name_in_run: LOC105244166
+  reason: NO_MATCH
+- name_in_run: LOC105244200
+  reason: NO_MATCH
+- name_in_run: LOC105244446
+  reason: NO_MATCH
+- name_in_run: LOC105244448
+  reason: NO_MATCH
+- name_in_run: LOC105244455
+  reason: NO_MATCH
+- name_in_run: LOC105244500
+  reason: NO_MATCH
+- name_in_run: LOC105244508
+  reason: NO_MATCH
+- name_in_run: LOC105244568
+  reason: NO_MATCH
+- name_in_run: LOC105244586
+  reason: NO_MATCH
+- name_in_run: LOC105244741
+  reason: NO_MATCH
+- name_in_run: LOC105244812
+  reason: NO_MATCH
+- name_in_run: LOC105244855
+  reason: NO_MATCH
+- name_in_run: LOC105244870
+  reason: NO_MATCH
+- name_in_run: LOC105244925
+  reason: NO_MATCH
+- name_in_run: LOC105244945
+  reason: NO_MATCH
+- name_in_run: LOC105244977
+  reason: NO_MATCH
+- name_in_run: LOC105244993
+  reason: NO_MATCH
+- name_in_run: LOC105245034
+  reason: NO_MATCH
+- name_in_run: LOC105245036
+  reason: NO_MATCH
+- name_in_run: LOC105245044
+  reason: NO_MATCH
+- name_in_run: LOC105245125
+  reason: NO_MATCH
+- name_in_run: LOC105245143
+  reason: NO_MATCH
+- name_in_run: LOC105245206
+  reason: NO_MATCH
+- name_in_run: LOC105245291
+  reason: NO_MATCH
+- name_in_run: LOC105245319
+  reason: NO_MATCH
+- name_in_run: LOC105245354
+  reason: NO_MATCH
+- name_in_run: LOC105245377
+  reason: NO_MATCH
+- name_in_run: LOC105245391
+  reason: NO_MATCH
+- name_in_run: LOC105245506
+  reason: NO_MATCH
+- name_in_run: LOC105245604
+  reason: NO_MATCH
+- name_in_run: LOC105245638
+  reason: NO_MATCH
+- name_in_run: LOC105245755
+  reason: NO_MATCH
+- name_in_run: LOC105245799
+  reason: NO_MATCH
+- name_in_run: LOC105245801
+  reason: NO_MATCH
+- name_in_run: LOC105245808
+  reason: NO_MATCH
+- name_in_run: LOC105245838
+  reason: NO_MATCH
+- name_in_run: LOC105245874
+  reason: NO_MATCH
+- name_in_run: LOC105245905
+  reason: NO_MATCH
+- name_in_run: LOC105245937
+  reason: NO_MATCH
+- name_in_run: LOC105246020
+  reason: NO_MATCH
+- name_in_run: LOC105246048
+  reason: NO_MATCH
+- name_in_run: LOC105246064
+  reason: NO_MATCH
+- name_in_run: LOC105246107
+  reason: NO_MATCH
+- name_in_run: LOC105246237
+  reason: NO_MATCH
+- name_in_run: LOC105246311
+  reason: NO_MATCH
+- name_in_run: LOC105246453
+  reason: NO_MATCH
+- name_in_run: LOC105246454
+  reason: NO_MATCH
+- name_in_run: LOC105246471
+  reason: NO_MATCH
+- name_in_run: LOC105246756
+  reason: NO_MATCH
+- name_in_run: LOC105246818
+  reason: NO_MATCH
+- name_in_run: LOC105246832
+  reason: NO_MATCH
+- name_in_run: LOC105246858
+  reason: NO_MATCH
+- name_in_run: LOC105246920
+  reason: NO_MATCH
+- name_in_run: LOC105246921
+  reason: NO_MATCH
+- name_in_run: LOC105246943
+  reason: NO_MATCH
+- name_in_run: LOC105246964
+  reason: NO_MATCH
+- name_in_run: LOC105247063
+  reason: NO_MATCH
+- name_in_run: LOC105247139
+  reason: NO_MATCH
+- name_in_run: LOC105247167
+  reason: NO_MATCH
+- name_in_run: LOC105247201
+  reason: NO_MATCH
+- name_in_run: LOC105247263
+  reason: NO_MATCH
+- name_in_run: Pantr1
+  reason: NO_NCBI_GENE
+- name_in_run: Rnr2
+  reason: NO_MATCH
+- name_in_run: TrnA
+  reason: NO_MATCH
+- name_in_run: TrnC
+  reason: NO_MATCH
+- name_in_run: TrnE
+  reason: NO_MATCH
+- name_in_run: TrnI
+  reason: NO_MATCH
+- name_in_run: TrnM
+  reason: NO_MATCH
+- name_in_run: TrnQ
+  reason: NO_MATCH
+- name_in_run: TrnT
+  reason: NO_MATCH
+- name_in_run: TrnY
+  reason: NO_MATCH
+retrieved_at: '2026-12-04T22:36:45+00:00'
+notes: 'Thalamus cell-set analysis 2026-12-04 (research/thalamus/cellsets_generic_20261204): Q3 dLGN core vs shell (batch x driver held fixed in two strata; core-vs-core across batches as a null), Q4 LGv/IGL GABA clusters and GABA5 by dissection (dissection confounded with batch), Q2 LP cluster by dissection. Genes resolved with the CCN20230722 gene table.'

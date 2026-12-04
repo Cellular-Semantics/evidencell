@@ -253,3 +253,45 @@ Tooling notes:
 - A DE cell set that holds a TECHNICAL factor fixed (date_lib) does not match a
   cell-set node without that clause, so the node can't list the DE run in
   `runs`. Nodes cite DE runs in notes instead.
+
+## 2/3. Bakken: dissection within cluster (Q2, Q4) and expression/DE (Q3, Q4)
+
+**AT** `at_run_20261204_bakken2021_lgn_dissection_mmc_wmbv1` (cluster × dissection
+for LP, GABA3, GABA5, GABA6; "other" for the rest):
+- LP | LP dissection → LP supertypes 0659/0657/0660/0661. Phillips Vis_2/Vis_3
+  (visual-projecting) land on the same LP clusters (2664, 2660, 2654): two
+  independent selections agree.
+- LP | dLGN dissection → 0659 45%, **0658 (LD 0.77) 32%**. The authors' "LP"
+  cluster holds LD-like cells entering through the dLGN dissection. Second
+  independent route (after Phillips Vis_2) to WMB's LD supertype. Neither is
+  an LD selection.
+- GABA5 split explained by dissection (see 1.1).
+
+**DE/expression** `de_run_20261204_bakken2021_lgn_sets` (exon + intron counts;
+`--region-markers thalamus` plus named genes):
+- Q3 core vs shell held at batch R8S4-151102 × driver: Snap25 (172 vs 61)
+  152 genes, Vglut2 (135 vs 31) 4 genes; core-vs-core across two batches (null)
+  92 genes, mostly |lfc| < 1. Genes consistent across strata: Necab1, Trhde
+  (shell), Etl4, Foxp2, Scnn1a (core). Necab1 detection 42% → 89% (Snap25
+  stratum); Pvalb 95% → 82% (CPM 53 → 24); Calb1 88% → 97%. Graded, not
+  on/off: Pvalb and Calb1 are in most cells on both sides. The paper derived
+  its core/shell genes from these same cells (validated by RNAscope), so this
+  is a reproduction with confounds held, not independent evidence.
+- Q4: Sox14 in GABA4 (95%) and GABA6 (82%), not GABA3/GABA5. Penk high in
+  GABA4 and GABA6; Npy high in a GABA6 subset. **LOOP** prompted by the
+  expression table: per-cell check (not a stored run; computed from the
+  matrix) shows Npy-high (>100 CPM) and Penk-high GABA6 cells are almost
+  disjoint (16 and 47, 3 both), and the Npy-high ones land 12/16 on WMB
+  0836 while Npy-low land on 0837/0838. Atlas expression
+  (`TaxonomyDB.expression`) agrees: 0836 Npy 3.1, Penk 0.3; 0837/0838 Penk
+  5.6/7.3; Sox14 ~4 in 0835–0838, 0.2 in 0840. This changed Q4's answer from
+  "IGL NPY vs Penk not reachable" to "reachable as a CANDIDATE through
+  expression". An Npy-high subset is DERIVED_FROM_EXPRESSION and cannot be a
+  cell-set node; it is reported, not stored as a set.
+- GABA5 LGv- vs dLGN-dissected DE is dominated by rRNA, ribosomal
+  pseudogenes and Tuba1c — the batch confound shows up exactly as expected,
+  so the DE list is not usable. The expression of Pax6 (76% vs 42%) is the one
+  identity signal that points the same way as the ZI landing.
+
+Tooling note: `TaxonomyDB('CCN20230722')` fails (`unable to open database
+file`); it wants the DB path. The skill text gives the id form.
