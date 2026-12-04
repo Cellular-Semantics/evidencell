@@ -236,82 +236,152 @@ free-text description. The ~26 runs are backfilled.
 - Referential integrity covers edges from `kb/graphs` to `kb/datasets`.
 - The pre-edit hook and `qc-content` validate `kb/datasets/**` (#214).
 
-## 4. Worked example: Que 2021
+## 4. Worked examples: Bakken 2021 and Phillips 2019
 
-Illustrative; quote keys are from the existing hippocampus store but the
-properties are not yet curated (phase 4).
+Illustrative. Labelsets and counts are from the GEO metadata (retrieved
+2026-12-04); quote keys are the ones on today's `at_source_sets` entries.
+Properties beyond identity are curated in phase 4.
 
-`kb/datasets/dataset_GSE142546/dataset.yaml`
+### 4.1 Bakken 2021 LGN (GEO:GSE182211, mouse part)
+
+GEO `mouse_LGN_2021_metadata.csv`, 2,187 cells (73 "Low Quality"). AUTHOR
+fields used:
+
+| Field | Values |
+|---|---|
+| `cluster_label` | 16 clusters: LGd 1012, Chrna2 252, LP 193, Chrna1 146, GABA5 126, GABA6 82, GABA1 54, Chrna3 54, Oligo1 53, GABA3 42, Oligo2 28, GABA2 26, GABA4 19, LGv 15, Oligo3 12, Low Quality 73 |
+| `class_label` | Glut 1220, GABA 801, Non-Neuronal 93 |
+| `dissection_roi` | dLGN - Core 1244, dLGN - Shell 570, LP 187, LGv 186 |
+| `full_genotype` | Snap25-, Slc17a6-, Slc32a1-, Gad2-IRES-Cre × Ai14 (FACS on tdTomato) |
+| `old.cluster` | the 2018 analysis, e.g. "RT Inh Pvalb", "vLGN Inh Shox2 Sox14" |
+
+`kb/datasets/dataset_GSE182211_mouse/dataset.yaml` (abridged)
 
 ```yaml
-id: dataset_GSE142546
+id: dataset_GSE182211_mouse
 record_type: Dataset
-accessions: ["GEO:GSE142546"]
-describing_paper: "PMID:33398060"
-assay: {term: "EFO:0030062", name_in_source: Patch-seq}   # term to be confirmed
+accessions: ["GEO:GSE182211"]
+describing_paper: "PMID:34473054"
+assay: {name_in_source: SMART-seq v4, term: EFO:0700016}   # term to be confirmed
 species: "NCBITaxon:10090"
+n_cells: 2187
 dissection:
-  - {term: "UBERON:0003881", name_in_source: CA1}         # with sources
-n_cells: 128
+  - {term: "UBERON:...", name_in_source: dLGN core}           # one per dissection_roi
 labelsets:
-  - name: morphological_type
-    meaning: Morphological class from reconstructed axon and dendrites
-    origin: AUTHOR
-  - name: morphological_class
-    meaning: hBC+vBC → BC, hBIC+vBIC → BIC, as grouped in the paper
-    origin: AUTHOR        # DERIVED if the paper never draws BC/BIC as a level
+  - {name: class_label,    origin: AUTHOR, meaning: Broad class}
+  - {name: cluster_label,  origin: AUTHOR, meaning: Published 2021 cluster, parent_labelset: class_label}
+  - {name: dissection_roi, origin: AUTHOR, meaning: Microdissected region the cell was sorted from (an enrichment, not a clean boundary)}
+  - {name: full_genotype,  origin: AUTHOR, meaning: Cre driver used for FACS}
 data_files:
-  - {relpath: tpm.tsv.gz, location: inputs/datasets/GSE142546_que2021/, keyed_by: gene_symbol, normalisation: TPM}
-  - {relpath: family.soft.gz, location: inputs/datasets/GSE142546_que2021/, notes: per-cell labels in Sample_characteristics}
-scope_note: Patch-seq; 7 labels identified by morphology. Cell-set dataset.
+  - {relpath: GSE182211_mouse_LGN_2021_exon-matrix.csv.gz, location: inputs/datasets/GSE182211_bakken2021/,
+     url: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_mouse_LGN_2021_exon-matrix.csv.gz",
+     sha256: fd6148767afee344aa5c169a2d0e5f271b6de0b4811df03dd9ef1182ef5423cb, keyed_by: gene_symbol, normalisation: raw_counts}
+  - {relpath: GSE182211_mouse_LGN_2021_metadata.csv.gz, location: inputs/datasets/GSE182211_bakken2021/,
+     sha256: c99ab4f2224f357b8c5a8879c53558d40d07594533fa98e388d46bc979f45eee}
+scope_note: 2,187 cells, 16 author clusters, per-cell dissection and Cre driver. Cell-set dataset.
 ```
 
-`kb/datasets/dataset_GSE142546/cell_sets.yaml` (two of the nodes)
+`cell_sets.yaml`: the three shapes of set
 
 ```yaml
-dataset_id: dataset_GSE142546
 nodes:
-  - id: que2021_bc
-    name: Que 2021 basket cell (BC)
+  # a published cluster
+  - id: bakken2021_lgd
+    name: Bakken 2021 LGd (dLGN glutamatergic)
+    definition_basis: PRIOR_TRANSCRIPTOMIC
+    cell_set: {kind: LABEL, dataset_accession: "GEO:GSE182211", labelset: cluster_label, label: LGd}
+    identification_basis: [CLUSTER_ANNOTATION, ANATOMICAL_DISSECTION]
+    label_origin: AUTHOR
+    parent_hierarchy:
+      - {level: class_label, name: Glut, node_id: bakken2021_glut, origin: AUTHOR}
+    runs:
+      - {run_id: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1, kind: AT}
+    anatomical_location:            # from dissection_roi counts, with the paper's caveat
+      - {term: "UBERON:...", name_in_source: dLGN, sources: [{ref: "PMID:34473054", quote_key: 237389962_45eeb70e}]}
+
+  # a cluster ∩ a dissection
+  - id: bakken2021_lgd_shell
+    name: Bakken 2021 LGd cells from the dLGN shell dissection
+    definition_basis: PRIOR_TRANSCRIPTOMIC
+    cell_set:
+      kind: FILTER
+      dataset_accession: "GEO:GSE182211"
+      where:
+        - {labelset: cluster_label,  label: LGd}
+        - {labelset: dissection_roi, label: dLGN - Shell}
+    identification_basis: [ANATOMICAL_DISSECTION]
+    label_origin: DERIVED_GROUPING
+    parent_hierarchy:
+      - {level: cluster_label, name: LGd, node_id: bakken2021_lgd, origin: AUTHOR}
+    runs:
+      - {run_id: at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1, kind: AT}
+
+  # a union of published clusters
+  - id: bakken2021_lgv_igl_gaba
+    name: Bakken 2021 LGv/IGL GABAergic clusters (GABA3-6)
     definition_basis: PRIOR_TRANSCRIPTOMIC
     cell_set:
       kind: ANY_OF
       members:
-        - {kind: LABEL, dataset_accession: "GEO:GSE142546", labelset: morphological_type, label: hBC}
-        - {kind: LABEL, dataset_accession: "GEO:GSE142546", labelset: morphological_type, label: vBC}
-    identification_basis: [MORPHOLOGY]
-    label_origin: AUTHOR
-    runs:
-      - {run_id: at_run_20260508_que2021_pvin_mmc_wmbv1, kind: AT}
-    morphology:
-      axon: perisomatic arbour in stratum pyramidale (n of n cells)
-      sources: [{ref: "PMID:33398060", quote_key: 230508306_5a37e659}]
-
-  - id: que2021_vbc
-    name: Que 2021 vertical basket cell (vBC)
-    definition_basis: PRIOR_TRANSCRIPTOMIC
-    cell_set: {kind: LABEL, dataset_accession: "GEO:GSE142546", labelset: morphological_type, label: vBC}
-    identification_basis: [MORPHOLOGY]
-    label_origin: AUTHOR
+        - {kind: LABEL, dataset_accession: "GEO:GSE182211", labelset: cluster_label, label: GABA3}
+        - {kind: LABEL, dataset_accession: "GEO:GSE182211", labelset: cluster_label, label: GABA4}
+        - {kind: LABEL, dataset_accession: "GEO:GSE182211", labelset: cluster_label, label: GABA5}
+        - {kind: LABEL, dataset_accession: "GEO:GSE182211", labelset: cluster_label, label: GABA6}
+    identification_basis: [CLUSTER_ANNOTATION]
+    label_origin: DERIVED_GROUPING
     parent_hierarchy:
-      - {level: morphological_class, name: BC, node_id: que2021_bc, origin: AUTHOR}
+      - {level: class_label, name: GABA, node_id: bakken2021_gaba, origin: AUTHOR}
+    runs:
+      - {run_id: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1, kind: AT}
 ```
 
-Edge in `kb/graphs/hippocampus/pv_basket_cell_hippocampus.yaml`, replacing
-the `at_source_sets` entry `(GEO:GSE142546, BC, EXACT)`:
+Each member (`bakken2021_gaba3` … `gaba6`) lists the union in its
+`parent_hierarchy` with `origin: DERIVED_GROUPING`, and the class above it
+with `origin: AUTHOR`.
+
+Today's eight Bakken `at_source_sets` entries become correspondence edges to
+these nodes:
+
+| Classical node | Cell-set node | Predicate |
+|---|---|---|
+| dlgn_relay_neuron | bakken2021_lgd | exactMatch |
+| dlgn_core_relay_neuron / dlgn_shell_relay_neuron | bakken2021_lgd_core / _shell | PartialOverlapMatch |
+| dlgn_gabaergic_interneuron | bakken2021_dlgn_gaba (Chrna1-3 union) | exactMatch |
+| lgv_igl_gabaergic_neuron | bakken2021_lgv_igl_gaba | narrowMatch |
+| vlgn_gabaergic_neuron | bakken2021_gaba3, _gaba5 (narrowMatch); _gaba4 (PartialOverlapMatch) | |
+
+### 4.2 Phillips 2019 (GEO:GSE133912)
+
+GEO `thal_singlecell_metadata.csv`, 1,972 cells (20 flagged `is_ODC`). AUTHOR
+fields: `Projection` (Motor 484, Visual 435, Prefrontal 388, Auditory 380,
+Somatosensory 285), `cluster` (17, nested in Projection: Mot_1-4, Vis_1-3, …),
+`joint_cluster` (9 across systems). No field records the nucleus dissected.
 
 ```yaml
-- subject_id: pv_basket_cell_hippocampus
-  object_id: que2021_bc
-  predicate: skos:exactMatch
-  evidence:
-    - {evidence_type: LITERATURE, ref: "PMID:33398060", quote_key: 230508306_5a37e659}
-  property_comparisons:
-    - {property: morphology, alignment: CONSISTENT, notes: perisomatic axon in both}
+nodes:
+  - id: phillips2019_visual
+    name: Phillips 2019 visual-cortex-projecting thalamic neurons
+    definition_basis: PRIOR_TRANSCRIPTOMIC
+    cell_set: {kind: LABEL, dataset_accession: "GEO:GSE133912", labelset: Projection, label: Visual}
+    identification_basis: [RETROGRADE_LABEL]
+    label_origin: AUTHOR
+    parent_hierarchy:
+      - {level: Projection, name: cortex-projecting (all 5 systems), node_id: phillips2019_all, origin: DERIVED_GROUPING}
+    runs:
+      - {run_id: at_run_20261115_phillips2019_projection_mmc_wmbv1, kind: AT}
+    anatomical_location:
+      - name_in_source: visual cortex
+        location_type: AXON_TARGET          # the injection site; #213
+        sources: [{ref: "PMID:31527803", quote_key: 202579938_...}]
+    notes: Nuclei dissected are not recorded; LG/LP is inferred from the authors' code.
 ```
 
-The AT evidence then reaches the classical node through the cell-set node's
-`runs`, and `at-landing` still finds it from the atlas side.
+The per-system clusters (`Vis_1` … `Vis_3`) are child nodes with
+`parent_hierarchy` → `phillips2019_visual` (AUTHOR). The union
+`phillips2019_all` takes today's `thalamic_glutamatergic_projection_neuron`
+entry (narrowMatch). New correspondences become possible, e.g.
+`dlgn_relay_neuron` ↔ `phillips2019_visual` (PartialOverlapMatch: Visual also
+contains LP cells), which carries **projection** evidence to the dLGN node.
 
 ## 5. Open questions for review
 
@@ -321,6 +391,5 @@ The AT evidence then reaches the classical node through the cell-set node's
    (as above) or with the dataset.
 4. `runs` on the node vs resolving AT by `cell_set` key at read time. Principle
    3 says reference directly; the cost is updating nodes when runs are added.
-5. Que's BC/BIC: AUTHOR level or DERIVED grouping — to check in the paper.
-6. The three `LabelOrigin` values (§3.2), in particular whether
+5. The three `LabelOrigin` values (§3.2), in particular whether
    `DERIVED_FROM_EXPRESSION` nodes belong in the KB at all or only in AT runs.
