@@ -1,0 +1,43 @@
+{
+  "node_id": "anterior_thalamic_nucleus_excitatory_neuron",
+  "summaries_read": 66,
+  "skipped_excluded": 0,
+  "skipped_duplicate_ref": 10,
+  "skipped_low_relevance": 6,
+  "skipped_not_node_level": 41,
+  "entries_written": 9,
+  "fields_populated": [
+    "nt_type.sources",
+    "defining_markers[Slc17a6].sources",
+    "anatomical_location[MBA:254 Retrosplenial area, AXON_TARGET].sources",
+    "anatomical_location[MBA:31 Anterior cingulate area, AXON_TARGET].sources",
+    "electrophysiology.sources"
+  ],
+  "fields_with_no_evidence": [
+    "morphology.sources",
+    "synonyms",
+    "defining_markers[Sox2].sources",
+    "defining_markers[Cadm1].sources"
+  ],
+  "synonyms_found": [],
+  "reference_store": "references/thalamus",
+  "entries": [
+    {"entry": 14, "corpus_id": "212418354", "ref": "PMID:32132227", "field": "nt_type.sources", "quote_key": "212418354_a6d63cfa"},
+    {"entry": 51, "corpus_id": "249575101", "ref": "PMID:35687680", "field": "defining_markers[Slc17a6].sources", "quote_key": "249575101_b6d474e2"},
+    {"entry": 8, "corpus_id": "222415014", "ref": "PMID:33069688", "field": "anatomical_location[MBA:254 AXON_TARGET].sources", "quote_key": "222415014_acd7e255"},
+    {"entry": 23, "corpus_id": "279594355", "ref": "https://doi.org/10.1101/2025.06.24.661247", "field": "anatomical_location[MBA:254 AXON_TARGET].sources", "quote_key": "279594355_00b50b1e"},
+    {"entry": 12, "corpus_id": "247677441", "ref": "PMID:35330554", "field": "anatomical_location[MBA:254 AXON_TARGET].sources", "quote_key": "247677441_723fabbe"},
+    {"entry": 35, "corpus_id": "247229260", "ref": "PMID:35240879", "field": "anatomical_location[MBA:31 AXON_TARGET].sources", "quote_key": "247229260_9f205db9"},
+    {"entry": 31, "corpus_id": "18821193", "ref": "PMID:7823153", "field": "electrophysiology.sources", "quote_key": "18821193_572dfd30"},
+    {"entry": 15, "corpus_id": "227943214", "ref": "PMID:33309908", "field": "electrophysiology.sources", "quote_key": "227943214_f6409b52"},
+    {"entry": 29, "corpus_id": "232234714", "ref": "PMID:33737105", "field": "electrophysiology.sources", "quote_key": "232234714_36835576"}
+  ],
+  "skipped": {
+    "duplicate_ref": {"entries": [0, 11, 16, 18, 20, 26, 40, 43, 44, 45], "refs": ["PMID:38427564", "PMID:30833890", "PMID:36476860", "PMID:40593635"]},
+    "low_relevance": {"entries": [60, 61, 62, 63, 64, 65], "reason": "LOW; region- or brain-wide statements (no-marker-for-nuclei review, Gbx2, Cav3.1, thalamic pathway profiles, WMB NT-assignment method, TC burst firing) with no ATN-level claim"},
+    "nucleus_specific_for_child_nodes": {"entries": [1, 2, 4, 7, 9, 17, 21, 24, 25, 27, 28, 32, 33, 34, 36, 37, 39, 41, 47, 48, 50, 53, 58, 30], "reason": "single-nucleus (AD/AV/AM) or AD+AV-only findings (HD cells, AV theta bursting, Htr2a in AD, zinc+ AD neurons, AV axon branching, nucleus-specific efferent routes/targets); belong on the child nodes, not extracted here"},
+    "afferent_connectivity_no_field": {"entries": [3, 5, 6, 10, 13, 19, 22, 38, 42, 46, 49, 54], "reason": "inputs to ATN (mammillary, subicular, retrosplenial, cingulate, tegmental); afferents are not AXON_TARGET and the node has no afferent field"},
+    "function_or_activity_no_field": {"entries": [55, 56, 57, 59], "reason": "c-Fos / activity-tagging, amnesia, OPC inputs; no matching KB field"},
+    "no_specific_marker": {"entries": [52], "reason": "monkey anterior-thalamus gene sets, no named gene"}
+  }
+}
