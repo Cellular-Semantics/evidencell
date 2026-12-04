@@ -30,7 +30,7 @@ from pydantic import (
 
 
 metamodel_version = "1.12.0"
-version = "0.3.0"
+version = "0.4.0"
 
 
 class ConfiguredBaseModel(BaseModel):
@@ -170,6 +170,28 @@ class QuoteStatus(str, Enum):
     """
 
 
+class ExtractionIssue(str, Enum):
+    """
+    A fault in how a DEEPSEARCH_REPORT quote was taken from its report, found by re-reading the report. Separates "the report got it wrong" (a status against the paper) from "our extraction got it wrong" (this field).
+
+    """
+    NOT_IN_REPORT = "NOT_IN_REPORT"
+    """
+    The stored text is not in the report at all: the extraction invented or rewrote it.
+
+    """
+    REPORT_PROSE = "REPORT_PROSE"
+    """
+    The stored text is the report's own narrative, not a passage it quotes from a paper.
+
+    """
+    ATTRIBUTION_MISMATCH = "ATTRIBUTION_MISMATCH"
+    """
+    The report quotes this text from a different paper than the one it is filed under.
+
+    """
+
+
 class ResolutionConfidence(str, Enum):
     """
     Confidence that this record identifies the paper the citation intended. Set at ingest by the resolution step, not by later edits.
@@ -215,6 +237,8 @@ class Paper(ConfiguredBaseModel):
     externalIds: Optional[ExternalIds] = Field(default=None, description="""Identifier block as returned by the resolver — DOI, CorpusId, PubMed, PubMedCentral, MAG. The single home for external identifiers; do not add parallel top-level fields duplicating its members.
 """, json_schema_extra = { "linkml_meta": {'domain_of': ['Paper']} })
     resolution_confidence: ResolutionConfidence = Field(default=..., description="""Confidence that this record is the intended paper.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Paper']} })
+    license: Optional[str] = Field(default=None, description="""The licence the paper's full text declares, as reported by paper-access (e.g. \"cc-by\"). Set when full text is fetched; absent if none was fetched or none is declared. Without an open licence, committed quotes from the paper stay short passages.
+""", json_schema_extra = { "linkml_meta": {'domain_of': ['Paper']} })
 
 
 class ExternalIds(ConfiguredBaseModel):
@@ -249,6 +273,11 @@ class Quote(ConfiguredBaseModel):
 """, json_schema_extra = { "linkml_meta": {'domain_of': ['Quote']} })
     status: Optional[QuoteStatus] = Field(default=None, description="""Verification state of the quote's text.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Quote']} })
     verified_against: Optional[SourceMethod] = Field(default=None, description="""The text a VERIFIED or PARTIAL quote was checked against. For a quote whose own text came from the paper, its source_method. UNRECORDED for legacy quotes marked verified by a check that left no record. Set together with status, by the check; absent while PENDING.
+""", json_schema_extra = { "linkml_meta": {'domain_of': ['Quote']} })
+    verified_on: Optional[str] = Field(default=None, description="""Date (YYYY-MM-DD) the check that set status ran. Absent while PENDING.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Quote']} })
+    spliced: Optional[bool] = Field(default=None, description="""True when the quote's sentences were found in separate passages of the paper. Joining passages can make a claim the paper does not, so a spliced quote is listed for review even when VERIFIED.
+""", json_schema_extra = { "linkml_meta": {'domain_of': ['Quote']} })
+    extraction_issue: Optional[ExtractionIssue] = Field(default=None, description="""For a DEEPSEARCH_REPORT quote, a fault found by re-reading its report. Absent when the report was re-read and the quote matched, or when it was not re-read.
 """, json_schema_extra = { "linkml_meta": {'domain_of': ['Quote']} })
     added_by: Optional[str] = Field(default=None, description="""Identifier of the run that added this quote. The only per-quote link back to the originating workflow run.
 """, json_schema_extra = { "linkml_meta": {'domain_of': ['Quote']} })
