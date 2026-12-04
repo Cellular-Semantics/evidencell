@@ -46,9 +46,9 @@ nodes:
         compartment: SOMA
         sources:
           - ref: "PMID:40593635"
-            method: "brain-wide connectomics + molecular markers"
-            scope: "adult mouse AV — contains AV1 (dorsomedial), AV2 (ventrolateral), AV3 (dorsolateral)"
-            quote_key: "279797062_79c8b7ec"
+            method: "brain-wide connectomics (connectional domain analysis)"
+            scope: "adult mouse AV — dorsal, lateral, medial and medial-tip connectional domains"
+            quote_key: "279797062_a79f1323"
           - ref: "PMID:38427564"
             method: "scRNA-seq + spatial transcriptomics + multiplexed FISH"
             scope: "adult mouse — discrete AV excitatory cluster with spatially covarying protein products and long-range inputs"
@@ -64,24 +64,10 @@ nodes:
           label: "glutamatergic neuron"
           name_in_source: "glutamatergic"
       sources:
-        - ref: "PMID:40593635"
-          method: "projection-defined cell typing + molecular markers"
-          scope: "adult mouse — all 13 projection-defined ATN types (incl. AV1-3) are glutamatergic"
-          quote_key: "279797062_9833fcee"
         - ref: "PMID:36476860"
           method: "embryonic scRNA-seq lineage trajectories"
           scope: "developing mouse — glutamatergic thalamic nuclei incl. AD/AV/AM differentiate first"
           quote_key: "254404676_7a6fba23"
-    defining_markers:
-      - name_in_source: Bdnf
-        symbol: Bdnf
-        ncbi_gene_id: "NCBIGene:12064"
-        sources:
-          - ref: "PMID:40593635"
-            marker_type: NOT_STATED
-            method: "marker statement (assay not stated)"
-            scope: "adult mouse AV"
-            quote_key: "279797062_7b604467"
     electrophysiology:
       description: >
         In vivo: the anteroventral nucleus contains head-direction cells, to a
@@ -94,17 +80,16 @@ nodes:
           quote_key: "9155344_6ed594e2"
     morphology:
       description: >
-        Somatodendritic plan as for the parent ATN type. Axonal projections:
+        Dendrites: AV neurons have a higher branch density close to the cell
+        body and sample the dendritic field more uniformly than AD neurons;
+        AV neurons are dendritic Type 1 (see parent). Axonal projections:
         AV is the major thalamic source to granular retrosplenial cortex
         (RSCg), targeting primarily layer 1 and particularly L1a, with sparser
         branching in deeper layers and dysgranular RSC; AV injections give
         heavy termination in layers 1-4 of granular RSC (Rgb) and a light
         projection restricted to layer 1 of anterior cingulate Cg2. Single
         AV axons in rat granular RSC are heterogeneous — type 1 arborise only
-        in layer Ia, type 2 also branch in layers III/IV. Projection-defined
-        types: AV1 (dorsomedial; prelimbic, ACC, anterior RSC), AV2
-        (ventrolateral; granular RSC, ventral visual stream), AV3
-        (dorsolateral; prefrontal and visual cortex).
+        in layer Ia, type 2 also branch in layers III/IV.
       sources:
         - ref: "PMID:30858601"
           method: "anterograde AAV-ChR2 tracing (wild-type and Grp_KH288-Cre mice)"
@@ -119,9 +104,9 @@ nodes:
           scope: "rat AV injections — RSC and ACC terminations"
           quote_key: "221820655_60ae409c"
         - ref: "PMID:40593635"
-          method: "brain-wide connectomics"
-          scope: "adult mouse AV1-AV3"
-          quote_key: "279797062_79c8b7ec"
+          method: "single-neuron dendritic reconstruction; comparative morphometrics"
+          scope: "adult mouse AD vs AV dendritic arbors"
+          quote_key: "279797062_dc7fd231"
     cl_mapping:
       cl_term:
         id: CL:4023068
@@ -132,35 +117,6 @@ nodes:
         No nucleus-specific CL term (searched anterior/anteroventral thalamic,
         head direction cell); broad parent only. Mapping confidence MEDIUM.
         Potential CL contribution; CL has no head-direction cell term.
-    at_source_sets:
-      - dataset_accession: GEO:GSE227627
-        source_label: AV
-        correspondence: EXACT
-        sources:
-          - ref: "PMID:38427564"
-            method: "full text (VOR PDF) — scRNA-seq cluster 2 markers Gjc1 and Myo5c localise to AV by ISH"
-            scope: "adult male mouse ATN scRNA-seq (GEO:GSE227627)"
-            quote_key: "268122794_16133020"
-          - ref: "PMID:38427564"
-            method: "full text (VOR PDF) — mFISH across the anterior-posterior axis confines Gjc1 to AV"
-            scope: "adult male mouse ATN, mFISH"
-            quote_key: "268122794_9df39bc3"
-          - ref: "PMID:38427564"
-            method: "full text (VOR PDF) — scRNA-seq, ST and mFISH converge on three discrete ATN cell types"
-            scope: "adult male mouse ATN"
-            quote_key: "268122794_5b4ed2e9"
-        notes: >
-          The paper's scRNA-seq cluster 2, identified as AV. EXACT because the
-          paper states each excitatory cluster corresponds to one ATN nucleus;
-          the paper's dorsomedial-ventrolateral AV1/AV2 variation is graded
-          within this one type. GEO deposits no per-cell labels, so the "AV"
-          label is DERIVED: it re-creates the paper's clustering from its
-          stated QC and methods, is named only by the paper's AV markers
-          (Gjc1, Myo5c), and is validated on the paper's 12 held-out Xenium
-          AV markers (11 significantly enriched; Ccdc151 barely detected).
-          379 of 697 cells. AT run
-          at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1 (supertype 0642
-          AV Col27a1 Glut_1: F1 0.97, coverage 0.96, purity 0.98).
     definition_references:
       - "PMID:40593635"
       - "PMID:38427564"
@@ -174,30 +130,32 @@ nodes:
       parent.
       Slc17a6 applies here by inheritance.
 
-      SUBTYPES NOTED (not separate nodes): Hintiryan et al. (2025;
-      PMID:40593635) define AV1 (dorsomedial), AV2 (ventrolateral) and AV3
-      (dorsolateral) projection types, without unique markers for each.
-      Kapustina et al. (2024; PMID:38427564) report a dorsomedial-
+      SUBDIVISIONS: Hintiryan et al. (2025; PMID:40593635) divide AV into
+      dorsal, lateral, medial and medial-tip connectional domains; the paper
+      names no projection-defined "AV1-AV3" types and reports no marker
+      genes. Kapustina et al. (2024; PMID:38427564) report a dorsomedial-
       ventrolateral transcript gradient in AV that covaries with protein
       products and long-range inputs — suspected continuous heterogeneity.
-      Not split into nodes (2026-11-26): the AV1-AV3 quotes
-      (279797062_79c8b7ec, 279797062_049553b3) are not in the text of
-      PMID:40593635, so their source is unverified; see
-      planning/content-notes/thalamus_atn_igl_subtypes_to_ingest.md.
+
+      REMOVED 2026-12-03 (research/thalamus/quote_provenance_20261203/hintiryan/):
+      the ASTA report (ATN_Glut.pdf) attributed passages to Hintiryan 2025
+      that are not in its full text (PMC12216302): C1ql2 and Bdnf as AV
+      markers (279797062_7b604467), the AV1-AV3 projection types
+      (279797062_79c8b7ec, 279797062_049553b3) and "all 13 ATN types are
+      glutamatergic" (279797062_9833fcee). C1ql2 and Bdnf were removed with
+      their only source, leaving this node with no literature defining
+      marker. Primary literature found since argues against Bdnf: Conner et
+      al. 1997 (rat) report almost no cell-body BDNF mRNA or protein in AV
+      or AM, only fibre staining. No literature placing C1ql2 in AV was
+      found; WMBv1 atlas metadata lists C1ql2 as a defining marker of the AD
+      supertype 0641. Whether Kapustina 2024 names either gene for AV is
+      unchecked (full text not obtained); re-add only with a verbatim
+      primary source.
 
       TRANSGENE MARKER (not recorded as a gene marker): the Grp_KH288-Cre
       driver labels a subset of AV neurons but none in AD (PMID:30858601);
       this BAC-transgenic labelling does not establish endogenous Grp
       expression, and labels only a subset.
-
-      C1QL2 REMOVED AS A DEFINING MARKER (2026-12-02): it rested on the
-      ASTA-report quote 279797062_7b604467 (pending, unverified). Kapustina et
-      al. 2024 (PMID:38427564) primary text contradicts it. C1ql2 is their AD
-      cluster-1 marker (268122794_994e0038), mFISH confines it to AD across
-      the anterior-posterior axis (268122794_9df39bc3), and marker boundaries
-      are sharp and reciprocal (268122794_677ee578). The paper's AV markers
-      are Gjc1 and Myo5c (268122794_16133020). Mapping edges emitted
-      before this change still compare C1ql2 and need re-mapping.
 
       CONNECTIVITY: inputs from the ipsilateral medial mammillary nucleus
       (pars lateralis; PMID:33309908, PMID:25538571); from presubiculum and

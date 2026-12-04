@@ -46,9 +46,9 @@ nodes:
         compartment: SOMA
         sources:
           - ref: "PMID:40593635"
-            method: "brain-wide connectomics + molecular markers"
-            scope: "adult mouse AD — contains AD1 (dorsolateral) and AD2 (ventromedial) projection types"
-            quote_key: "279797062_79c8b7ec"
+            method: "brain-wide connectomics (connectional domain analysis)"
+            scope: "adult mouse AD — medial (AD.m) and lateral (AD.l) connectional domains"
+            quote_key: "279797062_8be27cd7"
           - ref: "PMID:38427564"
             method: "scRNA-seq + spatial transcriptomics + multiplexed FISH"
             scope: "adult mouse — discrete excitatory cluster corresponding to AD"
@@ -64,24 +64,11 @@ nodes:
           label: "glutamatergic neuron"
           name_in_source: "glutamatergic"
       sources:
-        - ref: "PMID:40593635"
-          method: "projection-defined cell typing + molecular markers"
-          scope: "adult mouse — all 13 projection-defined ATN types (incl. AD1, AD2) are glutamatergic"
-          quote_key: "279797062_9833fcee"
         - ref: "PMID:36476860"
           method: "embryonic scRNA-seq lineage trajectories"
           scope: "developing mouse — glutamatergic thalamic nuclei incl. AD/AV/AM differentiate first"
           quote_key: "254404676_7a6fba23"
     defining_markers:
-      - name_in_source: Pvalb
-        symbol: Pvalb
-        ncbi_gene_id: "NCBIGene:19293"
-        sources:
-          - ref: "PMID:40593635"
-            marker_type: NOT_STATED
-            method: "marker statement (assay not stated)"
-            scope: "adult mouse AD"
-            quote_key: "279797062_7b604467"
       - name_in_source: Htr2a
         symbol: Htr2a
         ncbi_gene_id: "NCBIGene:15558"
@@ -104,20 +91,18 @@ nodes:
           quote_key: "9155344_6ed594e2"
     morphology:
       description: >
-        Somatodendritic plan as for the parent ATN type (few primary dendrites,
-        no local axon, tufted spiny distal dendrites). Axonal projections:
-        AD1 neurons (dorsolateral AD) project to postsubiculum, laterodorsal
-        and laterointermediate visual areas and subcortical mammillary
-        regions; AD2 neurons (ventromedial AD) project to retrosplenial,
-        visual, postsubicular and mammillary regions. In rat, AD provides the
-        greatest proportion of neurons bifurcating to different retrosplenial
-        areas (up to ~15% of labelled cells), though most AD thalamocortical
-        projections arise from separate neuronal populations.
+        Dendrites: AD neurons extend their dendritic arbor asymmetrically, in
+        specific directions, whereas AV neurons sample the dendritic field
+        more uniformly; AD neurons are dendritic Type 1 (see parent). Axonal
+        projections: in rat, AD provides the greatest proportion of neurons
+        bifurcating to different retrosplenial areas (up to ~15% of labelled
+        cells), though most AD thalamocortical projections arise from
+        separate neuronal populations.
       sources:
         - ref: "PMID:40593635"
-          method: "brain-wide anterograde/retrograde connectomics"
-          scope: "adult mouse AD1/AD2"
-          quote_key: "279797062_79c8b7ec"
+          method: "single-neuron dendritic reconstruction; comparative morphometrics"
+          scope: "adult mouse AD vs AV dendritic arbors"
+          quote_key: "279797062_dc7fd231"
         - ref: "PMID:36089888"
           method: "dual retrograde tracing (collateral analysis)"
           scope: "rat anterior thalamic nuclei"
@@ -172,16 +157,22 @@ nodes:
       parent.
       Slc17a6 applies here by inheritance.
 
-      SUBTYPES NOTED (not separate nodes): Hintiryan et al. (2025;
-      PMID:40593635) define two projection-defined types — AD1 (dorsolateral
-      AD; postsubiculum, LD/LI visual areas, mammillary regions) and AD2
-      (ventromedial AD; retrosplenial, visual, postsubicular, mammillary
-      regions). No marker separating AD1 from AD2 is reported. Kapustina et
-      al. (2024; PMID:38427564) report graded dorsomedial-ventrolateral
-      transcriptional variation within AD. Not split into nodes (2026-11-26):
-      the AD1/AD2 quotes (279797062_79c8b7ec, 279797062_049553b3) are not in
-      the text of PMID:40593635, so their source is unverified; see
-      planning/content-notes/thalamus_atn_igl_subtypes_to_ingest.md.
+      SUBDIVISIONS: Hintiryan et al. (2025; PMID:40593635) divide AD into
+      medial (AD.m) and lateral (AD.l) connectional domains; the paper names
+      no projection-defined "AD1/AD2" types and reports no marker genes.
+      Kapustina et al. (2024; PMID:38427564) report graded
+      dorsomedial-ventrolateral transcriptional variation within AD.
+
+      REMOVED 2026-12-03 (research/thalamus/quote_provenance_20261203/hintiryan/):
+      the ASTA report (ATN_Glut.pdf) attributed passages to Hintiryan 2025
+      that are not in its full text (PMC12216302): Pvalb as the AD marker
+      (279797062_7b604467), the AD1/AD2 projection types (279797062_79c8b7ec,
+      279797062_049553b3) and "all 13 ATN types are glutamatergic"
+      (279797062_9833fcee). Pvalb was removed with its only source. Primary
+      literature found since argues against it: Jager et al. 2021 (P14 mouse)
+      describe Pvalb+ cells in thalamocortical regions as GABAergic. Whether
+      Kapustina 2024 names Pvalb for AD is unchecked (full text not
+      obtained); re-add only with a verbatim primary source.
 
       NEGATIVE MARKER (transgene, not recorded as a gene marker): the
       Grp_KH288-Cre driver labels a subset of AV neurons but none in AD
