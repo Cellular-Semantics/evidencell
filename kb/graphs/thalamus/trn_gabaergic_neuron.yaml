@@ -158,6 +158,12 @@ nodes:
             quote_key: "271245495_62c12a68"
             marker_type: NOT_STATED
             notes: "Commentary on another paper; supports PV expression in sensory TRN, not pan-TRN coverage."
+          - ref: "PMID:38701789"
+            method: "PV-Cre mice with Cre-dependent AAV (GCaMP6s, DREADDs, opsins) injected into TRN to target TRN Pvalb neurons"
+            scope: "adult mouse sensory TRN — Pvalb neurons targeted with a PV-Cre line (targeting, no co-labelling count in this passage)"
+            quote_key: "269504403_259f232e"
+            marker_type: TRANSGENE_REPORTER
+            notes: "Primary paper (Wang et al. 2024) behind the Neuron preview 271245495_62c12a68; added by the #340 marker-assay upgrade (run 1)."
       - name_in_source: Gad1
         symbol: Gad1
         ncbi_gene_id: "NCBIGene:14415"
@@ -195,6 +201,22 @@ nodes:
             scope: "mouse — parvalbumin and somatostatin described as classic markers of TRN neurons"
             quote_key: "249575101_60bae598"
             marker_type: NOT_STATED
+            notes: "Cites refs 23-24 (Li et al. 2020; Martinez-Garcia et al. 2020), whose assay-stated passages are the three sources below. The same paper's RNAscope Sst probe was used on PHb, not TRN."
+          - ref: "PMID:32699410"
+            method: "RNAscope in situ hybridization for SOM (Sst) mRNA in somatosensory TRN"
+            scope: "mouse somatosensory TRN, P21-P27 — SOM mRNA cells densest in the medial and lateral edge zones; a subset, not pan-TRN (15.3% of central cells)"
+            quote_key: "216071449_724446e0"
+            marker_type: TRANSCRIPT
+          - ref: "PMID:32699410"
+            method: "SOM-Cre x Cre-dependent tdTomato reporter mice"
+            scope: "mouse somatosensory TRN — ~64% of cells SOM-tdT+ (edge-enriched subset; tdT may reflect developmental recombination)"
+            quote_key: "216071449_017f7a8a"
+            marker_type: TRANSGENE_REPORTER
+          - ref: "PMID:32699411"
+            method: "Smart-seq2 single-cell RNA-seq of TRN neurons (Sst used as a TRN marker to identify TRN clusters in a second dataset)"
+            scope: "mouse TRN Pvalb+ inhibitory neurons"
+            quote_key: "220696191_9424f461"
+            marker_type: TRANSCRIPT
     negative_markers:
       - name_in_source: Gabra4
         symbol: Gabra4
