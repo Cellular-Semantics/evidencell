@@ -1,0 +1,40 @@
+{
+  "node_id": "anteromedial_thalamic_nucleus_excitatory_neuron",
+  "summaries_read": 66,
+  "skipped_excluded": 0,
+  "skipped_duplicate_ref": 12,
+  "skipped_low_relevance": 6,
+  "skipped_same_paper_already_used": 9,
+  "skipped_not_AM_evidence": 18,
+  "skipped_no_fitting_field": 11,
+  "entries_written": 10,
+  "fields_populated": [
+    "anatomical_location[MBA:31 Anterior cingulate area, AXON_TARGET].sources",
+    "anatomical_location[MBA:254 Retrosplenial area, AXON_TARGET].sources",
+    "electrophysiology.sources",
+    "nt_type.sources"
+  ],
+  "fields_with_no_evidence": ["morphology.sources", "GeneDescriptor.sources", "synonyms.sources", "at_source_sets.sources"],
+  "synonyms_found": ["AM"],
+  "reference_store": "references/thalamus",
+  "written": [
+    {"entry": 30, "corpus_id": "247229260", "ref": "PMID:35240879", "field": "anatomical_location[MBA:31 ACA, AXON_TARGET].sources", "quote_key": "247229260_7ec23ad0"},
+    {"entry": 7, "corpus_id": "221820655", "ref": "PMID:32964131", "field": "anatomical_location[MBA:31 ACA, AXON_TARGET].sources", "quote_key": "221820655_5a8f0728"},
+    {"entry": 13, "corpus_id": "18821193", "ref": "PMID:7823153", "field": "anatomical_location[MBA:31 ACA, AXON_TARGET].sources", "quote_key": "18821193_aaf01406"},
+    {"entry": 45, "corpus_id": "67007873", "ref": "PMID:30833890", "field": "anatomical_location[MBA:31 ACA, AXON_TARGET].sources", "quote_key": "67007873_e025271f"},
+    {"entry": 12, "corpus_id": "247677441", "ref": "PMID:35330554", "field": "anatomical_location[MBA:254 RSP, AXON_TARGET].sources", "quote_key": "247677441_723fabbe"},
+    {"entry": 23, "corpus_id": "279594355", "ref": "https://doi.org/10.1101/2025.06.24.661247", "field": "anatomical_location[MBA:254 RSP, AXON_TARGET].sources", "quote_key": "279594355_d6d4f4fb"},
+    {"entry": 24, "corpus_id": "9155344", "ref": "PMID:25195980", "field": "electrophysiology.sources", "quote_key": "9155344_32ff9548"},
+    {"entry": 15, "corpus_id": "227943214", "ref": "PMID:33309908", "field": "electrophysiology.sources", "quote_key": "227943214_f6409b52"},
+    {"entry": 2, "corpus_id": "8320008", "ref": "PMID:24009563", "field": "electrophysiology.sources", "quote_key": "8320008_12b6d698"},
+    {"entry": 14, "corpus_id": "212418354", "ref": "PMID:32132227", "field": "nt_type.sources", "quote_key": "212418354_a6d63cfa"}
+  ],
+  "skipped": {
+    "duplicate_ref": {"entries": [0, 1, 6, 8, 16, 18, 26, 36, 40, 43, 44, 47], "reason": "ref already in node's existing refs (PMID:38427564, 36089888, 33069688, 36476860, 40593635)"},
+    "low_relevance": {"entries": [60, 61, 62, 63, 64, 65], "reason": "LOW; thalamus-wide statements, AM not mentioned"},
+    "not_AM_evidence": {"entries": [5, 9, 17, 25, 27, 28, 31, 32, 37, 48, 50, 51, 52, 53, 56, 58, 39, 41], "reason": "AD- or AV-specific findings or thalamus/ATN-wide statements with no AM property; 39 (AM neurons not zinc-positive) and 41 (AM contribution to cognition) have no schema field"},
+    "no_fitting_field": {"entries": [3, 10, 19, 22, 38, 42, 46, 49, 54, 55, 57], "reason": "afferent inputs to AM (LDT, dorsal subiculum, retrosplenial Rdg, medial mammillary, ACC/MCC) are not AXON_TARGET and are already summarised in node notes; activity-tagging (55) and c-Fos null result (57)"},
+    "same_paper_already_used": {"entries": [4, 11, 20, 21, 29, 33, 34, 35, 59], "reason": "paper already contributes an entry for this node (4: AM cingulum entry route, 11: AM as ATN subdivision, 20: AM-ACC reciprocal connections, 35: AM inputs to ACC CRH/GABA/glutamatergic neurons); 33 (AM-sparing lesions) and 34 (medial mammillary input) are function/afferent; 59 (PMID:31625910, AM inputs to OPCs) has no fitting field"}
+  },
+  "follow_up": "Node notes still say 'ELECTROPHYSIOLOGY: none reported for AM neurons.' — now superseded by the new electrophysiology block; update in a curation pass. PMID:7823153 says AM projects only to ACC, conflicting with RSP AXON_TARGET evidence (PMID:35330554, bioRxiv 2025.06.24.661247, and PMID:32964131's light Rgb layer-1 projection). New quotes are PENDING in the reference store (all checked as exact substrings of the raw survey snippets; verify_extraction.py not run)."
+}
