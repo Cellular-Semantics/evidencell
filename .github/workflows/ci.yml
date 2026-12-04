@@ -35,7 +35,9 @@ jobs:
           uv run gen-pydantic schema/references.yaml | diff - src/evidencell/_refs_models.py
 
       - name: Run fast tests (no OAK DB / network)
-        run: uv run pytest -m "not integration" --no-cov -q
+        # -n auto: one pytest-xdist worker per runner core. Collection must be
+        # deterministic across workers (parametrize over sorted(), never a set).
+        run: uv run pytest -m "not integration" --no-cov -q -n auto
 
   kb-validate:
     # Schema + ontology-term validation across every KB YAML. CL and UBERON
@@ -83,4 +85,6 @@ jobs:
         run: just validate-all && just validate-terms
 
       - name: Run hook integration tests (end-to-end term validation)
-        run: uv run pytest tests/test_hook_integration.py -m integration --no-cov -q
+        # Parallel-safe: the term validator's label caches are file-locked and
+        # written atomically.
+        run: uv run pytest tests/test_hook_integration.py -m integration --no-cov -q -n auto
