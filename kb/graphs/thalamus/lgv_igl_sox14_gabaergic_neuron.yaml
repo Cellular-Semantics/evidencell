@@ -164,6 +164,43 @@ nodes:
               citing prior work, no assay named); marker assay upgrade #340,
               2026-12-04. 247159795_78658d85 still supports nt_type.
             added_by: "vlgn_followup_20261204"
+    markers:
+      - name_in_source: "Gata2"
+        ncbi_gene_id: "NCBIGene:14461"
+        symbol: "Gata2"
+        category: TF
+        sources:
+          - ref: "PMID:27929058"
+            marker_type: PROTEIN
+            method: "IHC (anti-Gata2) on E12.5 Sox14Gfp/+ embryos (Fig. 1a legend; antibody listed in Methods)"
+            antibody:
+              name_in_source: "rabbit aGata2 (1:200, H-116 Santa Cruz)"
+            scope: "embryonic mouse (E12.5) pTh-R progenitors, the precursors of the Sox14+ IGL/LGv lineage; not mature neurons"
+            quote_key: "264044014_c5fc8bf7"
+            support: PARTIAL
+            notes: >
+              Developmental scope only: Gata2 is shown in a subset of Nkx2.2
+              pTh-R progenitors, activated before Sox14. The same legend
+              (264044014_c89d2533) names the assay (IHC, E12.5) and places the
+              pTh-R domain as the presumptive IGL territory. No source tests
+              Gata2 in mature IGL/LGv neurons; adult expression is atlas data
+              only (next source).
+            added_by: "thalamus_cleanup_20261204"
+          - ref: "https://doi.org/10.1038/s41586-023-06812-z"
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 midbrain neurons partition (CAP dataset 2375); subclass 203 is the best AT target of the Bakken 2021 LGv/IGL GABA set, and also holds SPFp/SPFm cells"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2375, labelset: subclass, label: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba, accession: CS20230722_SUBC_203}
+            comparator: "all other cells in [WMB Midbrain neurons](https://celltype.info/project/803/dataset/2375)"
+            de_ranking: LOG_FOLD_CHANGE
+            notes: >
+              Adult atlas evidence: Gata2 ranks 42 by log fold change (logFC
+              2.33) and 99 by score in subclass 203 against the rest of the
+              midbrain-neuron dataset (de_run_20261204_wmb_mb_subclass_203_vs_rest).
+              Vs-rest DE shows lineage, not a type-specific marker; Gata2/Gata3
+              mark the midbrain-like GABA lineage broadly.
+            added_by: "thalamus_cleanup_20261204"
     nt_type:
       name_in_source: "GABAergic"
       cl_terms:
@@ -235,12 +272,18 @@ nodes:
       Several of these targets are recorded for the anatomically defined
       LGv/IGL on lgv_igl_gabaergic_neuron.
 
-      GATA2 removed as a defining marker. Brock et al. 2022 do not mention
-      Gata2. Jager et al. 2016 (PMID:27929058, full text) place Gata2 in
-      embryonic pTh-R progenitors, "transiently co-expressed with Sox14 on
-      cell cycle exit", not in mature IGL/LGv neurons. Delogu et al. 2012 (no
-      open full text) and Virolainen et al. 2012 (not indexed) could not be
-      read.
+      RETIRED 2026-12-04: Gata2 as a defining marker (adult literature
+      marker). UNSUPPORTED: Brock et al. 2022 do not mention Gata2, and its
+      only source (247159795_aeeef91c) was an ASTA misattribution. Jager et
+      al. 2016 (PMID:27929058, full text) place Gata2 in embryonic pTh-R
+      progenitors, "transiently co-expressed with Sox14 on cell cycle exit",
+      not in mature IGL/LGv neurons. Delogu et al. 2012 (no open full text)
+      and Virolainen et al. 2012 (not indexed) could not be read.
+      RE-SCOPED (thalamus cleanup 2026-12-04): Gata2 is kept as a non-defining
+      TF marker (markers, category TF) with developmental scope: Jager 2016
+      IHC at E12.5 in pTh-R progenitors (264044014_c5fc8bf7, support PARTIAL),
+      plus adult WMBv1 DE for subclass 203 (de_run_20261204_wmb_mb_subclass_203_vs_rest).
+      It is no longer compared in mapping edges as a literature marker.
 
       COLOCATIONS removed: INTERSPERSED with vlgni_gabaergic_neuron and
       vlgne_gabaergic_neuron (Sox14+ cells "enriched in vLGNi, sparse in

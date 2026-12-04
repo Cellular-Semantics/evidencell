@@ -276,6 +276,12 @@ nodes:
             quote_key: "238410529_52ac87f4"
             support: WEAK
             added_by: "evidence_extraction_lgv_igl_gabaergic_neuron_20261126"
+          - ref: "PMID:34610302"
+            method: "retrograde Cre-switch AAV from Re in Vgat-Cre / Gad2-Cre mice; all labelled vLGN→Re neurons Vgat+"
+            scope: "adult mouse vLGN; Re-projecting cells, 100% Vgat+, about half Gad2+ (IGL not assessed)"
+            quote_key: "238410529_b4b727f3"
+            notes: "Added 2026-12-04 (thalamus cleanup): direct evidence that the Re-projecting vLGN cells belong to this GABAergic node."
+            added_by: "thalamus_cleanup_20261204"
       - id: MBA:795
         label: "Periaqueductal gray"
         name_in_source: "periaqueductal gray (PAG)"
@@ -396,6 +402,45 @@ nodes:
             quote_key: "247159795_5d3817a9"
             notes: "Replaces retracted 247159795_0eefb318 (ASTA misattribution; quote recheck 2026-12-04)."
             added_by: "vlgn_quote_recheck_20261204"
+    markers:
+      - name_in_source: "Gata2"
+        ncbi_gene_id: "NCBIGene:14461"
+        symbol: "Gata2"
+        category: TF
+        sources:
+          - ref: "PMID:27929058"
+            marker_type: PROTEIN
+            method: "IHC (anti-Gata2) on E12.5 Sox14Gfp/+ embryos (Fig. 1a legend; antibody listed in Methods)"
+            antibody:
+              name_in_source: "rabbit aGata2 (1:200, H-116 Santa Cruz)"
+            scope: "embryonic mouse (E12.5) pTh-R progenitors, the precursors of the Sox14+ (thalamic-lineage) component of the pooled node only; not mature neurons"
+            quote_key: "264044014_c5fc8bf7"
+            support: PARTIAL
+            notes: >
+              Developmental scope and a subset of the node: Gata2 is shown in a
+              subset of Nkx2.2 pTh-R progenitors, activated before Sox14. The
+              same legend (264044014_c89d2533) names the assay and places pTh-R
+              as the presumptive IGL territory and p3 as the vLGN territory;
+              Jager's Introduction (264044014_fdbbbc5e, citing prior work)
+              says Gata2 is not found in p3, so the prethalamic component of
+              the node is not covered.
+            added_by: "thalamus_cleanup_20261204"
+          - ref: "https://doi.org/10.1038/s41586-023-06812-z"
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 midbrain neurons partition (CAP dataset 2375); subclass 203 is this node's best AT target (F1 0.70) and also holds SPFp/SPFm cells"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2375, labelset: subclass, label: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba, accession: CS20230722_SUBC_203}
+            comparator: "all other cells in [WMB Midbrain neurons](https://celltype.info/project/803/dataset/2375)"
+            de_ranking: LOG_FOLD_CHANGE
+            notes: >
+              Adult atlas evidence: Gata2 ranks 42 by log fold change (logFC
+              2.33) and 99 by score in subclass 203 against the rest of the
+              midbrain-neuron dataset (de_run_20261204_wmb_mb_subclass_203_vs_rest).
+              The second AT target, subclass 109 LGv-ZI Otx2 Gaba, has Gata2
+              below detection (0.02), consistent with Gata2 marking only the
+              Sox14+ component.
+            added_by: "thalamus_cleanup_20261204"
     at_source_sets:
       - dataset_accession: GEO:GSE182211
         source_label: LGv/IGL GABA (GABA3-6)
@@ -487,16 +532,23 @@ nodes:
       vLGN_GABA ASTA report filed under Brock et al. 2022 are not in that
       paper. Resolution of the claims that rested only on them:
 
-      GATA2 removed as a defining marker. No source places Gata2 in mature
-      LGv/IGL neurons. Searched: full text of Brock 2022, Jager 2016, Jager
-      2021, Sabbagh 2020, Stebbins 2026 and Bakken 2021; 6 Asta snippet
-      searches. Delogu 2012 has no open full text and Virolainen 2012 is not
-      indexed. Jager et al. 2016 (PMID:27929058) describe Gata2 only in
-      embryonic pTh-R progenitors, transiently co-expressed with Sox14 on cell
-      cycle exit. The WMBv1 edges below had marker_Gata2 comparisons (Gata2
-      high in the LGv clusters, cohort percentile 0.95-0.99); these were
-      refreshed away with the marker. Atlas expression alone cannot restore it
-      (it needs a literature source).
+      RETIRED 2026-12-04: Gata2 as a defining (adult literature) marker.
+      UNSUPPORTED: no source places Gata2 in mature LGv/IGL neurons; its only
+      source (247159795_aeeef91c) was an ASTA misattribution. Searched: full
+      text of Brock 2022, Jager 2016, Jager 2021, Sabbagh 2020, Stebbins 2026
+      and Bakken 2021; 6 Asta snippet searches. Delogu 2012 has no open full
+      text and Virolainen 2012 is not indexed. The WMBv1 edges below had
+      marker_Gata2 comparisons (Gata2 high in the LGv clusters, cohort
+      percentile 0.95-0.99); these were refreshed away with the marker.
+      RE-SCOPED (thalamus cleanup 2026-12-04): Gata2 is kept as a non-defining
+      TF marker (markers, category TF) with developmental scope for the
+      Sox14+ component only: Jager et al. 2016 IHC at E12.5 in pTh-R
+      progenitors (264044014_c5fc8bf7, support PARTIAL), plus adult WMBv1 DE
+      for subclass 203 (de_run_20261204_wmb_mb_subclass_203_vs_rest). Stage B
+      does not compare markers entries, so edges carry no marker_Gata2 row.
+      The discovery_score.expression_detail blocks on the edges are Stage A
+      snapshots from when Gata2 was a defining marker; they are replaced at
+      the next Stage B run, not edited by hand.
 
       VESTIBULAR NUCLEI and VENTROLATERAL PREOPTIC NUCLEUS removed as axon
       targets; no tracing source found. Reviews (Monavarfeshani et al. 2017;
@@ -513,13 +565,17 @@ nodes:
       report the morphology "sparse local arborization with a main
       projection extending ventrally"; it was dropped from the description.
 
-      TRANSMITTER CAVEAT: Huang et al. 2020 (PMID:33171117, quote
-      226284065_1a0fdf10) describe CaMKIIα neurons in vLGN/IGL that activate
-      nucleus reuniens neurons, an excitatory output that does not fit a
-      purely GABAergic population. Salay et al. 2021 (PMID:34610302) describe
-      a vLGN→Re circuit in work on vLGN GABA neurons. Whether Re-projecting
-      vLGN/IGL neurons are GABAergic is unresolved, so the Re AXON_TARGET
-      entry is marked WEAK.
+      TRANSMITTER (Re output), resolved 2026-12-04 (thalamus cleanup): the
+      Re-projecting vLGN cells are GABAergic. Salay et al. 2021 retrograde
+      Cre-switch from Re: "100% Vgat+" (238410529_b4b727f3, direct assay,
+      full text). Huang et al. 2020 (226284065_1a0fdf10) call Re-projecting
+      vLGN/IGL cells "CaMKIIα neurons" that activate Re neurons, but CaMKIIα
+      is expressed by LGv GABAergic cells in WMBv1 (subclasses 203 and 109),
+      so the label does not imply excitatory output. The weighing is recorded
+      on lgv_igl_reuniens_projecting_neuron. The 238410529_5d954f1d source on
+      the Re AXON_TARGET stays WEAK only because its own sentence does not
+      name the transmitter; the Re target itself rests on direct GABAergic
+      tracing (238410529_c2630f38, 238410529_b4b727f3).
 
       SUBDIVISION HETEROGENEITY: transcriptomically distinct GABAergic types
       occupy both vLGNe and vLGNi, and vLGNe has four subtype-specific
@@ -698,7 +754,7 @@ edges:
       region_evidence: SELF
     confidence: LOW
     confidence_score: 0.05
-    rationale: "[tier:CUT] A single source cell lands on this cluster (F1=0.01); IGL-located with high Sox14 and Gata2, but no transfer support.\n"
+    rationale: "[tier:CUT] A single source cell lands on this cluster (F1=0.01); IGL-located with high Sox14 (and high atlas Gata2, a developmental lineage TF here, not a literature marker of the adult type), but no transfer support.\n"
     rationale_generated_at: '2026-12-02T16:22:28+00:00'
     report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
     rationale_source_hash: b75c02f4
@@ -1833,20 +1889,20 @@ edges:
         score: 3
     confidence: MODERATE
     confidence_score: 0.6
-    rationale: "[tier:STRONGEST] Annotation transfer of the pooled LGv/IGL GABA (GABA3-6) source group (at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1) gives its best F1 at any level on CS20230722_SUBC_203 (F1=0.70, Purity 1.00, Coverage 0.54; F1=0.34 at class CS20230722_CLAS_20), with 2 of 2 markers CONSISTENT (Sox14 and Gata2 expressed) and GABAergic identity concordant. The overlap is partial in both directions: the subclass also covers subparafascicular and midbrain cells (region_fraction_100um: 0.348), and about a third of the source cells go to the LGv-ZI Otx2 subclass instead.\n"
+    rationale: "[tier:STRONGEST] Annotation transfer of the pooled LGv/IGL GABA (GABA3-6) source group (at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1) gives its best F1 at any level on CS20230722_SUBC_203 (F1=0.70, Purity 1.00, Coverage 0.54; F1=0.34 at class CS20230722_CLAS_20), with the Sox14 defining marker CONSISTENT and GABAergic identity concordant (Gata2 is also high in this subclass, but its literature support is embryonic only, so it is not scored as an adult marker; edited 2026-12-04, thalamus cleanup). The overlap is partial in both directions: the subclass also covers subparafascicular and midbrain cells (region_fraction_100um: 0.348), and about a third of the source cells go to the LGv-ZI Otx2 subclass instead.\n"
     reconciliation_note: "Partial overlap in both directions, recorded as closeMatch (the rubric home for the deprecated partial-overlap relationship) with 1:n cardinality because the classical type also maps to the 109 LGv-ZI Otx2 Gaba subclass edge (Sox14-negative component). Within this subclass the cells scatter over supertypes and clusters, so no finer target is supported.\n"
     mapping_cardinality: "1:n"
     proposed_experiments:
       - Attach the per-cluster scores of GABA3, GABA4 and GABA6 from the published-label run of the same dataset to the supertype edges of this subclass; target supertype-level F1 of at least 0.75 for any source cluster.
       - Annotation transfer from a dataset with LGv and IGL labelled separately, scored against WMBv1, targeting F1 of at least 0.75 at subclass level.
-      - Targeted literature search for primary evidence of Gata2 expression in identified LGv/IGL neurons.
+      - Targeted literature search for primary evidence of Gata2 expression in identified adult LGv/IGL neurons (current literature support is embryonic pTh-R progenitors only, Jager et al. 2016).
     rationale_generated_at: '2026-12-02T16:22:28+00:00'
     report_path: reports/thalamus/lgv_igl_gabaergic_neuron_summary.md
     unresolved_questions:
       - Should LGv and IGL be separate nodes, given that the pooled source group spans several atlas subclasses?
       - Which published source clusters (GABA3, GABA4, GABA6) correspond to which supertypes of this subclass?
       - Why does the supertype receiving the most transferred cells (0840) show low Sox14 despite being the most LGv-restricted?
-      - What primary evidence supports Gata2 as a marker of LGv/IGL GABAergic neurons?
+      - Does Gata2, shown in embryonic pTh-R progenitors (Jager et al. 2016) and high in adult WMBv1 subclass 203, mark adult Sox14+ LGv/IGL neurons?
     rationale_source_hash: 4ef68ad9
   - id: edge_lgv_igl_gabaergic_neuron_to_CS20230722_SUBC_109
     lit_type: lgv_igl_gabaergic_neuron
@@ -1905,7 +1961,7 @@ edges:
         notes: val=0.03; below MIN_DETECTABLE (0.1); cohort percentile 0.583; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: MARKER_NOT_SPECIFIC
-        description: Sox14 and Gata2 are both below the minimum detectable level on this subclass; the classical markers were established on the pTH-R-derived population only.
+        description: Sox14 (defining marker) and Gata2 (developmental TF marker, embryonic literature only) are both below the minimum detectable level on this subclass; both were established on the pTH-R-derived (Sox14+) lineage only.
       - caveat_type: DISCORDANT_ANATOMY
         description: The subclass also extends into zona incerta and hypothalamus; zona incerta is an LGv/IGL axon target, not a soma location.
       - caveat_type: SINGLE_DATASET
@@ -1954,7 +2010,7 @@ edges:
         score: 2
     confidence: LOW
     confidence_score: 0.35
-    rationale: "[tier:NEXT] Annotation transfer (at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1) places 90 cells of the pooled LGv/IGL GABA source group on CS20230722_SUBC_109 (F1=0.51, Purity 1.00, Coverage 0.34; F1=0.48 at class CS20230722_CLAS_12) with location CONSISTENT (region_fraction_100um: 0.556), but 0 of 2 markers CONSISTENT: Sox14 and Gata2 are both below detection. The gathered literature defines both markers only on the pTH-R-derived component and notes a prethalamic component of LGv/IGL whose marker status is unreported, so the absence is a lineage signal rather than a refutation.\n"
+    rationale: "[tier:NEXT] Annotation transfer (at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1) places 90 cells of the pooled LGv/IGL GABA source group on CS20230722_SUBC_109 (F1=0.51, Purity 1.00, Coverage 0.34; F1=0.48 at class CS20230722_CLAS_12) with location CONSISTENT (region_fraction_100um: 0.556), but the Sox14 defining marker is DISCORDANT (below detection), as is Gata2 (atlas only; its literature support is embryonic pTh-R progenitors). The gathered literature places both only on the pTH-R-derived component and notes a prethalamic component of LGv/IGL whose marker status is unreported, so the absence is a lineage signal rather than a refutation.\n"
     reconciliation_note: "Uncertain between narrowMatch (if the classical type is read as all LGv/IGL GABAergic neurons, this subclass holds its Sox14-negative component) and no correspondence (if it is read as the Sox14+ pTH-R population its defining markers describe). Paired with the 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba subclass edge, which carries the Sox14+ component.\n"
     proposed_experiments:
       - Test Sox14, Gata2 and Otx2 status of GABAergic LGv and IGL cells by in situ hybridisation to establish whether an Otx2-positive Sox14-negative population sits in LGv proper.

@@ -314,12 +314,23 @@ nodes:
       were retracted in the quote recheck of 2026-12-04 and are not used.
 
       REMOVED (follow-up 2026-12-04, #338; research/thalamus/
-      followup_2026-12-04_vlgn/yield.tsv). Gata2 removed as a defining
-      marker. Its only source (247159795_aeeef91c) was retracted as an ASTA
-      misattribution, and no source places Gata2 in mature LGv neurons. The
-      search covered the same papers as for lgv_igl_gabaergic_neuron; Jager
-      et al. 2016 (PMID:27929058) describe Gata2 only in embryonic pTh-R
-      progenitors.
+      followup_2026-12-04_vlgn/yield.tsv).
+
+      RETIRED 2026-12-04: Gata2 as a defining marker. UNSUPPORTED: its only
+      source (247159795_aeeef91c) was retracted as an ASTA misattribution,
+      and no source places Gata2 in mature LGv neurons. The search covered
+      the same papers as for lgv_igl_gabaergic_neuron. Not re-added here in
+      any scope (thalamus cleanup 2026-12-04): Jager et al. 2016 show Gata2
+      only in embryonic pTh-R progenitors (264044014_c5fc8bf7, IHC E12.5), the
+      presumptive IGL territory, and place the vLGN territory in p3
+      (264044014_c89d2533), where Gata2 is "not" found (264044014_fdbbbc5e,
+      Introduction citing prior work). The re-scoped developmental Gata2
+      marker sits on lgv_igl_sox14_gabaergic_neuron and
+      lgv_igl_gabaergic_neuron. Adult WMBv1 subclass 203 (LGv-SPFp-SPFm, the
+      main AT target of the LGv-dissected Bakken 2021 GABA3/4/5 cells) does
+      express Gata2 (de_run_20261204_wmb_mb_subclass_203_vs_rest, logFC rank
+      42), so the vLGN cells in 203 are likely the Sox14+ thalamic-lineage
+      component; atlas expression alone does not restore a marker.
 
       The synonym "LGv GABAergic projection neuron" was also removed. Its only
       source (247159795_fb7a534b) was retracted by the IGL recheck. The term
@@ -330,11 +341,15 @@ nodes:
       subsets, which are separate nodes here
       (vlgn_sc_projecting_gabaergic_neuron, lgv_igl_reuniens_projecting_neuron).
 
-      TRANSMITTER CAVEAT: Huang et al. 2020 (quote 226284065_1a0fdf10)
-      describe CaMKIIα vLGN/IGL neurons that activate nucleus reuniens
-      neurons, an excitatory output that does not fit a GABAergic population;
-      the Re AXON_TARGET entry is therefore WEAK. Several projection targets
-      (LHb, LPBN) are reported for vLGN/IGL pooled.
+      TRANSMITTER (Re output), resolved 2026-12-04 (thalamus cleanup): the
+      Re-projecting vLGN cells are GABAergic (Salay et al. 2021, 100% Vgat+,
+      238410529_b4b727f3, already a source on the Re target). Huang et al.
+      2020 (226284065_1a0fdf10) call them CaMKIIα neurons that activate Re
+      neurons; CaMKIIα is expressed by LGv GABAergic cells in WMBv1, so this
+      does not imply excitatory output. Weighing recorded on
+      lgv_igl_reuniens_projecting_neuron. The 238410529_5d954f1d Re source
+      stays WEAK only because its sentence does not name the transmitter.
+      Several projection targets (LHb, LPBN) are reported for vLGN/IGL pooled.
 
       AT SOURCE SETS: Bakken et al. 2021 (GEO:GSE182211) cluster GABA2 is
       deliberately not declared, although Figure 4C places it in LGv
