@@ -23,10 +23,14 @@ So:
 - **Clusters are taxonomies at any size.** Bakken's 16 clusters are a small
   taxonomy, like Yao 2021 (`CS202106160`, already ingested) is a large one.
   Small taxonomies are cheap to ingest from GEO metadata (§4.1).
-- **Cell-set nodes are only for observation-selected sets.** A union of them
-  is still observation-selected (Phillips "projects to any of the 5 areas").
-  A union of clusters is not a node; a classical node corresponds to several
-  cluster terms instead (§4.1, GABA3-6).
+- **Cell-set nodes are observation-selected sets, and our unions.** A union
+  is a node because results computed on the pool (AT purity, DE) cannot be
+  rebuilt from its members' results. Its kind follows from its members: a
+  union of observation sets is observation-selected (Phillips "projects to
+  any of the 5 areas"; Winterer Sst-OLM + Htr3a-OLM); a union with any cluster
+  member is a **cluster grouping**, descriptive like its members (Bakken
+  GABA3-6). Every union says why it was formed (`grouping_rationale`), and
+  whether the reason came from results (§4.3, Winterer).
 - **Sets mixing the two keep the parts separate.** "LGd ∩ dLGN-shell
   dissection" is a set chosen by dissection, `within` the cluster LGd.
 - **Dissection is the weakest observation.** It is per sample, not per cell,
@@ -113,9 +117,10 @@ All in `schema/celltype_mapping.yaml`. Names are proposals.
 
 `CellSetKind` gains **`ANY_OF`**; `CellSetSpec` gains `members: [CellSetSpec]`
 (ANY_OF only). The canonical key sorts the members. FILTER stays an
-intersection. On a node every member must itself be observation-selected; in
-AT and DE run manifests any sets may be pooled (a run that pooled GABA3-6
-records it as ANY_OF in `source_cell_sets`).
+intersection. Members may be observation sets or cluster labels; the node's
+kind follows from them (§1). AT and DE run manifests record a pooled source
+the same way (`source_cell_sets`), so a pooled run attaches to the union node
+by key.
 
 ### 3.3 New enums
 
@@ -123,7 +128,11 @@ records it as ANY_OF in `source_cell_sets`).
   `ELECTROPHYSIOLOGY`, `RETROGRADE_LABEL`, `GENETIC_DRIVER`,
   `ANATOMICAL_DISSECTION`, `IN_SITU_POSITION`. Multivalued (patch-seq is
   `[MORPHOLOGY, ELECTROPHYSIOLOGY]`). No cluster value: a cluster is not a
-  cell-set node.
+  cell-set node. A cluster grouping has none; its members say what it is.
+- **`GroupingBasis`** (unions): `SOURCE_STATES_EQUIVALENT` (the describing
+  paper treats the members as one type), `CURATOR_JUDGEMENT`,
+  `FROM_RESULTS` (members behaved alike in a run; the run is named, and
+  pooled metrics are read knowing the pool was chosen on them).
 - **`LabelOrigin`** (#313): `AUTHOR`; `DERIVED_GROUPING` (our union or
   intersection of AUTHOR sets); `DERIVED_FROM_EXPRESSION` (we assigned cells
   from expression; taxonomy terms only; #318 refuses them).
@@ -138,6 +147,7 @@ A `CellTypeNode` with `definition_basis: SELECTED_CELL_SET` and:
 | `identification_basis` | `IdentificationBasis`, multivalued | the observation that chose the cells |
 | `within` | taxonomy term id, multivalued | clusters the set is restricted to. Every FILTER clause on a cluster labelset must be named here; the rest must be observation labelsets (checked against the dataset's `labelsets[].kind`) |
 | `label_origin` | `LabelOrigin` | |
+| `grouping_rationale` | `GroupingRationale` (unions only, required) | `basis` (`GroupingBasis`, multivalued), `runs` (for `FROM_RESULTS`), `sources`, `notes` |
 | `runs` | `RunRef`, multivalued | AT, DE and expression runs on this set |
 
 Properties use the existing slots with sources from the describing paper.
@@ -325,12 +335,29 @@ dissection dilutes such differences; it does not create them.
 | dlgn_relay_neuron | GSE182211_mouse:LGd | term | EXACT |
 | dlgn_core_relay_neuron | bakken2021_lgd_core | cell set | PARTIAL |
 | dlgn_shell_relay_neuron | bakken2021_lgd_shell | cell set | PARTIAL |
-| dlgn_gabaergic_interneuron | :Chrna1, :Chrna2, :Chrna3 | 3 terms | SUPERSET each |
-| lgv_igl_gabaergic_neuron | :GABA3, :GABA4, :GABA5, :GABA6 | 4 terms | SUPERSET each |
+| dlgn_gabaergic_interneuron | bakken2021_dlgn_gaba (Chrna1-3) | cluster grouping | EXACT |
+| lgv_igl_gabaergic_neuron | bakken2021_lgv_igl_gaba (GABA3-6) | cluster grouping | EXACT |
 | vlgn_gabaergic_neuron | :GABA3, :GABA5 (SUPERSET); :GABA4 (PARTIAL) | terms | |
 
-No union node for Chrna1-3 or GABA3-6. The AT runs that pooled them keep the
-pool as ANY_OF in their manifest.
+The two groupings are cell-set nodes because the pooled AT runs
+(`…_dlgnin_…`, `…_lgvigl_…`) have results only for the pool:
+
+```yaml
+  - id: bakken2021_lgv_igl_gaba
+    name: Bakken 2021 GABA3-6 pooled (LGv/IGL GABAergic)
+    definition_basis: SELECTED_CELL_SET
+    cell_set:
+      kind: ANY_OF
+      members:
+        - {kind: LABEL, dataset_accession: "GEO:GSE182211", labelset: cluster_label, label: GABA3}
+        - ...                                   # GABA4, GABA5, GABA6
+    label_origin: DERIVED_GROUPING              # kind: cluster grouping (members are clusters)
+    grouping_rationale:
+      basis: [CURATOR_JUDGEMENT]
+      notes: Clusters enriched in the LGv dissection, pooled to match the classical LGv/IGL GABAergic population.
+    runs:
+      - {run_id: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1, kind: AT}
+```
 
 ### 4.2 Phillips 2019 (GEO:GSE133912)
 
@@ -416,7 +443,45 @@ Prkcd is a literature VPM/VB marker, so projection supports it.
 `phillips2019_visual` (PARTIAL: Visual includes LP cells), which brings
 **projection** evidence to the dLGN node.
 
-### 4.3 What #318 reports, by kind
+### 4.3 Winterer 2019 OLM (GEO:GSE124847): a union decided on results
+
+46 patch-seq cells in two observation sets: OLM-morphology cells from
+Sst-Cre (`Sst-OLM`, 23) and Htr3a-Cre (`Htr3a-OLM`, 23) mice. The paper finds
+them morphologically, biophysically and transcriptomically indistinguishable.
+The AT run (`at_run_20260408_winterer_olm_mmc_wmbv1`) scored them apart:
+
+| Level | Target | Sst-OLM cov / pur | Htr3a-OLM cov / pur |
+|---|---|---|---|
+| subclass | 053 Sst Gaba | 1.00 / 0.51 | 0.96 / 0.49 |
+| supertype | 0216 Sst Gaba_3 | 0.96 / 0.51 | 0.91 / 0.49 |
+
+Purity near 0.5 for each is not a poor match: purity counts the other label
+in the same dataset as off-target, and the two split every target. The union
+has purity ≈ 1 with unchanged coverage.
+
+```yaml
+  - id: winterer2019_olm
+    name: Winterer 2019 OLM cells (Sst-Cre and Htr3a-Cre)
+    definition_basis: SELECTED_CELL_SET
+    cell_set:
+      kind: ANY_OF
+      members:
+        - {kind: LABEL, dataset_accession: "GEO:GSE124847", labelset: source_label, label: Sst-OLM}
+        - {kind: LABEL, dataset_accession: "GEO:GSE124847", labelset: source_label, label: Htr3a-OLM}
+    identification_basis: [GENETIC_DRIVER, MORPHOLOGY]   # both members: an observation union
+    label_origin: DERIVED_GROUPING
+    grouping_rationale:
+      basis: [SOURCE_STATES_EQUIVALENT, FROM_RESULTS]
+      runs: [at_run_20260408_winterer_olm_mmc_wmbv1]
+      sources: [{ref: "PMID:31420995", quote_key: 201041756_fe3386da}]
+      notes: Members split every target about 50/50; pooled purity is high because they are pooled.
+```
+
+`olm_cell_ca1` then has one EXACT edge to `winterer2019_olm` in place of two
+EXACT entries, and the report quotes the pooled purity with the member rows
+beside it.
+
+### 4.4 What #318 reports, by kind
 
 `marker-check` labels each source value with the kind of set it came from:
 
@@ -442,5 +507,7 @@ store it goes into each `RunCellSet`'s notes until the schema has a slot.
    WMBv1 MERFISH counts, or a separate slot.
 5. `within` and `clustered_within`: both needed, or one relation read both
    ways?
-6. Where the correspondence edge lives (classical graph file, as above, or
+6. `GroupingBasis` values (§3.3), and whether a `FROM_RESULTS` union may be
+   used as AT evidence on its own or only beside its members' rows.
+7. Where the correspondence edge lives (classical graph file, as above, or
    with the dataset); `runs` on the node vs lookup by `cell_set` key.
