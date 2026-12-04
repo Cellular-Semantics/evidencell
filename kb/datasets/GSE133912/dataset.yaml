@@ -1,0 +1,123 @@
+id: GSE133912
+record_type: Dataset
+accessions:
+- GEO:GSE133912
+describing_paper: PMID:31527803
+authors:
+- Phillips JW
+- Schulmann A
+- Hara E
+year: 2019
+title: A repeated molecular architecture across thalamic pathways
+assay: plate-based single-cell 3′ RNA-seq with UMIs (Smart-seq2 lysis, barcoded RT), hand-picked cells
+species: NCBITaxon:10090
+n_cells: 1972
+labelsets:
+- name: Projection
+  kind: OBSERVATION
+  origin: AUTHOR
+  meaning: >-
+    The cortical area the retrograde tracer (virus or dye) was injected into
+    in that animal: Visual, Motor, Somatosensory, Auditory or Prefrontal. The
+    labelled thalamic region was microdissected and fluorescent cells picked
+    one per well. A value means "projects to at least this cortical area",
+    not a nucleus.
+  sources:
+  - ref: PMID:31527803
+    method: retrograde labelling, microdissection, manual cell picking
+    scope: single thalamic neurons projecting to motor, somatosensory and visual cortex
+    quote_key: 202579938_ee689431
+  - ref: PMID:31527803
+    method: retrograde labelling, microdissection, manual cell picking
+    scope: auditory and prefrontal projection systems (single-cell only)
+    quote_key: 202579938_0401b688
+  - ref: PMID:31527803
+    method: retrograde labelling (viral or tracer)
+    scope: labelling from the major projection field
+    quote_key: 202579938_fb2109fd
+  - ref: PMID:31527803
+    method: manual sorting of labelled cells
+    scope: retrogradely labelled cells collected individually
+    quote_key: 202579938_597a2b72
+  - ref: PMID:31527803
+    method: microdissection of the labelled complex
+    scope: only the major projection complex per target; midline cells avoided
+    quote_key: 202579938_3b2374d9
+  notes: >-
+    The nuclei dissected per projection are not recorded per cell or per
+    animal. Supplementary Table 3 names only "Mediodorsal (Prefrontal)
+    Thalamus" and refers to Fig 7a. The analysis code names the sets LGLP
+    (Visual), VAL (Motor), VBPO (Somatosensory), MGB (Auditory), MD
+    (Prefrontal); that is the authors' shorthand, not a recorded dissection.
+    WMB landings show Visual also holds LD-like cells. The tracer used per
+    animal is not recorded. Each animal carries one projection, so animal is
+    nested in Projection. Visual cells are all in library 2/21/2018 and
+    Somatosensory cells all in library 2017-10-06 (see date_lib).
+- name: cluster
+  kind: CLUSTER
+  origin: AUTHOR
+  within_labelset: Projection
+  taxonomy_id: GSE133912
+  meaning: >-
+    Clusters made separately within each projection system "irrespective of
+    nuclear boundaries" (Vis_1–3, Mot_1–4, Som_1–3, Aud_1–3, Pfr_1–4).
+  sources:
+  - ref: PMID:31527803
+    method: per-projection Seurat SNN clustering
+    scope: clusters within each projection system, irrespective of nuclei
+    quote_key: 202579938_2e3b89e8
+  - ref: PMID:31527803
+    method: Seurat SNN clustering, top 10 PCs
+    scope: clustering of all cells together and per projection system
+    quote_key: 202579938_2d5aabaf
+- name: joint_cluster
+  kind: CLUSTER
+  origin: AUTHOR
+  taxonomy_id: GSE133912
+  meaning: >-
+    Clusters of all five systems clustered together (Fig 5a–c), 1–9. The
+    code numbers them by mean position on the pooled-cell PC1, so 1 is the
+    most "primary" profile and 9 the most "tertiary"; the paper does not
+    state the numbering rule. NA for the 20 oligodendrocyte-contaminated
+    cells.
+  sources:
+  - ref: PMID:31527803
+    method: Seurat SNN clustering of all projection systems together
+    scope: most clusters mix projection systems
+    quote_key: 202579938_953c13da
+  - ref: PMID:31527803
+    method: Seurat SNN clustering of all projection systems together
+    scope: all clusters except 9 contain cells of several projections
+    quote_key: 202579938_bedfc13a
+- name: date_lib
+  kind: TECHNICAL
+  meaning: >-
+    Sequencing library run (6–10 plates per NextSeq run): 2017-06-12,
+    2017-10-06, 2/21/2018. NA for Plate_26 in GEO (Source Data 3 gives
+    2018-02-21).
+- name: animal_id
+  kind: TECHNICAL
+  meaning: Donor mouse (20 males). Nested in Projection.
+- name: is_ODC
+  kind: TECHNICAL
+  meaning: 1 for the 20 cells the authors found contaminated by oligodendrocyte transcripts and excluded.
+data_files:
+- relpath: GSE133912_phillips2019/GSE133912_thal_singlecell_counts.csv.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE133nnn/GSE133912/suppl/
+  sha256: fc479a1268777280d986e52f052d039a7d9e583f1d28687df879967dcfd4ffc3
+  keyed_by: gene_symbol
+  normalisation: raw_counts (UMI)
+- relpath: GSE133912_phillips2019/GSE133912_thal_singlecell_metadata.csv.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE133nnn/GSE133912/suppl/
+  sha256: 0b7ed55dd52cacf4514d18b82abd44d67ba66b062aa885557f21f7e33ce8a71b
+scope_note: >-
+  Observation: Projection (retrograde label). Clusters: cluster (within
+  Projection) and joint_cluster (all systems), both terms of the small
+  taxonomy GSE133912. Technical: date_lib, animal_id, is_ODC.
+notes: >-
+  All male, adult (P64–P112), pronase dissociation. GEO and Source Data 3
+  agree cell for cell; removing is_ODC cells reproduces Fig 5e counts (Motor
+  477, Somatosensory 282, Visual 429, Auditory 376, Prefrontal 388). Animal
+  ANM407216 appears under both Visual and Auditory in GEO, probably an id
+  error. Companion GSE133911 is pooled-cell bulk RNA-seq (120 samples, 22
+  nuclei, each labelled by nucleus and injection site), not single-cell.

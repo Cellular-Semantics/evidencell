@@ -1,0 +1,618 @@
+dataset_id: GSE133912
+notes: Cell sets of Phillips et al. 2019 (GEO:GSE133912) for the thalamus cell-set analysis of 2026-12-04
+  (research/thalamus/cellsets_generic_20261204/). Per-system and joint clusters are terms of the small
+  taxonomy GSE133912.
+nodes:
+- id: phillips2019_visual_projecting
+  name: Visual-cortex-projecting thalamic neurons (retrograde label)
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: LABEL
+    dataset_accession: GEO:GSE133912
+    labelset: Projection
+    label: Visual
+  identification:
+    basis:
+    - RETROGRADE_LABEL
+    sources:
+    - ref: PMID:31527803
+      method: retrograde labelling, microdissection, manual cell picking
+      scope: thalamic neurons projecting to visual cortex
+      quote_key: 202579938_ee689431
+    - ref: PMID:31527803
+      method: retrograde labelling (viral or tracer)
+      scope: retrograde labelling from the major projection field
+      quote_key: 202579938_fb2109fd
+    - ref: PMID:31527803
+      method: manual sorting of labelled cells
+      scope: retrogradely labelled cells picked individually
+      quote_key: 202579938_597a2b72
+    - ref: PMID:31527803
+      method: microdissection
+      scope: only the major projection complex collected; midline cells avoided
+      quote_key: 202579938_3b2374d9
+    notes: The cell projects to at least the injected area; collaterals are invisible. The nuclei dissected
+      are not recorded per cell or animal, and the tracer per animal is not recorded. LGLP in the authors'
+      code; WMB landings also show LD-like cells (0658).
+  label_origin: AUTHOR
+  runs:
+  - run_id: at_run_20261115_phillips2019_projection_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: Visual
+- id: phillips2019_motor_projecting
+  name: Motor-cortex-projecting thalamic neurons (retrograde label)
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: LABEL
+    dataset_accession: GEO:GSE133912
+    labelset: Projection
+    label: Motor
+  identification:
+    basis:
+    - RETROGRADE_LABEL
+    sources:
+    - ref: PMID:31527803
+      method: retrograde labelling, microdissection, manual cell picking
+      scope: thalamic neurons projecting to motor cortex
+      quote_key: 202579938_ee689431
+    - ref: PMID:31527803
+      method: retrograde labelling (viral or tracer)
+      scope: retrograde labelling from the major projection field
+      quote_key: 202579938_fb2109fd
+    - ref: PMID:31527803
+      method: manual sorting of labelled cells
+      scope: retrogradely labelled cells picked individually
+      quote_key: 202579938_597a2b72
+    - ref: PMID:31527803
+      method: microdissection
+      scope: only the major projection complex collected; midline cells avoided
+      quote_key: 202579938_3b2374d9
+    notes: The cell projects to at least the injected area; collaterals are invisible. The nuclei dissected
+      are not recorded per cell or animal, and the tracer per animal is not recorded. VAL in the authors'
+      code; motor-projecting midline nuclei were not dissected.
+  label_origin: AUTHOR
+  runs:
+  - run_id: at_run_20261115_phillips2019_projection_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: Motor
+- id: phillips2019_somatosensory_projecting
+  name: Somatosensory-cortex-projecting thalamic neurons (retrograde label)
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: LABEL
+    dataset_accession: GEO:GSE133912
+    labelset: Projection
+    label: Somatosensory
+  identification:
+    basis:
+    - RETROGRADE_LABEL
+    sources:
+    - ref: PMID:31527803
+      method: retrograde labelling, microdissection, manual cell picking
+      scope: thalamic neurons projecting to somatosensory cortex
+      quote_key: 202579938_ee689431
+    - ref: PMID:31527803
+      method: retrograde labelling (viral or tracer)
+      scope: retrograde labelling from the major projection field
+      quote_key: 202579938_fb2109fd
+    - ref: PMID:31527803
+      method: manual sorting of labelled cells
+      scope: retrogradely labelled cells picked individually
+      quote_key: 202579938_597a2b72
+    - ref: PMID:31527803
+      method: microdissection
+      scope: only the major projection complex collected; midline cells avoided
+      quote_key: 202579938_3b2374d9
+    notes: The cell projects to at least the injected area; collaterals are invisible. The nuclei dissected
+      are not recorded per cell or animal, and the tracer per animal is not recorded. VBPO in the authors'
+      code.
+  label_origin: AUTHOR
+  runs:
+  - run_id: at_run_20261115_phillips2019_projection_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: Somatosensory
+- id: phillips2019_auditory_projecting
+  name: Auditory-cortex-projecting thalamic neurons (retrograde label)
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: LABEL
+    dataset_accession: GEO:GSE133912
+    labelset: Projection
+    label: Auditory
+  identification:
+    basis:
+    - RETROGRADE_LABEL
+    sources:
+    - ref: PMID:31527803
+      method: retrograde labelling, microdissection, manual cell picking
+      scope: thalamic neurons projecting to auditory cortex
+      quote_key: 202579938_0401b688
+    - ref: PMID:31527803
+      method: retrograde labelling (viral or tracer)
+      scope: retrograde labelling from the major projection field
+      quote_key: 202579938_fb2109fd
+    - ref: PMID:31527803
+      method: manual sorting of labelled cells
+      scope: retrogradely labelled cells picked individually
+      quote_key: 202579938_597a2b72
+    - ref: PMID:31527803
+      method: microdissection
+      scope: only the major projection complex collected; midline cells avoided
+      quote_key: 202579938_3b2374d9
+    notes: The cell projects to at least the injected area; collaterals are invisible. The nuclei dissected
+      are not recorded per cell or animal, and the tracer per animal is not recorded. MGB in the authors'
+      code; the auditory target area is not named.
+  label_origin: AUTHOR
+  runs:
+  - run_id: at_run_20261115_phillips2019_projection_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: Auditory
+- id: phillips2019_prefrontal_projecting
+  name: Prefrontal-cortex-projecting thalamic neurons (retrograde label)
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: LABEL
+    dataset_accession: GEO:GSE133912
+    labelset: Projection
+    label: Prefrontal
+  identification:
+    basis:
+    - RETROGRADE_LABEL
+    sources:
+    - ref: PMID:31527803
+      method: retrograde labelling, microdissection, manual cell picking
+      scope: thalamic neurons projecting to prefrontal cortex
+      quote_key: 202579938_0401b688
+    - ref: PMID:31527803
+      method: retrograde labelling (viral or tracer)
+      scope: retrograde labelling from the major projection field
+      quote_key: 202579938_fb2109fd
+    - ref: PMID:31527803
+      method: manual sorting of labelled cells
+      scope: retrogradely labelled cells picked individually
+      quote_key: 202579938_597a2b72
+    - ref: PMID:31527803
+      method: microdissection
+      scope: only the major projection complex collected; midline cells avoided
+      quote_key: 202579938_3b2374d9
+    notes: The cell projects to at least the injected area; collaterals are invisible. The nuclei dissected
+      are not recorded per cell or animal, and the tracer per animal is not recorded. MD in the authors'
+      code; Supplementary Table 3 names "Mediodorsal (Prefrontal) Thalamus".
+  label_origin: AUTHOR
+  runs:
+  - run_id: at_run_20261115_phillips2019_projection_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: Prefrontal
+- id: phillips2019_cortex_projecting_all
+  name: Cortex-projecting thalamic neurons, all five projection systems (pooled)
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: ANY_OF
+    dataset_accession: GEO:GSE133912
+    members:
+    - kind: LABEL
+      labelset: Projection
+      label: Visual
+    - kind: LABEL
+      labelset: Projection
+      label: Motor
+    - kind: LABEL
+      labelset: Projection
+      label: Somatosensory
+    - kind: LABEL
+      labelset: Projection
+      label: Auditory
+    - kind: LABEL
+      labelset: Projection
+      label: Prefrontal
+  identification:
+    basis:
+    - RETROGRADE_LABEL
+    sources:
+    - ref: PMID:31527803
+      method: retrograde labelling, microdissection, manual cell picking
+      scope: thalamic neurons projecting to a cortical (one of five) cortex
+      quote_key: 202579938_ee689431
+    - ref: PMID:31527803
+      method: retrograde labelling (viral or tracer)
+      scope: retrograde labelling from the major projection field
+      quote_key: 202579938_fb2109fd
+    - ref: PMID:31527803
+      method: manual sorting of labelled cells
+      scope: retrogradely labelled cells picked individually
+      quote_key: 202579938_597a2b72
+    - ref: PMID:31527803
+      method: microdissection
+      scope: only the major projection complex collected; midline cells avoided
+      quote_key: 202579938_3b2374d9
+    notes: The cell projects to at least the injected area; collaterals are invisible. The nuclei dissected
+      are not recorded per cell or animal, and the tracer per animal is not recorded.
+  label_origin: DERIVED_GROUPING
+  grouping_rationale:
+    basis:
+    - CURATOR_JUDGEMENT
+    sources:
+    - ref: PMID:31527803
+      method: retrograde labelling (viral or tracer)
+      scope: retrograde labelling from the major projection field
+      quote_key: 202579938_fb2109fd
+    notes: 'Every cell was retrogradely labelled from one of five cortical areas, so every cell is a thalamocortical
+      projection neuron by design. Pooled (PR #265) so the umbrella node gets one AT entry rather than
+      five diluted ones. No WMBv1 output was used to choose the pool.'
+  runs:
+  - run_id: at_run_20261127_phillips2019_pooled_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: cortex-projecting TC (all 5 systems)
+  notes: 1,952 cells (is_ODC excluded). Under-represents midline/intralaminar nuclei by design.
+- id: phillips2019_motor_projecting_joint1
+  name: Motor-cortex-projecting thalamic neurons in joint cluster 1
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: FILTER
+    dataset_accession: GEO:GSE133912
+    where:
+    - labelset: Projection
+      label: Motor
+    - labelset: joint_cluster
+      label: '1'
+  within:
+  - GSE133912:1
+  identification:
+    basis:
+    - RETROGRADE_LABEL
+    sources:
+    - ref: PMID:31527803
+      method: retrograde labelling, microdissection, manual cell picking
+      scope: thalamic neurons projecting to motor cortex
+      quote_key: 202579938_ee689431
+    - ref: PMID:31527803
+      method: retrograde labelling (viral or tracer)
+      scope: retrograde labelling from the major projection field
+      quote_key: 202579938_fb2109fd
+    - ref: PMID:31527803
+      method: manual sorting of labelled cells
+      scope: retrogradely labelled cells picked individually
+      quote_key: 202579938_597a2b72
+    - ref: PMID:31527803
+      method: microdissection
+      scope: only the major projection complex collected; midline cells avoided
+      quote_key: 202579938_3b2374d9
+    notes: The cell projects to at least the injected area; collaterals are invisible. The nuclei dissected
+      are not recorded per cell or animal, and the tracer per animal is not recorded.
+  label_origin: AUTHOR
+  runs:
+  - run_id: at_run_20261204_phillips2019_projjoint_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: Motor | joint 1
+  notes: 'Joint cluster 1: the most "primary" joint cluster; holds VAL-like and VPM-like cells in WMBv1.
+    DE against the other projection in the same joint cluster, library 2017-10-06 held fixed: de_run_20261204_phillips2019_motor_vs_som_de
+    (the run''s sets carry the library clause, so they are not this node''s cell_set).'
+- id: phillips2019_somatosensory_projecting_joint1
+  name: Somatosensory-cortex-projecting thalamic neurons in joint cluster 1
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: FILTER
+    dataset_accession: GEO:GSE133912
+    where:
+    - labelset: Projection
+      label: Somatosensory
+    - labelset: joint_cluster
+      label: '1'
+  within:
+  - GSE133912:1
+  identification:
+    basis:
+    - RETROGRADE_LABEL
+    sources:
+    - ref: PMID:31527803
+      method: retrograde labelling, microdissection, manual cell picking
+      scope: thalamic neurons projecting to somatosensory cortex
+      quote_key: 202579938_ee689431
+    - ref: PMID:31527803
+      method: retrograde labelling (viral or tracer)
+      scope: retrograde labelling from the major projection field
+      quote_key: 202579938_fb2109fd
+    - ref: PMID:31527803
+      method: manual sorting of labelled cells
+      scope: retrogradely labelled cells picked individually
+      quote_key: 202579938_597a2b72
+    - ref: PMID:31527803
+      method: microdissection
+      scope: only the major projection complex collected; midline cells avoided
+      quote_key: 202579938_3b2374d9
+    notes: The cell projects to at least the injected area; collaterals are invisible. The nuclei dissected
+      are not recorded per cell or animal, and the tracer per animal is not recorded.
+  label_origin: AUTHOR
+  runs:
+  - run_id: at_run_20261204_phillips2019_projjoint_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: Somatosensory | joint 1
+  notes: 'Joint cluster 1: the most "primary" joint cluster; holds VAL-like and VPM-like cells in WMBv1.
+    DE against the other projection in the same joint cluster, library 2017-10-06 held fixed: de_run_20261204_phillips2019_motor_vs_som_de
+    (the run''s sets carry the library clause, so they are not this node''s cell_set).'
+- id: phillips2019_motor_projecting_joint2
+  name: Motor-cortex-projecting thalamic neurons in joint cluster 2
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: FILTER
+    dataset_accession: GEO:GSE133912
+    where:
+    - labelset: Projection
+      label: Motor
+    - labelset: joint_cluster
+      label: '2'
+  within:
+  - GSE133912:2
+  identification:
+    basis:
+    - RETROGRADE_LABEL
+    sources:
+    - ref: PMID:31527803
+      method: retrograde labelling, microdissection, manual cell picking
+      scope: thalamic neurons projecting to motor cortex
+      quote_key: 202579938_ee689431
+    - ref: PMID:31527803
+      method: retrograde labelling (viral or tracer)
+      scope: retrograde labelling from the major projection field
+      quote_key: 202579938_fb2109fd
+    - ref: PMID:31527803
+      method: manual sorting of labelled cells
+      scope: retrogradely labelled cells picked individually
+      quote_key: 202579938_597a2b72
+    - ref: PMID:31527803
+      method: microdissection
+      scope: only the major projection complex collected; midline cells avoided
+      quote_key: 202579938_3b2374d9
+    notes: The cell projects to at least the injected area; collaterals are invisible. The nuclei dissected
+      are not recorded per cell or animal, and the tracer per animal is not recorded.
+  label_origin: AUTHOR
+  runs:
+  - run_id: at_run_20261204_phillips2019_projjoint_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: Motor | joint 2
+  notes: 'Joint cluster 2: PO-like in WMBv1 (2663, PO 0.68). DE against the other projection in the same
+    joint cluster, library 2017-10-06 held fixed: de_run_20261204_phillips2019_motor_vs_som_de (the run''s
+    sets carry the library clause, so they are not this node''s cell_set).'
+- id: phillips2019_somatosensory_projecting_joint2
+  name: Somatosensory-cortex-projecting thalamic neurons in joint cluster 2
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: FILTER
+    dataset_accession: GEO:GSE133912
+    where:
+    - labelset: Projection
+      label: Somatosensory
+    - labelset: joint_cluster
+      label: '2'
+  within:
+  - GSE133912:2
+  identification:
+    basis:
+    - RETROGRADE_LABEL
+    sources:
+    - ref: PMID:31527803
+      method: retrograde labelling, microdissection, manual cell picking
+      scope: thalamic neurons projecting to somatosensory cortex
+      quote_key: 202579938_ee689431
+    - ref: PMID:31527803
+      method: retrograde labelling (viral or tracer)
+      scope: retrograde labelling from the major projection field
+      quote_key: 202579938_fb2109fd
+    - ref: PMID:31527803
+      method: manual sorting of labelled cells
+      scope: retrogradely labelled cells picked individually
+      quote_key: 202579938_597a2b72
+    - ref: PMID:31527803
+      method: microdissection
+      scope: only the major projection complex collected; midline cells avoided
+      quote_key: 202579938_3b2374d9
+    notes: The cell projects to at least the injected area; collaterals are invisible. The nuclei dissected
+      are not recorded per cell or animal, and the tracer per animal is not recorded.
+  label_origin: AUTHOR
+  runs:
+  - run_id: at_run_20261204_phillips2019_projjoint_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: Somatosensory | joint 2
+  notes: 'Joint cluster 2: PO-like in WMBv1 (2663, PO 0.68). DE against the other projection in the same
+    joint cluster, library 2017-10-06 held fixed: de_run_20261204_phillips2019_motor_vs_som_de (the run''s
+    sets carry the library clause, so they are not this node''s cell_set).'
+- id: phillips2019_motor_projecting_joint4
+  name: Motor-cortex-projecting thalamic neurons in joint cluster 4
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: FILTER
+    dataset_accession: GEO:GSE133912
+    where:
+    - labelset: Projection
+      label: Motor
+    - labelset: joint_cluster
+      label: '4'
+  within:
+  - GSE133912:4
+  identification:
+    basis:
+    - RETROGRADE_LABEL
+    sources:
+    - ref: PMID:31527803
+      method: retrograde labelling, microdissection, manual cell picking
+      scope: thalamic neurons projecting to motor cortex
+      quote_key: 202579938_ee689431
+    - ref: PMID:31527803
+      method: retrograde labelling (viral or tracer)
+      scope: retrograde labelling from the major projection field
+      quote_key: 202579938_fb2109fd
+    - ref: PMID:31527803
+      method: manual sorting of labelled cells
+      scope: retrogradely labelled cells picked individually
+      quote_key: 202579938_597a2b72
+    - ref: PMID:31527803
+      method: microdissection
+      scope: only the major projection complex collected; midline cells avoided
+      quote_key: 202579938_3b2374d9
+    notes: The cell projects to at least the injected area; collaterals are invisible. The nuclei dissected
+      are not recorded per cell or animal, and the tracer per animal is not recorded.
+  label_origin: AUTHOR
+  runs:
+  - run_id: at_run_20261204_phillips2019_projjoint_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: Motor | joint 4
+  notes: 'Joint cluster 4: VM/VAL-like in WMBv1 (2687, 0666). DE against the other projection in the same
+    joint cluster, library 2017-10-06 held fixed: de_run_20261204_phillips2019_motor_vs_som_de (the run''s
+    sets carry the library clause, so they are not this node''s cell_set).'
+- id: phillips2019_somatosensory_projecting_joint4
+  name: Somatosensory-cortex-projecting thalamic neurons in joint cluster 4
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: FILTER
+    dataset_accession: GEO:GSE133912
+    where:
+    - labelset: Projection
+      label: Somatosensory
+    - labelset: joint_cluster
+      label: '4'
+  within:
+  - GSE133912:4
+  identification:
+    basis:
+    - RETROGRADE_LABEL
+    sources:
+    - ref: PMID:31527803
+      method: retrograde labelling, microdissection, manual cell picking
+      scope: thalamic neurons projecting to somatosensory cortex
+      quote_key: 202579938_ee689431
+    - ref: PMID:31527803
+      method: retrograde labelling (viral or tracer)
+      scope: retrograde labelling from the major projection field
+      quote_key: 202579938_fb2109fd
+    - ref: PMID:31527803
+      method: manual sorting of labelled cells
+      scope: retrogradely labelled cells picked individually
+      quote_key: 202579938_597a2b72
+    - ref: PMID:31527803
+      method: microdissection
+      scope: only the major projection complex collected; midline cells avoided
+      quote_key: 202579938_3b2374d9
+    notes: The cell projects to at least the injected area; collaterals are invisible. The nuclei dissected
+      are not recorded per cell or animal, and the tracer per animal is not recorded.
+  label_origin: AUTHOR
+  runs:
+  - run_id: at_run_20261204_phillips2019_projjoint_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: Somatosensory | joint 4
+  notes: 'Joint cluster 4: VM/VAL-like in WMBv1 (2687, 0666). DE against the other projection in the same
+    joint cluster, library 2017-10-06 held fixed: de_run_20261204_phillips2019_motor_vs_som_de (the run''s
+    sets carry the library clause, so they are not this node''s cell_set).'
+- id: phillips2019_motor_or_somatosensory_projecting_joint2
+  name: Motor- or somatosensory-cortex-projecting thalamic neurons in joint cluster 2
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: ANY_OF
+    dataset_accession: GEO:GSE133912
+    members:
+    - kind: FILTER
+      where:
+      - labelset: Projection
+        label: Motor
+      - labelset: joint_cluster
+        label: '2'
+    - kind: FILTER
+      where:
+      - labelset: Projection
+        label: Somatosensory
+      - labelset: joint_cluster
+        label: '2'
+  identification:
+    basis:
+    - RETROGRADE_LABEL
+    sources:
+    - ref: PMID:31527803
+      method: retrograde labelling, microdissection, manual cell picking
+      scope: thalamic neurons projecting to motor or somatosensory cortex
+      quote_key: 202579938_ee689431
+    - ref: PMID:31527803
+      method: retrograde labelling (viral or tracer)
+      scope: retrograde labelling from the major projection field
+      quote_key: 202579938_fb2109fd
+    - ref: PMID:31527803
+      method: manual sorting of labelled cells
+      scope: retrogradely labelled cells picked individually
+      quote_key: 202579938_597a2b72
+    - ref: PMID:31527803
+      method: microdissection
+      scope: only the major projection complex collected; midline cells avoided
+      quote_key: 202579938_3b2374d9
+    notes: The cell projects to at least the injected area; collaterals are invisible. The nuclei dissected
+      are not recorded per cell or animal, and the tracer per animal is not recorded.
+  label_origin: DERIVED_GROUPING
+  grouping_rationale:
+    basis:
+    - FROM_RESULTS
+    runs:
+    - at_run_20261204_phillips2019_projjoint_mmc_wmbv1
+    notes: 'Members land alike: 2663 45% vs 67%, 2662 20% vs 8%, 2648 12% vs 20%. Pooled: 2663 purity
+      0.97, F1 0.80 (members 0.52 / 0.61). Joint 1 was not pooled: there the projections land apart (Motor
+      VAL-like 0666, Somatosensory VPM-like 0654). DE Motor vs Somatosensory (library 2017-10-06): 4 genes
+      at adjusted p <= 0.01, fewer than between two Somatosensory animals (12); joint clusters compared
+      within one projection give 262-339 (de_run_20261204_phillips2019_joint_calibration_de).'
+  runs:
+  - run_id: at_run_20261204_phillips2019_projjoint_pooled_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: Motor or Somatosensory | joint 2
+  notes: Pooled on the members' result (FROM_RESULTS). The sameness says WMBv1 does not separate the members;
+    whether they are one population is argued in research/thalamus/cellsets_generic_20261204/review.md.
+- id: phillips2019_motor_or_somatosensory_projecting_joint4
+  name: Motor- or somatosensory-cortex-projecting thalamic neurons in joint cluster 4
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: ANY_OF
+    dataset_accession: GEO:GSE133912
+    members:
+    - kind: FILTER
+      where:
+      - labelset: Projection
+        label: Motor
+      - labelset: joint_cluster
+        label: '4'
+    - kind: FILTER
+      where:
+      - labelset: Projection
+        label: Somatosensory
+      - labelset: joint_cluster
+        label: '4'
+  identification:
+    basis:
+    - RETROGRADE_LABEL
+    sources:
+    - ref: PMID:31527803
+      method: retrograde labelling, microdissection, manual cell picking
+      scope: thalamic neurons projecting to motor or somatosensory cortex
+      quote_key: 202579938_ee689431
+    - ref: PMID:31527803
+      method: retrograde labelling (viral or tracer)
+      scope: retrograde labelling from the major projection field
+      quote_key: 202579938_fb2109fd
+    - ref: PMID:31527803
+      method: manual sorting of labelled cells
+      scope: retrogradely labelled cells picked individually
+      quote_key: 202579938_597a2b72
+    - ref: PMID:31527803
+      method: microdissection
+      scope: only the major projection complex collected; midline cells avoided
+      quote_key: 202579938_3b2374d9
+    notes: The cell projects to at least the injected area; collaterals are invisible. The nuclei dissected
+      are not recorded per cell or animal, and the tracer per animal is not recorded.
+  label_origin: DERIVED_GROUPING
+  grouping_rationale:
+    basis:
+    - FROM_RESULTS
+    runs:
+    - at_run_20261204_phillips2019_projjoint_mmc_wmbv1
+    notes: 'Members land alike: 0666 87% vs 61% (2687 45% vs 49%), 0669 9% vs 23%. Pooled: 2687 purity
+      0.99, F1 0.72. Joint 1 was not pooled: there the projections land apart (Motor VAL-like 0666, Somatosensory
+      VPM-like 0654). DE Motor vs Somatosensory (library 2017-10-06, 19 vs 66 cells): 0 genes.'
+  runs:
+  - run_id: at_run_20261204_phillips2019_projjoint_pooled_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: Motor or Somatosensory | joint 4
+  notes: Pooled on the members' result (FROM_RESULTS). The sameness says WMBv1 does not separate the members;
+    whether they are one population is argued in research/thalamus/cellsets_generic_20261204/review.md.

@@ -183,3 +183,73 @@ LGv-ZI Otx2 and ZI Pax6 supertypes. Cross-tabulated by dissection
 (0469, 0461, 0466). The ZI landing concentrates in cells from the leaky dLGN
 dissection, as for GABA2. Caveat: dissection is confounded with batch for LGv.
 → nodes and an AT run for GABA5 × dissection.
+
+## 1.2 Phillips records (part 1) and Q1 analysis
+
+- Quotes: 16 added to `references/GSE133912/` (14 Europe PMC, 2 SUPPLEMENTARY;
+  the grounding agent wrote "SUPPLEMENTARY_PDF", not a SourceMethod value, so
+  `add_quotes.py` maps it). Code-repository quotes (thal_singlecell.Rmd) and
+  GEO text have no SourceMethod and were not stored; the joint-cluster
+  numbering rule (PC1 order) is therefore stated in notes, unquoted.
+- `dataset.yaml`: OBSERVATION Projection; CLUSTER cluster (within_labelset
+  Projection) and joint_cluster; TECHNICAL date_lib, animal_id, is_ODC.
+- Small taxonomy GSE133912 has two level files: `cluster.yaml` (rank 0) and
+  `joint_cluster.yaml` (no rank: an orthogonal clustering, not a parent
+  level). Joint terms are `GSE133912:1`…`9` because a term id must be
+  `{taxonomy}:{label}` and GEO writes the bare number. Ambiguity: two CLUSTER
+  labelsets in one small taxonomy is allowed by the validator but not
+  described anywhere.
+
+### Q1 — M1- vs S1-projecting cells
+
+Prompted by the survey: per-system clusters Mot_2 and Som_2 both land on 2663.
+Holding the profile fixed needs a clustering shared by the two systems, which
+the authors' joint_cluster is (cross-system; Fig 5a). Joint 1, 2, 4 are the
+three that both systems populate (from metadata alone).
+
+**Exploration** (`mmc_xtab.py`): joint 2 lands alike for both projections;
+joint 1 splits (Motor → VAL clusters 2686/2683; Somatosensory → VPM 2649);
+joint 4 alike (VM 2687, RE-Xi 0669). Per-library check for Motor joint 2:
+2663 50% / 2662 19% in 2017-10-06 and 40% / 18% in 2/21/2018 — library does
+not change the landing.
+
+**AT runs** (re-scored, no new mapping):
+- `at_run_20261204_phillips2019_projjoint_mmc_wmbv1`: six Projection × joint
+  labels + "other". Per-label purity at a shared target is split between the
+  two projections (2663: 0.46 + 0.52), which is why purity alone misleads.
+- `at_run_20261204_phillips2019_projjoint_pooled_mmc_wmbv1`: Motor ∪ Som in
+  joint 2 and joint 4 (FROM_RESULTS). Joint 2 → 2663 purity 0.97, F1 0.80
+  (members 0.52/0.61); joint 4 → 2687 purity 0.99, F1 0.72. Joint 1 left split.
+
+**DE runs** (`just de-local`, library 2017-10-06 held fixed):
+- First design used Motor vs Som in joint 1 as the positive control; it gave
+  0 genes, so the absence in joint 2 could have been low power. **LOOP**:
+  added `de_run_20261204_phillips2019_joint_calibration` (joint clusters
+  compared within one projection and the same animals): 262–339 genes at the
+  cap. Motor vs Som in joint 2: 4 genes (Erdr1, Tenm2, Scn3b; Necab1 just
+  misses), fewer than the animal-to-animal null (12; Cd9, Tspo, Runx1, Lyn:
+  glial/microglial, one animal). Conclusion changed from "not tested" to
+  "M1- and S1-projecting PO-like cells are not separable by transcriptome at
+  this depth, and WMBv1 doesn't separate them".
+- Caveat that limits the reading: all 105 Motor joint-2 cells in that library
+  come from one animal (ANm399516). Animal and projection can't be separated;
+  the null shows animals differ little, which is what makes the result
+  usable.
+- Also notable: Motor vs Som in joint 1 gives 0 DE genes, yet WMBv1 sends them
+  to different clusters (VAL vs VPM). WMBv1 resolves differences that DE on
+  30 vs 80 plate-seq cells can't. So "no DE" alone is weak; the stronger
+  statement is the combination: WMBv1 resolves VAL/VPM but not
+  M1-/S1-projecting PO cells.
+
+Tooling notes:
+- `de-local` raw tables hold only genes passing adjusted p, capped at
+  `limit_per_ranking`; the count of passing genes is therefore capped (100
+  per ranking). For calibration you want the uncapped count; it had to be
+  recomputed by hand (scanpy) to confirm. A `n_passing` field per comparison
+  in the stored run would help.
+- `de-local` spec says to keep specs under `inputs/datasets/`; those folders
+  are symlinks to staging here, so specs live in
+  `research/thalamus/cellsets_generic_20261204/de_specs/` (each run stores a copy).
+- A DE cell set that holds a TECHNICAL factor fixed (date_lib) does not match a
+  cell-set node without that clause, so the node can't list the DE run in
+  `runs`. Nodes cite DE runs in notes instead.

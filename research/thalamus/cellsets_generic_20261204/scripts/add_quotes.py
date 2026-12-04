@@ -20,8 +20,10 @@ region_dir = root / "references" / store
 text = Path(fulltext).read_text(encoding="utf-8")
 quotes = json.loads(Path(grounding).read_text())["quotes"]
 meta = json.loads((root / "references/thalamus/papers" / f"{cid}.json").read_text())
+ALIAS = {"SUPPLEMENTARY_PDF": "SUPPLEMENTARY"}
 for i in [int(x) for x in idxs.split(",")]:
-    q = quotes[i]
+    q = dict(quotes[i])
+    q["source_method"] = ALIAS.get(q["source_method"], q["source_method"])
     if q["text"] not in text:
         sys.exit(f"quote {i} not found verbatim in {fulltext}: {q['text'][:80]}")
     key = write_quote_to_refs(region_dir, cid, q["text"], q["section"], q["source_method"],

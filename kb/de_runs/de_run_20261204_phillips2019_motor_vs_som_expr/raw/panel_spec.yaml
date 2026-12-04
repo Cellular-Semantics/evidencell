@@ -1,0 +1,48 @@
+# Q1: are M1- and S1-projecting thalamic cells of one profile transcriptomically distinct?
+# All sets held at library 2017-10-06 (the only library holding Somatosensory cells).
+dataset_accession: GEO:GSE133912
+dataset_name: Phillips 2019 thalamocortical projection neurons, single-cell 3' UMI
+taxon: NCBITaxon:10090
+gene_table: CCN20230722
+matrices:
+  - path: inputs/datasets/GSE133912_phillips2019/GSE133912_thal_singlecell_counts.csv.gz
+    orientation: cells_by_genes
+metadata: inputs/datasets/GSE133912_phillips2019/GSE133912_thal_singlecell_metadata.csv.gz
+cell_id_column: null
+scope_exclude:
+  - {labelset: is_ODC, label: "1"}
+rest_description: All other non-ODC cells of GSE133912 (not used; pairwise comparisons only).
+cell_sets:
+  - id: mot_j2
+    kind: FILTER
+    where: [{labelset: Projection, label: Motor}, {labelset: joint_cluster, label: "2"}, {labelset: date_lib, label: "2017-10-06"}]
+  - id: som_j2
+    kind: FILTER
+    where: [{labelset: Projection, label: Somatosensory}, {labelset: joint_cluster, label: "2"}, {labelset: date_lib, label: "2017-10-06"}]
+  - id: som_j2_a520
+    kind: FILTER
+    where: [{labelset: Projection, label: Somatosensory}, {labelset: joint_cluster, label: "2"}, {labelset: date_lib, label: "2017-10-06"}, {labelset: animal_id, label: ANM399520}]
+  - id: som_j2_a514
+    kind: FILTER
+    where: [{labelset: Projection, label: Somatosensory}, {labelset: joint_cluster, label: "2"}, {labelset: date_lib, label: "2017-10-06"}, {labelset: animal_id, label: ANM399514}]
+  - id: mot_j1
+    kind: FILTER
+    where: [{labelset: Projection, label: Motor}, {labelset: joint_cluster, label: "1"}, {labelset: date_lib, label: "2017-10-06"}]
+  - id: som_j1
+    kind: FILTER
+    where: [{labelset: Projection, label: Somatosensory}, {labelset: joint_cluster, label: "1"}, {labelset: date_lib, label: "2017-10-06"}]
+  - id: mot_j4
+    kind: FILTER
+    where: [{labelset: Projection, label: Motor}, {labelset: joint_cluster, label: "4"}, {labelset: date_lib, label: "2017-10-06"}]
+  - id: som_j4
+    kind: FILTER
+    where: [{labelset: Projection, label: Somatosensory}, {labelset: joint_cluster, label: "4"}, {labelset: date_lib, label: "2017-10-06"}]
+pairwise:
+  - [mot_j2, som_j2]
+  - [mot_j1, som_j1]
+  - [mot_j4, som_j4]
+comparisons:
+  - {foreground: mot_j2, background: som_j2_a520}
+  - {foreground: som_j2_a514, background: som_j2_a520}
+limit_per_ranking: 100
+max_pvalue: 0.01

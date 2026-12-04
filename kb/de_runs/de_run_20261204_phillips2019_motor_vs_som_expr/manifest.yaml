@@ -1,0 +1,163 @@
+id: de_run_20261204_phillips2019_motor_vs_som_expr
+record_type: DifferentialExpressionRun
+kind: EXPRESSION_COMPARISON
+tool: evidencell local_de (scanpy 1.13.0)
+scope:
+  dataset_accession: GEO:GSE133912
+  n_cells: 1952
+  dataset_name: Phillips 2019 thalamocortical projection neurons, single-cell 3' UMI
+cell_sets:
+- id: mot_j2
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Motor
+  - labelset: joint_cluster
+    label: '2'
+  - labelset: date_lib
+    label: '2017-10-06'
+  resolved:
+    file: raw/cells_mot_j2.txt
+    sha256: d1e7c8cb4fc3dfb217218705d7ff632e36e29ceb0e7e1d03b8f01b743c570400
+    n_cells: 105
+  n_cells: 105
+- id: som_j2
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Somatosensory
+  - labelset: joint_cluster
+    label: '2'
+  - labelset: date_lib
+    label: '2017-10-06'
+  resolved:
+    file: raw/cells_som_j2.txt
+    sha256: 34527f706d805bd95e6f48a808d655b0a1941e98e16e740a9936d0e684905baf
+    n_cells: 133
+  n_cells: 133
+- id: som_j2_a520
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Somatosensory
+  - labelset: joint_cluster
+    label: '2'
+  - labelset: date_lib
+    label: '2017-10-06'
+  - labelset: animal_id
+    label: ANM399520
+  resolved:
+    file: raw/cells_som_j2_a520.txt
+    sha256: c013791f32ae76a8a1d4a8993beaf69ecc6dfa1d52eaab8195403f88c8111ff1
+    n_cells: 46
+  n_cells: 46
+- id: som_j2_a514
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Somatosensory
+  - labelset: joint_cluster
+    label: '2'
+  - labelset: date_lib
+    label: '2017-10-06'
+  - labelset: animal_id
+    label: ANM399514
+  resolved:
+    file: raw/cells_som_j2_a514.txt
+    sha256: d036d393a12424340ce682053f1a97f6432adeec3cd104b9e9bb0b3ed8d1aba7
+    n_cells: 44
+  n_cells: 44
+- id: mot_j1
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Motor
+  - labelset: joint_cluster
+    label: '1'
+  - labelset: date_lib
+    label: '2017-10-06'
+  resolved:
+    file: raw/cells_mot_j1.txt
+    sha256: d2da639c9a2addfe7ce5320b23aa548d10ff259b1d9860a14c915d417408b9ae
+    n_cells: 30
+  n_cells: 30
+- id: som_j1
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Somatosensory
+  - labelset: joint_cluster
+    label: '1'
+  - labelset: date_lib
+    label: '2017-10-06'
+  resolved:
+    file: raw/cells_som_j1.txt
+    sha256: 5883ba224e336e47e05fd88b87c5e1b949db3313358b8be5a7a548573640ac1b
+    n_cells: 80
+  n_cells: 80
+- id: mot_j4
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Motor
+  - labelset: joint_cluster
+    label: '4'
+  - labelset: date_lib
+    label: '2017-10-06'
+  resolved:
+    file: raw/cells_mot_j4.txt
+    sha256: 5cfa0de7fabdc70d161cd737b23b7d53807f0aa4d6c39e39186d40b3d1a5db7d
+    n_cells: 19
+  n_cells: 19
+- id: som_j4
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Somatosensory
+  - labelset: joint_cluster
+    label: '4'
+  - labelset: date_lib
+    label: '2017-10-06'
+  resolved:
+    file: raw/cells_som_j4.txt
+    sha256: 07b2c174cff6a784bbd13e81868f5f64a1aef7cd81bbf016e29031c52f2c08b6
+    n_cells: 66
+  n_cells: 66
+design: CUSTOM
+comparisons:
+- {id: mot_j2_vs_som_j2, foreground: mot_j2, background: som_j2}
+- {id: som_j2_vs_mot_j2, foreground: som_j2, background: mot_j2}
+- {id: mot_j1_vs_som_j1, foreground: mot_j1, background: som_j1}
+- {id: som_j1_vs_mot_j1, foreground: som_j1, background: mot_j1}
+- {id: mot_j4_vs_som_j4, foreground: mot_j4, background: som_j4}
+- {id: som_j4_vs_mot_j4, foreground: som_j4, background: mot_j4}
+- {id: mot_j2_vs_som_j2_a520, foreground: mot_j2, background: som_j2_a520}
+- {id: som_j2_a514_vs_som_j2_a520, foreground: som_j2_a514, background: som_j2_a520}
+raw_calls:
+- file: raw/panel_spec.yaml
+  sha256: 2ce4b62919fd3bb82680d9f27e79aa4b8264ff79b80e85e967549ab3becb1f05
+- file: raw/expression.json.gz
+  sha256: a320b7d49b5a87a871fe7330cb7a9e93ce354c415fdaf79136f1fb3bcf5f6400
+- file: raw/cells_mot_j2.txt
+  sha256: d1e7c8cb4fc3dfb217218705d7ff632e36e29ceb0e7e1d03b8f01b743c570400
+- file: raw/cells_som_j2.txt
+  sha256: 34527f706d805bd95e6f48a808d655b0a1941e98e16e740a9936d0e684905baf
+- file: raw/cells_som_j2_a520.txt
+  sha256: c013791f32ae76a8a1d4a8993beaf69ecc6dfa1d52eaab8195403f88c8111ff1
+- file: raw/cells_som_j2_a514.txt
+  sha256: d036d393a12424340ce682053f1a97f6432adeec3cd104b9e9bb0b3ed8d1aba7
+- file: raw/cells_mot_j1.txt
+  sha256: d2da639c9a2addfe7ce5320b23aa548d10ff259b1d9860a14c915d417408b9ae
+- file: raw/cells_som_j1.txt
+  sha256: 5883ba224e336e47e05fd88b87c5e1b949db3313358b8be5a7a548573640ac1b
+- file: raw/cells_mot_j4.txt
+  sha256: 5cfa0de7fabdc70d161cd737b23b7d53807f0aa4d6c39e39186d40b3d1a5db7d
+- file: raw/cells_som_j4.txt
+  sha256: 07b2c174cff6a784bbd13e81868f5f64a1aef7cd81bbf016e29031c52f2c08b6
+genes_unresolved:
+- name_in_run: AC149090.1
+  reason: NO_MATCH
+- name_in_run: Erdr1
+  reason: NO_MATCH
+retrieved_at: '2026-12-04T22:30:14+00:00'
+notes: 'Q1 of the thalamus cell-set analysis (research/thalamus/cellsets_generic_20261204): M1- vs S1-projecting cells within the authors'' joint clusters, library 2017-10-06 held fixed; joint 1 is a positive control (VAL-like vs VPM-like), som_j2_a514 vs som_j2_a520 an animal-to-animal null. sum_expr is the sum of the scaled values (per million) over the set''s cells; n_detected counts cells with a value > 0. Genes: the DE lists of de_run_20261204_phillips2019_motor_vs_som_de plus the requested markers. Genes resolved with the CCN20230722 gene table.'

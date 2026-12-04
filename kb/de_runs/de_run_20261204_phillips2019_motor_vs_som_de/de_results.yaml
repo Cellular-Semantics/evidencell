@@ -1,0 +1,52 @@
+run_id: de_run_20261204_phillips2019_motor_vs_som_de
+comparisons:
+- comparison: mot_j2_vs_som_j2
+  method: wilcoxon, log1p(CPM), BH-adjusted p (scanpy rank_genes_groups, tie_correct)
+  fellback: false
+  genes:
+  - {name_in_run: Erdr1, log_fold_change: 1.2975932359695435, score: 6.188141345977783, p_value: 1.464352047588118e-05, rank_score: 1, rank_log_fold_change: 3}
+  - {name_in_run: Tenm2, symbol: Tenm2, gene_id: ENSMUSG00000049336, gene_id_source: TAXONOMY_TABLE, ncbi_gene_id: 'NCBIGene:23964', log_fold_change: 2.516617774963379, score: 5.208647727966309, p_value: 0.0022877970927558723, rank_score: 2, rank_log_fold_change: 2}
+  - {name_in_run: Scn3b, symbol: Scn3b, gene_id: ENSMUSG00000049281, gene_id_source: TAXONOMY_TABLE, ncbi_gene_id: 'NCBIGene:235281', log_fold_change: 2.934525966644287, score: 5.057567119598389, p_value: 0.0034047540321733983, rank_score: 3, rank_log_fold_change: 1}
+- comparison: som_j2_vs_mot_j2
+  method: wilcoxon, log1p(CPM), BH-adjusted p (scanpy rank_genes_groups, tie_correct)
+  fellback: false
+  genes:
+  - {name_in_run: mt-Nd1, symbol: mt-Nd1, gene_id: ENSMUSG00000064341, gene_id_source: TAXONOMY_TABLE, ncbi_gene_id: 'NCBIGene:17716', log_fold_change: 0.5332964062690735, score: 4.93850564956665, p_value: 0.004734034975797329, rank_score: 1, rank_log_fold_change: 1}
+- comparison: mot_j1_vs_som_j1
+  method: wilcoxon, log1p(CPM), BH-adjusted p (scanpy rank_genes_groups, tie_correct)
+  fellback: false
+  genes: []
+- comparison: som_j1_vs_mot_j1
+  method: wilcoxon, log1p(CPM), BH-adjusted p (scanpy rank_genes_groups, tie_correct)
+  fellback: false
+  genes: []
+- comparison: mot_j4_vs_som_j4
+  method: wilcoxon, log1p(CPM), BH-adjusted p (scanpy rank_genes_groups, tie_correct)
+  fellback: false
+  genes: []
+- comparison: som_j4_vs_mot_j4
+  method: wilcoxon, log1p(CPM), BH-adjusted p (scanpy rank_genes_groups, tie_correct)
+  fellback: false
+  genes: []
+- comparison: mot_j2_vs_som_j2_a520
+  method: wilcoxon, log1p(CPM), BH-adjusted p (scanpy rank_genes_groups, tie_correct)
+  fellback: false
+  genes:
+  - {name_in_run: Erdr1, log_fold_change: 2.0093209743499756, score: 5.922982692718506, p_value: 6.803324298722126e-05, rank_score: 1, rank_log_fold_change: 2}
+  - {name_in_run: AC149090.1, log_fold_change: 2.390235185623169, score: 5.458343029022217, p_value: 0.0005171000133855731, rank_score: 2, rank_log_fold_change: 1}
+- comparison: som_j2_a514_vs_som_j2_a520
+  method: wilcoxon, log1p(CPM), BH-adjusted p (scanpy rank_genes_groups, tie_correct)
+  fellback: false
+  genes:
+  - {name_in_run: Cd9, symbol: Cd9, gene_id: ENSMUSG00000030342, gene_id_source: TAXONOMY_TABLE, ncbi_gene_id: 'NCBIGene:12527', log_fold_change: 34.717350006103516, score: 7.396078586578369, p_value: 2.7724832198410943e-09, rank_score: 1, rank_log_fold_change: 1}
+  - {name_in_run: Tspo, symbol: Tspo, gene_id: ENSMUSG00000041736, gene_id_source: TAXONOMY_TABLE, ncbi_gene_id: 'NCBIGene:12257', log_fold_change: 33.03293228149414, score: 5.415839195251465, p_value: 0.0006028810823182759, rank_score: 2, rank_log_fold_change: 2}
+  - {name_in_run: Runx1, symbol: Runx1, gene_id: ENSMUSG00000022952, gene_id_source: TAXONOMY_TABLE, ncbi_gene_id: 'NCBIGene:12394', log_fold_change: 32.69593048095703, score: 5.2597336769104, p_value: 0.0009505080869116699, rank_score: 3, rank_log_fold_change: 3}
+  - {name_in_run: AC149090.1, log_fold_change: 2.594545602798462, score: 5.095000267028809, p_value: 0.001723300578159504, rank_score: 4, rank_log_fold_change: 9}
+  - {name_in_run: Snap47, symbol: Snap47, gene_id: ENSMUSG00000009894, gene_id_source: TAXONOMY_TABLE, ncbi_gene_id: 'NCBIGene:67826', log_fold_change: 0.7501954436302185, score: 4.891446590423584, p_value: 0.0037607009986038763, rank_score: 5, rank_log_fold_change: 11}
+  - {name_in_run: Cox5b, symbol: Cox5b, gene_id: ENSMUSG00000061518, gene_id_source: TAXONOMY_TABLE, ncbi_gene_id: 'NCBIGene:12859', log_fold_change: 0.660688579082489, score: 4.843016147613525, p_value: 0.0037607009986038763, rank_score: 6, rank_log_fold_change: 12}
+  - {name_in_run: Cfl1, symbol: Cfl1, gene_id: ENSMUSG00000056201, gene_id_source: TAXONOMY_TABLE, ncbi_gene_id: 'NCBIGene:12631', log_fold_change: 0.9592181444168091, score: 4.834944725036621, p_value: 0.0037607009986038763, rank_score: 7, rank_log_fold_change: 10}
+  - {name_in_run: Lyn, symbol: Lyn, gene_id: ENSMUSG00000042228, gene_id_source: TAXONOMY_TABLE, ncbi_gene_id: 'NCBIGene:17096', log_fold_change: 4.183224678039551, score: 4.763209819793701, p_value: 0.0047077051276084945, rank_score: 8, rank_log_fold_change: 7}
+  - {name_in_run: Avp, symbol: Avp, gene_id: ENSMUSG00000037727, gene_id_source: TAXONOMY_TABLE, ncbi_gene_id: 'NCBIGene:11998', log_fold_change: 31.9536075592041, score: 4.621262550354004, p_value: 0.007538984408948321, rank_score: 9, rank_log_fold_change: 5}
+  - {name_in_run: Qpct, symbol: Qpct, gene_id: ENSMUSG00000024084, gene_id_source: TAXONOMY_TABLE, ncbi_gene_id: 'NCBIGene:70536', log_fold_change: 32.02063751220703, score: 4.621262550354004, p_value: 0.007538984408948321, rank_score: 10, rank_log_fold_change: 4}
+  - {name_in_run: Csf2, symbol: Csf2, gene_id: ENSMUSG00000018916, gene_id_source: TAXONOMY_TABLE, ncbi_gene_id: 'NCBIGene:12981', log_fold_change: 3.878535032272339, score: 4.590881824493408, p_value: 0.007931155510898782, rank_score: 11, rank_log_fold_change: 8}
+  - {name_in_run: Gm6061, symbol: Gm6061, ncbi_gene_id: 'NCBIGene:606529', gene_id_source: TRANSLATOR, log_fold_change: 4.474895477294922, score: 4.527470588684082, p_value: 0.009832585055738639, rank_score: 12, rank_log_fold_change: 6}

@@ -1,0 +1,185 @@
+id: de_run_20261204_phillips2019_joint_calibration_de
+record_type: DifferentialExpressionRun
+kind: DIFFERENTIAL_EXPRESSION
+tool: evidencell local_de (scanpy 1.13.0 rank_genes_groups wilcoxon)
+scope:
+  dataset_accession: GEO:GSE133912
+  n_cells: 1952
+  dataset_name: Phillips 2019 thalamocortical projection neurons, single-cell 3' UMI
+cell_sets:
+- id: som_j1
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Somatosensory
+  - labelset: joint_cluster
+    label: '1'
+  - labelset: date_lib
+    label: '2017-10-06'
+  resolved:
+    file: raw/cells_som_j1.txt
+    sha256: 5883ba224e336e47e05fd88b87c5e1b949db3313358b8be5a7a548573640ac1b
+    n_cells: 80
+  n_cells: 80
+- id: som_j2
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Somatosensory
+  - labelset: joint_cluster
+    label: '2'
+  - labelset: date_lib
+    label: '2017-10-06'
+  resolved:
+    file: raw/cells_som_j2.txt
+    sha256: 34527f706d805bd95e6f48a808d655b0a1941e98e16e740a9936d0e684905baf
+    n_cells: 133
+  n_cells: 133
+- id: som_j4
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Somatosensory
+  - labelset: joint_cluster
+    label: '4'
+  - labelset: date_lib
+    label: '2017-10-06'
+  resolved:
+    file: raw/cells_som_j4.txt
+    sha256: 07b2c174cff6a784bbd13e81868f5f64a1aef7cd81bbf016e29031c52f2c08b6
+    n_cells: 66
+  n_cells: 66
+- id: mot_j1
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Motor
+  - labelset: joint_cluster
+    label: '1'
+  - labelset: date_lib
+    label: '2017-10-06'
+  resolved:
+    file: raw/cells_mot_j1.txt
+    sha256: d2da639c9a2addfe7ce5320b23aa548d10ff259b1d9860a14c915d417408b9ae
+    n_cells: 30
+  n_cells: 30
+- id: mot_j2
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Motor
+  - labelset: joint_cluster
+    label: '2'
+  - labelset: date_lib
+    label: '2017-10-06'
+  resolved:
+    file: raw/cells_mot_j2.txt
+    sha256: d1e7c8cb4fc3dfb217218705d7ff632e36e29ceb0e7e1d03b8f01b743c570400
+    n_cells: 105
+  n_cells: 105
+design: CUSTOM
+comparisons:
+- {id: som_j1_vs_som_j2, foreground: som_j1, background: som_j2}
+- {id: som_j2_vs_som_j1, foreground: som_j2, background: som_j1}
+- {id: som_j2_vs_som_j4, foreground: som_j2, background: som_j4}
+- {id: som_j4_vs_som_j2, foreground: som_j4, background: som_j2}
+- {id: mot_j1_vs_mot_j2, foreground: mot_j1, background: mot_j2}
+- {id: mot_j2_vs_mot_j1, foreground: mot_j2, background: mot_j1}
+parameters:
+  rankings_fetched:
+  - SCORE
+  - LOG_FOLD_CHANGE
+  limit_per_ranking: 100
+  max_pvalue: 0.01
+raw_calls:
+- file: raw/panel_spec.yaml
+  sha256: a4b5cdc6dc6ddac3ef16ae06c377baae1b16ddb7739bfbbd2a1f9ebe468bc674
+- file: raw/de_som_j1_vs_som_j2.json.gz
+  sha256: 46a9db08e4e0c0af9837fbf6257291411c842248e5a41b9f8f99b6de90f943e8
+- file: raw/de_som_j2_vs_som_j1.json.gz
+  sha256: 37b09ec2780f7332f7f0c835cb4c91e87ae0609833bac163a255b0edfeda2fc2
+- file: raw/de_som_j2_vs_som_j4.json.gz
+  sha256: fbf94a1c2c813bfde81a8f0f3c15c9e0bd83992ed4b23c61d94db1fe2c60da52
+- file: raw/de_som_j4_vs_som_j2.json.gz
+  sha256: 2380cf01c55f673df3d3056b59d9d7d5e463ced1c8af27825f5899de41329403
+- file: raw/de_mot_j1_vs_mot_j2.json.gz
+  sha256: bdc6df31398f3a075fd2a1e326e31a63835bdd4174c3b06b163ab0af6d7a59c2
+- file: raw/de_mot_j2_vs_mot_j1.json.gz
+  sha256: 7f2417968491aabb73a8f7bb122a02be913383e03652ad12a95567b12a18a423
+- file: raw/cells_som_j1.txt
+  sha256: 5883ba224e336e47e05fd88b87c5e1b949db3313358b8be5a7a548573640ac1b
+- file: raw/cells_som_j2.txt
+  sha256: 34527f706d805bd95e6f48a808d655b0a1941e98e16e740a9936d0e684905baf
+- file: raw/cells_som_j4.txt
+  sha256: 07b2c174cff6a784bbd13e81868f5f64a1aef7cd81bbf016e29031c52f2c08b6
+- file: raw/cells_mot_j1.txt
+  sha256: d2da639c9a2addfe7ce5320b23aa548d10ff259b1d9860a14c915d417408b9ae
+- file: raw/cells_mot_j2.txt
+  sha256: d1e7c8cb4fc3dfb217218705d7ff632e36e29ceb0e7e1d03b8f01b743c570400
+genes_unresolved:
+- name_in_run: 6330411D24Rik
+  reason: NO_NCBI_GENE
+- name_in_run: AC149090.1
+  reason: NO_MATCH
+- name_in_run: Aim1
+  reason: AMBIGUOUS
+- name_in_run: B230209E15Rik
+  reason: NO_NCBI_GENE
+- name_in_run: C130073E24Rik
+  reason: NO_NCBI_GENE
+- name_in_run: ERCC-00002
+  reason: NO_MATCH
+- name_in_run: ERCC-00003
+  reason: NO_MATCH
+- name_in_run: ERCC-00004
+  reason: NO_MATCH
+- name_in_run: ERCC-00009
+  reason: NO_MATCH
+- name_in_run: ERCC-00046
+  reason: NO_MATCH
+- name_in_run: ERCC-00074
+  reason: NO_MATCH
+- name_in_run: ERCC-00096
+  reason: NO_MATCH
+- name_in_run: ERCC-00108
+  reason: NO_MATCH
+- name_in_run: ERCC-00113
+  reason: NO_MATCH
+- name_in_run: ERCC-00130
+  reason: NO_MATCH
+- name_in_run: ERCC-00136
+  reason: NO_MATCH
+- name_in_run: ERCC-00171
+  reason: NO_MATCH
+- name_in_run: Gm10862
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12903
+  reason: NO_MATCH
+- name_in_run: Gm37959
+  reason: NO_MATCH
+- name_in_run: Gm38085
+  reason: NO_NCBI_GENE
+- name_in_run: Gm42692
+  reason: NO_MATCH
+- name_in_run: Gm42772
+  reason: NO_MATCH
+- name_in_run: Gm43318
+  reason: NO_MATCH
+- name_in_run: Gm43398
+  reason: NO_MATCH
+- name_in_run: Gm44286
+  reason: NO_MATCH
+- name_in_run: Gm44898
+  reason: NO_MATCH
+- name_in_run: Gm6977
+  reason: NO_MATCH
+- name_in_run: RP23-137I3.2
+  reason: NO_MATCH
+- name_in_run: RP23-203P12.5
+  reason: NO_MATCH
+- name_in_run: RP23-242K3.6
+  reason: NO_MATCH
+- name_in_run: RP24-125F23.4
+  reason: NO_MATCH
+retrieved_at: '2026-12-04T22:32:17+00:00'
+notes: 'Calibration for de_run_20261204_phillips2019_motor_vs_som: joint clusters compared within one projection, library 2017-10-06 (Somatosensory: 3 animals; Motor: 1 animal). Tells how many genes a real profile difference yields at these cell numbers. Genes resolved with the CCN20230722 gene table.'
