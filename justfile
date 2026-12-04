@@ -262,6 +262,24 @@ qc-content *ARGS:
 migrate-refs-split *ARGS:
     uv run python -m evidencell.migrate_refs {{ARGS}}
 
+# Check stored quotes against their report and their paper (#266): re-read
+# the deepsearch report, sentence-level snippet search in the cited paper and
+# the report's other papers, then full text for what snippets missed. Writes
+# status/verified_against/spliced/extraction_issue and a run report under
+# research/{region}/verify_{date}/. Needs ASTA_API_KEY.
+# Usage: just verify-quotes thalamus --added-by 20261115_thalamus_atn_report_ingest
+#        just verify-quotes thalamus --report-only --dry-run
+[group('references')]
+verify-quotes *ARGS:
+    uv run python -m evidencell.verify_quotes {{ARGS}}
+
+# Link DEEPSEARCH_REPORT quotes to their report through their run's
+# run_config.json. Additive and re-runnable; reports runs it cannot resolve.
+# Usage: just link-source-documents --dry-run
+[group('references')]
+link-source-documents *ARGS:
+    uv run python -m evidencell.source_links {{ARGS}}
+
 # Rewrite quote files in the pre-#290 source_method/status vocabulary to the
 # current one (schema/references.yaml v0.3.0). Idempotent; reports what moved.
 # `just qc-content` flags any file that still needs it.
