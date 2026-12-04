@@ -23,6 +23,7 @@ from evidencell._refs_models import SourceMethod
 from evidencell.paths import repo_root
 from evidencell.quote_vocab import normalise_source_method
 from evidencell.references import (
+    source_document_id,
     _PAPERS_DIR,
     _QUOTES_DIR,
     _load_split,
@@ -277,12 +278,7 @@ _SOURCES_DIR = "sources"
 
 
 def _source_id(pdf_path: str) -> str:
-    """Stable id for a deepsearch document, derived from its filename."""
-    stem = Path(pdf_path).stem.lower()
-    slug = "".join(c if c.isalnum() else "_" for c in stem)
-    while "__" in slug:
-        slug = slug.replace("__", "_")
-    return slug.strip("_")
+    return source_document_id(pdf_path)
 
 
 def build_source_documents(root: Path | None = None, *, dry_run: bool = False) -> dict:

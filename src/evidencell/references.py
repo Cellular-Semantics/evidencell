@@ -19,6 +19,15 @@ from evidencell._refs_models import QuoteStatus, SourceMethod
 from evidencell.quote_vocab import LEGACY_SOURCE_METHODS, normalise_quote
 
 
+def source_document_id(pdf_path: str) -> str:
+    """Stable SourceDocument id for a deepsearch report, from its filename."""
+    stem = Path(pdf_path).stem.lower()
+    slug = "".join(c if c.isalnum() else "_" for c in stem)
+    while "__" in slug:
+        slug = slug.replace("__", "_")
+    return slug.strip("_")
+
+
 def compute_quote_key(corpus_id: str, text: str) -> str:
     """Return the content-hashed quote key for a given corpus_id and quote text.
 
@@ -46,6 +55,7 @@ def write_quote_to_refs(
     source_method: SourceMethod | str,
     added_by: str,
     paper_meta: dict | None = None,
+    source_document: str | None = None,
 ) -> str:
     """Add a quote to a region's store, creating the paper if it is new.
 
@@ -65,6 +75,9 @@ def write_quote_to_refs(
             (schema/references.yaml). Legacy spellings are refused.
         added_by: Identifier of the run adding this quote.
         paper_meta: Metadata used only when creating a new paper record.
+        source_document: For a DEEPSEARCH_REPORT quote, the SourceDocument id
+            of the report it came from (see `migrate_refs._source_id`). It is
+            what lets `verify-quotes` re-read the report.
 
     Returns:
         The quote_key, e.g. "201041756_a3f8c291".
@@ -101,6 +114,8 @@ def write_quote_to_refs(
         "status": QuoteStatus.PENDING.value,
         "added_by": added_by,
     }
+    if source_document:
+        quote_record["source_document"] = source_document
 
     paper_file = region_dir / _PAPERS_DIR / f"{corpus_id}.json"
     if not paper_file.exists():
@@ -381,4 +396,56 @@ def append_quote(refs_path: Path, corpus_id: str, quote_key: str, quote: dict) -
         return False
     quotes[quote_key] = quote
     _write_json(path, quotes)
+    return True
+
+
+# Fields a verification may set on an existing quote. Text and key never
+# change; claims and hints are curation, not verification.
+VERIFICATION_FIELDS = frozenset({
+    "status", "verified_against", "verified_on", "spliced", "extraction_issue",
+})
+
+
+def record_verification(refs_path: Path, corpus_id: str, quote_key: str,
+                        result: dict) -> bool:
+    """Write a verification result onto one stored quote. Returns True if changed.
+
+    Only `VERIFICATION_FIELDS` may be set; a key mapped to None is removed (a
+    re-check that clears an earlier `spliced` or `extraction_issue`). Raises
+    KeyError when the quote does not exist: a verdict is about a stored quote,
+    never a way to add one.
+    """
+    stray = set(result) - VERIFICATION_FIELDS
+    if stray:
+        raise ValueError(f"not verification fields: {sorted(stray)}")
+    path = refs_path / _QUOTES_DIR / f"{corpus_id}.json"
+    quotes = _read_quote_file(path) if path.exists() else {}
+    if quote_key not in quotes:
+        raise KeyError(f"quote {quote_key} is not in {path}")
+    before = dict(quotes[quote_key])
+    quote = quotes[quote_key]
+    for field, value in result.items():
+        if value is None:
+            quote.pop(field, None)
+        else:
+            quote[field] = value
+    if quote == before:
+        return False
+    _write_json(path, quotes)
+    return True
+
+
+def set_paper_license(refs_path: Path, corpus_id: str, license: str) -> bool:
+    """Record a paper's licence if it has none. Returns True if written.
+
+    Paper records are write-once for identity; the licence is not identity,
+    and filling an absent field is the one change the append-only guard allows.
+    A licence already recorded is left alone.
+    """
+    path = refs_path / _PAPERS_DIR / f"{corpus_id}.json"
+    entry = json.loads(path.read_text(encoding="utf-8"))
+    if entry.get("license"):
+        return False
+    entry["license"] = license
+    _write_json(path, entry)
     return True
