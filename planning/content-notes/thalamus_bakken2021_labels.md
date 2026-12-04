@@ -103,7 +103,8 @@ locate a cluster.
 - **Correspondence to vLGN nodes.**
   - `vlgn_gabaergic_neuron`: GABA3 and GABA5 are **SUBSET** (each a
     cluster the paper places in LGv only). GABA4 is **PARTIAL** (IGL + LGv).
-    GABA6 is not declared (IGL). GABA2 is not declared (ZI contamination;
+    GABA6 is not declared (IGL; declared SUBSET on `igl_gabaergic_neuron`
+    2026-12-04, with GABA4 PARTIAL there too). GABA2 is not declared (ZI contamination;
     dropped 2026-11-30, see below).
   - `lgv_igl_gabaergic_neuron` (umbrella, one entry): pooled
     "LGv/IGL GABA (GABA3-6)" is **SUBSET**, from derived run

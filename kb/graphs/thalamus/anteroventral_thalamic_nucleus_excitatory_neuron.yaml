@@ -195,6 +195,38 @@ nodes:
         No nucleus-specific CL term (searched anterior/anteroventral thalamic,
         head direction cell); broad parent only. Mapping confidence MEDIUM.
         Potential CL contribution; CL has no head-direction cell term.
+    at_source_sets:
+      - dataset_accession: GEO:GSE227627
+        source_label: AV
+        correspondence: EXACT
+        sources:
+          - ref: "PMID:38427564"
+            method: "full text (VOR PDF) — scRNA-seq cluster 2 markers Gjc1 and Myo5c localise to AV"
+            scope: "adult male mouse ATN scRNA-seq (GEO:GSE227627)"
+            quote_key: "268122794_16133020"
+          - ref: "PMID:38427564"
+            method: "full text (VOR PDF) — mFISH across the anterior-posterior axis confines Gjc1 to AV"
+            scope: "adult male mouse ATN, mFISH"
+            quote_key: "268122794_9df39bc3"
+          - ref: "PMID:38427564"
+            method: "full text (VOR PDF) — scRNA-seq, ST and mFISH converge on three discrete ATN cell types"
+            scope: "adult male mouse ATN"
+            quote_key: "268122794_5b4ed2e9"
+        notes: >
+          The paper's scRNA-seq cluster 2, identified as AV. EXACT because the
+          paper states each excitatory cluster corresponds to one ATN nucleus
+          (same basis as AD and AM). GEO deposits no per-cell labels, so the
+          "AV" label is DERIVED: it re-creates the paper's clustering from its
+          stated QC and methods and is named only by the paper's AV markers
+          (Gjc1, Myo5c); four sub-clusters were merged, matching the paper's
+          continuous AV1/AV2 variation. 379 of 697 cells. Held-out validation
+          on the paper's Xenium nucleus markers was 33/34 overall; Foxp2, which
+          the Discussion calls AV-selective (not a Xenium marker), is instead
+          highest in AM / peri-ATN. AT run
+          at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1 (supertype 0642
+          AV Col27a1 Glut_1: F1 0.97, coverage 0.96, purity 0.98). Declared
+          2026-12-04; the run existed but AV had not been declared alongside
+          AD and AM. The Kapustina quotes are PENDING (VOR PDF only).
     definition_references:
       - "PMID:40593635"
       - "PMID:38427564"
