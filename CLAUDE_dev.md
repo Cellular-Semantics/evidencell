@@ -334,6 +334,17 @@ Three test tiers keep runs cheap:
 | Fast | `just test-fast` | Normal dev loop — all unit tests, no OAK DB or network |
 | Full | `just test` | Pre-commit and CI — includes integration tests |
 
+`just test`, `just test-fast` and CI run tests in parallel with pytest-xdist
+(`-n auto`). Tests must therefore be parallel-safe:
+
+- **Deterministic collection.** Every worker collects independently and xdist
+  aborts if the lists differ. Parametrize over `sorted(...)`, never a set or
+  frozenset (string hashing is randomised per process).
+- **No shared writes.** Write only under `tmp_path`; never into the repo tree
+  or a fixed `/tmp` path.
+- **Module/session fixtures run once per worker**, not once per run — keep
+  them cheap or accept the repeat.
+
 **What to write as you develop:**
 
 - **New `src/evidencell/` module** → unit tests in `tests/test_<module>.py`. Test pure logic with in-process data; mock `subprocess.run` for any CLI calls.

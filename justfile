@@ -317,10 +317,10 @@ qc: validate-all validate-terms
 
 # ── Tests ──────────────────────────────────────────────────────────────────────
 
-# Run pytest (full suite with coverage)
+# Run pytest (full suite with coverage), one xdist worker per core
 [group('testing')]
 test:
-    uv run pytest
+    uv run pytest -n auto
 
 # Run only tool-interface smoke tests — fast, no KB data or OAK DBs required
 # Use this to verify CLI invocations haven't broken after dependency updates
@@ -331,7 +331,7 @@ smoke:
 # Run all tests except those marked integration (OAK DB / network)
 [group('testing')]
 test-fast:
-    uv run pytest -m "not integration and not slow" --no-cov
+    uv run pytest -m "not integration and not slow" --no-cov -n auto
 
 # ── Workflows ──────────────────────────────────────────────────────────────────
 
