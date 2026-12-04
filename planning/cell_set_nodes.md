@@ -20,7 +20,7 @@ dataset is.
 
 So:
 
-- **Clusters are taxonomies at any size.** Bakken's 16 clusters are a small
+- **Clusters are taxonomies at any size.** Bakken's 15 clusters (plus "Low Quality") are a small
   taxonomy, like Yao 2021 (`CS202106160`, already ingested) is a large one.
   Small taxonomies are cheap to ingest from GEO metadata (§4.1).
 - **Cell-set nodes are observation-selected sets, and our unions.** A union
@@ -82,7 +82,7 @@ separate look.
 **Thalamus (current priority).** Location and projection come from per-cell
 or per-sample observations whatever the cluster labels are.
 
-- **Bakken 2021 LGN (GSE182211).** Taxonomy: 16 author clusters under 3
+- **Bakken 2021 LGN (GSE182211).** Taxonomy: 15 author clusters under 3
   classes. Cell-set nodes: the 4 dissections, and dissection within a cluster
   (LGd core, LGd shell). Worked example §4.1.
 - **Phillips 2019 (GSE133912).** Cell-set nodes: the 5 projection systems
@@ -195,7 +195,7 @@ loader reads it like a graph file without edges.
 Classical node → cell-set node **or** small-taxonomy term, a `MappingEdge` in
 the classical node's graph file. Correspondence from today's
 `at_source_sets[].correspondence` (EXACT / SUPERSET / SUBSET / PARTIAL, read
-classical-to-target); evidence is the literature quotes on today's entries.
+source-relative as today: SUBSET = the source set is one part of the classical type); evidence is the literature quotes on today's entries.
 One edge per target: a classical node matching four clusters has four edges.
 
 Stage B and gen-report skip edges to either kind; they are not mapping
@@ -240,8 +240,8 @@ sorted from. Cross-tabulated (2,114 cells, Low Quality removed):
 
 Read by row, it is location evidence *about a cluster* (LGd is two-thirds
 core). Read by column, it shows what a dissection catches: the LGv dissection
-is only 8% LGv-cluster cells, and GABA5 and GABA6 sit mostly in dLGN
-dissections. Both readings go in the KB, in different places.
+is only 8% LGv-cluster cells; GABA6 sits mostly in dLGN dissections (72 of
+82), and GABA5 is split (65 LGv, 58 dLGN). Both readings go in the KB, in different places.
 
 **(a) The clusters: a small taxonomy.** `kb/taxonomy/GSE182211_mouse/`
 
@@ -336,8 +336,8 @@ dissection dilutes such differences; it does not create them.
 | dlgn_core_relay_neuron | bakken2021_lgd_core | cell set | PARTIAL |
 | dlgn_shell_relay_neuron | bakken2021_lgd_shell | cell set | PARTIAL |
 | dlgn_gabaergic_interneuron | bakken2021_dlgn_gaba (Chrna1-3) | cluster grouping | EXACT |
-| lgv_igl_gabaergic_neuron | bakken2021_lgv_igl_gaba (GABA3-6) | cluster grouping | EXACT |
-| vlgn_gabaergic_neuron | :GABA3, :GABA5 (SUPERSET); :GABA4 (PARTIAL) | terms | |
+| lgv_igl_gabaergic_neuron | bakken2021_lgv_igl_gaba (GABA3-6) | cluster grouping | SUBSET |
+| vlgn_gabaergic_neuron | :GABA3, :GABA5 (SUBSET); :GABA4 (PARTIAL) | terms | |
 
 The two groupings are cell-set nodes because the pooled AT runs
 (`…_dlgnin_…`, `…_lgvigl_…`) have results only for the pool:
@@ -396,7 +396,7 @@ nodes:
     runs:
       - {run_id: at_run_20261115_phillips2019_projection_mmc_wmbv1, kind: AT}
       - {run_id: de_run_20261204_phillips2019_projection_de, kind: DE}
-    notes: Nuclei dissected are not recorded. Visual cells are all in one library batch (date_lib 2/21/2018).
+    notes: Nuclei dissected are not recorded. Visual cells with a recorded batch are all in one (399 of 429 in date_lib 2/21/2018; 30 unrecorded).
 
   - id: phillips2019_cortex_projecting
     name: Phillips 2019 thalamic neurons projecting to any of five cortical areas
