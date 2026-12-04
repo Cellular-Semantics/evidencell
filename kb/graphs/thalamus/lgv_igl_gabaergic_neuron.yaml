@@ -65,7 +65,7 @@ nodes:
           - ref: "PMID:36476860"
             method: "embryonic scRNA-seq lineage trajectories"
             scope: "mouse — rTh.Pro-derived GABAergic neurons in VLG"
-            quote_key: "254404676_a0c5ad08"
+            quote_key: "254404676_124c0ce6"
           - ref: "https://doi.org/10.1101/2023.05.01.538832"
             method: "Epi-Retro-Seq + snmC-seq + scRNA-seq integration"
             scope: "adult mouse LGv GABAergic neurons"
@@ -88,7 +88,7 @@ nodes:
           - ref: "PMID:36476860"
             method: "embryonic scRNA-seq lineage trajectories"
             scope: "mouse — rTh.Pro-derived GABAergic neurons in IGL"
-            quote_key: "254404676_a0c5ad08"
+            quote_key: "254404676_124c0ce6"
           - ref: "PMID:36280260"
             method: "introductory statement citing prior anatomy (Morin and Blanchard)"
             scope: "mouse IGL, rostroventral edge of thalamus"
@@ -99,10 +99,6 @@ nodes:
         name_in_source: "superior colliculus (SC)"
         compartment: AXON_TARGET
         sources:
-          - ref: "PMID:36280260"
-            method: "anterograde tracing of Sox14+ neurons"
-            scope: "mouse — Sox14+ (pTH-R-derived) GABAergic neurons of IGL/LGv, pooled"
-            quote_key: "247159795_9ed56c01"
           - ref: "PMID:37949869"
             method: "statement of vLGN GABAergic axon projection; tracing method not named in quote"
             scope: "mouse vLGN"
@@ -137,10 +133,6 @@ nodes:
         name_in_source: "pretectum / pretectal nuclei"
         compartment: AXON_TARGET
         sources:
-          - ref: "PMID:36280260"
-            method: "anterograde tracing of Sox14+ neurons"
-            scope: "mouse — Sox14+ GABAergic neurons of IGL/LGv, pooled"
-            quote_key: "247159795_9ed56c01"
           - ref: "PMID:32497303"
             method: "statement citing prior tracing work; method not named in quote"
             scope: "mouse vLGN neurons, not identified as GABAergic in the quote"
@@ -160,64 +152,72 @@ nodes:
         name_in_source: "olivary pretectal nucleus"
         compartment: AXON_TARGET
         sources:
-          - ref: "PMID:36280260"
-            method: "anterograde tracing of Sox14+ neurons"
-            scope: "mouse — Sox14+ GABAergic neurons of IGL/LGv, pooled"
-            quote_key: "247159795_f4eefc59"
+          - ref: "PMID:1174957"
+            method: "anterograde autoradiographic tracing from vLGN injections"
+            scope: "rat vLGN — whole-nucleus injection, cell type not identified"
+            quote_key: "6613291_e0c63917"
+            support: WEAK
+            notes: >
+              Ipsilateral terminal label primarily in the olivary pretectal
+              nucleus. Reported for vLGN as a whole, a population that
+              contains this type; not traced from GABAergic cells. Replaces
+              retracted 247159795_f4eefc59 (ASTA misattribution; quote recheck
+              2026-12-04). Indexed text keeps OCR errors ("mjected", "~n").
+            added_by: "vlgn_quote_recheck_20261204"
       - id: MBA:701
         label: "Vestibular nuclei"
         name_in_source: "vestibular nuclei"
         compartment: AXON_TARGET
-        sources:
-          - ref: "PMID:36280260"
-            method: "anterograde tracing of Sox14+ neurons"
-            scope: "mouse — Sox14+ GABAergic neurons of IGL/LGv, pooled"
-            quote_key: "247159795_f4eefc59"
       - id: MBA:797
         label: "Zona incerta"
         name_in_source: "zona incerta"
         compartment: AXON_TARGET
         sources:
-          - ref: "PMID:36280260"
-            method: "anterograde tracing of Sox14+ neurons"
-            scope: "mouse — Sox14+ GABAergic neurons of IGL/LGv, pooled"
-            quote_key: "247159795_f4eefc59"
+          - ref: "PMID:1174957"
+            method: "anterograde autoradiographic tracing of lateral geniculate projections"
+            scope: "rat (not mouse); whole vLGN injection, cell type not identified; 'Both' in quote pools vLGN with another geniculate division"
+            quote_key: "6613291_533d569c"
+            support: WEAK
+            notes: "Replaces retracted 247159795_f4eefc59 (ASTA misattribution; quote recheck 2026-12-04)."
+            added_by: "vlgn_quote_recheck_20261204"
       - id: MBA:286
         label: "Suprachiasmatic nucleus"
         name_in_source: "suprachiasmatic nucleus"
         compartment: AXON_TARGET
         sources:
           - ref: "PMID:36280260"
-            method: "anterograde tracing of Sox14+ neurons (dense fibers)"
-            scope: "mouse — Sox14+ GABAergic neurons of IGL/LGv, pooled"
-            quote_key: "247159795_f4eefc59"
+            method: "Cre-dependent AAV anterograde labelling from Sox14Cre IGL/LGv (Fig. 1N)"
+            scope: "mouse — Sox14+ IGL/LGv neurons, pooled"
+            quote_key: "247159795_aaf65bdf"
+            notes: >
+              Few immunoreactive fibers, at the ventral edge of the SCN.
+              Replaces retracted 247159795_f4eefc59, which claimed dense
+              fibers (ASTA misattribution; quote recheck 2026-12-04).
+            added_by: "vlgn_quote_recheck_20261204"
+          - ref: "PMID:36280260"
+            method: "introductory statement citing prior tracing work (geniculohypothalamic tract)"
+            scope: "IGL and LGv (species not stated in quote)"
+            quote_key: "247159795_477821bd"
+            added_by: "vlgn_quote_recheck_20261204"
+          - ref: "PMID:1174957"
+            method: "anterograde autoradiographic tracing of lateral geniculate projections"
+            scope: "rat (not mouse); whole vLGN injection, cell type not identified; 'Both' in quote pools vLGN with another geniculate division"
+            quote_key: "6613291_533d569c"
+            support: WEAK
+            added_by: "vlgn_quote_recheck_20261204"
       - id: MBA:347
         label: "Subparaventricular zone"
         name_in_source: "subparaventricular zone"
         compartment: AXON_TARGET
-        sources:
-          - ref: "PMID:36280260"
-            method: "anterograde tracing of Sox14+ neurons (dense fibers)"
-            scope: "mouse — Sox14+ GABAergic neurons of IGL/LGv, pooled"
-            quote_key: "247159795_f4eefc59"
       - id: MBA:689
         label: "Ventrolateral preoptic nucleus"
         name_in_source: "ventrolateral preoptic area"
         compartment: AXON_TARGET
-        sources:
-          - ref: "PMID:36280260"
-            method: "anterograde tracing of Sox14+ neurons (dense fibers)"
-            scope: "mouse — Sox14+ GABAergic neurons of IGL/LGv, pooled"
-            quote_key: "247159795_f4eefc59"
       - id: MBA:186
         label: "Lateral habenula"
         name_in_source: "lateral habenula (LHb)"
         compartment: AXON_TARGET
         sources:
-          - ref: "PMID:36280260"
-            method: "anterograde tracing of Sox14+ neurons (sparse projection)"
-            scope: "mouse — Sox14+ GABAergic neurons of IGL/LGv, pooled"
-            quote_key: "247159795_f4eefc59"
           - ref: "PMID:30795900"
             method: "circuit study of LHb-projecting vLGN/IGL GABA neurons; tracing method not named in quote"
             scope: "mouse vLGN/IGL"
@@ -286,7 +286,7 @@ nodes:
         - ref: "PMID:36476860"
           method: "embryonic scRNA-seq lineage trajectories"
           scope: "mouse VLG and IGL"
-          quote_key: "254404676_a0c5ad08"
+          quote_key: "254404676_124c0ce6"
         - ref: "https://doi.org/10.1101/2023.05.01.538832"
           method: "Epi-Retro-Seq + snmC-seq + scRNA-seq integration"
           scope: "adult mouse LGv"
@@ -296,13 +296,22 @@ nodes:
           scope: "adult mouse LGv — GABA classes 12 and 20"
           quote_key: "282311854_83c180d9"
         - ref: "PMID:36280260"
-          method: "statement citing prior work (almost exclusively GABAergic projection neurons)"
-          scope: "mouse IGL and LGv, pooled"
-          quote_key: "247159795_fb7a534b"
+          method: "introductory statement citing prior work (IGL formed by GABAergic projection neurons)"
+          scope: "mouse IGL"
+          quote_key: "247159795_806081b0"
+          notes: "Replaces retracted 247159795_fb7a534b (ASTA misattribution; IGL quote recheck 2026-12-04)."
+          added_by: "vlgn_quote_recheck_20261204"
         - ref: "PMID:36280260"
-          method: "Sox14 reporter / pTH-R lineage fate-mapping overlap"
-          scope: "mouse LGv and IGL — pTH-R-derived cells"
-          quote_key: "247159795_0eefb318"
+          method: "introductory statement citing prior work (LGv lies within the largely GABAergic prethalamic territory)"
+          scope: "mouse LGv"
+          quote_key: "247159795_b109bdb8"
+          added_by: "vlgn_quote_recheck_20261204"
+        - ref: "PMID:36280260"
+          method: "statement citing prior work (thalamic GABAergic projection neurons, defined by Sox14 expression)"
+          scope: "mouse thalamic GABAergic projection neurons — the Sox14+ component of IGL/LGv"
+          quote_key: "247159795_78658d85"
+          notes: "Replaces retracted 247159795_0eefb318 (ASTA misattribution; quote recheck 2026-12-04)."
+          added_by: "vlgn_quote_recheck_20261204"
         - ref: "PMID:36609305"
           method: "statement citing prior work (virtually all vLGN neurons GABAergic, including projection neurons)"
           scope: "mouse vLGN"
@@ -332,18 +341,19 @@ nodes:
         described as either reciprocally connected with thalamic excitatory
         neurons or projecting to subcortical targets such as basal ganglia and
         brainstem; the quote does not separate LGv from RT on this point.
-        From the vLGN GABA report (2026-11-25): Sox14+ (pTH-R-derived)
-        neurons in ventral LGv and IGL have projection-neuron morphology,
-        with sparse local arborization and a main projection extending
-        ventrally (Brock et al., 2022). vLGN neurons have wide dendritic
+        GFP-labelled axons of Sox14+ IGL/LGv neurons project away from the
+        IGL/LGv toward other diencephalic and mesencephalic structures (Brock
+        et al., 2022, Fig. 1M). vLGN neurons have wide dendritic
         arbors that span the length and/or width of the nucleus and are often
         asymmetric, unlike the compact arbors of dLGN (Ciftcioglu et al.,
         2020; recorded vLGN cells, not identified as GABAergic in the quote).
       sources:
         - ref: "PMID:36280260"
-          method: "genetic labelling of Sox14+ neurons, single-cell morphology (Fig. 1E–G)"
-          scope: "mouse ventral LGv and IGL, Sox14+ neurons"
-          quote_key: "247159795_61ac7818"
+          method: "Cre-dependent AAV-mGFP labelling of Sox14Cre IGL/LGv axons (Fig. 1M legend)"
+          scope: "mouse LGv and IGL, Sox14+ neurons"
+          quote_key: "247159795_194b3620"
+          notes: "Replaces retracted 247159795_61ac7818 (ASTA misattribution; quote recheck 2026-12-04)."
+          added_by: "vlgn_quote_recheck_20261204"
         - ref: "PMID:32350041"
           method: "dendritic arbor reconstruction of recorded vLGN cells"
           scope: "adult mouse vLGN, both sexes"
@@ -359,23 +369,21 @@ nodes:
         sources:
           - ref: "PMID:36280260"
             marker_type: NOT_STATED
-            method: "statement citing prior work (transcription factor absent in dLGN); assay not named in quote"
-            scope: "mouse IGL/LGv vs dLGN"
-            quote_key: "247159795_aeeef91c"
+            method: "statement citing prior work (thalamic GABAergic projection neurons can be defined by Sox14 expression); assay not named in quote"
+            scope: "mouse thalamic GABAergic projection neurons — the Sox14+ component of IGL/LGv"
+            quote_key: "247159795_78658d85"
+            notes: "Replaces retracted 247159795_aeeef91c (ASTA misattribution; quote recheck 2026-12-04)."
+            added_by: "vlgn_quote_recheck_20261204"
           - ref: "PMID:36280260"
             marker_type: TRANSGENE_REPORTER
-            method: "GFP/tdTomato reporter overlap between Sox14 and pTH-R lineage labels (lines not named in quote)"
-            scope: "mouse LGv and IGL — pTH-R-derived cells"
-            quote_key: "247159795_0eefb318"
+            method: "Sox14Gfp and Sox14Cre lines used to restrict labelling to neurons of thalamic origin in IGL/LGv"
+            scope: "mouse LGv and IGL — thalamic-lineage cells"
+            quote_key: "247159795_5d3817a9"
+            notes: "Replaces retracted 247159795_0eefb318 (ASTA misattribution; quote recheck 2026-12-04)."
+            added_by: "vlgn_quote_recheck_20261204"
       - name_in_source: "Gata2"
         ncbi_gene_id: "NCBIGene:14461"
         symbol: "Gata2"
-        sources:
-          - ref: "PMID:36280260"
-            marker_type: NOT_STATED
-            method: "statement citing prior work (transcription factor absent in dLGN); assay not named in quote"
-            scope: "mouse IGL/LGv vs dLGN"
-            quote_key: "247159795_aeeef91c"
     at_source_sets:
       - dataset_accession: GEO:GSE182211
         source_label: LGv/IGL GABA (GABA3-6)
@@ -457,10 +465,22 @@ nodes:
 
       MARKER COVERAGE (vLGN GABA report, 2026-11-25): Sox14 and Gata2 were
       added from Brock et al. 2022 (PMID:36280260), superseding the MARKERS
-      note above. Sox14 marks the pTH-R-derived component; LGv and IGL each
-      also have a ventral region of prethalamic-derived cells (quote
-      247159795_d79097dc) whose Sox14/Gata2 status is not stated, so these
+      note above. Sox14 marks the thalamic-lineage component; IGL and LGv
+      each also have a prethalamic (ventral) developmental origin (quote
+      247159795_b5f78b2f) whose Sox14/Gata2 status is not stated, so these
       markers may not cover the whole pooled population.
+
+      RETRACTED (quote recheck 2026-12-04, research/thalamus/
+      survey_2026-12-04_vlgn-quote-recheck/quote_check.json): seven quotes
+      the vLGN_GABA ASTA report filed under Brock et al. 2022 are not in that
+      paper, and no source was found. Claims left with NO VERIFIED SOURCE
+      (no sources listed): Gata2 as a defining marker (the edges' marker_Gata2
+      comparisons still use it); axon targets vestibular nuclei,
+      subparaventricular zone and ventrolateral preoptic nucleus. The SCN
+      target is now supported by few fibers at the SCN edge (Brock et al.)
+      and prior tracing, not by "dense fibers". Brock et al. 2022 do not
+      report the morphology "sparse local arborization with a main
+      projection extending ventrally"; it was dropped from the description.
 
       TRANSMITTER CAVEAT: Huang et al. 2020 (PMID:33171117, quote
       226284065_1a0fdf10) describe CaMKIIα neurons in vLGN/IGL that activate
