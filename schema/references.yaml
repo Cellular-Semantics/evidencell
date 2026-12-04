@@ -14,6 +14,9 @@
 ##     sources/{source_id}.json   SourceDocument — deepsearch reports
 ##
 ## Version history:
+## Version: 0.4.0 (2026-12-04) — quote verification (#266): Quote.spliced,
+##                               Quote.verified_on, Quote.extraction_issue (new
+##                               ExtractionIssue enum); Paper.license.
 ## Version: 0.3.0 (2026-12-02) — controlled vocabularies (#290): Quote.source_method
 ##                               typed as SourceMethod (generic names: ASTA_REPORT
 ##                               -> DEEPSEARCH_REPORT, ASTA_SNIPPET ->
@@ -34,7 +37,7 @@
 
 id: https://bican.org/schema/celltype-evidence/references/v0.1
 name: EvidencellReferences
-version: 0.3.0
+version: 0.4.0
 description: >
   Schema for the evidencell reference store: papers, their verbatim quotes, and
   the deepsearch documents quotes were extracted from.
@@ -124,6 +127,25 @@ enums:
       UNCHECKABLE:
         description: No text of the paper is available to check against.
 
+  ExtractionIssue:
+    description: >
+      A fault in how a DEEPSEARCH_REPORT quote was taken from its report, found
+      by re-reading the report. Separates "the report got it wrong" (a status
+      against the paper) from "our extraction got it wrong" (this field).
+    permissible_values:
+      NOT_IN_REPORT:
+        description: >
+          The stored text is not in the report at all: the extraction invented
+          or rewrote it.
+      REPORT_PROSE:
+        description: >
+          The stored text is the report's own narrative, not a passage it
+          quotes from a paper.
+      ATTRIBUTION_MISMATCH:
+        description: >
+          The report quotes this text from a different paper than the one it
+          is filed under.
+
   ResolutionConfidence:
     description: >
       Confidence that this record identifies the paper the citation intended.
@@ -194,6 +216,12 @@ classes:
         description: Confidence that this record is the intended paper.
         range: ResolutionConfidence
         required: true
+      license:
+        description: >
+          The licence the paper's full text declares, as reported by
+          paper-access (e.g. "cc-by"). Set when full text is fetched; absent
+          if none was fetched or none is declared. Without an open licence,
+          committed quotes from the paper stay short passages.
 
   ExternalIds:
     description: >
@@ -258,6 +286,20 @@ classes:
           for legacy quotes marked verified by a check that left no record.
           Set together with status, by the check; absent while PENDING.
         range: SourceMethod
+      verified_on:
+        description: Date (YYYY-MM-DD) the check that set status ran. Absent while PENDING.
+      spliced:
+        description: >
+          True when the quote's sentences were found in separate passages of
+          the paper. Joining passages can make a claim the paper does not, so
+          a spliced quote is listed for review even when VERIFIED.
+        range: boolean
+      extraction_issue:
+        description: >
+          For a DEEPSEARCH_REPORT quote, a fault found by re-reading its
+          report. Absent when the report was re-read and the quote matched,
+          or when it was not re-read.
+        range: ExtractionIssue
       added_by:
         description: >
           Identifier of the run that added this quote. The only per-quote link
