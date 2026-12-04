@@ -54,6 +54,21 @@ nodes:
             method: "statement in source (background)"
             scope: "rodent — interneurons largely confined to dLGN; F2 terminals within glomeruli"
             quote_key: "264044014_1ddc2e36"
+          - ref: "PMID:21127903"
+            method: "statement in source (introduction)"
+            scope: "cat dLGN — feedforward-inhibitory interneurons within the main dLGN layers, distinct from recurrent-inhibitory perigeniculate interneurons"
+            quote_key: "14045536_0cac0ff8"
+            added_by: "evidence_extraction_dlgn_gabaergic_interneuron_20261204"
+          - ref: "PMID:35687680"
+            method: "statement in source (introduction)"
+            scope: "mouse — retino-recipient dLGN contains GABAergic interneurons, unlike most of the dorsal thalamus"
+            quote_key: "249575101_af4eb303"
+            added_by: "evidence_extraction_dlgn_gabaergic_interneuron_20261204"
+          - ref: "PMID:8815875"
+            method: "intracellular recording + morphological labelling (abstract statement)"
+            scope: "ferret LGNd — interneurons in interlaminar zones between the A-laminae; a PGN-like subset, species-specific"
+            quote_key: "7411015_eeb5c32d"
+            added_by: "evidence_extraction_dlgn_gabaergic_interneuron_20261204"
     nt_type:
       name_in_source: "GABAergic"
       cl_terms:
@@ -77,6 +92,11 @@ nodes:
           method: "optogenetics; GABA release from dLGN-INs"
           scope: "mouse dLGN"
           quote_key: "264044014_7ca82914"
+        - ref: "PMID:40228897"
+          method: "statement in source (abstract)"
+          scope: "mouse dLGN — intrinsic connections of GABAergic dLGN interneurons"
+          quote_key: "277785001_0433f838"
+          added_by: "evidence_extraction_dlgn_gabaergic_interneuron_20261204"
     defining_markers:
       - name_in_source: Gad1
         symbol: Gad1
@@ -92,6 +112,24 @@ nodes:
             method: "GAD67-GFP transgenic reporter"
             scope: "mouse dLGN, developing and adult"
             quote_key: "73481430_aac25d77"
+          - ref: "PMID:25011644"
+            marker_type: PROTEIN
+            method: "IHC (GAD67 antibody) — interneuron somata labelled in dLGN and vLGN"
+            scope: "mouse visual thalamus (dLGN, vLGN, IGL)"
+            quote_key: "1225644_85159fa2"
+            added_by: "evidence_extraction_dlgn_gabaergic_interneuron_20261204"
+          - ref: "PMID:31964831"
+            marker_type: TRANSGENE_REPORTER
+            method: "Gad67-GFP (Gad1 promoter BAC transgenic) reporter"
+            scope: "adult mouse dLGN — faithful reporter for dLGN interneurons; labels only a subset of GABAergic cells elsewhere in visual thalamus"
+            quote_key: "210870509_ccf8e049"
+            added_by: "evidence_extraction_dlgn_gabaergic_interneuron_20261204"
+          - ref: "PMID:36342840"
+            marker_type: TRANSCRIPT
+            method: "in situ hybridization (Gad1 riboprobe) used to count interneurons"
+            scope: "postnatal (P7) mouse dLGN and vLGN; Shh conditional mutants vs controls"
+            quote_key: "247085323_7731bd3c"
+            added_by: "evidence_extraction_dlgn_gabaergic_interneuron_20261204"
       - name_in_source: Sox14
         symbol: Sox14
         ncbi_gene_id: "NCBIGene:20669"
@@ -124,6 +162,12 @@ nodes:
             method: "pharmacology (DHPG agonist; MPEP antagonist) - no expression assay"
             scope: "rodent dLGN slices — mGluR5-dependent increase in interneuron-derived sIPSCs"
             quote_key: "11022573_0af766e8"
+          - ref: "PMID:8987843"
+            marker_type: PROTEIN
+            method: "immunoelectron microscopy (mGluR5 antibody)"
+            scope: "cat LGN — label largely limited to interneuron F2 terminals (dendritic outputs)"
+            quote_key: "347964_f05b83bf"
+            added_by: "evidence_extraction_dlgn_gabaergic_interneuron_20261204"
       - name_in_source: Hcn3
         symbol: Hcn3
         ncbi_gene_id: "NCBIGene:15168"
@@ -167,6 +211,16 @@ nodes:
           method: "statement in source (F1 axonal vs F2 dendritic outputs)"
           scope: "rodent dLGN"
           quote_key: "26076888_589136d8"
+        - ref: "PMID:22396424"
+          method: "glutamate uncaging + whole-cell recording (local GABA release from F2 presynaptic dendrites)"
+          scope: "rodent dLGN acute slices"
+          quote_key: "17166593_7eab8162"
+          added_by: "evidence_extraction_dlgn_gabaergic_interneuron_20261204"
+        - ref: "PMID:20034053"
+          method: "electron microscopy with GABA immunolabelling"
+          scope: "mouse dLGN, P14 — retinal terminals contact GABAergic interneuron dendritic terminals (F2 profiles)"
+          quote_key: "23985202_e4c82acc"
+          added_by: "evidence_extraction_dlgn_gabaergic_interneuron_20261204"
     electrophysiology:
       description: >
         Dendrites support brief Na+ action potentials and long-lasting Ca2+
@@ -210,6 +264,16 @@ nodes:
           method: "whole-cell recording + TTX / nimodipine pharmacology"
           scope: "rodent dLGN slices"
           quote_key: "13918038_86adfc87"
+        - ref: "PMID:19755110"
+          method: "paired intracellular recording (interneuron output vs relay-mode TC neuron IPSPs)"
+          scope: "cat LGN slices in vitro (carbachol-induced alpha rhythm)"
+          quote_key: "10154880_7c2c1110"
+          added_by: "evidence_extraction_dlgn_gabaergic_interneuron_20261204"
+        - ref: "PMID:38917805"
+          method: "in vivo two-photon calcium imaging of interneuron somata and dendrites"
+          scope: "adult mouse dLGN in vivo"
+          quote_key: "257758447_5b5752b3"
+          added_by: "evidence_extraction_dlgn_gabaergic_interneuron_20261204"
     at_source_sets:
       - dataset_accession: GEO:GSE182211
         source_label: dLGN GABA (Chrna1-3)
