@@ -1,0 +1,150 @@
+id: GSE182211_mouse
+record_type: Dataset
+accessions:
+- GEO:GSE182211
+describing_paper: PMID:34473054
+authors:
+- Trygve E. Bakken
+- Cindy T. J. van Velthoven
+- Vilas Menon
+- et al.
+year: 2021
+title: Single-cell and single-nucleus RNA-seq uncovers shared and distinct axes of variation in dorsal
+  LGN neurons in mice, non-human primates, and humans
+assay: SMART-seq v4 single cells (FACS-sorted tdTomato+ cells)
+species: NCBITaxon:10090
+dissection:
+- id: UBERON:0002479
+  label: dorsal lateral geniculate nucleus
+  name_in_source: dLGN core- and shell-enriched dissections
+  sources:
+  - ref: PMID:34473054
+    method: 'Methods: core/shell dissection from block-face images'
+    scope: adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells
+    quote_key: 237389962_c1531158
+  - ref: PMID:34473054
+    method: 'Methods: boundaries drawn by anatomists against CCFv3'
+    scope: adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells
+    quote_key: 237389962_63fa365f
+- id: UBERON:0002983
+  label: lateral posterior nucleus of thalamus
+  name_in_source: LP (control)
+  sources:
+  - ref: PMID:34473054
+    method: adjacent nuclei sampled
+    scope: adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells
+    quote_key: 237389962_3769f157
+  - ref: PMID:34473054
+    method: LP and LGv profiled as controls
+    scope: adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells
+    quote_key: 237389962_93431f28
+- id: UBERON:0002480
+  label: ventral lateral geniculate nucleus
+  name_in_source: LGv (control)
+  sources:
+  - ref: PMID:34473054
+    method: adjacent nuclei sampled
+    scope: adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells
+    quote_key: 237389962_3769f157
+n_cells: 2187
+labelsets:
+- name: dissection_roi
+  kind: OBSERVATION
+  origin: AUTHOR
+  meaning: 'The microdissection the cell was sorted from: dLGN - Core, dLGN - Shell, LP, LGv.'
+  sources:
+  - ref: PMID:34473054
+    method: dissections enrich for core and shell; imperfect
+    scope: adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells
+    quote_key: 237389962_7f2e4fd0
+  - ref: PMID:34473054
+    method: core/shell boundaries drawn against CCFv3
+    scope: adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells
+    quote_key: 237389962_63fa365f
+  - ref: PMID:34473054
+    method: 'author response: no core/shell driver or tracing; ''putative'' core and shell neurons'
+    scope: adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells
+    quote_key: 237389962_17579d9b
+  - ref: PMID:34473054
+    method: microdissections imperfect, include neighbouring regions
+    scope: adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells
+    quote_key: 237389962_dbdd05c3
+  notes: 'Per-sample, not per-cell. Counts: dLGN - Core 1244, dLGN - Shell 570, LP 187, LGv 186. The core/shell
+    boundary rule is not stated beyond anatomists'' judgement against CCFv3 (which has no core/shell subdivision);
+    how LP and LGv were dissected is not described. The dissections leak: 38 LP-cluster cells and GABA2-6
+    cells come from dLGN dissections. A whole dissection is therefore not a cell-set node; it selects
+    cells only within a cluster.'
+- name: full_genotype
+  kind: OBSERVATION
+  origin: AUTHOR
+  meaning: Cre driver line crossed to Ai14 (tdTomato); cells were FACS-sorted tdTomato+.
+  sources:
+  - ref: PMID:34473054
+    method: 'four Cre lines x Ai14: pan-neuronal, pan-glutamatergic, pan-GABAergic'
+    scope: adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells
+    quote_key: 237389962_54ea7e36
+  - ref: PMID:34473054
+    method: FACS on tdTomato to enrich neurons
+    scope: adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells
+    quote_key: 237389962_2a3c92ac
+  notes: 'Snap25-IRES2-Cre 1,141; Slc17a6-IRES-Cre 506; Slc32a1-IRES-Cre 297; Gad2-IRES-Cre 243 (all ;Ai14).
+    Confounded with dissection: LP and LGv cells are all Snap25-Cre. Selects by transmitter class only,
+    which the clusters already resolve, so no cell-set node is built on it. The paper spells the glutamatergic
+    line Slc17a6-IRES2-Cre; the metadata IRES-Cre.'
+- name: cluster_label
+  kind: CLUSTER
+  origin: AUTHOR
+  taxonomy_id: GSE182211_mouse
+  parent_labelset: class_label
+  meaning: The published clusters (Seurat, resolution 0.4).
+  sources:
+  - ref: PMID:34473054
+    method: FindClusters resolution 0.4 for mouse
+    scope: adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells
+    quote_key: 237389962_f0ebefe8
+  - ref: PMID:34473054
+    method: 12 neuronal (9 GABA, 3 Glut) and 3 non-neuronal types
+    scope: adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells
+    quote_key: 237389962_7235b008
+  notes: 16 values including 'Low Quality' (73 cells, not a term). The paper never uses the deposited
+    names; it calls LGd 'dLGN'. org_cl.lab is a 1:1 permutation of these names.
+- name: class_label
+  kind: CLUSTER
+  origin: AUTHOR
+  taxonomy_id: GSE182211_mouse
+  meaning: Glut, GABA, Non-Neuronal (and 'Low Quality').
+- name: old.cluster
+  kind: CLUSTER
+  origin: AUTHOR
+  meaning: An older labelling deposited beside cluster_label (e.g. 'LGN Exc Scn4b', 'RT Inh Pvalb').
+  notes: Not described in the paper; NA for 212 cells. Not used to build sets.
+- name: batch
+  kind: TECHNICAL
+  meaning: Sequencing batch (10 values).
+- name: donor
+  kind: TECHNICAL
+  meaning: Donor animal (29 ids; the paper says eight donors).
+  notes: 29 donor ids against the paper's 'eight different donors' (quote 237389962_8b2c6e0f); unresolved.
+data_files:
+- relpath: inputs/datasets/GSE182211_bakken2021/GSE182211_mouse_LGN_2021_exon-matrix.csv.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_mouse_LGN_2021_exon-matrix.csv.gz
+  sha256: fd6148767afee344aa5c169a2d0e5f271b6de0b4811df03dd9ef1182ef5423cb
+  keyed_by: gene_symbol
+  normalisation: raw read counts (exon)
+- relpath: inputs/datasets/GSE182211_bakken2021/GSE182211_mouse_LGN_2021_intron-matrix.csv.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_mouse_LGN_2021_intron-matrix.csv.gz
+  sha256: 6f9ca915b441cbb2b84cab70d91211e31fdfdce55b0a79acab76aee320519ae2
+  keyed_by: gene_symbol
+  normalisation: raw read counts (intron)
+- relpath: inputs/datasets/GSE182211_bakken2021/GSE182211_mouse_LGN_2021_metadata.csv.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_mouse_LGN_2021_metadata.csv.gz
+  sha256: c99ab4f2224f357b8c5a8879c53558d40d07594533fa98e388d46bc979f45eee
+  keyed_by: cell
+scope_note: 'Observations: dissection_roi (anatomical dissection) and full_genotype (Cre driver). Clusters:
+  cluster_label under class_label, the small taxonomy GSE182211_mouse. Cell-set nodes: dissection within
+  the LGd cluster (core, shell) and two cluster groupings (dLGN GABAergic, LGv/IGL GABAergic). Macaque
+  and human cells of the series are out of scope.'
+notes: '2114 cells after removing ''Low Quality''; the paper reports 2,118 QC-qualified mouse cells and
+  2,020 in its Figure 4A taxonomy. The GEO readme describes the files as human single nuclei and cell_prep_type
+  as ''nuclei'': it is a template from the human series; the mouse metadata says Cells for all 2,187 and
+  the paper describes FACS-sorted mouse cells. All donors male.'
