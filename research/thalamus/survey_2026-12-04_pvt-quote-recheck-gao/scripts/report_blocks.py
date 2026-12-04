@@ -48,7 +48,7 @@ def parse(path):
             continue
         if inq and buf[-1].rstrip().endswith(("\"", "”")):
             txt = " ".join(buf).rstrip()[:-1]
-            cur["passages"].append(re.sub(r"(\w)- (\w)", r"\1\2", txt))
+            cur["passages"].append(txt)  # hyphenation is handled by qc_lib.tokens
             inq, buf = False, []
     if cur:
         blocks.append(cur)

@@ -26,6 +26,7 @@ SENT_THRESHOLD = 0.85
 
 _CIT_PAREN = re.compile(r"\((?=[^()]*(?:\d{4}|et al))[^()]*\)")
 _CIT_BRACK = re.compile(r"\[[\d,\s\-–]+\]")
+_CIT_LOOSE = re.compile(r"\(?(?:[A-Z][\w\-]+ (?:et al\.?|and \(?[A-Z][\w\-]+)),? ?\(?\d{4}[a-z]?\)?;?")
 _SUP_NUMS = re.compile(r"(?<=[a-z\)\.,])\d+(?:[,–-]\d+)*(?=[\s\.,;]|$)")
 
 
@@ -34,6 +35,7 @@ def strip_citations(s: str) -> str:
     for _ in range(2):
         s = _CIT_PAREN.sub(" ", s)
     s = _CIT_BRACK.sub(" ", s)
+    s = _CIT_LOOSE.sub(" ", s)          # unbalanced leftovers, e.g. "Rice et al., 2013)"
     return s
 
 
@@ -41,7 +43,7 @@ def tokens(s: str, strip=True) -> list[str]:
     if strip:
         s = strip_citations(s)
     s = unicodedata.normalize("NFKD", s).lower()
-    s = s.replace("- ", "")          # hyphenation across PDF line breaks
+    s = re.sub(r"(\w)- (\w)", r"\1-\2", s)  # "sign- trackers": PDF line-break artefact
     return re.findall(r"[a-z0-9]+", s)
 
 
