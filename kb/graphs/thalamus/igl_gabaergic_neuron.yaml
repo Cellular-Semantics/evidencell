@@ -176,6 +176,63 @@ nodes:
       mapping_notes: >
         No IGL- or thalamus-specific GABAergic CL term found. CL:0000617 is a
         generic parent only. Potential CL new-term contribution.
+    at_source_sets:
+      - dataset_accession: GEO:GSE182211
+        source_label: GABA6
+        correspondence: SUBSET
+        sources:
+          - ref: "PMID:34473054"
+            method: "manual_full_text — Bakken et al. 2021 place mouse GABA2-6 outside dLGN, in IGL/LGv (Figure 4C); Figure 4C puts GABA6 (G6) in IGL only"
+            scope: "adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells"
+            quote_key: "237389962_6fbaf310"
+          - ref: "PMID:34473054"
+            method: "manual_full_text — Figure 4C legend: cluster locations from marker genes checked against Allen Brain Atlas ISH"
+            scope: "mouse dLGN and adjacent nuclei"
+            quote_key: "237389962_91b45608"
+          - ref: "PMID:34473054"
+            method: "manual_full_text — mouse microdissections could not separate neighbouring areas, so location rests on marker ISH, not dissection"
+            scope: "mouse dLGN dissections"
+            quote_key: "237389962_93431f28"
+        notes: >
+          Published GEO cluster_label GABA6 (82 cells; Figure 4A marker Rspo2;
+          Supp 4 top markers include Npy and Penk; 2018 depositor labels "vLGN
+          Inh Shox2 Sox14" (50) / "vLGN Inh Rspo2" (21)). Figure 4C places G6
+          in IGL only. 72 of 82 cells came from dLGN-core/shell dissections and
+          10 from LGv; there was no IGL dissection, and IGL lies between dLGN
+          and LGv, so a dLGN-dissection origin fits an IGL type (the authors
+          note the dLGN dissections are leaky, 237389962_93431f28). SUBSET:
+          one IGL GABAergic cluster; GABA4 also lies partly in IGL (next
+          entry). Npy and Penk are both among its markers, so it is not
+          declared on igl_npy_geniculohypothalamic_neuron or
+          igl_enkephalinergic_geniculogeniculate_neuron. Run
+          at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1: all cells land in
+          subclass 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba (F1 0.72, coverage
+          1.0, purity 0.57 among the dataset's labels), split between
+          supertypes 0837 (coverage 0.41, purity 0.97) and 0838 (0.27, 0.81).
+          Subclass 203 is the Sox14+ (midbrain-like) LGv/IGL lineage in WMBv1,
+          though Bakken place GABA2-6 in the Sox14-negative branch; see
+          lgv_igl_gabaergic_neuron notes. Declared 2026-12-04. Label key:
+          planning/content-notes/thalamus_bakken2021_labels.md.
+      - dataset_accession: GEO:GSE182211
+        source_label: GABA4
+        correspondence: PARTIAL
+        sources:
+          - ref: "PMID:34473054"
+            method: "manual_full_text — Bakken et al. 2021 place mouse GABA2-6 outside dLGN, in IGL/LGv (Figure 4C); Figure 4C puts GABA4 (G4) in both IGL and LGv"
+            scope: "adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells"
+            quote_key: "237389962_6fbaf310"
+          - ref: "PMID:34473054"
+            method: "manual_full_text — Figure 4C legend: cluster locations from marker genes checked against Allen Brain Atlas ISH"
+            scope: "mouse dLGN and adjacent nuclei"
+            quote_key: "237389962_91b45608"
+        notes: >
+          Published GEO cluster_label GABA4 (19 cells; Figure 4A marker Penk).
+          PARTIAL because Figure 4C places the type in both IGL and LGv; it is
+          declared PARTIAL on vlgn_gabaergic_neuron on the same basis. 17 of
+          19 cells came from the LGv dissection, so its IGL share may be small.
+          Thin label (n=19). Run at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+          (supertype 0835 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2: coverage 0.72,
+          purity 0.81). Declared 2026-12-04.
     definition_references:
       - "PMID:23103793"
       - "PMID:27916729"
