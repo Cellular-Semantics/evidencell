@@ -1,0 +1,402 @@
+  Expression: 2/2 queried gene(s) measured in precomputed_stats_ABC_revision_230821.h5
+Classical node: igl_gabaergic_neuron (Intergeniculate leaflet (IGL) GABAergic neuron)
+  NT type: GABAergic
+  Markers (defining + neuropeptides): ['Npy', 'Penk']
+  Soma locations: ['UBERON:0035975']
+  Resolved MBA IDs: ['MBA:27']
+  Query rank: 1
+  Taxonomy: CCN20230722
+  AT signal: 10 hit(s) from 2 declared at_source_sets
+  Marker discrepancies (metadata lists vs expression; not scored):
+    CS20230722_SUPT_0835 (0835 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2): no metadata/expression discrepancies
+    CS20230722_SUPT_0837 (0837 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4): no metadata/expression discrepancies
+    CS20230722_SUPT_0838 (0838 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_5): expressed-not-listed: Penk
+    CS20230722_SUPT_0836 (0836 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3): no metadata/expression discrepancies
+    CS20230722_SUPT_0499 (0499 LGv-ZI Otx2 Gaba_4): no metadata/expression discrepancies
+{
+  "classical_node_id": "igl_gabaergic_neuron",
+  "classical_node_name": "Intergeniculate leaflet (IGL) GABAergic neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 1,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Npy": {
+      "method": "PINNED_SYMBOL",
+      "symbol": "Npy",
+      "ncbi_gene_id": "NCBIGene:109648"
+    },
+    "Penk": {
+      "method": "PINNED_SYMBOL",
+      "symbol": "Penk",
+      "ncbi_gene_id": "NCBIGene:18619"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUPT_0835",
+      "label": "0835 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_203",
+      "discovery_score": {
+        "score": 6,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 6,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:27",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Npy",
+            "val": 0.20914154058992965,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.913,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.471
+              }
+            ],
+            "coverage": 0.833
+          },
+          {
+            "gene": "Penk",
+            "val": 0.9229575242331097,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.913,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.412
+              }
+            ],
+            "coverage": 0.833
+          }
+        ],
+        "region_fraction": 0.019,
+        "region_fraction_100um": 0.142,
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.7647058823529411,
+          "n_cells": 13,
+          "target_level": "supertype",
+          "target_name": "0835 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2",
+          "score": 3
+        }
+      },
+      "at_guaranteed": {
+        "source_label": "GABA4",
+        "source_dataset_accession": "GEO:GSE182211",
+        "run_ref": "at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1",
+        "taxonomy_rank": 1,
+        "coverage": 0.7222222222222222,
+        "purity": 0.8125,
+        "f1": 0.7647058823529411
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0837",
+      "label": "0837 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_203",
+      "discovery_score": {
+        "score": 6,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 6,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:27",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Npy",
+            "val": 0.4346020235138409,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.775,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.588
+              }
+            ],
+            "coverage": 0.6
+          },
+          {
+            "gene": "Penk",
+            "val": 5.599544977551924,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.882
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.233,
+        "region_fraction_100um": 0.392,
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.5714285714285714,
+          "n_cells": 32,
+          "target_level": "supertype",
+          "target_name": "0837 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4",
+          "score": 3
+        }
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0838",
+      "label": "0838 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_5",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_203",
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 6,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:27",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Npy",
+            "val": 0.196610454639136,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.775,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.412
+              }
+            ],
+            "coverage": 0.6
+          },
+          {
+            "gene": "Penk",
+            "val": 7.290764559409354,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.941
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.104,
+        "region_fraction_100um": 0.288,
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.4,
+          "n_cells": 21,
+          "target_level": "supertype",
+          "target_name": "0838 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_5",
+          "score": 2
+        }
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "Penk",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 7.291,
+          "sibling_pct": 0.929
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0836",
+      "label": "0836 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_203",
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 6,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:27",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Npy",
+            "val": 3.121437338386538,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.816,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.824
+              }
+            ],
+            "coverage": 0.667
+          },
+          {
+            "gene": "Penk",
+            "val": 0.296243495971547,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.913,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.176
+              }
+            ],
+            "coverage": 0.833
+          }
+        ],
+        "region_fraction": 0.128,
+        "region_fraction_100um": 0.304,
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.3541666666666667,
+          "n_cells": 17,
+          "target_level": "supertype",
+          "target_name": "0836 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3",
+          "score": 2
+        }
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0499",
+      "label": "0499 LGv-ZI Otx2 Gaba_4",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_109",
+      "discovery_score": {
+        "score": 4,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 6,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:27",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Npy",
+            "val": 0.15111346117590826,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.294
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Penk",
+            "val": 2.552320308040006,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.765
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.098,
+        "region_fraction_100um": 0.2,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}

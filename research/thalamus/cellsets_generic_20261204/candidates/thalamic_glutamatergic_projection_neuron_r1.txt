@@ -1,0 +1,707 @@
+  Expression: 6/6 queried gene(s) measured in precomputed_stats_ABC_revision_230821.h5
+  WARNING: UBERON:0004703 (thalamus proper — central, exclusively excitatory regions (sensory, motor, anterior, midline/intralaminar nuclei)) has no MBA mapping — skipped
+  WARNING: UBERON:0001925 (motor thalamus (VL)) has no MBA mapping — skipped
+Classical node: thalamic_glutamatergic_projection_neuron (Thalamic glutamatergic projection (thalamocortical relay) neuron)
+  NT type: glutamatergic
+  Markers (defining + neuropeptides): ['Slc17a6', 'Pvalb', 'Tnnt1', 'Calb1', 'Calb2', 'Necab1']
+  Soma locations: ['UBERON:0004703', 'UBERON:0001925', 'UBERON:0002739']
+  Resolved MBA IDs: ['MBA:362']
+  Query rank: 1
+  Taxonomy: CCN20230722
+  AT signal: 5 hit(s) from 1 declared at_source_sets
+  Marker discrepancies (metadata lists vs expression; not scored):
+    CS20230722_SUPT_0649 (0649 CM-IAD-CL-PCN Sema5b Glut_1): no metadata/expression discrepancies
+    CS20230722_SUPT_0666 (0666 TH Prkcd Grin2c Glut_13): no metadata/expression discrepancies
+    CS20230722_SUPT_0665 (0665 TH Prkcd Grin2c Glut_12): expressed-not-listed: Calb2, Necab1
+    CS20230722_SUPT_0663 (0663 TH Prkcd Grin2c Glut_10): no metadata/expression discrepancies
+    CS20230722_SUPT_0654 (0654 TH Prkcd Grin2c Glut_1): expressed-not-listed: Pvalb
+{
+  "classical_node_id": "thalamic_glutamatergic_projection_neuron",
+  "classical_node_name": "Thalamic glutamatergic projection (thalamocortical relay) neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 1,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Slc17a6": {
+      "method": "PINNED_ID",
+      "symbol": "Slc17a6",
+      "ncbi_gene_id": "NCBIGene:140919"
+    },
+    "Pvalb": {
+      "method": "PINNED_ID",
+      "symbol": "Pvalb",
+      "ncbi_gene_id": "NCBIGene:19293"
+    },
+    "Tnnt1": {
+      "method": "PINNED_ID",
+      "symbol": "Tnnt1",
+      "ncbi_gene_id": "NCBIGene:21955"
+    },
+    "Calb1": {
+      "method": "PINNED_ID",
+      "symbol": "Calb1",
+      "ncbi_gene_id": "NCBIGene:12307"
+    },
+    "Calb2": {
+      "method": "PINNED_ID",
+      "symbol": "Calb2",
+      "ncbi_gene_id": "NCBIGene:12308"
+    },
+    "Necab1": {
+      "method": "PINNED_ID",
+      "symbol": "Necab1",
+      "ncbi_gene_id": "NCBIGene:69352"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUPT_0649",
+      "label": "0649 CM-IAD-CL-PCN Sema5b Glut_1",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_150",
+      "discovery_score": {
+        "score": 10,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 10,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:362",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Slc17a6",
+            "val": 9.584448128599178,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.837
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Pvalb",
+            "val": 0.8251115644262803,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.776
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Tnnt1",
+            "val": 2.4614280765033447,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.673
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Calb1",
+            "val": 7.71823083214307,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.694
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Calb2",
+            "val": 2.7185746130985358,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.204
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Necab1",
+            "val": 9.86898007985351,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.959
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.472,
+        "region_fraction_100um": 0.751,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0666",
+      "label": "0666 TH Prkcd Grin2c Glut_13",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_151",
+      "discovery_score": {
+        "score": 10,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 10,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:362",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Slc17a6",
+            "val": 9.534229921963611,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.755
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Pvalb",
+            "val": 3.617483645357717,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.959
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Tnnt1",
+            "val": 2.666558541143596,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.694
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Calb1",
+            "val": 7.360947799410184,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.633
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Calb2",
+            "val": 0.4194528580413654,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.082
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Necab1",
+            "val": 6.468368004787386,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.571
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.059,
+        "region_fraction_100um": 0.113,
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.2870967741935484,
+          "n_cells": 267,
+          "target_level": "supertype",
+          "target_name": "0666 TH Prkcd Grin2c Glut_13",
+          "score": 1
+        }
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0665",
+      "label": "0665 TH Prkcd Grin2c Glut_12",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_151",
+      "discovery_score": {
+        "score": 10,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 10,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:362",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Slc17a6",
+            "val": 9.539614168116485,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.776
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Pvalb",
+            "val": 0.17693329980022898,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.449
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Tnnt1",
+            "val": 2.962123369424315,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.714
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Calb1",
+            "val": 7.86274752812832,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.776
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Calb2",
+            "val": 7.20315871836068,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.592
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Necab1",
+            "val": 10.2284635203625,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.98
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.424,
+        "region_fraction_100um": 0.77,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "Calb2",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 7.203,
+          "sibling_pct": 0.964
+        },
+        {
+          "gene": "Necab1",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 10.228,
+          "sibling_pct": 0.964
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0663",
+      "label": "0663 TH Prkcd Grin2c Glut_10",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_151",
+      "discovery_score": {
+        "score": 10,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 10,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:362",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Slc17a6",
+            "val": 9.379197670872545,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.714
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Pvalb",
+            "val": 1.9976047888898707,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.918
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Tnnt1",
+            "val": 6.83838620091921,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.918
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Calb1",
+            "val": 8.44732165764998,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.959
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Calb2",
+            "val": 2.97673649886305,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.286
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Necab1",
+            "val": 9.607564448180046,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.837
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.624,
+        "region_fraction_100um": 0.741,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0654",
+      "label": "0654 TH Prkcd Grin2c Glut_1",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_151",
+      "discovery_score": {
+        "score": 9,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 10,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:362",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Slc17a6",
+            "val": 9.01187026786204,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.551
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Pvalb",
+            "val": 5.77242979458627,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.98
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Tnnt1",
+            "val": 8.5158935683636,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.98
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Calb1",
+            "val": 3.59789066899518,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.286
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Calb2",
+            "val": 0.3189768039272355,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.041
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Necab1",
+            "val": 0.24892018645108552,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.02
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.031,
+        "region_fraction_100um": 0.035,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "Pvalb",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 5.772,
+          "sibling_pct": 0.964
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}

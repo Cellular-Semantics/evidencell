@@ -1,0 +1,280 @@
+  Loaded expression for 1 gene(s) from precomputed_stats_ABC_revision_230821.h5 into the taxonomy DB cache
+  Expression: 1/1 queried gene(s) measured in precomputed_stats_ABC_revision_230821.h5
+  WARNING: UBERON:0001920 xref → ['MBA:149'] (Paraventricular nucleus of the thalamus) — name mismatch with 'anterior PVT (aPVT)', but no name fallback found
+Classical node: apvt_gck_neuron (Glucokinase-expressing anterior PVT (Gck+ aPVT) glutamatergic neuron)
+  NT type: glutamatergic (inferred)
+  Markers (defining + neuropeptides): ['Gck']
+  Soma locations: ['UBERON:0001920']
+  Resolved MBA IDs: ['MBA:149']
+  Query rank: 0
+  Taxonomy: CCN20230722
+  AT signal: no at_source_sets on node (proceeding without AT scoring)
+  Marker discrepancies (metadata lists vs expression; not scored):
+    CS20230722_CLUS_2623 (2623 PVT-PT Ntrk1 Glut_2): no metadata/expression discrepancies
+    CS20230722_CLUS_2625 (2625 PVT-PT Ntrk1 Glut_3): no metadata/expression discrepancies
+    CS20230722_CLUS_2624 (2624 PVT-PT Ntrk1 Glut_3): no metadata/expression discrepancies
+    CS20230722_CLUS_2626 (2626 PVT-PT Ntrk1 Glut_3): no metadata/expression discrepancies
+    CS20230722_CLUS_2631 (2631 PVT-PT Ntrk1 Glut_5): no metadata/expression discrepancies
+{
+  "classical_node_id": "apvt_gck_neuron",
+  "classical_node_name": "Glucokinase-expressing anterior PVT (Gck+ aPVT) glutamatergic neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 0,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Gck": {
+      "method": "PINNED_ID",
+      "symbol": "Gck",
+      "ncbi_gene_id": "NCBIGene:103988"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_CLUS_2623",
+      "label": "2623 PVT-PT Ntrk1 Glut_2",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0644",
+      "male_female_ratio": 1.08,
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 5,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:149",
+              "nt_type=glutamatergic (inferred)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Gck",
+            "val": 5.42556639021393,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.979
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.729,
+        "region_fraction_100um": 0.877,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_2625",
+      "label": "2625 PVT-PT Ntrk1 Glut_3",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0645",
+      "male_female_ratio": 1.22,
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 5,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:149",
+              "nt_type=glutamatergic (inferred)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Gck",
+            "val": 5.23919780053234,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.965
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.711,
+        "region_fraction_100um": 0.861,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_2624",
+      "label": "2624 PVT-PT Ntrk1 Glut_3",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0645",
+      "male_female_ratio": 1.78,
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 5,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:149",
+              "nt_type=glutamatergic (inferred)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Gck",
+            "val": 5.87519187961083,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.986
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.618,
+        "region_fraction_100um": 0.783,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_2626",
+      "label": "2626 PVT-PT Ntrk1 Glut_3",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0645",
+      "male_female_ratio": 1.22,
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 5,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:149",
+              "nt_type=glutamatergic (inferred)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Gck",
+            "val": 5.06058518385405,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.958
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.396,
+        "region_fraction_100um": 0.601,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_2631",
+      "label": "2631 PVT-PT Ntrk1 Glut_5",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0647",
+      "male_female_ratio": 2.12,
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 5,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:149",
+              "nt_type=glutamatergic (inferred)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Gck",
+            "val": 5.01298697260104,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.951
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.802,
+        "region_fraction_100um": 0.905,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}

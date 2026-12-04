@@ -1,0 +1,470 @@
+  Expression: 3/3 queried gene(s) measured in precomputed_stats_ABC_revision_230821.h5
+Classical node: anterior_thalamic_nucleus_excitatory_neuron (Anterior thalamic nuclei (ATN) excitatory projection neuron)
+  NT type: excitatory (glutamatergic)
+  Markers (defining + neuropeptides): ['Slc17a6', 'Sox2', 'Cadm1']
+  Soma locations: ['UBERON:0002788', 'UBERON:0002679', 'UBERON:0002685', 'UBERON:0002681']
+  Resolved MBA IDs: ['MBA:239', 'MBA:64', 'MBA:255', 'MBA:127']
+  Query rank: 1
+  Taxonomy: CCN20230722
+  AT signal: 7 hit(s) from 1 declared at_source_sets
+  Marker discrepancies (metadata lists vs expression; not scored):
+    CS20230722_SUPT_0642 (0642 AV Col27a1 Glut_1): no metadata/expression discrepancies
+    CS20230722_SUPT_0662 (0662 TH Prkcd Grin2c Glut_9): expressed-not-listed: Slc17a6, Sox2
+    CS20230722_SUPT_1160 (1160 Astro-NT NN_2): no metadata/expression discrepancies
+    CS20230722_SUPT_1175 (1175 Ependymal NN_1): no metadata/expression discrepancies
+    CS20230722_SUPT_1176 (1176 Ependymal NN_2): no metadata/expression discrepancies
+{
+  "classical_node_id": "anterior_thalamic_nucleus_excitatory_neuron",
+  "classical_node_name": "Anterior thalamic nuclei (ATN) excitatory projection neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 1,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Slc17a6": {
+      "method": "PINNED_ID",
+      "symbol": "Slc17a6",
+      "ncbi_gene_id": "NCBIGene:140919"
+    },
+    "Sox2": {
+      "method": "PINNED_ID",
+      "symbol": "Sox2",
+      "ncbi_gene_id": "NCBIGene:20674"
+    },
+    "Cadm1": {
+      "method": "PINNED_ID",
+      "symbol": "Cadm1",
+      "ncbi_gene_id": "NCBIGene:54725"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUPT_0642",
+      "label": "0642 AV Col27a1 Glut_1",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_148",
+      "discovery_score": {
+        "score": 9,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 8,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:239,MBA:64,MBA:255,MBA:127",
+              "nt_type=excitatory (glutamatergic)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Slc17a6",
+            "val": 9.22879539758874,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.833
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Sox2",
+            "val": 5.364143061451244,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.417
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Cadm1",
+            "val": 7.69331698588099,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.5
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.956,
+        "region_fraction_100um": 1.0,
+        "region_count_completeness": "exact",
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.6795665634674922,
+          "n_cells": 439,
+          "target_level": "supertype",
+          "target_name": "0642 AV Col27a1 Glut_1",
+          "score": 3
+        }
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0662",
+      "label": "0662 TH Prkcd Grin2c Glut_9",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_151",
+      "discovery_score": {
+        "score": 8,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 8,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:239,MBA:64,MBA:255,MBA:127",
+              "nt_type=excitatory (glutamatergic)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Slc17a6",
+            "val": 9.572878383478004,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.917
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Sox2",
+            "val": 5.146980081335303,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.333
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Cadm1",
+            "val": 8.228745469521773,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.667
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.877,
+        "region_fraction_100um": 0.967,
+        "region_count_completeness": "exact",
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.3829383886255924,
+          "n_cells": 202,
+          "target_level": "supertype",
+          "target_name": "0662 TH Prkcd Grin2c Glut_9",
+          "score": 2
+        }
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "Slc17a6",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 9.573,
+          "sibling_pct": 0.964
+        },
+        {
+          "gene": "Sox2",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 5.147,
+          "sibling_pct": 0.964
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_1160",
+      "label": "1160 Astro-NT NN_2",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_318",
+      "discovery_score": {
+        "score": 4,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 8,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:239,MBA:64,MBA:255,MBA:127",
+              "nt_type=excitatory (glutamatergic)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Slc17a6",
+            "val": 0.39955602619400304,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.5
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Sox2",
+            "val": 5.512902818514823,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.5
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Cadm1",
+            "val": 7.863571265990105,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.583
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.012,
+        "region_fraction_100um": 0.019,
+        "region_count_completeness": "exact",
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_1175",
+      "label": "1175 Ependymal NN_1",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_323",
+      "discovery_score": {
+        "score": 4,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 8,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:239,MBA:64,MBA:255,MBA:127",
+              "nt_type=excitatory (glutamatergic)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Slc17a6",
+            "val": 0.3146976555689307,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.882,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.333
+              }
+            ],
+            "coverage": 0.778
+          },
+          {
+            "gene": "Sox2",
+            "val": 7.585305766655896,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.833
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Cadm1",
+            "val": 7.609994694270706,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.417
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.008,
+        "region_fraction_100um": 0.024,
+        "region_count_completeness": "exact",
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_1176",
+      "label": "1176 Ependymal NN_2",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_323",
+      "discovery_score": {
+        "score": 4,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 8,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:239,MBA:64,MBA:255,MBA:127",
+              "nt_type=excitatory (glutamatergic)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Slc17a6",
+            "val": 0.218101733967161,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.816,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.25
+              }
+            ],
+            "coverage": 0.667
+          },
+          {
+            "gene": "Sox2",
+            "val": 8.192391898432266,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.917
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Cadm1",
+            "val": 4.42993831986892,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.167
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.009,
+        "region_fraction_100um": 0.029,
+        "region_count_completeness": "exact",
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}

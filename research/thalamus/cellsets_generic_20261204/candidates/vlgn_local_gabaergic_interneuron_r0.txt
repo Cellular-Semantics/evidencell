@@ -1,0 +1,277 @@
+  Expression: 1/1 queried gene(s) measured in precomputed_stats_ABC_revision_230821.h5
+Classical node: vlgn_local_gabaergic_interneuron (vLGN local GABAergic interneuron)
+  NT type: GABAergic
+  Markers (defining + neuropeptides): ['GAD67']
+  Soma locations: ['MBA:178', 'MBA:300']
+  Query rank: 0
+  Taxonomy: CCN20230722
+  AT signal: no at_source_sets on node (proceeding without AT scoring)
+  Marker discrepancies (metadata lists vs expression; not scored):
+    CS20230722_CLUS_1602 (1602 RT-ZI Gnb3 Gaba_5): no metadata/expression discrepancies
+    CS20230722_CLUS_1972 (1972 LGv-ZI Otx2 Gaba_1): no metadata/expression discrepancies
+    CS20230722_CLUS_1973 (1973 LGv-ZI Otx2 Gaba_1): no metadata/expression discrepancies
+    CS20230722_CLUS_1974 (1974 LGv-ZI Otx2 Gaba_1): no metadata/expression discrepancies
+    CS20230722_CLUS_1975 (1975 LGv-ZI Otx2 Gaba_1): no metadata/expression discrepancies
+{
+  "classical_node_id": "vlgn_local_gabaergic_interneuron",
+  "classical_node_name": "vLGN local GABAergic interneuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 0,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "GAD67": {
+      "method": "PINNED_ID",
+      "symbol": "Gad1",
+      "ncbi_gene_id": "NCBIGene:14415"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_CLUS_1602",
+      "label": "1602 RT-ZI Gnb3 Gaba_5",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "GABA",
+      "parent_id": "CS20230722_SUPT_0435",
+      "male_female_ratio": 1.08,
+      "discovery_score": {
+        "score": 4,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 4,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:178,MBA:300",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "GAD67",
+            "val": 10.7066160068055,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.952
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.013,
+        "region_fraction_100um": 0.105,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_1972",
+      "label": "1972 LGv-ZI Otx2 Gaba_1",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "GABA",
+      "parent_id": "CS20230722_SUPT_0496",
+      "male_female_ratio": 1.17,
+      "discovery_score": {
+        "score": 4,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 4,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:178,MBA:300",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "GAD67",
+            "val": 7.87202446500659,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.241
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.238,
+        "region_fraction_100um": 0.5,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_1973",
+      "label": "1973 LGv-ZI Otx2 Gaba_1",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "GABA",
+      "parent_id": "CS20230722_SUPT_0496",
+      "male_female_ratio": 1.86,
+      "discovery_score": {
+        "score": 4,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 4,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:178,MBA:300",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "GAD67",
+            "val": 8.15806701018966,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.265
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.769,
+        "region_fraction_100um": 0.929,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_1974",
+      "label": "1974 LGv-ZI Otx2 Gaba_1",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "GABA",
+      "parent_id": "CS20230722_SUPT_0496",
+      "male_female_ratio": 1.0,
+      "discovery_score": {
+        "score": 4,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 4,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:178,MBA:300",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "GAD67",
+            "val": 6.93710345676978,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.12
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.56,
+        "region_fraction_100um": 0.824,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_1975",
+      "label": "1975 LGv-ZI Otx2 Gaba_1",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "GABA",
+      "parent_id": "CS20230722_SUPT_0496",
+      "male_female_ratio": 1.44,
+      "discovery_score": {
+        "score": 4,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 4,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:178,MBA:300",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "GAD67",
+            "val": 7.75775240149517,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.181
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.763,
+        "region_fraction_100um": 0.974,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}

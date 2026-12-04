@@ -1,0 +1,285 @@
+  Expression: 1/1 queried gene(s) measured in precomputed_stats_ABC_revision_230821.h5
+Classical node: apvt_crh_neuron (Corticotropin-releasing factor-expressing anterior PVT (aPVT CRF+) neuron)
+  NT type: glutamatergic (inferred)
+  Markers (defining + neuropeptides): ['Crh']
+  Soma locations: ['UBERON:0001920']
+  Resolved MBA IDs: ['MBA:149']
+  Query rank: 1
+  Taxonomy: CCN20230722
+  AT signal: no at_source_sets on node (proceeding without AT scoring)
+  Marker discrepancies (metadata lists vs expression; not scored):
+    CS20230722_SUPT_0643 (0643 PVT-PT Ntrk1 Glut_1): expressed-not-listed: Crh
+    CS20230722_SUPT_0648 (0648 PVT-PT Ntrk1 Glut_6): no metadata/expression discrepancies
+    CS20230722_SUPT_0668 (0668 RE-Xi Nox4 Glut_1): no metadata/expression discrepancies
+    CS20230722_SUPT_0663 (0663 TH Prkcd Grin2c Glut_10): no metadata/expression discrepancies
+    CS20230722_SUPT_0728 (0728 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut_11): no metadata/expression discrepancies
+{
+  "classical_node_id": "apvt_crh_neuron",
+  "classical_node_name": "Corticotropin-releasing factor-expressing anterior PVT (aPVT CRF+) neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 1,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Crh": {
+      "method": "PINNED_SYMBOL",
+      "symbol": "Crh",
+      "ncbi_gene_id": "NCBIGene:12918"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUPT_0643",
+      "label": "0643 PVT-PT Ntrk1 Glut_1",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_149",
+      "discovery_score": {
+        "score": 4,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 4,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:149",
+              "nt_type=glutamatergic (inferred)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Crh",
+            "val": 1.4038978645122822,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 1.633,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.981
+              }
+            ],
+            "coverage": 0.667
+          }
+        ],
+        "region_fraction": 0.605,
+        "region_fraction_100um": 0.845,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "Crh",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 1.404,
+          "sibling_pct": 0.917
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0648",
+      "label": "0648 PVT-PT Ntrk1 Glut_6",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_149",
+      "discovery_score": {
+        "score": 4,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 4,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:149",
+              "nt_type=glutamatergic (inferred)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Crh",
+            "val": 0.959812039127436,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.962
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.077,
+        "region_fraction_100um": 0.309,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0668",
+      "label": "0668 RE-Xi Nox4 Glut_1",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_152",
+      "discovery_score": {
+        "score": 2,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 4,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:149",
+              "nt_type=glutamatergic (inferred)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Crh",
+            "val": 0.1421123774470091,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.707,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.808
+              }
+            ],
+            "coverage": 0.5
+          }
+        ],
+        "region_fraction": 0.149,
+        "region_fraction_100um": 0.255,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0663",
+      "label": "0663 TH Prkcd Grin2c Glut_10",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_151",
+      "discovery_score": {
+        "score": 2,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 4,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:149",
+              "nt_type=glutamatergic (inferred)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Crh",
+            "val": 0.255044974502234,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.707,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.846
+              }
+            ],
+            "coverage": 0.5
+          }
+        ],
+        "region_fraction": 0.025,
+        "region_fraction_100um": 0.134,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0728",
+      "label": "0728 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut_11",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_168",
+      "discovery_score": {
+        "score": 2,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 4,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:149",
+              "nt_type=glutamatergic (inferred)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Crh",
+            "val": 0.1301278096341055,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.707,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.769
+              }
+            ],
+            "coverage": 0.5
+          }
+        ],
+        "region_fraction": 0.167,
+        "region_fraction_100um": 0.258,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}
