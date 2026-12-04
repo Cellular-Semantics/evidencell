@@ -5,28 +5,36 @@ Spec: #317. Phase 5 (within-dataset marker checks): #318.
 Background: `planning/at_linking_proposal.md` §2, §4;
 `planning/mapping_synthesis_and_evidence_quality.md` §3, §4.
 
-## 1. Scope: small, multimodal datasets
+## 1. Scope: two kinds of cell set, kept apart
 
-Cell-set nodes are for **small datasets whose cells were identified by
-something other than clustering**, where the node can carry what the dataset
-showed about those cells:
+What decides where a set goes is **how its cells were chosen**, not how big the
+dataset is.
 
-- patch-seq (morphology, firing measured on the sequenced cells);
-- retrograde labelling and Epi-Retro-Seq (projection target);
-- small datasets dissected from one structure (location from dissection);
-- genetic-driver-sorted sets (Cre line).
+| | Cells chosen by an observation | Transcriptomic cluster |
+|---|---|---|
+| Examples | retrograde label (Phillips `Projection`), patch-seq morphology / firing (Que), Cre driver (Winterer), microdissection (Bakken `dissection_roi`) | Bakken `cluster_label` (LGd, GABA4), Phillips `cluster` (Vis_1), Yao 2021 clusters |
+| Membership is | a fact about each cell, measured without its transcriptome | an output of analysing the transcriptomes |
+| Expression on the set | a **test**: does the marker go with the observation? | **descriptive**: clusters are built to differ |
+| Lives in the KB as | a **cell-set node** in `kb/datasets/{id}/` (new, §3) | a **taxonomy term** (`PRIOR_TRANSCRIPTOMIC`) in `kb/taxonomy/{id}/`, however small the taxonomy |
+| Relation to the other | may be restricted to a cluster (`within`) | may carry counts of an observation (dissection, projection), as WMBv1 terms carry MERFISH counts; may have been clustered inside a cell set (`clustered_within`) |
 
-**Large clustered datasets are not cell-set nodes.** A dataset with its own
-multi-level taxonomy and tens to hundreds of labels (Yao 2021 HPF, Hochgerner
-2023 amygdala, Kozareva 2021 cerebellum) is a taxonomy. It is ingested with
-`ingest-taxonomy` into `kb/taxonomy/{id}/` when we need it, and its labels are
-then taxonomy nodes, reached by key like WMBv1's. Until then their
-`at_source_sets` entries stay as they are.
+So:
 
-Proposed rule of thumb, for the dataset record's review: a dataset goes to
-`kb/datasets` when it has **few labels (≲ 20) and its identification basis is
-not only clustering**; otherwise it waits for taxonomy ingest. Borderline cases
-are decided per dataset and the reason recorded in `dataset.yaml`.
+- **Clusters are taxonomies at any size.** Bakken's 16 clusters are a small
+  taxonomy, like Yao 2021 (`CS202106160`, already ingested) is a large one.
+  Small taxonomies are cheap to ingest from GEO metadata (§4.1).
+- **Cell-set nodes are only for observation-selected sets.** A union of them
+  is still observation-selected (Phillips "projects to any of the 5 areas").
+  A union of clusters is not a node; a classical node corresponds to several
+  cluster terms instead (§4.1, GABA3-6).
+- **Sets mixing the two keep the parts separate.** "LGd ∩ dLGN-shell
+  dissection" is a set chosen by dissection, `within` the cluster LGd.
+- **Dissection is the weakest observation.** It is per sample, not per cell,
+  and the authors call it an enrichment (§4.1 shows how much it leaks).
+- **Labels assigned from marker expression** (Gao PVT1-5, Kapustina AD/AV/AM)
+  are cluster-like: taxonomy terms with `label_origin:
+  DERIVED_FROM_EXPRESSION`, refused by #318 as circular. The dissection
+  behind those datasets is still a cell-set node.
 
 ## 2. Feasibility list
 
@@ -67,126 +75,89 @@ Also outside the migration: three other nodes marked `PRIOR_TRANSCRIPTOMIC`
 `prior_*` fields; they are literature descriptions of clusters and need a
 separate look.
 
-**Thalamus (current priority).** Location comes from the authors'
-dissection whatever the labels are, so a dataset with DERIVED labels can still
-give good location evidence. Two things are kept apart: the **cell set** (which
-may be a dissection, a label, or both) and the **label origin**.
+**Thalamus (current priority).** Location and projection come from per-cell
+or per-sample observations whatever the cluster labels are.
 
-- **Bakken 2021 LGN (GSE182211): nucleus, the best example.** Each cell carries
-  the authors' published cluster *and* its microdissection (`dissection_roi`:
-  dLGN core, dLGN shell, LP, LGv). This gives AUTHOR cell sets of three shapes:
-  - a published cluster (LABEL), e.g. `LGd`, `Chrna2`, `GABA5`;
-  - a dissection (LABEL on `dissection_roi`), e.g. all LGv-dissected cells;
-  - an intersection (FILTER, which exists already), e.g. `LGd` ∩ `dLGN - Shell`,
-    the "LGd shell" set declared on `dlgn_shell_relay_neuron`. The authors
-    call the microdissections enrichments, not clean separations; the node
-    says so.
+- **Bakken 2021 LGN (GSE182211).** Taxonomy: 16 author clusters under 3
+  classes. Cell-set nodes: the 4 dissections, and dissection within a cluster
+  (LGd core, LGd shell). Worked example §4.1.
+- **Phillips 2019 (GSE133912).** Cell-set nodes: the 5 projection systems
+  (`RETROGRADE_LABEL`) and their union. Taxonomy: 17 per-system clusters,
+  each clustered within one projection set, and 9 joint clusters across
+  systems. Worked example §4.2.
+- **Li 2020 TRN (GSE145273 / SCP344).** Cell-set node: the TRN dissection.
+  Taxonomy: Spp1+, Ecel1+, DN, DP (author clusters); the paper's core/shell
+  placement is in-situ evidence on those terms.
+- **Gao 2023 PVT (GSE208707), Kapustina 2024 ATN (GSE227627).** Cell-set node:
+  the dissection. Taxonomy terms for PVT1-5 / AD-AV-AM with `label_origin:
+  DERIVED_FROM_EXPRESSION`; the deposited "Neurons (1)…(8)" are AUTHOR terms.
+  Gao's multiplex ISH antero-posterior bias is `IN_SITU_POSITION` evidence on
+  the terms.
 
-  The poolings in today's runs (`dLGN GABA (Chrna1-3)`, `LGv/IGL GABA
-  (GABA3-6)`) become ANY_OF union nodes over AUTHOR clusters, marked DERIVED
-  in the members' `parent_hierarchy` — the grouping is ours, the members are
-  the authors'.
-- **Phillips 2019 (GSE133912): projection.** Each cell's system (motor,
-  somatosensory, visual, auditory, prefrontal) is set by the cortical
-  injection site, not by its transcriptome: `RETROGRADE_LABEL`, AUTHOR labels,
-  5 cell-set nodes plus their union. The nuclei dissected per system are not
-  recorded (the run README infers VAL, VB/PO, LG/LP, MGB, MD from the authors'
-  code), so location is weaker than projection and must say so.
-- **Li 2020 TRN (GSE145273 / SCP344): nucleus.** TRN dissection, with the
-  authors' per-cell types (Spp1+, Ecel1+, DN, DP); the paper places Spp1+ in
-  the core and Ecel1+ in the shell. `ANATOMICAL_DISSECTION`, AUTHOR labels.
-- **Gao 2023 PVT (GSE208707): dissection plus in-situ position, DERIVED
-  labels.** The PVT region was dissected (neighbours MD, Hb, IMD, BSTpr come
-  with it). PVT1-5 are not deposited; our labels assign them from the paper's
-  marker sets. The paper's multiplex ISH gives each subtype an
-  antero-posterior bias (PVT3/4 anterior, PVT1/2 posterior, PVT5 pan-PVT):
-  cluster-level `IN_SITU_POSITION` evidence, quote-backed, that sits well on
-  DERIVED nodes. The deposited phase-1 labels ("Neurons (1)"…"(8)") are
-  AUTHOR.
-- **Kapustina 2024 ATN (GSE227627)** is like Gao: AD/AV/AM re-created from
-  published markers, so location per label is inferred from markers. It is
-  still a cell-set dataset; its nodes are DERIVED.
-
-**What DERIVED rules out.** Labels assigned *from marker expression* (Gao
-PVT1-5, Kapustina AD/AV/AM) make within-dataset DE of those markers circular,
-so #318 refuses them for marker checks (`DERIVED_FROM_EXPRESSION`). Sets defined by dissection,
-projection or the authors' own clustering are not circular. A union of AUTHOR clusters (Bakken GABA3-6, `DERIVED_GROUPING`) is fine: the grouping is ours, the cell
-assignments are not.
-
-**Order (thalamus first):** Bakken 2021 and Phillips 2019 as the worked
-examples; then Li 2020 TRN, then Gao 2023 and Kapustina 2024 (DERIVED).
-Hippocampus patch-seq (Que 2021, Winterer 2019) after.
+**Order (thalamus first):** Bakken 2021 and Phillips 2019; then Li 2020 TRN;
+then Gao 2023 and Kapustina 2024 after #329. Hippocampus patch-seq (Que 2021,
+Winterer 2019) after.
 
 ## 3. Schema changes
 
 All in `schema/celltype_mapping.yaml`. Names are proposals.
 
-### 3.1 `CellSetSpec`: an any-of kind
+### 3.1 `definition_basis`
+
+- New value **`SELECTED_CELL_SET`**: cells of one dataset chosen by an
+  observation (§1). Not a transcriptomic type; Stage B never maps it.
+- `PRIOR_TRANSCRIPTOMIC` keeps its meaning (a cluster of a prior dataset) and
+  is now used on terms in small author taxonomies.
+
+### 3.2 `CellSetSpec`: an any-of kind
 
 `CellSetKind` gains **`ANY_OF`**; `CellSetSpec` gains `members: [CellSetSpec]`
-(ANY_OF only). The canonical key sorts the members, so `{hBC, vBC}` and
-`{vBC, hBC}` are one set. FILTER stays an intersection. The DE store keys on
-the same spec, so a DE run on a union set needs nothing else.
+(ANY_OF only). The canonical key sorts the members. FILTER stays an
+intersection. On a node every member must itself be observation-selected; in
+AT and DE run manifests any sets may be pooled (a run that pooled GABA3-6
+records it as ANY_OF in `source_cell_sets`).
 
-```yaml
-cell_set:
-  kind: ANY_OF
-  members:
-    - {kind: LABEL, dataset_accession: "GEO:GSE142546", labelset: morphological_type, label: hBC}
-    - {kind: LABEL, dataset_accession: "GEO:GSE142546", labelset: morphological_type, label: vBC}
-```
+### 3.3 New enums
 
-### 3.2 New enums
+- **`IdentificationBasis`** (cell-set nodes only): `MORPHOLOGY`,
+  `ELECTROPHYSIOLOGY`, `RETROGRADE_LABEL`, `GENETIC_DRIVER`,
+  `ANATOMICAL_DISSECTION`, `IN_SITU_POSITION`. Multivalued (patch-seq is
+  `[MORPHOLOGY, ELECTROPHYSIOLOGY]`). No cluster value: a cluster is not a
+  cell-set node.
+- **`LabelOrigin`** (#313): `AUTHOR`; `DERIVED_GROUPING` (our union or
+  intersection of AUTHOR sets); `DERIVED_FROM_EXPRESSION` (we assigned cells
+  from expression; taxonomy terms only; #318 refuses them).
 
-- **`IdentificationBasis`**: how the dataset picked out these cells.
-  `MORPHOLOGY`, `ELECTROPHYSIOLOGY`, `RETROGRADE_LABEL`, `GENETIC_DRIVER`,
-  `ANATOMICAL_DISSECTION`, `IN_SITU_POSITION`, `CLUSTER_ANNOTATION`.
-  This is the vocabulary of `mapping_synthesis_and_evidence_quality.md` §3
-  minus `MULTIMODAL`, `REVIEW_ASSERTION` and `NOT_STATED`, which describe a
-  marker claim, not a cell set. On the node it is **multivalued**: a
-  patch-seq set is `[MORPHOLOGY, ELECTROPHYSIOLOGY]`, Winterer's Sst-OLM is
-  `[GENETIC_DRIVER, MORPHOLOGY]`; multimodal = more than one value.
-  Open: share one enum with the marker rubric (adding the three marker-only
-  values there) or keep two.
-- **`LabelOrigin`** (#313):
-  - `AUTHOR`: the authors drew this set (a published label, or their
-    per-cell dissection or projection metadata);
-  - `DERIVED_GROUPING`: our union or intersection of AUTHOR sets (Bakken
-    GABA3-6, LGd ∩ shell); the cell assignments are the authors';
-  - `DERIVED_FROM_EXPRESSION`: we assigned cells from expression (marker
-    sets, re-clustering): Gao PVT1-5, Kapustina AD/AV/AM. Within-dataset
-    marker checks (#318) refuse these as circular.
+### 3.4 The cell-set node
 
-### 3.3 The cell-set node
-
-A `CellTypeNode` with `definition_basis: PRIOR_TRANSCRIPTOMIC` and these new
-slots:
+A `CellTypeNode` with `definition_basis: SELECTED_CELL_SET` and:
 
 | Slot | Range | Meaning |
 |---|---|---|
-| `cell_set` | `CellSetSpec` | identity; required for cell-set nodes |
-| `identification_basis` | `IdentificationBasis`, multivalued | which properties were measured on these very cells |
-| `label_origin` | `LabelOrigin` | whether the authors drew this label |
-| `runs` | `RunRef`, multivalued | AT, DE and expression runs that analysed this set (principle 3); each checked on write: run exists, has this dataset and label |
+| `cell_set` | `CellSetSpec` | exact membership; also the key AT/DE runs use |
+| `identification_basis` | `IdentificationBasis`, multivalued | the observation that chose the cells |
+| `within` | taxonomy term id, multivalued | clusters the set is restricted to. Every FILTER clause on a cluster labelset must be named here; the rest must be observation labelsets (checked against the dataset's `labelsets[].kind`) |
+| `label_origin` | `LabelOrigin` | |
+| `runs` | `RunRef`, multivalued | AT, DE and expression runs on this set |
 
-`RunRef`: `run_id`, `kind` (AT / DE / EXPRESSION), optional `variant`
-(result file, for multi-variant AT runs; #314).
+Properties use the existing slots with sources from the describing paper.
+Single-cell measurements are summarised with counts.
 
-`HierarchyNode` gains `node_id` (the parent cell-set node) and `origin`
-(`LabelOrigin`). Cell-set nodes use `parent_hierarchy` exactly as atlas
-nodes do: immediate parent to root, meaning "subcluster of". A union node
-that the authors did not draw is listed with `origin: DERIVED`.
+### 3.5 Small author taxonomies
 
-`prior_dataset_accession` and `prior_cluster_label` are deprecated by
-`cell_set` and removed once the cerebellum nodes move (no alias).
-`prior_reference` stays as the describing paper.
+`kb/taxonomy/{taxonomy_id}/` as for WMBv1 and Yao 2021, built from the
+dataset's metadata (§4.1 shows the files). Differences from a CCN taxonomy:
 
-Properties use the existing slots (`anatomical_location`, `morphology`,
-`electrophysiology`, `defining_markers`, `nt_type`, …) with sources from the
-describing paper. Single-cell measurements are summarised with counts
-("vertical axon arbour in 7 of 7 cells"); per-cell values stay in the data.
+- no CCN accession: `taxonomy_id` is the dataset id (`GSE182211_mouse`) and
+  term ids are `{taxonomy_id}:{label}`;
+- `taxonomy_meta.yaml` names the dataset record and the labelset of each level;
+- terms may carry `clustered_within: <cell-set node id>` (Phillips) and
+  observation counts in `anatomical_location` / projection (`cell_count`,
+  `cell_ratio`, method = the metadata field);
+- no MapMyCells stats file. Expression on these terms comes from the #318
+  expression runs, not `TaxonomyDB.expression()`.
 
-### 3.4 The dataset record
+### 3.6 The dataset record
 
 `kb/datasets/{dataset_id}/dataset.yaml`, class **`Dataset`** (tree root):
 
@@ -198,9 +169,9 @@ describing paper. Single-cell measurements are summarised with counts
 | `species` | NCBITaxon |
 | `dissection` | UBERON term(s), with source |
 | `n_cells` | |
-| `labelsets` | `[Labelset]`: `name` (obs column / SOFT field), `meaning`, `origin`, `parent_labelset` |
+| `labelsets` | `[Labelset]`: `name` (obs column / SOFT field), `meaning`, `origin`, **`kind`** (OBSERVATION / CLUSTER), `parent_labelset` |
 | `data_files` | as `BulkDataFile`, with `location` under `inputs/datasets/` |
-| `scope_note` | why this dataset is a cell-set dataset and not a taxonomy (§1) |
+| `scope_note` | which labelsets are observations and which clusters (§1); the small taxonomy, if any |
 
 `kb/datasets/{dataset_id}/cell_sets.yaml`, class **`CellSetCollection`**:
 `dataset_id` + `nodes: [CellTypeNode]` (the cell-set nodes), so the graph
@@ -209,187 +180,267 @@ loader reads it like a graph file without edges.
 `BulkDataset` and its pools fold into this in phase 2 (a pool is a cell set).
 `AnnotationTransferDataset`, never used, is removed.
 
-### 3.5 The correspondence edge
+### 3.7 The correspondence edge
 
-Classical → cell-set node, a `MappingEdge` in the classical node's graph file:
+Classical node → cell-set node **or** small-taxonomy term, a `MappingEdge` in
+the classical node's graph file. Correspondence from today's
+`at_source_sets[].correspondence` (EXACT / SUPERSET / SUBSET / PARTIAL, read
+classical-to-target); evidence is the literature quotes on today's entries.
+One edge per target: a classical node matching four clusters has four edges.
 
-- predicate from `correspondence`: EXACT → `skos:exactMatch`, SUPERSET →
-  `skos:broadMatch`, SUBSET → `skos:narrowMatch`, PARTIAL →
-  `evidencell:PartialOverlapMatch`;
-- evidence: the literature quotes (today's `at_source_sets[].sources`);
-- `property_comparisons` of classical against cell-set properties.
+Stage B and gen-report skip edges to either kind; they are not mapping
+hypotheses against the community atlas.
 
-Stage B and gen-report skip it: the endpoint's `definition_basis` is
-`PRIOR_TRANSCRIPTOMIC`. It is not a mapping hypothesis.
+### 3.8 AT run manifest
 
-### 3.6 AT run manifest
+`AnnotationTransferRun` gains `source_labelset` and `source_cell_sets:
+[CellSetSpec]` (one per scored source group; ANY_OF when the run pooled
+labels). The ~26 runs are backfilled.
 
-`AnnotationTransferRun` gains `source_labelset` (the obs column the run
-scored) and `source_cell_sets: [CellSetSpec]` (one per scored source group;
-an ANY_OF when the run grouped labels). `source_cluster_label` stays as the
-free-text description. The ~26 runs are backfilled.
+### 3.9 Index and validation
 
-### 3.7 Index and validation
-
-- KB index: cell-set nodes are `kind: cell_set` in `get_node()`
-  (`planning/node_info_spec.md` reserves it).
-- Referential integrity covers edges from `kb/graphs` to `kb/datasets`.
+- KB index: cell-set nodes are `kind: cell_set`; small-taxonomy terms are
+  ordinary taxonomy terms.
+- Referential integrity covers edges from `kb/graphs` to `kb/datasets` and to
+  small taxonomies, and `within` / `clustered_within`.
 - The pre-edit hook and `qc-content` validate `kb/datasets/**` (#214).
 
 ## 4. Worked examples: Bakken 2021 and Phillips 2019
 
-Illustrative. Labelsets and counts are from the GEO metadata (retrieved
-2026-12-04); quote keys are the ones on today's `at_source_sets` entries.
-Properties beyond identity are curated in phase 4.
+Counts are from the GEO metadata (retrieved 2026-12-04). DE results are from
+the #318 runs (PR #331): Wilcoxon, top genes by score, log2 fold change in
+brackets. Quote keys are illustrative.
 
 ### 4.1 Bakken 2021 LGN (GEO:GSE182211, mouse part)
 
-GEO `mouse_LGN_2021_metadata.csv`, 2,187 cells (73 "Low Quality"). AUTHOR
-fields used:
+**The data.** Every cell has an author cluster and the microdissection it was
+sorted from. Cross-tabulated (2,114 cells, Low Quality removed):
 
-| Field | Values |
-|---|---|
-| `cluster_label` | 16 clusters: LGd 1012, Chrna2 252, LP 193, Chrna1 146, GABA5 126, GABA6 82, GABA1 54, Chrna3 54, Oligo1 53, GABA3 42, Oligo2 28, GABA2 26, GABA4 19, LGv 15, Oligo3 12, Low Quality 73 |
-| `class_label` | Glut 1220, GABA 801, Non-Neuronal 93 |
-| `dissection_roi` | dLGN - Core 1244, dLGN - Shell 570, LP 187, LGv 186 |
-| `full_genotype` | Snap25-, Slc17a6-, Slc32a1-, Gad2-IRES-Cre × Ai14 (FACS on tdTomato) |
-| `old.cluster` | the 2018 analysis, e.g. "RT Inh Pvalb", "vLGN Inh Shox2 Sox14" |
+| cluster_label | dLGN core | dLGN shell | LP | LGv |
+|---|---|---|---|---|
+| LGd | 682 | 330 | 0 | 0 |
+| LP | 31 | 7 | 155 | 0 |
+| LGv | 0 | 0 | 0 | 15 |
+| Chrna1 / Chrna2 / Chrna3 | 126 / 146 / 38 | 19 / 95 / 0 | 1 / 9 / 14 | 0 / 2 / 2 |
+| GABA1 / GABA2 | 32 / 20 | 3 / 3 | 0 | 19 / 3 |
+| GABA3 / GABA4 | 10 / 0 | 1 / 2 | 0 | 31 / 17 |
+| GABA5 / GABA6 | 38 / 42 | 20 / 30 | 3 / 0 | 65 / 10 |
+| Oligo1-3 | 41 | 29 | 3 | 20 |
+| **total** | 1,206 | 539 | 185 | 184 |
 
-`kb/datasets/dataset_GSE182211_mouse/dataset.yaml` (abridged)
+Read by row, it is location evidence *about a cluster* (LGd is two-thirds
+core). Read by column, it shows what a dissection catches: the LGv dissection
+is only 8% LGv-cluster cells, and GABA5 and GABA6 sit mostly in dLGN
+dissections. Both readings go in the KB, in different places.
+
+**(a) The clusters: a small taxonomy.** `kb/taxonomy/GSE182211_mouse/`
 
 ```yaml
-id: dataset_GSE182211_mouse
-record_type: Dataset
-accessions: ["GEO:GSE182211"]
-describing_paper: "PMID:34473054"
-assay: {name_in_source: SMART-seq v4, term: EFO:0700016}   # term to be confirmed
-species: "NCBITaxon:10090"
-n_cells: 2187
-dissection:
-  - {term: "UBERON:...", name_in_source: dLGN core}           # one per dissection_roi
-labelsets:
-  - {name: class_label,    origin: AUTHOR, meaning: Broad class}
-  - {name: cluster_label,  origin: AUTHOR, meaning: Published 2021 cluster, parent_labelset: class_label}
-  - {name: dissection_roi, origin: AUTHOR, meaning: Microdissected region the cell was sorted from (an enrichment, not a clean boundary)}
-  - {name: full_genotype,  origin: AUTHOR, meaning: Cre driver used for FACS}
-data_files:
-  - {relpath: GSE182211_mouse_LGN_2021_exon-matrix.csv.gz, location: inputs/datasets/GSE182211_bakken2021/,
-     url: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE182nnn/GSE182211/suppl/GSE182211_mouse_LGN_2021_exon-matrix.csv.gz",
-     sha256: fd6148767afee344aa5c169a2d0e5f271b6de0b4811df03dd9ef1182ef5423cb, keyed_by: gene_symbol, normalisation: raw_counts}
-  - {relpath: GSE182211_mouse_LGN_2021_metadata.csv.gz, location: inputs/datasets/GSE182211_bakken2021/,
-     sha256: c99ab4f2224f357b8c5a8879c53558d40d07594533fa98e388d46bc979f45eee}
-scope_note: 2,187 cells, 16 author clusters, per-cell dissection and Cre driver. Cell-set dataset.
+# taxonomy_meta.yaml
+taxonomy_id: GSE182211_mouse
+taxonomy_name: Bakken 2021 mouse LGN (SMART-seq v4)
+dataset: dataset_GSE182211_mouse          # kb/datasets record
+species_id: NCBITaxon:10090
+level_hierarchy:
+  - {level_name: CLUSTER, rank: 0, labelset: cluster_label, count: 15, is_terminal: true}
+  - {level_name: CLASS,   rank: 1, labelset: class_label,   count: 3}
 ```
 
-`cell_sets.yaml`: the three shapes of set
+```yaml
+# cluster.yaml (two of 15 terms)
+nodes:
+  - id: GSE182211_mouse:LGd
+    name: LGd
+    taxonomy_id: GSE182211_mouse
+    taxonomy_level: CLUSTER
+    definition_basis: PRIOR_TRANSCRIPTOMIC
+    label_origin: AUTHOR
+    parent_hierarchy: [{level: CLASS, name: Glut, node_id: GSE182211_mouse:Glut}]
+    anatomical_location:                  # dissection counts summarised on the term
+      - {id: "UBERON:...", name_in_source: dLGN - Core,  cell_count: 682, cell_ratio: 0.67,
+         sources: [{ref: "PMID:34473054", method: dissection_roi (GEO metadata)}]}
+      - {id: "UBERON:...", name_in_source: dLGN - Shell, cell_count: 330, cell_ratio: 0.33,
+         sources: [{ref: "PMID:34473054", method: dissection_roi (GEO metadata)}]}
+  - id: GSE182211_mouse:GABA4
+    name: GABA4
+    taxonomy_id: GSE182211_mouse
+    taxonomy_level: CLUSTER
+    definition_basis: PRIOR_TRANSCRIPTOMIC
+    label_origin: AUTHOR
+    parent_hierarchy: [{level: CLASS, name: GABA, node_id: GSE182211_mouse:GABA}]
+    anatomical_location:
+      - {id: "UBERON:...", name_in_source: LGv, cell_count: 17, cell_ratio: 0.89, sources: [...]}
+```
+
+DE on a term describes it. `lgd_vs_rest`: Adamts19 (8.3), Eps8l2 (8.2), Car4
+(7.9), Scn4b (7.3). `gaba4_vs_rest`: Syt6 (9.2), Kcng1 (7.4), Grp (6.6).
+That Sox14 is in 95% of GABA4 cells is a fact about the term GABA4; whether
+WMBv1 has a matching type is a taxonomy-to-taxonomy question, which is what the
+AT run answers.
+
+**(b) Observation-selected sets: cell-set nodes.**
+`kb/datasets/dataset_GSE182211_mouse/cell_sets.yaml`
 
 ```yaml
 nodes:
-  # a published cluster
-  - id: bakken2021_lgd
-    name: Bakken 2021 LGd (dLGN glutamatergic)
-    definition_basis: PRIOR_TRANSCRIPTOMIC
-    cell_set: {kind: LABEL, dataset_accession: "GEO:GSE182211", labelset: cluster_label, label: LGd}
-    identification_basis: [CLUSTER_ANNOTATION, ANATOMICAL_DISSECTION]
+  # a dissection
+  - id: bakken2021_dissection_dlgn_shell
+    name: Bakken 2021 cells from the dLGN shell microdissection
+    definition_basis: SELECTED_CELL_SET
+    cell_set: {kind: LABEL, dataset_accession: "GEO:GSE182211", labelset: dissection_roi, label: dLGN - Shell}
+    identification_basis: [ANATOMICAL_DISSECTION]
     label_origin: AUTHOR
-    parent_hierarchy:
-      - {level: class_label, name: Glut, node_id: bakken2021_glut, origin: AUTHOR}
-    runs:
-      - {run_id: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1, kind: AT}
-    anatomical_location:            # from dissection_roi counts, with the paper's caveat
-      - {term: "UBERON:...", name_in_source: dLGN, sources: [{ref: "PMID:34473054", quote_key: 237389962_45eeb70e}]}
+    notes: >-
+      An enrichment, not a boundary (the paper). 539 cells: LGd 330, Chrna2 95,
+      GABA6 30, GABA5 20, Oligo 29, other 35.
 
-  # a cluster ∩ a dissection
+  # the same dissection, within one cluster
   - id: bakken2021_lgd_shell
-    name: Bakken 2021 LGd cells from the dLGN shell dissection
-    definition_basis: PRIOR_TRANSCRIPTOMIC
+    name: Bakken 2021 LGd cells from the dLGN shell microdissection
+    definition_basis: SELECTED_CELL_SET
     cell_set:
       kind: FILTER
       dataset_accession: "GEO:GSE182211"
       where:
-        - {labelset: cluster_label,  label: LGd}
-        - {labelset: dissection_roi, label: dLGN - Shell}
+        - {labelset: dissection_roi, label: dLGN - Shell}   # the observation
+        - {labelset: cluster_label,  label: LGd}            # = within
+    within: [GSE182211_mouse:LGd]
     identification_basis: [ANATOMICAL_DISSECTION]
     label_origin: DERIVED_GROUPING
-    parent_hierarchy:
-      - {level: cluster_label, name: LGd, node_id: bakken2021_lgd, origin: AUTHOR}
     runs:
       - {run_id: at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1, kind: AT}
-
-  # a union of published clusters
-  - id: bakken2021_lgv_igl_gaba
-    name: Bakken 2021 LGv/IGL GABAergic clusters (GABA3-6)
-    definition_basis: PRIOR_TRANSCRIPTOMIC
-    cell_set:
-      kind: ANY_OF
-      members:
-        - {kind: LABEL, dataset_accession: "GEO:GSE182211", labelset: cluster_label, label: GABA3}
-        - {kind: LABEL, dataset_accession: "GEO:GSE182211", labelset: cluster_label, label: GABA4}
-        - {kind: LABEL, dataset_accession: "GEO:GSE182211", labelset: cluster_label, label: GABA5}
-        - {kind: LABEL, dataset_accession: "GEO:GSE182211", labelset: cluster_label, label: GABA6}
-    identification_basis: [CLUSTER_ANNOTATION]
-    label_origin: DERIVED_GROUPING
-    parent_hierarchy:
-      - {level: class_label, name: GABA, node_id: bakken2021_gaba, origin: AUTHOR}
-    runs:
-      - {run_id: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1, kind: AT}
+      - {run_id: de_run_20261204_bakken2021_lgn_de, kind: DE}
 ```
 
-Each member (`bakken2021_gaba3` … `gaba6`) lists the union in its
-`parent_hierarchy` with `origin: DERIVED_GROUPING`, and the class above it
-with `origin: AUTHOR`.
+DE between observation sets is a test. `lgd_shell_vs_lgd_core` (same
+cluster, different dissection): **Necab1 (3.0)**, Mgat4c (2.2), Trhde (2.0),
+Tnc (2.7), Chrm2 (1.7). The reverse: Scnn1a (3.0), Foxp2 (1.9), Etl4 (2.3).
+Necab1 is a literature shell marker, so the dissection supports it. Leaky
+dissection dilutes such differences; it does not create them.
 
-Today's eight Bakken `at_source_sets` entries become correspondence edges to
-these nodes:
+**(c) Today's eight `at_source_sets` entries become:**
 
-| Classical node | Cell-set node | Predicate |
-|---|---|---|
-| dlgn_relay_neuron | bakken2021_lgd | exactMatch |
-| dlgn_core_relay_neuron / dlgn_shell_relay_neuron | bakken2021_lgd_core / _shell | PartialOverlapMatch |
-| dlgn_gabaergic_interneuron | bakken2021_dlgn_gaba (Chrna1-3 union) | exactMatch |
-| lgv_igl_gabaergic_neuron | bakken2021_lgv_igl_gaba | narrowMatch |
-| vlgn_gabaergic_neuron | bakken2021_gaba3, _gaba5 (narrowMatch); _gaba4 (PartialOverlapMatch) | |
+| Classical node | Target | Kind | Correspondence |
+|---|---|---|---|
+| dlgn_relay_neuron | GSE182211_mouse:LGd | term | EXACT |
+| dlgn_core_relay_neuron | bakken2021_lgd_core | cell set | PARTIAL |
+| dlgn_shell_relay_neuron | bakken2021_lgd_shell | cell set | PARTIAL |
+| dlgn_gabaergic_interneuron | :Chrna1, :Chrna2, :Chrna3 | 3 terms | SUPERSET each |
+| lgv_igl_gabaergic_neuron | :GABA3, :GABA4, :GABA5, :GABA6 | 4 terms | SUPERSET each |
+| vlgn_gabaergic_neuron | :GABA3, :GABA5 (SUPERSET); :GABA4 (PARTIAL) | terms | |
+
+No union node for Chrna1-3 or GABA3-6. The AT runs that pooled them keep the
+pool as ANY_OF in their manifest.
 
 ### 4.2 Phillips 2019 (GEO:GSE133912)
 
-GEO `thal_singlecell_metadata.csv`, 1,972 cells (20 flagged `is_ODC`). AUTHOR
-fields: `Projection` (Motor 484, Visual 435, Prefrontal 388, Auditory 380,
-Somatosensory 285), `cluster` (17, nested in Projection: Mot_1-4, Vis_1-3, …),
-`joint_cluster` (9 across systems). No field records the nucleus dissected.
+**The data.** 1,952 cells (20 oligodendrocytes removed), each retrogradely
+labelled from one of five cortical areas. The authors then clustered each
+projection system separately (`cluster`: Mot_1-4, Som_1-3, Vis_1-3, Aud_1-3,
+Pfr_1-4) and all cells together (`joint_cluster` 1-9). The joint clusters
+against projection:
+
+| joint_cluster | Aud | Mot | Pfr | Som | Vis |
+|---|---|---|---|---|---|
+| 3 | 3 | 19 | 3 | 0 | **313** |
+| 5 | **289** | 7 | 29 | 1 | 5 |
+| 7 | 5 | 26 | **212** | 0 | 16 |
+| 9 | 0 | 0 | **99** | 0 | 0 |
+| 2 | 1 | **157** | 14 | **133** | 7 |
+| 4 | 3 | **190** | 2 | 66 | 2 |
+| 1, 6, 8 | mixed | | | | |
+
+Here the relationship is the other way round from Bakken: clusters were made
+inside observation sets.
+
+**(a) Observation-selected sets: cell-set nodes.**
 
 ```yaml
 nodes:
   - id: phillips2019_visual
-    name: Phillips 2019 visual-cortex-projecting thalamic neurons
-    definition_basis: PRIOR_TRANSCRIPTOMIC
+    name: Phillips 2019 thalamic neurons retrogradely labelled from visual cortex
+    definition_basis: SELECTED_CELL_SET
     cell_set: {kind: LABEL, dataset_accession: "GEO:GSE133912", labelset: Projection, label: Visual}
     identification_basis: [RETROGRADE_LABEL]
     label_origin: AUTHOR
-    parent_hierarchy:
-      - {level: Projection, name: cortex-projecting (all 5 systems), node_id: phillips2019_all, origin: DERIVED_GROUPING}
+    anatomical_location:
+      - {name_in_source: visual cortex, location_type: AXON_TARGET,    # #213
+         sources: [{ref: "PMID:31527803", quote_key: 202579938_...}]}
     runs:
       - {run_id: at_run_20261115_phillips2019_projection_mmc_wmbv1, kind: AT}
-    anatomical_location:
-      - name_in_source: visual cortex
-        location_type: AXON_TARGET          # the injection site; #213
-        sources: [{ref: "PMID:31527803", quote_key: 202579938_...}]
-    notes: Nuclei dissected are not recorded; LG/LP is inferred from the authors' code.
+      - {run_id: de_run_20261204_phillips2019_projection_de, kind: DE}
+    notes: Nuclei dissected are not recorded. Visual cells are all in one library batch (date_lib 2/21/2018).
+
+  - id: phillips2019_cortex_projecting
+    name: Phillips 2019 thalamic neurons projecting to any of five cortical areas
+    definition_basis: SELECTED_CELL_SET
+    cell_set:
+      kind: ANY_OF            # a union of observation sets is still one
+      members:
+        - {kind: LABEL, dataset_accession: "GEO:GSE133912", labelset: Projection, label: Motor}
+        - ...                 # Somatosensory, Visual, Auditory, Prefrontal
+    identification_basis: [RETROGRADE_LABEL]
+    label_origin: DERIVED_GROUPING
 ```
 
-The per-system clusters (`Vis_1` … `Vis_3`) are child nodes with
-`parent_hierarchy` → `phillips2019_visual` (AUTHOR). The union
-`phillips2019_all` takes today's `thalamic_glutamatergic_projection_neuron`
-entry (narrowMatch). New correspondences become possible, e.g.
-`dlgn_relay_neuron` ↔ `phillips2019_visual` (PartialOverlapMatch: Visual also
-contains LP cells), which carries **projection** evidence to the dLGN node.
+**(b) The clusters: a small taxonomy** `GSE133912`, two levels that are not
+nested in each other: `cluster` (17) and `joint_cluster` (9).
+
+```yaml
+  - id: GSE133912:Vis_2
+    name: Vis_2
+    taxonomy_level: CLUSTER
+    definition_basis: PRIOR_TRANSCRIPTOMIC
+    label_origin: AUTHOR
+    clustered_within: phillips2019_visual     # clustered inside the projection set
+  - id: GSE133912:joint_3
+    name: joint cluster 3
+    taxonomy_level: JOINT_CLUSTER
+    definition_basis: PRIOR_TRANSCRIPTOMIC
+    label_origin: AUTHOR
+    anatomical_location:                      # projection counts summarised on the term
+      - {name_in_source: visual cortex, location_type: AXON_TARGET, cell_count: 313, cell_ratio: 0.93,
+         sources: [{ref: "PMID:31527803", method: Projection (GEO metadata)}]}
+```
+
+**What the DE runs say.** Projection sets are a test, but only once batch is
+held fixed. `visual_vs_rest` top genes are Hcrt (4.4), Sparcl1, Tenm2 and then
+ribosomal and mitochondrial genes (Rplp1, Rpl38, Cox8a): batch. Within the
+2/21/2018 libraries, `visual_lib20180221_vs_others`: Sparcl1 (2.7), Tenm2
+(1.7), Ptn (2.3), Tenm3 (2.1), Cntn5 (2.8), Zic1 (1.6). Somatosensory within
+its batch: Rgs4 (2.5), Pcp4 (1.4), Cnih3 (3.5), **Prkcd** (2.2), Nr2f2 (3.1);
+Prkcd is a literature VPM/VB marker, so projection supports it.
+
+**(c) Correspondences.** thalamic_glutamatergic_projection_neuron →
+`phillips2019_cortex_projecting` (SUPERSET). New: dlgn_relay_neuron →
+`phillips2019_visual` (PARTIAL: Visual includes LP cells), which brings
+**projection** evidence to the dLGN node.
+
+### 4.3 What #318 reports, by kind
+
+`marker-check` labels each source value with the kind of set it came from:
+
+| Node | Source set | Kind | Reads as |
+|---|---|---|---|
+| dlgn_shell_relay_neuron | bakken2021_lgd_shell vs lgd_core | dissection within cluster | test: Necab1 supported |
+| dlgn_relay_neuron | GSE182211_mouse:LGd | cluster | descriptive: Pvalb, Calb1 present in the cluster |
+| lgv_igl_gabaergic_neuron | :GABA3-6 | clusters | descriptive: Sox14 in GABA4/6 only, absent on the AT target (a mapping question) |
+| ventrobasal relay (if curated) | phillips2019_somatosensory, within batch | retrograde | test: Prkcd supported |
+
+The panel specs (`inputs/datasets/*/de_panel.yaml`) gain `selection:
+OBSERVATION | CLUSTER | DERIVED_FROM_EXPRESSION` per cell set; in the run
+store it goes into each `RunCellSet`'s notes until the schema has a slot.
 
 ## 5. Open questions for review
 
-1. The §1 rule of thumb for "cell-set dataset vs taxonomy".
-2. One `IdentificationBasis` enum shared with the marker rubric, or two.
-3. Whether the correspondence edge lives in the classical node's graph file
-   (as above) or with the dataset.
-4. `runs` on the node vs resolving AT by `cell_set` key at read time. Principle
-   3 says reference directly; the cost is updating nodes when runs are added.
-5. The three `LabelOrigin` values (§3.2), in particular whether
-   `DERIVED_FROM_EXPRESSION` nodes belong in the KB at all or only in AT runs.
+1. Is "how the cells were chosen" the right line, with small cluster sets
+   always ingested as taxonomies (§1)?
+2. `SELECTED_CELL_SET` as a new `definition_basis` (§3.1), or a separate class.
+3. Small-taxonomy ids without CCN accessions: `{dataset}:{label}` (§3.5).
+4. Observation counts on taxonomy terms (dissection on Bakken, projection on
+   Phillips joint clusters): in `anatomical_location` with `cell_count`, as
+   WMBv1 MERFISH counts, or a separate slot.
+5. `within` and `clustered_within`: both needed, or one relation read both
+   ways?
+6. Where the correspondence edge lives (classical graph file, as above, or
+   with the dataset); `runs` on the node vs lookup by `cell_set` key.
