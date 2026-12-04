@@ -164,10 +164,6 @@ nodes:
               retracted 247159795_f4eefc59 (ASTA misattribution; quote recheck
               2026-12-04). Indexed text keeps OCR errors ("mjected", "~n").
             added_by: "vlgn_quote_recheck_20261204"
-      - id: MBA:701
-        label: "Vestibular nuclei"
-        name_in_source: "vestibular nuclei"
-        compartment: AXON_TARGET
       - id: MBA:797
         label: "Zona incerta"
         name_in_source: "zona incerta"
@@ -207,12 +203,27 @@ nodes:
             added_by: "vlgn_quote_recheck_20261204"
       - id: MBA:347
         label: "Subparaventricular zone"
-        name_in_source: "subparaventricular zone"
+        name_in_source: "subparaventricular area"
         compartment: AXON_TARGET
-      - id: MBA:689
-        label: "Ventrolateral preoptic nucleus"
-        name_in_source: "ventrolateral preoptic area"
-        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:9454860"
+            method: "PHA-L anterograde tracing of lateral geniculate efferents into the hypothalamus"
+            scope: "species not stated in the abstract; PHA-L injection in the lateral geniculate, cell type not identified"
+            quote_key: "17373858_eca904b5"
+            support: WEAK
+            notes: >
+              Abstract only (no open full text). The injection site is named
+              only as the lateral geniculate; see 17373858_ea5d196c for the
+              retrograde labelling restricted to the IGL. Not traced from
+              GABAergic cells specifically.
+            added_by: "vlgn_followup_20261204"
+          - ref: "PMID:9454860"
+            method: "retrograde fluorogold from the hypothalamic projection sites labels perikarya only in the IGL"
+            scope: "species not stated in the abstract; IGL, cell type not identified (perikarya with infolded nuclei)"
+            quote_key: "17373858_ea5d196c"
+            support: WEAK
+            notes: "Abstract only (no open full text). Places the source of these hypothalamic efferents in the IGL part of the pooled node, not the vLGN."
+            added_by: "vlgn_followup_20261204"
       - id: MBA:186
         label: "Lateral habenula"
         name_in_source: "lateral habenula (LHb)"
@@ -368,12 +379,16 @@ nodes:
         symbol: "Sox14"
         sources:
           - ref: "PMID:36280260"
-            marker_type: NOT_STATED
-            method: "statement citing prior work (thalamic GABAergic projection neurons can be defined by Sox14 expression); assay not named in quote"
-            scope: "mouse thalamic GABAergic projection neurons — the Sox14+ component of IGL/LGv"
-            quote_key: "247159795_78658d85"
-            notes: "Replaces retracted 247159795_aeeef91c (ASTA misattribution; quote recheck 2026-12-04)."
-            added_by: "vlgn_quote_recheck_20261204"
+            marker_type: TRANSGENE_REPORTER
+            method: "Sox14Gfp/+ reporter line used to label the thalamic IGL/LGv lineage (Results, Fig. 1D-G)"
+            scope: "mouse IGL and LGv — the thalamic-lineage (Sox14+) component of the pooled node only"
+            quote_key: "247159795_22435433"
+            notes: >
+              Replaces a NOT_STATED source citing 247159795_78658d85 (a statement
+              citing prior work, no assay named); marker assay upgrade #340,
+              2026-12-04. The same quote shows the prethalamic lineage
+              (Dlx5/6Cre) in IGL/LGv alongside the Sox14+ one.
+            added_by: "vlgn_followup_20261204"
           - ref: "PMID:36280260"
             marker_type: TRANSGENE_REPORTER
             method: "Sox14Gfp and Sox14Cre lines used to restrict labelling to neurons of thalamic origin in IGL/LGv"
@@ -381,9 +396,6 @@ nodes:
             quote_key: "247159795_5d3817a9"
             notes: "Replaces retracted 247159795_0eefb318 (ASTA misattribution; quote recheck 2026-12-04)."
             added_by: "vlgn_quote_recheck_20261204"
-      - name_in_source: "Gata2"
-        ncbi_gene_id: "NCBIGene:14461"
-        symbol: "Gata2"
     at_source_sets:
       - dataset_accession: GEO:GSE182211
         source_label: LGv/IGL GABA (GABA3-6)
@@ -463,21 +475,40 @@ nodes:
 
       SPECIES: species left null; evidence is mouse.
 
-      MARKER COVERAGE (vLGN GABA report, 2026-11-25): Sox14 and Gata2 were
-      added from Brock et al. 2022 (PMID:36280260), superseding the MARKERS
-      note above. Sox14 marks the thalamic-lineage component; IGL and LGv
-      each also have a prethalamic (ventral) developmental origin (quote
-      247159795_b5f78b2f) whose Sox14/Gata2 status is not stated, so these
-      markers may not cover the whole pooled population.
+      MARKER COVERAGE (vLGN GABA report, 2026-11-25): Sox14 was added from
+      Brock et al. 2022 (PMID:36280260), superseding the MARKERS note above.
+      Sox14 marks the thalamic-lineage component. IGL and LGv each also have
+      a prethalamic (ventral) developmental origin (quote 247159795_b5f78b2f),
+      labelled by Dlx5/6Cre rather than Sox14Gfp (quote 247159795_22435433),
+      so Sox14 does not cover the whole pooled population.
 
-      RETRACTED (quote recheck 2026-12-04, research/thalamus/
-      survey_2026-12-04_vlgn-quote-recheck/quote_check.json): seven quotes
-      the vLGN_GABA ASTA report filed under Brock et al. 2022 are not in that
-      paper, and no source was found. Claims left with NO VERIFIED SOURCE
-      (no sources listed): Gata2 as a defining marker (the edges' marker_Gata2
-      comparisons still use it); axon targets vestibular nuclei,
-      subparaventricular zone and ventrolateral preoptic nucleus. The SCN
-      target is now supported by few fibers at the SCN edge (Brock et al.)
+      RETRACTED, then resolved (quote recheck and follow-up 2026-12-04, #338;
+      research/thalamus/followup_2026-12-04_vlgn/yield.tsv). Seven quotes the
+      vLGN_GABA ASTA report filed under Brock et al. 2022 are not in that
+      paper. Resolution of the claims that rested only on them:
+
+      GATA2 removed as a defining marker. No source places Gata2 in mature
+      LGv/IGL neurons. Searched: full text of Brock 2022, Jager 2016, Jager
+      2021, Sabbagh 2020, Stebbins 2026 and Bakken 2021; 6 Asta snippet
+      searches. Delogu 2012 has no open full text and Virolainen 2012 is not
+      indexed. Jager et al. 2016 (PMID:27929058) describe Gata2 only in
+      embryonic pTh-R progenitors, transiently co-expressed with Sox14 on cell
+      cycle exit. The WMBv1 edges below had marker_Gata2 comparisons (Gata2
+      high in the LGv clusters, cohort percentile 0.95-0.99); these were
+      refreshed away with the marker. Atlas expression alone cannot restore it
+      (it needs a literature source).
+
+      VESTIBULAR NUCLEI and VENTROLATERAL PREOPTIC NUCLEUS removed as axon
+      targets; no tracing source found. Reviews (Monavarfeshani et al. 2017;
+      Sabbagh et al. 2020) say vLGN/IGL efferents serve "vestibular function"
+      but name no vestibular nucleus.
+
+      SUBPARAVENTRICULAR ZONE restored, WEAK: Horvath 1998 (PMID:9454860,
+      abstract only) traced lateral geniculate efferents to the
+      subparaventricular area. Retrograde labelling from there was confined
+      to the IGL.
+
+      The SCN target is supported by few fibers at the SCN edge (Brock et al.)
       and prior tracing, not by "dense fibers". Brock et al. 2022 do not
       report the morphology "sparse local arborization with a main
       projection extending ventrally"; it was dropped from the description.
@@ -628,11 +659,6 @@ edges:
         node_b_value: 'Sox14: 5.60; cohort_pct 0.952; atlas category: DEFINING'
         alignment: CONSISTENT
         notes: val=5.60; cohort percentile 0.952; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Gata2
-        node_a_value: Gata2 — defining marker
-        node_b_value: 'Gata2: 5.34; cohort_pct 0.988'
-        alignment: CONSISTENT
-        notes: 'val=5.34; cohort percentile 0.988; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
     caveats: []
     discovery_score:
       score: 7
@@ -749,11 +775,6 @@ edges:
         node_b_value: 'Sox14: 3.56; cohort_pct 0.774; atlas category: TF'
         alignment: CONSISTENT
         notes: val=3.56; cohort percentile 0.774; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Gata2
-        node_a_value: Gata2 — defining marker
-        node_b_value: 'Gata2: 4.22; cohort_pct 0.976'
-        alignment: CONSISTENT
-        notes: val=4.22; cohort percentile 0.976; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 6
@@ -870,11 +891,6 @@ edges:
         node_b_value: 'Sox14: 5.31; cohort_pct 0.940; atlas category: TF'
         alignment: CONSISTENT
         notes: val=5.31; cohort percentile 0.940; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Gata2
-        node_a_value: Gata2 — defining marker
-        node_b_value: 'Gata2: 3.97; cohort_pct 0.952'
-        alignment: CONSISTENT
-        notes: val=3.97; cohort percentile 0.952; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 6
@@ -991,11 +1007,6 @@ edges:
         node_b_value: 'Sox14: 3.28; cohort_pct 0.750; atlas category: TF'
         alignment: CONSISTENT
         notes: val=3.28; cohort percentile 0.750; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Gata2
-        node_a_value: Gata2 — defining marker
-        node_b_value: 'Gata2: 3.99; cohort_pct 0.964'
-        alignment: CONSISTENT
-        notes: val=3.99; cohort percentile 0.964; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 6
@@ -1112,11 +1123,6 @@ edges:
         node_b_value: 'Sox14: 5.31; cohort_pct 0.929; atlas category: TF'
         alignment: CONSISTENT
         notes: val=5.31; cohort percentile 0.929; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Gata2
-        node_a_value: Gata2 — defining marker
-        node_b_value: 'Gata2: 2.52; cohort_pct 0.786'
-        alignment: CONSISTENT
-        notes: 'val=2.52; cohort percentile 0.786; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
     caveats: []
     discovery_score:
       score: 5
@@ -1224,11 +1230,6 @@ edges:
         node_b_value: 'Sox14: 3.39; cohort_pct 0.833; child-coverage 1.000'
         alignment: CONSISTENT
         notes: val=3.39; cohort percentile 0.833; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Gata2
-        node_a_value: Gata2 — defining marker
-        node_b_value: 'Gata2: 3.35; cohort_pct 0.867; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=3.35; cohort percentile 0.867; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 6
@@ -1344,11 +1345,6 @@ edges:
         node_b_value: 'Sox14: 0.16; cohort_pct 0.700; child-coverage 0.500'
         alignment: CONSISTENT
         notes: val=0.16; cohort percentile 0.700; child-cluster coverage 0.500; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Gata2
-        node_a_value: Gata2 — defining marker
-        node_b_value: 'Gata2: 2.94; cohort_pct 0.833; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=2.94; cohort percentile 0.833; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 5
@@ -1464,11 +1460,6 @@ edges:
         node_b_value: 'Sox14: 4.23; cohort_pct 0.933; child-coverage 1.000'
         alignment: CONSISTENT
         notes: 'val=4.23; cohort percentile 0.933; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.929)'
-      - property: marker_Gata2
-        node_a_value: Gata2 — defining marker
-        node_b_value: 'Gata2: 1.80; cohort_pct 0.733; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=1.80; cohort percentile 0.733; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 5
@@ -1578,11 +1569,6 @@ edges:
         node_b_value: 'Sox14: 4.14; cohort_pct 0.900; child-coverage 1.000; atlas category: DEFINING'
         alignment: CONSISTENT
         notes: val=4.14; cohort percentile 0.900; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Gata2
-        node_a_value: Gata2 — defining marker
-        node_b_value: 'Gata2: 1.65; cohort_pct 0.700; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=1.65; cohort percentile 0.700; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 5
@@ -1692,11 +1678,6 @@ edges:
         node_b_value: 'Sox14: 5.46; cohort_pct 0.967; child-coverage 1.000'
         alignment: CONSISTENT
         notes: val=5.46; cohort percentile 0.967; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Gata2
-        node_a_value: Gata2 — defining marker
-        node_b_value: 'Gata2: 0.35; cohort_pct 0.667; child-coverage 0.909'
-        alignment: CONSISTENT
-        notes: val=0.35; cohort percentile 0.667; child-cluster coverage 0.909; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: AMBIGUOUS_MAPPING
         description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
@@ -1799,11 +1780,6 @@ edges:
         node_b_value: 'Sox14: 2.53; cohort_pct 0.833; child-coverage 0.833'
         alignment: CONSISTENT
         notes: val=2.53; cohort percentile 0.833; child-cluster coverage 0.833; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Gata2
-        node_a_value: Gata2 — defining marker
-        node_b_value: 'Gata2: 3.01; cohort_pct 0.833; child-coverage 1.000'
-        alignment: CONSISTENT
-        notes: val=3.01; cohort percentile 0.833; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
         description: The source group pools four published transcriptomic clusters (GABA3, GABA4, GABA5, GABA6) from LGv and IGL; transfer peaks at subclass level and splits across subclasses, and within this subclass the cells scatter over several supertypes and clusters.
@@ -1927,11 +1903,6 @@ edges:
         node_b_value: 'Sox14: 0.03; cohort_pct 0.583'
         alignment: DISCORDANT
         notes: val=0.03; below MIN_DETECTABLE (0.1); cohort percentile 0.583; atlas expression from precomputed_stats_ABC_revision_230821.h5
-      - property: marker_Gata2
-        node_a_value: Gata2 — defining marker
-        node_b_value: 'Gata2: 0.02; cohort_pct 0.417'
-        alignment: DISCORDANT
-        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.417; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: MARKER_NOT_SPECIFIC
         description: Sox14 and Gata2 are both below the minimum detectable level on this subclass; the classical markers were established on the pTH-R-derived population only.
