@@ -1,0 +1,83 @@
+id: GSE208707
+record_type: Dataset
+accessions:
+- GEO:GSE208707
+describing_paper: PMID:36867023
+authors:
+- Claire Gao
+- Chiraag A. Gohel
+- Yan Leng
+- et al.
+year: 2023
+title: Molecular and spatial profiling of the paraventricular nucleus of the thalamus
+assay: 10x Chromium single-nucleus 3' RNA-seq
+species: NCBITaxon:10090
+n_cells: 20503
+dissection:
+- id: UBERON:0001920
+  label: paraventricular nucleus of thalamus
+  name_in_source: punches through the whole antero-posterior PVT, with surrounding tissue
+  sources:
+  - ref: PMID:36867023
+    method: punches covered the whole AP extent; 4 mice pooled per sample
+    scope: adult mouse PVT punches, 10x snRNA-seq
+    quote_key: 251021326_4907d87c
+  - ref: PMID:36867023
+    method: punches included PVT and surrounding regions
+    scope: adult mouse PVT punches, 10x snRNA-seq
+    quote_key: 251021326_d05bfedf
+labelsets:
+- name: cluster.ids
+  kind: CLUSTER
+  origin: AUTHOR
+  taxonomy_id: GSE208707
+  meaning: 'Phase-1 clusters: Neurons (1)-(8) and non-neuronal classes.'
+  sources:
+  - ref: PMID:36867023
+    method: phase-1 clusters assigned to cell types
+    scope: adult mouse PVT punches, 10x snRNA-seq
+    quote_key: 251021326_b273b5ee
+  - ref: PMID:36867023
+    method: Neurons (1)-(8) re-clustered in phase 2
+    scope: adult mouse PVT punches, 10x snRNA-seq
+    quote_key: 251021326_ab20a3df
+- name: derived_pvt
+  kind: CLUSTER
+  origin: DERIVED_FROM_EXPRESSION
+  taxonomy_id: GSE208707
+  meaning: Our PVT1-5 / MD / IMD / Hb / BSTpr / unassigned labels for the 10,307 neuron nuclei.
+  notes: 'Not a GEO column: labels_pvt_clusters.json in at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1.'
+- name: Sex
+  kind: TECHNICAL
+  meaning: Sex of the pooled animals (per sample).
+  sources:
+  - ref: PMID:36867023
+    method: 7,501 female nuclei added in revision
+    scope: adult mouse PVT punches, 10x snRNA-seq
+    quote_key: 251021326_c48ad581
+  - ref: PMID:36867023
+    method: sex differences not examined
+    scope: adult mouse PVT punches, 10x snRNA-seq
+    quote_key: 251021326_26212d54
+- name: sample
+  kind: TECHNICAL
+  meaning: Library sample (10).
+data_files:
+- relpath: inputs/datasets/GSE208707_gao2023/GSE208707_allnuclei_matrix.mtx.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208707/suppl/GSE208707_allnuclei_matrix.mtx.gz
+  keyed_by: matrix
+- relpath: inputs/datasets/GSE208707_gao2023/GSE208707_allnuclei_genes.tsv.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208707/suppl/GSE208707_allnuclei_genes.tsv.gz
+  keyed_by: gene_symbol
+- relpath: inputs/datasets/GSE208707_gao2023/GSE208707_allnuclei_barcodes.tsv.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208707/suppl/GSE208707_allnuclei_barcodes.tsv.gz
+  keyed_by: cell
+- relpath: inputs/datasets/GSE208707_gao2023/GSE208707_allnuclei_metadata.csv.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208707/suppl/GSE208707_allnuclei_metadata.csv.gz
+  keyed_by: cell
+scope_note: 'No per-nucleus observation: every sample is a whole-PVT punch (aPVT/pPVT not separated).
+  Author clusters: GSE208707; our derived labels: GSE208707. Cell-set nodes: groupings of derived labels
+  named by existing at_source_sets.'
+notes: 'Paper vs deposit: figure legends are pre-revision (13,220 male nuclei, 14 clusters); the text
+  says 5,737 PVT nuclei but a supplementary UMAP shows 4,067. 10x chemistry and punch coordinates are
+  not stated.'
