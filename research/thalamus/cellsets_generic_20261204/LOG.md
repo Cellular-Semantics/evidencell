@@ -312,7 +312,7 @@ file`); it wants the DB path. The skill text gives the id form.
 - Kapustina "ATN" (all 912 QC cells) has **no** source_node: it is a whole
   dissection, which cannot be a node, and it is not a cluster. Left unlinked;
   stated here and in the review.
-- `source_node` now set on 22 of 23 declared thalamus at_source_sets.
+- `source_node` now set on 24 of 25 declared thalamus at_source_sets.
 - Grounding JSON `source_method` values were free text ("Europe PMC REST
   fullTextXML (PMC…) -> …"); `add_quotes.py` maps by prefix. The PDF-derived
   Kapustina text needed whitespace-normalised matching (pdftotext breaks lines
@@ -345,3 +345,13 @@ DERIVED_FROM_EXPRESSION`.
   1604) is already answered by existing runs; the corrected SCP344 label file
   (row-shift fixed) lives in `research/thalamus/annotation_transfer/li2020_trn/`,
   which is not in this checkout. Decision: report from existing runs only.
+
+## 4. Review
+
+Written as `review.md`. Drafting it surfaced three wrong numbers (links
+22/23 → 24/25; quotes 64 → 69; an LP-vs-LGd gene count summed over a
+direction that wasn't run), corrected by recounting from the files. No
+further analysis was added at the review stage: the remaining gaps (LD
+selection, core/shell position, IGL NPY reporter, Kapustina per-cell labels)
+need data this checkout doesn't have, so another grouping or contrast would
+not change a conclusion. Stopped there.
