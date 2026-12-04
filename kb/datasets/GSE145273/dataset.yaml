@@ -1,0 +1,44 @@
+id: GSE145273
+record_type: Dataset
+accessions:
+- GEO:GSE145273
+- SCP:SCP344
+describing_paper: PMID:32699411
+authors:
+- Li YQ
+- Lopez-Huerta VG
+- Adiconis X
+year: 2020
+title: Distinct subnetworks of the thalamic reticular nucleus
+assay: plate-based full-length single-nucleus RNA-seq (Smart-seq2), FACS-sorted nuclei
+species: NCBITaxon:10090
+n_cells: 671
+labelsets:
+- name: Type
+  kind: CLUSTER
+  origin: AUTHOR
+  taxonomy_id: GSE145273
+  meaning: Spp1+ / Ecel1+ / DP / DN segment of the TRN gradient, from Broad Single Cell Portal SCP344
+    (not in GEO). Assigned by whether Spp1 or Ecel1 is expressed, refined by a classifier.
+  sources:
+  - ref: PMID:32699411
+    method: classification on Spp1/Ecel1 expression
+    scope: segments of the TRN gradient
+    quote_key: 220696191_0b571f21
+  - ref: PMID:32699411
+    method: snRNA-seq
+    scope: segment counts
+    quote_key: 220696191_bc95ee5f
+  notes: 'A binarised call on Spp1 and Ecel1 expression: Spp1/Ecel1 expression on these labels is not
+    evidence about them. SCP344 cell names are offset one row against Type; see at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1.'
+data_files:
+- relpath: GSE145273_li2020/GSE145273_TPM.TRN.tsv.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE145nnn/GSE145273/suppl/
+  keyed_by: gene_symbol
+  normalisation: ln(TPM+1)
+scope_note: 'No observation column for the sequenced nuclei: Pvalb-tdTomato only guided the TRN dissection
+  and FACS gated on a DNA dye (± NeuN). Projection (FO vs HO) was shown by retrograde tracing plus FISH
+  in separate animals. Type values are small-taxonomy terms; their union is the TRN Pvalb+ cluster.'
+notes: Female mice, 13-15 weeks. The GEO "TRN" table also holds 383 control nuclei from thalamus and globus
+  pallidus; the Type labels exclude them. Patch-seq cells (GEO 95, paper 76) carry position and physiology
+  only in Extended Data Fig. 5a, not per cell in a deposit.

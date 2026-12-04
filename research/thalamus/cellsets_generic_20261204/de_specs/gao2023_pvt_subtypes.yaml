@@ -1,0 +1,24 @@
+# Q6: KB markers on Gao's re-derived PVT1-5. Labels were assigned from the paper's
+# top-30 Supp. 1c DEGs per type: expression of those genes here is not evidence.
+dataset_accession: GEO:GSE208707
+dataset_name: Gao 2023 PVT and neighbouring neurons, 10x snRNA-seq
+taxon: NCBITaxon:10090
+gene_table: CCN20230722
+matrices:
+  - inputs/datasets/GSE208707_gao2023/gao2023_neurons_symbols.h5ad
+metadata:
+  - path: research/thalamus/cellsets_generic_20261204/derived_labels/gao2023_derived_pvt_subtype.csv
+    cell_id_column: cell_id
+    origin: DERIVED_FROM_EXPRESSION
+    notes: Labels of at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1 (labels_pvt_clusters.json). The h5ad is the 10,307 phase-1 neurons with >1000 genes, raw integer counts, built by that run's build_gao2023_h5ad.py.
+rest_description: All other neuronal nuclei of the dataset.
+cell_sets:
+  - {id: pvt1, kind: LABEL, labelset: derived_pvt_subtype, label: PVT1}
+  - {id: pvt2, kind: LABEL, labelset: derived_pvt_subtype, label: PVT2}
+  - {id: pvt3, kind: LABEL, labelset: derived_pvt_subtype, label: PVT3}
+  - {id: pvt4, kind: LABEL, labelset: derived_pvt_subtype, label: PVT4}
+  - {id: pvt5, kind: LABEL, labelset: derived_pvt_subtype, label: PVT5}
+pairwise:
+  - [pvt1, pvt2, pvt3, pvt4, pvt5]
+limit_per_ranking: 100
+max_pvalue: 0.01

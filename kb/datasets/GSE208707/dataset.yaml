@@ -1,0 +1,79 @@
+id: GSE208707
+record_type: Dataset
+accessions:
+- GEO:GSE208707
+describing_paper: PMID:36867023
+authors:
+- Gao C
+- Gohel CA
+- Leng Y
+year: 2023
+title: Molecular and spatial profiling of the paraventricular nucleus of the thalamus
+assay: 10x Chromium 3′ single-nucleus RNA-seq
+species: NCBITaxon:10090
+n_cells: 20503
+labelsets:
+- name: sample
+  kind: TECHNICAL
+  meaning: Library (4 male, 6 female); each pools punches from 4 mice. 875–7,213 nuclei per sample.
+- name: Sex
+  kind: TECHNICAL
+  meaning: Donor sex; nested in sample. Female samples were added in revision.
+- name: cluster.ids
+  kind: CLUSTER
+  origin: AUTHOR
+  taxonomy_id: GSE208707
+  meaning: Phase-1 clusters of all cell types (Neurons (1)–(8), glia). Deposited.
+  sources:
+  - ref: PMID:36867023
+    method: three-phase clustering
+    scope: phase 1 all cell types
+    quote_key: 251021326_f1bff4bc
+- name: derived_region
+  kind: CLUSTER
+  origin: DERIVED_FROM_EXPRESSION
+  taxonomy_id: GSE208707
+  meaning: PVT vs neighbour neurons (MD, IMD, Hb, BSTpr), re-derived in at_run_20261126_gao2023_pvt_pooled_mmc_wmbv1
+    from the paper's identity markers. Not deposited.
+  sources:
+  - ref: PMID:36867023
+    method: snRNA-seq clustering
+    scope: PVT neurons = phase-2 clusters 0, 2, 3, 4
+    quote_key: '251021326_53552377'
+- name: derived_pvt_ap
+  kind: CLUSTER
+  origin: DERIVED_FROM_EXPRESSION
+  taxonomy_id: GSE208707
+  parent_labelset: derived_region
+  meaning: 'Derived PVT1-5 grouped by the paper''s ISH-based AP bias: pPVT-biased (PVT1+PVT2), aPVT-biased
+    (PVT3+PVT4), pan-PVT (PVT5). Cluster-level bias, not per-nucleus position.'
+  sources: &id001
+  - ref: PMID:36867023
+    method: snRNA-seq sub-clustering
+    scope: PVT1-5 derivation
+    quote_key: 251021326_01efe1a8
+  - ref: PMID:36867023
+    method: multiplex ISH
+    scope: AP bias of PVT1-4
+    quote_key: 251021326_c4a807df
+- name: derived_pvt_subtype
+  kind: CLUSTER
+  origin: DERIVED_FROM_EXPRESSION
+  taxonomy_id: GSE208707
+  parent_labelset: derived_pvt_ap
+  meaning: PVT1-5 re-assigned per nucleus from the paper's Supp. 1c marker sets (at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1);
+    unsupervised re-clustering did not recover them.
+  sources: *id001
+  notes: 'The top-30 Supp. 1c DEGs per type were used to assign labels: their expression on these labels
+    is not evidence. Esr1, Npffr1, Hcrtr1 were held out and agree with the paper.'
+data_files:
+- relpath: GSE208707_gao2023/GSE208707_allnuclei_matrix.mtx.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208707/suppl/
+  normalisation: raw_counts (UMI)
+- relpath: GSE208707_gao2023/GSE208707_allnuclei_metadata.csv.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208707/suppl/
+scope_note: 'No observation column: punches cover the whole AP extent of PVT and its surroundings, pooled
+  per sample, no sorting. AP position of PVT1-5 comes from ISH in separate male mice. All PVT labels are
+  small-taxonomy terms (DERIVED_FROM_EXPRESSION).'
+notes: Figure legends keep pre-revision counts (13,220 nuclei, 4,067 PVT); the text gives 20,503 and 5,737.
+  Preparation of the female samples is not described.

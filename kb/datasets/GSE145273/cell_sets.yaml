@@ -1,0 +1,41 @@
+dataset_id: GSE145273
+notes: Cell sets of Li et al. 2020 TRN snRNA-seq for the thalamus cell-set analysis of 2026-12-04.
+nodes:
+- id: li2020_trn_pvalb_neurons
+  name: TRN Pvalb+ GABAergic nuclei (all four Type segments)
+  definition_basis: SELECTED_CELL_SET
+  cell_set:
+    kind: ANY_OF
+    dataset_accession: GEO:GSE145273
+    members:
+    - kind: LABEL
+      labelset: Type
+      label: Spp1+
+    - kind: LABEL
+      labelset: Type
+      label: Ecel1+
+    - kind: LABEL
+      labelset: Type
+      label: DP
+    - kind: LABEL
+      labelset: Type
+      label: DN
+  label_origin: DERIVED_GROUPING
+  grouping_rationale:
+    basis:
+    - SOURCE_STATES_EQUIVALENT
+    sources:
+    - ref: PMID:32699411
+      method: snRNA-seq clustering
+      scope: the Pvalb+ cluster of 671 TRN neurons
+      quote_key: 220696191_e1cfbc7b
+    - ref: PMID:32699411
+      method: classification on Spp1/Ecel1 expression
+      scope: the gradient divided into segments
+      quote_key: 220696191_0b571f21
+    notes: The four Type segments partition the paper's Pvalb+ TRN cluster.
+  runs:
+  - run_id: at_run_20261117_li2020_trn_pvalb_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: TRN Pvalb+
+  notes: 670 nuclei in the AT run (671 in the paper).

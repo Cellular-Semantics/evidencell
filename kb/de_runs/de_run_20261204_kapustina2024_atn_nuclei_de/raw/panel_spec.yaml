@@ -1,0 +1,30 @@
+# Q5: KB markers on Kapustina's re-derived ATN nuclei. The labels were derived from
+# C1ql2, Slc17a7 (AD), Gjc1, Myo5c (AV), Rreb1, Foxp1 (AM), Necab1, Calb2 (peri-ATN):
+# expression of those genes here is not evidence about the labels.
+dataset_accession: GEO:GSE227627
+dataset_name: Kapustina 2024 anterior thalamus, plate-based scRNA-seq
+taxon: NCBITaxon:10090
+gene_table: CCN20230722
+matrices:
+  - path: inputs/datasets/GSE227627_kapustina2024/GSE227627_merged_counts.txt.gz
+    orientation: genes_by_cells
+    index_column: gene_name
+    drop_columns: [gene_id]
+metadata:
+  - path: research/thalamus/cellsets_generic_20261204/derived_labels/kapustina2024_derived_nucleus.csv
+    cell_id_column: cell_id
+    origin: DERIVED_FROM_EXPRESSION
+    notes: Labels of at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1 (labels_nuclei.json), re-derived from the paper's marker pairs.
+  - path: inputs/datasets/GSE227627_kapustina2024/GSE227627_metadata.txt.gz
+    cell_id_column: identifier
+    origin: AUTHOR
+rest_description: All other cells of the dataset (not used; pairwise comparisons only).
+cell_sets:
+  - {id: ad, kind: LABEL, labelset: derived_nucleus, label: AD}
+  - {id: av, kind: LABEL, labelset: derived_nucleus, label: AV}
+  - {id: am, kind: LABEL, labelset: derived_nucleus, label: AM}
+  - {id: peri_atn, kind: LABEL, labelset: derived_nucleus, label: peri-ATN}
+pairwise:
+  - [ad, av, am, peri_atn]
+limit_per_ranking: 100
+max_pvalue: 0.01

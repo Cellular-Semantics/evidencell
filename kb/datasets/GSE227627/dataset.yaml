@@ -1,0 +1,53 @@
+id: GSE227627
+record_type: Dataset
+accessions:
+- GEO:GSE227627
+describing_paper: PMID:38427564
+authors:
+- Kapustina M
+- Zhang AA
+- Tsai J
+year: 2024
+title: The cell-type-specific spatial organization of the anterior thalamic nuclei of the mouse brain
+assay: plate-based single-cell 3′ RNA-seq with UMIs, hand-picked cells
+species: NCBITaxon:10090
+n_cells: 1344
+labelsets:
+- name: source
+  kind: TECHNICAL
+  meaning: Not explained by the paper. Values "Mark_Anterior Thalamus_{MMDDYY}_{n}" look like collection
+    date plus batch (23–25 Nov 2020); animalId tracks the date one-to-one except 9 wells. Inference only.
+- name: animalId
+  kind: TECHNICAL
+  meaning: Donor (1–3; −1 for control wells). Three male mice.
+- name: derived_nucleus
+  kind: CLUSTER
+  origin: DERIVED_FROM_EXPRESSION
+  taxonomy_id: GSE227627
+  meaning: AD / AV / AM / peri-ATN, re-derived in at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1 by
+    re-clustering with the paper's settings and naming clusters from the paper's markers (AD C1ql2+Slc17a7,
+    AV Gjc1+Myo5c, AM Rreb1+Foxp1, peri-ATN Necab1+Calb2). Not deposited by the authors.
+  sources:
+  - ref: PMID:38427564
+    method: scRNA-seq clustering
+    scope: marker pairs naming clusters 1-4
+    quote_key: 268122794_126cc313
+  - ref: PMID:38427564
+    method: ISH
+    scope: cluster 1 markers localise to AD
+    quote_key: 268122794_994e0038
+  notes: Expression of the naming genes (C1ql2, Slc17a7, Gjc1, Myo5c, Rreb1, Foxp1, Necab1, Calb2) on
+    these labels is not evidence about them.
+data_files:
+- relpath: GSE227627_kapustina2024/GSE227627_merged_counts.txt.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE227nnn/GSE227627/suppl/
+  keyed_by: ensembl_id
+  normalisation: raw_counts (UMI)
+- relpath: GSE227627_kapustina2024/GSE227627_metadata.txt.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE227nnn/GSE227627/suppl/
+scope_note: 'No observation column: the whole ATN was microdissected in one piece and neuron-like cells
+  hand-picked, so there is no cell-set node. The derived_nucleus labels are small-taxonomy terms (DERIVED_FROM_EXPRESSION).'
+notes: 'Cells: ATN microdissected (anterior, intermediate, posterior sections; 3 male mice), dissociated,
+  neuron-like cells hand-picked; 1,344 harvested, 696 kept by the paper. No per-cell cluster labels are
+  deposited; the figshare code reads an undeposited object. The key-resources table gives GSE227627 for
+  scRNA-seq while a methods paragraph gives GSE255953. 165 metadata rows are empty.'
