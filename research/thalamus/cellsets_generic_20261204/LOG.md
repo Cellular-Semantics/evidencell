@@ -295,3 +295,53 @@ for LP, GABA3, GABA5, GABA6; "other" for the rest):
 
 Tooling note: `TaxonomyDB('CCN20230722')` fails (`unable to open database
 file`); it wants the DB path. The skill text gives the id form.
+
+## 1.3 Records for datasets without observation columns (Kapustina, Gao, Li)
+
+- Dataset records + small taxonomies whose terms carry the derived labels
+  (`label_origin: DERIVED_FROM_EXPRESSION`; labelsets `derived_nucleus`,
+  `derived_region` / `derived_pvt_ap` / `derived_pvt_subtype` chained by
+  `parent_labelset`). Li's SCP344 `Type` is AUTHOR but a binarised
+  Spp1/Ecel1 call (stated in the labelset notes).
+- Term ids with spaces, `+` and parentheses (`GSE208707:aPVT-biased
+  (PVT3+PVT4)`, `GSE145273:Spp1+`) pass the hook; they were needed because a
+  term's label must equal the at_source_sets source_label.
+- Li "TRN Pvalb+" is the union of the four Type terms, written as a
+  CLUSTER_GROUPING node (SOURCE_STATES_EQUIVALENT: the paper's 671-nucleus
+  Pvalb+ cluster divided into segments).
+- Kapustina "ATN" (all 912 QC cells) has **no** source_node: it is a whole
+  dissection, which cannot be a node, and it is not a cluster. Left unlinked;
+  stated here and in the review.
+- `source_node` now set on 22 of 23 declared thalamus at_source_sets.
+- Grounding JSON `source_method` values were free text ("Europe PMC REST
+  fullTextXML (PMC…) -> …"); `add_quotes.py` maps by prefix. The PDF-derived
+  Kapustina text needed whitespace-normalised matching (pdftotext breaks lines
+  inside sentences); quotes whose characters the agent had restored by hand
+  (≥ read as "R") were not stored. Missing guidance: a fixed vocabulary for
+  grounding agents' output, matching SourceMethod.
+- Authors in Dataset records were first filled from memory, then checked
+  against `references/thalamus/papers/*.json` and corrected (two initials).
+
+## 3b. Q5 / Q6 expression on derived labels; Q7 not run
+
+Derived-label tables written to `derived_labels/*.csv` (from the AT runs'
+label JSON) and joined as a second metadata table with `origin:
+DERIVED_FROM_EXPRESSION`.
+
+- Q5 `de_run_20261204_kapustina2024_atn_nuclei`: Htr2a (AD, TRANSCRIPT)
+  ≤3% everywhere though WMB 2614 has 3.4 → not measured at this depth. Sox2
+  (ATN) 15% AD, ~50% AV/AM. Pairwise DE 110–183 genes per direction, but the
+  labels are clusters of the same genes, so it doesn't test them.
+- Q6 `de_run_20261204_gao2023_pvt_subtypes` (input: the sibling run's
+  10,307-neuron h5ad, verified raw integer counts and all label ids present):
+  Crh ≤1% in every subtype; Gck pan-PVT, highest PVT3/4; Gal 18% in PVT3/4 vs
+  4–9%. The derivation's gene sets (Supp. 1c top-30 per type) are not stored
+  in this checkout, so which KB markers are circular is known only for the six
+  in `marker_check.tsv` (Col12a1, Drd2, Drd3 in the scoring sets; Esr1,
+  Npffr1, Hcrtr1 held out). Missing tooling: a derived-label run should store
+  the gene list it used so later checks can exclude it automatically.
+- Q7 (TRN): no new run. The Type labels are Spp1/Ecel1 calls, so Spp1/Ecel1
+  can't be tested; the AT question (Spp1+ → 1604, Ecel1+ spread over 093 minus
+  1604) is already answered by existing runs; the corrected SCP344 label file
+  (row-shift fixed) lives in `research/thalamus/annotation_transfer/li2020_trn/`,
+  which is not in this checkout. Decision: report from existing runs only.
