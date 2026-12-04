@@ -1,0 +1,3317 @@
+{
+ "summary": {
+  "run": "survey_2026-12-04_ld-umbrella-quote-recheck",
+  "date": "2026-12-04",
+  "quotes_checked": 59,
+  "counts": {
+   "VERIFIED": 46,
+   "RE_KEYED": 9,
+   "INGEST_FIXED": 4
+  },
+  "by_ingest": {
+   "20261111_thalamus_report_ingest": {
+    "VERIFIED": 36,
+    "INGEST_FIXED": 3,
+    "RE_KEYED": 1
+   },
+   "20261115_thalamus_atn_report_ingest": {
+    "VERIFIED": 1,
+    "RE_KEYED": 3
+   },
+   "20261128_thalamus_report_ingest": {
+    "VERIFIED": 9,
+    "RE_KEYED": 5,
+    "INGEST_FIXED": 1
+   }
+  },
+  "step1_calls": 60,
+  "step4_yield": {
+   "quotes_searched": 0,
+   "calls": 0,
+   "true_sources_found": 0
+  },
+  "retracted": 0,
+  "skipped_sibling_scope": [
+   {
+    "quote_key": "220696191_0d9ab57d",
+    "cited_by": [
+     "trn_ecel1_shell_neuron",
+     "trn_gabaergic_neuron",
+     "trn_spp1_core_neuron"
+    ]
+   },
+   {
+    "quote_key": "246443644_7d6d3266",
+    "cited_by": [
+     "trn_gabaergic_neuron"
+    ]
+   },
+   {
+    "quote_key": "258464391_5a791974",
+    "cited_by": [
+     "anterior_thalamic_nucleus_excitatory_neuron",
+     "anterodorsal_thalamic_nucleus_excitatory_neuron",
+     "anteroventral_thalamic_nucleus_excitatory_neuron"
+    ]
+   },
+   {
+    "quote_key": "268122794_5c2e793b",
+    "cited_by": [
+     "anterior_thalamic_nucleus_excitatory_neuron"
+    ]
+   },
+   {
+    "quote_key": "282311854_6f08b319",
+    "cited_by": [
+     "anterior_thalamic_nucleus_excitatory_neuron",
+     "anteromedial_thalamic_nucleus_excitatory_neuron"
+    ]
+   },
+   {
+    "quote_key": "282311854_83c180d9",
+    "cited_by": [
+     "anterior_thalamic_nucleus_excitatory_neuron",
+     "lgv_igl_gabaergic_neuron",
+     "thalamic_glutamatergic_projection_neuron",
+     "trn_gabaergic_neuron"
+    ]
+   }
+  ]
+ },
+ "quotes": [
+  {
+   "quote_key": "116905066_4cfb88d1",
+   "corpus_id": "116905066",
+   "author_key": "Phillips et al., 2018",
+   "year": 2018,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [
+    "thalamic_glutamatergic_projection_neuron:50",
+    "thalamic_glutamatergic_projection_neuron:115",
+    "thalamic_glutamatergic_projection_neuron:136"
+   ],
+   "report_uses": [
+    "thalamic_glutamatergic_projection_neuron_summary.md"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:116905066)",
+     "calls": [
+      "raw/s1_116905066_4cfb88d1_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "FUZZY",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Phillips et al., 2018"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null,
+   "note": "step-1 CLOSE only through whitespace (line-break spaces); text as written"
+  },
+  {
+   "quote_key": "116905066_57089776",
+   "corpus_id": "116905066",
+   "author_key": "Phillips et al., 2018",
+   "year": 2018,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [
+    "thalamic_glutamatergic_projection_neuron:165",
+    "thalamic_glutamatergic_projection_neuron:174"
+   ],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:116905066)",
+     "calls": [
+      "raw/s1_116905066_57089776_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SENTENCES",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Bakken et al., 2021",
+      "Clascá et al., 2012",
+      "Duménieu et al., 2021",
+      "Gao et al., 2023",
+      "Govek et al., 2022",
+      "Kapustina et al., 2024",
+      "Kim et al., 2023",
+      "Lara-Vasquez et al., 2016",
+      "Li et al., 2020",
+      "Mickelsen et al., 2020",
+      "Nishioka et al., 2026",
+      "Peng et al., 2021",
+      "Phillips et al., 2017",
+      "Phillips et al., 2018",
+      "Phillips et al., 2019",
+      "Price et al., 2012",
+      "Roy et al., 2022",
+      "Schulmann et al., 2024",
+      "Shima et al., 2022",
+      "Sun et al., 2025",
+      "Sun et al., 2026",
+      "Trujillo et al., 2026",
+      "Turner et al., 2025",
+      "Yao et al., 2023",
+      "Zhao et al., 2026",
+      "Zhou et al., 2023"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "116905066_97cf9838",
+   "corpus_id": "116905066",
+   "author_key": "Phillips et al., 2018",
+   "year": 2018,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [
+    "thalamic_glutamatergic_projection_neuron:239"
+   ],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:116905066)",
+     "calls": [
+      "raw/s1_116905066_97cf9838_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Phillips et al., 2018"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "116906088_5a4a3480",
+   "corpus_id": "116906088",
+   "author_key": "Phillips et al., 2017",
+   "year": 2017,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:116906088)",
+     "calls": [
+      "raw/s1_116906088_5a4a3480_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SENTENCES",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Phillips et al., 2017"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "116906088_66839048",
+   "corpus_id": "116906088",
+   "author_key": "Phillips et al., 2017",
+   "year": 2017,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:116906088)",
+     "calls": [
+      "raw/s1_116906088_66839048_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SENTENCES",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Phillips et al., 2017"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "116906088_774399c8",
+   "corpus_id": "116906088",
+   "author_key": "Phillips et al., 2017",
+   "year": 2017,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:116906088)",
+     "calls": [
+      "raw/s1_116906088_774399c8_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Phillips et al., 2017"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "116906088_a087f5e8",
+   "corpus_id": "116906088",
+   "author_key": "Phillips et al., 2017",
+   "year": 2017,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:116906088)",
+     "calls": [
+      "raw/s1_116906088_a087f5e8_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "FUZZY",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Phillips et al., 2017"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null,
+   "note": "step-1 CLOSE only through whitespace (line-break spaces); text as written"
+  },
+  {
+   "quote_key": "12701386_00a5d63e",
+   "corpus_id": "12701386",
+   "author_key": "Price et al., 2012",
+   "year": 2012,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [
+    "lgv_igl_gabaergic_neuron:440"
+   ],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:12701386)",
+     "calls": [
+      "raw/s1_12701386_00a5d63e_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Price et al., 2012"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null,
+   "sibling_verdict": "evidencell_1 (vLGN): VERIFIED"
+  },
+  {
+   "quote_key": "13741105_2713bed9",
+   "corpus_id": "13741105",
+   "author_key": "Wong et al., 2018",
+   "year": 2018,
+   "added_by": "20261128_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/LD_excitatory.pdf",
+   "kb_uses": [
+    "laterodorsal_thalamic_nucleus_excitatory_neuron:38"
+   ],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:13741105)",
+     "calls": [
+      "raw/s1_13741105_2713bed9_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/LD_excitatory.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Wong et al., 2018"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "13741105_7feebb43",
+   "corpus_id": "13741105",
+   "author_key": "Wong et al., 2018",
+   "year": 2018,
+   "added_by": "20261128_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/LD_excitatory.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:13741105)",
+     "calls": [
+      "raw/s1_13741105_7feebb43_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "STRIPPED"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/LD_excitatory.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Wong et al., 2018"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "RE_KEYED",
+   "old_key_status": "PARTIAL",
+   "new_key": "13741105_4bdb96e6",
+   "note": "ASTA rendering differs from the paper (in-text citations rewritten / appended, or stray fragment); re-keyed to the exact indexed text"
+  },
+  {
+   "quote_key": "14280583_84f828be",
+   "corpus_id": "14280583",
+   "author_key": "Puelles et al., 2006",
+   "year": 2006,
+   "added_by": "20261128_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/LD_excitatory.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:14280583)",
+     "calls": [
+      "raw/s1_14280583_84f828be_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/LD_excitatory.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Puelles et al., 2006"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "195769026_571ce35a",
+   "corpus_id": "195769026",
+   "author_key": "Perry et al., 2019",
+   "year": 2019,
+   "added_by": "20261115_thalamus_atn_report_ingest",
+   "report_pdf": "inputs/deepsearch/ATN_Glut.pdf",
+   "kb_uses": [
+    "laterodorsal_thalamic_nucleus_excitatory_neuron:150"
+   ],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:195769026)",
+     "calls": [
+      "raw/s1_195769026_571ce35a_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/ATN_Glut.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Perry et al., 2019"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null,
+   "sibling_verdict": "evidencell_5 (ATN), uncommitted working tree seen 2026-12-04 ~12:30, later reverted there: VERIFIED"
+  },
+  {
+   "quote_key": "195771773_2251c6d3",
+   "corpus_id": "195771773",
+   "author_key": "Juavinett et al., 2019",
+   "year": 2019,
+   "added_by": "20261128_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/LD_excitatory.pdf",
+   "kb_uses": [
+    "laterodorsal_thalamic_nucleus_excitatory_neuron:34",
+    "laterodorsal_thalamic_nucleus_excitatory_neuron:75",
+    "laterodorsal_thalamic_nucleus_excitatory_neuron:84",
+    "laterodorsal_thalamic_nucleus_excitatory_neuron:206"
+   ],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:195771773)",
+     "calls": [
+      "raw/s1_195771773_2251c6d3_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 0.965,
+     "sentence_levels": [
+      "FUZZY",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/LD_excitatory.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Juavinett et al., 2019"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "RE_KEYED",
+   "old_key_status": "PARTIAL",
+   "new_key": "195771773_2bcbfe33",
+   "note": "ASTA rewrote the citation string of sentence 1; indexed text cut whole."
+  },
+  {
+   "quote_key": "202579938_b1d68316",
+   "corpus_id": "202579938",
+   "author_key": "Phillips et al., 2019",
+   "year": 2019,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [
+    "thalamic_glutamatergic_projection_neuron:243"
+   ],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:202579938)",
+     "calls": [
+      "raw/s1_202579938_b1d68316_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Phillips et al., 2019"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "225137435_68f411a8",
+   "corpus_id": "225137435",
+   "author_key": "Mickelsen et al., 2020",
+   "year": 2020,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:225137435)",
+     "calls": [
+      "raw/s1_225137435_68f411a8_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "FUZZY",
+      "FUZZY"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Mickelsen et al., 2020"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null,
+   "note": "step-1 CLOSE only through whitespace (line-break spaces); text as written"
+  },
+  {
+   "quote_key": "23594973_79abbfeb",
+   "corpus_id": "23594973",
+   "author_key": "Clascá et al., 2012",
+   "year": 2012,
+   "added_by": "20261128_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/LD_excitatory.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:23594973)",
+     "calls": [
+      "raw/s1_23594973_79abbfeb_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 0.938,
+     "sentence_levels": [
+      "EXACT",
+      "FUZZY",
+      "EXACT",
+      "FUZZY",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/LD_excitatory.pdf",
+     "pdf_text_match": "SENTENCES",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Clasca et al., 2012"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "RE_KEYED",
+   "old_key_status": "PARTIAL",
+   "new_key": "23594973_f035c147",
+   "note": "Genuine Clascá 2012 Introduction text (citation strings rewritten by ASTA). Its last sentence ends past the indexed window ('... in markedly varying proportions,'), so the new key stops at the end of the fifth sentence."
+  },
+  {
+   "quote_key": "23594973_bfa534f8",
+   "corpus_id": "23594973",
+   "author_key": "Clascá et al., 2012",
+   "year": 2012,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:23594973)",
+     "calls": [
+      "raw/s1_23594973_bfa534f8_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Clascá et al., 2012"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "238420839_656d0eb9",
+   "corpus_id": "238420839",
+   "author_key": "Peng et al., 2021",
+   "year": 2021,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:238420839)",
+     "calls": [
+      "raw/s1_238420839_656d0eb9_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "FUZZY",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Peng et al., 2021"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null,
+   "note": "step-1 CLOSE only through whitespace (line-break spaces); text as written"
+  },
+  {
+   "quote_key": "238420839_a675a306",
+   "corpus_id": "238420839",
+   "author_key": "Peng et al., 2021",
+   "year": 2021,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [
+    "thalamic_glutamatergic_projection_neuron:202"
+   ],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:238420839)",
+     "calls": [
+      "raw/s1_238420839_a675a306_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "FUZZY"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Peng et al., 2021"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null,
+   "note": "step-1 CLOSE only through whitespace (line-break spaces); text as written"
+  },
+  {
+   "quote_key": "238420839_ac1cb819",
+   "corpus_id": "238420839",
+   "author_key": "Peng et al., 2021",
+   "year": 2021,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:238420839)",
+     "calls": [
+      "raw/s1_238420839_ac1cb819_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "FUZZY",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "FUZZY"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Peng et al., 2021"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null,
+   "note": "step-1 CLOSE only through whitespace (line-break spaces); text as written"
+  },
+  {
+   "quote_key": "246443644_b53c8967",
+   "corpus_id": "246443644",
+   "author_key": "Roy et al., 2022",
+   "year": 2022,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [
+    "thalamic_glutamatergic_projection_neuron:235"
+   ],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:246443644)",
+     "calls": [
+      "raw/s1_246443644_b53c8967_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Roy et al., 2022"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "249575101_ea195978",
+   "corpus_id": "249575101",
+   "author_key": "Weil et al., 2022",
+   "year": 2022,
+   "added_by": "20261115_thalamus_atn_report_ingest",
+   "report_pdf": "inputs/deepsearch/ATN_Glut.pdf",
+   "kb_uses": [
+    "laterodorsal_thalamic_nucleus_excitatory_neuron:164",
+    "laterodorsal_thalamic_nucleus_excitatory_neuron:177"
+   ],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:249575101)",
+     "calls": [
+      "raw/s1_249575101_ea195978_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "STRIPPED",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/ATN_Glut.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Weil et al., 2022"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "RE_KEYED",
+   "old_key_status": "PARTIAL",
+   "new_key": "249575101_0ebb083e",
+   "note": "ASTA rendering differs from the paper (in-text citations rewritten / appended, or stray fragment); re-keyed to the exact indexed text",
+   "sibling_verdict": "evidencell_5 (ATN), uncommitted working tree seen 2026-12-04 ~12:30, later reverted there: PARTIAL, re-keyed; its store holds 249575101_0ebb083e (same text, same key)"
+  },
+  {
+   "quote_key": "254404676_f49607a7",
+   "corpus_id": "254404676",
+   "author_key": "Govek et al., 2022",
+   "year": 2022,
+   "added_by": "20261128_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/LD_excitatory.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:254404676)",
+     "calls": [
+      "raw/s1_254404676_f49607a7_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "STRIPPED"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/LD_excitatory.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Govek et al., 2022"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "RE_KEYED",
+   "old_key_status": "PARTIAL",
+   "new_key": "254404676_717c3c39",
+   "note": "ASTA rendering differs from the paper (in-text citations rewritten / appended, or stray fragment); re-keyed to the exact indexed text"
+  },
+  {
+   "quote_key": "256505257_12ff4bfb",
+   "corpus_id": "256505257",
+   "author_key": "Huerga-Gomez et al., 2023",
+   "year": 2023,
+   "added_by": "20261128_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/LD_excitatory.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:256505257)",
+     "calls": [
+      "raw/s1_256505257_12ff4bfb_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/LD_excitatory.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Huerga-Gomez et al., 2023"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "256505257_4555a2b7",
+   "corpus_id": "256505257",
+   "author_key": "Huerga-Gomez et al., 2023",
+   "year": 2023,
+   "added_by": "20261128_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/LD_excitatory.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:256505257)",
+     "calls": [
+      "raw/s1_256505257_4555a2b7_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/LD_excitatory.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Huerga-Gomez et al., 2023"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "256505257_9adf1766",
+   "corpus_id": "256505257",
+   "author_key": "Huerga-Gomez et al., 2023",
+   "year": 2023,
+   "added_by": "20261128_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/LD_excitatory.pdf",
+   "kb_uses": [
+    "laterodorsal_thalamic_nucleus_excitatory_neuron:202"
+   ],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:256505257)",
+     "calls": [
+      "raw/s1_256505257_9adf1766_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "STRIPPED"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/LD_excitatory.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Huerga-Gomez et al., 2023"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "RE_KEYED",
+   "old_key_status": "PARTIAL",
+   "new_key": "256505257_184ebe2d",
+   "note": "qc_rekey.py stopped at 'Hannan et al.' (abbreviation read as a sentence end); cut to the end of the second sentence by hand. ASTA had split the citation group."
+  },
+  {
+   "quote_key": "257406682_41cd70bf",
+   "corpus_id": "257406682",
+   "author_key": "Yao et al., 2023",
+   "year": 2023,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:257406682)",
+     "calls": [
+      "raw/s1_257406682_41cd70bf_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SENTENCES",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Yao et al., 2023"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "257406682_b73a2566",
+   "corpus_id": "257406682",
+   "author_key": "Yao et al., 2023",
+   "year": 2023,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:257406682)",
+     "calls": [
+      "raw/s1_257406682_b73a2566_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "MISSING 1 sentence(s)",
+     "headings": [
+      "Yao et al., 2023"
+     ],
+     "classification": "ingest mis-extraction (glyph lost); heading matches attributed paper"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "INGEST_FIXED",
+   "old_key_status": "PARTIAL",
+   "new_key": "257406682_5407edf8",
+   "note": "ingest mis-extraction: stored text has \\x00 where the paper and the report PDF have a glyph; re-keyed to the indexed text, which has it"
+  },
+  {
+   "quote_key": "258464391_758202a4",
+   "corpus_id": "258464391",
+   "author_key": "Zhou et al., 2023",
+   "year": 2023,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:258464391)",
+     "calls": [
+      "raw/s1_258464391_758202a4_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "FUZZY",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "MISSING 1 sentence(s)",
+     "headings": [
+      "Zhou et al., 2023"
+     ],
+     "classification": "ingest mis-extraction (glyph lost); heading matches attributed paper"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "INGEST_FIXED",
+   "old_key_status": "PARTIAL",
+   "new_key": "258464391_77603263",
+   "note": "ingest mis-extraction: stored text has \\x00 where the paper and the report PDF have a glyph; re-keyed to the indexed text, which has it"
+  },
+  {
+   "quote_key": "258464391_e6f7966d",
+   "corpus_id": "258464391",
+   "author_key": "Zhou et al., 2023",
+   "year": 2023,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:258464391)",
+     "calls": [
+      "raw/s1_258464391_e6f7966d_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SENTENCES",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Zhou et al., 2023"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "261125104_1a0368c3",
+   "corpus_id": "261125104",
+   "author_key": "Kim et al., 2023",
+   "year": 2023,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:261125104)",
+     "calls": [
+      "raw/s1_261125104_1a0368c3_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SENTENCES",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Kim et al., 2023"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "261125104_1db6a3f0",
+   "corpus_id": "261125104",
+   "author_key": "Kim et al., 2023",
+   "year": 2023,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:261125104)",
+     "calls": [
+      "raw/s1_261125104_1db6a3f0_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "261125104_496684b6",
+   "corpus_id": "261125104",
+   "author_key": "Kim et al., 2023",
+   "year": 2023,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:261125104)",
+     "calls": [
+      "raw/s1_261125104_496684b6_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SENTENCES",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "261125104_748ed6c5",
+   "corpus_id": "261125104",
+   "author_key": "Kim et al., 2023",
+   "year": 2023,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:261125104)",
+     "calls": [
+      "raw/s1_261125104_748ed6c5_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Kim et al., 2023"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "261125104_84d5d827",
+   "corpus_id": "261125104",
+   "author_key": "Kim et al., 2023",
+   "year": 2023,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [
+    "thalamic_glutamatergic_projection_neuron:120",
+    "thalamic_glutamatergic_projection_neuron:150"
+   ],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:261125104)",
+     "calls": [
+      "raw/s1_261125104_84d5d827_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Kim et al., 2023"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "261125104_99257229",
+   "corpus_id": "261125104",
+   "author_key": "Kim et al., 2023",
+   "year": 2023,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:261125104)",
+     "calls": [
+      "raw/s1_261125104_99257229_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "261125104_a5590f12",
+   "corpus_id": "261125104",
+   "author_key": "Kim et al., 2023",
+   "year": 2023,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:261125104)",
+     "calls": [
+      "raw/s1_261125104_a5590f12_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "FUZZY",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Kim et al., 2023"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null,
+   "note": "step-1 CLOSE only through whitespace (line-break spaces); text as written"
+  },
+  {
+   "quote_key": "261125104_be7d18a8",
+   "corpus_id": "261125104",
+   "author_key": "Kim et al., 2023",
+   "year": 2023,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:261125104)",
+     "calls": [
+      "raw/s1_261125104_be7d18a8_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "FUZZY",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Bakken et al., 2021",
+      "Gao et al., 2023",
+      "Govek et al., 2022",
+      "Kim et al., 2023",
+      "Lara-Vasquez et al., 2016",
+      "Nishioka et al., 2026",
+      "Peng et al., 2021",
+      "Phillips et al., 2017",
+      "Phillips et al., 2018",
+      "Price et al., 2012",
+      "Roy et al., 2022",
+      "Schulmann et al., 2024",
+      "Trujillo et al., 2026",
+      "Turner et al., 2025",
+      "Yao et al., 2023",
+      "Zhou et al., 2023"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "RE_KEYED",
+   "old_key_status": "PARTIAL",
+   "new_key": "261125104_9c81d714",
+   "note": "ASTA rendering differs from the paper (in-text citations rewritten / appended, or stray fragment); re-keyed to the exact indexed text"
+  },
+  {
+   "quote_key": "261125104_c81e4ce7",
+   "corpus_id": "261125104",
+   "author_key": "Kim et al., 2023",
+   "year": 2023,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [
+    "lgv_igl_gabaergic_neuron:451"
+   ],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:261125104)",
+     "calls": [
+      "raw/s1_261125104_c81e4ce7_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SENTENCES",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null,
+   "sibling_verdict": "evidencell_1 (vLGN): VERIFIED"
+  },
+  {
+   "quote_key": "264359607_8626b44b",
+   "corpus_id": "264359607",
+   "author_key": "Shima et al., 2022",
+   "year": 2022,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [
+    "pvt_glutamatergic_neuron:64",
+    "pvt_glutamatergic_neuron:314"
+   ],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:264359607)",
+     "calls": [
+      "raw/s1_264359607_8626b44b_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "FUZZY",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Shima et al., 2022"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null,
+   "note": "step-1 CLOSE only through whitespace (line-break spaces); text as written",
+   "sibling_verdict": "evidencell_4 (PVT): VERIFIED (whitespace-only difference)"
+  },
+  {
+   "quote_key": "272427114_60db80b7",
+   "corpus_id": "272427114",
+   "author_key": "Schulmann et al., 2024",
+   "year": 2024,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:272427114)",
+     "calls": [
+      "raw/s1_272427114_60db80b7_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SENTENCES",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Schulmann et al., 2024"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "272427114_aebcb418",
+   "corpus_id": "272427114",
+   "author_key": "Schulmann et al., 2024",
+   "year": 2024,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [
+    "thalamic_glutamatergic_projection_neuron:63",
+    "thalamic_glutamatergic_projection_neuron:78",
+    "thalamic_glutamatergic_projection_neuron:96"
+   ],
+   "report_uses": [
+    "thalamic_glutamatergic_projection_neuron_summary.md"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:272427114)",
+     "calls": [
+      "raw/s1_272427114_aebcb418_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "FUZZY",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Schulmann et al., 2024"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null,
+   "note": "step-1 CLOSE only through whitespace (line-break spaces); text as written"
+  },
+  {
+   "quote_key": "272427114_e850676a",
+   "corpus_id": "272427114",
+   "author_key": "Schulmann et al., 2024",
+   "year": 2024,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:272427114)",
+     "calls": [
+      "raw/s1_272427114_e850676a_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SENTENCES",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Schulmann et al., 2024"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "275580744_084dfc3d",
+   "corpus_id": "275580744",
+   "author_key": "Li et al., 2025",
+   "year": 2025,
+   "added_by": "20261128_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/LD_excitatory.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:275580744)",
+     "calls": [
+      "raw/s1_275580744_084dfc3d_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/LD_excitatory.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Li et al., 2025"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "276403731_be403f5d",
+   "corpus_id": "276403731",
+   "author_key": "Marcuse et al., 2025",
+   "year": 2025,
+   "added_by": "20261128_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/LD_excitatory.pdf",
+   "kb_uses": [
+    "laterodorsal_thalamic_nucleus_excitatory_neuron:42",
+    "laterodorsal_thalamic_nucleus_excitatory_neuron:94",
+    "laterodorsal_thalamic_nucleus_excitatory_neuron:160",
+    "laterodorsal_thalamic_nucleus_excitatory_neuron:198"
+   ],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:276403731)",
+     "calls": [
+      "raw/s1_276403731_be403f5d_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/LD_excitatory.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Marcuse et al., 2025"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "279620506_a69aa323",
+   "corpus_id": "279620506",
+   "author_key": "Sun et al., 2025",
+   "year": 2025,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:279620506)",
+     "calls": [
+      "raw/s1_279620506_a69aa323_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "MISSING 2 sentence(s)",
+     "headings": [
+      "Sun et al., 2025"
+     ],
+     "classification": "ingest mis-extraction (glyph lost); heading matches attributed paper"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "INGEST_FIXED",
+   "old_key_status": "PARTIAL",
+   "new_key": "279620506_e229db4a",
+   "note": "ingest mis-extraction: stored text has \\x00 where the paper and the report PDF have a glyph; re-keyed to the indexed text, which has it"
+  },
+  {
+   "quote_key": "282311854_6f925eba",
+   "corpus_id": "282311854",
+   "author_key": "Turner et al., 2025",
+   "year": 2025,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:282311854)",
+     "calls": [
+      "raw/s1_282311854_6f925eba_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SENTENCES",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Turner et al., 2025"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "282311854_7a1c40e3",
+   "corpus_id": "282311854",
+   "author_key": "Turner et al., 2025",
+   "year": 2025,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:282311854)",
+     "calls": [
+      "raw/s1_282311854_7a1c40e3_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "FUZZY",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null,
+   "note": "step-1 CLOSE only through whitespace (line-break spaces); text as written"
+  },
+  {
+   "quote_key": "282311854_9fe27f55",
+   "corpus_id": "282311854",
+   "author_key": "Turner et al., 2025",
+   "year": 2025,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:282311854)",
+     "calls": [
+      "raw/s1_282311854_9fe27f55_a.json",
+      "raw/s1_282311854_9fe27f55_b.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SENTENCES",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Turner et al., 2025"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "282311854_a0dc7f0b",
+   "corpus_id": "282311854",
+   "author_key": "Turner et al., 2025",
+   "year": 2025,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:282311854)",
+     "calls": [
+      "raw/s1_282311854_a0dc7f0b_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "FUZZY",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Turner et al., 2025"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null,
+   "note": "step-1 CLOSE only through whitespace (line-break spaces); text as written"
+  },
+  {
+   "quote_key": "289441883_3e761209",
+   "corpus_id": "289441883",
+   "author_key": "Zhao et al., 2026",
+   "year": 2026,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [
+    "thalamic_glutamatergic_projection_neuron:59",
+    "thalamic_glutamatergic_projection_neuron:145",
+    "thalamic_glutamatergic_projection_neuron:206"
+   ],
+   "report_uses": [
+    "thalamic_glutamatergic_projection_neuron_summary.md"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:289441883)",
+     "calls": [
+      "raw/s1_289441883_3e761209_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "FUZZY",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Zhao et al., 2026"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null,
+   "note": "step-1 CLOSE only through whitespace (line-break spaces); text as written"
+  },
+  {
+   "quote_key": "291337338_e200fbfc",
+   "corpus_id": "291337338",
+   "author_key": "Sun et al., 2026",
+   "year": 2026,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:291337338)",
+     "calls": [
+      "raw/s1_291337338_e200fbfc_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SENTENCES",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Sun et al., 2026"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "291827425_2f1b3cff",
+   "corpus_id": "291827425",
+   "author_key": "Laliberte et al., 2026",
+   "year": 2026,
+   "added_by": "20261128_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/LD_excitatory.pdf",
+   "kb_uses": [
+    "laterodorsal_thalamic_nucleus_excitatory_neuron:168",
+    "laterodorsal_thalamic_nucleus_excitatory_neuron:182"
+   ],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:291827425)",
+     "calls": [
+      "raw/s1_291827425_2f1b3cff_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/LD_excitatory.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Laliberte et al., 2026"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "292476435_57748566",
+   "corpus_id": "292476435",
+   "author_key": "Trujillo et al., 2026",
+   "year": 2026,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [
+    "thalamic_glutamatergic_projection_neuron:106"
+   ],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:292476435)",
+     "calls": [
+      "raw/s1_292476435_57748566_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Trujillo et al., 2026"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "293845523_fec32106",
+   "corpus_id": "293845523",
+   "author_key": "Puche-Aroca et al., 2026",
+   "year": 2026,
+   "added_by": "20261128_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/LD_excitatory.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:293845523)",
+     "calls": [
+      "raw/s1_293845523_fec32106_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/LD_excitatory.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Puche-Aroca et al., 2026"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "4792744_c3d90356",
+   "corpus_id": "4792744",
+   "author_key": "Evangelio et al., 2018",
+   "year": 2018,
+   "added_by": "20261128_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/LD_excitatory.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:4792744)",
+     "calls": [
+      "raw/s1_4792744_c3d90356_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/LD_excitatory.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "MISSING 2 sentence(s)",
+     "headings": [
+      "Evangelio et al., 2018"
+     ],
+     "classification": "ingest mis-extraction (glyph lost); heading matches attributed paper"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "INGEST_FIXED",
+   "old_key_status": "PARTIAL",
+   "new_key": "4792744_2f872adf",
+   "note": "ingest mis-extraction: stored text has \\x00 where the paper and the report PDF have a glyph; re-keyed to the indexed text, which has it"
+  },
+  {
+   "quote_key": "4792744_f75fc27d",
+   "corpus_id": "4792744",
+   "author_key": "Evangelio et al., 2018",
+   "year": 2018,
+   "added_by": "20261128_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/LD_excitatory.pdf",
+   "kb_uses": [],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:4792744)",
+     "calls": [
+      "raw/s1_4792744_f75fc27d_a.json"
+     ],
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/LD_excitatory.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Evangelio et al., 2018"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "VERIFIED",
+   "old_key_status": "VERIFIED",
+   "new_key": null
+  },
+  {
+   "quote_key": "67007873_77302731",
+   "corpus_id": "67007873",
+   "author_key": "Weininger et al., 2019",
+   "year": 2019,
+   "added_by": "20261115_thalamus_atn_report_ingest",
+   "report_pdf": "inputs/deepsearch/ATN_Glut.pdf",
+   "kb_uses": [
+    "anterior_thalamic_nucleus_excitatory_neuron:69",
+    "laterodorsal_thalamic_nucleus_excitatory_neuron:150"
+   ],
+   "report_uses": [
+    "anterior_thalamic_nucleus_excitatory_neuron_summary.md"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:67007873)",
+     "calls": [
+      "raw/s1_67007873_77302731_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 0.863,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "FUZZY"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/ATN_Glut.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Weininger et al., 2019"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "RE_KEYED",
+   "old_key_status": "PARTIAL",
+   "new_key": "67007873_3f66b7fa",
+   "note": "The paper's last sentence ('These inputs reach the anterior thalamus ...') is split in the index by the Figure 1 legend, so the new key holds the first four sentences (contiguous, verbatim). The dropped sentence is about Papez-circuit routing; no KB claim rests on it.",
+   "sibling_verdict": "evidencell_5 (ATN), uncommitted working tree seen 2026-12-04 ~12:30, later reverted there: PARTIAL, re-keyed to 67007873_c4f9a97f (ATN subnucleus sentences only; our new key keeps the LD-adjacency sentence the LD node cites)"
+  },
+  {
+   "quote_key": "8320008_654be176",
+   "corpus_id": "8320008",
+   "author_key": "Jankowski et al., 2013",
+   "year": 2013,
+   "added_by": "20261115_thalamus_atn_report_ingest",
+   "report_pdf": "inputs/deepsearch/ATN_Glut.pdf",
+   "kb_uses": [
+    "laterodorsal_thalamic_nucleus_excitatory_neuron:234"
+   ],
+   "report_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper (CorpusId:8320008)",
+     "calls": [
+      "raw/s1_8320008_654be176_a.json"
+     ],
+     "verdict": "CLOSE",
+     "min_sentence_score": 0.984,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "FUZZY",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags (offline/*.tsv)",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "run": "all quotes (offline)",
+     "pdf": "inputs/deepsearch/ATN_Glut.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Jankowski et al., 2013"
+     ],
+     "classification": "filed under the attributed paper; no ASTA misattribution"
+    }
+   ],
+   "step4": "not run (no ASTA misattribution or NOT_FOUND)",
+   "verdict": "RE_KEYED",
+   "old_key_status": "PARTIAL",
+   "new_key": "8320008_8be68754",
+   "note": "ASTA rewrote the '(see Alelú-Paz and Giménez-Amaya, 2007)' citation; indexed text cut whole.",
+   "sibling_verdict": "evidencell_5 (ATN), uncommitted working tree seen 2026-12-04 ~12:30, later reverted there: PARTIAL, re-keyed to 8320008_8be68754 (same text, same key)"
+  }
+ ]
+}

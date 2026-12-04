@@ -80,6 +80,11 @@ nodes:
           method: "MERFISH (ABC Atlas)"
           scope: "adult mouse — class 18 TH Glut"
           quote_key: "282311854_83c180d9"
+        - ref: "PMID:38092916"
+          method: "scRNA-seq + MERFISH whole-brain atlas (neighbourhood/class annotation)"
+          scope: "adult mouse whole brain — TH Glut class groups all glutamatergic subclasses located in thalamus"
+          quote_key: "266222435_46ad6e85"
+          added_by: "evidence_extraction_thalamic_glutamatergic_projection_neuron_20261204"
     defining_markers:
       - name_in_source: Slc17a6
         symbol: Slc17a6
@@ -114,6 +119,13 @@ nodes:
             scope: "primate thalamus — PVALB marks core-type neurons"
             quote_key: "261125104_84d5d827"
             marker_type: NOT_STATED
+          - ref: "PMID:34473054"
+            method: "scRNA-seq / snRNA-seq of microdissected dLGN"
+            scope: "adult mouse dLGN thalamocortical neurons — Pvalb enriched in core (gradient/subpopulation marker, not pan-type)"
+            comparator: "Calb1- and Necab1-expressing thalamocortical neurons enriched in the dLGN shell"
+            quote_key: "237389962_db017a91"
+            marker_type: TRANSCRIPT
+            added_by: "evidence_extraction_thalamic_glutamatergic_projection_neuron_20261204"
       - name_in_source: Tnnt1
         symbol: Tnnt1
         ncbi_gene_id: "NCBIGene:21955"
@@ -137,6 +149,12 @@ nodes:
             scope: "primate thalamus — CALB1 marks matrix-type neurons"
             quote_key: "261125104_84d5d827"
             marker_type: NOT_STATED
+          - ref: "PMID:36867023"
+            method: "review statement citing Jones and Hendry 1989 (assay not named in quote)"
+            scope: "thalamic relay cells — Calb1/Pvalb segregate core vs matrix (subpopulation marker, not pan-type)"
+            quote_key: "251021326_dd0defca"
+            marker_type: NOT_STATED
+            added_by: "evidence_extraction_thalamic_glutamatergic_projection_neuron_20261204"
       - name_in_source: Calb2
         symbol: Calb2
         ncbi_gene_id: "NCBIGene:12308"
@@ -155,6 +173,13 @@ nodes:
             scope: "adult mouse thalamus — topographic gradient marker across 6 modalities"
             quote_key: "116905066_57089776"
             marker_type: TRANSCRIPT
+          - ref: "PMID:34473054"
+            method: "in situ confirmation of scRNA-seq findings (assay not named in quote)"
+            scope: "adult mouse dLGN — Necab1 higher in shell neurons (gradient/subpopulation marker, not pan-type)"
+            comparator: "core neurons of the dLGN, which more highly express Pvalb and Scnn1a"
+            quote_key: "237389962_f6cab069"
+            marker_type: TRANSCRIPT
+            added_by: "evidence_extraction_thalamic_glutamatergic_projection_neuron_20261204"
     morphology:
       description: >
         Relay-type projection neuron with "bushy" (elongated soma, longer and
@@ -179,6 +204,21 @@ nodes:
           method: "single-neuron 3D reconstruction (projectomics)"
           scope: "adult mouse MD Calb1 neurons — matrix type"
           quote_key: "289441883_3e761209"
+        - ref: "PMID:22435047"
+          method: "review (developmental anatomy; thalamocortical axon tract)"
+          scope: "developing mammalian thalamus — thalamocortical tract formed by axons of thalamic neurons innervating cortex"
+          quote_key: "12701386_e60dbe9d"
+          added_by: "evidence_extraction_thalamic_glutamatergic_projection_neuron_20261204"
+        - ref: "PMID:22435047"
+          method: "review (electrophysiological and axonal tracing studies)"
+          scope: "mammalian principal sensory thalamic nuclei — topographic projection to cortex"
+          quote_key: "12701386_a43098b7"
+          added_by: "evidence_extraction_thalamic_glutamatergic_projection_neuron_20261204"
+        - ref: "PMID:34831385"
+          method: "review (morphology, connectivity and projection studies)"
+          scope: "dLGN of mice, cats and primates — distinct thalamocortical neuron types by morphology and connectivity"
+          quote_key: "244102130_0fd4d44f"
+          added_by: "evidence_extraction_thalamic_glutamatergic_projection_neuron_20261204"
     electrophysiology:
       description: >
         Not directly characterised in the report. Thalamic principal cells

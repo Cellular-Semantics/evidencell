@@ -15,16 +15,18 @@
     "section": "Classification systems and naming conflicts",
     "claims": [],
     "source_method": "DEEPSEARCH_REPORT",
-    "status": "PENDING",
-    "added_by": "20261111_thalamus_report_ingest"
+    "status": "VERIFIED",
+    "added_by": "20261111_thalamus_report_ingest",
+    "verified_against": "EMBEDDED_SNIPPET_SEARCH"
   },
   "282311854_7a1c40e3": {
     "text": "The THALMANAC resource provides access to thalamic spatial gene expression data, visualization of the relationships between gene expression, t-types, and CCFv3 anatomical parcellations, and quantitative analysis of targeted quantitative analyses, all encapsulated in a cloud platform that enables reproducible computations and customized exploration of the data. The THALMANAC is built on a thalamus-specific subset of spatial transcriptomics data from multiplexed error-robust fluorescence in situ hybridization (MERFISH) from the ABC Atlas. The ABC Atlas dataset measures 500 transcripts, chosen to distinguish t-types across the whole mouse brain, in spatially resolved, single cells. MERFISH cells were registered to the CCFv3 coordinate space and mapped to the scRNA-seq data by assigning each MERFISH cell to the label of the most similar t-type cluster. We identified neurons that belong to the thalamus (including the zona incerta and habenula) according to their t-type label (Figure S1A) and CCFv3 parcellation label (Figure S1B). The thalamic dataset analyzed here includes 80,170 MERFISH cells across 14 coronal sections collected from a single male mouse (Methods). The THALMANAC includes three avenues for engaging with the t-type and gene expression data and accompanying analyses (Figure 1). First, a Streamlit web app (RRID:SCR_024354) provides nocode exploration, including interactive visualizations and on- the-fly di\"erential gene expression analysis for thalamic nuclei (Interactive Streamlit App: thalmanac.allenneuraldynamics.org). Second, Jupyter notebooks (RRID:SCR_018315) provide step-by-step demonstrations of the Python code needed to reproduce all results presented here (github.com/AllenNeuralDynamics/thalmanac). Both tools allow, users to customize the thalamic cells that are selected from the full ABC Atlas.",
     "section": "Classification systems and naming conflicts",
     "claims": [],
     "source_method": "DEEPSEARCH_REPORT",
-    "status": "PENDING",
-    "added_by": "20261111_thalamus_report_ingest"
+    "status": "VERIFIED",
+    "added_by": "20261111_thalamus_report_ingest",
+    "verified_against": "EMBEDDED_SNIPPET_SEARCH"
   },
   "282311854_83c180d9": {
     "text": "In the ABC Atlas, transcriptomic variation is used to assign cells to a hierarchy of discrete t-types (from broad to narrow categories: class, subclass, supertype, cluster). Thalamic neurons belong to 5 classes, 58 subclasses, 163 supertypes, and 563 clusters (Table S1; Figure S2) (taxonomy version CCN20230722) (Yao et al. 2023), but these numbers will change as the taxonomy evolves. Whereas the cluster level is based on unsupervised clustering, higher levels of the taxonomy are additionally informed by developmental origin via shared transcription factor expression, anatomical location, and classical (pre-scRNAseq) neuron types (DeFelipe et al. 2013) defined by key molecular markers (e.g. neuropeptides, calcium-binding proteins). Transcriptomic classes typically correspond to major brain structures. Glutamatergic neurons in thalamus proper form a single class (class 18 TH Glut), whereas habenula neurons belong to a distinct class (class 17 MH-LH Glut) (Figure S2B). The other three classes are not unique to the thalamus: class 12 HY GABA is found in the reticular thalamus, zona incerta and ventral lateral geniculate nucleus (CCFv3 annotations; RT, ZI, and LGv, respectively, see Table S1) but also in the hypothalamus; class 19 MB Glut is found in thalamic nucleus SPA but also in the midbrain; class 20 MB GABA is found in thalamic nuclei LGv and SPF and the midbrain. Transcriptomic subclasses span multiple thalamic nuclei(Figure S2C), whereas transcriptomic supertypes often define individual nuclei (e.g. AM), and several nuclei contain multiple supertypes (e.g. ZI) (Figure S2D). Most nuclei contain multiple transcriptomic clusters (Figure 2A, Figure S2E). We explored correspondence between clusters and thalamic nuclei.",
@@ -43,15 +45,17 @@
     "section": "Classification systems and naming conflicts",
     "claims": [],
     "source_method": "DEEPSEARCH_REPORT",
-    "status": "PENDING",
-    "added_by": "20261111_thalamus_report_ingest"
+    "status": "VERIFIED",
+    "added_by": "20261111_thalamus_report_ingest",
+    "verified_against": "EMBEDDED_SNIPPET_SEARCH"
   },
   "282311854_6f925eba": {
     "text": "However, both discrete cell type composition and gene expression gradients vary at finer spatial scales within and across nuclei. Given the evidence for circuit and functional variation at the same length scales, additional data need to be integrated with molecular characterization to understand thalamic organization. We see two promising paths forward for data integration. First, existing data registered to the CCFv3 3D coordinate space, such as the databases of single-neuron morphological reconstruction (Winnubst et al. 2019) or neurophysiology data (Chen et al. 2024), could be linked to cell types and gene expression described in the THALMANAC. Second, targeted multimodal datasets, such as single-neuron morphological reconstructions combined with posthoc mFISH for transcriptomic cell typing would link cell types and gene expression to projection targets at the single cell level. Beyond data integration, we also recognize the need for thalamus-focused, community annotation, similar to previous e\"orts to annotate the fly connectome (Schlegel et al. 2024). We envision a refined parcellation of the thalamus where scientists with specific domain knowledge would combine molecular information from the THALMANAC with neuroanatomical and functional data to reflect progress in understanding of thalamic organization. Diagram illustrating the three workflows that can be launched from the Code Ocean Collection accompanying this paper. The Code Ocean platform provides built-in support for code versioning (via Git), environment replicability (via Docker), data and analysis provenance (via tracked data assets and linked pipeline runs), cloud compute resources (via AWS EC2 instances). Users can launch an interactive, no-code Streamlit application to explore spatial distributions of transcriptomic cell types and gene expression from their browser, as well as visualize locations of annotated cell types for each thalamic nucleus and highlight a specific nucleus or group of related thalamic nuclei. Tutorial Jupyter notebooks and Python code replicate all analyses and visualizations in a cloud workstation. These visualizations can be customized and extended. Users can download an AnnData-formatted .h5ad",
     "section": "Classification systems and naming conflicts",
     "claims": [],
     "source_method": "DEEPSEARCH_REPORT",
-    "status": "PENDING",
-    "added_by": "20261111_thalamus_report_ingest"
+    "status": "VERIFIED",
+    "added_by": "20261111_thalamus_report_ingest",
+    "verified_against": "EMBEDDED_SNIPPET_SEARCH"
   }
 }
