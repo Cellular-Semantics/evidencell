@@ -1,0 +1,144 @@
+id: de_run_20261204_kapustina2024_atn_cellsets_de
+record_type: DifferentialExpressionRun
+kind: DIFFERENTIAL_EXPRESSION
+tool: evidencell local_de (scanpy 1.13.0 rank_genes_groups wilcoxon)
+scope:
+  dataset_accession: GEO:GSE227627
+  n_cells: 1344
+  dataset_name: Kapustina et al. 2024 anterior thalamus scRNA-seq
+cell_sets:
+- id: ad
+  kind: LABEL
+  labelset: derived_nucleus
+  label: AD
+  n_cells: 39
+- id: av
+  kind: LABEL
+  labelset: derived_nucleus
+  label: AV
+  n_cells: 379
+- id: am
+  kind: LABEL
+  labelset: derived_nucleus
+  label: AM
+  n_cells: 150
+design: PAIRWISE
+comparisons:
+- {id: ad_vs_av, foreground: ad, background: av}
+- {id: ad_vs_am, foreground: ad, background: am}
+- {id: av_vs_ad, foreground: av, background: ad}
+- {id: av_vs_am, foreground: av, background: am}
+- {id: am_vs_ad, foreground: am, background: ad}
+- {id: am_vs_av, foreground: am, background: av}
+parameters:
+  rankings_fetched:
+  - SCORE
+  - LOG_FOLD_CHANGE
+  limit_per_ranking: 50
+  max_pvalue: 0.01
+raw_calls:
+- file: raw/panel_spec.yaml
+  sha256: 61cf9814bb3f11cab0969e05d8dc552b8a9783b1d660c5f505064840846bcc47
+- file: raw/de_ad_vs_av.json.gz
+  sha256: b5a45915b39029ec76432b140620304953e19de210e4872bad1e2c0b334dac54
+- file: raw/de_ad_vs_am.json.gz
+  sha256: dd41f7161eb1da4944cae976371986d394678b9ac12e506694449366f23ca184
+- file: raw/de_av_vs_ad.json.gz
+  sha256: 25f1ae20fd22c8b2f0ae05dde0576e05eddda6a77c476592698836128467ad36
+- file: raw/de_av_vs_am.json.gz
+  sha256: 3fca6e3fc5afda38b48c33d40c87202aade5a5fad5cb90364a8d4ce3e654f16f
+- file: raw/de_am_vs_ad.json.gz
+  sha256: 3b32bdd2e8bfef0bbd8d409973eb370a1f5421a26406e32008324ec612f257e3
+- file: raw/de_am_vs_av.json.gz
+  sha256: acb3e40c7af81477e15dd377dcb7d6f85c8ccd3a1f2e8465171d1d1d1a37a050
+genes_unresolved:
+- name_in_run: 1700040D17Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 4930426D05Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 4930551O13Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 4930579K19Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 6330411D24Rik
+  reason: NO_NCBI_GENE
+- name_in_run: AC100386.1
+  reason: NO_MATCH
+- name_in_run: AC129016.1
+  reason: NO_MATCH
+- name_in_run: AC131720.1
+  reason: NO_MATCH
+- name_in_run: AC131743.1
+  reason: NO_MATCH
+- name_in_run: AC154482.1
+  reason: NO_MATCH
+- name_in_run: AC154572.2
+  reason: NO_MATCH
+- name_in_run: AC160958.1
+  reason: NO_MATCH
+- name_in_run: AC164441.1
+  reason: NO_MATCH
+- name_in_run: AC166358.3
+  reason: NO_MATCH
+- name_in_run: B230209E15Rik
+  reason: NO_NCBI_GENE
+- name_in_run: CT025539.2
+  reason: NO_MATCH
+- name_in_run: ERCC-00002
+  reason: NO_MATCH
+- name_in_run: ERCC-00004
+  reason: NO_MATCH
+- name_in_run: ERCC-00046
+  reason: NO_MATCH
+- name_in_run: ERCC-00074
+  reason: NO_MATCH
+- name_in_run: ERCC-00096
+  reason: NO_MATCH
+- name_in_run: ERCC-00113
+  reason: NO_MATCH
+- name_in_run: ERCC-00130
+  reason: NO_MATCH
+- name_in_run: ERCC-00136
+  reason: NO_MATCH
+- name_in_run: ERCC-00171
+  reason: NO_MATCH
+- name_in_run: Gm16263
+  reason: NO_NCBI_GENE
+- name_in_run: Gm26871
+  reason: NO_NCBI_GENE
+- name_in_run: Gm29478
+  reason: NO_NCBI_GENE
+- name_in_run: Gm32647
+  reason: NO_NCBI_GENE
+- name_in_run: Gm37326
+  reason: NO_MATCH
+- name_in_run: Gm37928
+  reason: NO_MATCH
+- name_in_run: Gm38069
+  reason: NO_MATCH
+- name_in_run: Gm38073
+  reason: NO_MATCH
+- name_in_run: Gm38327
+  reason: NO_MATCH
+- name_in_run: Gm42528
+  reason: NO_MATCH
+- name_in_run: Gm42770
+  reason: NO_MATCH
+- name_in_run: Gm42771
+  reason: NO_MATCH
+- name_in_run: Gm42772
+  reason: NO_MATCH
+- name_in_run: Gm43048
+  reason: NO_MATCH
+- name_in_run: Gm43283
+  reason: NO_MATCH
+- name_in_run: Gm43318
+  reason: NO_MATCH
+- name_in_run: Gm44242
+  reason: NO_MATCH
+- name_in_run: Gm45114
+  reason: NO_MATCH
+- name_in_run: Gm9908
+  reason: NO_NCBI_GENE
+retrieved_at: '2026-12-04T22:40:22+00:00'
+notes: Genes resolved with the CCN20230722 gene table.

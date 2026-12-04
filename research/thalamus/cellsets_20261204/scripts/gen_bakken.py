@@ -230,7 +230,9 @@ def cell_sets(meta: pd.DataFrame, out: Path):
             "anatomical_location": [{"id": "UBERON:0002479", "label": "dorsal lateral geniculate nucleus",
                                      "name_in_source": roi, "sources": dis_sources[:1]}],
             "runs": [{"run_id": "at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1",
-                      "kind": "ANNOTATION_TRANSFER", "source_label": f"LGd {part}"}],
+                      "kind": "ANNOTATION_TRANSFER", "source_label": f"LGd {part}"},
+                     {"run_id": "de_run_20261204_bakken2021_lgn_cellsets_de", "kind": "DIFFERENTIAL_EXPRESSION"},
+                     {"run_id": "de_run_20261204_bakken2021_lgn_cellsets_expr", "kind": "EXPRESSION_COMPARISON"}],
             "notes": (f"{int(lgd[roi])} cells. AT: core and shell land on the same WMBv1 "
                       "cluster (2650) at every level; the coreshell run is a negative result "
                       "for separating them in WMBv1."),

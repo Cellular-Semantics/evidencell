@@ -1,0 +1,23 @@
+# Li et al. 2020 (PMID:32699411) TRN snRNA-seq. Type labels are the authors'
+# binarised Spp1/Ecel1 calls: Spp1 and Ecel1 on them are circular.
+dataset_accession: "GEO:GSE145273"
+dataset_name: Li et al. 2020 TRN Pvalb+ nuclei (Smart-seq2 snRNA-seq)
+taxon: "NCBITaxon:10090"
+gene_table: CCN20230722
+matrices:
+  - {path: inputs/datasets/GSE145273_li2020/GSE145273_TPM.TRN.tsv.gz, orientation: genes_by_cells}
+units: ln1p_tpm
+metadata:
+  - {path: research/thalamus/cellsets_20261204/cells/li_scp344_type.tsv.gz, cell_id_column: cell_id, origin: AUTHOR,
+     notes: "SCP344 Type (other TRN-file nuclei: not in SCP344), re-aligned one row (research/thalamus/annotation_transfer/li2020_trn/README.md)"}
+scope_exclude: []
+rest_description: unused
+limit_per_ranking: 50
+max_pvalue: 0.01
+cell_sets:
+  - {id: spp1, kind: LABEL, labelset: Type, label: Spp1+}
+  - {id: ecel1, kind: LABEL, labelset: Type, label: Ecel1+}
+  - {id: dp, kind: LABEL, labelset: Type, label: DP}
+  - {id: dn, kind: LABEL, labelset: Type, label: DN}
+pairwise:
+  - [spp1, ecel1, dp, dn]

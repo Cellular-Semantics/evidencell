@@ -1,0 +1,48 @@
+id: at_run_20261204_gao2023_pvt_authorclusters_mmc_wmbv1
+record_type: AnnotationTransferRun
+source_dataset_accession: GEO:GSE208707
+source_cluster_label: 'Gao et al. 2023 (PMID:36867023) neuron nuclei of GEO:GSE208707 labelled by the
+  deposited AUTHOR phase-1 cluster (metadata column cluster.ids, Neurons (1)-(8)). Same 10,307 neuron
+  nuclei as the parent run; non-neuronal nuclei were never mapped. Labels (cells): Neurons (1) (3191),
+  Neurons (2) (1661), Neurons (3) (1096), Neurons (4) (1060), Neurons (5) (935), Neurons (6) (870), Neurons
+  (7) (823), Neurons (8) (671).'
+source_species: NCBITaxon:10090
+target_atlas: WMBv1
+target_taxonomy_id: CCN20230722
+target_species: NCBITaxon:10090
+method: 'Re-score of the MapMyCells output of at_run_20261126_gao2023_pvt_pooled_mmc_wmbv1 (kb/annotation_transfer_runs/at_run_20261126_gao2023_pvt_pooled_mmc_wmbv1/mmc_results.csv)
+  on new labels with `just at-score` (bootstrap 0.8). No new mapping. Parent method: MapMyCells local
+  (cell_type_mapper v1.7.5, hierarchical, default parameters, raw counts) on all 10,307 phase-1 neuronal
+  nuclei with > 1000 genes. Gene symbols were mapped to WMBv1 Ensembl IDs by exact, unique match to the
+  taxonomy DB stats symbol: 29,099 of 33,502 genes kept (scripts/build_gao2023_h5ad.py). Labels from scripts/derive_gao2023_labels.py
+  (scanpy 1.13.0, native Harmony flavour harmony1 with rng=0, leidenalg 0.12.0). Two independent runs
+  gave byte-identical labels. F1 scored with `annotation-transfer score` at bootstrap threshold 0.8. This
+  run''s mmc_results.csv is shared with at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1 and at_run_20261126_gao2023_pvt_ap_mmc_wmbv1.'
+tool_version: cell_type_mapper v1.7.5
+code_reference: https://github.com/AllenInstitute/cell_type_mapper
+bootstrap_threshold: 0.8
+n_cells_total: 10307
+n_cells_after_filter: 10307
+atlas:
+  taxonomy_id: CCN20230722
+  pseudobulk_source: conf/mapmycells/CCN20230722/precomputed_stats.h5
+  sha256: b21ca985652fb25f9608f99005139a40757133a76fbe845ae5b175c5c26a447b
+script:
+  relpath: scripts/make_at_run.py
+  python_version: '>=3.12'
+  packages:
+  - pandas
+  - pyyaml
+  git_repo_url: https://github.com/Cellular-Semantics/evidencell
+  git_commit: branch content/thalamus-cell-sets (2026-12-04)
+output:
+  relpath: f1_matrix.csv
+  format: csv
+caveats: '(1) Purpose: a non-circular check of the derived PVT1-5 labels. Neurons (4) holds 848 of 1,013
+  derived PVT3 nuclei and Neurons (2) 672 of 953 derived PVT4; neither author label was made from the
+  PVT3/PVT4 marker genes. (2) Phase-1 clusters mix PVT with neighbouring MD, IMD, Hb and BSTpr neurons
+  (quote 251021326_7cba07a8), so a label''s spread over targets partly reflects that mixture. (3) Purity
+  is within this dataset''s neuron nuclei only. (4) 10x nuclei mapped against a 10x-based atlas; see the
+  parent run''s caveats.'
+metadata: parent_run=at_run_20261126_gao2023_pvt_pooled_mmc_wmbv1; mmc_results=kb/annotation_transfer_runs/at_run_20261126_gao2023_pvt_pooled_mmc_wmbv1/mmc_results.csv;
+  labels=labels_authorclusters.json; label_distribution=label_distribution.tsv; spec=scripts/run_spec.yaml

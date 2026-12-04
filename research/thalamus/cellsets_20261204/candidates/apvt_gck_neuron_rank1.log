@@ -1,0 +1,17 @@
+uv run python -m evidencell.taxonomy_db find-candidates kb/graphs/thalamus/apvt_gck_neuron.yaml apvt_gck_neuron CCN20230722 1 5
+  Expression: 1/1 queried gene(s) measured in precomputed_stats_ABC_revision_230821.h5
+  WARNING: UBERON:0001920 xref → ['MBA:149'] (Paraventricular nucleus of the thalamus) — name mismatch with 'anterior PVT (aPVT)', but no name fallback found
+Classical node: apvt_gck_neuron (Glucokinase-expressing anterior PVT (Gck+ aPVT) glutamatergic neuron)
+  NT type: glutamatergic (inferred)
+  Markers (defining + neuropeptides): ['Gck']
+  Soma locations: ['UBERON:0001920']
+  Resolved MBA IDs: ['MBA:149']
+  Query rank: 1
+  Taxonomy: CCN20230722
+  AT signal: no at_source_sets on node (proceeding without AT scoring)
+  Marker discrepancies (metadata lists vs expression; not scored):
+    CS20230722_SUPT_0647 (0647 PVT-PT Ntrk1 Glut_5): no metadata/expression discrepancies
+    CS20230722_SUPT_0645 (0645 PVT-PT Ntrk1 Glut_3): expressed-not-listed: Gck
+    CS20230722_SUPT_0644 (0644 PVT-PT Ntrk1 Glut_2): no metadata/expression discrepancies
+    CS20230722_SUPT_0643 (0643 PVT-PT Ntrk1 Glut_1): no metadata/expression discrepancies
+    CS20230722_SUPT_0650 (0650 CM-IAD-CL-PCN Sema5b Glut_2): no metadata/expression discrepancies

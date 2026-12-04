@@ -175,6 +175,25 @@ def cell_sets(meta, out):
                   "source_label": "cortex-projecting TC (all 5 systems)"}],
         "notes": "1,972 cells; the pooled AT run scores the 1,952 that are not is_ODC.",
     })
+    nodes.append({
+        "id": "phillips2019_som2_mot2",
+        "name": "Phillips 2019 clusters Som_2 and Mot_2 pooled (Po-like in WMBv1)",
+        "definition_basis": "SELECTED_CELL_SET", "species": MOUSE,
+        "cell_set": {"kind": "ANY_OF", "dataset_accession": ACC, "members": [
+            {"kind": "LABEL", "dataset_accession": ACC, "labelset": "cluster", "label": c} for c in ("Som_2", "Mot_2")]},
+        "label_origin": "DERIVED_GROUPING",
+        "grouping_rationale": {
+            "basis": ["FROM_RESULTS"],
+            "runs": ["at_run_20261115_phillips2019_syscluster_mmc_wmbv1", "de_run_20261204_phillips2019_cellsets_de"],
+            "notes": ("Som_2 (S1-projecting) and Mot_2 (M1-projecting) both land mainly on WMBv1 CLUS 2663 "
+                      "(MERFISH: posterior complex 0.68) and split its purity between them (0.52 / 0.47). "
+                      "Within the 2017-10-06 library batch, som_2 vs mot_2 has no DE gene at padj <= 0.01. "
+                      "The pooled run's purity (0.99) is high by construction: read it beside the members.")},
+        "runs": [{"run_id": "at_run_20261204_phillips2019_polike_mmc_wmbv1", "kind": "ANNOTATION_TRANSFER",
+                  "source_label": "Som_2+Mot_2 (Po-like, pooled)"}],
+        "notes": ("284 cells (132 + 152). Not cleanly Po by expression: against GSE133911 nucleus pools they "
+                  "sit between VB and PO (research/thalamus/cellsets_20261204/review.md, Po vs VPM)."),
+    })
     dump({"dataset_id": DS, "nodes": nodes,
           "notes": "Thalamus cell-set backfill, 2026-12-04 (research/thalamus/cellsets_20261204/)."},
          out / "kb/datasets" / DS / "cell_sets.yaml")
