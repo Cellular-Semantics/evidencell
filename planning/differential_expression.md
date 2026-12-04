@@ -22,8 +22,19 @@ use DE in a workflow is in that workflow.
   checked.
 - **Expression comparison runs** (kind `EXPRESSION_COMPARISON`,
   `expr_results.yaml`: n_cells / n_detected / sum_expr per cell set and
-  gene) are in the schema for cap_skills#12. No importer yet.
-- **One importer**: several `cap degs` outputs (cap-tools plugin) → one
+  gene) are in the schema for cap_skills#12. The local importer writes
+  them; CAP doesn't yet.
+- **Local importer** (#318, `src/evidencell/local_de.py`, `just de-local`):
+  a panel spec next to a retrieved dataset (`inputs/datasets/{dir}/de_panel.yaml`)
+  names its matrices, per-cell metadata, LABEL and FILTER cell sets (FILTER
+  with `exclude`) and comparisons. scanpy Wilcoxon on log1p(CPM), BH p,
+  top N by score and by log fold change → a DE run; n_cells / n_detected /
+  sum of CPM for every DE gene plus the markers of the declaring nodes → an
+  expression run (explicit comparisons only: REST differs per foreground, so
+  it can't key expression rows). Raw tables, the spec and FILTER cell ids
+  go in `raw/`. `just marker-check NODE` reports a node's markers on its
+  source sets and AT targets.
+- **CAP importer**: several `cap degs` outputs (cap-tools plugin) → one
   panel run. Every comparison must be fetched by every ranking used, with
   one labelset, limit, max p-value and seed, so a null rank means "not in
   that ranking's top list". A gene's values must agree across fetches and a
@@ -62,9 +73,13 @@ use DE in a workflow is in that workflow.
 ## Next sources and open points
 
 - Re-import #295's ATN runs as one panel run when that PR is reworked.
-- Other sources: DE computed locally (Seurat or scanpy on a dataset
-  retrieved for annotation transfer), and pseudo-DE from MapMyCells cluster
-  means. Each needs an importer; the run shape stays the same.
+- Other sources: pseudo-DE from MapMyCells cluster means. It needs an
+  importer; the run shape stays the same.
+- Local runs so far (2026-12-04): Bakken 2021 LGN and Phillips 2019
+  projection systems. In Phillips, projection is confounded with library
+  batch (each of Visual and Somatosensory comes from one batch); the spec
+  adds within-batch comparisons. Check batch against labels before trusting
+  vs-rest DE on any retrieved dataset.
 - Pooled cell sets (e.g. the ATN parent spanning three supertypes) need
   FILTER/CELL_IDS support in cap-client (cap_skills#11) or a local DE
   importer.

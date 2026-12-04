@@ -858,6 +858,23 @@ de-refresh-genes *args:
 check-de-runs *args:
     uv run python -m evidencell.de_runs check "$@"
 
+# Compute a retrieved dataset's within-dataset DE and expression summaries
+# from a panel spec (inputs/datasets/{dir}/de_panel.yaml) and store them as two
+# runs, {run-id}_de and {run-id}_expr. The markers of the nodes that declare
+# the dataset are always summarised (#318).
+#   just de-local inputs/datasets/GSE182211_bakken2021/de_panel.yaml \
+#     --run-id de_run_20261204_bakken2021_lgn --notes "…"
+[group('differential-expression')]
+[positional-arguments]
+de-local +args:
+    uv run python -W ignore -m evidencell.local_de "$@"
+
+# A node's literature markers on its declared source datasets (local runs) and
+# on their AT targets, with a diagnostic class per marker. Report only.
+[group('differential-expression')]
+marker-check NODE:
+    uv run python -m evidencell.marker_check {{NODE}}
+
 # ── Utilities ──────────────────────────────────────────────────────────────────
 
 # Pretty-print a KB file (YAML round-trip sanity check)
