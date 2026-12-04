@@ -1,0 +1,58 @@
+id: de_run_20261204_wmb_mb_subclass_203_vs_rest
+record_type: DifferentialExpressionRun
+kind: DIFFERENTIAL_EXPRESSION
+tool: cap-client 0.4.0 (cap degs)
+taxonomy_id: CCN20230722
+scope:
+  dataset_accession: https://celltype.info/project/803/dataset/2375
+  dataset_name: Whole Mouse Brain Taxonomy, Midbrain neurons
+cell_sets:
+- id: sc203
+  kind: LABEL
+  labelset: subclass
+  label: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
+  accession: CS20230722_SUBC_203
+  n_cells: 6108
+- id: rest
+  kind: REST
+  description: All other cells of dataset 2375 (WMB Midbrain neurons)
+design: VS_REST
+comparisons:
+- {id: sc203_vs_rest, foreground: sc203, background: rest}
+parameters:
+  rankings_fetched:
+  - SCORE
+  - LOG_FOLD_CHANGE
+  limit_per_ranking: 100
+  max_pvalue: 0.01
+  seed: 42
+raw_calls:
+- file: raw/203_rest_score.json
+  sha256: 5aa80c84ffe4fadd59f84082d53eaa7e715d0b9ca88c35950a66fcecf71ecbb0
+- file: raw/203_rest_log_fold_change.json
+  sha256: cc68db96606d1329052e5d20631b6ed154cd38cc80ee85a046827286c9ba2321
+genes_unresolved:
+- name_in_run: Gm10076
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15261
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15688
+  reason: NO_NCBI_GENE
+- name_in_run: Gm26793
+  reason: NO_NCBI_GENE
+- name_in_run: Gm29478
+  reason: NO_NCBI_GENE
+- name_in_run: Gm32647
+  reason: NO_NCBI_GENE
+- name_in_run: Gm34557
+  reason: NO_NCBI_GENE
+- name_in_run: Gm42303
+  reason: NO_NCBI_GENE
+- name_in_run: Gm48003
+  reason: NO_NCBI_GENE
+- name_in_run: Gm49692
+  reason: NO_NCBI_GENE
+- name_in_run: Sox1ot
+  reason: NO_NCBI_GENE
+retrieved_at: '2026-12-04T17:25:38+00:00'
+notes: 'Pulled for the LGv Gata2 re-scope (thalamus cleanup 2026-12-04): Gata2 is rank 42 by logFC and 99 by score in subclass 203 vs the rest of the midbrain-neuron dataset.'

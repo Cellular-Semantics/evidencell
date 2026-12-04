@@ -26,19 +26,17 @@ nodes:
     definition_basis: CLASSICAL_ANATOMICAL
     cl_mapping:
       cl_term:
-        id: CL:0000540
-        label: neuron
-        name_in_source: "Nucleus reuniens-projecting vLGN/IGL neuron"
+        id: CL:0000617
+        label: GABAergic neuron
+        name_in_source: "vLGNGABA→Re neurons"
       mapping_type: BROAD
       mapping_notes: >
-        Transmitter identity is unresolved in the sources (the report lists the
-        Re channel among vLGN GABAergic outputs, but Huang 2020 describes
-        CaMKIIa neurons that activate Re neurons), so neither CL:0000617 (GABAergic
-        neuron) nor CL:0000679 (glutamatergic neuron) nor CL:4023068 (thalamic
-        excitatory neuron) can be asserted. Searched CL for thalamic / geniculate /
-        projecting terms; none fits. CL:0000540 (neuron) is the most specific term
-        the node satisfies in full. Revise to CL:0000617 or CL:0000679 once the
-        transmitter is settled.
+        Revised 2026-12-04 (thalamus cleanup) from CL:0000540 (neuron): the
+        transmitter is now settled as GABAergic by direct assay (Salay et al.
+        2021, retrograde Cre-switch from Re: 100% Vgat+; see nt_type notes).
+        Searched CL for thalamic / geniculate / projecting terms; none
+        describes a Re-projecting vLGN/IGL neuron. CL:0000617 is the most
+        specific term the node satisfies in full.
     species:
       id: NCBITaxon:10090
       label: "Mus musculus"
@@ -91,7 +89,7 @@ nodes:
             method: "projection-defined circuit study (vLGN-to-Re circuit); tracing method not named in quote"
             scope: "mouse vLGN"
             quote_key: "238410529_5d954f1d"
-    defining_markers:
+    markers:
       - name_in_source: "CaMKIIα"
         ncbi_gene_id: NCBIGene:12322
         symbol: Camk2a
@@ -107,6 +105,14 @@ nodes:
               snippet index (2 restricted searches on Cre line, AAV promoter
               and antibody wording returned nothing). The Methods were not
               read, so a CaMKIIa-promoter virus is as likely as a marker assay.
+              Downgraded from defining marker 2026-12-04 (thalamus cleanup):
+              Camk2a does not single out this type. In WMBv1 it is expressed
+              in both LGv GABA subclasses (203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2
+              Gaba 5.70, 109 LGv-ZI Otx2 Gaba 6.97; cf. 7.32 in glutamatergic
+              154 PF Fzd5 Glut; precomputed_stats_ABC_revision_230821.h5), so
+              the CaMKIIα label is compatible with the 100% Vgat+ result of
+              Salay et al. 2021 and is not evidence for an excitatory cell.
+            support: WEAK
     nt_type:
       name_in_source: "vLGNGABA"
       cl_terms:
@@ -129,11 +135,19 @@ nodes:
           scope: "mouse vLGN/IGL"
           support: REFUTE
           quote_key: "226284065_1a0fdf10"
+          notes: >
+            Inference only (abstract; full text not reachable): CaMKIIα label
+            plus "activate". Outweighed by the direct Salay 2021 assay; see
+            node notes, TRANSMITTER.
         - ref: "PMID:34610302"
           method: "retrograde tracing from Re; labelled vLGN→Re neurons scored for Vgat (100% Vgat+, ~half Gad2-labelled)"
-          scope: "mouse vLGN; Re-projecting population of Salay 2021 (IGL not assessed)"
+          scope: "adult mouse vLGN; Re-projecting population of Salay 2021 (IGL not assessed)"
           support: SUPPORT
           quote_key: "238410529_b4b727f3"
+          notes: >
+            Direct assay. STAR Methods (238410529_ef08db75): AAVretro
+            Cre-switch (Nuc-flox mCherry/eGFP) injected into the Re of
+            Gad2-IRES-Cre, Vgat-IRES-Cre and Vglut2-IRES-Cre mice.
         - ref: "PMID:34610302"
           method: "anterograde labelling of vLGN GABA (Gad2-Cre) neurons; GFP+ GABA axons observed in Re"
           scope: "mouse vLGN"
@@ -168,16 +182,27 @@ nodes:
       - "PMID:33171117"
       - "PMID:34610302"
     notes: >
-      TRANSMITTER CONFLICT: nt_type is recorded as GABAergic on weak, inferred
-      grounds (Salay et al. 2021 describe a vLGN-to-Re circuit among vLGN GABA
-      neurons, quote 238410529_5d954f1d; most vLGN neurons are GABAergic,
-      quote 286491924_d474808b), but Huang et al. 2020 describe the
-      Re-projecting vLGN/IGL cells as CaMKIIa neurons that "activate" Re
-      neurons, implying excitatory output (quote 226284065_1a0fdf10). Stebbins
-      et al. 2026 report at least two excitatory vLGN neuron types (quote
-      286491924_d7a92ebc), so an excitatory Re-projecting population is
-      plausible. Whether the Huang 2020 and Salay 2021 Re-projecting
-      populations are the same cells is unresolved. The CaMKIIa label may
-      reflect promoter-driven viral targeting rather than measured endogenous
-      expression. POOLED REGIONS: Huang 2020 pools vLGN and IGL.
+      DOWNGRADED 2026-12-04: Camk2a (CaMKIIα) from defining marker to an
+      ordinary marker (markers). The claim of expression is kept; its role
+      as type-defining is not supported. The only source (Huang 2020) is an abstract with no assay named,
+      and WMBv1 shows Camk2a in both LGv GABA subclasses (203: 5.70, 109:
+      6.97), so it does not distinguish this type and does not imply an
+      excitatory cell.
+
+      TRANSMITTER (contested, weighed 2026-12-04, thalamus cleanup): GABAergic.
+      For: Salay et al. 2021 retrograde Cre-switch from Re in Vgat-Cre and
+      Vglut2-Cre mice, "all labeled vLGN→Re neurons were in fact GABAergic
+      (100% Vgat+ neurons)" (238410529_b4b727f3; Methods 238410529_ef08db75),
+      and Gad2-Cre anterograde GABA axons in Re (238410529_c2630f38): primary,
+      direct assay, adult mouse vLGN, verified full text. Against: Huang et
+      al. 2020 (226284065_1a0fdf10) call the cells CaMKIIα neurons that
+      "activate" CaMKIIα Re neurons: an abstract-level inference from a label
+      whose assay is unknown (no open full text), pooled over vLGN and IGL.
+      "Activate" may be net or disinhibitory, and CaMKIIα is expressed by LGv
+      GABAergic cells in WMBv1. The direct assay wins; nt_type stays
+      GABAergic and cl_mapping moves from CL:0000540 to CL:0000617. Residual
+      doubt: Huang's IGL cells were not assayed by Salay, and Stebbins et al.
+      2026 report at least two excitatory vLGN types (286491924_d7a92ebc), so a
+      minor glutamatergic Re-projecting IGL component is not excluded.
+      POOLED REGIONS: Huang 2020 pools vLGN and IGL.
 edges: []

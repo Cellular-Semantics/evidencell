@@ -130,10 +130,11 @@ nodes:
             quote_key: "238410529_25c6892a"
             support: WEAK
             added_by: "evidence_extraction_vlgni_gabaergic_neuron_20261126"
-    defining_markers:
+    markers:
       - name_in_source: "Sox14"
         ncbi_gene_id: "NCBIGene:20669"
         symbol: "Sox14"
+        category: TF
         sources:
           - ref: "PMID:36280260"
             marker_type: NOT_STATED
@@ -147,6 +148,10 @@ nodes:
               2026-12-04): Brock et al. 2022 use Sox14Gfp and Sox14Cre lines,
               but on IGL/LGv as a whole. No result ties them to vLGNi, so they
               do not give an assay for this population.
+              Scope (2026-12-04, thalamus cleanup): at most a subset of vLGNi
+              cells, the thalamic-lineage (Sox14+) component of LGv; the
+              fraction and laminar position are unknown.
+            support: PARTIAL
             added_by: "evidence_extraction_vlgni_gabaergic_neuron_20261126"
     nt_type:
       name_in_source: "GABAergic"
@@ -241,9 +246,18 @@ nodes:
       source (247159795_fe42d942) places Sox14+ GABAergic thalamic neurons in
       IGL and LGv as a whole, not in vLGNi. Brock et al. 2022 also describe
       prethalamic precursors as generating "the bulk of the LGv" (Fig. 1A
-      legend), with Sox14 marking the thalamic lineage only. Sox14 as a
-      defining marker of all vLGNi GABAergic neurons is therefore doubtful;
-      it is kept pending curator review.
+      legend), with Sox14 marking the thalamic lineage only.
+
+      DOWNGRADED 2026-12-04 (thalamus cleanup, #342 item): Sox14 from defining
+      marker to an ordinary TF marker (markers), source support PARTIAL. The
+      only remaining source is region-level (IGL and LGv pooled,
+      247159795_fe42d942, NOT_STATED); LGv has a prethalamic, Sox14-negative
+      origin alongside the thalamic one (247159795_b5f78b2f); and no source
+      places Sox14+ cells in vLGNi rather than vLGNe. So Sox14 can cover at
+      most part of vLGNi and does not define it. Not retired, because Sox14+
+      GABAergic cells are reported in LGv and vLGNi is part of LGv. The
+      sibling vlgne_gabaergic_neuron records no Sox14 marker; the two nodes
+      now agree that Sox14 does not distinguish the laminae.
 
       LOCATION: the sources name the internal vLGN (vLGNi); MBA has no term by
       that name. MBA:316 (LGv medial zone) is used as the Allen counterpart of
