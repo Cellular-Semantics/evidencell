@@ -68,8 +68,25 @@ Also outside the migration: three other nodes marked `PRIOR_TRANSCRIPTOMIC`
 `prior_*` fields; they are literature descriptions of clusters and need a
 separate look.
 
-**Order:** Que 2021, then Winterer 2019 (worked examples, both local); then
-Li 2020 and Phillips 2019 (retrieval needed).
+**Thalamus (current priority).** Two datasets give projection or nucleus
+location directly:
+
+- **Phillips 2019 (GSE133912): projection.** Each cell's system (motor,
+  somatosensory, visual, auditory, prefrontal) is set by the cortical
+  injection site, not by its transcriptome: `RETROGRADE_LABEL`, AUTHOR labels,
+  5 cell-set nodes plus their union. The nuclei dissected per system are not
+  recorded (the run README infers VAL, VB/PO, LG/LP, MGB, MD from the authors'
+  code), so location is weaker than projection and must say so.
+- **Li 2020 TRN (GSE145273 / SCP344): nucleus.** TRN dissection, with the
+  authors' per-cell types (Spp1+, Ecel1+, DN, DP); the paper places Spp1+ in
+  the core and Ecel1+ in the shell. `ANATOMICAL_DISSECTION`, AUTHOR labels.
+
+Kapustina 2024 ATN would give AD/AV/AM, but its stored labels are our
+re-creation from published markers, so location there is inferred, not
+dissected. Bakken 2021 LGN and Gao 2023 PVT rely on DERIVED label schemes.
+
+**Order:** Que 2021 (patch-seq; local) and Phillips 2019 (thalamus,
+projection) as the worked examples; then Li 2020 TRN and Winterer 2019.
 
 ## 3. Schema changes
 
