@@ -163,7 +163,7 @@ def test_whitespace_only_snippet_blocked():
 # Strings NOT yet blocked (known gaps — add to PLACEHOLDER_SNIPPETS if they appear in practice):
 #   "WIP", "STUB", "XXX", "CITATION_NEEDED", "N/A", "FILL IN"
 # Rationale: keep the set tight to avoid false positives; expand on regression.
-@pytest.mark.parametrize("placeholder", list(PLACEHOLDER_SNIPPETS))
+@pytest.mark.parametrize("placeholder", sorted(PLACEHOLDER_SNIPPETS))
 def test_placeholder_snippets_blocked(placeholder: str):
     doc = {
         "nodes": [_node("A"), _node("B")],
