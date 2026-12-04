@@ -250,6 +250,40 @@ nodes:
             scope: "rodent PVT"
             quote_key: "3920351_308036ba"
             marker_type: TRANSCRIPT
+    negative_markers:
+      - name_in_source: Gad1
+        symbol: Gad1
+        ncbi_gene_id: "NCBIGene:14415"
+        sources:
+          - ref: "PMID:33584216"
+            method: "Allen Brain Atlas in situ hybridization, surveyed by the authors (assay stated in the review's methods: quote 231597608_435b91de)"
+            scope: "adult mouse PVT, whole nucleus — Gad1 not detectable"
+            quote_key: "231597608_84b3f901"
+            marker_type: TRANSCRIPT
+            notes: >
+              The same sentence reports Gad2 in the dorsolateral part of the
+              most anterior PVT, so Gad2 is not recorded as a negative marker.
+          - ref: "PMID:33584216"
+            method: "methods statement: neuropeptide and marker expression read from Allen Brain Atlas ISH data"
+            scope: "adult male C57Bl/6 mouse (Allen Brain Atlas coronal ISH)"
+            quote_key: "231597608_435b91de"
+            marker_type: TRANSCRIPT
+    neuropeptides:
+      - name_in_source: Gal
+        symbol: Gal
+        ncbi_gene_id: "NCBIGene:14419"
+        sources:
+          - ref: "PMID:31932767"
+            method: "multiplexed RNAscope (Gal and Drd2 probes) across the antero-posterior PVT"
+            scope: "adult mouse PVT — Gal mRNA most abundant in aPVT, mildly present in pPVT; marks Type II (Drd2-negative) neurons"
+            quote_key: "210166537_95b2ede7"
+            marker_type: TRANSCRIPT
+            notes: "Gal marks a subset of PVT neurons (Type II, aPVT-biased), not every PVT cell."
+          - ref: "PMID:33584216"
+            method: "Allen Brain Atlas in situ hybridization, surveyed by the authors (methods: quote 231597608_435b91de)"
+            scope: "adult mouse PVT — galanin cells densest in anterior PVT, progressively less dense posteriorly"
+            quote_key: "231597608_88e33fc5"
+            marker_type: TRANSCRIPT
     morphology:
       description: >
         Midline thalamic projection neurons with relatively uniform
@@ -403,7 +437,13 @@ nodes:
       selection) came from ASTA report quotes that are not in the paper
       (retracted keys 251021326_6e3c6191, _3d4954d5, _ecb498e7, _5ed06f40,
       _19d51130, _6820b736, _815dcc71); the Gal neuropeptide and the Gad1/Gad2
-      negative markers were removed for lack of a verified source. A third
+      negative markers were removed for lack of a verified source.
+      RESTORED 2026-12-04 (follow-up #338, run
+      research/thalamus/followup_2026-12-04_pvt_atn/): Gal from Gao et al.
+      2020 (PMID:31932767, RNAscope; Type II / aPVT-biased subset) and Curtis
+      et al. 2021 (PMID:33584216, Allen ISH); Gad1 negative from Curtis et
+      al. 2021 (Allen ISH). Gad2 was not restored: the same Curtis sentence
+      reports Gad2 in the dorsolateral part of the most anterior PVT. A third
       axis is the dense calretinin+ core vs the PVT/mediodorsal transition zone, which
       receive different subcortical and cortical layer 5 vs layer 6 input
       (Biro et al. 2025; PMID:40925677). Projection-defined groups (NAcSh-,

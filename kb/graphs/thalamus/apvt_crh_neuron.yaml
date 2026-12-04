@@ -87,15 +87,23 @@ nodes:
             quote_key: "233741825_efb846f2"
             marker_type: TRANSCRIPT
           - ref: "PMID:33584216"
-            method: "review of PVT neuropeptide expression; assay not named in quote"
-            scope: "rodent PVT, anterior to posterior"
-            quote_key: "231597608_cd09c21b"
-            marker_type: NOT_STATED
+            method: "Allen Brain Atlas in situ hybridization, surveyed by the authors (assay stated in the review's methods: quote 231597608_435b91de)"
+            scope: "adult mouse PVT, anterior to posterior (Allen ISH; not rat)"
+            quote_key: "231597608_a6f23363"
+            marker_type: TRANSCRIPT
             notes: >
-              Supports Crh expression in PVT across the anteroposterior axis,
-              including the anterior PVT; the same review notes CRH cells are
-              slightly denser in posterior than anterior PVT. Not specific to
-              the aPVT CRF+ subset or its NAc projection.
+              Supports Crh expression in PVT across the antero-posterior axis,
+              including the anterior PVT; CRH cells are slightly denser in
+              posterior than anterior PVT. Mouse data, while this node is
+              described in rat. Not specific to the aPVT CRF+ subset or its
+              NAc projection. Upgraded 2026-12-04 from NOT_STATED (quote
+              231597608_cd09c21b, which omits the citation of the Allen ISH
+              data; #340).
+          - ref: "PMID:33584216"
+            method: "methods statement: neuropeptide expression read from Allen Brain Atlas ISH data"
+            scope: "adult male C57Bl/6 mouse (Allen Brain Atlas coronal ISH)"
+            quote_key: "231597608_435b91de"
+            marker_type: TRANSCRIPT
     neuropeptides:
       - name_in_source: Crh
         symbol: Crh
@@ -144,7 +152,9 @@ nodes:
       MARKER EVIDENCE: the detection modality for Crh/CRF (transgenic line,
       ISH or IHC) is not stated in the quoted abstract; marker_type
       TRANSCRIPT is provisional pending primary verification. Crh is listed as
-      both a defining marker and a neuropeptide.
+      both a defining marker and a neuropeptide. The Curtis et al. 2021
+      (PMID:33584216) source is mouse Allen ISH (TRANSCRIPT, set 2026-12-04,
+      #340).
 
       LOCATION: no ontology term for anterior PVT; the parent PVT term
       (UBERON:0001920) is used with name_in_source "aPVT".
