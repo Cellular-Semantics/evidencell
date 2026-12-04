@@ -39,6 +39,7 @@ All datasets with AT runs or `at_source_sets` declarations on main (bbbc997).
 | Dataset | Paper | Cells | Identified by | Labels (origin) | AT run | Local data | Declared on |
 |---|---|---|---|---|---|---|---|
 | GEO:GSE142546 | Que 2021 | 128 (92 pass QC; 88 in the AT run) | patch-seq; axon and dendrite morphology per cell | hBC, vBC, hBIC, vBIC, AAC, UC, Cortical (AUTHOR); BC, BIC groupings | `at_run_20260508_que2021_pvin` (BC/AAC/BIC) | yes: TPM + GEO SOFT characteristics | pv_basket, axo_axonic, bistratified |
+| GEO:GSE182211 | Bakken 2021 | 2,187 SMART-seq v4 | per-cell dissection ROI (dLGN core, dLGN shell, LP, LGv) | 15 published clusters (AUTHOR, GEO `cluster_label`); `dissection_roi` (AUTHOR) | 4 runs (cluster run on AUTHOR labels; 3 DERIVED poolings) | not retrieved; GEO | dlgn_gabaergic_interneuron, dlgn_core/shell_relay, vlgn nodes (6 nodes, 8 entries) |
 | GEO:GSE124847 | Winterer 2019 | 46 | patch-seq; Sst-Cre / Htr3a-Cre driver | Sst-OLM, Htr3a-OLM (AUTHOR) | `at_run_20260408_winterer_olm` | yes: h5ad + labels in run folder | olm_cell_ca1 (both labels: the union case) |
 | GEO:GSE133912 | Phillips 2019 | 1,972 | retrograde label per projection system | 5 projection systems (AUTHOR), per-system clusters | 3 runs (one DERIVED pooled) | not retrieved | thalamic_glutamatergic_projection_neuron (union of all 5) |
 | GEO:GSE145273 | Li 2020 | 670 | TRN dissection | Spp1+, Ecel1+, … (AUTHOR) | 2 runs | not retrieved | trn_spp1_core, trn_ecel1_shell, trn_gabaergic |
@@ -49,9 +50,8 @@ All datasets with AT runs or `at_source_sets` declarations on main (bbbc997).
 | Dataset | Why |
 |---|---|
 | GEO:GSE99888 Harris 2018 (3,663 CA1 inhibitory) | genetic driver + CA1 dissection, but 49 classes in a 3-level hierarchy: closer to a taxonomy. Chamberland subfamilies are DERIVED (#313). |
-| GEO:GSE182211 Bakken 2021 LGN (2,187) | LGN dissection, 15 clusters, but most runs use DERIVED label schemes; part of a cross-species taxonomy. |
-| GEO:GSE227627 Kapustina 2024 ATN (912) | AD/AV/AM dissection — good location evidence — but the stored labels are our re-creation (DERIVED). |
-| GEO:GSE213828 Wang 2023 CeA (1,700) | CeA dissection; labels rule-based (#313). |
+| GEO:GSE213828 Wang 2023 CeA (1,700) | CeA dissection; labels rule-based (#313). Like Gao: a cell-set dataset with DERIVED nodes. |
+| GEO:GSE208707 Gao 2023 PVT, GEO:GSE227627 Kapustina 2024 ATN | in scope for nodes (dissection, ISH position); labels DERIVED from markers, so excluded from #318 marker checks. See the thalamus notes below. |
 
 ### Out of scope (taxonomy-sized, or not author labels)
 
@@ -60,7 +60,6 @@ All datasets with AT runs or `at_source_sets` declarations on main (bbbc997).
 | GEO:GSE185862 Yao 2021 HPF (17 declarations) | slice of a 1.1 M-cell taxonomy |
 | ArrayExpress:E-MTAB-12096 Hochgerner 2023 (10 declarations) | 55 k cells, 144 types |
 | SCP:SCP795 Kozareva 2021 (5 cerebellum `PRIOR_TRANSCRIPTOMIC` nodes) | 780 k nuclei; these nodes stay in `kb/graphs` until a taxonomy ingest |
-| GEO:GSE208707 Gao 2023 PVT | 10 k nuclei, DERIVED labels only |
 | GEO:GSE280167 Rajebhosale 2025 | label is our own atlas assignment |
 
 Also outside the migration: three other nodes marked `PRIOR_TRANSCRIPTOMIC`
@@ -68,9 +67,25 @@ Also outside the migration: three other nodes marked `PRIOR_TRANSCRIPTOMIC`
 `prior_*` fields; they are literature descriptions of clusters and need a
 separate look.
 
-**Thalamus (current priority).** Two datasets give projection or nucleus
-location directly:
+**Thalamus (current priority).** Location comes from the authors'
+dissection whatever the labels are, so a dataset with DERIVED labels can still
+give good location evidence. Two things are kept apart: the **cell set** (which
+may be a dissection, a label, or both) and the **label origin**.
 
+- **Bakken 2021 LGN (GSE182211): nucleus, the best example.** Each cell carries
+  the authors' published cluster *and* its microdissection (`dissection_roi`:
+  dLGN core, dLGN shell, LP, LGv). This gives AUTHOR cell sets of three shapes:
+  - a published cluster (LABEL), e.g. `LGd`, `Chrna2`, `GABA5`;
+  - a dissection (LABEL on `dissection_roi`), e.g. all LGv-dissected cells;
+  - an intersection (FILTER, which exists already), e.g. `LGd` ∩ `dLGN - Shell`,
+    the "LGd shell" set declared on `dlgn_shell_relay_neuron`. The authors
+    call the microdissections enrichments, not clean separations; the node
+    says so.
+
+  The poolings in today's runs (`dLGN GABA (Chrna1-3)`, `LGv/IGL GABA
+  (GABA3-6)`) become ANY_OF union nodes over AUTHOR clusters, marked DERIVED
+  in the members' `parent_hierarchy` — the grouping is ours, the members are
+  the authors'.
 - **Phillips 2019 (GSE133912): projection.** Each cell's system (motor,
   somatosensory, visual, auditory, prefrontal) is set by the cortical
   injection site, not by its transcriptome: `RETROGRADE_LABEL`, AUTHOR labels,
@@ -80,13 +95,27 @@ location directly:
 - **Li 2020 TRN (GSE145273 / SCP344): nucleus.** TRN dissection, with the
   authors' per-cell types (Spp1+, Ecel1+, DN, DP); the paper places Spp1+ in
   the core and Ecel1+ in the shell. `ANATOMICAL_DISSECTION`, AUTHOR labels.
+- **Gao 2023 PVT (GSE208707): dissection plus in-situ position, DERIVED
+  labels.** The PVT region was dissected (neighbours MD, Hb, IMD, BSTpr come
+  with it). PVT1-5 are not deposited; our labels assign them from the paper's
+  marker sets. The paper's multiplex ISH gives each subtype an
+  antero-posterior bias (PVT3/4 anterior, PVT1/2 posterior, PVT5 pan-PVT):
+  cluster-level `IN_SITU_POSITION` evidence, quote-backed, that sits well on
+  DERIVED nodes. The deposited phase-1 labels ("Neurons (1)"…"(8)") are
+  AUTHOR.
+- **Kapustina 2024 ATN (GSE227627)** is like Gao: AD/AV/AM re-created from
+  published markers, so location per label is inferred from markers. It is
+  still a cell-set dataset; its nodes are DERIVED.
 
-Kapustina 2024 ATN would give AD/AV/AM, but its stored labels are our
-re-creation from published markers, so location there is inferred, not
-dissected. Bakken 2021 LGN and Gao 2023 PVT rely on DERIVED label schemes.
+**What DERIVED rules out.** Labels assigned *from marker expression* (Gao
+PVT1-5, Kapustina AD/AV/AM) make within-dataset DE of those markers circular,
+so #318 refuses them for marker checks (`DERIVED_FROM_EXPRESSION`). Sets defined by dissection,
+projection or the authors' own clustering are not circular. A union of AUTHOR clusters (Bakken GABA3-6, `DERIVED_GROUPING`) is fine: the grouping is ours, the cell
+assignments are not.
 
-**Order:** Que 2021 (patch-seq; local) and Phillips 2019 (thalamus,
-projection) as the worked examples; then Li 2020 TRN and Winterer 2019.
+**Order (thalamus first):** Bakken 2021 and Phillips 2019 as the worked
+examples; then Li 2020 TRN, then Gao 2023 and Kapustina 2024 (DERIVED).
+Hippocampus patch-seq (Que 2021, Winterer 2019) after.
 
 ## 3. Schema changes
 
@@ -119,7 +148,14 @@ cell_set:
   `[GENETIC_DRIVER, MORPHOLOGY]`; multimodal = more than one value.
   Open: share one enum with the marker rubric (adding the three marker-only
   values there) or keep two.
-- **`LabelOrigin`**: `AUTHOR`, `DERIVED` (#313).
+- **`LabelOrigin`** (#313):
+  - `AUTHOR`: the authors drew this set (a published label, or their
+    per-cell dissection or projection metadata);
+  - `DERIVED_GROUPING`: our union or intersection of AUTHOR sets (Bakken
+    GABA3-6, LGd ∩ shell); the cell assignments are the authors';
+  - `DERIVED_FROM_EXPRESSION`: we assigned cells from expression (marker
+    sets, re-clustering): Gao PVT1-5, Kapustina AD/AV/AM. Within-dataset
+    marker checks (#318) refuse these as circular.
 
 ### 3.3 The cell-set node
 
@@ -286,3 +322,5 @@ The AT evidence then reaches the classical node through the cell-set node's
 4. `runs` on the node vs resolving AT by `cell_set` key at read time. Principle
    3 says reference directly; the cost is updating nodes when runs are added.
 5. Que's BC/BIC: AUTHOR level or DERIVED grouping — to check in the paper.
+6. The three `LabelOrigin` values (§3.2), in particular whether
+   `DERIVED_FROM_EXPRESSION` nodes belong in the KB at all or only in AT runs.
