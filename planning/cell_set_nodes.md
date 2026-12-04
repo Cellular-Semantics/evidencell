@@ -136,7 +136,7 @@ by key.
 
 ### 3.3 New enums
 
-- **`IdentificationBasis`** (cell-set nodes only): `MORPHOLOGY`,
+- **`IdentificationBasis`** (cell-set nodes only, inside `identification` with its sources): `MORPHOLOGY`,
   `ELECTROPHYSIOLOGY`, `RETROGRADE_LABEL`, `GENETIC_DRIVER`,
   `ANATOMICAL_DISSECTION`, `IN_SITU_POSITION`. Multivalued (patch-seq is
   `[MORPHOLOGY, ELECTROPHYSIOLOGY]`). No cluster value: a cluster is not a
@@ -159,7 +159,7 @@ A `CellTypeNode` with `definition_basis: SELECTED_CELL_SET` and:
 | Slot | Range | Meaning |
 |---|---|---|
 | `cell_set` | `CellSetSpec` | exact membership; also the key AT/DE runs use |
-| `identification_basis` | `IdentificationBasis`, multivalued | the observation that chose the cells |
+| `identification` | `CellSetIdentification`: `basis` (`IdentificationBasis`, multivalued), `sources` (required), `notes` | the observation that chose the cells, quoted from the paper's methods or the GEO metadata; `notes` says what the source leaves open |
 | `within` | taxonomy term id, multivalued | clusters the set is restricted to. Every FILTER clause on a cluster labelset must be named here; the rest must be observation labelsets (checked against the dataset's `labelsets[].kind`) |
 | `label_origin` | `LabelOrigin` | |
 | `grouping_rationale` | `GroupingRationale` (unions only, required) | `basis` (`GroupingBasis`, multivalued), `runs` (for `FROM_RESULTS`), `sources`, `notes` |
@@ -353,11 +353,11 @@ nodes:
         - {labelset: dissection_roi, label: dLGN - Shell}   # the observation
         - {labelset: cluster_label,  label: LGd}            # = within
     within: [GSE182211_mouse:LGd]
-    identification_basis: [ANATOMICAL_DISSECTION]
+    identification: {basis: [ANATOMICAL_DISSECTION], sources: [...]}
     label_origin: DERIVED_GROUPING
     runs:
-      - {run_id: at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1, kind: AT}
-      - {run_id: de_run_20261204_bakken2021_lgn_de, kind: DE}
+      - {run_id: at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1, kind: ANNOTATION_TRANSFER}
+      - {run_id: de_run_20261204_bakken2021_lgn_de, kind: DIFFERENTIAL_EXPRESSION}
 ```
 
 DE between observation sets is a test. `lgd_shell_vs_lgd_core` (same
@@ -394,7 +394,7 @@ The two groupings are cell-set nodes because the pooled AT runs
       basis: [CURATOR_JUDGEMENT]
       notes: Clusters enriched in the LGv dissection, pooled to match the classical LGv/IGL GABAergic population.
     runs:
-      - {run_id: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1, kind: AT}
+      - {run_id: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1, kind: ANNOTATION_TRANSFER}
 ```
 
 ### 4.2 Phillips 2019 (GEO:GSE133912)
@@ -426,14 +426,14 @@ nodes:
     name: Phillips 2019 thalamic neurons retrogradely labelled from visual cortex
     definition_basis: SELECTED_CELL_SET
     cell_set: {kind: LABEL, dataset_accession: "GEO:GSE133912", labelset: Projection, label: Visual}
-    identification_basis: [RETROGRADE_LABEL]
+    identification: {basis: [RETROGRADE_LABEL], sources: [...]}
     label_origin: AUTHOR
     anatomical_location:
       - {name_in_source: visual cortex, location_type: AXON_TARGET,    # #213
          sources: [{ref: "PMID:31527803", quote_key: 202579938_...}]}
     runs:
-      - {run_id: at_run_20261115_phillips2019_projection_mmc_wmbv1, kind: AT}
-      - {run_id: de_run_20261204_phillips2019_projection_de, kind: DE}
+      - {run_id: at_run_20261115_phillips2019_projection_mmc_wmbv1, kind: ANNOTATION_TRANSFER}
+      - {run_id: de_run_20261204_phillips2019_projection_de, kind: DIFFERENTIAL_EXPRESSION}
     notes: Nuclei dissected are not recorded. Visual cells with a recorded batch are all in one (399 of 429 in date_lib 2/21/2018; 30 unrecorded).
 
   - id: phillips2019_cortex_projecting
@@ -444,7 +444,7 @@ nodes:
       members:
         - {kind: LABEL, dataset_accession: "GEO:GSE133912", labelset: Projection, label: Motor}
         - ...                 # Somatosensory, Visual, Auditory, Prefrontal
-    identification_basis: [RETROGRADE_LABEL]
+    identification: {basis: [RETROGRADE_LABEL], sources: [...]}
     label_origin: DERIVED_GROUPING
 ```
 
@@ -509,7 +509,7 @@ atlas cannot tell the two Cre lines apart (coverage 0.96 / 0.91 at SUPT_0216).
       members:
         - {kind: LABEL, dataset_accession: "GEO:GSE124847", labelset: source_label, label: Sst-OLM}
         - {kind: LABEL, dataset_accession: "GEO:GSE124847", labelset: source_label, label: Htr3a-OLM}
-    identification_basis: [GENETIC_DRIVER, MORPHOLOGY]   # both members: an observation union
+    identification: {basis: [GENETIC_DRIVER, MORPHOLOGY], sources: [...]}   # both members: an observation union
     label_origin: DERIVED_GROUPING
     grouping_rationale:
       basis: [SOURCE_STATES_EQUIVALENT, FROM_RESULTS]
@@ -574,20 +574,69 @@ What this shows:
 The candidate stays `CANDIDATE`: corroborated, not curated. Curating it needs
 nucleus-level data (GSE133911) or the paper's own assignment.
 
-## 5. Open questions for review
+## 5. Decisions (2026-12-04)
 
-1. Is "how the cells were chosen" the right line, with small cluster sets
-   always ingested as taxonomies (§1)?
-2. `SELECTED_CELL_SET` as a new `definition_basis` (§3.1), or a separate class.
-3. Small-taxonomy ids without CCN accessions: `{dataset}:{label}` (§3.5).
-4. Observation counts on taxonomy terms (dissection on Bakken, projection on
-   Phillips joint clusters): in `anatomical_location` with `cell_count`, as
-   WMBv1 MERFISH counts, or a separate slot.
-5. Dropping whole-dissection nodes (§1) and recording "clustered within" on
-   the labelset (§3.6): agreed?
-6. `GroupingBasis` values (§3.3), and whether a `FROM_RESULTS` union may be
-   used as AT evidence on its own or only beside its members' rows.
-7. Where the correspondence edge lives (classical graph file, as above, or
-   with the dataset); `runs` on the node vs lookup by `cell_set` key.
-8. The evidence path (§3.10): `source_node` on today's AT evidence, versus
-   moving AT evidence onto the source node and deriving the classical edge.
+1. Yes: "how the cells were chosen" is the line, and a dataset's clusters are
+   always a small taxonomy.
+2. A new `definition_basis` value, `SELECTED_CELL_SET`: it reuses the node's
+   slots and keeps the schema change small.
+3. Small-taxonomy ids are `{dataset}:{label}`.
+4. Observation counts on taxonomy terms go in `anatomical_location` with
+   `cell_count`, as WMBv1 MERFISH counts do.
+5. Agreed: no whole-dissection nodes; "clustered within" is recorded once,
+   on the labelset (`within_labelset`).
+6. The `GroupingBasis` values stand. A `FROM_RESULTS` union is read beside
+   its members' rows, never alone.
+7. Correspondence stays on the classical node for now (`at_source_sets`,
+   gaining `source_node` and `basis`; see §7). `runs` are stored on the
+   cell-set node and validated when written (exists, same dataset, holds the
+   set), per the node access principles in `CLAUDE_dev.md` (§3).
+8. `source_node` on today's AT evidence; moving AT evidence onto the source
+   node waits.
+
+## 6. Agent guidance: two skills
+
+Both are proper skills (`.claude/skills/{name}/SKILL.md`, laid out like
+`gene-id-curation`), called by name from whichever workflow needs them.
+
+| | `cell-set-curation` (grounding) | `cell-set-evidence` (reading) |
+|---|---|---|
+| Question | What is this cell set, and how do we know? | What can this AT or DE result support? |
+| Input | Dataset, describing paper, labelset columns | Cell-set nodes, AT/DE rows, correspondence |
+| Work | Read methods and supplements; search full text, GEO series and sample metadata, protocols, companion papers | Apply rules to fields the index computes (`kind`, `purity_informative`, sibling splits) |
+| Output | A structured result with quotes: how cells were chosen, what each label means, scope | The wording and limits of each claim |
+| Callers | Dataset ingest (annotation-transfer Step 0), evidence-extraction | map-cell-type, gen-report, the #318 marker report |
+
+**What is required at ingest and what can loop back.**
+
+- *Required at ingest, fail closed:* the facts that decide a node's kind or
+  what any result on it can mean: how cells were chosen, what each labelset
+  is, what clustering was done within, scope exclusions, known batch
+  confounds. Each is quoted. The pre-edit hook refuses an OBSERVATION
+  labelset or an observation node without sources.
+- *Can loop back:* correspondence to classical types (`basis: CANDIDATE`
+  until a quote supports it) and author descriptions or markers on
+  small-taxonomy terms.
+- *Unknown is an answer:* the skill records what the source does not say
+  (`identification.notes`, `Labelset.notes`) and never fills it in.
+
+The skills are written after the thalamus backfill, from the log of that
+session; the backfill itself is done by hand to the same rules.
+
+## 7. Phasing
+
+- **Phase 1 (schema PR):** `SELECTED_CELL_SET`; `ANY_OF` cell sets; the
+  enums of §3.3 plus `LabelsetKind` and `CorrespondenceBasis`;
+  `CellSetIdentification`, `GroupingRationale`, `ExcludedMember`,
+  `CellSetRunRef`; the node slots of §3.4; `Dataset`, `Labelset`,
+  `CellSetCollection`; `at_source_sets[].source_node` and `.basis`
+  (CANDIDATE entries ignored by Stage B, Stage A scoring and at-coverage);
+  validation of `kb/datasets/{id}/` in the hook and qc-content; cell-set
+  nodes in the KB index. `AnnotationTransferDataset` removed.
+- **Thalamus backfill:** Bakken and Phillips dataset records, small
+  taxonomies and cell-set nodes, done in the pan-thalamus session.
+- **Phase 2 (#345):** correspondence as edges (§3.7); AT manifest
+  `source_cell_sets`, `purity_informative` and coverage denominators (§3.8);
+  `source_node` on AT evidence (§3.10); derived `kind` and AT summary in the
+  index; `BulkDataset` folded into `Dataset`; backfill of the remaining
+  datasets (Winterer OLM and others); the two skills.
