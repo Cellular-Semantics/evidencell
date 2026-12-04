@@ -98,12 +98,19 @@ nodes:
               described in rat. Not specific to the aPVT CRF+ subset or its
               NAc projection. Upgraded 2026-12-04 from NOT_STATED (quote
               231597608_cd09c21b, which omits the citation of the Allen ISH
-              data; #340).
+              data; #340). Species (2026-12-04, thalamus cleanup): mouse
+              evidence on a rat node, hence PARTIAL. The same review says "it
+              remains to be demonstrated that rats also express CRH in the
+              PVT" (231597608_677a73b7); Engelke et al. 2021 (the rat source
+              above) was published after it and shows CRF in rat aPVT.
+            support: PARTIAL
           - ref: "PMID:33584216"
             method: "methods statement: neuropeptide expression read from Allen Brain Atlas ISH data"
             scope: "adult male C57Bl/6 mouse (Allen Brain Atlas coronal ISH)"
             quote_key: "231597608_435b91de"
             marker_type: TRANSCRIPT
+            support: PARTIAL
+            notes: "Methods statement for the mouse Allen ISH survey; mouse, not rat (2026-12-04)."
     neuropeptides:
       - name_in_source: Crh
         symbol: Crh
@@ -154,7 +161,11 @@ nodes:
       TRANSCRIPT is provisional pending primary verification. Crh is listed as
       both a defining marker and a neuropeptide. The Curtis et al. 2021
       (PMID:33584216) source is mouse Allen ISH (TRANSCRIPT, set 2026-12-04,
-      #340).
+      #340). SPECIES SCOPE (2026-12-04, thalamus cleanup): the node is rat
+      (Engelke 2021); the Curtis Crh sources are mouse and carry support
+      PARTIAL with species in scope. Curtis states rat PVT CRH "remains to be
+      demonstrated" (231597608_677a73b7); Engelke 2021 later supplies it, so
+      the two do not conflict.
 
       LOCATION: no ontology term for anterior PVT; the parent PVT term
       (UBERON:0001920) is used with name_in_source "aPVT".

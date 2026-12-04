@@ -123,6 +123,42 @@ nodes:
               aPVT -> IL. The paper adds that the Type I/II innervation pattern
               holds irrespective of antero-posterior location, so IL is a
               target of the aPVT-biased type, not of anterior position.
+      - id: MBA:541
+        label: "Temporal association areas"
+        name_in_source: "temporal association cortex"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:36867023"
+            method: "search of Allen Mouse Brain Connectivity Atlas anterograde experiments (4 experiments), reported in the paper"
+            scope: "adult mouse; injections in 'anterior-biased thalamic regions including the aPVT', not restricted to aPVT or to glutamatergic cells"
+            quote_key: "251021326_5fe2e616"
+            support: WEAK
+            notes: >
+              Moved from ppvt_glutamatergic_neuron 2026-12-04 (thalamus
+              cleanup): Gao et al. 2023 attribute this target to the aPVT
+              "(but not the pPVT)". WEAK because the evidence is a re-analysis
+              of public tracing experiments whose injections span anterior
+              thalamic regions; the Fig. 5-figure supplement 4 legend
+              (251021326_f125b37b) shows the example experiment's injection
+              site at both aPVT and pPVT levels. Their ThalamoSeq integration
+              (PVT4AM overlaps auditory/visual projectors, 251021326_9034ddfa)
+              is correlation only.
+            added_by: "thalamus_cleanup_20261204"
+      - id: MBA:247
+        label: "Auditory areas"
+        name_in_source: "auditory cortical areas"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:36867023"
+            method: "search of Allen Mouse Brain Connectivity Atlas anterograde experiments (4 experiments), reported in the paper"
+            scope: "adult mouse; injections in 'anterior-biased thalamic regions including the aPVT', not restricted to aPVT or to glutamatergic cells"
+            quote_key: "251021326_5fe2e616"
+            support: WEAK
+            notes: >
+              Moved from ppvt_glutamatergic_neuron 2026-12-04 (thalamus
+              cleanup); same evidence and caveats as the temporal association
+              target. The auditory area is not named more precisely.
+            added_by: "thalamus_cleanup_20261204"
     nt_type:
       name_in_source: "glutamatergic (inferred)"
       cl_terms:
@@ -217,6 +253,29 @@ nodes:
       PVT). Not restored: prelimbic, orbital and gustatory targets (no
       aPVT-specific source found) and Gad2 (Curtis et al. report Gad2 in the
       dorsolateral part of the most anterior PVT). Drd3 stays removed.
+
+      RETIRED 2026-12-04: AXON_TARGET prelimbic area. REFUTED for aPVT:
+      Gao et al. 2023 place PL-projecting PVT neurons at the ventral edge of
+      the pPVT (retrobeads in PL, 251021326_53ee2b8f, 251021326_a12d1cda).
+      MOVED_TO:ppvt_glutamatergic_neuron, where PL is already recorded with
+      those sources (and on pvt2_gao2023_neuron, the ventral-edge cluster).
+
+      RETIRED 2026-12-04: AXON_TARGET orbital and gustatory areas.
+      UNSUPPORTED: no aPVT-specific source; Li & Kirouac 2008 and Vertes &
+      Hoover 2008 are not open and their abstracts do not split aPVT from
+      pPVT for cortex (follow-up run, #341).
+
+      RETIRED 2026-12-04: Gad2 as a negative marker. REFUTED in scope: Curtis
+      et al. 2021 (231597608_84b3f901, mouse Allen ISH) report Gad2 "in the
+      dorsolateral part of the most anterior portion of the PVT". That is
+      inside aPVT, so aPVT cannot be called Gad2-negative. Gad2 is not added
+      as a positive marker either: the review does not say which cells
+      express it (glutamatergic aPVT cells or a separate GABAergic group), and
+      it covers only a dorsolateral patch.
+
+      ADDED 2026-12-04 (thalamus cleanup): AXON_TARGET temporal association
+      and auditory areas, WEAK, MOVED from ppvt_glutamatergic_neuron (Gao et
+      al. 2023, 251021326_5fe2e616: "the aPVT (but not the pPVT)").
 
       SPECIES: molecular, location and projection-pattern evidence is mouse
       (Gao 2023; Shima 2022, PMID:37862168); the NAc and amygdala targets are
