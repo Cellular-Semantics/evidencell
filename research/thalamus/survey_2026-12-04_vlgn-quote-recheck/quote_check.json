@@ -1,0 +1,3709 @@
+{
+ "summary": {
+  "run": "survey_2026-12-04_vlgn-quote-recheck",
+  "date": "2026-12-04",
+  "quotes_in_scope": 55,
+  "quotes_checked": 52,
+  "already_settled_not_rechecked": {
+   "247159795_fb7a534b": "NOT_FOUND",
+   "254404676_a0c5ad08": "PARTIAL",
+   "258464391_a576f421": "VERIFIED"
+  },
+  "counts": {
+   "MISATTRIBUTED_SOURCE_NOT_FOUND": 13,
+   "VERIFIED": 31,
+   "RE_KEYED": 7,
+   "INGEST_FIXED": 1
+  },
+  "step4_yield": {
+   "quotes_searched": 13,
+   "attempts": 52,
+   "true_sources_found": 0,
+   "extra_calls": "1 search_papers_by_relevance for a Brock preprint record; bioRxiv JATS fetched outside Asta"
+  },
+  "asta_calls": {
+   "total": 125,
+   "failed": 0,
+   "by_tag_prefix": {
+    "s1": 69,
+    "s4": 53,
+    "ex": 3
+   }
+  },
+  "europepmc_biorxiv_requests": 14,
+  "replacement_quotes": {
+   "R1_dorsal_ventral_origin": "247159795_b5f78b2f",
+   "R2_sox14_defines_thalamic_gaba_projection": "247159795_78658d85",
+   "R3_sox14_lines_thalamic_origin": "247159795_5d3817a9",
+   "R6_hypothalamus_projecting_sox14": "247159795_b997a6e5",
+   "R7_geniculohypothalamic_tract": "247159795_477821bd",
+   "R8_efferents_consistent_with_earlier": "247159795_5bb848a2",
+   "R10_lgv_in_gabaergic_prethalamus": "247159795_b109bdb8",
+   "R11_fig1m_fibers_leave_igl_lgv": "247159795_194b3620",
+   "R12_thalamic_projection_gaba_no_cortex": "247159795_a48b6e0b",
+   "R13_swanson_vlgn_opn": "6613291_e0c63917"
+  }
+ },
+ "quotes": [
+  {
+   "quote_key": "1225644_3a9b20ae",
+   "corpus_id": "1225644",
+   "author_key": "Hammer et al., 2014",
+   "year": 2014,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_1225644_3a9b20ae_a.json",
+      "raw/s1_1225644_3a9b20ae_b.json"
+     ],
+     "n_snippets": 20,
+     "verdict": "NOT_FOUND",
+     "min_sentence_score": 0.482,
+     "sentence_levels": [
+      "MISSING"
+     ],
+     "second_text": {
+      "what": "Europe PMC EUROPEPMC_FULLTEXT",
+      "raw": "raw/epmc_1225644_*",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.518
+     }
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Hammer et al., 2014"
+     ],
+     "heading_matches_attributed_paper": true
+    },
+    {
+     "step": 4,
+     "what": "find true source",
+     "attempts": [
+      {
+       "call": 1,
+       "kind": "open",
+       "raw": "raw/s4_1225644_3a9b20ae_1.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "286491924",
+        "min_score": 0.535,
+        "title": "A High‐Resolution Transcriptomic Atlas of Cell Types in the Ventral Visual Thalamus"
+       }
+      },
+      {
+       "call": 2,
+       "kind": "restricted:report_papers[0:9]",
+       "raw": "raw/s4_1225644_3a9b20ae_2.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "238410529",
+        "min_score": 0.596,
+        "title": "Divergent outputs of the ventral lateral geniculate nucleus mediate visually evoked defensive behaviors"
+       }
+      },
+      {
+       "call": 3,
+       "kind": "restricted:report_papers[9:18]",
+       "raw": "raw/s4_1225644_3a9b20ae_3.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "286491924",
+        "min_score": 0.535,
+        "title": "A High‐Resolution Transcriptomic Atlas of Cell Types in the Ventral Visual Thalamus"
+       }
+      },
+      {
+       "call": 4,
+       "kind": "restricted:report_papers[18:27]",
+       "raw": "raw/s4_1225644_3a9b20ae_4.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "46970679",
+        "min_score": 0.544,
+        "title": "Assembly and maintenance of GABAergic and Glycinergic circuits in the mammalian nervous system"
+       }
+      }
+     ],
+     "found": false
+    }
+   ],
+   "verdict": "MISATTRIBUTED_SOURCE_NOT_FOUND",
+   "note": "ASTA misattribution: the report PDF files this text under the attributed paper, whose indexed text and Europe PMC JATS do not contain it"
+  },
+  {
+   "quote_key": "1225644_4f198eeb",
+   "corpus_id": "1225644",
+   "author_key": "Hammer et al., 2014",
+   "year": 2014,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_1225644_4f198eeb_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Hammer et al., 2014",
+      "Hammer et al._1, 2014"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "1225644_82794b15",
+   "corpus_id": "1225644",
+   "author_key": "Hammer et al., 2014",
+   "year": 2014,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_1225644_82794b15_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Hammer et al., 2014",
+      "Hammer et al._1, 2014"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "1225644_ccfc7885",
+   "corpus_id": "1225644",
+   "author_key": "Hammer et al., 2014",
+   "year": 2014,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_1225644_ccfc7885_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Hammer et al., 2014",
+      "Hammer et al._1, 2014"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "12701386_00a5d63e",
+   "corpus_id": "12701386",
+   "author_key": "Price et al., 2012",
+   "year": 2012,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [
+    "lgv_igl_gabaergic_neuron:440"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_12701386_00a5d63e_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Price et al., 2012"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "13741105_cc00f279",
+   "corpus_id": "13741105",
+   "author_key": "Wong et al., 2018",
+   "year": 2018,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_13741105_cc00f279_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Wong et al., 2018"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "199504544_8e10a4d6",
+   "corpus_id": "199504544",
+   "author_key": "Whyland et al., 2019",
+   "year": 2019,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_199504544_8e10a4d6_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Whyland et al., 2019"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "210870509_2b108b46",
+   "corpus_id": "210870509",
+   "author_key": "Su et al., 2020",
+   "year": 2020,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgn_gabaergic_neuron:320",
+    "vlgn_local_gabaergic_interneuron:53",
+    "vlgn_local_gabaergic_interneuron:70",
+    "vlgn_local_gabaergic_interneuron:134"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_210870509_2b108b46_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "STRIPPED",
+      "STRIPPED"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Su et al., 2020"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "RE_KEYED",
+   "new_key": "210870509_8d95816d",
+   "new_text": "In rodents, the primary retinorecipient regions of visual thalamus include the dorsal lateral geniculate nucleus (dLGN), ventral LGN (vLGN), and intergeniculate leaflet (IGL). These nuclei receive input from a highly diverse group of retinal ganglion cells (RGCs) but only the dLGN serves as a relay of retinal information to the visual cortex (4)(5)(6). Unlike many other regions of rodent thalamus, these three nuclei each contain local GABAergic interneurons (6)(7)(8)."
+  },
+  {
+   "quote_key": "217593649_83051103",
+   "corpus_id": "217593649",
+   "author_key": "Ciftcioglu et al., 2020",
+   "year": 2020,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgn_gabaergic_neuron:106",
+    "vlgn_gabaergic_neuron:214",
+    "vlgn_sc_projecting_gabaergic_neuron:96",
+    "vlgn_sc_projecting_gabaergic_neuron:150",
+    "vlgn_sc_projecting_gabaergic_neuron:195",
+    "lgv_igl_gabaergic_neuron:350"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_217593649_83051103_a.json",
+      "raw/s1_217593649_83051103_b.json"
+     ],
+     "n_snippets": 0,
+     "verdict": "NOT_FOUND",
+     "min_sentence_score": 0.0,
+     "sentence_levels": [
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING"
+     ],
+     "second_text": {
+      "what": "Europe PMC ABSTRACT_ONLY",
+      "raw": "raw/epmc_217593649_*",
+      "verdict": "VERBATIM",
+      "min_sentence_score": 1.0
+     }
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Ciftcioglu et al., 2020"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "ABSTRACT_ONLY",
+   "note": "paper has no text in the Asta snippet index; quote is its abstract"
+  },
+  {
+   "quote_key": "219328889_9273e4f7",
+   "corpus_id": "219328889",
+   "author_key": "Sabbagh et al., 2020",
+   "year": 2020,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgn_gabaergic_neuron:119",
+    "vlgn_gabaergic_neuron:136",
+    "vlgn_gabaergic_neuron:146",
+    "vlgne_gabaergic_neuron:112",
+    "lgv_igl_lhb_projecting_gabaergic_neuron:86",
+    "lgv_igl_lhb_projecting_gabaergic_neuron:116",
+    "lgv_igl_lhb_projecting_gabaergic_neuron:147",
+    "lgv_igl_lhb_projecting_gabaergic_neuron:174"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_219328889_9273e4f7_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Sabbagh et al., 2020"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "219328889_a1d23e11",
+   "corpus_id": "219328889",
+   "author_key": "Sabbagh et al., 2020",
+   "year": 2020,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgn_gabaergic_neuron:85",
+    "vlgn_gabaergic_neuron:187",
+    "vlgn_gabaergic_neuron:318",
+    "vlgne_gabaergic_neuron:59",
+    "vlgne_gabaergic_neuron:76",
+    "vlgne_gabaergic_neuron:139",
+    "vlgne_gabaergic_neuron:172",
+    "vlgne_gabaergic_neuron:188",
+    "vlgni_gabaergic_neuron:51",
+    "vlgni_gabaergic_neuron:64",
+    "vlgni_gabaergic_neuron:167",
+    "vlgni_gabaergic_neuron:217",
+    "vlgni_gabaergic_neuron:235",
+    "lgv_igl_gabaergic_neuron:476"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_219328889_a1d23e11_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Sabbagh et al., 2020"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "219328889_ea819292",
+   "corpus_id": "219328889",
+   "author_key": "Sabbagh et al., 2020",
+   "year": 2020,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgne_gabaergic_neuron:50",
+    "vlgne_gabaergic_neuron:80",
+    "vlgne_gabaergic_neuron:188",
+    "vlgni_gabaergic_neuron:241"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_219328889_ea819292_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Sabbagh et al., 2020"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "226284065_834809d9",
+   "corpus_id": "226284065",
+   "author_key": "Huang et al., 2020",
+   "year": 2020,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgn_gabaergic_neuron:332",
+    "lgv_igl_gabaergic_neuron:466",
+    "lgv_igl_reuniens_projecting_neuron:53",
+    "lgv_igl_reuniens_projecting_neuron:63",
+    "lgv_igl_reuniens_projecting_neuron:80",
+    "lgv_igl_reuniens_projecting_neuron:89",
+    "lgv_igl_reuniens_projecting_neuron:103",
+    "lgv_igl_reuniens_projecting_neuron:125",
+    "lgv_igl_reuniens_projecting_neuron:156",
+    "lgv_igl_reuniens_projecting_neuron:170"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_226284065_834809d9_a.json",
+      "raw/s1_226284065_834809d9_b.json"
+     ],
+     "n_snippets": 0,
+     "verdict": "NOT_FOUND",
+     "min_sentence_score": 0.0,
+     "sentence_levels": [
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING"
+     ],
+     "second_text": {
+      "what": "Europe PMC ABSTRACT_ONLY",
+      "raw": "raw/epmc_226284065_*",
+      "verdict": "CLOSE",
+      "min_sentence_score": 1.0
+     }
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Huang et al., 2020"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "INGEST_FIXED",
+   "note": "stored 'bright- light' joins a PDF line break ('bright-' / 'light', vLGN_GABA.txt line 464); the abstract reads 'bright-light'. Paper not in the snippet index; fixed text VERBATIM against the Europe PMC abstract",
+   "new_key": "226284065_1a0fdf10",
+   "new_text": "Light exerts profound effects on cognitive functions across species, including humans. However, the neuronal mechanisms underlying the effects of light on cognitive functions are poorly understood. In this study, we show that long-term exposure to bright-light treatment promotes spatial memory through a di-synaptic visual circuit related to the nucleus reuniens (Re). Specifically, a subset of SMI-32-expressing ON-type retinal ganglion cells (RGCs) innervate CaMKIIα neurons in the thalamic ventral lateral geniculate nucleus and intergeniculate leaflet (vLGN/IGL), which in turn activate CaMKIIα neurons in the Re. Specific activation of vLGN/IGL-projecting RGCs, activation of Re-projecting vLGN/IGL neurons, or activation of postsynaptic Re neurons is sufficient to promote spatial memory. Furthermore, we demonstrate that the spatial-memory-promoting effects of light treatment are dependent on the activation of vLGN/IGL-projecting RGCs, Re-projecting vLGN/IGL neurons, and Re neurons. Our results reveal a dedicated subcortical visual circuit that mediates the spatial-memory-promoting effects of light treatment."
+  },
+  {
+   "quote_key": "238410529_5d954f1d",
+   "corpus_id": "238410529",
+   "author_key": "Salay et al., 2021",
+   "year": 2021,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgn_gabaergic_neuron:51",
+    "vlgn_gabaergic_neuron:171",
+    "vlgn_sc_projecting_gabaergic_neuron:55",
+    "vlgn_sc_projecting_gabaergic_neuron:72",
+    "vlgn_sc_projecting_gabaergic_neuron:92",
+    "vlgn_sc_projecting_gabaergic_neuron:211",
+    "lgv_igl_gabaergic_neuron:253",
+    "lgv_igl_reuniens_projecting_neuron:67",
+    "lgv_igl_reuniens_projecting_neuron:93",
+    "lgv_igl_reuniens_projecting_neuron:115",
+    "lgv_igl_reuniens_projecting_neuron:160",
+    "lgv_igl_reuniens_projecting_neuron:167"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_238410529_5d954f1d_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "MISSING 1 sentence(s)",
+     "headings": [
+      "Salay et al., 2021"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "247085323_6022a467",
+   "corpus_id": "247085323",
+   "author_key": "Somaiya et al., 2022",
+   "year": 2022,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_247085323_6022a467_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Somaiya et al., 2022"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "247085323_76931098",
+   "corpus_id": "247085323",
+   "author_key": "Somaiya et al., 2022",
+   "year": 2022,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_247085323_76931098_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "CLOSE",
+     "min_sentence_score": 0.977,
+     "sentence_levels": [
+      "FUZZY"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Li et al., 2023",
+      "Sabbagh et al., 2020",
+      "Salay et al., 2021",
+      "Somaiya et al., 2022"
+     ],
+     "heading_matches_attributed_paper": false
+    }
+   ],
+   "verdict": "RE_KEYED",
+   "new_text_note": "fragment; the indexed text reads 'and ventral lateral geniculate nucleus (vLGN)'",
+   "new_key": "247085323_1f2f796c",
+   "new_text": "ventral lateral geniculate nucleus (vLGN)"
+  },
+  {
+   "quote_key": "247085323_880b2f54",
+   "corpus_id": "247085323",
+   "author_key": "Somaiya et al., 2022",
+   "year": 2022,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgn_local_gabaergic_interneuron:57",
+    "vlgn_local_gabaergic_interneuron:74",
+    "vlgn_local_gabaergic_interneuron:138"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_247085323_880b2f54_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Somaiya et al., 2022"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "247085323_b0f2fa03",
+   "corpus_id": "247085323",
+   "author_key": "Somaiya et al., 2022",
+   "year": 2022,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_247085323_b0f2fa03_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "CLOSE",
+     "min_sentence_score": 0.957,
+     "sentence_levels": [
+      "FUZZY"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Somaiya et al., 2022"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "RE_KEYED",
+   "new_text_note": "qc_rekey left it unsettled (quote opens mid-sentence); cut by hand from the Introduction snippet",
+   "new_key": "247085323_7cceb8b9",
+   "new_text": "most neurons in vLGN are GABAergic and appear to represent a heterogeneous group of cell types with distinct morphologies, projections, and functions (Ciftcioglu et al., 2020;Crombie and Busse, 2021;Harrington, 1997;Yuge et al., 2011)."
+  },
+  {
+   "quote_key": "247159795_0eefb318",
+   "corpus_id": "247159795",
+   "author_key": "Brock et al., 2022",
+   "year": 2022,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "lgv_igl_gabaergic_neuron:305",
+    "lgv_igl_gabaergic_neuron:369",
+    "lgv_igl_sox14_gabaergic_neuron:61",
+    "lgv_igl_sox14_gabaergic_neuron:76",
+    "lgv_igl_sox14_gabaergic_neuron:89",
+    "lgv_igl_sox14_gabaergic_neuron:196",
+    "lgv_igl_sox14_gabaergic_neuron:221"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_247159795_0eefb318_a.json",
+      "raw/s1_247159795_0eefb318_b.json"
+     ],
+     "n_snippets": 20,
+     "verdict": "NOT_FOUND",
+     "min_sentence_score": 0.525,
+     "sentence_levels": [
+      "MISSING",
+      "MISSING",
+      "MISSING"
+     ],
+     "second_text": {
+      "what": "Europe PMC EUROPEPMC_FULLTEXT",
+      "raw": "raw/epmc_247159795_*",
+      "verdict": "PARTIAL",
+      "min_sentence_score": 0.567
+     },
+     "third_text": {
+      "what": "bioRxiv preprint JATS 10.1101/2022.02.24.481804 v1",
+      "raw": "raw/biorxiv_brock_v1.xml",
+      "verdict": "PARTIAL",
+      "min_sentence_score": 0.567
+     }
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Brock et al., 2022"
+     ],
+     "heading_matches_attributed_paper": true
+    },
+    {
+     "step": 4,
+     "what": "find true source",
+     "attempts": [
+      {
+       "call": 1,
+       "kind": "open",
+       "raw": "raw/s4_247159795_0eefb318_1.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "247159795",
+        "min_score": 0.525,
+        "title": "A Role for Thalamic Projection GABAergic Neurons in Circadian Responses to Light"
+       }
+      },
+      {
+       "call": 2,
+       "kind": "restricted:report_papers[0:9]",
+       "raw": "raw/s4_247159795_0eefb318_2.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "13741105",
+        "min_score": 0.525,
+        "title": "In vivo clonal analysis reveals spatiotemporal regulation of thalamic nucleogenesis"
+       }
+      },
+      {
+       "call": 3,
+       "kind": "restricted:report_papers[9:18]",
+       "raw": "raw/s4_247159795_0eefb318_3.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "255985654",
+        "min_score": 0.558,
+        "title": "Nuclei-specific differences in nerve terminal distribution, morphology, and development in mouse visual thalamus"
+       }
+      },
+      {
+       "call": 4,
+       "kind": "restricted:report_papers[18:27]",
+       "raw": "raw/s4_247159795_0eefb318_4.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "4601077",
+        "min_score": 0.525,
+        "title": "Not a one-trick pony: Diverse connectivity and functions of the rodent lateral geniculate complex"
+       }
+      }
+     ],
+     "found": false
+    }
+   ],
+   "verdict": "MISATTRIBUTED_SOURCE_NOT_FOUND",
+   "note": "ASTA misattribution: the report PDF files this text under the attributed paper, whose indexed text and Europe PMC JATS do not contain it; also absent from the bioRxiv preprint (S2 record 247159795 merges preprint and J Neurosci versions)"
+  },
+  {
+   "quote_key": "247159795_45ca61f4",
+   "corpus_id": "247159795",
+   "author_key": "Brock et al., 2022",
+   "year": 2022,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_247159795_45ca61f4_a.json",
+      "raw/s1_247159795_45ca61f4_b.json"
+     ],
+     "n_snippets": 20,
+     "verdict": "NOT_FOUND",
+     "min_sentence_score": 0.552,
+     "sentence_levels": [
+      "MISSING",
+      "MISSING"
+     ],
+     "second_text": {
+      "what": "Europe PMC EUROPEPMC_FULLTEXT",
+      "raw": "raw/epmc_247159795_*",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.56
+     },
+     "third_text": {
+      "what": "bioRxiv preprint JATS 10.1101/2022.02.24.481804 v1",
+      "raw": "raw/biorxiv_brock_v1.xml",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.534
+     }
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Brock et al., 2022"
+     ],
+     "heading_matches_attributed_paper": true
+    },
+    {
+     "step": 4,
+     "what": "find true source",
+     "attempts": [
+      {
+       "call": 1,
+       "kind": "open",
+       "raw": "raw/s4_247159795_45ca61f4_1.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "699313",
+        "min_score": 0.578,
+        "title": "Contributions of VLDLR and LRP8 in the establishment of retinogeniculate projections"
+       }
+      },
+      {
+       "call": 2,
+       "kind": "restricted:report_papers[0:9]",
+       "raw": "raw/s4_247159795_45ca61f4_2.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "210870509",
+        "min_score": 0.522,
+        "title": "Retinal inputs signal astrocytes to recruit interneurons into visual thalamus"
+       }
+      },
+      {
+       "call": 3,
+       "kind": "restricted:report_papers[9:18]",
+       "raw": "raw/s4_247159795_45ca61f4_3.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "255985654",
+        "min_score": 0.509,
+        "title": "Nuclei-specific differences in nerve terminal distribution, morphology, and development in mouse visual thalamus"
+       }
+      },
+      {
+       "call": 4,
+       "kind": "restricted:report_papers[18:27]",
+       "raw": "raw/s4_247159795_45ca61f4_4.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "4601077",
+        "min_score": 0.526,
+        "title": "Not a one-trick pony: Diverse connectivity and functions of the rodent lateral geniculate complex"
+       }
+      }
+     ],
+     "found": false
+    }
+   ],
+   "verdict": "MISATTRIBUTED_SOURCE_NOT_FOUND",
+   "note": "ASTA misattribution: the report PDF files this text under the attributed paper, whose indexed text and Europe PMC JATS do not contain it; also absent from the bioRxiv preprint (S2 record 247159795 merges preprint and J Neurosci versions)"
+  },
+  {
+   "quote_key": "247159795_5bb127fe",
+   "corpus_id": "247159795",
+   "author_key": "Brock et al., 2022",
+   "year": 2022,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_247159795_5bb127fe_a.json",
+      "raw/s1_247159795_5bb127fe_b.json"
+     ],
+     "n_snippets": 20,
+     "verdict": "NOT_FOUND",
+     "min_sentence_score": 0.656,
+     "sentence_levels": [
+      "MISSING"
+     ],
+     "second_text": {
+      "what": "Europe PMC EUROPEPMC_FULLTEXT",
+      "raw": "raw/epmc_247159795_*",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.656
+     },
+     "third_text": {
+      "what": "bioRxiv preprint JATS 10.1101/2022.02.24.481804 v1",
+      "raw": "raw/biorxiv_brock_v1.xml",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.672
+     }
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Brock et al., 2022"
+     ],
+     "heading_matches_attributed_paper": true
+    },
+    {
+     "step": 4,
+     "what": "find true source",
+     "attempts": [
+      {
+       "call": 1,
+       "kind": "open",
+       "raw": "raw/s4_247159795_5bb127fe_1.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "288996154",
+        "min_score": 0.672,
+        "title": "Cardiac-derived extracellular vesicles carrying miR-4433b-3p accelerate cognitive decline and brain aging by suppressing TP53INP2-mediated neuronal autophagy in mice"
+       }
+      },
+      {
+       "call": 2,
+       "kind": "restricted:report_papers[0:9]",
+       "raw": "raw/s4_247159795_5bb127fe_2.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "219328889",
+        "min_score": 0.656,
+        "title": "Diverse GABAergic neurons organize into subtype-specific sublaminae in the ventral lateral geniculate nucleus"
+       }
+      },
+      {
+       "call": 3,
+       "kind": "restricted:report_papers[9:18]",
+       "raw": "raw/s4_247159795_5bb127fe_3.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "265121419",
+        "min_score": 0.656,
+        "title": "Enhancement and contextual modulation of visuospatial processing by thalamocollicular projections from ventral lateral geniculate nucleus"
+       }
+      },
+      {
+       "call": 4,
+       "kind": "restricted:report_papers[18:27]",
+       "raw": "raw/s4_247159795_5bb127fe_4.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "6613291",
+        "min_score": 0.623,
+        "title": "An autoradiographic study of the projections from the lateral geniculate body of the rat."
+       }
+      }
+     ],
+     "found": false
+    }
+   ],
+   "verdict": "MISATTRIBUTED_SOURCE_NOT_FOUND",
+   "note": "ASTA misattribution: the report PDF files this text under the attributed paper, whose indexed text and Europe PMC JATS do not contain it; also absent from the bioRxiv preprint (S2 record 247159795 merges preprint and J Neurosci versions)"
+  },
+  {
+   "quote_key": "247159795_61ac7818",
+   "corpus_id": "247159795",
+   "author_key": "Brock et al., 2022",
+   "year": 2022,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "lgv_igl_gabaergic_neuron:346",
+    "lgv_igl_sox14_gabaergic_neuron:241",
+    "lgv_igl_sox14_gabaergic_neuron:265"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_247159795_61ac7818_a.json",
+      "raw/s1_247159795_61ac7818_b.json"
+     ],
+     "n_snippets": 20,
+     "verdict": "NOT_FOUND",
+     "min_sentence_score": 0.497,
+     "sentence_levels": [
+      "MISSING"
+     ],
+     "second_text": {
+      "what": "Europe PMC EUROPEPMC_FULLTEXT",
+      "raw": "raw/epmc_247159795_*",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.483
+     },
+     "third_text": {
+      "what": "bioRxiv preprint JATS 10.1101/2022.02.24.481804 v1",
+      "raw": "raw/biorxiv_brock_v1.xml",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.523
+     }
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Brock et al., 2022"
+     ],
+     "heading_matches_attributed_paper": true
+    },
+    {
+     "step": 4,
+     "what": "find true source",
+     "attempts": [
+      {
+       "call": 1,
+       "kind": "open",
+       "raw": "raw/s4_247159795_61ac7818_1.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "247159795",
+        "min_score": 0.497,
+        "title": "A Role for Thalamic Projection GABAergic Neurons in Circadian Responses to Light"
+       }
+      },
+      {
+       "call": 2,
+       "kind": "restricted:report_papers[0:9]",
+       "raw": "raw/s4_247159795_61ac7818_2.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "199504544",
+        "min_score": 0.523,
+        "title": "GABAergic cell types in the superficial layers of the mouse superior colliculus"
+       }
+      },
+      {
+       "call": 3,
+       "kind": "restricted:report_papers[9:18]",
+       "raw": "raw/s4_247159795_61ac7818_3.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "255502436",
+        "min_score": 0.536,
+        "title": "Pattern of Driver-Like Input onto Neurons of the Mouse Ventral Lateral Geniculate Nucleus"
+       }
+      },
+      {
+       "call": 4,
+       "kind": "restricted:report_papers[18:27]",
+       "raw": "raw/s4_247159795_61ac7818_4.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "4601077",
+        "min_score": 0.536,
+        "title": "Not a one-trick pony: Diverse connectivity and functions of the rodent lateral geniculate complex"
+       }
+      }
+     ],
+     "found": false
+    }
+   ],
+   "verdict": "MISATTRIBUTED_SOURCE_NOT_FOUND",
+   "note": "ASTA misattribution: the report PDF files this text under the attributed paper, whose indexed text and Europe PMC JATS do not contain it; also absent from the bioRxiv preprint (S2 record 247159795 merges preprint and J Neurosci versions)"
+  },
+  {
+   "quote_key": "247159795_9ed56c01",
+   "corpus_id": "247159795",
+   "author_key": "Brock et al., 2022",
+   "year": 2022,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgn_sc_projecting_gabaergic_neuron:209",
+    "lgv_igl_gabaergic_neuron:105",
+    "lgv_igl_gabaergic_neuron:143",
+    "lgv_igl_sox14_gabaergic_neuron:108",
+    "lgv_igl_sox14_gabaergic_neuron:123"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_247159795_9ed56c01_a.json",
+      "raw/s1_247159795_9ed56c01_b.json"
+     ],
+     "n_snippets": 20,
+     "verdict": "NOT_FOUND",
+     "min_sentence_score": 0.541,
+     "sentence_levels": [
+      "MISSING",
+      "MISSING",
+      "MISSING"
+     ],
+     "second_text": {
+      "what": "Europe PMC EUROPEPMC_FULLTEXT",
+      "raw": "raw/epmc_247159795_*",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.557
+     },
+     "third_text": {
+      "what": "bioRxiv preprint JATS 10.1101/2022.02.24.481804 v1",
+      "raw": "raw/biorxiv_brock_v1.xml",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.557
+     }
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Brock et al., 2022"
+     ],
+     "heading_matches_attributed_paper": true
+    },
+    {
+     "step": 4,
+     "what": "find true source",
+     "attempts": [
+      {
+       "call": 1,
+       "kind": "open",
+       "raw": "raw/s4_247159795_9ed56c01_1.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "247159795",
+        "min_score": 0.541,
+        "title": "A Role for Thalamic Projection GABAergic Neurons in Circadian Responses to Light"
+       }
+      },
+      {
+       "call": 2,
+       "kind": "restricted:report_papers[0:9]",
+       "raw": "raw/s4_247159795_9ed56c01_2.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "219328889",
+        "min_score": 0.541,
+        "title": "Diverse GABAergic neurons organize into subtype-specific sublaminae in the ventral lateral geniculate nucleus"
+       }
+      },
+      {
+       "call": 3,
+       "kind": "restricted:report_papers[9:18]",
+       "raw": "raw/s4_247159795_9ed56c01_3.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "265121419",
+        "min_score": 0.52,
+        "title": "Enhancement and contextual modulation of visuospatial processing by thalamocollicular projections from ventral lateral geniculate nucleus"
+       }
+      },
+      {
+       "call": 4,
+       "kind": "restricted:report_papers[18:27]",
+       "raw": "raw/s4_247159795_9ed56c01_4.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "6613291",
+        "min_score": 0.561,
+        "title": "An autoradiographic study of the projections from the lateral geniculate body of the rat."
+       }
+      }
+     ],
+     "found": false
+    }
+   ],
+   "verdict": "MISATTRIBUTED_SOURCE_NOT_FOUND",
+   "note": "ASTA misattribution: the report PDF files this text under the attributed paper, whose indexed text and Europe PMC JATS do not contain it; also absent from the bioRxiv preprint (S2 record 247159795 merges preprint and J Neurosci versions)"
+  },
+  {
+   "quote_key": "247159795_a2cf4a69",
+   "corpus_id": "247159795",
+   "author_key": "Brock et al., 2022",
+   "year": 2022,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgn_gabaergic_neuron:327",
+    "vlgne_gabaergic_neuron:178",
+    "vlgne_gabaergic_neuron:192",
+    "vlgni_gabaergic_neuron:143",
+    "vlgni_gabaergic_neuron:224",
+    "vlgni_gabaergic_neuron:241",
+    "lgv_igl_sox14_gabaergic_neuron:251",
+    "lgv_igl_sox14_gabaergic_neuron:258",
+    "lgv_igl_sox14_gabaergic_neuron:270"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_247159795_a2cf4a69_a.json",
+      "raw/s1_247159795_a2cf4a69_b.json"
+     ],
+     "n_snippets": 20,
+     "verdict": "NOT_FOUND",
+     "min_sentence_score": 0.592,
+     "sentence_levels": [
+      "MISSING",
+      "MISSING"
+     ],
+     "second_text": {
+      "what": "Europe PMC EUROPEPMC_FULLTEXT",
+      "raw": "raw/epmc_247159795_*",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.616
+     },
+     "third_text": {
+      "what": "bioRxiv preprint JATS 10.1101/2022.02.24.481804 v1",
+      "raw": "raw/biorxiv_brock_v1.xml",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.616
+     }
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Brock et al., 2022"
+     ],
+     "heading_matches_attributed_paper": true
+    },
+    {
+     "step": 4,
+     "what": "find true source",
+     "attempts": [
+      {
+       "call": 1,
+       "kind": "open",
+       "raw": "raw/s4_247159795_a2cf4a69_1.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "247159795",
+        "min_score": 0.592,
+        "title": "A Role for Thalamic Projection GABAergic Neurons in Circadian Responses to Light"
+       }
+      },
+      {
+       "call": 2,
+       "kind": "restricted:report_papers[0:9]",
+       "raw": "raw/s4_247159795_a2cf4a69_2.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "219328889",
+        "min_score": 0.509,
+        "title": "Diverse GABAergic neurons organize into subtype-specific sublaminae in the ventral lateral geniculate nucleus"
+       }
+      },
+      {
+       "call": 3,
+       "kind": "restricted:report_papers[9:18]",
+       "raw": "raw/s4_247159795_a2cf4a69_3.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "271906359",
+        "min_score": 0.56,
+        "title": "Retinal Input Is Required for the Maintenance of Neuronal Laminae in the Ventrolateral Geniculate Nucleus"
+       }
+      },
+      {
+       "call": 4,
+       "kind": "restricted:report_papers[18:27]",
+       "raw": "raw/s4_247159795_a2cf4a69_4.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "4601077",
+        "min_score": 0.528,
+        "title": "Not a one-trick pony: Diverse connectivity and functions of the rodent lateral geniculate complex"
+       }
+      }
+     ],
+     "found": false
+    }
+   ],
+   "verdict": "MISATTRIBUTED_SOURCE_NOT_FOUND",
+   "note": "ASTA misattribution: the report PDF files this text under the attributed paper, whose indexed text and Europe PMC JATS do not contain it; also absent from the bioRxiv preprint (S2 record 247159795 merges preprint and J Neurosci versions)"
+  },
+  {
+   "quote_key": "247159795_aeeef91c",
+   "corpus_id": "247159795",
+   "author_key": "Brock et al., 2022",
+   "year": 2022,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgn_gabaergic_neuron:240",
+    "vlgn_gabaergic_neuron:325",
+    "lgv_igl_gabaergic_neuron:364",
+    "lgv_igl_gabaergic_neuron:378",
+    "lgv_igl_sox14_gabaergic_neuron:201",
+    "lgv_igl_sox14_gabaergic_neuron:210",
+    "lgv_igl_sox14_gabaergic_neuron:225"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_247159795_aeeef91c_a.json",
+      "raw/s1_247159795_aeeef91c_b.json"
+     ],
+     "n_snippets": 20,
+     "verdict": "NOT_FOUND",
+     "min_sentence_score": 0.438,
+     "sentence_levels": [
+      "MISSING",
+      "MISSING"
+     ],
+     "second_text": {
+      "what": "Europe PMC EUROPEPMC_FULLTEXT",
+      "raw": "raw/epmc_247159795_*",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.434
+     },
+     "third_text": {
+      "what": "bioRxiv preprint JATS 10.1101/2022.02.24.481804 v1",
+      "raw": "raw/biorxiv_brock_v1.xml",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.43
+     }
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Brock et al., 2022"
+     ],
+     "heading_matches_attributed_paper": true
+    },
+    {
+     "step": 4,
+     "what": "find true source",
+     "attempts": [
+      {
+       "call": 1,
+       "kind": "open",
+       "raw": "raw/s4_247159795_aeeef91c_1.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "247159795",
+        "min_score": 0.434,
+        "title": "A Role for Thalamic Projection GABAergic Neurons in Circadian Responses to Light"
+       }
+      },
+      {
+       "call": 2,
+       "kind": "restricted:report_papers[0:9]",
+       "raw": "raw/s4_247159795_aeeef91c_2.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "219328889",
+        "min_score": 0.466,
+        "title": "Diverse GABAergic neurons organize into subtype-specific sublaminae in the ventral lateral geniculate nucleus"
+       }
+      },
+      {
+       "call": 3,
+       "kind": "restricted:report_papers[9:18]",
+       "raw": "raw/s4_247159795_aeeef91c_3.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "271906359",
+        "min_score": 0.442,
+        "title": "Retinal Input Is Required for the Maintenance of Neuronal Laminae in the Ventrolateral Geniculate Nucleus"
+       }
+      },
+      {
+       "call": 4,
+       "kind": "restricted:report_papers[18:27]",
+       "raw": "raw/s4_247159795_aeeef91c_4.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "4601077",
+        "min_score": 0.406,
+        "title": "Not a one-trick pony: Diverse connectivity and functions of the rodent lateral geniculate complex"
+       }
+      }
+     ],
+     "found": false
+    }
+   ],
+   "verdict": "MISATTRIBUTED_SOURCE_NOT_FOUND",
+   "note": "ASTA misattribution: the report PDF files this text under the attributed paper, whose indexed text and Europe PMC JATS do not contain it; also absent from the bioRxiv preprint (S2 record 247159795 merges preprint and J Neurosci versions)"
+  },
+  {
+   "quote_key": "247159795_caaf839c",
+   "corpus_id": "247159795",
+   "author_key": "Brock et al., 2022",
+   "year": 2022,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_247159795_caaf839c_a.json",
+      "raw/s1_247159795_caaf839c_b.json"
+     ],
+     "n_snippets": 20,
+     "verdict": "NOT_FOUND",
+     "min_sentence_score": 0.515,
+     "sentence_levels": [
+      "MISSING"
+     ],
+     "second_text": {
+      "what": "Europe PMC EUROPEPMC_FULLTEXT",
+      "raw": "raw/epmc_247159795_*",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.526
+     },
+     "third_text": {
+      "what": "bioRxiv preprint JATS 10.1101/2022.02.24.481804 v1",
+      "raw": "raw/biorxiv_brock_v1.xml",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.526
+     }
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Brock et al., 2022"
+     ],
+     "heading_matches_attributed_paper": true
+    },
+    {
+     "step": 4,
+     "what": "find true source",
+     "attempts": [
+      {
+       "call": 1,
+       "kind": "open",
+       "raw": "raw/s4_247159795_caaf839c_1.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "247159795",
+        "min_score": 0.515,
+        "title": "A Role for Thalamic Projection GABAergic Neurons in Circadian Responses to Light"
+       }
+      },
+      {
+       "call": 2,
+       "kind": "restricted:report_papers[0:9]",
+       "raw": "raw/s4_247159795_caaf839c_2.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "1225644",
+        "min_score": 0.459,
+        "title": "Nuclei-specific differences in nerve terminal distribution, morphology, and development in mouse visual thalamus"
+       }
+      },
+      {
+       "call": 3,
+       "kind": "restricted:report_papers[9:18]",
+       "raw": "raw/s4_247159795_caaf839c_3.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "248001630",
+        "min_score": 0.48,
+        "title": "Feature Detection by Retinal Ganglion Cells."
+       }
+      },
+      {
+       "call": 4,
+       "kind": "restricted:report_papers[18:27]",
+       "raw": "raw/s4_247159795_caaf839c_4.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "4601077",
+        "min_score": 0.51,
+        "title": "Not a one-trick pony: Diverse connectivity and functions of the rodent lateral geniculate complex"
+       }
+      }
+     ],
+     "found": false
+    }
+   ],
+   "verdict": "MISATTRIBUTED_SOURCE_NOT_FOUND",
+   "note": "ASTA misattribution: the report PDF files this text under the attributed paper, whose indexed text and Europe PMC JATS do not contain it; also absent from the bioRxiv preprint (S2 record 247159795 merges preprint and J Neurosci versions)"
+  },
+  {
+   "quote_key": "247159795_d6f1641f",
+   "corpus_id": "247159795",
+   "author_key": "Brock et al., 2022",
+   "year": 2022,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_247159795_d6f1641f_a.json",
+      "raw/s1_247159795_d6f1641f_b.json"
+     ],
+     "n_snippets": 20,
+     "verdict": "NOT_FOUND",
+     "min_sentence_score": 0.479,
+     "sentence_levels": [
+      "MISSING"
+     ],
+     "second_text": {
+      "what": "Europe PMC EUROPEPMC_FULLTEXT",
+      "raw": "raw/epmc_247159795_*",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.479
+     },
+     "third_text": {
+      "what": "bioRxiv preprint JATS 10.1101/2022.02.24.481804 v1",
+      "raw": "raw/biorxiv_brock_v1.xml",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.473
+     }
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Brock et al., 2022"
+     ],
+     "heading_matches_attributed_paper": true
+    },
+    {
+     "step": 4,
+     "what": "find true source",
+     "attempts": [
+      {
+       "call": 1,
+       "kind": "open",
+       "raw": "raw/s4_247159795_d6f1641f_1.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "271911754",
+        "min_score": 0.585,
+        "title": "Genetic labeling of the nucleus of tractus solitarius neurons associated with electrical stimulation of the cervical or auricular vagus nerve in mice"
+       }
+      },
+      {
+       "call": 2,
+       "kind": "restricted:report_papers[0:9]",
+       "raw": "raw/s4_247159795_d6f1641f_2.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "1225644",
+        "min_score": 0.532,
+        "title": "Nuclei-specific differences in nerve terminal distribution, morphology, and development in mouse visual thalamus"
+       }
+      },
+      {
+       "call": 3,
+       "kind": "restricted:report_papers[9:18]",
+       "raw": "raw/s4_247159795_d6f1641f_3.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "255985654",
+        "min_score": 0.532,
+        "title": "Nuclei-specific differences in nerve terminal distribution, morphology, and development in mouse visual thalamus"
+       }
+      },
+      {
+       "call": 4,
+       "kind": "restricted:report_papers[18:27]",
+       "raw": "raw/s4_247159795_d6f1641f_4.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "6613291",
+        "min_score": 0.495,
+        "title": "An autoradiographic study of the projections from the lateral geniculate body of the rat."
+       }
+      }
+     ],
+     "found": false
+    }
+   ],
+   "verdict": "MISATTRIBUTED_SOURCE_NOT_FOUND",
+   "note": "ASTA misattribution: the report PDF files this text under the attributed paper, whose indexed text and Europe PMC JATS do not contain it; also absent from the bioRxiv preprint (S2 record 247159795 merges preprint and J Neurosci versions)"
+  },
+  {
+   "quote_key": "247159795_d79097dc",
+   "corpus_id": "247159795",
+   "author_key": "Brock et al., 2022",
+   "year": 2022,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgn_gabaergic_neuron:328",
+    "lgv_igl_gabaergic_neuron:462",
+    "lgv_igl_sox14_gabaergic_neuron:52",
+    "lgv_igl_sox14_gabaergic_neuron:80",
+    "lgv_igl_sox14_gabaergic_neuron:93",
+    "lgv_igl_sox14_gabaergic_neuron:264"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_247159795_d79097dc_a.json",
+      "raw/s1_247159795_d79097dc_b.json"
+     ],
+     "n_snippets": 20,
+     "verdict": "NOT_FOUND",
+     "min_sentence_score": 0.542,
+     "sentence_levels": [
+      "MISSING",
+      "MISSING"
+     ],
+     "second_text": {
+      "what": "Europe PMC EUROPEPMC_FULLTEXT",
+      "raw": "raw/epmc_247159795_*",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.553
+     },
+     "third_text": {
+      "what": "bioRxiv preprint JATS 10.1101/2022.02.24.481804 v1",
+      "raw": "raw/biorxiv_brock_v1.xml",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.561
+     }
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Brock et al., 2022"
+     ],
+     "heading_matches_attributed_paper": true
+    },
+    {
+     "step": 4,
+     "what": "find true source",
+     "attempts": [
+      {
+       "call": 1,
+       "kind": "open",
+       "raw": "raw/s4_247159795_d79097dc_1.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "247159795",
+        "min_score": 0.553,
+        "title": "A Role for Thalamic Projection GABAergic Neurons in Circadian Responses to Light"
+       }
+      },
+      {
+       "call": 2,
+       "kind": "restricted:report_papers[0:9]",
+       "raw": "raw/s4_247159795_d79097dc_2.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "13741105",
+        "min_score": 0.517,
+        "title": "In vivo clonal analysis reveals spatiotemporal regulation of thalamic nucleogenesis"
+       }
+      },
+      {
+       "call": 3,
+       "kind": "restricted:report_papers[9:18]",
+       "raw": "raw/s4_247159795_d79097dc_3.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "286491924",
+        "min_score": 0.483,
+        "title": "A High‐Resolution Transcriptomic Atlas of Cell Types in the Ventral Visual Thalamus"
+       }
+      },
+      {
+       "call": 4,
+       "kind": "restricted:report_papers[18:27]",
+       "raw": "raw/s4_247159795_d79097dc_4.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "4601077",
+        "min_score": 0.508,
+        "title": "Not a one-trick pony: Diverse connectivity and functions of the rodent lateral geniculate complex"
+       }
+      }
+     ],
+     "found": false
+    }
+   ],
+   "verdict": "MISATTRIBUTED_SOURCE_NOT_FOUND",
+   "note": "ASTA misattribution: the report PDF files this text under the attributed paper, whose indexed text and Europe PMC JATS do not contain it; also absent from the bioRxiv preprint (S2 record 247159795 merges preprint and J Neurosci versions)"
+  },
+  {
+   "quote_key": "247159795_e36d0163",
+   "corpus_id": "247159795",
+   "author_key": "Brock et al., 2022",
+   "year": 2022,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_247159795_e36d0163_a.json",
+      "raw/s1_247159795_e36d0163_b.json"
+     ],
+     "n_snippets": 20,
+     "verdict": "NOT_FOUND",
+     "min_sentence_score": 0.555,
+     "sentence_levels": [
+      "MISSING"
+     ],
+     "second_text": {
+      "what": "Europe PMC EUROPEPMC_FULLTEXT",
+      "raw": "raw/epmc_247159795_*",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.555
+     },
+     "third_text": {
+      "what": "bioRxiv preprint JATS 10.1101/2022.02.24.481804 v1",
+      "raw": "raw/biorxiv_brock_v1.xml",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.477
+     }
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Brock et al., 2022"
+     ],
+     "heading_matches_attributed_paper": true
+    },
+    {
+     "step": 4,
+     "what": "find true source",
+     "attempts": [
+      {
+       "call": 1,
+       "kind": "open",
+       "raw": "raw/s4_247159795_e36d0163_1.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "269025907",
+        "min_score": 0.729,
+        "title": "Progressive thalamic nuclear atrophy in blepharospasm and blepharospasm-oromandibular dystonia"
+       }
+      },
+      {
+       "call": 2,
+       "kind": "restricted:report_papers[0:9]",
+       "raw": "raw/s4_247159795_e36d0163_2.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "210870509",
+        "min_score": 0.606,
+        "title": "Retinal inputs signal astrocytes to recruit interneurons into visual thalamus"
+       }
+      },
+      {
+       "call": 3,
+       "kind": "restricted:report_papers[9:18]",
+       "raw": "raw/s4_247159795_e36d0163_3.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "271906359",
+        "min_score": 0.697,
+        "title": "Retinal Input Is Required for the Maintenance of Neuronal Laminae in the Ventrolateral Geniculate Nucleus"
+       }
+      },
+      {
+       "call": 4,
+       "kind": "restricted:report_papers[18:27]",
+       "raw": "raw/s4_247159795_e36d0163_4.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "4601077",
+        "min_score": 0.613,
+        "title": "Not a one-trick pony: Diverse connectivity and functions of the rodent lateral geniculate complex"
+       }
+      }
+     ],
+     "found": false
+    }
+   ],
+   "verdict": "MISATTRIBUTED_SOURCE_NOT_FOUND",
+   "note": "ASTA misattribution: the report PDF files this text under the attributed paper, whose indexed text and Europe PMC JATS do not contain it; also absent from the bioRxiv preprint (S2 record 247159795 merges preprint and J Neurosci versions)"
+  },
+  {
+   "quote_key": "247159795_f4eefc59",
+   "corpus_id": "247159795",
+   "author_key": "Brock et al., 2022",
+   "year": 2022,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "lgv_igl_gabaergic_neuron:166",
+    "lgv_igl_gabaergic_neuron:175",
+    "lgv_igl_gabaergic_neuron:184",
+    "lgv_igl_gabaergic_neuron:193",
+    "lgv_igl_gabaergic_neuron:202",
+    "lgv_igl_gabaergic_neuron:211",
+    "lgv_igl_gabaergic_neuron:220",
+    "lgv_igl_lhb_projecting_gabaergic_neuron:176",
+    "lgv_igl_sox14_gabaergic_neuron:132",
+    "lgv_igl_sox14_gabaergic_neuron:141",
+    "lgv_igl_sox14_gabaergic_neuron:150",
+    "lgv_igl_sox14_gabaergic_neuron:159",
+    "lgv_igl_sox14_gabaergic_neuron:168",
+    "lgv_igl_sox14_gabaergic_neuron:177",
+    "lgv_igl_sox14_gabaergic_neuron:186"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_247159795_f4eefc59_a.json",
+      "raw/s1_247159795_f4eefc59_b.json"
+     ],
+     "n_snippets": 20,
+     "verdict": "NOT_FOUND",
+     "min_sentence_score": 0.455,
+     "sentence_levels": [
+      "MISSING",
+      "MISSING"
+     ],
+     "second_text": {
+      "what": "Europe PMC EUROPEPMC_FULLTEXT",
+      "raw": "raw/epmc_247159795_*",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.46
+     },
+     "third_text": {
+      "what": "bioRxiv preprint JATS 10.1101/2022.02.24.481804 v1",
+      "raw": "raw/biorxiv_brock_v1.xml",
+      "verdict": "NOT_FOUND",
+      "min_sentence_score": 0.46
+     }
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Brock et al., 2022"
+     ],
+     "heading_matches_attributed_paper": true
+    },
+    {
+     "step": 4,
+     "what": "find true source",
+     "attempts": [
+      {
+       "call": 1,
+       "kind": "open",
+       "raw": "raw/s4_247159795_f4eefc59_1.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "52966217",
+        "min_score": 0.479,
+        "title": "The M6 cell: A small-field bistratified photosensitive retinal ganglion cell"
+       }
+      },
+      {
+       "call": 2,
+       "kind": "restricted:report_papers[0:9]",
+       "raw": "raw/s4_247159795_f4eefc59_2.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "238410529",
+        "min_score": 0.445,
+        "title": "Divergent outputs of the ventral lateral geniculate nucleus mediate visually evoked defensive behaviors"
+       }
+      },
+      {
+       "call": 3,
+       "kind": "restricted:report_papers[9:18]",
+       "raw": "raw/s4_247159795_f4eefc59_3.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "248001630",
+        "min_score": 0.469,
+        "title": "Feature Detection by Retinal Ganglion Cells."
+       }
+      },
+      {
+       "call": 4,
+       "kind": "restricted:report_papers[18:27]",
+       "raw": "raw/s4_247159795_f4eefc59_4.json",
+       "n_snippets": 20,
+       "best": {
+        "verdict": "NOT_FOUND",
+        "corpus_id": "4601077",
+        "min_score": 0.492,
+        "title": "Not a one-trick pony: Diverse connectivity and functions of the rodent lateral geniculate complex"
+       }
+      }
+     ],
+     "found": false
+    }
+   ],
+   "verdict": "MISATTRIBUTED_SOURCE_NOT_FOUND",
+   "note": "ASTA misattribution: the report PDF files this text under the attributed paper, whose indexed text and Europe PMC JATS do not contain it; also absent from the bioRxiv preprint (S2 record 247159795 merges preprint and J Neurosci versions)"
+  },
+  {
+   "quote_key": "248001630_8eed194e",
+   "corpus_id": "248001630",
+   "author_key": "Kerschensteiner, 2022",
+   "year": 2022,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgn_gabaergic_neuron:127",
+    "lgv_igl_lhb_projecting_gabaergic_neuron:64",
+    "lgv_igl_lhb_projecting_gabaergic_neuron:82",
+    "lgv_igl_lhb_projecting_gabaergic_neuron:99",
+    "lgv_igl_lhb_projecting_gabaergic_neuron:112",
+    "lgv_igl_lhb_projecting_gabaergic_neuron:143",
+    "lgv_igl_lhb_projecting_gabaergic_neuron:162"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_248001630_8eed194e_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Kerschensteiner, 2022"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "255502436_8191927b",
+   "corpus_id": "255502436",
+   "author_key": "Govindaiah et al., 2023",
+   "year": 2023,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_255502436_8191927b_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Govindaiah et al., 2023"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "255502436_f64915a5",
+   "corpus_id": "255502436",
+   "author_key": "Govindaiah et al., 2023",
+   "year": 2023,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgn_gabaergic_neuron:67",
+    "vlgn_gabaergic_neuron:89",
+    "vlgn_gabaergic_neuron:191",
+    "vlgn_gabaergic_neuron:210",
+    "vlgn_sc_projecting_gabaergic_neuron:146",
+    "vlgn_sc_projecting_gabaergic_neuron:199",
+    "vlgne_gabaergic_neuron:147",
+    "vlgne_gabaergic_neuron:198",
+    "vlgni_gabaergic_neuron:171",
+    "vlgni_gabaergic_neuron:252",
+    "lgv_igl_gabaergic_neuron:309"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_255502436_f64915a5_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "STRIPPED",
+      "STRIPPED"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Govindaiah et al., 2023"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "RE_KEYED",
+   "new_text_note": "trimmed before a trailing citation the snippet window cuts off",
+   "new_key": "255502436_b0d79461",
+   "new_text": "While glutamatergic thalamocortical relay neurons are the predominant neuronal cell type in most thalamic nuclei including dLGN, virtually all neurons in vLGN are GABAergic, including their projection neurons (Gabbott and Bacon, 1994;Sabbagh et al., 2018Sabbagh et al., , 2021;;Huang et al., 2019Huang et al., , 2021;;Salay and Huberman, 2021). These GABAergic neurons are richly diverse and highly organized, with transcriptionally distinct cell types stratified into laminar domains across the lateral-medial axis of the nucleus"
+  },
+  {
+   "quote_key": "255502436_f820743a",
+   "corpus_id": "255502436",
+   "author_key": "Govindaiah et al., 2023",
+   "year": 2023,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgne_gabaergic_neuron:88",
+    "vlgni_gabaergic_neuron:219"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_255502436_f820743a_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Govindaiah et al., 2023"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "255985654_8211622a",
+   "corpus_id": "255985654",
+   "author_key": "Hammer et al._1, 2014",
+   "year": 2014,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_255985654_8211622a_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Hammer et al._1, 2014"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "255985654_f1719734",
+   "corpus_id": "255985654",
+   "author_key": "Hammer et al._1, 2014",
+   "year": 2014,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_255985654_f1719734_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Hammer et al._1, 2014"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "261125104_c81e4ce7",
+   "corpus_id": "261125104",
+   "author_key": "Kim et al., 2023",
+   "year": 2023,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [
+    "lgv_igl_gabaergic_neuron:451"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_261125104_c81e4ce7_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SENTENCES",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "265121419_0b86d9d6",
+   "corpus_id": "265121419",
+   "author_key": "Li et al., 2023",
+   "year": 2023,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_265121419_0b86d9d6_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "STRIPPED"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Li et al., 2023"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "RE_KEYED",
+   "new_key": "265121419_b65f58f6",
+   "new_text": "It should be noted that vLGN is a vastly heterogenous brain region containing multiple sublaminae with enriched molecularly distinct GABAergic cell types 8 ."
+  },
+  {
+   "quote_key": "265121419_4a1ce05e",
+   "corpus_id": "265121419",
+   "author_key": "Li et al., 2023",
+   "year": 2023,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_265121419_4a1ce05e_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "FUZZY"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Li et al., 2023"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "RE_KEYED",
+   "new_key": "265121419_3544d96f",
+   "new_text": "Morphological properties in that dendric arbors of individual vLGN neurons cover a much larger breadth than dLGN neurons 6 can partially explain this feature of vLGN neurons. The RGCs projecting to vLGN and dLGN are distinct to some extent 2,52,56 , which might also contribute to the differential spatial processing features of the two thalamic areas."
+  },
+  {
+   "quote_key": "265121419_b454a596",
+   "corpus_id": "265121419",
+   "author_key": "Li et al., 2023",
+   "year": 2023,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_265121419_b454a596_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Li et al., 2023"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "265121419_e12d5dfd",
+   "corpus_id": "265121419",
+   "author_key": "Li et al., 2023",
+   "year": 2023,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgn_gabaergic_neuron:102",
+    "vlgn_sc_projecting_gabaergic_neuron:51",
+    "vlgn_sc_projecting_gabaergic_neuron:68",
+    "vlgn_sc_projecting_gabaergic_neuron:88",
+    "vlgn_sc_projecting_gabaergic_neuron:142",
+    "vlgn_sc_projecting_gabaergic_neuron:191",
+    "lgv_igl_gabaergic_neuron:109"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_265121419_e12d5dfd_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Li et al., 2023"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "270412585_53f9c770",
+   "corpus_id": "270412585",
+   "author_key": "Hu et al., 2024",
+   "year": 2024,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgn_gabaergic_neuron:161",
+    "vlgne_gabaergic_neuron:127",
+    "lgv_igl_gabaergic_neuron:51",
+    "lgv_igl_gabaergic_neuron:244",
+    "lgv_igl_lpbn_projecting_gabaergic_neuron:52",
+    "lgv_igl_lpbn_projecting_gabaergic_neuron:65",
+    "lgv_igl_lpbn_projecting_gabaergic_neuron:74",
+    "lgv_igl_lpbn_projecting_gabaergic_neuron:83",
+    "lgv_igl_lpbn_projecting_gabaergic_neuron:98",
+    "lgv_igl_lpbn_projecting_gabaergic_neuron:109",
+    "lgv_igl_lpbn_projecting_gabaergic_neuron:114"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_270412585_53f9c770_a.json"
+     ],
+     "n_snippets": 2,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Hu et al., 2024"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "271906359_1bfec86c",
+   "corpus_id": "271906359",
+   "author_key": "Stebbins et al., 2024",
+   "year": 2024,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgn_gabaergic_neuron:318",
+    "vlgne_gabaergic_neuron:63",
+    "vlgne_gabaergic_neuron:84",
+    "vlgne_gabaergic_neuron:143",
+    "vlgne_gabaergic_neuron:189",
+    "vlgni_gabaergic_neuron:72"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_271906359_1bfec86c_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Stebbins et al., 2024"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "273180341_cfc546fc",
+   "corpus_id": "273180341",
+   "author_key": "Munoz-Castaneda et al., 2025",
+   "year": 2025,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgn_gabaergic_neuron:195"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_273180341_cfc546fc_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Munoz-Castaneda et al., 2025"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "282311854_83c180d9",
+   "corpus_id": "282311854",
+   "author_key": "Turner et al., 2025",
+   "year": 2025,
+   "added_by": "20261111_thalamus_report_ingest",
+   "report_pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+   "kb_uses": [
+    "lgv_igl_gabaergic_neuron:76",
+    "lgv_igl_gabaergic_neuron:297"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_282311854_83c180d9_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/THA-M-T1-R1.pdf",
+     "pdf_text_match": "SENTENCES",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "286491924_d474808b",
+   "corpus_id": "286491924",
+   "author_key": "Stebbins et al., 2026",
+   "year": 2026,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "lgv_igl_reuniens_projecting_neuron:120",
+    "lgv_igl_reuniens_projecting_neuron:168"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_286491924_d474808b_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Stebbins et al., 2026"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "286491924_d7a92ebc",
+   "corpus_id": "286491924",
+   "author_key": "Stebbins et al., 2026",
+   "year": 2026,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgn_gabaergic_neuron:306",
+    "lgv_igl_gabaergic_neuron:423",
+    "lgv_igl_reuniens_projecting_neuron:172"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_286491924_d7a92ebc_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "SOME",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Stebbins et al., 2026"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "4465407_59b4ea71",
+   "corpus_id": "4465407",
+   "author_key": "Oh et al., 2014",
+   "year": 2014,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_4465407_59b4ea71_a.json"
+     ],
+     "n_snippets": 2,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Oh et al., 2014"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "4601077_b2845e93",
+   "corpus_id": "4601077",
+   "author_key": "Monavarfeshani et al., 2017",
+   "year": 2017,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgn_gabaergic_neuron:93",
+    "vlgn_gabaergic_neuron:218",
+    "vlgn_gabaergic_neuron:304",
+    "vlgne_gabaergic_neuron:163",
+    "vlgne_gabaergic_neuron:170",
+    "vlgni_gabaergic_neuron:68",
+    "vlgni_gabaergic_neuron:208",
+    "vlgni_gabaergic_neuron:215",
+    "vlgni_gabaergic_neuron:240",
+    "lgv_igl_gabaergic_neuron:421"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_4601077_b2845e93_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "CLOSE",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "STRIPPED",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "STRIPPED",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Monavarfeshani et al., 2017"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "RE_KEYED",
+   "new_text_note": "trimmed before a trailing citation the snippet window cuts off",
+   "new_key": "4601077_b1c8fdbc",
+   "new_text": "Unlike dLGN, the vLGN of nocturnal rodents is organized into at least two easily identifiable laminae-the magnocellular external vLGN (vLGNe), which contains large cells and receives dense innervation from retina, and the parvocellular internal vLGN (vLGNi), which receives little, if any, retinal input (Niimi et al., 1963;Hickey & Spear, 1976;Gabbott & Bacon, 1994a;Harrington, 1997). These laminae are separated by a small neuron-free, fiberrich neuropil. Cell types within vLGN are vastly different than those in dLGN resulting in a significant difference in the transcriptome of each region (Su et al., 2011;Yuge et al., 2011). Moreover, the vLGN lacks stereotypic TC relay cells, and has only a limited number of vesicular glutamate transporter-expressing glutamatergic neurons (Fremeau et al., 2001;Yuge et al., 2011). Thus, in contrast to dLGN where glutamatergic neurons are the major cell type, vLGN contains a vastly higher population of GABAergic neurons (Gabbott & Bacon, 1994b;Harrington, 1997;Inamura et al., 2011). These major cellular differences reflect distinct embryonic origins of cells in vLGN, which are derived from progenitors in the most caudal prethalamus, a rostral domain of the thalamic ventricular zone, and the zona limitans interthalamica (ZLI)"
+  },
+  {
+   "quote_key": "4803107_4717c163",
+   "corpus_id": "4803107",
+   "author_key": "Guido, 2018",
+   "year": 2018,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_4803107_4717c163_a.json",
+      "raw/s1_4803107_4717c163_b.json"
+     ],
+     "n_snippets": 0,
+     "verdict": "NOT_FOUND",
+     "min_sentence_score": 0.0,
+     "sentence_levels": [
+      "MISSING",
+      "MISSING",
+      "MISSING"
+     ],
+     "second_text": {
+      "what": "Europe PMC ABSTRACT_ONLY",
+      "raw": "raw/epmc_4803107_*",
+      "verdict": "VERBATIM",
+      "min_sentence_score": 1.0
+     }
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Guido, 2018"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "ABSTRACT_ONLY",
+   "note": "paper has no text in the Asta snippet index; quote is its abstract"
+  },
+  {
+   "quote_key": "6613291_27e29f1c",
+   "corpus_id": "6613291",
+   "author_key": "Ribak et al., 1975",
+   "year": 1975,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_6613291_27e29f1c_a.json"
+     ],
+     "n_snippets": 10,
+     "verdict": "VERBATIM",
+     "min_sentence_score": 1.0,
+     "sentence_levels": [
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT",
+      "EXACT"
+     ]
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Ribak et al., 1975"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "EMBEDDED_SNIPPET_SEARCH"
+  },
+  {
+   "quote_key": "72332556_28081399",
+   "corpus_id": "72332556",
+   "author_key": "Huang et al., 2019",
+   "year": 2019,
+   "added_by": "20261125_thalamus_lgv_report_ingest",
+   "report_pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+   "kb_uses": [
+    "vlgn_gabaergic_neuron:123",
+    "vlgne_gabaergic_neuron:117",
+    "lgv_igl_gabaergic_neuron:58",
+    "lgv_igl_gabaergic_neuron:224",
+    "lgv_igl_lhb_projecting_gabaergic_neuron:51",
+    "lgv_igl_lhb_projecting_gabaergic_neuron:60",
+    "lgv_igl_lhb_projecting_gabaergic_neuron:78",
+    "lgv_igl_lhb_projecting_gabaergic_neuron:95",
+    "lgv_igl_lhb_projecting_gabaergic_neuron:108",
+    "lgv_igl_lhb_projecting_gabaergic_neuron:139",
+    "lgv_igl_lhb_projecting_gabaergic_neuron:158",
+    "lgv_igl_lhb_projecting_gabaergic_neuron:169"
+   ],
+   "steps": [
+    {
+     "step": 1,
+     "what": "restricted snippet_search on attributed paper",
+     "calls": [
+      "raw/s1_72332556_28081399_a.json",
+      "raw/s1_72332556_28081399_b.json"
+     ],
+     "n_snippets": 0,
+     "verdict": "NOT_FOUND",
+     "min_sentence_score": 0.0,
+     "sentence_levels": [
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING",
+      "MISSING"
+     ],
+     "second_text": {
+      "what": "Europe PMC ABSTRACT_ONLY",
+      "raw": "raw/epmc_72332556_*",
+      "verdict": "VERBATIM",
+      "min_sentence_score": 1.0
+     }
+    },
+    {
+     "step": 2,
+     "what": "anachronism_check.py offline flags",
+     "flags": []
+    },
+    {
+     "step": 3,
+     "what": "pdftotext -layout of the report; Evidence-block heading",
+     "pdf": "inputs/deepsearch/vLGN_GABA.pdf",
+     "pdf_text_match": "FULL",
+     "pdf_text_match_joined_lines": "FULL",
+     "headings": [
+      "Huang et al., 2019"
+     ],
+     "heading_matches_attributed_paper": true
+    }
+   ],
+   "verdict": "VERIFIED",
+   "verified_against": "ABSTRACT_ONLY",
+   "note": "paper has no text in the Asta snippet index; quote is its abstract"
+  }
+ ],
+ "kb_actions": {
+  "citations_moved": [
+   {
+    "old": "247159795_d79097dc",
+    "new": [
+     "247159795_543a9ee7",
+     "247159795_b5f78b2f"
+    ],
+    "nodes": [
+     "lgv_igl_sox14_gabaergic_neuron"
+    ]
+   },
+   {
+    "old": "247159795_0eefb318",
+    "new": [
+     "247159795_fe42d942",
+     "247159795_543a9ee7",
+     "247159795_5d3817a9",
+     "247159795_78658d85"
+    ],
+    "nodes": [
+     "lgv_igl_sox14_gabaergic_neuron",
+     "lgv_igl_gabaergic_neuron"
+    ]
+   },
+   {
+    "old": "247159795_aeeef91c",
+    "new": [
+     "247159795_78658d85"
+    ],
+    "nodes": [
+     "lgv_igl_sox14_gabaergic_neuron",
+     "lgv_igl_gabaergic_neuron"
+    ],
+    "note": "Sox14 and nt_type; Gata2 left with no source"
+   },
+   {
+    "old": "247159795_61ac7818",
+    "new": [
+     "247159795_194b3620"
+    ],
+    "nodes": [
+     "lgv_igl_sox14_gabaergic_neuron",
+     "lgv_igl_gabaergic_neuron"
+    ],
+    "note": "morphology description rewritten to what Brock 2022 says"
+   },
+   {
+    "old": "247159795_fb7a534b",
+    "new": [
+     "247159795_a48b6e0b",
+     "247159795_806081b0",
+     "247159795_b109bdb8"
+    ],
+    "nodes": [
+     "lgv_igl_sox14_gabaergic_neuron",
+     "lgv_igl_gabaergic_neuron",
+     "vlgn_gabaergic_neuron"
+    ],
+    "note": "retracted by the IGL recheck (#327); citations left for this run"
+   },
+   {
+    "old": "247159795_9ed56c01",
+    "new": [
+     "247159795_aaf65bdf (already cited)"
+    ],
+    "nodes": [
+     "lgv_igl_sox14_gabaergic_neuron",
+     "lgv_igl_gabaergic_neuron",
+     "vlgn_sc_projecting_gabaergic_neuron (note)"
+    ]
+   },
+   {
+    "old": "247159795_f4eefc59",
+    "new": [
+     "247159795_aaf65bdf",
+     "247159795_b997a6e5",
+     "247159795_477821bd",
+     "6613291_533d569c",
+     "6613291_e0c63917"
+    ],
+    "nodes": [
+     "lgv_igl_sox14_gabaergic_neuron",
+     "lgv_igl_gabaergic_neuron",
+     "lgv_igl_lhb_projecting_gabaergic_neuron (note)"
+    ],
+    "note": "SCN re-sourced (few fibers, not dense); OPN and ZI on the pooled node to Swanson 1974 (rat, WEAK)"
+   },
+   {
+    "old": "247159795_a2cf4a69",
+    "new": [],
+    "nodes": [
+     "lgv_igl_sox14_gabaergic_neuron",
+     "vlgne_gabaergic_neuron",
+     "vlgni_gabaergic_neuron",
+     "vlgn_gabaergic_neuron (note)"
+    ]
+   },
+   {
+    "old": "254404676_a0c5ad08",
+    "new": [
+     "254404676_124c0ce6"
+    ],
+    "nodes": [
+     "lgv_igl_gabaergic_neuron"
+    ],
+    "note": "re-keyed by the dLGN recheck (#328), which moved only dLGN-node citations"
+   }
+  ],
+  "claims_without_verified_source": [
+   {
+    "node": "lgv_igl_sox14_gabaergic_neuron",
+    "claim": "axon targets: pretectal region (MBA:1100), olivary pretectal nucleus (MBA:706), vestibular nuclei (MBA:701), zona incerta (MBA:797), subparaventricular zone (MBA:347), ventrolateral preoptic nucleus (MBA:689), lateral habenula (MBA:186)",
+    "was": [
+     "247159795_9ed56c01",
+     "247159795_f4eefc59"
+    ]
+   },
+   {
+    "node": "lgv_igl_sox14_gabaergic_neuron",
+    "claim": "defining marker Gata2",
+    "was": [
+     "247159795_aeeef91c"
+    ]
+   },
+   {
+    "node": "lgv_igl_sox14_gabaergic_neuron",
+    "claim": "colocated INTERSPERSED with vlgni_gabaergic_neuron and vlgne_gabaergic_neuron",
+    "was": [
+     "247159795_a2cf4a69"
+    ]
+   },
+   {
+    "node": "lgv_igl_gabaergic_neuron",
+    "claim": "defining marker Gata2 (edges' marker_Gata2 comparisons use it)",
+    "was": [
+     "247159795_aeeef91c"
+    ]
+   },
+   {
+    "node": "lgv_igl_gabaergic_neuron",
+    "claim": "axon targets: vestibular nuclei (MBA:701), subparaventricular zone (MBA:347), ventrolateral preoptic nucleus (MBA:689)",
+    "was": [
+     "247159795_f4eefc59"
+    ]
+   },
+   {
+    "node": "vlgn_gabaergic_neuron",
+    "claim": "defining marker Gata2",
+    "was": [
+     "247159795_aeeef91c"
+    ]
+   },
+   {
+    "node": "vlgn_gabaergic_neuron",
+    "claim": "synonym 'LGv GABAergic projection neuron'",
+    "was": [
+     "247159795_fb7a534b"
+    ]
+   },
+   {
+    "node": "vlgni_gabaergic_neuron",
+    "claim": "Sox14 modifier ENRICHED (marker kept on 247159795_fe42d942, region-level)",
+    "was": [
+     "247159795_a2cf4a69"
+    ]
+   },
+   {
+    "node": "vlgni_gabaergic_neuron",
+    "claim": "colocated INTERSPERSED with lgv_igl_sox14_gabaergic_neuron",
+    "was": [
+     "247159795_a2cf4a69"
+    ]
+   },
+   {
+    "node": "vlgne_gabaergic_neuron",
+    "claim": "colocated INTERSPERSED with lgv_igl_sox14_gabaergic_neuron",
+    "was": [
+     "247159795_a2cf4a69"
+    ]
+   }
+  ],
+  "dropped_from_free_text": [
+   "morphology 'sparse local arborization with a main projection extending ventrally' (247159795_61ac7818) on lgv_igl_sox14_gabaergic_neuron and lgv_igl_gabaergic_neuron"
+  ],
+  "report_lines_to_regenerate": {
+   "reports/thalamus/lgv_igl_gabaergic_neuron_summary.md": {
+    "27": "254404676_a0c5ad08 (superseded by 254404676_124c0ce6)",
+    "39": "247159795_f4eefc59 (retracted)",
+    "45": "247159795_fb7a534b (retracted)",
+    "48": "255502436_f64915a5 (re-keyed to 255502436_b0d79461)",
+    "54": "247159795_0eefb318 (retracted)",
+    "57": "247159795_aeeef91c (retracted; Gata2 rows 17, 55, 86, 100, 106 rest on it)"
+   }
+  },
+  "not_edited_other_streams": {
+   "254404676_a0c5ad08": [
+    "kb/graphs/thalamus/anterior_thalamic_nucleus_excitatory_neuron.yaml:65,119"
+   ]
+  }
+ }
+}

@@ -51,11 +51,6 @@ nodes:
             quote_key: "238410529_5d954f1d"
       - term: "LGv GABAergic projection neuron"
         synonym_type: INFORMAL
-        sources:
-          - ref: "PMID:36280260"
-            method: "used in introduction (LGv composed almost exclusively of GABAergic projection neurons)"
-            scope: "mouse IGL and LGv"
-            quote_key: "247159795_fb7a534b"
     subtype_of:
       - parent: lgv_igl_gabaergic_neuron
         kind: DEFINITIONAL
@@ -64,11 +59,13 @@ nodes:
           - ref: "PMID:36609305"
             method: "statement in source (virtually all vLGN neurons are GABAergic)"
             scope: "mouse vLGN"
-            quote_key: "255502436_f64915a5"
+            quote_key: "255502436_b0d79461"
           - ref: "PMID:36280260"
-            method: "statement in source (IGL and LGv composed almost exclusively of GABAergic projection neurons)"
-            scope: "mouse IGL and LGv"
-            quote_key: "247159795_fb7a534b"
+            method: "introductory statement citing prior work (LGv lies within the largely GABAergic prethalamic territory)"
+            scope: "mouse LGv"
+            quote_key: "247159795_b109bdb8"
+            notes: "Replaces retracted 247159795_fb7a534b (ASTA misattribution; IGL quote recheck 2026-12-04)."
+            added_by: "vlgn_quote_recheck_20261204"
         notes: >
           Containment inferred from structural subdivision: the parent pools
           GABAergic neurons of LGv and IGL; this node restricts it to the vLGN
@@ -86,11 +83,11 @@ nodes:
           - ref: "PMID:36609305"
             method: "statement citing prior work (virtually all vLGN neurons GABAergic)"
             scope: "mouse vLGN"
-            quote_key: "255502436_f64915a5"
+            quote_key: "255502436_b0d79461"
           - ref: "PMID:28965517"
             method: "review statement (vLGN contains a vastly higher population of GABAergic neurons than dLGN)"
             scope: "rodent vLGN (vLGNe and vLGNi laminae)"
-            quote_key: "4601077_b2845e93"
+            quote_key: "4601077_b1c8fdbc"
       - id: UBERON:0001945
         label: "superior colliculus"
         name_in_source: "superior colliculus (SC)"
@@ -188,7 +185,7 @@ nodes:
         - ref: "PMID:36609305"
           method: "statement citing prior work (virtually all vLGN neurons GABAergic, including projection neurons)"
           scope: "mouse vLGN"
-          quote_key: "255502436_f64915a5"
+          quote_key: "255502436_b0d79461"
         - ref: "PMID:40166303"
           method: "whole-brain quantitative cell-type density atlas (LGv among thalamic areas with highest GABAergic proportion)"
           scope: "adult mouse LGv"
@@ -207,7 +204,7 @@ nodes:
         - ref: "PMID:36609305"
           method: "statement citing prior work (vLGN projection neurons are GABAergic)"
           scope: "mouse vLGN"
-          quote_key: "255502436_f64915a5"
+          quote_key: "255502436_b0d79461"
         - ref: "PMID:32350041"
           method: "dendritic arbor reconstruction of recorded vLGN cells"
           scope: "adult mouse vLGN, both sexes"
@@ -215,7 +212,7 @@ nodes:
         - ref: "PMID:28965517"
           method: "review of cytoarchitecture (magnocellular vLGNe, parvocellular vLGNi)"
           scope: "nocturnal rodent vLGN"
-          quote_key: "4601077_b2845e93"
+          quote_key: "4601077_b1c8fdbc"
         - ref: "PMID:39160068"
           method: "inference from developmental lamination of Ecel1+ and Penk+ cells (not interneurons; may be projection neurons); no projection tracing in quote"
           scope: "mouse vLGN, Ecel1+ and Penk+ GABAergic subtypes only"
@@ -232,12 +229,6 @@ nodes:
       - name_in_source: "Gata2"
         ncbi_gene_id: "NCBIGene:14461"
         symbol: "Gata2"
-        sources:
-          - ref: "PMID:36280260"
-            marker_type: NOT_STATED
-            method: "statement citing prior work (transcription factor absent in dLGN); assay not named in quote"
-            scope: "mouse IGL/LGv vs dLGN, pooled IGL and LGv"
-            quote_key: "247159795_aeeef91c"
     at_source_sets:
       - dataset_accession: GEO:GSE182211
         source_label: GABA3
@@ -301,7 +292,7 @@ nodes:
         notes: >
           vLGN has only a limited number of vesicular glutamate
           transporter-expressing glutamatergic neurons (Monavarfeshani et al.,
-          2017; PMID:28965517, quote 4601077_b2845e93). A vLGN snRNA-seq atlas
+          2017; PMID:28965517, quote 4601077_b1c8fdbc). A vLGN snRNA-seq atlas
           reports 20 candidate neuron types including at least two excitatory
           types (Stebbins et al., 2026; PMID:41814933, quote 286491924_d7a92ebc).
     definition_references:
@@ -317,19 +308,23 @@ nodes:
       occupy at least four adjacent sublaminae (Sabbagh et al., 2020, quote
       219328889_a1d23e11; Stebbins et al., 2024, quote 271906359_1bfec86c).
       Sources also differ on cell class: Su et al. 2020 (quote
-      210870509_2b108b46) state that vLGN contains local GABAergic
+      210870509_8d95816d) state that vLGN contains local GABAergic
       interneurons, while others emphasise GABAergic projection neurons, so
       the population likely mixes local and projection neurons.
 
-      MARKERS: Sox14 is not recorded as a defining marker although Brock et al.
-      2022 (quote 247159795_aeeef91c) list it with Gata2 for IGL/LGv: Sox14+
-      cells are enriched in vLGNi and sparse in vLGNe (quote
-      247159795_a2cf4a69), and mark the dorsal pTH-R-derived component only
-      (quote 247159795_d79097dc). Gata2 comes from a statement about pooled
-      IGL/LGv citing prior work; whether it covers the ventral prethalamic-
-      derived LGv cells is not stated.
+      MARKERS: Sox14 is not recorded as a defining marker: it marks the
+      thalamic-lineage component of IGL/LGv only (Brock et al., 2022, quote
+      247159795_5d3817a9), and LGv also has a prethalamic (ventral)
+      developmental origin (quote 247159795_b5f78b2f). Gata2 has NO VERIFIED
+      SOURCE (no sources listed): its only source (247159795_aeeef91c, filed
+      under Brock et al. 2022) was retracted in the quote recheck of
+      2026-12-04 as an ASTA misattribution; Brock et al. 2022 do not mention
+      Gata2. The synonym "LGv GABAergic projection neuron" likewise lost its
+      only source (247159795_fb7a534b, retracted by the IGL recheck) and has
+      none. Statements that Sox14+ cells are enriched in vLGNi and sparse in
+      vLGNe (247159795_a2cf4a69) were retracted the same way and are not used.
 
-      TRANSMITTER CAVEAT: Huang et al. 2020 (quote 226284065_834809d9)
+      TRANSMITTER CAVEAT: Huang et al. 2020 (quote 226284065_1a0fdf10)
       describe CaMKIIα vLGN/IGL neurons that activate nucleus reuniens
       neurons, an excitatory output that does not fit a GABAergic population;
       the Re AXON_TARGET entry is therefore WEAK. Several projection targets

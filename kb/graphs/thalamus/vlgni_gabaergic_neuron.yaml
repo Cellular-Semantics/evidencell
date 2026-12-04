@@ -65,7 +65,7 @@ nodes:
           - ref: "PMID:28965517"
             method: "review of cytoarchitecture (parvocellular internal vLGN, separated from vLGNe by a neuron-free neuropil)"
             scope: "nocturnal rodent vLGN"
-            quote_key: "4601077_b2845e93"
+            quote_key: "4601077_b1c8fdbc"
           - ref: "PMID:39160068"
             method: "statement in source (vLGN divided into retinorecipient vLGNe and nonretinorecipient vLGNi)"
             scope: "mouse vLGN"
@@ -138,14 +138,6 @@ nodes:
         sources:
           - ref: "PMID:36280260"
             marker_type: NOT_STATED
-            method: "anatomical comparison of Sox14+ cell distribution with retinal innervation (Sox14+ cells enriched in vLGNi, sparse in vLGNe and IGL); detection method not named in quote"
-            scope: "mouse LGv/IGL"
-            quote_key: "247159795_a2cf4a69"
-            notes: >
-              Enrichment, not exclusivity: Sox14+ cells are also present,
-              sparsely, in vLGNe and IGL.
-          - ref: "PMID:36280260"
-            marker_type: NOT_STATED
             method: "introduction statement (Sox14+ GABAergic thalamic neurons in mature IGL and LGv); assay not named in quote"
             scope: "mouse IGL/LGv, pooled"
             quote_key: "247159795_fe42d942"
@@ -168,7 +160,7 @@ nodes:
         - ref: "PMID:36609305"
           method: "statement citing prior work (virtually all vLGN neurons GABAergic, including projection neurons)"
           scope: "mouse vLGN"
-          quote_key: "255502436_f64915a5"
+          quote_key: "255502436_b0d79461"
         - ref: "PMID:41814933"
           method: "statement in introduction (majority of vLGN neurons GABAergic, not glutamatergic)"
           scope: "mouse vLGN (whole nucleus, not vLGNi-specific)"
@@ -205,14 +197,14 @@ nodes:
         - ref: "PMID:28965517"
           method: "review of cytoarchitecture (parvocellular vLGNi)"
           scope: "nocturnal rodent vLGN"
-          quote_key: "4601077_b2845e93"
+          quote_key: "4601077_b1c8fdbc"
     colocated_types:
       - neighboring_type: "vlgne_gabaergic_neuron"
         spatial_relationship: "ADJACENT"
         notes: >
           vLGNi and vLGNe are separated by a small neuron-free, fibre-rich
           neuropil (Monavarfeshani et al., 2017; PMID:28965517, quote
-          4601077_b2845e93). vLGNi GABAergic types are transcriptomically
+          4601077_b1c8fdbc). vLGNi GABAergic types are transcriptomically
           distinct from those of vLGNe (Sabbagh et al., 2020; PMID:32497303,
           quote 219328889_a1d23e11), and vLGNe is transcriptionally and
           cytoarchitectonically distinct from vLGNi (Govindaiah et al., 2023;
@@ -220,9 +212,11 @@ nodes:
       - neighboring_type: "lgv_igl_sox14_gabaergic_neuron"
         spatial_relationship: "INTERSPERSED"
         notes: >
-          Sox14+ cells are enriched in vLGNi and sparse in vLGNe and IGL
-          (Brock et al., 2022; PMID:36280260, quote 247159795_a2cf4a69). The
-          two populations overlap; neither is shown to contain the other.
+          NO VERIFIED SOURCE: the only source, "Sox14+ cells are enriched in
+          vLGNi" (quote 247159795_a2cf4a69, filed under Brock et al. 2022), was
+          retracted in the quote recheck of 2026-12-04 as an ASTA
+          misattribution; Brock et al. 2022 do not describe the distribution
+          of Sox14+ cells across LGv laminae.
     definition_references:
       - "PMID:32497303"
       - "PMID:36609305"
@@ -237,18 +231,23 @@ nodes:
 
       RETINAL INPUT: sources differ in strength of wording - vLGNi receives
       "little, if any" retinal input (Monavarfeshani et al., 2017, quote
-      4601077_b2845e93) versus "no retinal input" (Sabbagh et al., 2020, quote
-      219328889_ea819292); Brock et al. (2022, quote 247159795_a2cf4a69)
-      report fewer, not absent, retinal projections there.
+      4601077_b1c8fdbc) versus "no retinal input" (Sabbagh et al., 2020, quote
+      219328889_ea819292). A third statement, "fewer, not absent" retinal
+      projections in vLGNi (247159795_a2cf4a69, filed under Brock et al.
+      2022), was retracted in the quote recheck of 2026-12-04.
 
-      SOX14: recorded as ENRICHED, not as a pan-vLGNi marker. It is not shown
-      that every vLGNi GABAergic neuron expresses Sox14, and Sox14+ cells also
-      occur in vLGNe and IGL.
+      SOX14: the ENRICHED modifier has NO VERIFIED SOURCE. Its only source,
+      "Sox14+ cells are enriched in vLGNi, sparse in vLGNe and IGL"
+      (247159795_a2cf4a69), was retracted in the quote recheck of 2026-12-04
+      as an ASTA misattribution. The remaining source (247159795_fe42d942)
+      places Sox14+ GABAergic thalamic neurons in IGL and LGv as a whole, not
+      in vLGNi. Confirm the vLGNi enrichment with a verified primary quote, or
+      drop the modifier or the marker.
 
       LOCATION: the sources name the internal vLGN (vLGNi); MBA has no term by
       that name. MBA:316 (LGv medial zone) is used as the Allen counterpart of
       vLGNi, matching MBA:300 (LGv lateral zone) for vLGNe on the sibling node,
       the lateral-medial axis being the one along which vLGN laminae are
-      stratified (quote 255502436_f64915a5); the equivalence is a curator
+      stratified (quote 255502436_b0d79461); the equivalence is a curator
       judgement, not stated in the sources.
 edges: []
