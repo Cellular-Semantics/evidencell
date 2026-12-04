@@ -14,9 +14,9 @@ dataset is.
 |---|---|---|
 | Examples | retrograde label (Phillips `Projection`), patch-seq morphology / firing (Que), Cre driver (Winterer), microdissection (Bakken `dissection_roi`) | Bakken `cluster_label` (LGd, GABA4), Phillips `cluster` (Vis_1), Yao 2021 clusters |
 | Membership is | a fact about each cell, measured without its transcriptome | an output of analysing the transcriptomes |
-| Expression on the set | a **test**: does the marker go with the observation? | **descriptive**: clusters are built to differ |
+| Expression on the set | a **test** when the contrast holds cluster and batch fixed (§1 below) | **descriptive**: clusters are built to differ |
 | Lives in the KB as | a **cell-set node** in `kb/datasets/{id}/` (new, §3) | a **taxonomy term** (`PRIOR_TRANSCRIPTOMIC`) in `kb/taxonomy/{id}/`, however small the taxonomy |
-| Relation to the other | may be restricted to a cluster (`within`) | may carry counts of an observation (dissection, projection), as WMBv1 terms carry MERFISH counts; may have been clustered inside a cell set (`clustered_within`) |
+| Relation to the other | may be restricted to a cluster (`within`) | may carry counts of an observation (dissection, projection), as WMBv1 terms carry MERFISH counts; may have been clustered inside an observation set (recorded once on the labelset, `within_labelset`) |
 
 So:
 
@@ -34,7 +34,19 @@ So:
 - **Sets mixing the two keep the parts separate.** "LGd ∩ dLGN-shell
   dissection" is a set chosen by dissection, `within` the cluster LGd.
 - **Dissection is the weakest observation.** It is per sample, not per cell,
-  and the authors call it an enrichment (§4.1 shows how much it leaks).
+  and the authors call it an enrichment (§4.1 shows how much it leaks). A
+  whole dissection is therefore **not a node**: it is a mixture of clusters, so
+  AT and DE on it measure composition. Its evidence goes on cluster terms as
+  counts, and it selects cells only within a cluster (LGd ∩ shell).
+- **When expression on an observation set is a test.** Only when the
+  contrast holds cluster composition and batch fixed: within one cluster
+  (LGd shell vs LGd core), or within one batch (Phillips Visual vs others in
+  the 2/21/2018 libraries). DE between dissections that differ in cluster
+  make-up, or between projection sets across batches, is not a test.
+- **Observation plus expression can place what neither does alone** (§4.5):
+  Phillips Vis_1 is first-order-relay-like in expression, and visual-cortex
+  projecting by retrograde label; together these point at dLGN, which
+  neither does on its own.
 - **Labels assigned from marker expression** (Gao PVT1-5, Kapustina AD/AV/AM)
   are cluster-like: taxonomy terms with `label_origin:
   DERIVED_FROM_EXPRESSION`, refused by #318 as circular. The dissection
@@ -133,6 +145,9 @@ by key.
   paper treats the members as one type), `CURATOR_JUDGEMENT`,
   `FROM_RESULTS` (members behaved alike in a run; the run is named, and
   pooled metrics are read knowing the pool was chosen on them).
+  `GroupingRationale` also lists members **excluded**, each with its reason
+  and, when decided on results, the run (Bakken GABA2: 24 of 26 cells → ZI
+  Pax6 in the cluster run).
 - **`LabelOrigin`** (#313): `AUTHOR`; `DERIVED_GROUPING` (our union or
   intersection of AUTHOR sets); `DERIVED_FROM_EXPRESSION` (we assigned cells
   from expression; taxonomy terms only; #318 refuses them).
@@ -150,6 +165,17 @@ A `CellTypeNode` with `definition_basis: SELECTED_CELL_SET` and:
 | `grouping_rationale` | `GroupingRationale` (unions only, required) | `basis` (`GroupingBasis`, multivalued), `runs` (for `FROM_RESULTS`), `sources`, `notes` |
 | `runs` | `RunRef`, multivalued | AT, DE and expression runs on this set |
 
+Not stored, derived by the KB index and shown by reports:
+
+- **`kind`**: observation set / observation set within a cluster /
+  observation union / cluster grouping, from `cell_set` and the dataset's
+  labelset kinds;
+- **AT summary**: best WMBv1 target per level from `runs`, with the purity
+  flag and coverage denominator of §3.8.
+
+Notes on today's `at_source_sets` entries (e.g. core/shell "NEGATIVE RESULT …
+USE IN MAPPING") move **verbatim** to the cell-set node or correspondence edge.
+
 Properties use the existing slots with sources from the describing paper.
 Single-cell measurements are summarised with counts.
 
@@ -161,8 +187,7 @@ dataset's metadata (§4.1 shows the files). Differences from a CCN taxonomy:
 - no CCN accession: `taxonomy_id` is the dataset id (`GSE182211_mouse`) and
   term ids are `{taxonomy_id}:{label}`;
 - `taxonomy_meta.yaml` names the dataset record and the labelset of each level;
-- terms may carry `clustered_within: <cell-set node id>` (Phillips) and
-  observation counts in `anatomical_location` / projection (`cell_count`,
+- observation counts in `anatomical_location` / projection (`cell_count`,
   `cell_ratio`, method = the metadata field);
 - no MapMyCells stats file. Expression on these terms comes from the #318
   expression runs, not `TaxonomyDB.expression()`.
@@ -179,7 +204,7 @@ dataset's metadata (§4.1 shows the files). Differences from a CCN taxonomy:
 | `species` | NCBITaxon |
 | `dissection` | UBERON term(s), with source |
 | `n_cells` | |
-| `labelsets` | `[Labelset]`: `name` (obs column / SOFT field), `meaning`, `origin`, **`kind`** (OBSERVATION / CLUSTER), `parent_labelset` |
+| `labelsets` | `[Labelset]`: `name` (obs column / SOFT field), `meaning`, `origin`, **`kind`** (OBSERVATION / CLUSTER / TECHNICAL, e.g. library batch), `parent_labelset`, `within_labelset` (clusters made separately inside each value of an observation labelset: Phillips `cluster` within `Projection`) |
 | `data_files` | as `BulkDataFile`, with `location` under `inputs/datasets/` |
 | `scope_note` | which labelsets are observations and which clusters (§1); the small taxonomy, if any |
 
@@ -197,6 +222,9 @@ the classical node's graph file. Correspondence from today's
 `at_source_sets[].correspondence` (EXACT / SUPERSET / SUBSET / PARTIAL, read
 source-relative as today: SUBSET = the source set is one part of the classical type); evidence is the literature quotes on today's entries.
 One edge per target: a classical node matching four clusters has four edges.
+Each edge has a **`basis`**: `LITERATURE` (quote-backed, as today) or
+`CANDIDATE` (suggested by data, with the evidence named; never used by
+reports as a curated link).
 
 Stage B and gen-report skip edges to either kind; they are not mapping
 hypotheses against the community atlas.
@@ -207,12 +235,33 @@ hypotheses against the community atlas.
 [CellSetSpec]` (one per scored source group; ANY_OF when the run pooled
 labels). The ~26 runs are backfilled.
 
+Every AT result row gains, computed at import:
+
+- **`purity_informative`**: false when the query holds only cells of this set
+  and its siblings, or the set is the whole query. Purity is then a split
+  between siblings (Sst-OLM 0.51 / Htr3a-OLM 0.49) or 1 by construction (the
+  OLM union), and reports say so instead of quoting it.
+- **coverage denominators**: cells in the set, and cells passing the
+  bootstrap filter (Phillips Vis_1: 101 cells, 29 reach SUPT_0655, shown today
+  as coverage 0.55 of the passing cells).
+
+### 3.10 How AT evidence reaches the classical node
+
+Unchanged in shape: `ANNOTATION_TRANSFER` evidence and `metrics_by_level`
+stay on the classical → WMBv1 edges, so Stage B and gen-report work as now.
+What changes is the source reference: `source_cluster_label` (free text) is
+replaced by **`source_node`**, the cell-set node or small-taxonomy term the
+run scored, and the evidence copies the correspondence from the classical →
+source edge, as it does today from `at_source_sets`. A PARTIAL or SUPERSET
+correspondence is shown beside the metrics, and a run reached only through a
+`CANDIDATE` edge is never attached.
+
 ### 3.9 Index and validation
 
 - KB index: cell-set nodes are `kind: cell_set`; small-taxonomy terms are
   ordinary taxonomy terms.
 - Referential integrity covers edges from `kb/graphs` to `kb/datasets` and to
-  small taxonomies, and `within` / `clustered_within`.
+  small taxonomies, `within`, and `within_labelset`.
 - The pre-edit hook and `qc-content` validate `kb/datasets/**` (#214).
 
 ## 4. Worked examples: Bakken 2021 and Phillips 2019
@@ -293,18 +342,7 @@ AT run answers.
 
 ```yaml
 nodes:
-  # a dissection
-  - id: bakken2021_dissection_dlgn_shell
-    name: Bakken 2021 cells from the dLGN shell microdissection
-    definition_basis: SELECTED_CELL_SET
-    cell_set: {kind: LABEL, dataset_accession: "GEO:GSE182211", labelset: dissection_roi, label: dLGN - Shell}
-    identification_basis: [ANATOMICAL_DISSECTION]
-    label_origin: AUTHOR
-    notes: >-
-      An enrichment, not a boundary (the paper). 539 cells: LGd 330, Chrna2 95,
-      GABA6 30, GABA5 20, Oligo 29, other 35.
-
-  # the same dissection, within one cluster
+  # the shell dissection, within one cluster (a whole dissection is not a node, §1)
   - id: bakken2021_lgd_shell
     name: Bakken 2021 LGd cells from the dLGN shell microdissection
     definition_basis: SELECTED_CELL_SET
@@ -419,7 +457,6 @@ nested in each other: `cluster` (17) and `joint_cluster` (9).
     taxonomy_level: CLUSTER
     definition_basis: PRIOR_TRANSCRIPTOMIC
     label_origin: AUTHOR
-    clustered_within: phillips2019_visual     # clustered inside the projection set
   - id: GSE133912:joint_3
     name: joint cluster 3
     taxonomy_level: JOINT_CLUSTER
@@ -456,8 +493,12 @@ The AT run (`at_run_20260408_winterer_olm_mmc_wmbv1`) scored them apart:
 | supertype | 0216 Sst Gaba_3 | 0.96 / 0.51 | 0.91 / 0.49 |
 
 Purity near 0.5 for each is not a poor match: purity counts the other label
-in the same dataset as off-target, and the two split every target. The union
-has purity ≈ 1 with unchanged coverage.
+in the same dataset as off-target, and the two split every target. The
+union's purity is 1 **by construction**, because the query holds only OLM
+cells; it is no more informative than the split, and both carry
+`purity_informative: false` (§3.8). What the union adds is one node for the
+type the paper describes, with the member rows beside it showing that the
+atlas cannot tell the two Cre lines apart (coverage 0.96 / 0.91 at SUPT_0216).
 
 ```yaml
   - id: winterer2019_olm
@@ -496,6 +537,43 @@ The panel specs (`inputs/datasets/*/de_panel.yaml`) gain `selection:
 OBSERVATION | CLUSTER | DERIVED_FROM_EXPRESSION` per cell set; in the run
 store it goes into each `RunCellSet`'s notes until the schema has a slot.
 
+### 4.5 Observation plus expression: is Phillips Vis_1 dLGN?
+
+The mock (branch `mock-cell-set-nodes`) suggested `dlgn_relay_neuron` ↔
+`GSE133912:Vis_1` because both land on WMBv1 SUPT_0655. That is AT agreeing
+with AT, so it was tested with expression against a reference anchored by
+dissection: Bakken's LGd-vs-LP DE genes (top 25 each way by score). Scores
+are mean z(log1p CPM) of LGd-up minus LP-up genes, per Phillips cell.
+
+| Phillips cluster | Projection | Mean score | Cells LGd-like |
+|---|---|---|---|
+| Som_1 | somatosensory | 1.35 | 100% |
+| **Vis_1** | visual | **1.17** | **98%** |
+| Mot_1 | motor | 0.78 | 90% |
+| Vis_2 | visual | 0.29 | 72% |
+| **Vis_3** | visual | **−0.70** | **9%** |
+| Pfr_3 | prefrontal | −0.99 | 2% |
+
+Within Visual (one library batch), the batch-matched DE agrees: the top 50 of
+Vis_1 vs Vis_3 hold 14 of the 25 LGd-up genes and none of the LP-up genes;
+Vis_3 vs Vis_1 holds 10 LP-up genes and no LGd-up ones. Pvalb is in 69% of
+Vis_1 cells and 4% of Vis_3.
+
+What this shows:
+
+- The signature is **not dLGN-specific**: Som_1 scores highest. It separates
+  first-order relay cells from higher-order ones (the LGd/LP contrast).
+- Expression alone cannot say "dLGN" (Som_1 looks the same), and projection
+  alone cannot either (Visual includes LP). Together, a first-order profile in
+  visual-cortex-projecting cells points at dLGN, the first-order visual relay.
+  This is the case for keeping the Phillips projection nodes (§1).
+- The KB's dLGN relay markers Calb1 and Necab1 are **higher in the LP-like
+  Vis_3** (92%, 94%) than in Vis_1 (59%, 41%). They are shell markers, and do
+  not separate dLGN from LP. That is a curation note for `dlgn_relay_neuron`.
+
+The candidate stays `CANDIDATE`: corroborated, not curated. Curating it needs
+nucleus-level data (GSE133911) or the paper's own assignment.
+
 ## 5. Open questions for review
 
 1. Is "how the cells were chosen" the right line, with small cluster sets
@@ -505,9 +583,11 @@ store it goes into each `RunCellSet`'s notes until the schema has a slot.
 4. Observation counts on taxonomy terms (dissection on Bakken, projection on
    Phillips joint clusters): in `anatomical_location` with `cell_count`, as
    WMBv1 MERFISH counts, or a separate slot.
-5. `within` and `clustered_within`: both needed, or one relation read both
-   ways?
+5. Dropping whole-dissection nodes (§1) and recording "clustered within" on
+   the labelset (§3.6): agreed?
 6. `GroupingBasis` values (§3.3), and whether a `FROM_RESULTS` union may be
    used as AT evidence on its own or only beside its members' rows.
 7. Where the correspondence edge lives (classical graph file, as above, or
    with the dataset); `runs` on the node vs lookup by `cell_set` key.
+8. The evidence path (§3.10): `source_node` on today's AT evidence, versus
+   moving AT evidence onto the source node and deriving the classical edge.
