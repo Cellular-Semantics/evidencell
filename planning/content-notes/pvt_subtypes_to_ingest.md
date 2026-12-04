@@ -7,14 +7,38 @@ Source run: `research/thalamus/20261114_thalamus_pvt_report_ingest/` (PVT_Glut.p
 ("Decisions" below, option b):
 - **Created:** `apvt_glutamatergic_neuron` and `ppvt_glutamatergic_neuron`. `apvt_crh_neuron` and
   `apvt_gck_neuron` were re-parented under aPVT.
-- **Deferred:** PVT1–4, to a follow-up PR with the Gao 2023 AT.
+- **Created 2026-12-04:** PVT1–4 (see below). Previously deferred to a follow-up PR with the
+  Gao 2023 AT.
 - **Deferred:** PVT5.
 - **Not created:** the Li 2021 projection groups and pPVT→CeA.
 
 This file keeps the deferred and rejected candidates in enough detail to pick up later. The
-umbrella node's notes ("DEFERRED SUBTYPE CANDIDATES") carry a shorter version.
+umbrella node's notes ("SUBTYPE CANDIDATES") carry a shorter version.
 
-## 2026-11-26 Gao AT follow-up (branch `content/thalamus-at-gao2023`): F1 gate pending
+## 2026-12-04 quote recheck + Gao 2023 declarations (branch `content/thalamus-pvt-quote-recheck-gao`)
+
+Curator approval 2026-11-26 ("declare, create PVT1-4, fix aPVT/pPVT citations") applied:
+
+- **Quotes.** The 8 Gao keys below are now `NOT_FOUND`: ASTA misattributions, absent from the
+  eLife VOR and from the bioRxiv v1 preprint (downloaded this time), and no source was found
+  for them. The KB no longer cites them. Record:
+  `research/thalamus/survey_2026-12-04_pvt-quote-recheck-gao/quote_check.json`.
+- **Facts.** The rows 3–7 below are corrected to the VOR (the original ASTA-derived wording
+  is kept struck through in the "was" column).
+- **Declarations** (`at_source_sets`, GEO:GSE208707, derived labels from #264's runs):
+  umbrella "PVT" EXACT; pPVT "pPVT-biased (PVT1+PVT2)" SUBSET; aPVT "aPVT-biased
+  (PVT3+PVT4)" PARTIAL; PVT1–4 their own cluster label EXACT; none on apvt_crh / apvt_gck.
+- **Nodes created:** `pvt1_gao2023_neuron`, `pvt2_gao2023_neuron` (subtype_of
+  `ppvt_glutamatergic_neuron`), `pvt3_gao2023_neuron`, `pvt4_gao2023_neuron` (subtype_of
+  `apvt_glutamatergic_neuron`, confidence LOW because the clusters are aPVT-biased, not
+  aPVT-restricted). definition_basis PRIOR_TRANSCRIPTOMIC; markers are the paper's two ISH
+  sets (and Calb1 for PVT2).
+- **Removed from the pole nodes** for lack of a verified source (the VOR contradicts most):
+  aPVT Drd3 (Drd3 is pan-PVT, PVT5) and its PL/IL/ORB/GU targets; pPVT TEa/PERI/AUD/ENT
+  targets; Gad1/Gad2 negative markers on umbrella/aPVT/pPVT; umbrella Gal. pPVT gains PL
+  (retrobead tracing).
+
+## 2026-11-26 Gao AT follow-up (branch `content/thalamus-at-gao2023`): F1 gate (approved 2026-11-26; applied 2026-12-04)
 
 **The PVT1–5 rows below (3–7) are wrong on markers and AP position. Do not ingest them as
 written.** Their quote_keys (251021326_6e3c6191, _3d4954d5, _19d51130, _6820b736, plus _815dcc71,
@@ -59,13 +83,13 @@ not yet verified against the primary text).
 
 | # | proposed id / name | defining criterion | proposed parent | likely kind | source PMID · quote_keys | overlaps siblings? | decision |
 |---|---|---|---|---|---|---|---|
-| 1 | `apvt_glutamatergic_neuron`: anterior PVT glutamatergic neuron | AP position: anterior PVT | `pvt_glutamatergic_neuron` | DEFINITIONAL (gradient pole) | PMID:37862168 · 264359607_d839d41e, 264359607_8626b44b; PMID:36867023 · 251021326_1e273142, 251021326_3d4954d5; PMID:28426970 · 207218608_40dbc14a | No overlap with pPVT at the poles, but Shima reports an intermediate population, so the aPVT/pPVT boundary is arbitrary | **CREATED** (2026-11-26). subtype_of the umbrella: DEFINITIONAL, MODERATE. Children: apvt_crh_neuron, apvt_gck_neuron; PVT2/4/5 to come |
-| 2 | `ppvt_glutamatergic_neuron`: posterior PVT glutamatergic neuron | AP position: posterior PVT | `pvt_glutamatergic_neuron` | DEFINITIONAL (gradient pole) | PMID:37862168 · 264359607_d839d41e; PMID:36867023 · 251021326_1e273142, 251021326_3d4954d5; PMID:32958568 · 221841412_8ca731a8 | As row 1 | **CREATED** (2026-11-26). subtype_of the umbrella: DEFINITIONAL, MODERATE. PVT1 and pPVT→CeA are deferred children |
-| 3 | `pvt1_gao2023_neuron`: PVT1 | snRNA-seq cluster; FISH Esr1, Col12a1, Npffr1; posterior | pPVT (row 2), else umbrella | EMPIRICAL | PMID:36867023 · 251021326_6e3c6191, 251021326_3d4954d5, 251021326_6820b736, 251021326_19d51130 | Npffr1 is shared with PVT3, and Col12a1 is also medial with PVT3 (251021326_5ed06f40) | **DEFER** to the Gao AT follow-up (parent: ppvt_glutamatergic_neuron) |
-| 4 | `pvt2_gao2023_neuron`: PVT2 | FISH Hcrtr1, Drd3, Cxcl14; anterior | aPVT (row 1), else umbrella | EMPIRICAL | PMID:36867023 · 251021326_6e3c6191, 251021326_3d4954d5, 251021326_6820b736 | Drd3 is shared with PVT4 | **DEFER** to the Gao AT follow-up (parent: apvt_glutamatergic_neuron) |
-| 5 | `pvt3_gao2023_neuron`: PVT3 | FISH Npffr1, Hs6st3, Rxfp1; middle AP, no AP bias | umbrella (it fits neither pole) | EMPIRICAL | PMID:36867023 · 251021326_6e3c6191, 251021326_3d4954d5, 251021326_6820b736, 251021326_5ed06f40 | Npffr1 is shared with PVT1 | **DEFER** to the Gao AT follow-up (parent: umbrella). This is the cluster most likely to be a gradient midpoint |
-| 6 | `pvt4_gao2023_neuron`: PVT4 | FISH Drd3, Cbln2, Tesc; anterior | aPVT (row 1), else umbrella | EMPIRICAL | PMID:36867023 · 251021326_6e3c6191, 251021326_3d4954d5, 251021326_6820b736 | Drd3 is shared with PVT2 | **DEFER** to the Gao AT follow-up (parent: apvt_glutamatergic_neuron) |
-| 7 | `pvt5_gao2023_neuron`: PVT5 | FISH Thy1 only; anterior | aPVT (row 1), else umbrella | EMPIRICAL | PMID:36867023 · 251021326_6e3c6191, 251021326_3d4954d5 | Unclear | **DEFER.** Reconsider if the Gao AT shows a clean cluster. It has one marker and a position, and no cortical-projection data (6820b736 covers PVT1–4 only). That is close to the "name + one marker" bar |
+| 1 | `apvt_glutamatergic_neuron`: anterior PVT glutamatergic neuron | AP position: anterior PVT | `pvt_glutamatergic_neuron` | DEFINITIONAL (gradient pole) | PMID:37862168 · 264359607_d839d41e; PMID:36867023 · 251021326_1e273142, 251021326_d84aa264 (was ~~3d4954d5~~, retracted); PMID:28426970 · 207218608_40dbc14a | No overlap with pPVT at the poles, but Shima reports an intermediate population, so the aPVT/pPVT boundary is arbitrary | **CREATED** (2026-11-26). subtype_of the umbrella: DEFINITIONAL, MODERATE. Children: apvt_crh_neuron, apvt_gck_neuron, PVT3, PVT4 (2026-12-04) |
+| 2 | `ppvt_glutamatergic_neuron`: posterior PVT glutamatergic neuron | AP position: posterior PVT | `pvt_glutamatergic_neuron` | DEFINITIONAL (gradient pole) | PMID:37862168 · 264359607_d839d41e; PMID:36867023 · 251021326_1e273142, 251021326_d84aa264 (was ~~3d4954d5~~, retracted); PMID:32958568 · 221841412_8ca731a8 | As row 1 | **CREATED** (2026-11-26). subtype_of the umbrella: DEFINITIONAL, MODERATE. Children: PVT1, PVT2 (2026-12-04); pPVT→CeA deferred |
+| 3 | `pvt1_gao2023_neuron`: PVT1 (PVT1P) | snRNA-seq cluster; ISH Esr1 (2nd set Drd2); pPVT across the dorso-ventral axis (was ~~FISH Esr1, Col12a1, Npffr1; posterior~~) | pPVT | EMPIRICAL | PMID:36867023 · 251021326_6ecf0efa, _d84aa264, _644f9bee, _1fef2fe7, _9034ddfa | ≤30% single-cell overlap between marker sets (_a1d0eb44) | **CREATED** 2026-12-04 (subtype_of pPVT, EMPIRICAL, MODERATE; AT label PVT1 EXACT) |
+| 4 | `pvt2_gao2023_neuron`: PVT2 (PVT2edge) | ISH Col12a1 (2nd set Pde3a); ventral edge of pPVT; Calb1 high (was ~~FISH Hcrtr1, Drd3, Cxcl14; anterior~~) | pPVT | EMPIRICAL | PMID:36867023 · 251021326_6ecf0efa, _d84aa264, _644f9bee, _1fef2fe7, _67fb2422, _a12d1cda, _53ee2b8f | as row 3 | **CREATED** 2026-12-04 (subtype_of pPVT, EMPIRICAL, MODERATE; PL AXON_TARGET by retrobead tracing; AT label PVT2 EXACT) |
+| 5 | `pvt3_gao2023_neuron`: PVT3 (PVT3AL) | ISH Npffr1 (2nd set Insrr); aPVT-biased, antero-lateral, low in dorsal pPVT (was ~~FISH Npffr1, Hs6st3, Rxfp1; middle AP, no AP bias~~) | aPVT | EMPIRICAL | PMID:36867023 · 251021326_6ecf0efa, _d84aa264, _644f9bee, _1fef2fe7 | as row 3 | **CREATED** 2026-12-04 (subtype_of aPVT, EMPIRICAL, LOW: biased, not restricted; AT label PVT3 EXACT) |
+| 6 | `pvt4_gao2023_neuron`: PVT4 (PVT4AM) | ISH Hcrtr1 (2nd set Npsr1); aPVT-biased, antero-medial, low in dorsal pPVT (was ~~FISH Drd3, Cbln2, Tesc; anterior~~) | aPVT | EMPIRICAL | PMID:36867023 · 251021326_6ecf0efa, _d84aa264, _644f9bee, _1fef2fe7 | as row 3 | **CREATED** 2026-12-04 (subtype_of aPVT, EMPIRICAL, LOW; AT label PVT4 EXACT) |
+| 7 | `pvt5_gao2023_neuron`: PVT5 (PVT5pan) | ISH Drd3 only; pan-PVT (was ~~FISH Thy1 only; anterior~~) | umbrella | EMPIRICAL | PMID:36867023 · 251021326_6ecf0efa, _d84aa264 | Calb1 shared with PVT2 | **DEFER.** AT not clean (best WMB cluster 2637, F1 0.42 / purity 0.83); one ISH marker |
 | 8 | `pvt_nacsh_projecting_neuron` | AXON_TARGET UBERON:0012171 shell of nucleus accumbens | umbrella | DEFINITIONAL | PMID:34032911 · 235203924_e162d4d9 | Yes, heavily: most PVT neurons collateralise to the same forebrain set, whatever their target | **Defer.** Intermixed and collateralised, not a discrete population. Overlap, not containment, separates it from rows 9–11 |
 | 9 | `pvt_bstdl_projecting_neuron` | AXON_TARGET UBERON:0001880 bed nucleus of stria terminalis ("BSTDL") | umbrella | DEFINITIONAL | PMID:34032911 · 235203924_e162d4d9 | Yes (as row 8) | **Defer** (as row 8) |
 | 10 | `pvt_cel_projecting_neuron` | AXON_TARGET UBERON:0002883 central amygdaloid nucleus ("CeL"). Ground a more specific lateral-division term at ingest | umbrella | DEFINITIONAL | PMID:34032911 · 235203924_e162d4d9; PMID:25600269 · 4471456_71209129 | Yes (as row 8); likely overlaps row 12 | **Defer** (as row 8) |
@@ -87,8 +111,10 @@ subtype_of assertion that the siblings overlap: `SubtypeAssertion` makes no disj
   apvt_crh_neuron.
 - pPVT: central amygdaloid nucleus (221841412_405f324a; 49208529_0485207c, "posterior PVT …
   PVT-to-CE projections").
-- PVT1/PVT3 vs PVT2/PVT4 cortical targets (251021326_6820b736) are a correlation with ThalamoSeq,
-  not tracing, so support is WEAK. Scope each entry as reported jointly ("PVT1/PVT3").
+- ~~PVT1/PVT3 vs PVT2/PVT4 cortical targets (251021326_6820b736)~~: removed 2026-12-04; that quote
+  is not in the paper. The VOR has PVT1P/PVT2edge overlapping PFC projectors (correlation,
+  251021326_9034ddfa) and PL retrobeads labelling ventral-edge pPVT cells, partly Col12a1+
+  (251021326_53ee2b8f, _a12d1cda): pPVT and PVT2 carry PL as an AXON_TARGET.
 
 ## Decisions (proposed at the gate; curator approved the recommendations 2026-11-26)
 
@@ -111,7 +137,7 @@ subtype_of assertion that the siblings overlap: `SubtypeAssertion` makes no disj
    following the usual DRAFT-node practice. Verification belongs in evidence-extraction, and it is
    a prerequisite for the PVT1–4 follow-up.
 
-## Follow-up checklist (deferred PVT1–4 / PVT5)
+## Follow-up checklist (deferred PVT1–4 / PVT5) — items 1–5 DONE 2026-12-04 (PVT5 still deferred)
 
 1. Verify these quotes against the Gao 2023 primary text: 251021326_6e3c6191, _3d4954d5,
    _5ed06f40, _6820b736, _19d51130, _ecb498e7 and _815dcc71. Gao 2023 is eLife and open
@@ -127,15 +153,11 @@ subtype_of assertion that the siblings overlap: `SubtypeAssertion` makes no disj
 5. Remove clause (a) (and (b), if PVT5 is created) from the umbrella's "DEFERRED SUBTYPE
    CANDIDATES" notes paragraph.
 
-## Annotation transfer (separate job, not this session)
+## Annotation transfer
 
-Gao 2023 snRNA-seq is GEO:GSE208707. Nodes that could declare `at_source_sets` on it:
-- PVT1–PVT5 nodes, if created: EXACT to the corresponding Gao cluster label.
-- aPVT: PVT2, PVT4 and PVT5, one SUBSET row per cluster.
-- pPVT: PVT1 (SUBSET).
-- `pvt_glutamatergic_neuron`: PVT1–5 (SUBSET each).
-`apvt_gck_neuron` and `apvt_crh_neuron` have no stated correspondence to Gao clusters, so they
-get no declaration.
+Done in #264 (runs `at_run_20261126_gao2023_pvt_{pooled,cluster,ap}_mmc_wmbv1`); declared
+2026-12-04 as approved (see the top section). The earlier plan here (aPVT: PVT2/PVT4/PVT5;
+pPVT: PVT1) followed the wrong ASTA cluster positions and was superseded.
 
 ## Done in this branch
 

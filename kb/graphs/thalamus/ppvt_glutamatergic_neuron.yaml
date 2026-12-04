@@ -45,9 +45,9 @@ nodes:
             scope: "adult mouse PVT"
             quote_key: "251021326_1e273142"
           - ref: "PMID:36867023"
-            method: "multiplex FISH (PVT1 strongly represented posteriorly; clusters from Slc17a6/Slc17a7+ neurons)"
+            method: "multiplex FISH (PVT1/Esr1 and PVT2/Col12a1 expressed in pPVT, little to none in aPVT)"
             scope: "adult mouse PVT"
-            quote_key: "251021326_3d4954d5"
+            quote_key: "251021326_d84aa264"
           - ref: "PMID:32958568"
             method: "statement in source (pPVT glutamatergic neurons in a pPVT-CeA circuit)"
             scope: "male rat pPVT"
@@ -57,8 +57,8 @@ nodes:
           of the antero-posterior gradient. Shima et al. report continuity and
           an intermediate population, so the aPVT/pPVT boundary is a convention,
           not a discrete break. The AP subdivision is stated by two mouse
-          sources; glutamatergic identity rests on Gao et al.'s Slc17a6/Slc17a7
-          selection and on one rat circuit study, hence MODERATE.
+          sources; glutamatergic identity rests on PVT-wide vGLUT2 expression
+          and on one rat circuit study, hence MODERATE.
     anatomical_location:
       - id: MBA:149
         label: "Paraventricular nucleus of the thalamus"
@@ -67,8 +67,12 @@ nodes:
         sources:
           - ref: "PMID:36867023"
             method: "multiplex FISH of cluster marker genes along the antero-posterior axis"
-            scope: "adult mouse PVT — PVT1 strongly represented at posterior levels (Esr1)"
-            quote_key: "251021326_3d4954d5"
+            scope: "adult mouse PVT — PVT1/Esr1 and PVT2/Col12a1 expressed in pPVT, little to none in aPVT"
+            quote_key: "251021326_d84aa264"
+          - ref: "PMID:36867023"
+            method: "multiplex FISH"
+            scope: "adult mouse pPVT — PVT1/Esr1 across the dorso-ventral axis (PVT1P); PVT2/Col12a1 restricted to the ventral edge (PVT2edge)"
+            quote_key: "251021326_644f9bee"
           - ref: "PMID:37862168"
             method: "scRNA-seq + histology"
             scope: "adult mouse PVT — posterior subpopulation at one end of a continuous anterior-posterior axis"
@@ -90,45 +94,23 @@ nodes:
             method: "site-specific lesions and optogenetic manipulation of PVT-to-CE projections"
             scope: "posterior PVT projections to the central amygdala"
             quote_key: "49208529_0485207c"
-      - id: MBA:541
-        label: "Temporal association areas"
-        name_in_source: "temporal association areas"
+      - id: MBA:972
+        label: "Prelimbic area"
+        name_in_source: "PL"
         compartment: AXON_TARGET
         sources:
           - ref: "PMID:36867023"
-            method: "inferred from correlation of cluster genes with ThalamoSeq cortical projection patterns, not traced"
-            scope: "adult mouse PVT — reported jointly for posterior PVT1 and middle PVT3"
-            quote_key: "251021326_6820b736"
-            support: WEAK
-      - id: MBA:922
-        label: "Perirhinal area"
-        name_in_source: "perirhinal"
-        compartment: AXON_TARGET
-        sources:
+            method: "retrograde tracing: green fluorescent retrobeads injected into PL, RNAScope for Col12a1/Drd2 in posterior PVT sections"
+            scope: "adult mouse pPVT"
+            quote_key: "251021326_53ee2b8f"
           - ref: "PMID:36867023"
-            method: "inferred from correlation of cluster genes with ThalamoSeq cortical projection patterns, not traced"
-            scope: "adult mouse PVT — reported jointly for posterior PVT1 and middle PVT3"
-            quote_key: "251021326_6820b736"
-            support: WEAK
-      - id: MBA:247
-        label: "Auditory areas"
-        name_in_source: "auditory"
-        compartment: AXON_TARGET
-        sources:
+            method: "retrograde tracing (retrobeads in PL) + RNAScope"
+            scope: "adult mouse pPVT — most PL-projecting cells in the ventral edge, partly Col12a1+ (PVT2edge)"
+            quote_key: "251021326_a12d1cda"
           - ref: "PMID:36867023"
-            method: "inferred from correlation of cluster genes with ThalamoSeq cortical projection patterns, not traced"
-            scope: "adult mouse PVT — reported jointly for posterior PVT1 and middle PVT3"
-            quote_key: "251021326_6820b736"
-            support: WEAK
-      - id: MBA:909
-        label: "Entorhinal area"
-        name_in_source: "entorhinal cortex"
-        compartment: AXON_TARGET
-        sources:
-          - ref: "PMID:36867023"
-            method: "inferred from correlation of cluster genes with ThalamoSeq cortical projection patterns, not traced"
-            scope: "adult mouse PVT — reported jointly for posterior PVT1 and middle PVT3"
-            quote_key: "251021326_6820b736"
+            method: "snRNA-seq integration with the ThalamoSeq projection-labelled atlas (correlation, not tracing)"
+            scope: "adult mouse PVT — PVT1P and PVT2edge clusters overlap with PFC projectors"
+            quote_key: "251021326_9034ddfa"
             support: WEAK
     nt_type:
       name_in_source: "glutamatergic (pPVTGlu+)"
@@ -141,10 +123,10 @@ nodes:
           method: "statement in source (pPVTGlu+ neurons of the pPVT-CeA circuit)"
           scope: "male rat pPVT"
           quote_key: "221841412_9b66a251"
-        - ref: "PMID:36867023"
-          method: "snRNA-seq: clusters (incl. posteriorly represented PVT1) derived from Slc17a6/Slc17a7+, Gad1/Gad2- neurons — selection criterion, inferred for the posterior clusters"
-          scope: "adult mouse PVT"
-          quote_key: "251021326_815dcc71"
+        - ref: "PMID:34220458"
+          method: "review (PVT-wide vGLUT2 mRNA; GABAergic neurons lacking within the PVT) — inference for the posterior population"
+          scope: "rodent PVT (whole nucleus)"
+          quote_key: "235466185_f3f29578"
         - ref: "PMID:33584216"
           method: "review statement (PVT projection neurons primarily glutamatergic) — inference for the posterior population"
           scope: "rodent PVT (whole nucleus)"
@@ -156,60 +138,61 @@ nodes:
         sources:
           - ref: "PMID:36867023"
             method: "multiplex FISH"
-            scope: "adult mouse PVT — Esr1 marks PVT1, strongly represented at posterior levels"
-            quote_key: "251021326_3d4954d5"
+            scope: "adult mouse PVT — PVT1/Esr1 expressed in pPVT, little to none in aPVT"
+            quote_key: "251021326_d84aa264"
+            marker_type: TRANSCRIPT
+            notes: "Marks the PVT1 cluster, one of the two pPVT-biased clusters; not every pPVT cell."
+          - ref: "PMID:36867023"
+            method: "snRNA-seq cluster marker labelled by multiplex FISH"
+            scope: "adult mouse PVT — Esr1 is the PVT1 marker"
+            quote_key: "251021326_6ecf0efa"
             marker_type: TRANSCRIPT
           - ref: "PMID:36867023"
-            method: "snRNA-seq"
-            scope: "adult mouse PVT — enriched in posterior PVT clusters"
-            quote_key: "251021326_19d51130"
+            method: "multiplex FISH"
+            scope: "adult mouse pPVT — PVT1/Esr1 cells across the dorso-ventral axis of the pPVT (PVT1P)"
+            quote_key: "251021326_644f9bee"
             marker_type: TRANSCRIPT
-          - ref: "PMID:36867023"
-            method: "snRNA-seq + multiplex FISH (cluster marker)"
-            scope: "adult mouse PVT — PVT1"
-            quote_key: "251021326_6e3c6191"
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
             marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365); supertype 0644 is the best AT target of Gao 2023 pPVT-biased (PVT1+PVT2)"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0644 PVT-PT Ntrk1 Glut_2, accession: CS20230722_SUPT_0644}
+            comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0645 PVT-PT Ntrk1 Glut_3, accession: CS20230722_SUPT_0645}
+            comparator: "cells of supertype [0645 PVT-PT Ntrk1 Glut_3](CS20230722_SUPT_0645)"
+            de_ranking: LOG_FOLD_CHANGE
       - name_in_source: Col12a1
         symbol: Col12a1
         ncbi_gene_id: "NCBIGene:12816"
         sources:
           - ref: "PMID:36867023"
-            method: "snRNA-seq"
-            scope: "adult mouse PVT — enriched in posterior PVT clusters"
-            quote_key: "251021326_19d51130"
+            method: "multiplex FISH"
+            scope: "adult mouse PVT — PVT2/Col12a1 expressed in pPVT, little to none in aPVT"
+            quote_key: "251021326_d84aa264"
             marker_type: TRANSCRIPT
+            notes: "Marks the PVT2 cluster (ventral edge of the pPVT); not every pPVT cell."
           - ref: "PMID:36867023"
             method: "multiplex FISH"
-            scope: "adult mouse PVT — Col12a1-enriched cells medial, at middle and posterior AP levels"
-            quote_key: "251021326_5ed06f40"
+            scope: "adult mouse pPVT — PVT2/Col12a1 cells restricted to the ventral portion, strongest at the bottom edge (PVT2edge)"
+            quote_key: "251021326_644f9bee"
             marker_type: TRANSCRIPT
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365); supertype 0644 is the best AT target of Gao 2023 pPVT-biased (PVT1+PVT2)"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0644 PVT-PT Ntrk1 Glut_2, accession: CS20230722_SUPT_0644}
+            comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0645 PVT-PT Ntrk1 Glut_3, accession: CS20230722_SUPT_0645}
+            comparator: "cells of supertype [0645 PVT-PT Ntrk1 Glut_3](CS20230722_SUPT_0645)"
+            de_ranking: LOG_FOLD_CHANGE
       - name_in_source: Slc17a6
         symbol: Slc17a6
         ncbi_gene_id: "NCBIGene:140919"
         sources:
-          - ref: "PMID:36867023"
-            method: "snRNA-seq (selection criterion)"
-            scope: "adult mouse PVT — all clusters, including the posterior ones"
-            quote_key: "251021326_815dcc71"
-            marker_type: TRANSCRIPT
-    negative_markers:
-      - name_in_source: Gad1
-        symbol: Gad1
-        ncbi_gene_id: "NCBIGene:14415"
-        sources:
-          - ref: "PMID:36867023"
-            method: "snRNA-seq (selection criterion)"
-            scope: "adult mouse PVT — neurons selected as Gad1/Gad2-negative"
-            quote_key: "251021326_815dcc71"
-            marker_type: TRANSCRIPT
-      - name_in_source: Gad2
-        symbol: Gad2
-        ncbi_gene_id: "NCBIGene:14417"
-        sources:
-          - ref: "PMID:36867023"
-            method: "snRNA-seq (selection criterion)"
-            scope: "adult mouse PVT — neurons selected as Gad1/Gad2-negative"
-            quote_key: "251021326_815dcc71"
+          - ref: "PMID:34220458"
+            method: "review (vGLUT2 mRNA in situ)"
+            scope: "rodent PVT (whole nucleus) — inferred for the posterior population"
+            quote_key: "235466185_f3f29578"
             marker_type: TRANSCRIPT
     electrophysiology:
       description: >
@@ -229,11 +212,11 @@ nodes:
         The axon projection pattern of the posterior PVT subpopulation is
         nearly non-overlapping with that of the anterior subpopulation, with
         an intermediate population between them (mouse). pPVT neurons project
-        to the central amygdala. Cortical projection bias of the posterior
-        and middle clusters PVT1/PVT3 toward temporal association,
-        perirhinal, auditory and entorhinal cortex is inferred from
-        correlation with a projection-labelled thalamic atlas, not traced
-        (mouse).
+        to the central amygdala. Prelimbic-projecting pPVT neurons, labelled
+        by retrobeads injected into PL, lie mostly along the ventral edge of
+        the pPVT and partly express Col12a1 (PVT2edge); in the integrated
+        ThalamoSeq analysis the pPVT clusters PVT1P and PVT2edge overlap with
+        PFC projectors (mouse).
       sources:
         - ref: "PMID:37862168"
           method: "axon projection mapping"
@@ -244,22 +227,37 @@ nodes:
           scope: "male rat pPVT"
           quote_key: "221841412_405f324a"
         - ref: "PMID:36867023"
+          method: "retrograde tracing (retrobeads in PL) + RNAScope"
+          scope: "adult mouse pPVT"
+          quote_key: "251021326_a12d1cda"
+        - ref: "PMID:36867023"
           method: "snRNA-seq integration with the ThalamoSeq projection-labelled atlas (correlation)"
-          scope: "adult mouse PVT clusters PVT1/PVT3"
-          quote_key: "251021326_6820b736"
+          scope: "adult mouse PVT clusters PVT1P/PVT2edge"
+          quote_key: "251021326_9034ddfa"
     definition_references:
       - "PMID:36867023"
       - "PMID:37862168"
       - "PMID:32958568"
       - "PMID:29904149"
     notes: >
-      SUSPECTED HETEROGENEITY: only one transcriptomic cluster (Gao et al.
-      2023, PMID:36867023: PVT1) is strongly represented posteriorly, while
-      Col12a1 and Hs6st3 mark medial cells at both middle and posterior AP
-      levels and PVT3 straddles the middle, so posterior PVT is not a clean
-      molecular unit. Npffr1, Hs6st3 and Rxfp1 are shared with or specific to
-      PVT3 and are therefore not recorded as defining markers here; they
-      belong on the deferred PVT1/PVT3 nodes.
+      SUSPECTED HETEROGENEITY: two transcriptomic clusters (Gao et al. 2023,
+      PMID:36867023, eLife version of record) are expressed in the pPVT with
+      little to none in the aPVT: PVT1/Esr1 across the dorso-ventral axis
+      (PVT1P) and PVT2/Col12a1 restricted to the ventral edge (PVT2edge).
+      The pan-PVT cluster PVT5/Drd3 is also present, and the aPVT-biased
+      PVT3/PVT4 have low expression in dorsal pPVT, so posterior PVT is not a
+      clean molecular unit. Esr1 and Col12a1 each mark one cluster, not every
+      pPVT cell (see their source notes).
+
+      CORRECTED 2026-12-04 (quote recheck, PR content/thalamus-pvt-quote-recheck-gao):
+      the earlier Gao-derived content of this node (Esr1/Col12a1/Npffr1 as PVT1
+      FISH set; Col12a1/Hs6st3 medial; PVT1/PVT3 cortical bias toward temporal
+      association, perirhinal, auditory and entorhinal cortex; Slc17a6/Gad
+      selection) came from ASTA report quotes that are not in the paper
+      (retracted keys 251021326_3d4954d5, _19d51130, _6e3c6191, _5ed06f40,
+      _6820b736, _815dcc71). Those cortical AXON_TARGET entries and the
+      Gad1/Gad2 negative markers were removed; PL is the target the paper
+      shows by retrograde tracing.
 
       GRADIENT, NOT BOUNDARY: Shima et al. (PMID:37862168) find the PVT
       transcriptome continuous along the anterior-posterior axis with an
@@ -274,11 +272,32 @@ nodes:
 
       GLUTAMATERGIC IDENTITY is asserted directly only for the rat pPVT-CeA
       population (pPVTGlu+); for the mouse posterior clusters it is inferred
-      from Gao et al.'s Slc17a6/Slc17a7+, Gad1/Gad2- selection.
+      from PVT-wide vGLUT2 expression and the absence of GABAergic neurons
+      in the PVT (Iglesias and Flagel 2021, PMID:34220458).
 
-      Cortical targets recorded with support: WEAK are correlations between
-      cluster gene expression and ThalamoSeq projection patterns, reported
-      jointly for PVT1 and PVT3, not anterograde tracing of pPVT cells.
+      The ThalamoSeq overlap source on the PL target is a correlation
+      (support: WEAK); the retrobead sources are retrograde tracing.
+    at_source_sets:
+      - dataset_accession: GEO:GSE208707
+        source_label: pPVT-biased (PVT1+PVT2)
+        correspondence: SUBSET
+        sources:
+          - ref: "PMID:36867023"
+            method: "manual_full_text — multiplex FISH: PVT1/Esr1 and PVT2/Col12a1 significantly expressed in the pPVT, little to none in the aPVT"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_d84aa264"
+          - ref: "PMID:36867023"
+            method: "manual_full_text — PVT1/Esr1 across the dorso-ventral axis of the pPVT (PVT1P); PVT2/Col12a1 restricted to the ventral edge (PVT2edge)"
+            scope: "adult mouse pPVT"
+            quote_key: "251021326_644f9bee"
+        notes: >
+          DERIVED label grouping the derived PVT1 and PVT2 labels by the
+          paper's own AP assignment (at_run_20261126_gao2023_pvt_ap_mmc_wmbv1,
+          2,325 nuclei). The nuclei carry no AP coordinate, so this is a
+          cluster-level AP bias, not a per-cell position. SUBSET: the pan-PVT
+          cluster PVT5 and the low dorsal-pPVT tail of the aPVT-biased PVT3/PVT4
+          also lie in pPVT but are not in this label. Approved by the curator
+          2026-11-26 (#264 F1 gate).
     cl_mapping:
       cl_term:
         id: CL:4023068

@@ -68,8 +68,8 @@ nodes:
             quote_key: "284543245_ca2bf035"
           - ref: "PMID:36867023"
             method: "multiplex FISH of cluster marker genes"
-            scope: "adult mouse PVT — PVT2/4/5 anterior, PVT1 posterior, PVT3 middle antero-posterior levels"
-            quote_key: "251021326_3d4954d5"
+            scope: "adult mouse PVT — PVT1/PVT2 pPVT, PVT3/PVT4 aPVT-biased, PVT5 pan-PVT"
+            quote_key: "251021326_d84aa264"
           - ref: "PMID:40925677"
             method: "transgenic tracing + calretinin immunolabelling"
             scope: "adult mouse PVT — densely packed CR+ core vs PVT/mediodorsal transition zone"
@@ -104,6 +104,14 @@ nodes:
             method: "review of tracing literature (background statement)"
             scope: "rodent PVT"
             quote_key: "247109407_f5b6e106"
+          - ref: "PMID:33344719"
+            method: "background statement (tracing literature)"
+            scope: "rodent PVT"
+            quote_key: "226201680_7216a46b"
+          - ref: "PMID:24672443"
+            method: "review statement (tracing literature)"
+            scope: "rodent PVT — projections to NAc core and, more so, shell"
+            quote_key: "18614597_7a75c789"
       - id: UBERON:0001880
         label: "bed nucleus of stria terminalis"
         name_in_source: "dorsolateral bed nucleus of the stria terminalis (BSTDL)"
@@ -174,15 +182,11 @@ nodes:
         - ref: "PMID:34220458"
           method: "review (vGLUT2 mRNA; absence of intrinsic GABAergic neurons)"
           scope: "rodent PVT"
-          quote_key: "235466185_0d1595b7"
+          quote_key: "235466185_f3f29578"
         - ref: "PMID:23661182"
           method: "Fluoro-gold retrograde tracing + vesicular glutamate transporter ISH"
           scope: "rat PVT — DMH-projecting cells"
           quote_key: "17237721_87fea274"
-        - ref: "PMID:36867023"
-          method: "snRNA-seq (Slc17a6/Slc17a7+, Gad1/Gad2- selection)"
-          scope: "adult mouse PVT"
-          quote_key: "251021326_815dcc71"
     defining_markers:
       - name_in_source: Calb1
         symbol: Calb1
@@ -230,60 +234,21 @@ nodes:
           - ref: "PMID:34220458"
             method: "review (vGLUT2 mRNA in situ)"
             scope: "rodent PVT — vGLUT2 mRNA highly expressed"
-            quote_key: "235466185_0d1595b7"
-            marker_type: TRANSCRIPT
-          - ref: "PMID:36867023"
-            method: "snRNA-seq (selection criterion)"
-            scope: "adult mouse PVT"
-            quote_key: "251021326_815dcc71"
+            quote_key: "235466185_f3f29578"
             marker_type: TRANSCRIPT
       - name_in_source: Drd3
         symbol: Drd3
         ncbi_gene_id: "NCBIGene:13490"
         sources:
           - ref: "PMID:36867023"
-            method: "snRNA-seq + multiplex FISH"
-            scope: "adult mouse PVT — anterior-biased gradient marker (PVT2/PVT4); not uniform across PVT"
-            quote_key: "251021326_ecb498e7"
+            method: "multiplex FISH"
+            scope: "adult mouse PVT — PVT5/Drd3 expressed across both aPVT and pPVT (PVT5pan); marks the pan-PVT cluster, not every PVT cell"
+            quote_key: "251021326_d84aa264"
             marker_type: TRANSCRIPT
           - ref: "PMID:23690833"
             method: "background statement (D3 mRNA)"
             scope: "rodent PVT"
             quote_key: "3920351_308036ba"
-            marker_type: TRANSCRIPT
-    negative_markers:
-      - name_in_source: Gad1
-        symbol: Gad1
-        ncbi_gene_id: "NCBIGene:14415"
-        sources:
-          - ref: "PMID:36867023"
-            method: "snRNA-seq (selection criterion)"
-            scope: "adult mouse PVT — neurons selected as Gad1/Gad2-negative"
-            quote_key: "251021326_815dcc71"
-            marker_type: TRANSCRIPT
-      - name_in_source: Gad2
-        symbol: Gad2
-        ncbi_gene_id: "NCBIGene:14417"
-        sources:
-          - ref: "PMID:36867023"
-            method: "snRNA-seq (selection criterion)"
-            scope: "adult mouse PVT — neurons selected as Gad1/Gad2-negative"
-            quote_key: "251021326_815dcc71"
-            marker_type: TRANSCRIPT
-    neuropeptides:
-      - name_in_source: Gal
-        symbol: Gal
-        ncbi_gene_id: "NCBIGene:14419"
-        sources:
-          - ref: "PMID:36867023"
-            method: "snRNA-seq + multiplex FISH"
-            scope: "adult mouse PVT — medio-lateral gradient marker; Gal-enriched cells mainly dorsolateral PVT (subset)"
-            quote_key: "251021326_ecb498e7"
-            marker_type: TRANSCRIPT
-          - ref: "PMID:36867023"
-            method: "multiplex FISH"
-            scope: "adult mouse PVT — dorsolateral Gal vs medial Col12a1/Hs6st3"
-            quote_key: "251021326_5ed06f40"
             marker_type: TRANSCRIPT
     morphology:
       description: >
@@ -298,11 +263,12 @@ nodes:
         amygdala; regardless of presumed target most PVT neurons collateralize
         to a common set of forebrain regions, and neurons projecting to
         different targets are intermixed rather than forming localized
-        subpopulations (rat). Cortical projection biases differ by
-        transcriptomic subtype: PVT1/PVT3 toward temporal association,
-        perirhinal, auditory and entorhinal cortex; PVT2/PVT4 toward
-        prelimbic, infralimbic, orbital, gustatory and insular cortex (mouse,
-        inferred by integration with a projection-labelled thalamic atlas).
+        subpopulations (rat). In an integration with a projection-labelled
+        thalamic atlas (correlation, mouse), the pPVT clusters PVT1P and
+        PVT2edge overlap with prefrontal projectors, PVT4AM slightly with
+        auditory and visual projectors, PVT3AL slightly with prefrontal and
+        PVT5pan with visual projectors; prelimbic retrobead injections label
+        mostly ventral-edge pPVT cells, partly Col12a1+.
       sources:
         - ref: "PMID:27411890"
           method: "juxtacellular labelling, somatodendritic reconstruction"
@@ -321,9 +287,13 @@ nodes:
           scope: "rodent PVT"
           quote_key: "247109407_f5b6e106"
         - ref: "PMID:36867023"
-          method: "snRNA-seq integration with ThalamoSeq projection-labelled atlas"
-          scope: "adult mouse PVT subtypes PVT1-4"
-          quote_key: "251021326_6820b736"
+          method: "snRNA-seq integration with ThalamoSeq projection-labelled atlas (correlation)"
+          scope: "adult mouse PVT subtypes PVT1-5"
+          quote_key: "251021326_9034ddfa"
+        - ref: "PMID:36867023"
+          method: "retrograde tracing (retrobeads in PL) + RNAScope"
+          scope: "adult mouse pPVT"
+          quote_key: "251021326_a12d1cda"
     electrophysiology:
       description: >
         Calretinin (Calb2)-positive midline thalamic neurons are
@@ -349,6 +319,27 @@ nodes:
           method: "in vivo unit recording during behaviour"
           scope: "rat aPVT"
           quote_key: "207218608_40dbc14a"
+    at_source_sets:
+      - dataset_accession: GEO:GSE208707
+        source_label: PVT
+        correspondence: EXACT
+        sources:
+          - ref: "PMID:36867023"
+            method: "manual_full_text — Gao et al. 2023 identify PVT neurons among midline-thalamic snRNA-seq neuron clusters by Gck, C1ql3 and Hcn1"
+            scope: "adult mouse PVT snRNA-seq (tissue punches of the whole antero-posterior PVT)"
+            quote_key: "251021326_f0709a5e"
+          - ref: "PMID:36867023"
+            method: "manual_full_text — the PVT neurons are then sub-clustered into five subtypes (PVT1-5)"
+            scope: "adult mouse PVT snRNA-seq, 5737 PVT nuclei"
+            quote_key: "251021326_c224ece7"
+        notes: >
+          The "PVT" label is DERIVED, not deposited: GEO:GSE208707 holds only
+          the paper's phase-1 labels, so the PVT neuron set was re-derived from
+          the paper's own identity markers (Gck/C1ql3/Hcn1) without reading
+          any WMBv1 output (at_run_20261126_gao2023_pvt_pooled_mmc_wmbv1,
+          5,373 nuclei; neighbour MD/IMD/Hb/BSTpr labels scored in the same
+          run). Dissection-pure for PVT by marker identity, mixed by subtype.
+          Approved by the curator 2026-11-26 (#264 F1 gate).
     cl_mapping:
       cl_term:
         id: CL:4023068
@@ -399,15 +390,21 @@ nodes:
       ENRICHMENT 2026-11-14 (PVT_Glut report; run
       20261114_thalamus_pvt_report_ingest). This node is treated as an
       umbrella over graded, partly discrete subtypes. Gao et al. 2023
-      (PMID:36867023) PVT1-5 cluster markers (multiplex FISH): PVT1 Esr1,
-      Col12a1, Npffr1 (posterior); PVT2 Hcrtr1, Drd3, Cxcl14 (anterior); PVT3
-      Npffr1, Hs6st3, Rxfp1 (middle AP); PVT4 Drd3, Cbln2, Tesc (anterior);
-      PVT5 Thy1 (anterior). These are subtype markers and are NOT recorded as
-      defining_markers of the umbrella; Drd3 is included as an anterior-biased
-      gradient marker with that caveat, and Gal (dorsolateral subset) as a
-      neuropeptide with a subset caveat. Medio-lateral axis: Gal dorsolateral,
-      Col12a1/Hs6st3 medial at middle and posterior levels. A third axis is
-      the dense calretinin+ core vs the PVT/mediodorsal transition zone, which
+      (PMID:36867023; eLife version of record, verified 2026-12-04) PVT1-5
+      cluster markers (multiplex FISH): PVT1 Esr1 (2nd set Drd2), pPVT across
+      the dorso-ventral axis (PVT1P); PVT2 Col12a1 (Pde3a), ventral edge of
+      pPVT (PVT2edge); PVT3 Npffr1 (Insrr), aPVT-biased, antero-lateral
+      (PVT3AL); PVT4 Hcrtr1 (Npsr1), aPVT-biased, antero-medial (PVT4AM);
+      PVT5 Drd3, pan-PVT (PVT5pan). These are subtype markers; only Drd3
+      (the pan-PVT cluster) is recorded on the umbrella, with a subset
+      caveat. CORRECTED 2026-12-04: the previous version of this paragraph
+      (three FISH genes per cluster; Drd3 and Gal as antero-posterior and
+      medio-lateral gradient markers; Gal as a neuropeptide; Slc17a6/Gad
+      selection) came from ASTA report quotes that are not in the paper
+      (retracted keys 251021326_6e3c6191, _3d4954d5, _ecb498e7, _5ed06f40,
+      _19d51130, _6820b736, _815dcc71); the Gal neuropeptide and the Gad1/Gad2
+      negative markers were removed for lack of a verified source. A third
+      axis is the dense calretinin+ core vs the PVT/mediodorsal transition zone, which
       receive different subcortical and cortical layer 5 vs layer 6 input
       (Biro et al. 2025; PMID:40925677). Projection-defined groups (NAcSh-,
       BSTDL-, CeL-, DMH-projecting; dmNAcSh vs vmNAcSh) are intermixed and
@@ -417,23 +414,21 @@ nodes:
       subset without a molecular marker. Human-mouse MD-PVT gradient is
       largely conserved with species differences in neuropeptide/
       neuromodulator receptor genes (Schulmann et al. 2024; PMID:39282422).
-      Weak/scattered PVALB and CALB1 immunoreactivity, typical of
-      matrix-like higher-order thalamus (PMID:22606998).
+      (A statement on weak PVALB/CALB1 immunoreactivity attributed to Clascá
+      et al. 2012, PMID:22606998, was removed: quote 23594973_c1b76e2f is not
+      in that paper; #315.)
 
-      DEFERRED SUBTYPE CANDIDATES (2026-11-26; not nodes; full table in
+      SUBTYPE CANDIDATES (full table in
       planning/content-notes/pvt_subtypes_to_ingest.md). (a) Gao et al. 2023
-      PVT1-PVT4: candidate children of ppvt_glutamatergic_neuron (PVT1),
-      apvt_glutamatergic_neuron (PVT2, PVT4) and this node (PVT3, middle AP,
-      no AP bias). Deferred to a follow-up together with annotation transfer
-      from Gao 2023 (GEO:GSE208707), and pending primary verification of the
-      Gao quotes. Quote keys: 251021326_6e3c6191 (FISH marker sets),
-      251021326_3d4954d5 (AP position), 251021326_5ed06f40 (medio-lateral
-      position), 251021326_6820b736 and 251021326_19d51130 (cortical
-      projection bias, by correlation with ThalamoSeq, not tracing). Markers
-      overlap between clusters (Npffr1 PVT1/PVT3; Drd3 PVT2/PVT4), and Shima
-      et al. report the AP axis as continuous, so the clusters may be gradient
-      positions rather than discrete types. (b) Gao PVT5 (Thy1 only;
-      anterior): deferred, one marker and no projection data. (c) Li et al.
+      PVT1-PVT4: CREATED 2026-12-04 as pvt1_gao2023_neuron and
+      pvt2_gao2023_neuron (children of ppvt_glutamatergic_neuron) and
+      pvt3_gao2023_neuron and pvt4_gao2023_neuron (children of
+      apvt_glutamatergic_neuron), from the eLife version of record (verified
+      quotes 251021326_6ecf0efa, _d84aa264, _644f9bee, _1fef2fe7, _9034ddfa,
+      _a12d1cda). Shima et al. report the AP axis as continuous, so the
+      clusters may be gradient positions rather than discrete types.
+      (b) Gao PVT5 (Drd3, pan-PVT): DEFERRED; its annotation transfer to
+      WMBv1 is not clean (best cluster 2637, F1 0.42). (c) Li et al.
       2021 projection-defined groups (NAcSh-, BSTDL-, CeL-, DMH-projecting;
       also dmNAcSh vs vmNAcSh): not created as types. They are intermixed
       throughout PVT and most neurons collateralise to a common set of
@@ -455,8 +450,8 @@ nodes:
 
       NOT RECORDED (insufficient direct support in the quote store): the
       report also mentions Slc17a7, Pdyn, Cartpt, Bdnf and Gck for this
-      umbrella. Slc17a7 appears only as part of a Slc17a6/Slc17a7 selection
-      filter in Gao et al.; CART and dopamine/orexin quotes describe
+      umbrella. Slc17a7 appeared only in an ASTA quote (Slc17a6/Slc17a7
+      selection filter) that is not in Gao et al.; CART and dopamine/orexin quotes describe
       afferent fibres into PVT, not PVT neuron expression (PMID:20886038,
       PMID:25477789); the Pdyn quote concerns hypothalamic PVN, not PVT;
       Bdnf in PVT is supported only by a deletion experiment (PMID:25600269).

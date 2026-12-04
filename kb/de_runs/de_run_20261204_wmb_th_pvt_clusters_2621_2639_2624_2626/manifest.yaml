@@ -1,0 +1,245 @@
+id: de_run_20261204_wmb_th_pvt_clusters_2621_2639_2624_2626
+record_type: DifferentialExpressionRun
+kind: DIFFERENTIAL_EXPRESSION
+tool: cap-client 0.4.0 (cap degs)
+taxonomy_id: CCN20230722
+scope:
+  dataset_accession: https://celltype.info/project/803/dataset/2365
+  dataset_name: Whole Mouse Brain Taxonomy, Thalamic excitatory neurons
+cell_sets:
+- id: cl2621
+  kind: LABEL
+  labelset: cluster
+  label: 2621 PVT-PT Ntrk1 Glut_2
+  accession: CS20230722_CLUS_2621
+  n_cells: 3719
+- id: cl2624
+  kind: LABEL
+  labelset: cluster
+  label: 2624 PVT-PT Ntrk1 Glut_3
+  accession: CS20230722_CLUS_2624
+  n_cells: 510
+- id: cl2626
+  kind: LABEL
+  labelset: cluster
+  label: 2626 PVT-PT Ntrk1 Glut_3
+  accession: CS20230722_CLUS_2626
+  n_cells: 768
+- id: cl2639
+  kind: LABEL
+  labelset: cluster
+  label: 2639 CM-IAD-CL-PCN Sema5b Glut_2
+  accession: CS20230722_CLUS_2639
+  n_cells: 2396
+- id: rest
+  kind: REST
+  description: all other cells of the WMBv1 Thalamic excitatory neurons partition (CAP dataset 2365), not the whole brain
+design: PAIRWISE_AND_REST
+comparisons:
+- {id: cl2621_vs_cl2624, foreground: cl2621, background: cl2624}
+- {id: cl2621_vs_cl2626, foreground: cl2621, background: cl2626}
+- {id: cl2621_vs_cl2639, foreground: cl2621, background: cl2639}
+- {id: cl2621_vs_rest, foreground: cl2621, background: rest}
+- {id: cl2624_vs_cl2621, foreground: cl2624, background: cl2621}
+- {id: cl2624_vs_cl2626, foreground: cl2624, background: cl2626}
+- {id: cl2624_vs_cl2639, foreground: cl2624, background: cl2639}
+- {id: cl2624_vs_rest, foreground: cl2624, background: rest}
+- {id: cl2626_vs_cl2621, foreground: cl2626, background: cl2621}
+- {id: cl2626_vs_cl2624, foreground: cl2626, background: cl2624}
+- {id: cl2626_vs_cl2639, foreground: cl2626, background: cl2639}
+- {id: cl2626_vs_rest, foreground: cl2626, background: rest}
+- {id: cl2639_vs_cl2621, foreground: cl2639, background: cl2621}
+- {id: cl2639_vs_cl2624, foreground: cl2639, background: cl2624}
+- {id: cl2639_vs_cl2626, foreground: cl2639, background: cl2626}
+- {id: cl2639_vs_rest, foreground: cl2639, background: rest}
+parameters:
+  rankings_fetched:
+  - SCORE
+  - LOG_FOLD_CHANGE
+  limit_per_ranking: 100
+  max_pvalue: 0.01
+  seed: 42
+raw_calls:
+- file: raw/all_vs_rest_log_fold_change.json
+  command: cap degs https://celltype.info/project/803/dataset/2365 --labelset cluster --only 2621\ PVT-PT\ Ntrk1\ Glut_2 --only 2639\ CM-IAD-CL-PCN\ Sema5b\ Glut_2 --only 2624\ PVT-PT\ Ntrk1\ Glut_3 --only 2626\ PVT-PT\ Ntrk1\ Glut_3 --sort-by log_fold_change --limit 100 --max-pvalue 0.01 --seed 42
+  sha256: 27aa6d898dc3cff59f84b79acee7ad8050dd78bc3811ffcb6c98f8808bf42d69
+- file: raw/all_vs_rest_score.json
+  command: cap degs https://celltype.info/project/803/dataset/2365 --labelset cluster --only 2621\ PVT-PT\ Ntrk1\ Glut_2 --only 2639\ CM-IAD-CL-PCN\ Sema5b\ Glut_2 --only 2624\ PVT-PT\ Ntrk1\ Glut_3 --only 2626\ PVT-PT\ Ntrk1\ Glut_3 --sort-by score --limit 100 --max-pvalue 0.01 --seed 42
+  sha256: 0fd23f09d3dee7ce13291ab569d1fab5029dc2315cffff899c6ceef8ea1f71ed
+- file: raw/vs_2621_log_fold_change.json
+  command: cap degs https://celltype.info/project/803/dataset/2365 --labelset cluster --only 2639\ CM-IAD-CL-PCN\ Sema5b\ Glut_2 --only 2624\ PVT-PT\ Ntrk1\ Glut_3 --only 2626\ PVT-PT\ Ntrk1\ Glut_3 --vs 2621\ PVT-PT\ Ntrk1\ Glut_2 --sort-by log_fold_change --limit 100 --max-pvalue 0.01 --seed 42
+  sha256: 28ce87d41ea36225f95caf4a06c1546db5ebcec98da3a66b3048e2febcb1d5ab
+- file: raw/vs_2621_score.json
+  command: cap degs https://celltype.info/project/803/dataset/2365 --labelset cluster --only 2639\ CM-IAD-CL-PCN\ Sema5b\ Glut_2 --only 2624\ PVT-PT\ Ntrk1\ Glut_3 --only 2626\ PVT-PT\ Ntrk1\ Glut_3 --vs 2621\ PVT-PT\ Ntrk1\ Glut_2 --sort-by score --limit 100 --max-pvalue 0.01 --seed 42
+  sha256: 619e587a8071d740174b27125261b654ac1c159611a9bf3ca82e880b9d6576a3
+- file: raw/vs_2624_log_fold_change.json
+  command: cap degs https://celltype.info/project/803/dataset/2365 --labelset cluster --only 2621\ PVT-PT\ Ntrk1\ Glut_2 --only 2639\ CM-IAD-CL-PCN\ Sema5b\ Glut_2 --only 2626\ PVT-PT\ Ntrk1\ Glut_3 --vs 2624\ PVT-PT\ Ntrk1\ Glut_3 --sort-by log_fold_change --limit 100 --max-pvalue 0.01 --seed 42
+  sha256: 93941189370e1a11590f350815dbdb1471b505a30f2c83702ed860fc6b36297e
+- file: raw/vs_2624_score.json
+  command: cap degs https://celltype.info/project/803/dataset/2365 --labelset cluster --only 2621\ PVT-PT\ Ntrk1\ Glut_2 --only 2639\ CM-IAD-CL-PCN\ Sema5b\ Glut_2 --only 2626\ PVT-PT\ Ntrk1\ Glut_3 --vs 2624\ PVT-PT\ Ntrk1\ Glut_3 --sort-by score --limit 100 --max-pvalue 0.01 --seed 42
+  sha256: e38cf4134cf31c00bfb6e45cf0a8bc558ba8127c419983a6ae1b43f241595ac7
+- file: raw/vs_2626_log_fold_change.json
+  command: cap degs https://celltype.info/project/803/dataset/2365 --labelset cluster --only 2621\ PVT-PT\ Ntrk1\ Glut_2 --only 2639\ CM-IAD-CL-PCN\ Sema5b\ Glut_2 --only 2624\ PVT-PT\ Ntrk1\ Glut_3 --vs 2626\ PVT-PT\ Ntrk1\ Glut_3 --sort-by log_fold_change --limit 100 --max-pvalue 0.01 --seed 42
+  sha256: 212ce7e48fe5564740a40e8ec0538c5d06837db90a44c51d1844af60c90cca27
+- file: raw/vs_2626_score.json
+  command: cap degs https://celltype.info/project/803/dataset/2365 --labelset cluster --only 2621\ PVT-PT\ Ntrk1\ Glut_2 --only 2639\ CM-IAD-CL-PCN\ Sema5b\ Glut_2 --only 2624\ PVT-PT\ Ntrk1\ Glut_3 --vs 2626\ PVT-PT\ Ntrk1\ Glut_3 --sort-by score --limit 100 --max-pvalue 0.01 --seed 42
+  sha256: a9a1000476d7029d5e3d413ddc6d8b3f1508391118d463e7ee4267d8f0fab1bd
+- file: raw/vs_2639_log_fold_change.json
+  command: cap degs https://celltype.info/project/803/dataset/2365 --labelset cluster --only 2621\ PVT-PT\ Ntrk1\ Glut_2 --only 2624\ PVT-PT\ Ntrk1\ Glut_3 --only 2626\ PVT-PT\ Ntrk1\ Glut_3 --vs 2639\ CM-IAD-CL-PCN\ Sema5b\ Glut_2 --sort-by log_fold_change --limit 100 --max-pvalue 0.01 --seed 42
+  sha256: 8351fb32282523a385e5c1d47a11372e53b159570a2d19143501b0b2028aefed
+- file: raw/vs_2639_score.json
+  command: cap degs https://celltype.info/project/803/dataset/2365 --labelset cluster --only 2621\ PVT-PT\ Ntrk1\ Glut_2 --only 2624\ PVT-PT\ Ntrk1\ Glut_3 --only 2626\ PVT-PT\ Ntrk1\ Glut_3 --vs 2639\ CM-IAD-CL-PCN\ Sema5b\ Glut_2 --sort-by score --limit 100 --max-pvalue 0.01 --seed 42
+  sha256: d006a6f791181417d98da7203c7d54cfa0643f9c8465ba70430d6a3d9493fdfd
+genes_unresolved:
+- name_in_run: 1700030F04Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 1700047F07Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 4930527B05Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 5730419F03Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 6530403H02Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 9130017K11Rik
+  reason: NO_NCBI_GENE
+- name_in_run: A230087F16Rik
+  reason: NO_NCBI_GENE
+- name_in_run: B020031H02Rik
+  reason: NO_NCBI_GENE
+- name_in_run: BC028471
+  reason: NO_NCBI_GENE
+- name_in_run: C130073E24Rik
+  reason: NO_NCBI_GENE
+- name_in_run: C230057M02Rik
+  reason: NO_NCBI_GENE
+- name_in_run: C79798
+  reason: NO_NCBI_GENE
+- name_in_run: D030055H07Rik
+  reason: NO_NCBI_GENE
+- name_in_run: Egfros
+  reason: NO_NCBI_GENE
+- name_in_run: Fam246a
+  reason: NO_NCBI_GENE
+- name_in_run: Far2os1
+  reason: NO_NCBI_GENE
+- name_in_run: Gm11906
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12120
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12144
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12146
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12198
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12339
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12514
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12843
+  reason: NO_NCBI_GENE
+- name_in_run: Gm13403
+  reason: NO_NCBI_GENE
+- name_in_run: Gm14246
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15270
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15680
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15943
+  reason: NO_NCBI_GENE
+- name_in_run: Gm16075
+  reason: NO_NCBI_GENE
+- name_in_run: Gm16263
+  reason: NO_NCBI_GENE
+- name_in_run: Gm16565
+  reason: NO_NCBI_GENE
+- name_in_run: Gm16701-102548
+  reason: NO_NCBI_GENE
+- name_in_run: Gm20063
+  reason: NO_NCBI_GENE
+- name_in_run: Gm20713
+  reason: NO_NCBI_GENE
+- name_in_run: Gm2350
+  reason: NO_NCBI_GENE
+- name_in_run: Gm26771
+  reason: NO_NCBI_GENE
+- name_in_run: Gm26862
+  reason: NO_NCBI_GENE
+- name_in_run: Gm26871
+  reason: NO_NCBI_GENE
+- name_in_run: Gm27151
+  reason: NO_NCBI_GENE
+- name_in_run: Gm28055
+  reason: NO_NCBI_GENE
+- name_in_run: Gm28320
+  reason: NO_NCBI_GENE
+- name_in_run: Gm28523
+  reason: NO_NCBI_GENE
+- name_in_run: Gm28905
+  reason: NO_NCBI_GENE
+- name_in_run: Gm30371
+  reason: NO_NCBI_GENE
+- name_in_run: Gm31409
+  reason: NO_NCBI_GENE
+- name_in_run: Gm31946
+  reason: NO_NCBI_GENE
+- name_in_run: Gm32647
+  reason: NO_NCBI_GENE
+- name_in_run: Gm36560
+  reason: NO_NCBI_GENE
+- name_in_run: Gm37640
+  reason: NO_NCBI_GENE
+- name_in_run: Gm38405
+  reason: NO_NCBI_GENE
+- name_in_run: Gm42722
+  reason: NO_NCBI_GENE
+- name_in_run: Gm42809
+  reason: NO_NCBI_GENE
+- name_in_run: Gm43154
+  reason: NO_NCBI_GENE
+- name_in_run: Gm43507
+  reason: NO_NCBI_GENE
+- name_in_run: Gm4409
+  reason: NO_NCBI_GENE
+- name_in_run: Gm44618
+  reason: NO_NCBI_GENE
+- name_in_run: Gm44724
+  reason: NO_NCBI_GENE
+- name_in_run: Gm45680
+  reason: NO_NCBI_GENE
+- name_in_run: Gm46563
+  reason: NO_NCBI_GENE
+- name_in_run: Gm46603
+  reason: NO_NCBI_GENE
+- name_in_run: Gm46633
+  reason: NO_NCBI_GENE
+- name_in_run: Gm47033
+  reason: NO_NCBI_GENE
+- name_in_run: Gm48089
+  reason: NO_NCBI_GENE
+- name_in_run: Gm48370
+  reason: NO_NCBI_GENE
+- name_in_run: Gm48657
+  reason: NO_NCBI_GENE
+- name_in_run: Gm49708
+  reason: NO_NCBI_GENE
+- name_in_run: Gm9934
+  reason: NO_NCBI_GENE
+- name_in_run: Igkc
+  reason: NO_NCBI_GENE
+- name_in_run: Lef1os1
+  reason: NO_NCBI_GENE
+- name_in_run: Pantr1
+  reason: NO_NCBI_GENE
+- name_in_run: Pde2a
+  reason: NO_NCBI_GENE
+- name_in_run: Runx2os1
+  reason: NO_NCBI_GENE
+- name_in_run: Sox1ot
+  reason: NO_NCBI_GENE
+- name_in_run: Trbc2
+  reason: NO_NCBI_GENE
+retrieved_at: '2026-12-04T11:32:48+00:00'
+notes: 'WMBv1 thalamic excitatory neurons partition (CAP dataset 2365). Clusters 2621, 2639, 2624 and 2626 are the best #264 AT targets of Gao 2023 PVT1, PVT2, PVT3 and PVT4 (derived labels). Every pair in both directions, and each against the rest of the partition. 2639 lies in subclass CM-IAD-CL-PCN Sema5b Glut, not PVT-PT Ntrk1 Glut. Vs-rest: 2621 precomputed, the other three on-demand (CAP had no precomputed DE); never compare logFC across methods.'

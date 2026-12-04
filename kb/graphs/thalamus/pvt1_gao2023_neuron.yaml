@@ -1,0 +1,203 @@
+# PVT1 (Gao et al. 2023) glutamatergic neuron — thalamus
+# Source: Gao et al. 2023 (PMID:36867023), eLife version of record; quotes verified
+#   against the Europe PMC full text (PMC10014079)
+# Created: 2026-12-04 (content/thalamus-pvt-quote-recheck-gao; curator approval
+#   2026-11-26 at the #264 F1 gate: "declare, create PVT1-4")
+# Property assertions reference quotes in references/thalamus/
+
+name: "PVT1 (Gao 2023) Glutamatergic Neuron"
+description: >
+  Evidence graph component for PVT1, one of the five snRNA-seq subtypes of
+  paraventricular thalamic neurons defined by Gao et al. 2023: the Esr1+
+  cluster of the posterior PVT (PVT1P).
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "WMBv1 (CCN20230722)"
+species:
+  id: NCBITaxon:10090
+  label: "Mus musculus"
+  name_in_source: "mouse"
+creation_date: "2026-12-04"
+nodes:
+  - id: pvt1_gao2023_neuron
+    name: "PVT1 (Gao 2023) posterior PVT Esr1+ glutamatergic neuron"
+    definition_basis: PRIOR_TRANSCRIPTOMIC
+    species:
+      id: NCBITaxon:10090
+      label: "Mus musculus"
+      name_in_source: "mouse"
+    synonyms:
+      - term: "PVT1"
+        synonym_type: ABBREVIATION
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq clustering of PVT neurons"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_c224ece7"
+      - term: "PVT1P"
+        synonym_type: ABBREVIATION
+        sources:
+          - ref: "PMID:36867023"
+            method: "multiplex FISH (subtype named by position)"
+            scope: "adult mouse pPVT"
+            quote_key: "251021326_644f9bee"
+    subtype_of:
+      - parent: ppvt_glutamatergic_neuron
+        kind: EMPIRICAL
+        confidence: MODERATE
+        sources:
+          - ref: "PMID:36867023"
+            method: "multiplex FISH: PVT1/Esr1 significantly expressed in the pPVT, little to no expression in the aPVT"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_d84aa264"
+          - ref: "PMID:36867023"
+            method: "multiplex FISH: PVT1/Esr1 cells across the dorso-ventral axis of the pPVT"
+            scope: "adult mouse pPVT"
+            quote_key: "251021326_644f9bee"
+        notes: >
+          Defined by clustering, independently of the parent; that its cells
+          lie in the posterior PVT is a FISH finding of one study (Gao et al.
+          2023), hence EMPIRICAL, MODERATE.
+    anatomical_location:
+      - id: MBA:149
+        label: "Paraventricular nucleus of the thalamus"
+        name_in_source: "pPVT, across the dorso-ventral axis (PVT1P)"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:36867023"
+            method: "multiplex FISH"
+            scope: "adult mouse PVT — PVT1/Esr1 in the pPVT, little to none in the aPVT"
+            quote_key: "251021326_d84aa264"
+          - ref: "PMID:36867023"
+            method: "multiplex FISH"
+            scope: "adult mouse pPVT — PVT1/Esr1 across the dorso-ventral axis"
+            quote_key: "251021326_644f9bee"
+    nt_type:
+      name_in_source: "glutamatergic (inferred)"
+      cl_terms:
+        - id: CL:0000679
+          label: "glutamatergic neuron"
+          name_in_source: "glutamatergic"
+      sources:
+        - ref: "PMID:34220458"
+          method: "review (PVT-wide vGLUT2 mRNA; GABAergic neurons lacking within the PVT) — inference for this cluster"
+          scope: "rodent PVT (whole nucleus)"
+          quote_key: "235466185_f3f29578"
+    defining_markers:
+      - name_in_source: Esr1
+        symbol: Esr1
+        ncbi_gene_id: "NCBIGene:13982"
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq cluster marker labelled by multiplex FISH"
+            scope: "adult mouse PVT — Esr1 (PVT1)"
+            quote_key: "251021326_6ecf0efa"
+            marker_type: TRANSCRIPT
+          - ref: "PMID:36867023"
+            method: "multiplex FISH"
+            scope: "adult mouse PVT — PVT1/Esr1 in the pPVT"
+            quote_key: "251021326_d84aa264"
+            marker_type: TRANSCRIPT
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365); cluster 2621 is the best AT target of Gao 2023 PVT1"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2621 PVT-PT Ntrk1 Glut_2, accession: CS20230722_CLUS_2621}
+            comparator: "all other cells in [WMB Thalamic excitatory neurons](https://celltype.info/project/803/dataset/2365)"
+            de_ranking: LOG_FOLD_CHANGE
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365); cluster 2621 is the best AT target of Gao 2023 PVT1"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2621 PVT-PT Ntrk1 Glut_2, accession: CS20230722_CLUS_2621}
+            comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2624 PVT-PT Ntrk1 Glut_3, accession: CS20230722_CLUS_2624}
+            comparator: "cells of cluster [2624 PVT-PT Ntrk1 Glut_3](CS20230722_CLUS_2624)"
+            de_ranking: LOG_FOLD_CHANGE
+      - name_in_source: Drd2
+        symbol: Drd2
+        ncbi_gene_id: "NCBIGene:13489"
+        sources:
+          - ref: "PMID:36867023"
+            method: "second representative marker set labelled by multiplex FISH"
+            scope: "adult mouse PVT — Drd2 for PVT1P"
+            quote_key: "251021326_1fef2fe7"
+            marker_type: TRANSCRIPT
+          - ref: "PMID:36867023"
+            method: "second marker set: same spatial distribution as the first, 30% or less overlap between subtype marker sets"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_a1d0eb44"
+            marker_type: TRANSCRIPT
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365); cluster 2621 is the best AT target of Gao 2023 PVT1"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2621 PVT-PT Ntrk1 Glut_2, accession: CS20230722_CLUS_2621}
+            comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2624 PVT-PT Ntrk1 Glut_3, accession: CS20230722_CLUS_2624}
+            comparator: "cells of cluster [2624 PVT-PT Ntrk1 Glut_3](CS20230722_CLUS_2624)"
+            de_ranking: LOG_FOLD_CHANGE
+    morphology:
+      description: >
+        Projection neurons. No somatodendritic description. In the integrated
+        analysis with the ThalamoSeq projection-labelled atlas (correlation,
+        not tracing) the cluster representing PVT1P overlaps with prefrontal
+        cortex projectors (mouse).
+      sources:
+        - ref: "PMID:36867023"
+          method: "snRNA-seq integration with ThalamoSeq (correlation)"
+          scope: "adult mouse PVT — PVT1P and PVT2edge overlap with PFC projectors"
+          quote_key: "251021326_9034ddfa"
+    at_source_sets:
+      - dataset_accession: GEO:GSE208707
+        source_label: PVT1
+        correspondence: EXACT
+        sources:
+          - ref: "PMID:36867023"
+            method: "manual_full_text — clustering of PVT neurons into five subtypes, PVT1-5"
+            scope: "adult mouse PVT snRNA-seq, 5737 PVT nuclei"
+            quote_key: "251021326_c224ece7"
+          - ref: "PMID:36867023"
+            method: "manual_full_text — Esr1 is the PVT1 cell type-specific marker"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_6ecf0efa"
+        notes: >
+          The PVT1 label is DERIVED, not deposited (GEO:GSE208707 holds only
+          phase-1 labels): each PVT nucleus was assigned from the paper's
+          published PVT1-5 marker sets (Supplementary file 1c), without
+          reading WMBv1 output (at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1,
+          1,373 nuclei). Held-out validation: Esr1 pct.1 0.26 derived vs 0.24
+          published. Labels are graded (38% of PVT nuclei have an assignment
+          margin < 0.5). Approved by the curator 2026-11-26 (#264 F1 gate).
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: "thalamic excitatory neuron"
+        name_in_source: "PVT1 (Gao 2023) glutamatergic neuron"
+      mapping_type: BROAD
+      mapping_notes: >
+        No PVT- or PVT-subtype-specific CL term (searched for the parent
+        pvt_glutamatergic_neuron and the aPVT/pPVT nodes). BROAD to CL
+        thalamic excitatory neuron, as for its parents.
+    definition_references:
+      - "PMID:36867023"
+    is_terminal: false
+    notes: >
+      CLUSTER, NOT NECESSARILY A DISCRETE TYPE: Gao et al. place PVT1-5 on
+      antero-posterior, dorso-ventral and medio-lateral gradients
+      (251021326_072fd9a0), and Shima et al. (PMID:37862168) report the PVT
+      transcriptome as continuous. Marker sets overlap by up to 30% at the
+      single-cell level (251021326_a1d0eb44).
+
+      MARKERS are the paper's ISH-validated sets only: Esr1 (first set) and
+      Drd2 (second set). Facts from the ASTA report on PVT1 (Esr1, Col12a1,
+      Npffr1 FISH set; cortical bias toward temporal association, perirhinal,
+      auditory and entorhinal cortex) are not in the paper and were not used.
+
+      GLUTAMATERGIC IDENTITY is inferred from PVT-wide vGLUT2 expression.
+      SPECIES: adult mouse (C57BL/6J), male, plus female nuclei added in
+      the revision.
+edges: []
