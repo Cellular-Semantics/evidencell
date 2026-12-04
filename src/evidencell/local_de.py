@@ -54,7 +54,8 @@ Matrices and label tables (paths relative to the repo root, or absolute):
 - ``metadata`` is one table or a list. Each is a path or ``{path,
   cell_id_column, columns, origin, notes}``; tables are joined on cell id.
   Every matrix cell must be in at least one table; a cell missing from a
-  table gets ``NA`` in its columns. ``origin`` (AUTHOR, DERIVED_GROUPING,
+  table gets an empty value in its columns (which no clause matches).
+  Values are read as text, exactly as written. ``origin`` (AUTHOR, DERIVED_GROUPING,
   DERIVED_FROM_EXPRESSION) and ``notes`` say where a table's labels came
   from; they are kept in the stored spec. Expression on a
   DERIVED_FROM_EXPRESSION label is not a test of the genes used to derive
@@ -79,6 +80,7 @@ import gzip
 import hashlib
 import json
 import re
+import shutil
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -110,9 +112,10 @@ def read_spec(path: Path) -> dict:
     if spec.get("units", "counts") not in UNITS:
         raise DERunError(f"{path}: units must be one of {sorted(UNITS)}.")
     ids = [cs.get("id") for cs in spec["cell_sets"]]
-    bad = [i for i in ids if not (i and _ID_RE.match(i)) or i == REST_ID]
+    bad = [i for i in ids if not (i and _ID_RE.match(i)) or i == REST_ID or "_vs_" in (i or "")]
     if bad or len(set(ids)) != len(ids):
-        raise DERunError(f"{path}: cell set ids must be unique, match [a-z0-9_]+ and not be "
+        raise DERunError(f"{path}: cell set ids must be unique, match [a-z0-9_]+, not contain "
+                         f"'_vs_' (comparison ids join two of them with it) and not be "
                          f"{REST_ID!r}: {ids}.")
     for cs in spec["cell_sets"]:
         if cs.get("kind") not in ("LABEL", "FILTER"):
@@ -215,11 +218,13 @@ def _metadata(spec: dict, root: Path, cells: list[str]):
     for i, table in enumerate(tables):
         table = {"path": table} if isinstance(table, str) else dict(table)
         path = root / table["path"]
-        meta = pd.read_csv(path, sep=_sep(path))
+        # As text: a numeric column read as numbers turns 3 into "3.0" once
+        # the join adds gaps, and "NA" or "None" would be read as missing.
+        meta = pd.read_csv(path, sep=_sep(path), dtype=str, keep_default_na=False)
         if i == 0 and spec.get("cell_id_column") and not table.get("cell_id_column"):
             table["cell_id_column"] = spec["cell_id_column"]
         id_col = table.get("cell_id_column") or meta.columns[0]
-        meta = meta[meta[id_col].notna()]      # blank trailing rows (Kapustina 2024)
+        meta = meta[meta[id_col].str.strip() != ""]     # blank trailing rows (Kapustina 2024)
         meta = meta.set_index(id_col)
         meta.index = meta.index.astype(str)
         if meta.index.duplicated().any():
@@ -235,7 +240,7 @@ def _metadata(spec: dict, root: Path, cells: list[str]):
         missing = list(obs.index[~covered][:3])
         raise DERunError(f"{int((~covered).sum())} matrix cells are in no metadata table, "
                          f"e.g. {missing}.")
-    return obs.fillna("NA").astype(str)
+    return obs.fillna("").astype(str)
 
 
 def load_dataset(spec: dict, root: Path | None = None):
@@ -328,15 +333,26 @@ def _with_excludes(spec: dict, ids: set[str]) -> set[str]:
 MARKER_FIELDS = ("defining_markers", "neuropeptides", "negative_markers")
 
 
-def _marker_names(node: dict) -> set[str]:
-    """Official symbols (else source names) of a node's classical markers."""
+def _marker_names(node: dict, skipped: list[str] | None = None) -> set[str]:
+    """Official symbols of a node's classical markers. A marker with no symbol
+    names no gene (CLAUDE.md, gene identity): it is never matched by its
+    source wording, only listed in ``skipped``."""
     out = set()
     for fld in MARKER_FIELDS:
         for m in node.get(fld) or []:
-            name = m if isinstance(m, str) else (m.get("symbol") or m.get("name_in_source"))
-            if name:
-                out.add(name)
+            m = {"name_in_source": m} if isinstance(m, str) else m
+            if m.get("symbol"):
+                out.add(m["symbol"])
+            elif skipped is not None:
+                skipped.append(f"{node.get('id')}: {m.get('name_in_source')!r}")
     return out
+
+
+def _warn_skipped(skipped: list[str]) -> None:
+    if skipped:
+        print(f"WARNING: {len(skipped)} marker(s) have no official symbol, so no gene to "
+              f"summarise (set it per docs/marker_gene_ids.md): {', '.join(sorted(skipped))}",
+              file=sys.stderr)
 
 
 def declared_markers(dataset: str) -> list[str]:
@@ -344,11 +360,13 @@ def declared_markers(dataset: str) -> list[str]:
     from evidencell.kb_index import get_index
 
     out: set[str] = set()
+    skipped: list[str] = []
     for records in get_index().nodes.values():
         for record in records:
             if not record.is_stub and any(e.get("dataset_accession") == dataset
                                           for e in record.node.get("at_source_sets") or []):
-                out |= _marker_names(record.node)
+                out |= _marker_names(record.node, skipped)
+    _warn_skipped(skipped)
     return sorted(out)
 
 
@@ -361,10 +379,12 @@ def region_markers(region: str) -> list[str]:
     if region not in index.by_region:
         raise DERunError(f"no kb/graphs region {region!r}.")
     out: set[str] = set()
+    skipped: list[str] = []
     for node_id in index.by_region[region]:
         for record in index.nodes.get(node_id) or []:
             if not record.is_stub:
-                out |= _marker_names(record.node)
+                out |= _marker_names(record.node, skipped)
+    _warn_skipped(skipped)
     return sorted(out)
 
 
@@ -383,14 +403,23 @@ def normalise(adata):
 
 
 def de_table(adata, fg_mask, bg_mask) -> list[dict]:
-    """Every gene's Wilcoxon result for fg vs bg, as rows."""
+    """Every gene's Wilcoxon result for fg vs bg, as rows (genes detected in
+    either set only)."""
+    import anndata as ad
     import numpy as np
+    import pandas as pd
     import scanpy as sc
 
-    sub = adata[fg_mask | bg_mask].copy()
-    sub = sub[:, np.asarray((sub.layers["counts"] > 0).sum(axis=0)).ravel() > 0].copy()
-    sub.obs["_grp"] = np.where(fg_mask[fg_mask | bg_mask], "fg", "bg")
-    sub.obs["_grp"] = sub.obs["_grp"].astype("category")
+    sel = fg_mask | bg_mask
+    # Only log1p values and the genes detected here: copying the whole object
+    # would copy its count and CPM layers too (GBs on a 20k-nucleus dataset).
+    detected = np.asarray((adata.layers["counts"][sel] > 0).sum(axis=0)).ravel() > 0
+    sub = ad.AnnData(X=adata.X[sel][:, detected],
+                     obs=pd.DataFrame({"_grp": pd.Categorical(
+                         np.where(fg_mask[sel], "fg", "bg"))},
+                         index=adata.obs_names[sel]),
+                     var=pd.DataFrame(index=adata.var_names[detected]))
+    sub.uns["log1p"] = {"base": None}
     sc.tl.rank_genes_groups(sub, "_grp", groups=["fg"], reference="bg", method="wilcoxon",
                             tie_correct=True, n_genes=sub.n_vars)
     df = sc.get.rank_genes_groups_df(sub, group="fg")
@@ -399,13 +428,24 @@ def de_table(adata, fg_mask, bg_mask) -> list[dict]:
             for r in df.itertuples()]
 
 
+def mirror(table: list[dict]) -> list[dict]:
+    """bg vs fg from fg vs bg: Wilcoxon score and log fold change change sign,
+    the adjusted p is the same."""
+    return [{**r, "score": -r["score"], "log_fold_change": -r["log_fold_change"]}
+            for r in table]
+
+
 def top_rows(table: list[dict], limit: int, max_pvalue: float) -> list[dict]:
     """Union of the top ``limit`` by score and by log fold change among rows
-    passing ``max_pvalue``, with 1-based ranks (null when not in a top list)."""
+    passing ``max_pvalue``, with 1-based ranks (null when not in a top list).
+    Only genes higher in the foreground are ranked (positive score for SCORE,
+    positive log fold change for LOG_FOLD_CHANGE), so a short list is never
+    padded with genes that are lower in it."""
     passing = [r for r in table if r["p_value"] <= max_pvalue]
     merged: dict[str, dict] = {}
     for ranking, key in (("SCORE", "score"), ("LOG_FOLD_CHANGE", "log_fold_change")):
-        order = sorted(passing, key=lambda r: (-r[key], r["gene"]))[:limit]
+        up = [r for r in passing if r[key] > 0]
+        order = sorted(up, key=lambda r: (-r[key], r["gene"]))[:limit]
         for rank, r in enumerate(order, start=1):
             merged.setdefault(r["gene"], dict(r))[RANK_FIELD[ranking]] = rank
     for row in merged.values():
@@ -475,12 +515,14 @@ def import_panel(
     runs_root: Path | None = None,
     translator: bool = True,
     notes: str | None = None,
-) -> tuple[Path, Path]:
+    oak_config_path: Path | None = None,
+) -> tuple[Path, Path | None]:
     """Compute a panel spec and store it as two runs: ``{run_id}_de`` (DE)
     and ``{run_id}_expr`` (expression summaries). ``genes`` are always given
     expression rows (names as the matrix writes them; names it lacks are
-    reported and skipped)."""
-    import scanpy as sc
+    reported and skipped). A spec with no comparison between explicit cell
+    sets (vs-rest only) gets no expression run: its path is None. Both runs
+    are written, or neither."""
 
     spec_path = Path(spec_path)
     spec = read_spec(spec_path)
@@ -496,10 +538,16 @@ def import_panel(
         raise DERunError("the spec compares against the rest: give rest_description.")
     limit = int(spec.get("limit_per_ranking", 100))
     max_p = float(spec.get("max_pvalue", 0.01))
+    expr_pairs = [(fg, bg) for fg, bg in pairs if bg != REST_ID]
+    if not expr_pairs:
+        print("NOTE: no comparison between explicit cell sets, so no expression run "
+              "(REST differs per foreground and can't key expression rows).", file=sys.stderr)
 
     adata = normalise(load_dataset(spec, root))
     masks = cell_masks(adata, spec)
-    tool = f"evidencell local_de (scanpy {sc.__version__} rank_genes_groups wilcoxon)"
+    from importlib.metadata import version
+
+    tool = f"evidencell local_de (scanpy {version('scanpy')} rank_genes_groups wilcoxon)"
     retrieved = datetime.now(timezone.utc).isoformat(timespec="seconds")
     scope = {"dataset_accession": spec["dataset_accession"], "n_cells": int(adata.n_obs)}
     if spec.get("dataset_name"):
@@ -512,14 +560,20 @@ def import_panel(
         spec_copy = tmp / "panel_spec.yaml"
         spec_copy.write_bytes(spec_path.read_bytes())
 
-        # DE
+        # DE. A pair's mirror (b vs a after a vs b) is derived, not recomputed.
         raw_de, results, comparisons, de_genes = [spec_copy], [], [], set()
+        tables: dict[tuple[str, str], list[dict]] = {}
         for fg, bg in pairs:
             cid = f"{fg}_vs_{bg}"
             bg_mask = ~masks[fg] if bg == REST_ID else masks[bg]
             if bg != REST_ID and (masks[fg] & masks[bg]).any():
                 raise DERunError(f"{cid}: foreground and background share cells.")
-            rows = top_rows(de_table(adata, masks[fg], bg_mask), limit, max_p)
+            if (bg, fg) in tables:
+                table = mirror(tables[(bg, fg)])
+            else:
+                table = de_table(adata, masks[fg], bg_mask)
+            tables[(fg, bg)] = table
+            rows = top_rows(table, limit, max_p)
             raw = tmp / f"de_{cid}.json.gz"
             with gzip.open(raw, "wt", encoding="utf-8") as fh:
                 json.dump({"comparison": cid, "method": method, "limit_per_ranking": limit,
@@ -533,7 +587,10 @@ def import_panel(
         if any(bg == REST_ID for _, bg in pairs):
             sets.append({"id": REST_ID, "kind": "REST",
                          "description": spec["rest_description"].strip()})
+        tables.clear()
         fields, unresolved = _gene_fields(sorted(de_genes), spec, translator)
+        gene_note = (f"Genes resolved with the {spec['gene_table']} gene table."
+                     if spec.get("gene_table") else None)
         de_manifest = {
             "id": de_id, "record_type": "DifferentialExpressionRun", "kind": DE, "tool": tool,
             "scope": scope, "cell_sets": sets, "design": de_runs._design(comparisons),
@@ -543,7 +600,8 @@ def import_panel(
             "raw_calls": [{"file": f"raw/{f.name}", "sha256": _sha(f)}
                           for f in raw_de + cell_files],
             "genes_unresolved": unresolved or None,
-            "retrieved_at": retrieved, "notes": notes,
+            "retrieved_at": retrieved,
+            "notes": " ".join(n for n in (notes, gene_note) if n) or None,
         }
         de_results = {"run_id": de_id, "comparisons": [
             {"comparison": cid, "method": method, "fellback": False,
@@ -553,58 +611,73 @@ def import_panel(
                        for r in rows]}
             for cid, rows in results]}
 
-        # Expression summaries, explicit comparisons only.
-        expr_pairs = [(fg, bg) for fg, bg in pairs if bg != REST_ID]
-        expr_dir = tmp / "expr"
-        expr_dir.mkdir()
-        wanted = sorted(de_genes | set(genes or []))
-        absent = [g for g in wanted if g not in adata.var_names]
-        if absent:
-            print(f"WARNING: not in the matrix, no expression rows: {absent}", file=sys.stderr)
-        wanted = [g for g in wanted if g in adata.var_names]
-        expr_sets = sorted({x for p in expr_pairs for x in p}) or sorted(used)
-        rows = []
-        for sid in expr_sets:
-            rows += [{"cell_set": sid, **r} for r in expression_rows(adata, masks[sid], wanted)]
-        raw_expr = expr_dir / "expression.json.gz"
-        with gzip.open(raw_expr, "wt", encoding="utf-8") as fh:
-            json.dump({"normalisation": "sum_expr is the sum of CPM", "rows": rows}, fh)
-        e_sets, e_files = _run_cell_sets(spec, masks, adata, _with_excludes(spec, set(expr_sets)),
-                                         expr_dir)
-        e_fields, e_unres = _gene_fields(wanted, spec, translator)
-        if not expr_pairs:
-            # One comparison is required; the sets were compared only against REST.
-            raise DERunError("expression summaries need at least one comparison between "
-                             "explicit cell sets (pairwise or comparisons in the spec).")
-        e_cmp = [{"id": f"{fg}_vs_{bg}", "foreground": fg, "background": bg}
-                 for fg, bg in expr_pairs]
-        expr_manifest = {
-            "id": expr_id, "record_type": "DifferentialExpressionRun", "kind": EXPR,
-            "tool": tool.replace(" rank_genes_groups wilcoxon", ""), "scope": scope,
-            "cell_sets": e_sets, "design": de_runs._design(e_cmp), "comparisons": e_cmp,
-            "raw_calls": [{"file": f"raw/{f.name}", "sha256": _sha(f)}
-                          for f in [spec_copy, raw_expr] + e_files],
-            "genes_unresolved": e_unres or None, "retrieved_at": retrieved,
-            "notes": ((notes + " ") if notes else "") + "sum_expr is the sum of CPM over the "
-                     "set's cells; n_detected counts cells with a raw count > 0. Genes: the "
-                     f"DE lists of {de_id} plus the requested markers.",
-        }
-        expr_results = {"run_id": expr_id, "rows": [
-            {"cell_set": r["cell_set"], "name_in_run": r["gene"], **e_fields[r["gene"]],
-             "n_cells": r["n_cells"], "n_detected": r["n_detected"], "sum_expr": r["sum_expr"]}
-            for r in rows]}
+        out_runs = [(de_manifest, de_results, raw_de + cell_files)]
+        if expr_pairs:
+            out_runs.append(_expression_run(
+                adata, masks, spec, expr_pairs, de_genes, genes, tmp, spec_copy,
+                expr_id, de_id, tool, scope, retrieved, notes, gene_note, translator))
 
-        out = []
-        for manifest, res, files in ((de_manifest, de_results, raw_de + cell_files),
-                                     (expr_manifest, expr_results,
-                                      [spec_copy, raw_expr] + e_files)):
-            manifest = {k: v for k, v in manifest.items() if v is not None}
-            problems = de_runs.check_run(manifest, res)
-            if problems:
-                raise DERunError(f"run {manifest['id']} fails its checks:\n  "
-                                 + "\n  ".join(problems))
-            out.append(de_runs.write_run(runs_root, manifest, res, files))
-    return out[0], out[1]
+        written: list[Path] = []
+        try:
+            for manifest, res, files in out_runs:
+                manifest = {k: v for k, v in manifest.items() if v is not None}
+                problems = de_runs.check_run(manifest, res)
+                links, unchecked = de_runs.check_run_links(
+                    manifest, oak_config_path or de_runs._oak_config())
+                if unchecked:
+                    print(f"WARNING: links not checked: {unchecked}", file=sys.stderr)
+                if problems or links:
+                    raise DERunError(f"run {manifest['id']} fails its checks:\n  "
+                                     + "\n  ".join(problems + links))
+                written.append(de_runs.write_run(runs_root, manifest, res, files))
+        except BaseException:
+            # Both runs or neither: a lone DE run would block re-use of the run id.
+            for d in written:
+                shutil.rmtree(d, ignore_errors=True)
+            raise
+    return written[0], (written[1] if len(written) > 1 else None)
+
+
+def _expression_run(adata, masks, spec, expr_pairs, de_genes, genes, tmp, spec_copy,
+                    expr_id, de_id, tool, scope, retrieved, notes, gene_note, translator):
+    """The EXPRESSION_COMPARISON run's (manifest, results, files)."""
+    expr_dir = tmp / "expr"
+    expr_dir.mkdir()
+    wanted = sorted(de_genes | set(genes or []))
+    absent = [g for g in wanted if g not in adata.var_names]
+    if absent:
+        print(f"WARNING: not in the matrix, no expression rows: {absent}", file=sys.stderr)
+    wanted = [g for g in wanted if g in adata.var_names]
+    expr_sets = sorted({x for p in expr_pairs for x in p})
+    rows = []
+    for sid in expr_sets:
+        rows += [{"cell_set": sid, **r} for r in expression_rows(adata, masks[sid], wanted)]
+    raw_expr = expr_dir / "expression.json.gz"
+    with gzip.open(raw_expr, "wt", encoding="utf-8") as fh:
+        json.dump({"normalisation": "sum_expr is the sum of values scaled to 1e6 per cell",
+                   "rows": rows}, fh)
+    e_sets, e_files = _run_cell_sets(spec, masks, adata, _with_excludes(spec, set(expr_sets)),
+                                     expr_dir)
+    e_fields, e_unres = _gene_fields(wanted, spec, translator)
+    e_cmp = [{"id": f"{fg}_vs_{bg}", "foreground": fg, "background": bg}
+             for fg, bg in expr_pairs]
+    expr_manifest = {
+        "id": expr_id, "record_type": "DifferentialExpressionRun", "kind": EXPR,
+        "tool": tool.replace(" rank_genes_groups wilcoxon", ""), "scope": scope,
+        "cell_sets": e_sets, "design": de_runs._design(e_cmp), "comparisons": e_cmp,
+        "raw_calls": [{"file": f"raw/{f.name}", "sha256": _sha(f)}
+                      for f in [spec_copy, raw_expr] + e_files],
+        "genes_unresolved": e_unres or None, "retrieved_at": retrieved,
+        "notes": " ".join(n for n in (
+            notes, "sum_expr is the sum of the scaled values (per million) over the set's "
+            "cells; n_detected counts cells with a value > 0. Genes: the DE lists of "
+            f"{de_id} plus the requested markers.", gene_note) if n),
+    }
+    expr_results = {"run_id": expr_id, "rows": [
+        {"cell_set": r["cell_set"], "name_in_run": r["gene"], **e_fields[r["gene"]],
+         "n_cells": r["n_cells"], "n_detected": r["n_detected"], "sum_expr": r["sum_expr"]}
+        for r in rows]}
+    return expr_manifest, expr_results, [spec_copy, raw_expr] + e_files
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -624,11 +697,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-translator", action="store_true")
     a = ap.parse_args(argv)
     genes = [g.strip() for g in a.genes.split(",") if g.strip()]
-    if not a.no_kb_markers:
-        genes += declared_markers(read_spec(a.spec)["dataset_accession"])
-    for region in a.region_markers:
-        genes += region_markers(region)
     try:
+        if not a.no_kb_markers:
+            genes += declared_markers(read_spec(a.spec)["dataset_accession"])
+        for region in a.region_markers:
+            genes += region_markers(region)
         de_dir, expr_dir = import_panel(
             a.spec, run_id=a.run_id, notes=a.notes, translator=not a.no_translator,
             genes=genes)
@@ -636,7 +709,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
     print(de_dir)
-    print(expr_dir)
+    if expr_dir:
+        print(expr_dir)
     return 0
 
 

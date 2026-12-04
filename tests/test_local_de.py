@@ -10,8 +10,8 @@ import yaml
 from evidencell import de_runs
 from evidencell.de_runs import DERunError
 from evidencell.local_de import (
-    comparisons_of, declared_markers, import_panel, load_dataset, read_spec, region_markers,
-    top_rows,
+    cell_masks, comparisons_of, de_table, declared_markers, import_panel, load_dataset, main,
+    mirror, normalise, read_spec, region_markers, top_rows,
 )
 
 
@@ -215,7 +215,7 @@ def test_label_tables_join_on_cell_id(tmp_path):
                "origin": "DERIVED_FROM_EXPRESSION", "notes": "z-scores on paper markers"}]
     adata = load_dataset({**spec, "metadata": tables}, tmp_path)
     assert (adata.obs.loc["c00", ["cluster", "derived"]] == ["A", "P1"]).all()
-    assert adata.obs.loc["c45", "derived"] == "NA"
+    assert adata.obs.loc["c45", "derived"] == ""
     pd.DataFrame({"cell": ["c00"], "cluster": ["Z"]}).to_csv(tmp_path / "dup.csv", index=False)
     with pytest.raises(DERunError, match="earlier table"):
         load_dataset({**spec, "metadata": ["meta.csv", "dup.csv"]}, tmp_path)
@@ -259,9 +259,96 @@ def test_declared_and_region_markers(tmp_path, monkeypatch):
     monkeypatch.setattr(paths, "repo_root", lambda: tmp_path)
     kb_index.clear_cache()
     try:
-        assert declared_markers("GEO:GSE1") == ["Calb1", "Pvalb"]
-        assert region_markers("thalamus") == ["Calb1", "Pvalb", "Sst"]
+        # Calb1 has no official symbol: never matched by its wording.
+        assert declared_markers("GEO:GSE1") == ["Pvalb"]
+        assert region_markers("thalamus") == ["Pvalb", "Sst"]
         with pytest.raises(DERunError, match="no kb/graphs region"):
             region_markers("nowhere")
     finally:
         kb_index.clear_cache()
+
+
+# ── Review fixes (#349) ──────────────────────────────────────────────────────
+
+
+def test_top_rows_never_ranks_genes_lower_in_the_foreground():
+    table = [{"gene": "up", "score": 4, "log_fold_change": 2, "p_value": 0.001},
+             {"gene": "down", "score": -9, "log_fold_change": -5, "p_value": 0.0001}]
+    assert [r["gene"] for r in top_rows(table, limit=10, max_pvalue=0.01)] == ["up"]
+
+
+def test_mirror_equals_the_reverse_comparison(tmp_path):
+    spec = read_spec(_dataset(tmp_path))
+    adata = normalise(load_dataset(spec, tmp_path))
+    masks = cell_masks(adata, spec)
+    ab = {r["gene"]: r for r in mirror(de_table(adata, masks["a"], masks["b"]))}
+    ba = {r["gene"]: r for r in de_table(adata, masks["b"], masks["a"])}
+    assert ab.keys() == ba.keys()
+    for g in ab:
+        assert ab[g]["score"] == pytest.approx(ba[g]["score"], abs=1e-4)
+        assert ab[g]["log_fold_change"] == pytest.approx(ba[g]["log_fold_change"], abs=1e-4)
+        assert ab[g]["p_value"] == pytest.approx(ba[g]["p_value"], rel=1e-4)
+
+
+def test_vs_rest_only_writes_the_de_run_alone(tmp_path):
+    spec = yaml.safe_load(_dataset(tmp_path).read_text())
+    p = tmp_path / "rest.yaml"
+    p.write_text(yaml.safe_dump({**spec, "pairwise": [], "comparisons": []}))
+    de_dir, expr_dir = import_panel(p, run_id="de_run_20261204_rest", root=tmp_path,
+                                    runs_root=tmp_path / "runs", translator=False)
+    assert de_dir.is_dir() and expr_dir is None
+
+
+def test_both_runs_or_neither(tmp_path, monkeypatch):
+    spec = _dataset(tmp_path)
+    real = de_runs.write_run
+    calls = []
+
+    def flaky(runs_root, manifest, results, files):
+        calls.append(manifest["id"])
+        if len(calls) == 2:
+            raise OSError("disk full")
+        return real(runs_root, manifest, results, files)
+
+    monkeypatch.setattr(de_runs, "write_run", flaky)
+    runs = tmp_path / "runs"
+    with pytest.raises(OSError):
+        import_panel(spec, run_id="de_run_20261204_flaky", root=tmp_path, runs_root=runs,
+                     translator=False)
+    assert not any(runs.iterdir())
+
+
+def test_ids_may_not_contain_vs(tmp_path):
+    spec = yaml.safe_load(_dataset(tmp_path).read_text())
+    bad = tmp_path / "bad.yaml"
+    bad.write_text(yaml.safe_dump({**spec, "cell_sets": spec["cell_sets"] + [
+        {"id": "a_vs_b", "kind": "LABEL", "labelset": "cluster", "label": "A"}]}))
+    with pytest.raises(DERunError, match="_vs_"):
+        read_spec(bad)
+
+
+def test_labels_are_read_as_written(tmp_path):
+    spec, _ = _counts(tmp_path)
+    cells = [f"c{i:02d}" for i in range(60)]
+    pd.DataFrame({"cell": cells, "num": [3] * 30 + [10] * 30,
+                  "tag": ["NA"] * 30 + ["None"] * 30}).to_csv(tmp_path / "nums.csv", index=False)
+    pd.DataFrame({"cell": cells[:40], "k": [1] * 40}).to_csv(tmp_path / "gap.csv", index=False)
+    adata = load_dataset({**spec, "metadata": ["nums.csv", "gap.csv"], "scope_exclude": []},
+                         tmp_path)
+    assert set(adata.obs["num"]) == {"3", "10"}
+    assert set(adata.obs["tag"]) == {"NA", "None"}
+    assert set(adata.obs["k"]) == {"1", ""}          # not "1.0"
+
+
+def test_cli_reports_bad_region_cleanly(tmp_path, monkeypatch, capsys):
+    from evidencell import kb_index, paths
+
+    (tmp_path / "kb" / "graphs" / "thalamus").mkdir(parents=True)
+    monkeypatch.setattr(paths, "repo_root", lambda: tmp_path)
+    kb_index.clear_cache()
+    try:
+        rc = main([str(_dataset(tmp_path)), "--run-id", "de_run_20261204_x",
+                   "--no-kb-markers", "--region-markers", "thalmus"])
+    finally:
+        kb_index.clear_cache()
+    assert rc == 1 and "no kb/graphs region 'thalmus'" in capsys.readouterr().err
