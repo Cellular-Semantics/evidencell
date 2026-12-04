@@ -818,6 +818,10 @@ def _target_class_for_kb_path(file_path: Path) -> str | None:
     name = file_path.name
 
     if sub == "datasets":
+        # kb/datasets/{id}/dataset.yaml and cell_sets.yaml (#317); flat
+        # kb/datasets/{id}.yaml files are bulk datasets.
+        if len(parts) - kb_idx == 4:
+            return {"dataset.yaml": "Dataset", "cell_sets.yaml": "CellSetCollection"}.get(name)
         return "BulkDataset"
     if sub == "correlation_runs":
         if name == "manifest.yaml":

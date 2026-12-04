@@ -719,7 +719,8 @@ def _cell_set_shape(cs: dict, sets: dict) -> list[str]:
     allowed = {"LABEL": {"labelset", "label", "accession"},
                "FILTER": {"where", "exclude", "resolved"},
                "CELL_IDS": {"cells"},
-               "REST": set()}[kind]
+               "REST": set(),
+               "ANY_OF": set()}[kind]
     specific = {"labelset", "label", "accession", "where", "exclude", "resolved", "cells"}
     out = [f"{kind} doesn't take {k!r}." for k in sorted(specific - allowed) if cs.get(k)]
     if kind == "LABEL" and not (cs.get("labelset") and cs.get("label")):
@@ -738,6 +739,8 @@ def _cell_set_shape(cs: dict, sets: dict) -> list[str]:
         out.append("CELL_IDS needs cells.")
     if kind == "REST" and not (cs.get("description") or "").strip():
         out.append("REST needs a description.")
+    if kind == "ANY_OF":
+        out.append("ANY_OF is not a run cell set yet; state the union as a FILTER or CELL_IDS set.")
     return out
 
 
@@ -881,7 +884,8 @@ def canonical(spec: dict) -> tuple:
     LABEL: scope, labelset, exact label (accession is checked, not keyed).
     FILTER: scope, the where clauses as a set (a clause with a term matches
     on the term), the excluded sets' keys. CELL_IDS: scope and hash. REST:
-    scope. A FILTER's resolved hash is never part of the key."""
+    scope. ANY_OF: scope and the members' keys as a set. A FILTER's resolved
+    hash is never part of the key."""
     kind = spec.get("kind")
     scope = _scope_key(spec)
     if kind == "LABEL":
@@ -894,6 +898,9 @@ def canonical(spec: dict) -> tuple:
         return ("CELL_IDS", scope, spec.get("sha256"))
     if kind == "REST":
         return ("REST", scope)
+    if kind == "ANY_OF":
+        return ("ANY_OF", scope, frozenset(canonical({**m, **_scope_of(spec, m)})
+                                           for m in spec.get("members") or []))
     raise DERunError(f"unknown cell set kind {kind!r}.")
 
 

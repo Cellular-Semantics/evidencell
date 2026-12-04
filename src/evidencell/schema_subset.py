@@ -31,7 +31,7 @@ from evidencell.paths import repo_root
 DEFAULT_SCHEMA = "schema/celltype_mapping.yaml"
 ROOTS = ("CellTypeMappingGraph",)
 OMIT: dict[str, frozenset[str]] = {
-    "CellTypeMappingGraph": frozenset({"edges", "annotation_transfer_datasets"}),
+    "CellTypeMappingGraph": frozenset({"edges"}),
 }
 PHASES = ("identity", "classification", "properties")
 HEADER_KEYS = ("id", "name", "description", "prefixes", "imports", "default_range")

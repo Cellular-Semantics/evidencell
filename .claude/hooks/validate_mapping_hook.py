@@ -14,6 +14,10 @@ YAML checks (in order):
 6. LinkML schema conformance (subprocess; skipped if schema file absent)
 7. DE / expression-comparison MarkerSources resolve to a stored row, and no
    marker rests on them alone
+8. kb/datasets/{id}/dataset.yaml and cell_sets.yaml (#317): labelset kinds,
+   quoted identification on observation sets, within, grouping rationale,
+   runs; at_source_sets[].source_node resolves. Quotes for a dataset's
+   records are checked against references/{id}/.
 
 kb/de_runs/** is never written by hand: every Write/Edit there is blocked.
 Runs are written by the importer and refresh-genes only (runs are immutable;
@@ -81,6 +85,7 @@ try:
     from evidencell.de_runs import check_de_sources  # noqa: E402
     from evidencell.rrid import check_antibody_rrids  # noqa: E402
     from evidencell.at_runs import check_at_consistency  # noqa: E402
+    from evidencell.cell_sets import check_dependents, check_kb_file  # noqa: E402
     from evidencell.paths import at_run_index_path  # noqa: E402
     from evidencell.references import store_exists  # noqa: E402
 except ImportError as exc:
@@ -639,6 +644,26 @@ def main():
             if existing:
                 print(f"AT consistency: {len(existing)} finding(s) already in this "
                       "file, not blocking (see `just qc-content`).", file=sys.stderr)
+
+        # 3b''. Dataset records and cell-set nodes under kb/datasets/{id}/
+        # (#317): labelset kinds, how each set's cells were chosen, within,
+        # grouping rationale, runs. In graphs: source_node resolves, and no
+        # cell-set node is defined there. And the files that depend on this
+        # one still pass (cell sets beside a dataset; source_node references
+        # to a cell-set node).
+        if isinstance(doc, dict):
+            # Any exception blocks: a crashed hook exits 1, which Claude Code
+            # treats as non-blocking, so the edit would go through unchecked.
+            try:
+                cs_errors = (check_kb_file(doc, file_path, inferred_root)
+                             + check_dependents(doc, file_path, inferred_root))
+            except Exception as exc:  # noqa: BLE001
+                cs_errors = [f"cell-set checks could not run: {type(exc).__name__}: {exc}"]
+            if cs_errors:
+                print("Cell-set errors:", file=sys.stderr)
+                for e in cs_errors:
+                    print(f"  - {e}", file=sys.stderr)
+                errors_found = True
 
         # 3c. Gene IDs on markers (#216): every ncbi_gene_id must exist, belong
         # to the node's species, and name the gene the marker's symbol means.

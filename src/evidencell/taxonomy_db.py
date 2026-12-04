@@ -26,6 +26,7 @@ from typing import Any, Iterable, Iterator, Mapping
 import ijson
 import yaml
 
+from evidencell.cell_sets import curated_at_source_sets
 from evidencell.expression_cache import ExpressionLookup, ExpressionUnavailable
 from evidencell.gene_identity import (
     GENE_DDL,
@@ -3680,7 +3681,7 @@ def _cmd_find_candidates(
     # curated correspondence — no on-disk _f1.json artifact.
     from evidencell.at_metrics import at_best_targets, at_hits_for_node
 
-    at_source_sets = classical.get("at_source_sets") or []
+    at_source_sets = curated_at_source_sets(classical)
     at_hits: dict[str, dict] | None = None
     at_bypass: set[str] | None = None
     if at_source_sets:

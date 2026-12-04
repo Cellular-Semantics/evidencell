@@ -57,6 +57,7 @@ from ._models import (
     AnnotationTransferResultSet,
 )
 from .at_runs import ATRunError
+from .cell_sets import curated_at_source_sets
 from .paths import repo_root
 
 # ─── Taxonomy ancestry lookup (lineage-aware mode) ────────────────────
@@ -1608,15 +1609,17 @@ def at_coverage(
 
     checked: list[str] = []
     undeclared: list[str] = []
+    candidate_only: list[str] = []
     rows: list[dict] = []
     for node_id in candidates:
         node = classical(node_id)
         if node is None:
             continue
         checked.append(node_id)
-        sources = [s for s in node.get("at_source_sets") or [] if isinstance(s, dict)]
+        sources = curated_at_source_sets(node)
         if not sources:
-            undeclared.append(node_id)
+            # Entries that are all basis CANDIDATE are declared, but not curated.
+            (candidate_only if node.get("at_source_sets") else undeclared).append(node_id)
         for src in sources:
             dataset_accession = src.get("dataset_accession")
             source_label = src.get("source_label")
@@ -1633,7 +1636,8 @@ def at_coverage(
                 "source_label": source_label,
                 **resolution,
             })
-    return {"scope": scope, "checked": checked, "undeclared": undeclared, "rows": rows}
+    return {"scope": scope, "checked": checked, "undeclared": undeclared,
+            "candidate_only": candidate_only, "rows": rows}
 
 
 def format_at_coverage(report: dict, taxonomy_id: str) -> str:
@@ -1641,10 +1645,12 @@ def format_at_coverage(report: dict, taxonomy_id: str) -> str:
     rows = report["rows"]
     checked = report["checked"]
     undeclared = report["undeclared"]
+    candidate_only = report.get("candidate_only") or []
     lines = [
         f"AT coverage (taxonomy {taxonomy_id}, scope: {report['scope']}): "
         f"{len(checked)} classical node(s) checked, "
-        f"{len(checked) - len(undeclared)} declare {len(rows)} source set(s).",
+        f"{len(checked) - len(undeclared) - len(candidate_only)} declare "
+        f"{len(rows)} source set(s).",
     ]
     if rows:
         w_node = max(len("node"), *(len(r["node_id"] or "") for r in rows))
@@ -1684,6 +1690,12 @@ def format_at_coverage(report: dict, taxonomy_id: str) -> str:
             f"{len(undeclared)} node(s) declare no at_source_sets, so there is "
             f"nothing to check for them (an evidence-extraction gap, not "
             f"coverage): {', '.join(undeclared)}"
+        )
+    if candidate_only:
+        lines.append(
+            f"{len(candidate_only)} node(s) declare only CANDIDATE at_source_sets "
+            f"(suggested by data, not quote-backed), which are not checked: "
+            f"{', '.join(candidate_only)}"
         )
     missing = [r for r in rows if not r["run_ref"]]
     elsewhere = [r for r in missing if r.get("other_taxonomy_runs")]

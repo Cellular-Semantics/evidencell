@@ -406,6 +406,7 @@ def at_landing(accession: str, runs_root: Path | None = None) -> list[dict]:
 
 def _declaring_nodes(hits: list[dict]) -> dict[tuple, list[str]]:
     """(dataset, source label) → lit nodes declaring it in at_source_sets."""
+    from evidencell.cell_sets import curated_at_source_sets
     from evidencell.kb_index import get_index
 
     wanted = {(h["source_dataset_accession"], h["source_label"]) for h in hits}
@@ -414,7 +415,7 @@ def _declaring_nodes(hits: list[dict]) -> dict[tuple, list[str]]:
         for record in records:
             if record.is_stub:
                 continue
-            for entry in record.node.get("at_source_sets") or []:
+            for entry in curated_at_source_sets(record.node):
                 key = (entry.get("dataset_accession"), entry.get("source_label"))
                 if key in wanted:
                     found.setdefault(key, []).append(node_id)
