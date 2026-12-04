@@ -34,7 +34,7 @@ nodes:
           - ref: "PMID:38427564"
             method: "scRNA-seq + spatial transcriptomics + multiplexed FISH"
             scope: "adult mouse ATN — three discrete excitatory clusters corresponding to AD, AV, AM"
-            quote_key: "268122794_e9176ba6"
+            quote_key: "268122794_b4b3744b"
           - ref: "PMID:40593635"
             method: "statement in source (introduction)"
             scope: "adult mouse — ATN encompass AD, AV and AM"
@@ -52,11 +52,53 @@ nodes:
           - ref: "PMID:38427564"
             method: "scRNA-seq + spatial transcriptomics + multiplexed FISH"
             scope: "adult mouse — discrete excitatory cluster corresponding to AM"
-            quote_key: "268122794_e9176ba6"
+            quote_key: "268122794_b4b3744b"
           - ref: "https://doi.org/10.1101/2025.09.30.679413"
             method: "MERFISH (ABC Atlas) registered to CCFv3"
             scope: "adult mouse AM — composed of discrete transcriptomic subdomains"
             quote_key: "282311854_6f08b319"
+      - id: MBA:31
+        label: "Anterior cingulate area"
+        name_in_source: "anterior cingulate cortex (ACC)"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:35240879"
+            method: "rabies-based monosynaptic retrograde tracing from ACC"
+            scope: "adult mouse — AM projects directly to ipsilateral ACC with dense labelling (IAM and AD moderate; IAD and AV light)"
+            quote_key: "247229260_7ec23ad0"
+            added_by: "evidence_extraction_anteromedial_thalamic_nucleus_excitatory_neuron_20261204"
+          - ref: "PMID:32964131"
+            method: "anterograde eGFP viral tracing from AM"
+            scope: "rat — injections centred in AM; fibres terminate in layers 1 and 4-6 of dorsal (Cg1) and ventral (Cg2) anterior cingulate cortex"
+            quote_key: "221820655_5a8f0728"
+            added_by: "evidence_extraction_anteromedial_thalamic_nucleus_excitatory_neuron_20261204"
+            notes: "The quote's subject ('they') is the AM fibres of cases 215#1, 215#12 and 218#1R (checked against the surrounding snippet text). The next sentence reports a light AM projection to layer 1 of retrosplenial granular b cortex."
+          - ref: "PMID:7823153"
+            method: "statement in source citing earlier tract-tracing studies (Domesick 1972; Beckstead 1976)"
+            scope: "rat — AM projects only to anterior cingulate, unlike AV and AD (retrosplenial granular cortex)"
+            quote_key: "18821193_aaf01406"
+            added_by: "evidence_extraction_anteromedial_thalamic_nucleus_excitatory_neuron_20261204"
+            notes: "'Only' conflicts with later tracing that finds AM projections to retrosplenial cortex (see the MBA:254 entry)."
+          - ref: "PMID:30833890"
+            method: "systematic review of tract-tracing studies"
+            scope: "mammals (rodent and primate studies) — AM terminations in ACC only"
+            quote_key: "67007873_e025271f"
+            added_by: "evidence_extraction_anteromedial_thalamic_nucleus_excitatory_neuron_20261204"
+      - id: MBA:254
+        label: "Retrosplenial area"
+        name_in_source: "retrosplenial cortex (RSC)"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:35330554"
+            method: "DiI retrograde tracing from retrosplenial cortex"
+            scope: "P14 rat — retrogradely labelled projection neurons in AD, AV and AM (target reported jointly for the three nuclei)"
+            quote_key: "247677441_723fabbe"
+            added_by: "evidence_extraction_anteromedial_thalamic_nucleus_excitatory_neuron_20261204"
+          - ref: "https://doi.org/10.1101/2025.06.24.661247"
+            method: "brain-wide input mapping (retrograde tracing from RSC)"
+            scope: "adult mouse — AM and AV project preferentially to distinct anteroposterior RSC regions"
+            quote_key: "279594355_d6d4f4fb"
+            added_by: "evidence_extraction_anteromedial_thalamic_nucleus_excitatory_neuron_20261204"
     nt_type:
       name_in_source: "glutamatergic"
       cl_terms:
@@ -68,6 +110,37 @@ nodes:
           method: "embryonic scRNA-seq lineage trajectories"
           scope: "developing mouse — glutamatergic thalamic nuclei incl. AD/AV/AM differentiate first"
           quote_key: "254404676_7a6fba23"
+        - ref: "PMID:32132227"
+          method: "review (statement in source)"
+          scope: "rodent anterior thalamic nuclei (AV, AD and AM) — local GABAergic and glutamatergic thalamocortical neurons (reported for the ATN as a whole)"
+          quote_key: "212418354_a6d63cfa"
+          added_by: "evidence_extraction_anteromedial_thalamic_nucleus_excitatory_neuron_20261204"
+    electrophysiology:
+      description: >
+        In vivo (rat): theta-rhythmic firing is rare in AM — about 6% of AM
+        cells fire rhythmically with theta, against 75% in AV. In anaesthetised
+        rats AM contains theta-responsive cells, but not the theta-synchronous
+        bursting cells seen in AV, and one study could not record
+        theta-modulated cells in AM under urethane. Overall AM
+        electrophysiology is poorly characterised; no intrinsic (slice)
+        electrophysiology reported.
+      sources:
+        - ref: "PMID:25195980"
+          method: "review citing in vivo single-unit recording (Albo et al. 2003)"
+          scope: "rat — 6% of AM cells show rhythmic theta firing (75% in AV)"
+          quote_key: "9155344_32ff9548"
+          added_by: "evidence_extraction_anteromedial_thalamic_nucleus_excitatory_neuron_20261204"
+        - ref: "PMID:33309908"
+          method: "review citing in vivo single-unit recording (Vertes et al. 2001)"
+          scope: "anaesthetised rat — theta-responsive cells across AD, AV and AM; only AV cells fired in bursts synchronous with theta"
+          quote_key: "227943214_f6409b52"
+          added_by: "evidence_extraction_anteromedial_thalamic_nucleus_excitatory_neuron_20261204"
+        - ref: "PMID:24009563"
+          method: "review citing in vivo single-unit recording (Vertes et al. 2001)"
+          scope: "urethane-anaesthetised rat — theta-modulated cells not recorded in AM or AD, as opposed to AV"
+          quote_key: "8320008_12b6d698"
+          added_by: "evidence_extraction_anteromedial_thalamic_nucleus_excitatory_neuron_20261204"
+          notes: "Cites the same study (Vertes et al. 2001) as PMID:33309908 but reports no theta-modulated AM cells, where 33309908 reports theta-responsive cells in all three nuclei; the difference is probably theta-modulated (bursting) versus theta-responsive (rate) cells."
     morphology:
       description: >
         Dendrites: AM dendritic arbors are longer and more branched than those
@@ -87,7 +160,7 @@ nodes:
         - ref: "PMID:33069688"
           method: "review (tract tracing literature)"
           scope: "rodent anterior thalamic nuclei"
-          quote_key: "222415014_940c3e08"
+          quote_key: "222415014_bd556e0b"
         - ref: "PMID:27539453"
           method: "retrograde tracing from ACC/MCC"
           scope: "adult mouse"
@@ -184,7 +257,9 @@ nodes:
       (PMID:23504917). AM (with VAL) provides thalamic synaptic input to
       callosal OPCs underlying motor cortex (PMID:31625910).
 
-      ELECTROPHYSIOLOGY: none reported for AM neurons.
+      ELECTROPHYSIOLOGY: no intrinsic (slice) electrophysiology reported for
+      AM neurons; in vivo theta-rhythmic firing is rare in AM (see the
+      electrophysiology block, added by evidence extraction 2026-12-04).
 
       SPECIES: cited evidence mixes mouse and rat; species left null.
 

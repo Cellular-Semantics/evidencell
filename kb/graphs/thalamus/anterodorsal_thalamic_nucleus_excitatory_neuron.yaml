@@ -34,7 +34,7 @@ nodes:
           - ref: "PMID:38427564"
             method: "scRNA-seq + spatial transcriptomics + multiplexed FISH"
             scope: "adult mouse ATN — three discrete excitatory clusters corresponding to AD, AV, AM"
-            quote_key: "268122794_e9176ba6"
+            quote_key: "268122794_b4b3744b"
           - ref: "PMID:40593635"
             method: "statement in source (introduction)"
             scope: "adult mouse — ATN encompass AD, AV and AM"
@@ -52,11 +52,57 @@ nodes:
           - ref: "PMID:38427564"
             method: "scRNA-seq + spatial transcriptomics + multiplexed FISH"
             scope: "adult mouse — discrete excitatory cluster corresponding to AD"
-            quote_key: "268122794_e9176ba6"
+            quote_key: "268122794_b4b3744b"
           - ref: "https://doi.org/10.1101/2023.05.01.538832"
             method: "Epi-Retro-Seq"
             scope: "adult mouse — RSP-projecting cluster 47 annotated as AD"
-            quote_key: "258464391_5a791974"
+            quote_key: "258464391_c47aa665"
+      - id: MBA:254
+        label: "Retrosplenial area"
+        name_in_source: "retrosplenial cortex (RSC)"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:30833890"
+            method: "review of tract-tracing studies"
+            scope: "rodent — AD terminations in RSC (AV in PCC and RSC; AM in ACC only)"
+            quote_key: "67007873_e025271f"
+            added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
+          - ref: "PMID:35330554"
+            method: "DiI retrograde tracing from retrosplenial cortex"
+            scope: "P14 rat — retrogradely labelled projection neurons in AD, AV and AM (target reported jointly for the three nuclei)"
+            quote_key: "247677441_723fabbe"
+            added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
+          - ref: "https://doi.org/10.1101/2025.06.24.661247"
+            method: "retrograde tracing from RSC"
+            scope: "mouse — strong ATN projections to RSC from AM, AV and AD (reported jointly)"
+            quote_key: "279594355_00b50b1e"
+            added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
+          - ref: "PMID:39814996"
+            method: "viral retrograde input tracing from intermediate RSP"
+            scope: "mouse — AV and AD form one anterolateral thalamic cluster of inputs to RSP (reported jointly)"
+            quote_key: "275580744_c286aae0"
+            added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
+      - id: MBA:1037
+        label: "Postsubiculum"
+        name_in_source: "postsubiculum"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:33069688"
+            method: "review of tract-tracing studies"
+            scope: "rodent AD — reciprocal connections with postsubiculum and presubiculum"
+            quote_key: "222415014_223ae163"
+            added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
+            notes: "The same quote names presubiculum as a reciprocal partner; not recorded as a separate location from this one quote."
+      - id: MBA:31
+        label: "Anterior cingulate area"
+        name_in_source: "anterior cingulate cortex (ACC)"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:35240879"
+            method: "rabies-based monosynaptic retrograde tracing from ACC"
+            scope: "adult mouse — AD moderately labelled after ACC injections (IAM moderate; IAD and AV light)"
+            quote_key: "247229260_d4a26691"
+            added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
     nt_type:
       name_in_source: "glutamatergic"
       cl_terms:
@@ -68,6 +114,12 @@ nodes:
           method: "embryonic scRNA-seq lineage trajectories"
           scope: "developing mouse — glutamatergic thalamic nuclei incl. AD/AV/AM differentiate first"
           quote_key: "254404676_7a6fba23"
+        - ref: "PMID:32132227"
+          method: "review statement (cites primary studies; assay not given in quote)"
+          scope: "mammalian ATN (AV, AD, AM) — glutamatergic thalamocortical neurons alongside local GABAergic neurons"
+          quote_key: "212418354_a6d63cfa"
+          added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
+          notes: "Stated for the ATN as a whole; the local GABAergic neurons named in the same quote are not this node."
     defining_markers:
       - name_in_source: Htr2a
         symbol: Htr2a
@@ -77,7 +129,7 @@ nodes:
             marker_type: TRANSCRIPT
             method: "MERFISH + Thalamoseq RNA-seq re-analysis, confirmed by RNAScope FISH"
             scope: "adult mouse — AD expresses Htr2a more highly than all other thalamic nuclei"
-            quote_key: "281327532_26dbfa46"
+            quote_key: "281327532_1964f7ee"
     electrophysiology:
       description: >
         In vivo: the anterodorsal nucleus contains head-direction cells — more
@@ -89,6 +141,32 @@ nodes:
           method: "review (in vivo single-unit recording literature)"
           scope: "rodent anterior thalamic nuclei"
           quote_key: "9155344_6ed594e2"
+        - ref: "PMID:24009563"
+          method: "review (in vivo single-unit recording literature)"
+          scope: "rodent thalamus — largest proportions of HD cells in AD and LD, additional HD cells in AV"
+          quote_key: "8320008_9841aca5"
+          added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
+        - ref: "PMID:7823153"
+          method: "in vivo single-unit recording, freely moving animals"
+          scope: "adult rat ATN — ~60% of recorded ATN cells were head-direction cells, most localised to AD"
+          quote_key: "18821193_cd5d5686"
+          added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
+          notes: "'These cells' in the quote are the head-direction cells of the preceding sentence (~60% of recorded ATN units)."
+        - ref: "PMID:33309908"
+          method: "review (in vivo recording literature)"
+          scope: "rodent — AD the most extensively examined ATN nucleus electrophysiologically, with a high proportion of HD cells"
+          quote_key: "227943214_3cccf703"
+          added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
+        - ref: "PMID:33737105"
+          method: "review"
+          scope: "rodent AD — key node within the head-direction system"
+          quote_key: "232234714_d9f2f3a8"
+          added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
+        - ref: "PMID:37031198"
+          method: "statement in source (introduction, citing in vivo recording studies)"
+          scope: "mouse ADN — high percentage of HD neurons"
+          quote_key: "247765871_4eddcf8f"
+          added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
     morphology:
       description: >
         Dendrites: AD neurons extend their dendritic arbor asymmetrically, in
@@ -107,6 +185,16 @@ nodes:
           method: "dual retrograde tracing (collateral analysis)"
           scope: "rat anterior thalamic nuclei"
           quote_key: "252197625_57f7cb82"
+        - ref: "PMID:32964131"
+          method: "anterograde viral tract tracing (cingulum bundle fibre routes)"
+          scope: "rat and mouse — most AD cortical efferents leave the thalamus laterally and posteriorly and join the cingulum bundle near the level of the nucleus"
+          quote_key: "221820655_cae86913"
+          added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
+        - ref: "PMID:34170817"
+          method: "anterograde axon labelling + slice optogenetics in RSG"
+          scope: "mouse — ADAV axons and terminal arbors laminate in the uppermost sublamina of RSG layer 1 (AD and AV labelled together)"
+          quote_key: "221823772_bc42661a"
+          added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
     cl_mapping:
       cl_term:
         id: CL:4023068
