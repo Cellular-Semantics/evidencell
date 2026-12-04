@@ -1,0 +1,95 @@
+id: GSE145273
+record_type: Dataset
+accessions:
+- GEO:GSE145273
+- SCP:SCP344
+describing_paper: PMID:32699411
+authors:
+- Yinqing Li
+- Violeta G. Lopez-Huerta
+- et al.
+year: 2020
+title: Distinct subnetworks of the thalamic reticular nucleus
+assay: Smart-seq2-style plate snRNA-seq (Nextera XT, NextSeq 500); values ln(TPM+1)
+species: NCBITaxon:10090
+n_cells: 1687
+dissection:
+- id: UBERON:0001903
+  label: thalamic reticular nucleus
+  name_in_source: tdTomato+ TRN micro-dissected from Pvalb-tdTomato mice
+  sources:
+  - ref: PMID:32699411
+    method: TRN micro-dissected from Pvalb-tdTomato mice; 1,687 nuclei
+    scope: adult female mouse TRN, Smart-seq2 snRNA-seq
+    quote_key: 220696191_f3beff4f
+  - ref: PMID:32699411
+    method: fluorescence-aided micro-dissection from 250 um slices
+    scope: adult female mouse TRN, Smart-seq2 snRNA-seq
+    quote_key: 220696191_4dfca9de
+labelsets:
+- name: source_file
+  kind: OBSERVATION
+  origin: AUTHOR
+  meaning: 'Which GEO matrix the nucleus is in: TRN (1,687 columns), nonTRN (thalamus and GPe controls,
+    871), patch (Patch-seq, 95).'
+  sources:
+  - ref: PMID:32699411
+    method: TRN and control dissections
+    scope: adult female mouse TRN, Smart-seq2 snRNA-seq
+    quote_key: 220696191_4dfca9de
+  - ref: PMID:32699411
+    method: 'control dissections: thalamus and globus pallidus'
+    scope: adult female mouse TRN, Smart-seq2 snRNA-seq
+    quote_key: 220696191_9967cc71
+  - ref: PMID:32699411
+    method: Patch-seq of TRN neurons
+    scope: Pvalb-tdTomato slices, P25-30
+    quote_key: 220696191_182ad28d
+  notes: 'Not a metadata column: the file a nucleus was deposited in. The sort gate was a nuclear dye
+    (and NeuN in one batch), not tdTomato (quote 220696191_282846c5), so the TRN set is a whole dissection,
+    not a driver-selected set, and is not a cell-set node. Per-dissection counts for the controls are
+    not in the paper.'
+- name: scp344_cell
+  kind: CLUSTER
+  origin: AUTHOR
+  taxonomy_id: GSE145273
+  meaning: 'Membership of the authors'' Gad2+ Pvalb+ TRN cluster (the SCP344 cell list): value ''TRN Pvalb+''.'
+  sources:
+  - ref: PMID:32699411
+    method: 671 TRN neurons = the Pvalb+ cluster within the Gad2+ clustering
+    scope: adult female mouse TRN, Smart-seq2 snRNA-seq
+    quote_key: 220696191_b7eca63f
+- name: Type
+  kind: CLUSTER
+  origin: AUTHOR
+  taxonomy_id: GSE145273
+  parent_labelset: scp344_cell
+  meaning: 'SCP344 per-nucleus annotation: Spp1+, Ecel1+, DP, DN.'
+  sources:
+  - ref: PMID:32699411
+    method: segments assigned by whether Spp1 or Ecel1 is expressed
+    scope: adult female mouse TRN, Smart-seq2 snRNA-seq
+    quote_key: 220696191_9b59d333
+  - ref: PMID:32699411
+    method: no distinct subtypes; a gradient
+    scope: adult female mouse TRN, Smart-seq2 snRNA-seq
+    quote_key: 220696191_0771aa24
+  notes: Author-deposited but assigned from two genes' expression, not by clustering; the on/off threshold
+    is not stated in the paper. SCP344 cell names are offset one row against Type (research/thalamus/annotation_transfer/li2020_trn/README.md).
+data_files:
+- relpath: inputs/datasets/GSE145273_li2020/GSE145273_TPM.TRN.tsv.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE145nnn/GSE145273/suppl/GSE145273_TPM.TRN.tsv.gz
+  keyed_by: gene_symbol
+  normalisation: ln(TPM+1) (named TPM)
+- relpath: inputs/datasets/GSE145273_li2020/GSE145273_TPM.nonTRN.tsv.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE145nnn/GSE145273/suppl/GSE145273_TPM.nonTRN.tsv.gz
+  keyed_by: gene_symbol
+  normalisation: ln(TPM+1) (named TPM)
+- relpath: inputs/datasets/GSE145273_li2020/GSE145273_TPM.patch.tsv.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE145nnn/GSE145273/suppl/GSE145273_TPM.patch.tsv.gz
+  keyed_by: gene_symbol
+  normalisation: ln(TPM+1) (named TPM)
+scope_note: 'Observation: source_file (dissection; Patch-seq). Clusters: the TRN Pvalb+ cluster and its
+  Type segments (small taxonomy GSE145273). No cell-set nodes: the only observation is a whole dissection.
+  Projection and core/shell position were measured in other animals, never on the sequenced nuclei.'
+notes: Female mice 13-15 weeks (quote 220696191_4dfca9de).

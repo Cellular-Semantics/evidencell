@@ -1,0 +1,201 @@
+dataset_id: GSE133912
+nodes:
+- id: phillips2019_motor
+  name: Phillips 2019 thalamic neurons retrogradely labelled from motor cortex
+  definition_basis: SELECTED_CELL_SET
+  species: &id001
+    id: NCBITaxon:10090
+    label: Mus musculus
+    name_in_source: mouse
+  cell_set:
+    kind: LABEL
+    dataset_accession: GEO:GSE133912
+    labelset: Projection
+    label: Motor
+  identification:
+    basis:
+    - RETROGRADE_LABEL
+    sources: &id002
+    - ref: PMID:31527803
+      method: 'Methods: retrograde viral or tracer injection into the projection field'
+      scope: adult mouse thalamus, retrogradely labelled single cells (manual picking, 3' UMI)
+      quote_key: 202579938_fb2109fd
+    - ref: PMID:31527803
+      method: 'Methods: retrogradely labelled cells isolated and collected individually'
+      scope: adult mouse thalamus, retrogradely labelled single cells (manual picking, 3' UMI)
+      quote_key: 202579938_717ed27e
+    - ref: PMID:31527803
+      method: 'Methods: only the major projection complex collected; midline avoided'
+      scope: adult mouse thalamus, retrogradely labelled single cells (manual picking, 3' UMI)
+      quote_key: 202579938_9ec9148a
+    - ref: PMID:31527803
+      method: 'Methods: single-cell dissections not matched to pooled; motor midline not dissected'
+      scope: adult mouse thalamus, retrogradely labelled single cells (manual picking, 3' UMI)
+      quote_key: 202579938_1e301e96
+    notes: Tracer per system and the exact cortical area are not stated. Only the major thalamic projection
+      complex was collected, so the set is not every thalamic neuron projecting there.
+  label_origin: AUTHOR
+  runs:
+  - run_id: at_run_20261115_phillips2019_projection_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+  notes: '484 cells (477 after is_ODC removal, which the AT runs use). Batches: 2017-10-06 165, 2017-06-12
+    156, 2/21/2018 154, NA 9.'
+- id: phillips2019_somatosensory
+  name: Phillips 2019 thalamic neurons retrogradely labelled from somatosensory cortex
+  definition_basis: SELECTED_CELL_SET
+  species: *id001
+  cell_set:
+    kind: LABEL
+    dataset_accession: GEO:GSE133912
+    labelset: Projection
+    label: Somatosensory
+  identification:
+    basis:
+    - RETROGRADE_LABEL
+    sources: *id002
+    notes: Tracer per system and the exact cortical area are not stated. Only the major thalamic projection
+      complex was collected, so the set is not every thalamic neuron projecting there.
+  label_origin: AUTHOR
+  runs:
+  - run_id: at_run_20261115_phillips2019_projection_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+  notes: '285 cells (282 after is_ODC removal, which the AT runs use). Batches: 2017-10-06 285.'
+- id: phillips2019_visual
+  name: Phillips 2019 thalamic neurons retrogradely labelled from visual cortex
+  definition_basis: SELECTED_CELL_SET
+  species: *id001
+  cell_set:
+    kind: LABEL
+    dataset_accession: GEO:GSE133912
+    labelset: Projection
+    label: Visual
+  identification:
+    basis:
+    - RETROGRADE_LABEL
+    sources: *id002
+    notes: Tracer per system and the exact cortical area are not stated. Only the major thalamic projection
+      complex was collected, so the set is not every thalamic neuron projecting there.
+  label_origin: AUTHOR
+  runs:
+  - run_id: at_run_20261115_phillips2019_projection_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+  notes: '435 cells (429 after is_ODC removal, which the AT runs use). Batches: 2/21/2018 403, NA 32.'
+- id: phillips2019_auditory
+  name: Phillips 2019 thalamic neurons retrogradely labelled from auditory cortex
+  definition_basis: SELECTED_CELL_SET
+  species: *id001
+  cell_set:
+    kind: LABEL
+    dataset_accession: GEO:GSE133912
+    labelset: Projection
+    label: Auditory
+  identification:
+    basis:
+    - RETROGRADE_LABEL
+    sources: *id002
+    notes: Tracer per system and the exact cortical area are not stated. Only the major thalamic projection
+      complex was collected, so the set is not every thalamic neuron projecting there.
+  label_origin: AUTHOR
+  runs:
+  - run_id: at_run_20261115_phillips2019_projection_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+  notes: '380 cells (376 after is_ODC removal, which the AT runs use). Batches: 2017-10-06 158, 2017-06-12
+    149, 2/21/2018 69, NA 4.'
+- id: phillips2019_prefrontal
+  name: Phillips 2019 thalamic neurons retrogradely labelled from prefrontal cortex
+  definition_basis: SELECTED_CELL_SET
+  species: *id001
+  cell_set:
+    kind: LABEL
+    dataset_accession: GEO:GSE133912
+    labelset: Projection
+    label: Prefrontal
+  identification:
+    basis:
+    - RETROGRADE_LABEL
+    sources: *id002
+    notes: Tracer per system and the exact cortical area are not stated. Only the major thalamic projection
+      complex was collected, so the set is not every thalamic neuron projecting there.
+  label_origin: AUTHOR
+  runs:
+  - run_id: at_run_20261115_phillips2019_projection_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+  notes: '388 cells (388 after is_ODC removal, which the AT runs use). Batches: 2017-10-06 170, 2017-06-12
+    138, 2/21/2018 74, NA 6.'
+- id: phillips2019_cortex_projecting
+  name: Phillips 2019 thalamic neurons projecting to any of five cortical systems
+  definition_basis: SELECTED_CELL_SET
+  species: *id001
+  cell_set:
+    kind: ANY_OF
+    dataset_accession: GEO:GSE133912
+    members:
+    - kind: LABEL
+      dataset_accession: GEO:GSE133912
+      labelset: Projection
+      label: Motor
+    - kind: LABEL
+      dataset_accession: GEO:GSE133912
+      labelset: Projection
+      label: Somatosensory
+    - kind: LABEL
+      dataset_accession: GEO:GSE133912
+      labelset: Projection
+      label: Visual
+    - kind: LABEL
+      dataset_accession: GEO:GSE133912
+      labelset: Projection
+      label: Auditory
+    - kind: LABEL
+      dataset_accession: GEO:GSE133912
+      labelset: Projection
+      label: Prefrontal
+  identification:
+    basis:
+    - RETROGRADE_LABEL
+    sources: *id002
+  label_origin: DERIVED_GROUPING
+  grouping_rationale:
+    basis:
+    - CURATOR_JUDGEMENT
+    notes: All five projection sets pooled to stand for cortex-projecting thalamic relay neurons in general.
+      The pool is the whole query of the pooled AT run, so its purity there is 1 by construction.
+  runs:
+  - run_id: at_run_20261127_phillips2019_pooled_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: cortex-projecting TC (all 5 systems)
+  notes: 1,972 cells; the pooled AT run scores the 1,952 that are not is_ODC.
+- id: phillips2019_som2_mot2
+  name: Phillips 2019 clusters Som_2 and Mot_2 pooled (Po-like in WMBv1)
+  definition_basis: SELECTED_CELL_SET
+  species: *id001
+  cell_set:
+    kind: ANY_OF
+    dataset_accession: GEO:GSE133912
+    members:
+    - kind: LABEL
+      dataset_accession: GEO:GSE133912
+      labelset: cluster
+      label: Som_2
+    - kind: LABEL
+      dataset_accession: GEO:GSE133912
+      labelset: cluster
+      label: Mot_2
+  label_origin: DERIVED_GROUPING
+  grouping_rationale:
+    basis:
+    - FROM_RESULTS
+    runs:
+    - at_run_20261115_phillips2019_syscluster_mmc_wmbv1
+    - de_run_20261204_phillips2019_cellsets_de
+    notes: 'Som_2 (S1-projecting) and Mot_2 (M1-projecting) both land mainly on WMBv1 CLUS 2663 (MERFISH:
+      posterior complex 0.68) and split its purity between them (0.52 / 0.47). Within the 2017-10-06 library
+      batch, som_2 vs mot_2 has no DE gene at padj <= 0.01. The pooled run''s purity (0.99) is high by
+      construction: read it beside the members.'
+  runs:
+  - run_id: at_run_20261204_phillips2019_polike_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: Som_2+Mot_2 (Po-like, pooled)
+  notes: '284 cells (132 + 152). Not cleanly Po by expression: against GSE133911 nucleus pools they sit
+    between VB and PO (research/thalamus/cellsets_20261204/review.md, Po vs VPM).'
+notes: Thalamus cell-set backfill, 2026-12-04 (research/thalamus/cellsets_20261204/).

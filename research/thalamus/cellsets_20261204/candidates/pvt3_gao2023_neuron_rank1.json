@@ -1,0 +1,370 @@
+{
+  "classical_node_id": "pvt3_gao2023_neuron",
+  "classical_node_name": "PVT3 (Gao 2023) antero-lateral PVT Npffr1+ glutamatergic neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 1,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Npffr1": {
+      "method": "PINNED_ID",
+      "symbol": "Npffr1",
+      "ncbi_gene_id": "NCBIGene:237362"
+    },
+    "Insrr": {
+      "method": "PINNED_ID",
+      "symbol": "Insrr",
+      "ncbi_gene_id": "NCBIGene:23920"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUPT_0645",
+      "label": "0645 PVT-PT Ntrk1 Glut_3",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_149",
+      "discovery_score": {
+        "score": 10,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 5,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:149",
+              "nt_type=glutamatergic (inferred)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Npffr1",
+            "val": 2.2535082007787532,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.981
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Insrr",
+            "val": 2.7925369508502365,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.981
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.606,
+        "region_fraction_100um": 0.756,
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.5913692061800746,
+          "n_cells": 555,
+          "target_level": "supertype",
+          "target_name": "0645 PVT-PT Ntrk1 Glut_3",
+          "score": 3
+        }
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "Npffr1",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 2.254,
+          "sibling_pct": 0.917
+        },
+        {
+          "gene": "Insrr",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 2.793,
+          "sibling_pct": 0.917
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0647",
+      "label": "0647 PVT-PT Ntrk1 Glut_5",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_149",
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 5,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:149",
+              "nt_type=glutamatergic (inferred)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Npffr1",
+            "val": 1.570529688809055,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.923
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Insrr",
+            "val": 0.6354541421044755,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.923
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.655,
+        "region_fraction_100um": 0.837,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0644",
+      "label": "0644 PVT-PT Ntrk1 Glut_2",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_149",
+      "discovery_score": {
+        "score": 4,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 5,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:149",
+              "nt_type=glutamatergic (inferred)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Npffr1",
+            "val": 0.33891224451361074,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.707,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.5
+              }
+            ],
+            "coverage": 0.5
+          },
+          {
+            "gene": "Insrr",
+            "val": 0.48141639502273825,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.866,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.904
+              }
+            ],
+            "coverage": 0.75
+          }
+        ],
+        "region_fraction": 0.692,
+        "region_fraction_100um": 0.844,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0720",
+      "label": "0720 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut_3",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_168",
+      "discovery_score": {
+        "score": 3,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 5,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:149",
+              "nt_type=glutamatergic (inferred)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Npffr1",
+            "val": 0.4509058478496528,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.949,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.577
+              }
+            ],
+            "coverage": 0.9
+          },
+          {
+            "gene": "Insrr",
+            "val": 0.37172116225790874,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.775,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.865
+              }
+            ],
+            "coverage": 0.6
+          }
+        ],
+        "region_fraction": 0.126,
+        "region_fraction_100um": 0.329,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "Insrr",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 0.372,
+          "sibling_pct": 0.958
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0637",
+      "label": "0637 LH Pou4f1 Sox1 Glut_1",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_146",
+      "discovery_score": {
+        "score": 3,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 5,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:149",
+              "nt_type=glutamatergic (inferred)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Npffr1",
+            "val": 1.30153394215774,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.707,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.885
+              }
+            ],
+            "coverage": 0.5
+          },
+          {
+            "gene": "Insrr",
+            "val": 0.76210101725195,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.942
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.007,
+        "region_fraction_100um": 0.16,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}

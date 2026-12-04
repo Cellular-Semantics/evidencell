@@ -1,0 +1,46 @@
+id: at_run_20261204_phillips2019_polike_mmc_wmbv1
+record_type: AnnotationTransferRun
+source_dataset_accession: GEO:GSE133912
+source_cluster_label: 'Phillips et al. 2019 (PMID:31527803) cells of GEO:GSE133912 labelled by per-projection
+  cluster, with Som_2 and Mot_2 pooled. 1,952 cells (is_ODC removed). Labels (cells): Som_2+Mot_2 (Po-like,
+  pooled) (284), Aud_2 (212), Vis_2 (193), Mot_3 (159), Vis_3 (135), Pfr_2 (134), Pfr_3 (113), Aud_1 (101),
+  Vis_1 (101), Mot_1 (97), Pfr_4 (97), Som_1 (90), Mot_4 (69), Aud_3 (63), Som_3 (60), Pfr_1 (44).'
+source_species: NCBITaxon:10090
+target_atlas: WMBv1
+target_taxonomy_id: CCN20230722
+target_species: NCBITaxon:10090
+method: 'Re-score of the MapMyCells output of at_run_20261115_phillips2019_projection_mmc_wmbv1 (kb/annotation_transfer_runs/at_run_20261115_phillips2019_projection_mmc_wmbv1/mmc_results.csv)
+  on new labels with `just at-score` (bootstrap 0.8). No new mapping. Parent method: MapMyCells local
+  (cell_type_mapper v1.7.5, hierarchical, default parameters, raw normalization, 100 bootstrap iterations)
+  via `annotation-transfer map-local`. Query gene symbols remapped to Ensembl IDs with conf/gene_mapping_CCN20230722.tsv
+  (22,169 of 36,679 symbols mapped to unique Ensembl IDs). 20 is_ODC (oligodendrocyte-contaminated, unclustered)
+  cells removed as in the paper -> 1,952 cells. F1 scored with `annotation-transfer score` at bootstrap
+  threshold 0.8 against labels_projection.json.'
+tool_version: cell_type_mapper v1.7.5
+code_reference: https://github.com/AllenInstitute/cell_type_mapper
+bootstrap_threshold: 0.8
+n_cells_total: 1972
+n_cells_after_filter: 1952
+atlas:
+  taxonomy_id: CCN20230722
+  pseudobulk_source: conf/mapmycells/CCN20230722/precomputed_stats.h5
+  sha256: b21ca985652fb25f9608f99005139a40757133a76fbe845ae5b175c5c26a447b
+script:
+  relpath: scripts/make_at_run.py
+  python_version: '>=3.12'
+  packages:
+  - pandas
+  - pyyaml
+  git_repo_url: https://github.com/Cellular-Semantics/evidencell
+  git_commit: branch content/thalamus-cell-sets (2026-12-04)
+output:
+  relpath: f1_matrix.csv
+  format: csv
+caveats: '(1) FROM_RESULTS pooling: Som_2 (S1-projecting) and Mot_2 (M1-projecting) were pooled because
+  both land mainly on WMBv1 2663 TH Prkcd Grin2c Glut_6 (MERFISH: Posterior complex 0.68) in at_run_20261115_phillips2019_syscluster_mmc_wmbv1.
+  Read the pooled row beside the members'' rows in that run, never alone. (2) Purity counts the other
+  15 clusters as off-target; Som_2 and Mot_2 were each the main other contributor to 2663, so pooling
+  raises purity by construction. (3) Batch: Som_2 is all 2017-10-06; Mot_2 is 97/152 2017-10-06, 40 2/21/2018,
+  12 2017-06-12, 3 NA. (4) Shares mmc_results.csv with the parent run.'
+metadata: parent_run=at_run_20261115_phillips2019_projection_mmc_wmbv1; mmc_results=kb/annotation_transfer_runs/at_run_20261115_phillips2019_projection_mmc_wmbv1/mmc_results.csv;
+  labels=labels_polike.json; label_distribution=label_distribution.tsv; spec=scripts/run_spec.yaml
