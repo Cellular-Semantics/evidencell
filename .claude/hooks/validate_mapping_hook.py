@@ -85,9 +85,7 @@ try:
     from evidencell.de_runs import check_de_sources  # noqa: E402
     from evidencell.rrid import check_antibody_rrids  # noqa: E402
     from evidencell.at_runs import check_at_consistency  # noqa: E402
-    from evidencell.cell_sets import (  # noqa: E402
-        CellSetError, check_dataset_file, check_source_nodes,
-    )
+    from evidencell.cell_sets import check_dependents, check_kb_file  # noqa: E402
     from evidencell.paths import at_run_index_path  # noqa: E402
     from evidencell.references import store_exists  # noqa: E402
 except ImportError as exc:
@@ -649,13 +647,18 @@ def main():
 
         # 3b''. Dataset records and cell-set nodes under kb/datasets/{id}/
         # (#317): labelset kinds, how each set's cells were chosen, within,
-        # grouping rationale, runs. And source_node on at_source_sets resolves.
+        # grouping rationale, runs. In graphs: source_node resolves, and no
+        # cell-set node is defined there. And the files that depend on this
+        # one still pass (cell sets beside a dataset; source_node references
+        # to a cell-set node).
         if isinstance(doc, dict):
+            # Any exception blocks: a crashed hook exits 1, which Claude Code
+            # treats as non-blocking, so the edit would go through unchecked.
             try:
-                cs_errors = (check_dataset_file(doc, file_path, inferred_root)
-                             + check_source_nodes(doc, inferred_root))
-            except CellSetError as exc:
-                cs_errors = [str(exc)]
+                cs_errors = (check_kb_file(doc, file_path, inferred_root)
+                             + check_dependents(doc, file_path, inferred_root))
+            except Exception as exc:  # noqa: BLE001
+                cs_errors = [f"cell-set checks could not run: {type(exc).__name__}: {exc}"]
             if cs_errors:
                 print("Cell-set errors:", file=sys.stderr)
                 for e in cs_errors:

@@ -58,10 +58,6 @@ class KbIndex:
     by_lit: dict[str, list[str]] = field(default_factory=dict)
     by_region: dict[str, list[str]] = field(default_factory=dict)
     stubs_by_accession: dict[str, list[NodeRecord]] = field(default_factory=dict)
-    # Cell-set nodes from kb/datasets/{dataset_id}/cell_sets.yaml (#317). Kept
-    # apart from `nodes`: they are not lit types, have no region, and are
-    # never mapped. Lists, so an id defined twice stays visible.
-    cell_sets: dict[str, list[NodeRecord]] = field(default_factory=dict)
     files: tuple[Path, ...] = ()
 
 
@@ -91,26 +87,15 @@ def _kb_dir() -> Path:
     return paths.repo_root() / "kb" / "graphs"
 
 
-def _cell_set_files(kb_dir: Path) -> list[Path]:
-    datasets = kb_dir.parent / "datasets"
-    return sorted(datasets.glob("*/cell_sets.yaml")) if datasets.is_dir() else []
-
-
 def get_index() -> KbIndex:
-    """Return the index for the current state of kb/graphs and kb/datasets cell sets,
-    rebuilding if needed."""
+    """Return the index for the current state of kb/graphs, rebuilding if needed."""
     global _CACHE
     kb_dir = _kb_dir()
     files = sorted(kb_dir.rglob("*.yaml")) if kb_dir.exists() else []
-    cs_files = _cell_set_files(kb_dir)
-    stamp = (str(kb_dir), tuple((str(f), f.stat().st_mtime_ns) for f in files + cs_files))
+    stamp = (str(kb_dir), tuple((str(f), f.stat().st_mtime_ns) for f in files))
     if _CACHE is not None and _CACHE[0] == stamp:
         return _CACHE[1]
     index = _build(kb_dir, files)
-    for cs_file in cs_files:
-        for node in _load(cs_file).get("nodes") or []:
-            if isinstance(node, dict) and node.get("id"):
-                index.cell_sets.setdefault(node["id"], []).append(NodeRecord(node, cs_file, False))
     _CACHE = (stamp, index)
     return index
 

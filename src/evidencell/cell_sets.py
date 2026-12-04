@@ -68,16 +68,26 @@ def labelset_kinds(dataset: dict) -> dict[str, str]:
             if isinstance(ls, dict) and ls.get("name")}
 
 
+# (taxonomy dir) -> ((path, mtime_ns) stamp, term ids); one hook call may ask many times.
+_TERM_CACHE: dict[str, tuple[tuple, set[str]]] = {}
+
+
 def taxonomy_term_ids(taxonomy_id: str, root: Path | None = None) -> set[str] | None:
     """Ids of a small taxonomy's terms, or None when the taxonomy isn't there."""
     tax_dir = (root or paths.repo_root()) / "kb" / "taxonomy" / taxonomy_id
     if not tax_dir.is_dir():
         return None
+    level_files = list(paths.iter_taxonomy_level_files(tax_dir))
+    stamp = tuple((str(f), f.stat().st_mtime_ns) for f in level_files)
+    cached = _TERM_CACHE.get(str(tax_dir))
+    if cached is not None and cached[0] == stamp:
+        return cached[1]
     ids: set[str] = set()
-    for level_file in paths.iter_taxonomy_level_files(tax_dir):
+    for level_file in level_files:
         with paths.open_taxonomy_yaml(level_file) as fh:
             data = yaml.safe_load(fh) or {}
         ids.update(n["id"] for n in data.get("nodes") or [] if isinstance(n, dict) and n.get("id"))
+    _TERM_CACHE[str(tax_dir)] = (stamp, ids)
     return ids
 
 
@@ -121,6 +131,16 @@ def _plain_kind(spec: dict, kinds: dict[str, str]) -> str:
     raise CellSetError(
         "a set needs an OBSERVATION labelset clause (a single cluster is a taxonomy "
         "term, and a TECHNICAL labelset only narrows another set).")
+
+
+def _leaf_kinds(spec: dict, kinds: dict[str, str]) -> set[str]:
+    """Kinds of a spec's non-union parts (the spec itself, or a union's members)."""
+    if spec.get("kind") == "ANY_OF":
+        return set().union(*(_leaf_kinds(m, kinds) for m in spec.get("members") or []))
+    try:
+        return {_plain_kind(spec, kinds)}
+    except CellSetError:
+        return set()
 
 
 def set_kind(cell_set: dict, dataset: dict) -> str:
@@ -207,9 +227,13 @@ def _accessions_in(spec: dict) -> set[str]:
 
 
 def _cluster_terms(spec: dict, dataset: dict) -> tuple[set[str], list[str]]:
-    """Small-taxonomy term ids of a non-union spec's CLUSTER clauses."""
+    """Small-taxonomy term ids of a spec's CLUSTER clauses; a union's are its members'."""
     by_name = {ls["name"]: ls for ls in dataset.get("labelsets") or [] if isinstance(ls, dict)}
     terms, errors = set(), []
+    for member in spec.get("members") or []:
+        member_terms, member_errors = _cluster_terms(member, dataset)
+        terms |= member_terms
+        errors += member_errors
     for labelset, label in _clauses(spec):
         ls = by_name.get(labelset) or {}
         if ls.get("kind") != "CLUSTER":
@@ -253,9 +277,10 @@ def check_node(node: dict, dataset: dict, root: Path | None = None) -> list[str]
     if kind in _OBSERVATION_KINDS and not node.get("identification"):
         err(f"is an {kind}: it needs identification (how the cells were chosen, with sources).")
     basis = set((node.get("identification") or {}).get("basis") or [])
-    if kind == OBSERVATION_SET and basis == {"ANATOMICAL_DISSECTION"}:
-        err("a whole dissection is not a cell-set node: dissection evidence is counts on "
-            "the clusters, and a dissection selects cells only within a cluster (within).")
+    if basis == {"ANATOMICAL_DISSECTION"} and OBSERVATION_SET in _leaf_kinds(cell_set, kinds):
+        err("a whole dissection is not a cell-set node, alone or in a union: dissection "
+            "evidence is counts on the clusters, and a dissection selects cells only "
+            "within a cluster (within).")
     if kind == CLUSTER_GROUPING and node.get("identification"):
         err("is a grouping of clusters: it has no identification; its members say what it is.")
     if node.get("label_origin") == "DERIVED_FROM_EXPRESSION":
@@ -263,25 +288,26 @@ def check_node(node: dict, dataset: dict, root: Path | None = None) -> list[str]
     if node.get("at_source_sets"):
         err("at_source_sets belong on classical nodes, which point at this node with source_node.")
 
-    # within names exactly the clusters a non-union set is restricted to.
+    # Every CLUSTER clause, members' included, names a small-taxonomy term;
+    # within names exactly those of a non-union set.
+    terms, term_errors = _cluster_terms(cell_set, dataset)
+    for e in term_errors:
+        err(e)
+    for term in sorted(terms):
+        taxonomy_id = term.split(":", 1)[0]
+        known = taxonomy_term_ids(taxonomy_id, root)
+        if known is None:
+            err(f"small taxonomy {taxonomy_id!r} (for {term!r}) is not under kb/taxonomy/.")
+        elif term not in known:
+            err(f"{term!r} is not a term of small taxonomy {taxonomy_id!r}.")
     if cell_set.get("kind") == "ANY_OF":
         if node.get("within"):
             err("within is for a set restricted to clusters; state the restriction on each member.")
     else:
-        terms, term_errors = _cluster_terms(cell_set, dataset)
-        for e in term_errors:
-            err(e)
         within = set(node.get("within") or [])
         if within != terms:
             err(f"within must name exactly the CLUSTER clauses' terms {sorted(terms)} "
                 f"(has {sorted(within)}).")
-        for term in sorted(terms):
-            taxonomy_id = term.split(":", 1)[0]
-            known = taxonomy_term_ids(taxonomy_id, root)
-            if known is None:
-                err(f"small taxonomy {taxonomy_id!r} (for {term!r}) is not under kb/taxonomy/.")
-            elif term not in known:
-                err(f"{term!r} is not a term of small taxonomy {taxonomy_id!r}.")
 
     rationale = node.get("grouping_rationale")
     if cell_set.get("kind") == "ANY_OF":
@@ -344,6 +370,9 @@ def check_node_runs(node: dict, dataset: dict, root: Path | None = None) -> list
                 errors.append(f"DE run {run_id!r}: an ANY_OF set is not a run cell set yet.")
                 continue
             manifest, _ = de_runs.read_run(run_dir)
+            if manifest.get("kind") != kind:
+                errors.append(f"run {run_id!r} is a {manifest.get('kind')} run, not {kind}.")
+                continue
             want = de_runs.canonical(cell_set)
             held = {de_runs.canonical(de_runs.run_cell_set_spec(manifest, cs["id"]))
                     for cs in manifest.get("cell_sets") or []}
@@ -371,8 +400,59 @@ def check_cell_set_collection(doc: dict, dataset: dict | None, dir_name: str | N
     return errors
 
 
+def _in_graphs(file_path: Path) -> bool:
+    parts = file_path.parts
+    return "kb" in parts and parts[parts.index("kb") + 1:][:1] == ("graphs",)
+
+
+def check_kb_file(doc: dict, file_path: Path, root: Path | None = None) -> list[str]:
+    """Hook / sweep entry point: the cell-set checks that apply to one KB file.
+
+    kb/datasets/{id}/ files against their dataset; any file's
+    at_source_sets[].source_node; and no cell-set node in a kb/graphs file."""
+    errors = check_dataset_file(doc, file_path, root) + check_source_nodes(doc, root)
+    if _in_graphs(file_path):
+        errors += [f"node {n.get('id')!r} is a {SELECTED} node: it belongs in "
+                   f"kb/datasets/{{dataset_id}}/{CELL_SETS_FILE}, not a graph file."
+                   for n in doc.get("nodes") or []
+                   if isinstance(n, dict) and n.get("definition_basis") == SELECTED]
+    return errors
+
+
+def check_dependents(doc: dict, file_path: Path, root: Path | None = None) -> list[str]:
+    """For the pre-edit hook: the files that depend on this one still pass with it.
+
+    dataset.yaml: the cell_sets.yaml beside it, checked against the new
+    dataset. cell_sets.yaml: no graph's source_node names a node this edit
+    removes or renames. (qc-content sweeps every file, so it needs neither.)"""
+    which = dataset_file_kind(file_path)
+    if which == "dataset":
+        cs_path = file_path.parent / CELL_SETS_FILE
+        if not cs_path.is_file():
+            return []
+        return [f"{CELL_SETS_FILE} beside it would fail: {m}" for m in
+                check_cell_set_collection(_read(cs_path), doc, file_path.parent.name, root)]
+    if which != "cell_sets" or not file_path.is_file():
+        return []
+    kept = {n.get("id") for n in doc.get("nodes") or [] if isinstance(n, dict)}
+    removed = {n.get("id") for n in _read(file_path).get("nodes") or []
+               if isinstance(n, dict) and n.get("id") not in kept}
+    if not removed:
+        return []
+    errors = []
+    graphs = (root or paths.repo_root()) / "kb" / "graphs"
+    for graph in sorted(graphs.rglob("*.yaml")) if graphs.is_dir() else []:
+        for node in _read(graph).get("nodes") or []:
+            for entry in (node.get("at_source_sets") or []) if isinstance(node, dict) else []:
+                if isinstance(entry, dict) and entry.get("source_node") in removed:
+                    errors.append(f"cell set {entry['source_node']!r} is removed, but "
+                                  f"{graph.relative_to(graphs.parent.parent)} node "
+                                  f"{node.get('id')!r} names it as source_node.")
+    return errors
+
+
 def check_dataset_file(doc: dict, file_path: Path, root: Path | None = None) -> list[str]:
-    """Hook / sweep entry point for a file under kb/datasets/{id}/."""
+    """The checks for a file under kb/datasets/{id}/ (others: none)."""
     which = dataset_file_kind(file_path)
     dir_name = file_path.parent.name
     if which == "dataset":
@@ -415,11 +495,12 @@ def check_source_nodes(doc: dict, root: Path | None = None) -> list[str]:
         target = cell_sets.get(ref)
         if target is not None:
             spec = target.get("cell_set") or {}
-            if spec.get("kind") == "LABEL" and (
-                    spec.get("dataset_accession") != entry.get("dataset_accession")
-                    or spec.get("label") != entry.get("source_label")):
-                errors.append(f"{where}: source_node {ref!r} is {spec.get('dataset_accession')} "
-                              f"{spec.get('label')!r}, not the entry's dataset and label.")
+            if spec.get("dataset_accession") != entry.get("dataset_accession"):
+                errors.append(f"{where}: source_node {ref!r} is a set of "
+                              f"{spec.get('dataset_accession')}, not {entry.get('dataset_accession')}.")
+            elif spec.get("kind") == "LABEL" and spec.get("label") != entry.get("source_label"):
+                errors.append(f"{where}: source_node {ref!r} is label {spec.get('label')!r}, "
+                              "not the entry's source_label.")
             continue
         if ":" in ref:
             taxonomy_id, label = ref.split(":", 1)
@@ -428,6 +509,14 @@ def check_source_nodes(doc: dict, root: Path | None = None) -> list[str]:
                 if label != entry.get("source_label"):
                     errors.append(f"{where}: source_node {ref!r} is label {label!r}, "
                                   "not the entry's source_label.")
+                ds_path = datasets_dir(root) / taxonomy_id / DATASET_FILE
+                if not ds_path.is_file():
+                    errors.append(f"{where}: small taxonomy {taxonomy_id!r} has no dataset "
+                                  f"record at kb/datasets/{taxonomy_id}/{DATASET_FILE}.")
+                elif entry.get("dataset_accession") not in (_read(ds_path).get("accessions") or []):
+                    errors.append(f"{where}: source_node {ref!r} is a term of dataset "
+                                  f"{taxonomy_id}, whose accessions don't include "
+                                  f"{entry.get('dataset_accession')}.")
                 continue
         errors.append(f"{where}: source_node {ref!r} is neither a cell-set node in "
                       "kb/datasets nor a small-taxonomy term.")

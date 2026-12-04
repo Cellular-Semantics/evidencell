@@ -48,6 +48,7 @@ import yaml
 
 from evidencell.at_runs import ERROR as AT_ERROR
 from evidencell.at_runs import check_at_consistency
+from evidencell.cell_sets import dataset_file_kind
 from evidencell.paths import at_run_index_path, repo_root
 from evidencell.quote_vocab import is_legacy
 from evidencell.references import load_store, store_exists
@@ -236,13 +237,14 @@ def sweep_kb_file(path: Path, root: Path) -> list[Finding]:
         findings.append(Finding(rel, ERROR, "subtype_parent", msg))
 
     # Dataset records and cell-set nodes (#317); source_node on at_source_sets.
-    from evidencell.cell_sets import CellSetError, check_dataset_file, check_source_nodes
+    from evidencell.cell_sets import check_kb_file
 
     try:
-        for msg in check_dataset_file(doc, path, root) + check_source_nodes(doc, root):
+        for msg in check_kb_file(doc, path, root):
             findings.append(Finding(rel, ERROR, "cell_set", msg))
-    except CellSetError as exc:
-        findings.append(Finding(rel, ERROR, "cell_set", str(exc)))
+    except Exception as exc:  # noqa: BLE001 - one bad file must not abort the sweep
+        findings.append(Finding(rel, ERROR, "cell_set",
+                                f"cell-set checks could not run: {type(exc).__name__}: {exc}"))
 
     # AT evidence and at_source_sets against the stored runs (#288).
     for at in check_at_consistency(doc):
@@ -541,6 +543,13 @@ def sweep_cross_file(root: Path, kb_paths: list[Path]) -> list[Finding]:
             continue
         nodes = [n for n in doc.get("nodes") or [] if isinstance(n, dict) and n.get("id")]
         edges = [e for e in doc.get("edges") or [] if isinstance(e, dict)]
+        if dataset_file_kind(path) == "cell_sets":
+            # Cell-set nodes are not lit types: they have no edges by design,
+            # and a lit stub must never resolve to one. Only their ids share
+            # the KB's namespace.
+            for node in nodes:
+                canonical.setdefault(node["id"], []).append(rel)
+            continue
         per_file.append((rel, doc, nodes, edges))
 
         for node in nodes:
