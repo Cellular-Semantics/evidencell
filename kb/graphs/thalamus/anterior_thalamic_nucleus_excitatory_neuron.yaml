@@ -62,11 +62,11 @@ nodes:
           - ref: "PMID:36476860"
             method: "embryonic scRNA-seq lineage trajectories"
             scope: "mouse — cTh.N1 glutamatergic neurons populate anterior (AD, AV, AM) nuclei"
-            quote_key: "254404676_a0c5ad08"
+            quote_key: "254404676_124c0ce6"
           - ref: "PMID:30833890"
             method: "review (neuroanatomy)"
             scope: "mammalian ATN — rostrodorsal thalamus, bounded by the anterior internal medullary lamina; AM, AD, AV subnuclei"
-            quote_key: "67007873_77302731"
+            quote_key: "67007873_c4f9a97f"
           - ref: "PMID:40593635"
             method: "brain-wide connectomics + single-neuron morphology + molecular markers"
             scope: "adult mouse ATN (AD, AV, AM)"
@@ -79,7 +79,7 @@ nodes:
           - ref: "https://doi.org/10.1101/2023.05.01.538832"
             method: "Epi-Retro-Seq"
             scope: "adult mouse — RSP-projecting cluster 47 annotated as AD"
-            quote_key: "258464391_5a791974"
+            quote_key: "258464391_c47aa665"
       - id: UBERON:0002685
         label: "anteroventral nucleus of thalamus"
         name_in_source: "anteroventral nucleus (AV)"
@@ -88,7 +88,7 @@ nodes:
           - ref: "https://doi.org/10.1101/2023.05.01.538832"
             method: "Epi-Retro-Seq"
             scope: "adult mouse — RSP-projecting clusters 13 and 26 annotated as AV"
-            quote_key: "258464391_5a791974"
+            quote_key: "258464391_c47aa665"
           - ref: "PMID:38427564"
             method: "spatial transcriptomics"
             scope: "adult mouse AV — spatially covarying protein products and long-range inputs"
@@ -106,6 +106,37 @@ nodes:
             method: "MERFISH (ABC Atlas) registered to CCFv3"
             scope: "adult mouse — transcriptomic supertypes often define individual nuclei, e.g. AM"
             quote_key: "282311854_83c180d9"
+      - id: MBA:254
+        label: "Retrosplenial area"
+        name_in_source: "retrosplenial cortex (RSC)"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:33069688"
+            method: "review of tract-tracing studies"
+            scope: "rodent ATN — all three nuclei (AD, AV, AM) reciprocally connected with retrosplenial cortex"
+            quote_key: "222415014_acd7e255"
+            added_by: "evidence_extraction_anterior_thalamic_nucleus_excitatory_neuron_20261204"
+          - ref: "https://doi.org/10.1101/2025.06.24.661247"
+            method: "retrograde tracing from RSC"
+            scope: "mouse — strong ATN projections to RSC from AM, AV and AD"
+            quote_key: "279594355_00b50b1e"
+            added_by: "evidence_extraction_anterior_thalamic_nucleus_excitatory_neuron_20261204"
+          - ref: "PMID:35330554"
+            method: "DiI retrograde tracing from retrosplenial cortex"
+            scope: "P14 rat — retrogradely labelled projection neurons in AD, AV and AM"
+            quote_key: "247677441_723fabbe"
+            added_by: "evidence_extraction_anterior_thalamic_nucleus_excitatory_neuron_20261204"
+      - id: MBA:31
+        label: "Anterior cingulate area"
+        name_in_source: "anterior cingulate cortex (ACC)"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:35240879"
+            method: "rabies-based monosynaptic retrograde tracing from ACC"
+            scope: "adult mouse — labelled ACC-input neurons in AM, IAM, AD, IAD and AV (target reported jointly for the anterior nuclei incl. IAM/IAD)"
+            quote_key: "247229260_9f205db9"
+            added_by: "evidence_extraction_anterior_thalamic_nucleus_excitatory_neuron_20261204"
+            notes: "Same paper reports dense AM, moderate AD and light AV labelling."
     nt_type:
       name_in_source: "excitatory (glutamatergic)"
       cl_terms:
@@ -116,11 +147,17 @@ nodes:
         - ref: "PMID:36476860"
           method: "embryonic scRNA-seq lineage trajectories"
           scope: "mouse — glutamatergic cTh.N1 neurons within AD, AV, AM"
-          quote_key: "254404676_a0c5ad08"
+          quote_key: "254404676_124c0ce6"
         - ref: "PMID:38427564"
           method: "scRNA-seq"
           scope: "adult mouse ATN — excitatory cell-type clusters"
           quote_key: "268122794_5c2e793b"
+        - ref: "PMID:32132227"
+          method: "review statement (cites primary studies; assay not given in quote)"
+          scope: "mammalian ATN (AV, AD, AM) — glutamatergic thalamocortical neurons alongside local GABAergic neurons"
+          quote_key: "212418354_a6d63cfa"
+          added_by: "evidence_extraction_anterior_thalamic_nucleus_excitatory_neuron_20261204"
+          notes: "The local GABAergic neurons named in the same quote are not this node."
     defining_markers:
       - name_in_source: Slc17a6
         symbol: Slc17a6
@@ -132,6 +169,13 @@ nodes:
             scope: "adult rat brain — VGLUT2 mRNA strong in all thalamic nuclei except the reticular nucleus; ATN covered as part of 'all thalamus nuclei', not resolved by nucleus"
             quote_key: "13533856_255f576d"
             notes: "Replaces 23594973_a7fbdba3, which ASTA attributed to Clascá et al. 2012 (PMID:22606998) but which cites 2016–2018 work and is not in that paper (research/thalamus/quote_provenance_20261203/clasca/). Rat source on a mouse node; matched to mouse Slc17a6 by gene symbol."
+          - ref: "PMID:35687680"
+            marker_type: TRANSCRIPT
+            method: "in situ hybridization (Slc17a6/Vglut2)"
+            scope: "adult mouse dorsal thalamus — Slc17a6 identifies excitatory relay neurons; study centred on the perihabenular nucleus"
+            quote_key: "249575101_b6d474e2"
+            added_by: "evidence_extraction_anterior_thalamic_nucleus_excitatory_neuron_20261204"
+            notes: "Region-level statement covering thalamic excitatory relay neurons; ATN not resolved by nucleus."
       - name_in_source: Sox2
         symbol: Sox2
         ncbi_gene_id: "NCBIGene:20674"
@@ -152,6 +196,30 @@ nodes:
             scope: "developing mouse thalamus — Cadm1+ cTh.N1 branch preserved in AD/AV, AM"
             quote_key: "254404676_f2ac5044"
             notes: "Lineage-branch marker shared with VA/VL and VM; not ATN-specific."
+    electrophysiology:
+      description: >
+        In vivo (rat): about 60% of recorded ATN units are head-direction
+        cells, most of them in AD; theta-responsive cells occur across all
+        three nuclei, with strongly theta-bursting cells only in AV
+        (anaesthetised recordings). No intrinsic (slice) electrophysiology
+        reported for the ATN as a whole; nucleus-specific firing is recorded
+        on the child nodes.
+      sources:
+        - ref: "PMID:7823153"
+          method: "single-unit recording in vivo (freely moving)"
+          scope: "adult rat ATN — ~60% of recorded cells head-direction cells, mostly in AD"
+          quote_key: "18821193_572dfd30"
+          added_by: "evidence_extraction_anterior_thalamic_nucleus_excitatory_neuron_20261204"
+        - ref: "PMID:33309908"
+          method: "review of in vivo recordings (anaesthetised; Vertes et al. 2001)"
+          scope: "rat AD, AV, AM — theta-responsive cells in all three; theta-synchronous bursting only in AV"
+          quote_key: "227943214_f6409b52"
+          added_by: "evidence_extraction_anterior_thalamic_nucleus_excitatory_neuron_20261204"
+        - ref: "PMID:33737105"
+          method: "review statement (cites Albo et al. 2003; Vertes et al. 2001)"
+          scope: "rodent ATN — cells modulated by theta"
+          quote_key: "232234714_36835576"
+          added_by: "evidence_extraction_anterior_thalamic_nucleus_excitatory_neuron_20261204"
     morphology:
       description: >
         Dendritic morphology of reconstructed ATN projection neurons falls into
@@ -174,7 +242,7 @@ nodes:
         - ref: "https://doi.org/10.1101/2023.05.01.538832"
           method: "Epi-Retro-Seq (retrograde labelling + single-nucleus methylome)"
           scope: "adult mouse AV/AD RSP-projecting neurons"
-          quote_key: "258464391_5a791974"
+          quote_key: "258464391_c47aa665"
     cl_mapping:
       cl_term:
         id: CL:4023068

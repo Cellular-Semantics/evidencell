@@ -1,0 +1,35 @@
+{
+  "node_id": "anterodorsal_thalamic_nucleus_excitatory_neuron",
+  "summaries_read": 66,
+  "skipped_excluded": 0,
+  "skipped_duplicate_ref": 12,
+  "skipped_low_relevance": 40,
+  "entries_written": 14,
+  "fields_populated": ["anatomical_location.sources", "electrophysiology.sources", "morphology.sources", "nt_type.sources"],
+  "fields_with_no_evidence": ["GeneDescriptor.sources", "synonyms.sources", "at_source_sets.sources"],
+  "synonyms_found": ["AD", "ADN"],
+  "reference_store": "references/thalamus",
+  "written": [
+    {"entry": 9, "corpus_id": "8320008", "ref": "PMID:24009563", "field": "electrophysiology.sources", "quote_key": "8320008_9841aca5"},
+    {"entry": 6, "corpus_id": "222415014", "ref": "PMID:33069688", "field": "anatomical_location[MBA:1037 Postsubiculum, AXON_TARGET].sources", "quote_key": "222415014_223ae163"},
+    {"entry": 45, "corpus_id": "67007873", "ref": "PMID:30833890", "field": "anatomical_location[MBA:254 RSP, AXON_TARGET].sources", "quote_key": "67007873_e025271f"},
+    {"entry": 12, "corpus_id": "247677441", "ref": "PMID:35330554", "field": "anatomical_location[MBA:254 RSP, AXON_TARGET].sources", "quote_key": "247677441_723fabbe"},
+    {"entry": 31, "corpus_id": "18821193", "ref": "PMID:7823153", "field": "electrophysiology.sources", "quote_key": "18821193_cd5d5686"},
+    {"entry": 14, "corpus_id": "212418354", "ref": "PMID:32132227", "field": "nt_type.sources", "quote_key": "212418354_a6d63cfa"},
+    {"entry": 15, "corpus_id": "227943214", "ref": "PMID:33309908", "field": "electrophysiology.sources", "quote_key": "227943214_3cccf703"},
+    {"entry": 23, "corpus_id": "279594355", "ref": "https://doi.org/10.1101/2025.06.24.661247", "field": "anatomical_location[MBA:254 RSP, AXON_TARGET].sources", "quote_key": "279594355_00b50b1e"},
+    {"entry": 30, "corpus_id": "247229260", "ref": "PMID:35240879", "field": "anatomical_location[MBA:31 ACA, AXON_TARGET].sources", "quote_key": "247229260_d4a26691"},
+    {"entry": 32, "corpus_id": "221820655", "ref": "PMID:32964131", "field": "morphology.sources", "quote_key": "221820655_cae86913"},
+    {"entry": 37, "corpus_id": "275580744", "ref": "PMID:39814996", "field": "anatomical_location[MBA:254 RSP, AXON_TARGET].sources", "quote_key": "275580744_c286aae0"},
+    {"entry": 41, "corpus_id": "232234714", "ref": "PMID:33737105", "field": "electrophysiology.sources", "quote_key": "232234714_d9f2f3a8"},
+    {"entry": 48, "corpus_id": "247765871", "ref": "PMID:37031198", "field": "electrophysiology.sources", "quote_key": "247765871_4eddcf8f"},
+    {"entry": 53, "corpus_id": "221823772", "ref": "PMID:34170817", "field": "morphology.sources", "quote_key": "221823772_bc42661a"}
+  ],
+  "skipped": {
+    "duplicate_ref": {"entries": [0, 1, 16, 18, 24, 26, 27, 33, 40, 43, 44, 47], "reason": "ref already in node's existing refs"},
+    "not_AD_evidence": {"entries": [3, 4, 5, 7, 10, 17, 19, 22, 25, 28, 46, 49, 50, 54, 55], "reason": "AV- or AM-specific; entry 17 says AV rather than AD is the L1-targeting source"},
+    "not_AD_specific_region_level": {"entries": [51, 52, 56, 60, 61, 62, 63, 64, 65], "reason": "thalamus- or ATN-wide statements with no AD property"},
+    "no_fitting_field": {"entries": [34, 38, 42, 57, 59], "reason": "afferent inputs (lateral mammillary -> AD; not AXON_TARGET), c-Fos null result, OPC synaptic input"},
+    "same_paper_already_used": {"entries": [2, 8, 11, 13, 20, 21, 29, 35, 36, 39, 58], "reason": "paper already contributes a stronger entry for this node; 39 (zinc-positive AD projection neurons) has no schema field — candidate for notes"}
+  }
+}
