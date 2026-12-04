@@ -31,7 +31,7 @@ nodes:
         confidence: LOW
         sources:
           - ref: "PMID:31265129"
-            quote_key: "195771773_2251c6d3"
+            quote_key: "195771773_2bcbfe33"
             method: "anterograde tracing / review statement"
             scope: "mouse LD — a higher-order thalamic nucleus that projects to all visual cortical areas"
           - ref: "PMID:29684005"
@@ -72,7 +72,7 @@ nodes:
         compartment: SOMA
         sources:
           - ref: "PMID:31265129"
-            quote_key: "195771773_2251c6d3"
+            quote_key: "195771773_2bcbfe33"
             method: "nucleus identity (type defined by soma in LD); tracing"
             scope: "mouse LD, a higher-order dorsal thalamic nucleus"
       - id: MBA:669
@@ -81,7 +81,7 @@ nodes:
         compartment: AXON_TARGET
         sources:
           - ref: "PMID:31265129"
-            quote_key: "195771773_2251c6d3"
+            quote_key: "195771773_2bcbfe33"
             method: "retrograde tracing from visual cortical areas"
             scope: "adult mouse — LD, like LP, projects to all visual cortical areas"
             support: SUPPORT
@@ -95,13 +95,59 @@ nodes:
             method: "review statement for thalamic projection neurons generally; inferred for LD, not traced"
             scope: "thalamic projection neurons (LD not named) — collaterals to specific subsections of the reticular nucleus"
             support: WEAK
+      - id: MBA:254
+        label: "Retrosplenial area"
+        name_in_source: "retrosplenial cortex (areas 29 and 30)"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:29753752"
+            quote_key: "21669684_e7ed4dd1"
+            method: "review of anterograde/retrograde tract-tracing studies (Van Groen and Wyss 1990-1992)"
+            scope: "rat LD — laterodorsal fibres terminate mainly in retrosplenial cortex, also pre-, para- and postsubiculum, lighter in entorhinal cortex"
+            support: SUPPORT
+            added_by: "evidence_extraction_laterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
+          - ref: "PMID:30221204"
+            quote_key: "46956263_35a43a2c"
+            method: "review statement (tract-tracing literature)"
+            scope: "rodent (mainly rat) — ATN and LD jointly described as providing major retrosplenial cortex inputs"
+            support: SUPPORT
+            added_by: "evidence_extraction_laterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
+          - ref: "PMID:31447652"
+            quote_key: "199636030_e0a3daba"
+            method: "viral tract tracing (cerebellar-thalamic-hippocampal pathway); conclusion statement"
+            scope: "mouse — LD and ventrolateral thalamus reported jointly as relaying to RSC, RC and subiculum"
+            support: SUPPORT
+            added_by: "evidence_extraction_laterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
+      - id: MBA:31
+        label: "Anterior cingulate area"
+        name_in_source: "ACC"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:35240879"
+            quote_key: "247229260_1e456bb9"
+            method: "monosynaptic rabies retrograde tracing from ACC"
+            scope: "adult mouse — input neurons to ACC in LD subdivisions LDDM and LDVL, in all four mice"
+            support: SUPPORT
+            added_by: "evidence_extraction_laterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
+          - ref: "PMID:36062147"
+            quote_key: "251599702_9f17d19e"
+            method: "retrograde tracing from rostral ACC"
+            scope: "young and middle-aged mouse — LD sporadically labelled (sparse projection), alongside other thalamic nuclei"
+            support: SUPPORT
+            added_by: "evidence_extraction_laterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
+          - ref: "PMID:30833890"
+            quote_key: "67007873_cb6f374c"
+            method: "review statement citing tract tracing (Shibata and Naito 2005)"
+            scope: "rat (Shibata and Naito 2005) — LD projects toward anterior cingulate cortex; review notes conflicting older human data"
+            support: SUPPORT
+            added_by: "evidence_extraction_laterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
     colocated_types:
       - neighboring_type: anterior_thalamic_nucleus_excitatory_neuron
         spatial_relationship: ADJACENT
         notes: >
           LD lies adjacent to the anterior thalamic nuclei and is described as
           closely related to them in connectivity (PMID:30833890, quote_key
-          67007873_77302731; PMID:31333412, quote_key 195769026_571ce35a —
+          67007873_3f66b7fa; PMID:31333412, quote_key 195769026_571ce35a —
           LD interconnected with retrosplenial cortex and the visual system).
     nt_type:
       name_in_source: "glutamatergic"
@@ -115,7 +161,7 @@ nodes:
           method: "review statement for thalamic projection neurons; inferred for LD"
           scope: "thalamic projection neurons generally (LD not named)"
         - ref: "PMID:35687680"
-          quote_key: "249575101_ea195978"
+          quote_key: "249575101_0ebb083e"
           method: "ISH (Slc17a6/Vglut2) — class-level; inferred for LD"
           scope: "mouse dorsal thalamus — Slc17a6+ excitatory-relay neurons distributed throughout (LD not named)"
         - ref: "https://doi.org/10.64898/2026.08.31.748331"
@@ -128,7 +174,7 @@ nodes:
         ncbi_gene_id: "NCBIGene:140919"
         sources:
           - ref: "PMID:35687680"
-            quote_key: "249575101_ea195978"
+            quote_key: "249575101_0ebb083e"
             marker_type: TRANSCRIPT
             method: "in situ hybridization"
             scope: "mouse dorsal thalamus — class-level marker of excitatory-relay neurons, not LD-specific (LD not named)"
@@ -153,13 +199,24 @@ nodes:
           method: "review statement"
           scope: "thalamic projection neurons generally (LD not named)"
         - ref: "PMID:36817644"
-          quote_key: "256505257_9adf1766"
+          quote_key: "256505257_184ebe2d"
           method: "developmental review"
           scope: "developing mouse thalamus, excitatory neurons generally (LD not named)"
         - ref: "PMID:31265129"
-          quote_key: "195771773_2251c6d3"
+          quote_key: "195771773_2bcbfe33"
           method: "retrograde tracing"
           scope: "adult mouse LD — cortical projection field"
+        - ref: "PMID:36089888"
+          quote_key: "252197625_b8739e64"
+          method: "review of double retrograde labelling (Horikawa et al. 1988)"
+          scope: "rat LD — axon collateralisation across cingulate and retrosplenial cortices"
+          notes: >
+            Axon branching: extremely few LD neurons were double-labelled from
+            two cortical injections (anterior cingulate and retrosplenial),
+            unlike the anterior thalamic nuclei, suggesting LD neurons rarely
+            send collaterals to both areas. Not yet reflected in the
+            description above.
+          added_by: "evidence_extraction_laterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
     definition_references:
       - "PMID:31265129"
       - "PMID:31333412"
@@ -174,7 +231,7 @@ nodes:
       marker or neuropeptide is reported. Parcellation caveat: many authors
       have regarded the lateral dorsal nucleus as part of the anterior
       thalamic nuclei because of its limbic associations (PMID:24009563,
-      quote_key 8320008_654be176); here it is treated as a separate nucleus.
+      quote_key 8320008_8be68754); here it is treated as a separate nucleus.
       Suspected heterogeneity: in rat, ventrolateral LD (LDVL) receives
       visual cortical input while medial LD does not (PMID:31265129), not
       resolved into mouse cell populations.
