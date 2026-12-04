@@ -1,0 +1,104 @@
+id: de_run_20261204_phillips2019_vis_clusters_de
+record_type: DifferentialExpressionRun
+kind: DIFFERENTIAL_EXPRESSION
+tool: evidencell local_de (scanpy 1.13.0 rank_genes_groups wilcoxon)
+scope:
+  dataset_accession: GEO:GSE133912
+  n_cells: 1952
+  dataset_name: Phillips et al. 2019 thalamic projection neurons (retrograde, single-cell)
+cell_sets:
+- id: vis_1
+  kind: LABEL
+  labelset: cluster
+  label: Vis_1
+  n_cells: 101
+- id: vis_2
+  kind: LABEL
+  labelset: cluster
+  label: Vis_2
+  n_cells: 193
+- id: vis_3
+  kind: LABEL
+  labelset: cluster
+  label: Vis_3
+  n_cells: 135
+- id: visual_not_vis_1
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Visual
+  exclude:
+  - vis_1
+  resolved:
+    file: raw/cells_visual_not_vis_1.txt
+    sha256: d8a2515dca47fc4dcf03d8037ffb5b5048d7238ba39f5b5d8977b594739000cc
+    n_cells: 328
+  n_cells: 328
+- id: visual_not_vis_3
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Visual
+  exclude:
+  - vis_3
+  resolved:
+    file: raw/cells_visual_not_vis_3.txt
+    sha256: dc644c59379fb186f709530bb97bce04281878f52218b3e60533ed791b7e893e
+    n_cells: 294
+  n_cells: 294
+design: CUSTOM
+comparisons:
+- {id: vis_1_vs_vis_2, foreground: vis_1, background: vis_2}
+- {id: vis_1_vs_vis_3, foreground: vis_1, background: vis_3}
+- {id: vis_2_vs_vis_1, foreground: vis_2, background: vis_1}
+- {id: vis_2_vs_vis_3, foreground: vis_2, background: vis_3}
+- {id: vis_3_vs_vis_1, foreground: vis_3, background: vis_1}
+- {id: vis_3_vs_vis_2, foreground: vis_3, background: vis_2}
+- {id: vis_1_vs_visual_not_vis_1, foreground: vis_1, background: visual_not_vis_1}
+- {id: vis_3_vs_visual_not_vis_3, foreground: vis_3, background: visual_not_vis_3}
+parameters:
+  rankings_fetched:
+  - SCORE
+  - LOG_FOLD_CHANGE
+  limit_per_ranking: 50
+  max_pvalue: 0.01
+raw_calls:
+- file: raw/panel_spec.yaml
+  sha256: f3a238ee3b6860d36b66bbdf1157b3f04f8a746bafdbba461bbc9d0f796c61ff
+- file: raw/de_vis_1_vs_vis_2.json.gz
+  sha256: 402c6afb3b94704e1326782a260012e31423263b8cc55a6bc47c34eefe116320
+- file: raw/de_vis_1_vs_vis_3.json.gz
+  sha256: 6634bd3cb7e6a7e8f70e0a40dcb96b88fbfca3796e2ef9165af0eea9de7908b6
+- file: raw/de_vis_2_vs_vis_1.json.gz
+  sha256: dc0115a1005f34d338e918325770bb7fec14f4c3a5fc075d030ceb414670a9d9
+- file: raw/de_vis_2_vs_vis_3.json.gz
+  sha256: 6ce8d8e4955a99d6356124546a9d1049b719e7905312b682f0413ebab3d8174c
+- file: raw/de_vis_3_vs_vis_1.json.gz
+  sha256: 898a099ac142bbaa7c1aed3d3351eccc53058e0d42d702532aa4e50f4081fc43
+- file: raw/de_vis_3_vs_vis_2.json.gz
+  sha256: 472dcab548e0b8756be43abd72e4324c041e6b6f176d8ba38394d172014a6fb3
+- file: raw/de_vis_1_vs_visual_not_vis_1.json.gz
+  sha256: d7cac2ab2bfa3552b1398da5ceae0d0e94041d22bf551c465f862df0e1205bbe
+- file: raw/de_vis_3_vs_visual_not_vis_3.json.gz
+  sha256: 19e3abd4362dc9253e596ae0a35cd02be2888a6d913387b74d3938a5c38eb426
+- file: raw/cells_visual_not_vis_1.txt
+  sha256: d8a2515dca47fc4dcf03d8037ffb5b5048d7238ba39f5b5d8977b594739000cc
+- file: raw/cells_visual_not_vis_3.txt
+  sha256: dc644c59379fb186f709530bb97bce04281878f52218b3e60533ed791b7e893e
+genes_unresolved:
+- name_in_run: 9330185C12Rik
+  reason: NO_NCBI_GENE
+- name_in_run: Aim1
+  reason: AMBIGUOUS
+- name_in_run: B230209E15Rik
+  reason: NO_NCBI_GENE
+- name_in_run: D930019O06Rik
+  reason: NO_NCBI_GENE
+- name_in_run: Gm43437
+  reason: NO_MATCH
+- name_in_run: Gm44644
+  reason: NO_NCBI_GENE
+- name_in_run: RP23-137I3.2
+  reason: NO_MATCH
+retrieved_at: '2026-12-04T14:52:42+00:00'
+notes: 'Scratch run for the #317 mock: within-Visual cluster contrasts, batch-matched.'

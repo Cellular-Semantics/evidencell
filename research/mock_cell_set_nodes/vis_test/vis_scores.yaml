@@ -1,0 +1,184 @@
+genes_used:
+  lgd_up: 25
+  lp_up: 23
+clusters:
+- cluster: Som_1
+  projection: Somatosensory
+  n: 90
+  mean_score: 1.35
+  frac_lgd_like: 1.0
+- cluster: Vis_1
+  projection: Visual
+  n: 101
+  mean_score: 1.17
+  frac_lgd_like: 0.98
+- cluster: Mot_1
+  projection: Motor
+  n: 97
+  mean_score: 0.78
+  frac_lgd_like: 0.9
+- cluster: Pfr_1
+  projection: Prefrontal
+  n: 44
+  mean_score: 0.62
+  frac_lgd_like: 0.84
+- cluster: Mot_3
+  projection: Motor
+  n: 159
+  mean_score: 0.54
+  frac_lgd_like: 0.89
+- cluster: Som_2
+  projection: Somatosensory
+  n: 132
+  mean_score: 0.41
+  frac_lgd_like: 0.83
+- cluster: Mot_2
+  projection: Motor
+  n: 152
+  mean_score: 0.35
+  frac_lgd_like: 0.72
+- cluster: Vis_2
+  projection: Visual
+  n: 193
+  mean_score: 0.29
+  frac_lgd_like: 0.72
+- cluster: Aud_1
+  projection: Auditory
+  n: 101
+  mean_score: 0.21
+  frac_lgd_like: 0.64
+- cluster: Som_3
+  projection: Somatosensory
+  n: 60
+  mean_score: 0.18
+  frac_lgd_like: 0.62
+- cluster: Mot_4
+  projection: Motor
+  n: 69
+  mean_score: -0.45
+  frac_lgd_like: 0.12
+- cluster: Aud_2
+  projection: Auditory
+  n: 212
+  mean_score: -0.67
+  frac_lgd_like: 0.05
+- cluster: Pfr_2
+  projection: Prefrontal
+  n: 134
+  mean_score: -0.7
+  frac_lgd_like: 0.09
+- cluster: Vis_3
+  projection: Visual
+  n: 135
+  mean_score: -0.7
+  frac_lgd_like: 0.09
+- cluster: Aud_3
+  projection: Auditory
+  n: 63
+  mean_score: -0.91
+  frac_lgd_like: 0.02
+- cluster: Pfr_4
+  projection: Prefrontal
+  n: 97
+  mean_score: -0.96
+  frac_lgd_like: 0.0
+- cluster: Pfr_3
+  projection: Prefrontal
+  n: 113
+  mean_score: -0.99
+  frac_lgd_like: 0.02
+kb_marker_detection:
+  Vis_1:
+    Pvalb: 0.69
+    Calb1: 0.59
+    Necab1: 0.41
+  Vis_2:
+    Pvalb: 0.23
+    Calb1: 0.75
+    Necab1: 0.83
+  Vis_3:
+    Pvalb: 0.04
+    Calb1: 0.92
+    Necab1: 0.94
+de_overlap_top50:
+  vis_1_vs_vis_3:
+    lgd_up:
+    - Car4
+    - Col25a1
+    - Cpne4
+    - Eps8l2
+    - Fstl1
+    - Id2
+    - Kcna1
+    - Scn1a
+    - Scn4b
+    - Sema5a
+    - Slc24a2
+    - Sorcs3
+    - Thsd7a
+    - Vamp1
+    lp_up: []
+  vis_3_vs_vis_1:
+    lgd_up: []
+    lp_up:
+    - Calb2
+    - Fam81a
+    - Fnbp1l
+    - Grin3a
+    - Kirrel3
+    - Ly6h
+    - Scn3b
+    - Snca
+    - Tmie
+    - Zcchc12
+  vis_1_vs_visual_not_vis_1:
+    lgd_up:
+    - Car4
+    - Eps8l2
+    - Fstl1
+    - Id2
+    - Kcna1
+    - Map1a
+    - Scn4b
+    - Sema5a
+    - Slc24a2
+    - Sorcs3
+    - Vamp1
+    lp_up: []
+  vis_3_vs_visual_not_vis_3:
+    lgd_up: []
+    lp_up:
+    - Calb2
+    - Fnbp1l
+    - Grin3a
+    - Htr2c
+    - Kirrel3
+    - Ly6h
+    - Maob
+    - Scn3b
+    - Snca
+    - Syt17
+    - Zcchc12
+  vis_2_vs_vis_1:
+    lgd_up: []
+    lp_up:
+    - Calb2
+    - Fam81a
+    - Grm2
+    - Kirrel3
+    - Ly6h
+    - Scn3b
+    - St6galnac5
+    - Tmie
+    - Zcchc12
+  vis_2_vs_vis_3:
+    lgd_up:
+    - Cpne4
+    - Fstl1
+    - Scn1a
+    - Sema5a
+    - Sema6d
+    - Slc24a2
+    - Thsd7a
+    - Vamp1
+    lp_up: []

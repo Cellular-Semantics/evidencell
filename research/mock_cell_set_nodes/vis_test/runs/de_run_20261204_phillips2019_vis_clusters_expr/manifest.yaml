@@ -1,0 +1,88 @@
+id: de_run_20261204_phillips2019_vis_clusters_expr
+record_type: DifferentialExpressionRun
+kind: EXPRESSION_COMPARISON
+tool: evidencell local_de (scanpy 1.13.0)
+scope:
+  dataset_accession: GEO:GSE133912
+  n_cells: 1952
+  dataset_name: Phillips et al. 2019 thalamic projection neurons (retrograde, single-cell)
+cell_sets:
+- id: vis_1
+  kind: LABEL
+  labelset: cluster
+  label: Vis_1
+  n_cells: 101
+- id: vis_2
+  kind: LABEL
+  labelset: cluster
+  label: Vis_2
+  n_cells: 193
+- id: vis_3
+  kind: LABEL
+  labelset: cluster
+  label: Vis_3
+  n_cells: 135
+- id: visual_not_vis_1
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Visual
+  exclude:
+  - vis_1
+  resolved:
+    file: raw/cells_visual_not_vis_1.txt
+    sha256: d8a2515dca47fc4dcf03d8037ffb5b5048d7238ba39f5b5d8977b594739000cc
+    n_cells: 328
+  n_cells: 328
+- id: visual_not_vis_3
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Visual
+  exclude:
+  - vis_3
+  resolved:
+    file: raw/cells_visual_not_vis_3.txt
+    sha256: dc644c59379fb186f709530bb97bce04281878f52218b3e60533ed791b7e893e
+    n_cells: 294
+  n_cells: 294
+design: CUSTOM
+comparisons:
+- {id: vis_1_vs_vis_2, foreground: vis_1, background: vis_2}
+- {id: vis_1_vs_vis_3, foreground: vis_1, background: vis_3}
+- {id: vis_2_vs_vis_1, foreground: vis_2, background: vis_1}
+- {id: vis_2_vs_vis_3, foreground: vis_2, background: vis_3}
+- {id: vis_3_vs_vis_1, foreground: vis_3, background: vis_1}
+- {id: vis_3_vs_vis_2, foreground: vis_3, background: vis_2}
+- {id: vis_1_vs_visual_not_vis_1, foreground: vis_1, background: visual_not_vis_1}
+- {id: vis_3_vs_visual_not_vis_3, foreground: vis_3, background: visual_not_vis_3}
+raw_calls:
+- file: raw/panel_spec.yaml
+  sha256: f3a238ee3b6860d36b66bbdf1157b3f04f8a746bafdbba461bbc9d0f796c61ff
+- file: raw/expression.json.gz
+  sha256: 0240c8fc29c18b92414f88ca03f5176c4aae1811f4368c1e1786a6e09eb3dde0
+- file: raw/cells_visual_not_vis_1.txt
+  sha256: d8a2515dca47fc4dcf03d8037ffb5b5048d7238ba39f5b5d8977b594739000cc
+- file: raw/cells_visual_not_vis_3.txt
+  sha256: dc644c59379fb186f709530bb97bce04281878f52218b3e60533ed791b7e893e
+genes_unresolved:
+- name_in_run: 9330185C12Rik
+  reason: NO_NCBI_GENE
+- name_in_run: Aim1
+  reason: AMBIGUOUS
+- name_in_run: B230209E15Rik
+  reason: NO_NCBI_GENE
+- name_in_run: Cdr1
+  reason: NO_NCBI_GENE
+- name_in_run: D930019O06Rik
+  reason: NO_NCBI_GENE
+- name_in_run: Gm13067
+  reason: NO_NCBI_GENE
+- name_in_run: Gm43437
+  reason: NO_MATCH
+- name_in_run: Gm44644
+  reason: NO_NCBI_GENE
+- name_in_run: RP23-137I3.2
+  reason: NO_MATCH
+retrieved_at: '2026-12-04T14:52:42+00:00'
+notes: 'Scratch run for the #317 mock: within-Visual cluster contrasts, batch-matched. sum_expr is the sum of CPM over the set''s cells; n_detected counts cells with a raw count > 0. Genes: the DE lists of de_run_20261204_phillips2019_vis_clusters_de plus the requested markers.'
