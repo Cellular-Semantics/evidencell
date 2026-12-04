@@ -194,6 +194,21 @@ nodes:
             scope: "rodent PVT (whole nucleus) — inferred for the posterior population"
             quote_key: "235466185_f3f29578"
             marker_type: TRANSCRIPT
+    negative_markers:
+      - name_in_source: Gad1
+        symbol: Gad1
+        ncbi_gene_id: "NCBIGene:14415"
+        sources:
+          - ref: "PMID:33584216"
+            method: "Allen Brain Atlas in situ hybridization, surveyed by the authors (assay stated in the review's methods: quote 231597608_435b91de)"
+            scope: "adult mouse PVT, whole nucleus (not pPVT-specific) — Gad1 not detectable"
+            quote_key: "231597608_84b3f901"
+            marker_type: TRANSCRIPT
+            notes: >
+              Whole-PVT statement, applied to the posterior population. The
+              same sentence places Gad2 only in the dorsolateral part of the
+              most anterior PVT, but does not state Gad2 absent from pPVT, so
+              Gad2 is not recorded.
     electrophysiology:
       description: >
         No baseline intrinsic profile in the sources. The excitability of
@@ -258,6 +273,14 @@ nodes:
       _6820b736, _815dcc71). Those cortical AXON_TARGET entries and the
       Gad1/Gad2 negative markers were removed; PL is the target the paper
       shows by retrograde tracing.
+
+      FOLLOW-UP 2026-12-04 (#338, run
+      research/thalamus/followup_2026-12-04_pvt_atn/): restored the Gad1
+      negative marker (Curtis et al. 2021, PMID:33584216, Allen ISH, whole
+      PVT). Not restored: the temporal association, perirhinal, auditory and
+      entorhinal targets (no pPVT-specific source found; conflicting
+      evidence is listed for the curator in the follow-up PR) and Gad2 (no
+      statement of absence from pPVT).
 
       GRADIENT, NOT BOUNDARY: Shima et al. (PMID:37862168) find the PVT
       transcriptome continuous along the anterior-posterior axis with an

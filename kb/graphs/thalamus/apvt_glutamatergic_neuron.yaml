@@ -103,6 +103,26 @@ nodes:
             method: "optogenetic photoinhibition of aPVT axon projections in the target"
             scope: "rat aPVT projections to amygdala (nucleus not specified)"
             quote_key: "207218608_40dbc14a"
+      - id: MBA:44
+        label: "Infralimbic area"
+        name_in_source: "infralimbic area (IL)"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:31932767"
+            method: "target reported for a broader population that contains the type: Type II (Drd2-negative) PVT neurons, traced by CreOFF anterograde ChR2-eYFP in Drd2-Cre mice, mainly target IL; not traced from aPVT as a region"
+            scope: "adult mouse PVT Type II neurons"
+            quote_key: "210166537_7f081f2d"
+            support: WEAK
+          - ref: "PMID:31932767"
+            method: "statement in source: Type II neurons predominate in the aPVT"
+            scope: "adult mouse PVT"
+            quote_key: "210166537_c5dfacb0"
+            support: WEAK
+            notes: >
+              The two Gao et al. statements together give the inference
+              aPVT -> IL. The paper adds that the Type I/II innervation pattern
+              holds irrespective of antero-posterior location, so IL is a
+              target of the aPVT-biased type, not of anterior position.
     nt_type:
       name_in_source: "glutamatergic (inferred)"
       cl_terms:
@@ -128,6 +148,20 @@ nodes:
             scope: "rodent PVT (whole nucleus) — inferred for the anterior population"
             quote_key: "235466185_f3f29578"
             marker_type: TRANSCRIPT
+    negative_markers:
+      - name_in_source: Gad1
+        symbol: Gad1
+        ncbi_gene_id: "NCBIGene:14415"
+        sources:
+          - ref: "PMID:33584216"
+            method: "Allen Brain Atlas in situ hybridization, surveyed by the authors (assay stated in the review's methods: quote 231597608_435b91de)"
+            scope: "adult mouse PVT, whole nucleus (not aPVT-specific) — Gad1 not detectable"
+            quote_key: "231597608_84b3f901"
+            marker_type: TRANSCRIPT
+            notes: >
+              Whole-PVT statement, applied to the anterior population. The
+              same sentence reports Gad2 in the dorsolateral part of the most
+              anterior PVT, so Gad2 is not recorded as a negative marker here.
     morphology:
       description: >
         Projection neurons. No somatodendritic description in the sources.
@@ -174,6 +208,15 @@ nodes:
       _815dcc71). The paper shows Drd3 as pan-PVT (PVT5pan). The Drd3
       defining marker, the four cortical AXON_TARGET entries and the
       Gad1/Gad2 negative markers were removed.
+
+      FOLLOW-UP 2026-12-04 (#338, run
+      research/thalamus/followup_2026-12-04_pvt_atn/): restored the
+      infralimbic AXON_TARGET (support WEAK; Gao et al. 2020, PMID:31932767,
+      Type II neurons predominate in aPVT and mainly target IL) and the Gad1
+      negative marker (Curtis et al. 2021, PMID:33584216, Allen ISH, whole
+      PVT). Not restored: prelimbic, orbital and gustatory targets (no
+      aPVT-specific source found) and Gad2 (Curtis et al. report Gad2 in the
+      dorsolateral part of the most anterior PVT). Drd3 stays removed.
 
       SPECIES: molecular, location and projection-pattern evidence is mouse
       (Gao 2023; Shima 2022, PMID:37862168); the NAc and amygdala targets are
