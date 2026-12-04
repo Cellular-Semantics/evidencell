@@ -14,7 +14,6 @@ both call them. Every check returns a list of messages; empty means OK.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
 
 import yaml
 
