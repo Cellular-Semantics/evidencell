@@ -152,6 +152,15 @@ nodes:
             scope: "adult mouse pPVT — PVT1/Esr1 cells across the dorso-ventral axis of the pPVT (PVT1P)"
             quote_key: "251021326_644f9bee"
             marker_type: TRANSCRIPT
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365); supertype 0644 is the best AT target of Gao 2023 pPVT-biased (PVT1+PVT2)"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0644 PVT-PT Ntrk1 Glut_2, accession: CS20230722_SUPT_0644}
+            comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0645 PVT-PT Ntrk1 Glut_3, accession: CS20230722_SUPT_0645}
+            comparator: "cells of supertype [0645 PVT-PT Ntrk1 Glut_3](CS20230722_SUPT_0645)"
+            de_ranking: LOG_FOLD_CHANGE
       - name_in_source: Col12a1
         symbol: Col12a1
         ncbi_gene_id: "NCBIGene:12816"
@@ -167,6 +176,15 @@ nodes:
             scope: "adult mouse pPVT — PVT2/Col12a1 cells restricted to the ventral portion, strongest at the bottom edge (PVT2edge)"
             quote_key: "251021326_644f9bee"
             marker_type: TRANSCRIPT
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365); supertype 0644 is the best AT target of Gao 2023 pPVT-biased (PVT1+PVT2)"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0644 PVT-PT Ntrk1 Glut_2, accession: CS20230722_SUPT_0644}
+            comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: supertype, label: 0645 PVT-PT Ntrk1 Glut_3, accession: CS20230722_SUPT_0645}
+            comparator: "cells of supertype [0645 PVT-PT Ntrk1 Glut_3](CS20230722_SUPT_0645)"
+            de_ranking: LOG_FOLD_CHANGE
       - name_in_source: Slc17a6
         symbol: Slc17a6
         ncbi_gene_id: "NCBIGene:140919"

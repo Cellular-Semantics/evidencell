@@ -116,6 +116,23 @@ nodes:
             scope: "adult mouse PVT"
             quote_key: "251021326_a1d0eb44"
             marker_type: TRANSCRIPT
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365); cluster 2624 is the best AT target of Gao 2023 PVT3"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2624 PVT-PT Ntrk1 Glut_3, accession: CS20230722_CLUS_2624}
+            comparator: "all other cells in [WMB Thalamic excitatory neurons](https://celltype.info/project/803/dataset/2365)"
+            de_ranking: LOG_FOLD_CHANGE
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365); cluster 2624 is the best AT target of Gao 2023 PVT3"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2624 PVT-PT Ntrk1 Glut_3, accession: CS20230722_CLUS_2624}
+            comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2639 CM-IAD-CL-PCN Sema5b Glut_2, accession: CS20230722_CLUS_2639}
+            comparator: "cells of cluster [2639 CM-IAD-CL-PCN Sema5b Glut_2](CS20230722_CLUS_2639)"
+            de_ranking: LOG_FOLD_CHANGE
     morphology:
       description: >
         Projection neurons. No somatodendritic description. In the integrated
@@ -175,6 +192,13 @@ nodes:
       bias toward temporal association, perirhinal, auditory and entorhinal
       cortex) are not in the paper and were not used: in the paper PVT3 is
       aPVT-biased.
+
+      DE (WMBv1, de_run_20261204_wmb_th_pvt_clusters_2621_2639_2624_2626):
+      Insrr is enriched in cluster 2624 against the rest of the thalamic
+      partition and against 2639, but it is equally enriched in 2626 (the
+      PVT4 target), so it does not separate 2624 from 2626. Npffr1 is in no
+      top-100 list of the panel, by either ranking; that is not evidence of
+      absence (check with cap-gene-expression before mapping).
 
       GLUTAMATERGIC IDENTITY is inferred from PVT-wide vGLUT2 expression.
       SPECIES: adult mouse (C57BL/6J), male, plus female nuclei added in

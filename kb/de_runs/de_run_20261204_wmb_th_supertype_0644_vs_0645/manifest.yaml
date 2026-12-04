@@ -1,0 +1,88 @@
+id: de_run_20261204_wmb_th_supertype_0644_vs_0645
+record_type: DifferentialExpressionRun
+kind: DIFFERENTIAL_EXPRESSION
+tool: cap-client 0.4.0 (cap degs)
+taxonomy_id: CCN20230722
+scope:
+  dataset_accession: https://celltype.info/project/803/dataset/2365
+  dataset_name: Whole Mouse Brain Taxonomy, Thalamic excitatory neurons
+cell_sets:
+- id: st0644
+  kind: LABEL
+  labelset: supertype
+  label: 0644 PVT-PT Ntrk1 Glut_2
+  accession: CS20230722_SUPT_0644
+  n_cells: 5520
+- id: st0645
+  kind: LABEL
+  labelset: supertype
+  label: 0645 PVT-PT Ntrk1 Glut_3
+  accession: CS20230722_SUPT_0645
+  n_cells: 1320
+design: PAIRWISE
+comparisons:
+- {id: st0644_vs_st0645, foreground: st0644, background: st0645}
+- {id: st0645_vs_st0644, foreground: st0645, background: st0644}
+parameters:
+  rankings_fetched:
+  - SCORE
+  - LOG_FOLD_CHANGE
+  limit_per_ranking: 100
+  max_pvalue: 0.01
+  seed: 42
+raw_calls:
+- file: raw/0644_vs_0645_log_fold_change.json
+  command: cap degs https://celltype.info/project/803/dataset/2365 --labelset supertype --only "0644 PVT-PT Ntrk1 Glut_2" --vs "0645 PVT-PT Ntrk1 Glut_3" --sort-by log_fold_change --limit 100 --max-pvalue 0.01 --seed 42
+  sha256: 19ce0268034b5d8514a6e16828bf3b6fd19ab3378f3c48066a0bc8c4a22105fb
+- file: raw/0644_vs_0645_score.json
+  command: cap degs https://celltype.info/project/803/dataset/2365 --labelset supertype --only "0644 PVT-PT Ntrk1 Glut_2" --vs "0645 PVT-PT Ntrk1 Glut_3" --sort-by score --limit 100 --max-pvalue 0.01 --seed 42
+  sha256: 9694e4e0fafcbf075bda17f8aa3d04a6ee994eebca61563c70dd716522333c69
+- file: raw/0645_vs_0644_log_fold_change.json
+  command: cap degs https://celltype.info/project/803/dataset/2365 --labelset supertype --only "0645 PVT-PT Ntrk1 Glut_3" --vs "0644 PVT-PT Ntrk1 Glut_2" --sort-by log_fold_change --limit 100 --max-pvalue 0.01 --seed 42
+  sha256: 84b80244f232a4533d155dff7872b76864f0d32102cac3ed4b09631397bda20e
+- file: raw/0645_vs_0644_score.json
+  command: cap degs https://celltype.info/project/803/dataset/2365 --labelset supertype --only "0645 PVT-PT Ntrk1 Glut_3" --vs "0644 PVT-PT Ntrk1 Glut_2" --sort-by score --limit 100 --max-pvalue 0.01 --seed 42
+  sha256: 580e87a3df94bf941c4df1a50fc42c25e17c10a0a88a57726ac45802081c9bf1
+genes_unresolved:
+- name_in_run: 1700030F04Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 4930527B05Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 5730419F03Rik
+  reason: NO_NCBI_GENE
+- name_in_run: A230087F16Rik
+  reason: NO_NCBI_GENE
+- name_in_run: C130073E24Rik
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12144
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12514
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15398
+  reason: NO_NCBI_GENE
+- name_in_run: Gm16565
+  reason: NO_NCBI_GENE
+- name_in_run: Gm20063
+  reason: NO_NCBI_GENE
+- name_in_run: Gm26862
+  reason: NO_NCBI_GENE
+- name_in_run: Gm31946
+  reason: NO_NCBI_GENE
+- name_in_run: Gm44618
+  reason: NO_NCBI_GENE
+- name_in_run: Gm45680
+  reason: NO_NCBI_GENE
+- name_in_run: Gm48370
+  reason: NO_NCBI_GENE
+- name_in_run: Gm9934
+  reason: NO_NCBI_GENE
+- name_in_run: Igkc
+  reason: NO_NCBI_GENE
+- name_in_run: Lef1os1
+  reason: NO_NCBI_GENE
+- name_in_run: Pantr1
+  reason: NO_NCBI_GENE
+- name_in_run: Sox1ot
+  reason: NO_NCBI_GENE
+retrieved_at: '2026-12-04T11:32:36+00:00'
+notes: 'WMBv1 thalamic excitatory neurons partition (CAP dataset 2365). Supertypes 0644 and 0645 are the best #264 AT targets of Gao 2023''s pPVT-biased (PVT1+PVT2) and aPVT-biased (PVT3+PVT4) labels; compared in both directions to find what separates them.'

@@ -120,6 +120,23 @@ nodes:
             scope: "adult mouse PVT — PVT2/Col12a1 in the pPVT"
             quote_key: "251021326_d84aa264"
             marker_type: TRANSCRIPT
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365); cluster 2639 is the best AT target of Gao 2023 PVT2"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2639 CM-IAD-CL-PCN Sema5b Glut_2, accession: CS20230722_CLUS_2639}
+            comparator: "all other cells in [WMB Thalamic excitatory neurons](https://celltype.info/project/803/dataset/2365)"
+            de_ranking: SCORE
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365); cluster 2639 is the best AT target of Gao 2023 PVT2"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2639 CM-IAD-CL-PCN Sema5b Glut_2, accession: CS20230722_CLUS_2639}
+            comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2621 PVT-PT Ntrk1 Glut_2, accession: CS20230722_CLUS_2621}
+            comparator: "cells of cluster [2621 PVT-PT Ntrk1 Glut_2](CS20230722_CLUS_2621)"
+            de_ranking: SCORE
       - name_in_source: Pde3a
         symbol: Pde3a
         ncbi_gene_id: "NCBIGene:54611"
@@ -134,6 +151,15 @@ nodes:
             scope: "adult mouse PVT"
             quote_key: "251021326_a1d0eb44"
             marker_type: TRANSCRIPT
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365); cluster 2639 is the best AT target of Gao 2023 PVT2"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2639 CM-IAD-CL-PCN Sema5b Glut_2, accession: CS20230722_CLUS_2639}
+            comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2626 PVT-PT Ntrk1 Glut_3, accession: CS20230722_CLUS_2626}
+            comparator: "cells of cluster [2626 PVT-PT Ntrk1 Glut_3](CS20230722_CLUS_2626)"
+            de_ranking: LOG_FOLD_CHANGE
       - name_in_source: Calb1
         symbol: Calb1
         ncbi_gene_id: "NCBIGene:12307"
@@ -144,6 +170,15 @@ nodes:
             quote_key: "251021326_67fb2422"
             marker_type: TRANSCRIPT
             notes: "Shared with PVT5pan; distinguishes PVT2 from PVT1, PVT3 and PVT4 only."
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365); cluster 2639 is the best AT target of Gao 2023 PVT2"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2639 CM-IAD-CL-PCN Sema5b Glut_2, accession: CS20230722_CLUS_2639}
+            comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2621 PVT-PT Ntrk1 Glut_2, accession: CS20230722_CLUS_2621}
+            comparator: "cells of cluster [2621 PVT-PT Ntrk1 Glut_2](CS20230722_CLUS_2621)"
+            de_ranking: SCORE
     morphology:
       description: >
         Projection neurons. No somatodendritic description. Prelimbic

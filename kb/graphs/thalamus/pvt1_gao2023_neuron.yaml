@@ -100,6 +100,23 @@ nodes:
             scope: "adult mouse PVT — PVT1/Esr1 in the pPVT"
             quote_key: "251021326_d84aa264"
             marker_type: TRANSCRIPT
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365); cluster 2621 is the best AT target of Gao 2023 PVT1"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2621 PVT-PT Ntrk1 Glut_2, accession: CS20230722_CLUS_2621}
+            comparator: "all other cells in [WMB Thalamic excitatory neurons](https://celltype.info/project/803/dataset/2365)"
+            de_ranking: LOG_FOLD_CHANGE
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365); cluster 2621 is the best AT target of Gao 2023 PVT1"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2621 PVT-PT Ntrk1 Glut_2, accession: CS20230722_CLUS_2621}
+            comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2624 PVT-PT Ntrk1 Glut_3, accession: CS20230722_CLUS_2624}
+            comparator: "cells of cluster [2624 PVT-PT Ntrk1 Glut_3](CS20230722_CLUS_2624)"
+            de_ranking: LOG_FOLD_CHANGE
       - name_in_source: Drd2
         symbol: Drd2
         ncbi_gene_id: "NCBIGene:13489"
@@ -114,6 +131,15 @@ nodes:
             scope: "adult mouse PVT"
             quote_key: "251021326_a1d0eb44"
             marker_type: TRANSCRIPT
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365); cluster 2621 is the best AT target of Gao 2023 PVT1"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2621 PVT-PT Ntrk1 Glut_2, accession: CS20230722_CLUS_2621}
+            comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2624 PVT-PT Ntrk1 Glut_3, accession: CS20230722_CLUS_2624}
+            comparator: "cells of cluster [2624 PVT-PT Ntrk1 Glut_3](CS20230722_CLUS_2624)"
+            de_ranking: LOG_FOLD_CHANGE
     morphology:
       description: >
         Projection neurons. No somatodendritic description. In the integrated
