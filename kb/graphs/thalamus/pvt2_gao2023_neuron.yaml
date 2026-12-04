@@ -1,0 +1,213 @@
+# PVT2 (Gao et al. 2023) glutamatergic neuron — thalamus
+# Source: Gao et al. 2023 (PMID:36867023), eLife version of record; quotes verified
+#   against the Europe PMC full text (PMC10014079)
+# Created: 2026-12-04 (content/thalamus-pvt-quote-recheck-gao; curator approval
+#   2026-11-26 at the #264 F1 gate: "declare, create PVT1-4")
+# Property assertions reference quotes in references/thalamus/
+
+name: "PVT2 (Gao 2023) Glutamatergic Neuron"
+description: >
+  Evidence graph component for PVT2, one of the five snRNA-seq subtypes of
+  paraventricular thalamic neurons defined by Gao et al. 2023: the Col12a1+
+  cluster at the ventral edge of the posterior PVT (PVT2edge).
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "WMBv1 (CCN20230722)"
+species:
+  id: NCBITaxon:10090
+  label: "Mus musculus"
+  name_in_source: "mouse"
+creation_date: "2026-12-04"
+nodes:
+  - id: pvt2_gao2023_neuron
+    name: "PVT2 (Gao 2023) ventral-edge pPVT Col12a1+ glutamatergic neuron"
+    definition_basis: PRIOR_TRANSCRIPTOMIC
+    species:
+      id: NCBITaxon:10090
+      label: "Mus musculus"
+      name_in_source: "mouse"
+    synonyms:
+      - term: "PVT2"
+        synonym_type: ABBREVIATION
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq clustering of PVT neurons"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_c224ece7"
+      - term: "PVT2edge"
+        synonym_type: ABBREVIATION
+        sources:
+          - ref: "PMID:36867023"
+            method: "multiplex FISH (subtype named by position)"
+            scope: "adult mouse pPVT"
+            quote_key: "251021326_644f9bee"
+    subtype_of:
+      - parent: ppvt_glutamatergic_neuron
+        kind: EMPIRICAL
+        confidence: MODERATE
+        sources:
+          - ref: "PMID:36867023"
+            method: "multiplex FISH: PVT2/Col12a1 significantly expressed in the pPVT, little to no expression in the aPVT"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_d84aa264"
+          - ref: "PMID:36867023"
+            method: "multiplex FISH: PVT2/Col12a1 cells restricted to the ventral portion of the pPVT"
+            scope: "adult mouse pPVT"
+            quote_key: "251021326_644f9bee"
+        notes: >
+          Defined by clustering, independently of the parent; that its cells
+          lie in the posterior PVT is a FISH finding of one study (Gao et al.
+          2023), hence EMPIRICAL, MODERATE.
+    anatomical_location:
+      - id: MBA:149
+        label: "Paraventricular nucleus of the thalamus"
+        name_in_source: "ventral portion of the pPVT, strongest at the bottom edge (PVT2edge)"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:36867023"
+            method: "multiplex FISH"
+            scope: "adult mouse PVT — PVT2/Col12a1 in the pPVT, little to none in the aPVT"
+            quote_key: "251021326_d84aa264"
+          - ref: "PMID:36867023"
+            method: "multiplex FISH"
+            scope: "adult mouse pPVT — PVT2/Col12a1 restricted to the ventral portion, strongest at the bottom edge"
+            quote_key: "251021326_644f9bee"
+      - id: MBA:972
+        label: "Prelimbic area"
+        name_in_source: "PL"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:36867023"
+            method: "retrograde tracing: retrobeads injected into PL; RNAScope for Col12a1 (PVT2edge marker) in posterior PVT sections"
+            scope: "adult mouse pPVT"
+            quote_key: "251021326_53ee2b8f"
+          - ref: "PMID:36867023"
+            method: "retrograde tracing + RNAScope"
+            scope: "adult mouse pPVT — most PL-projecting cells in the ventral edge, partly co-localised with Col12a1"
+            quote_key: "251021326_a12d1cda"
+            support: PARTIAL
+            notes: "Partial co-localisation: some PL-projecting ventral-edge cells are Col12a1+, so not every PVT2 cell is shown to project to PL, nor every PL projector to be PVT2."
+          - ref: "PMID:36867023"
+            method: "snRNA-seq integration with ThalamoSeq (correlation, not tracing)"
+            scope: "adult mouse PVT — PVT1P and PVT2edge overlap with PFC projectors"
+            quote_key: "251021326_9034ddfa"
+            support: WEAK
+    nt_type:
+      name_in_source: "glutamatergic (inferred)"
+      cl_terms:
+        - id: CL:0000679
+          label: "glutamatergic neuron"
+          name_in_source: "glutamatergic"
+      sources:
+        - ref: "PMID:34220458"
+          method: "review (PVT-wide vGLUT2 mRNA; GABAergic neurons lacking within the PVT) — inference for this cluster"
+          scope: "rodent PVT (whole nucleus)"
+          quote_key: "235466185_f3f29578"
+    defining_markers:
+      - name_in_source: Col12a1
+        symbol: Col12a1
+        ncbi_gene_id: "NCBIGene:12816"
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq cluster marker labelled by multiplex FISH"
+            scope: "adult mouse PVT — Col12a1 (PVT2)"
+            quote_key: "251021326_6ecf0efa"
+            marker_type: TRANSCRIPT
+          - ref: "PMID:36867023"
+            method: "multiplex FISH"
+            scope: "adult mouse PVT — PVT2/Col12a1 in the pPVT"
+            quote_key: "251021326_d84aa264"
+            marker_type: TRANSCRIPT
+      - name_in_source: Pde3a
+        symbol: Pde3a
+        ncbi_gene_id: "NCBIGene:54611"
+        sources:
+          - ref: "PMID:36867023"
+            method: "second representative marker set labelled by multiplex FISH"
+            scope: "adult mouse PVT — Pde3a for PVT2edge"
+            quote_key: "251021326_1fef2fe7"
+            marker_type: TRANSCRIPT
+          - ref: "PMID:36867023"
+            method: "second marker set: same spatial distribution as the first, 30% or less overlap between subtype marker sets"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_a1d0eb44"
+            marker_type: TRANSCRIPT
+      - name_in_source: Calb1
+        symbol: Calb1
+        ncbi_gene_id: "NCBIGene:12307"
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq of PVT neurons (cluster expression)"
+            scope: "adult mouse PVT — Calb1 only in PVT2edge and PVT5pan, higher in PVT2edge"
+            quote_key: "251021326_67fb2422"
+            marker_type: TRANSCRIPT
+            notes: "Shared with PVT5pan; distinguishes PVT2 from PVT1, PVT3 and PVT4 only."
+    morphology:
+      description: >
+        Projection neurons. No somatodendritic description. Prelimbic
+        (PL)-projecting pPVT neurons, labelled by retrobeads injected into
+        PL, lie mostly along the ventral edge of the PVT and partly express
+        Col12a1; the ThalamoSeq integration (correlation) also places
+        PVT2edge among PFC projectors (mouse).
+      sources:
+        - ref: "PMID:36867023"
+          method: "retrograde tracing (retrobeads in PL) + RNAScope"
+          scope: "adult mouse pPVT"
+          quote_key: "251021326_a12d1cda"
+        - ref: "PMID:36867023"
+          method: "snRNA-seq integration with ThalamoSeq (correlation)"
+          scope: "adult mouse PVT"
+          quote_key: "251021326_9034ddfa"
+    at_source_sets:
+      - dataset_accession: GEO:GSE208707
+        source_label: PVT2
+        correspondence: EXACT
+        sources:
+          - ref: "PMID:36867023"
+            method: "manual_full_text — clustering of PVT neurons into five subtypes, PVT1-5"
+            scope: "adult mouse PVT snRNA-seq, 5737 PVT nuclei"
+            quote_key: "251021326_c224ece7"
+          - ref: "PMID:36867023"
+            method: "manual_full_text — Col12a1 is the PVT2 cell type-specific marker"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_6ecf0efa"
+        notes: >
+          The PVT2 label is DERIVED, not deposited (GEO:GSE208707 holds only
+          phase-1 labels): each PVT nucleus was assigned from the paper's
+          published PVT1-5 marker sets (Supplementary file 1c), without
+          reading WMBv1 output (at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1,
+          952 nuclei). In-set check: Col12a1 pct.1 0.77 derived vs 0.79
+          published. Labels are graded (38% of PVT nuclei have an assignment
+          margin < 0.5). Approved by the curator 2026-11-26 (#264 F1 gate).
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: "thalamic excitatory neuron"
+        name_in_source: "PVT2 (Gao 2023) glutamatergic neuron"
+      mapping_type: BROAD
+      mapping_notes: >
+        No PVT- or PVT-subtype-specific CL term (searched for the parent
+        pvt_glutamatergic_neuron and the aPVT/pPVT nodes). BROAD to CL
+        thalamic excitatory neuron, as for its parents.
+    definition_references:
+      - "PMID:36867023"
+    is_terminal: false
+    notes: >
+      CLUSTER, NOT NECESSARILY A DISCRETE TYPE: Gao et al. place PVT1-5 on
+      antero-posterior, dorso-ventral and medio-lateral gradients
+      (251021326_072fd9a0), and Shima et al. (PMID:37862168) report the PVT
+      transcriptome as continuous. Marker sets overlap by up to 30% at the
+      single-cell level (251021326_a1d0eb44).
+
+      MARKERS are the paper's ISH-validated sets (Col12a1 first set, Pde3a
+      second set) plus Calb1 from the snRNA-seq data. Facts from the ASTA
+      report on PVT2 (Hcrtr1, Drd3, Cxcl14 FISH set; anterior position;
+      prelimbic/infralimbic/orbital/gustatory bias) are not in the paper and
+      were not used: in the paper PVT2 is a posterior, ventral-edge cluster.
+
+      GLUTAMATERGIC IDENTITY is inferred from PVT-wide vGLUT2 expression.
+      SPECIES: adult mouse (C57BL/6J), male, plus female nuclei added in
+      the revision.
+edges: []

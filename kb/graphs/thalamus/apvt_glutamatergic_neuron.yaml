@@ -183,6 +183,27 @@ nodes:
       GLUTAMATERGIC IDENTITY is inferred: shown for the PVT as a whole
       (PVT-wide vGLUT2 mRNA; GABAergic neurons lacking, PMID:34220458), not
       by a direct test on anterior cells.
+    at_source_sets:
+      - dataset_accession: GEO:GSE208707
+        source_label: aPVT-biased (PVT3+PVT4)
+        correspondence: PARTIAL
+        sources:
+          - ref: "PMID:36867023"
+            method: "manual_full_text — multiplex FISH: PVT3/Npffr1 and PVT4/Hcrtr1 are two aPVT-biased cell types, graded, with low expression in the dorsal pPVT"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_d84aa264"
+          - ref: "PMID:36867023"
+            method: "manual_full_text — PVT4/Hcrtr1 antero-medial (PVT4AM), PVT3/Npffr1 antero-lateral (PVT3AL)"
+            scope: "adult mouse aPVT"
+            quote_key: "251021326_644f9bee"
+        notes: >
+          DERIVED label grouping the derived PVT3 and PVT4 labels by the
+          paper's own AP assignment (at_run_20261126_gao2023_pvt_ap_mmc_wmbv1,
+          1,966 nuclei). PARTIAL, not SUBSET: the two clusters are
+          aPVT-biased, not aPVT-restricted, and extend at low levels into
+          dorsal pPVT, so the label overlaps this node without being
+          contained in it. The pan-PVT cluster PVT5 also lies in aPVT but is
+          not in this label. Approved by the curator 2026-11-26 (#264 F1 gate).
     cl_mapping:
       cl_term:
         id: CL:4023068

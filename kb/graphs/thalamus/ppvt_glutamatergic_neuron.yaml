@@ -259,6 +259,27 @@ nodes:
 
       The ThalamoSeq overlap source on the PL target is a correlation
       (support: WEAK); the retrobead sources are retrograde tracing.
+    at_source_sets:
+      - dataset_accession: GEO:GSE208707
+        source_label: pPVT-biased (PVT1+PVT2)
+        correspondence: SUBSET
+        sources:
+          - ref: "PMID:36867023"
+            method: "manual_full_text — multiplex FISH: PVT1/Esr1 and PVT2/Col12a1 significantly expressed in the pPVT, little to none in the aPVT"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_d84aa264"
+          - ref: "PMID:36867023"
+            method: "manual_full_text — PVT1/Esr1 across the dorso-ventral axis of the pPVT (PVT1P); PVT2/Col12a1 restricted to the ventral edge (PVT2edge)"
+            scope: "adult mouse pPVT"
+            quote_key: "251021326_644f9bee"
+        notes: >
+          DERIVED label grouping the derived PVT1 and PVT2 labels by the
+          paper's own AP assignment (at_run_20261126_gao2023_pvt_ap_mmc_wmbv1,
+          2,325 nuclei). The nuclei carry no AP coordinate, so this is a
+          cluster-level AP bias, not a per-cell position. SUBSET: the pan-PVT
+          cluster PVT5 and the low dorsal-pPVT tail of the aPVT-biased PVT3/PVT4
+          also lie in pPVT but are not in this label. Approved by the curator
+          2026-11-26 (#264 F1 gate).
     cl_mapping:
       cl_term:
         id: CL:4023068

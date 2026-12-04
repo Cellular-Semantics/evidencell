@@ -319,6 +319,27 @@ nodes:
           method: "in vivo unit recording during behaviour"
           scope: "rat aPVT"
           quote_key: "207218608_40dbc14a"
+    at_source_sets:
+      - dataset_accession: GEO:GSE208707
+        source_label: PVT
+        correspondence: EXACT
+        sources:
+          - ref: "PMID:36867023"
+            method: "manual_full_text — Gao et al. 2023 identify PVT neurons among midline-thalamic snRNA-seq neuron clusters by Gck, C1ql3 and Hcn1"
+            scope: "adult mouse PVT snRNA-seq (tissue punches of the whole antero-posterior PVT)"
+            quote_key: "251021326_f0709a5e"
+          - ref: "PMID:36867023"
+            method: "manual_full_text — the PVT neurons are then sub-clustered into five subtypes (PVT1-5)"
+            scope: "adult mouse PVT snRNA-seq, 5737 PVT nuclei"
+            quote_key: "251021326_c224ece7"
+        notes: >
+          The "PVT" label is DERIVED, not deposited: GEO:GSE208707 holds only
+          the paper's phase-1 labels, so the PVT neuron set was re-derived from
+          the paper's own identity markers (Gck/C1ql3/Hcn1) without reading
+          any WMBv1 output (at_run_20261126_gao2023_pvt_pooled_mmc_wmbv1,
+          5,373 nuclei; neighbour MD/IMD/Hb/BSTpr labels scored in the same
+          run). Dissection-pure for PVT by marker identity, mixed by subtype.
+          Approved by the curator 2026-11-26 (#264 F1 gate).
     cl_mapping:
       cl_term:
         id: CL:4023068
@@ -397,15 +418,17 @@ nodes:
       et al. 2012, PMID:22606998, was removed: quote 23594973_c1b76e2f is not
       in that paper; #315.)
 
-      DEFERRED SUBTYPE CANDIDATES (2026-11-26; not nodes; full table in
+      SUBTYPE CANDIDATES (full table in
       planning/content-notes/pvt_subtypes_to_ingest.md). (a) Gao et al. 2023
-      PVT1-PVT4: candidate children of ppvt_glutamatergic_neuron (PVT1,
-      PVT2) and apvt_glutamatergic_neuron (PVT3, PVT4), per the eLife
-      version of record (verified quotes 251021326_6ecf0efa, _d84aa264,
-      _644f9bee, _1fef2fe7, _9034ddfa, _a12d1cda). Shima et al. report the
-      AP axis as continuous, so the clusters may be gradient positions
-      rather than discrete types. (b) Gao PVT5 (Drd3, pan-PVT): deferred;
-      its annotation transfer to WMBv1 is not clean. (c) Li et al.
+      PVT1-PVT4: CREATED 2026-12-04 as pvt1_gao2023_neuron and
+      pvt2_gao2023_neuron (children of ppvt_glutamatergic_neuron) and
+      pvt3_gao2023_neuron and pvt4_gao2023_neuron (children of
+      apvt_glutamatergic_neuron), from the eLife version of record (verified
+      quotes 251021326_6ecf0efa, _d84aa264, _644f9bee, _1fef2fe7, _9034ddfa,
+      _a12d1cda). Shima et al. report the AP axis as continuous, so the
+      clusters may be gradient positions rather than discrete types.
+      (b) Gao PVT5 (Drd3, pan-PVT): DEFERRED; its annotation transfer to
+      WMBv1 is not clean (best cluster 2637, F1 0.42). (c) Li et al.
       2021 projection-defined groups (NAcSh-, BSTDL-, CeL-, DMH-projecting;
       also dmNAcSh vs vmNAcSh): not created as types. They are intermixed
       throughout PVT and most neurons collateralise to a common set of

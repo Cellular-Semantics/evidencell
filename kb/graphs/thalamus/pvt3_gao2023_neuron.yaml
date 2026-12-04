@@ -1,0 +1,182 @@
+# PVT3 (Gao et al. 2023) glutamatergic neuron — thalamus
+# Source: Gao et al. 2023 (PMID:36867023), eLife version of record; quotes verified
+#   against the Europe PMC full text (PMC10014079)
+# Created: 2026-12-04 (content/thalamus-pvt-quote-recheck-gao; curator approval
+#   2026-11-26 at the #264 F1 gate: "declare, create PVT1-4")
+# Property assertions reference quotes in references/thalamus/
+
+name: "PVT3 (Gao 2023) Glutamatergic Neuron"
+description: >
+  Evidence graph component for PVT3, one of the five snRNA-seq subtypes of
+  paraventricular thalamic neurons defined by Gao et al. 2023: the Npffr1+
+  aPVT-biased cluster, antero-lateral (PVT3AL).
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "WMBv1 (CCN20230722)"
+species:
+  id: NCBITaxon:10090
+  label: "Mus musculus"
+  name_in_source: "mouse"
+creation_date: "2026-12-04"
+nodes:
+  - id: pvt3_gao2023_neuron
+    name: "PVT3 (Gao 2023) antero-lateral PVT Npffr1+ glutamatergic neuron"
+    definition_basis: PRIOR_TRANSCRIPTOMIC
+    species:
+      id: NCBITaxon:10090
+      label: "Mus musculus"
+      name_in_source: "mouse"
+    synonyms:
+      - term: "PVT3"
+        synonym_type: ABBREVIATION
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq clustering of PVT neurons"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_c224ece7"
+      - term: "PVT3AL"
+        synonym_type: ABBREVIATION
+        sources:
+          - ref: "PMID:36867023"
+            method: "multiplex FISH (subtype named by position)"
+            scope: "adult mouse aPVT"
+            quote_key: "251021326_644f9bee"
+    subtype_of:
+      - parent: apvt_glutamatergic_neuron
+        kind: EMPIRICAL
+        confidence: LOW
+        sources:
+          - ref: "PMID:36867023"
+            method: "multiplex FISH: PVT3/Npffr1 is an aPVT-biased cell type, graded, with low expression in the dorsal pPVT"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_d84aa264"
+          - ref: "PMID:36867023"
+            method: "multiplex FISH: PVT3/Npffr1 cells antero-lateral"
+            scope: "adult mouse aPVT"
+            quote_key: "251021326_644f9bee"
+        notes: >
+          Defined by clustering, independently of the parent. The source calls
+          the cluster aPVT-biased, not aPVT-restricted: some of its cells lie
+          in dorsal pPVT, so containment in the aPVT node is partial, hence
+          LOW. This matches the PARTIAL correspondence declared on the parent
+          for "aPVT-biased (PVT3+PVT4)".
+    anatomical_location:
+      - id: MBA:149
+        label: "Paraventricular nucleus of the thalamus"
+        name_in_source: "anterior PVT, antero-lateral (PVT3AL); low levels in dorsal pPVT"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:36867023"
+            method: "multiplex FISH"
+            scope: "adult mouse PVT — PVT3/Npffr1 aPVT-biased, gradient-like, low in dorsal pPVT"
+            quote_key: "251021326_d84aa264"
+          - ref: "PMID:36867023"
+            method: "multiplex FISH"
+            scope: "adult mouse aPVT — PVT3/Npffr1 antero-lateral"
+            quote_key: "251021326_644f9bee"
+    nt_type:
+      name_in_source: "glutamatergic (inferred)"
+      cl_terms:
+        - id: CL:0000679
+          label: "glutamatergic neuron"
+          name_in_source: "glutamatergic"
+      sources:
+        - ref: "PMID:34220458"
+          method: "review (PVT-wide vGLUT2 mRNA; GABAergic neurons lacking within the PVT) — inference for this cluster"
+          scope: "rodent PVT (whole nucleus)"
+          quote_key: "235466185_f3f29578"
+    defining_markers:
+      - name_in_source: Npffr1
+        symbol: Npffr1
+        ncbi_gene_id: "NCBIGene:237362"
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq cluster marker labelled by multiplex FISH"
+            scope: "adult mouse PVT — Npffr1 (PVT3)"
+            quote_key: "251021326_6ecf0efa"
+            marker_type: TRANSCRIPT
+          - ref: "PMID:36867023"
+            method: "multiplex FISH"
+            scope: "adult mouse PVT — PVT3/Npffr1 aPVT-biased"
+            quote_key: "251021326_d84aa264"
+            marker_type: TRANSCRIPT
+      - name_in_source: Insrr
+        symbol: Insrr
+        ncbi_gene_id: "NCBIGene:23920"
+        sources:
+          - ref: "PMID:36867023"
+            method: "second representative marker set labelled by multiplex FISH"
+            scope: "adult mouse PVT — Insrr for PVT3AL"
+            quote_key: "251021326_1fef2fe7"
+            marker_type: TRANSCRIPT
+          - ref: "PMID:36867023"
+            method: "second marker set: same spatial distribution as the first, 30% or less overlap between subtype marker sets"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_a1d0eb44"
+            marker_type: TRANSCRIPT
+    morphology:
+      description: >
+        Projection neurons. No somatodendritic description. In the integrated
+        analysis with the ThalamoSeq projection-labelled atlas (correlation,
+        not tracing) the cluster representing PVT3AL overlaps to a small
+        degree with prefrontal cortical projectors (mouse).
+      sources:
+        - ref: "PMID:36867023"
+          method: "snRNA-seq integration with ThalamoSeq (correlation)"
+          scope: "adult mouse PVT"
+          quote_key: "251021326_9034ddfa"
+    at_source_sets:
+      - dataset_accession: GEO:GSE208707
+        source_label: PVT3
+        correspondence: EXACT
+        sources:
+          - ref: "PMID:36867023"
+            method: "manual_full_text — clustering of PVT neurons into five subtypes, PVT1-5"
+            scope: "adult mouse PVT snRNA-seq, 5737 PVT nuclei"
+            quote_key: "251021326_c224ece7"
+          - ref: "PMID:36867023"
+            method: "manual_full_text — Npffr1 is the PVT3 cell type-specific marker"
+            scope: "adult mouse PVT"
+            quote_key: "251021326_6ecf0efa"
+        notes: >
+          The PVT3 label is DERIVED, not deposited (GEO:GSE208707 holds only
+          phase-1 labels): each PVT nucleus was assigned from the paper's
+          published PVT1-5 marker sets (Supplementary file 1c), without
+          reading WMBv1 output (at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1,
+          1,013 nuclei). Held-out validation: Npffr1 pct.1 0.19 derived vs
+          0.19 published. Labels are graded (38% of PVT nuclei have an
+          assignment margin < 0.5). Approved by the curator 2026-11-26 (#264
+          F1 gate).
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: "thalamic excitatory neuron"
+        name_in_source: "PVT3 (Gao 2023) glutamatergic neuron"
+      mapping_type: BROAD
+      mapping_notes: >
+        No PVT- or PVT-subtype-specific CL term (searched for the parent
+        pvt_glutamatergic_neuron and the aPVT/pPVT nodes). BROAD to CL
+        thalamic excitatory neuron, as for its parents.
+    definition_references:
+      - "PMID:36867023"
+    is_terminal: false
+    notes: >
+      CLUSTER, NOT NECESSARILY A DISCRETE TYPE: Gao et al. place PVT1-5 on
+      antero-posterior, dorso-ventral and medio-lateral gradients
+      (251021326_072fd9a0), and Shima et al. (PMID:37862168) report the PVT
+      transcriptome as continuous. Marker sets overlap by up to 30% at the
+      single-cell level (251021326_a1d0eb44).
+
+      MARKERS are the paper's ISH-validated sets only: Npffr1 (first set)
+      and Insrr (second set). Facts from the ASTA report on PVT3 (Npffr1,
+      Hs6st3, Rxfp1 FISH set; middle-AP position with no AP bias; cortical
+      bias toward temporal association, perirhinal, auditory and entorhinal
+      cortex) are not in the paper and were not used: in the paper PVT3 is
+      aPVT-biased.
+
+      GLUTAMATERGIC IDENTITY is inferred from PVT-wide vGLUT2 expression.
+      SPECIES: adult mouse (C57BL/6J), male, plus female nuclei added in
+      the revision.
+edges: []
