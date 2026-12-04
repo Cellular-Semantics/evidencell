@@ -1,0 +1,456 @@
+id: de_run_20261204_phillips2019_projection_expr
+record_type: DifferentialExpressionRun
+kind: EXPRESSION_COMPARISON
+tool: evidencell local_de (scanpy 1.13.0)
+scope:
+  dataset_accession: GEO:GSE133912
+  n_cells: 1952
+  dataset_name: Phillips et al. 2019 thalamic projection neurons (retrograde, single-cell)
+cell_sets:
+- id: motor
+  kind: LABEL
+  labelset: Projection
+  label: Motor
+  n_cells: 477
+- id: somatosensory
+  kind: LABEL
+  labelset: Projection
+  label: Somatosensory
+  n_cells: 282
+- id: visual
+  kind: LABEL
+  labelset: Projection
+  label: Visual
+  n_cells: 429
+- id: auditory
+  kind: LABEL
+  labelset: Projection
+  label: Auditory
+  n_cells: 376
+- id: prefrontal
+  kind: LABEL
+  labelset: Projection
+  label: Prefrontal
+  n_cells: 388
+- id: visual_lib20180221
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Visual
+  - labelset: date_lib
+    label: 2/21/2018
+  resolved:
+    file: raw/cells_visual_lib20180221.txt
+    sha256: 0621e58a8a0daa7dcae4be2b3f0c533b3dbbfda2326dac3ed165b5bafb0078aa
+    n_cells: 399
+  n_cells: 399
+- id: others_lib20180221
+  kind: FILTER
+  where:
+  - labelset: date_lib
+    label: 2/21/2018
+  exclude:
+  - visual_lib20180221
+  resolved:
+    file: raw/cells_others_lib20180221.txt
+    sha256: dd1ecf91680bc518acc8029dc5738499751ef404d47e21f9969b7ca76851f5d3
+    n_cells: 292
+  n_cells: 292
+- id: somatosensory_lib20171006
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Somatosensory
+  - labelset: date_lib
+    label: '2017-10-06'
+  resolved:
+    file: raw/cells_somatosensory_lib20171006.txt
+    sha256: fb2d788a0f020b9147af04ea2cec13a1887e237cab0ccb3c9f62bfaea24d7680
+    n_cells: 282
+  n_cells: 282
+- id: others_lib20171006
+  kind: FILTER
+  where:
+  - labelset: date_lib
+    label: '2017-10-06'
+  exclude:
+  - somatosensory_lib20171006
+  resolved:
+    file: raw/cells_others_lib20171006.txt
+    sha256: f8f0adbad3468e5e75ae9c45fd694bba69e59d00f166773d39fcbce74cec23bf
+    n_cells: 491
+  n_cells: 491
+design: CUSTOM
+comparisons:
+- {id: motor_vs_somatosensory, foreground: motor, background: somatosensory}
+- {id: motor_vs_visual, foreground: motor, background: visual}
+- {id: motor_vs_auditory, foreground: motor, background: auditory}
+- {id: motor_vs_prefrontal, foreground: motor, background: prefrontal}
+- {id: somatosensory_vs_motor, foreground: somatosensory, background: motor}
+- {id: somatosensory_vs_visual, foreground: somatosensory, background: visual}
+- {id: somatosensory_vs_auditory, foreground: somatosensory, background: auditory}
+- {id: somatosensory_vs_prefrontal, foreground: somatosensory, background: prefrontal}
+- {id: visual_vs_motor, foreground: visual, background: motor}
+- {id: visual_vs_somatosensory, foreground: visual, background: somatosensory}
+- {id: visual_vs_auditory, foreground: visual, background: auditory}
+- {id: visual_vs_prefrontal, foreground: visual, background: prefrontal}
+- {id: auditory_vs_motor, foreground: auditory, background: motor}
+- {id: auditory_vs_somatosensory, foreground: auditory, background: somatosensory}
+- {id: auditory_vs_visual, foreground: auditory, background: visual}
+- {id: auditory_vs_prefrontal, foreground: auditory, background: prefrontal}
+- {id: prefrontal_vs_motor, foreground: prefrontal, background: motor}
+- {id: prefrontal_vs_somatosensory, foreground: prefrontal, background: somatosensory}
+- {id: prefrontal_vs_visual, foreground: prefrontal, background: visual}
+- {id: prefrontal_vs_auditory, foreground: prefrontal, background: auditory}
+- {id: visual_lib20180221_vs_others_lib20180221, foreground: visual_lib20180221, background: others_lib20180221}
+- {id: somatosensory_lib20171006_vs_others_lib20171006, foreground: somatosensory_lib20171006, background: others_lib20171006}
+raw_calls:
+- file: raw/panel_spec.yaml
+  sha256: 440877fb1b1244b02289a100e48a921839d4e98441725d27c12a118db5b01d5d
+- file: raw/expression.json.gz
+  sha256: 69c9c9cece438092625a9c4f3c000646ad50784a1317887a1b48c84462d66131
+- file: raw/cells_visual_lib20180221.txt
+  sha256: 0621e58a8a0daa7dcae4be2b3f0c533b3dbbfda2326dac3ed165b5bafb0078aa
+- file: raw/cells_others_lib20180221.txt
+  sha256: dd1ecf91680bc518acc8029dc5738499751ef404d47e21f9969b7ca76851f5d3
+- file: raw/cells_somatosensory_lib20171006.txt
+  sha256: fb2d788a0f020b9147af04ea2cec13a1887e237cab0ccb3c9f62bfaea24d7680
+- file: raw/cells_others_lib20171006.txt
+  sha256: f8f0adbad3468e5e75ae9c45fd694bba69e59d00f166773d39fcbce74cec23bf
+genes_unresolved:
+- name_in_run: 1700047F07Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 2210411M09Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 2900041M22Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 4930426D05Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 4930474H06Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 4930562D21Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 5730419F03Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 6330562C20Rik
+  reason: NO_NCBI_GENE
+- name_in_run: AC149090.1
+  reason: NO_MATCH
+- name_in_run: B130046B21Rik
+  reason: NO_NCBI_GENE
+- name_in_run: B230303O12Rik
+  reason: NO_NCBI_GENE
+- name_in_run: B9d1os
+  reason: NO_NCBI_GENE
+- name_in_run: BC043934
+  reason: NO_NCBI_GENE
+- name_in_run: C030047K22Rik
+  reason: NO_NCBI_GENE
+- name_in_run: C130073E24Rik
+  reason: NO_NCBI_GENE
+- name_in_run: CAAA01147332.1
+  reason: NO_MATCH
+- name_in_run: Dhx58os
+  reason: NO_NCBI_GENE
+- name_in_run: Erdr1
+  reason: NO_MATCH
+- name_in_run: Gm10295
+  reason: NO_MATCH
+- name_in_run: Gm10660
+  reason: NO_NCBI_GENE
+- name_in_run: Gm10717
+  reason: NO_MATCH
+- name_in_run: Gm10718
+  reason: NO_MATCH
+- name_in_run: Gm10719
+  reason: NO_MATCH
+- name_in_run: Gm10721
+  reason: NO_MATCH
+- name_in_run: Gm10722
+  reason: NO_MATCH
+- name_in_run: Gm10748
+  reason: NO_MATCH
+- name_in_run: Gm10800
+  reason: NO_MATCH
+- name_in_run: Gm10801
+  reason: NO_MATCH
+- name_in_run: Gm10997
+  reason: NO_MATCH
+- name_in_run: Gm11168
+  reason: NO_MATCH
+- name_in_run: Gm11399
+  reason: NO_NCBI_GENE
+- name_in_run: Gm11802
+  reason: NO_NCBI_GENE
+- name_in_run: Gm11966
+  reason: NO_MATCH
+- name_in_run: Gm12198
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12536
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12576
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12931
+  reason: NO_MATCH
+- name_in_run: Gm13340
+  reason: NO_MATCH
+- name_in_run: Gm13373
+  reason: NO_NCBI_GENE
+- name_in_run: Gm13488
+  reason: NO_MATCH
+- name_in_run: Gm13509
+  reason: NO_MATCH
+- name_in_run: Gm14066
+  reason: NO_NCBI_GENE
+- name_in_run: Gm14874
+  reason: NO_MATCH
+- name_in_run: Gm15058
+  reason: NO_MATCH
+- name_in_run: Gm15138
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15270
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15487
+  reason: NO_MATCH
+- name_in_run: Gm15564
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15675
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15680
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15687
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15700
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15718
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15902
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15917
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15971
+  reason: NO_MATCH
+- name_in_run: Gm16285
+  reason: NO_MATCH
+- name_in_run: Gm16565
+  reason: NO_NCBI_GENE
+- name_in_run: Gm16867
+  reason: NO_NCBI_GENE
+- name_in_run: Gm20465
+  reason: NO_NCBI_GENE
+- name_in_run: Gm21738
+  reason: NO_MATCH
+- name_in_run: Gm23658
+  reason: NO_MATCH
+- name_in_run: Gm23935
+  reason: NO_MATCH
+- name_in_run: Gm24273
+  reason: NO_MATCH
+- name_in_run: Gm25735
+  reason: NO_MATCH
+- name_in_run: Gm26532
+  reason: NO_NCBI_GENE
+- name_in_run: Gm26646
+  reason: NO_NCBI_GENE
+- name_in_run: Gm26676
+  reason: NO_NCBI_GENE
+- name_in_run: Gm26677
+  reason: NO_MATCH
+- name_in_run: Gm26870
+  reason: NO_MATCH
+- name_in_run: Gm26889
+  reason: NO_MATCH
+- name_in_run: Gm26916
+  reason: NO_NCBI_GENE
+- name_in_run: Gm27022
+  reason: NO_NCBI_GENE
+- name_in_run: Gm27044
+  reason: NO_MATCH
+- name_in_run: Gm27253
+  reason: NO_NCBI_GENE
+- name_in_run: Gm27409
+  reason: NO_MATCH
+- name_in_run: Gm27772
+  reason: NO_MATCH
+- name_in_run: Gm28054
+  reason: NO_NCBI_GENE
+- name_in_run: Gm28221
+  reason: NO_NCBI_GENE
+- name_in_run: Gm28258
+  reason: NO_NCBI_GENE
+- name_in_run: Gm28438
+  reason: NO_MATCH
+- name_in_run: Gm28875
+  reason: NO_NCBI_GENE
+- name_in_run: Gm2888
+  reason: NO_NCBI_GENE
+- name_in_run: Gm29431
+  reason: NO_MATCH
+- name_in_run: Gm29478
+  reason: NO_NCBI_GENE
+- name_in_run: Gm3272
+  reason: NO_MATCH
+- name_in_run: Gm3364
+  reason: NO_NCBI_GENE
+- name_in_run: Gm36951
+  reason: NO_MATCH
+- name_in_run: Gm36989
+  reason: NO_MATCH
+- name_in_run: Gm37064
+  reason: NO_MATCH
+- name_in_run: Gm37066
+  reason: NO_MATCH
+- name_in_run: Gm37140
+  reason: NO_MATCH
+- name_in_run: Gm37174
+  reason: NO_MATCH
+- name_in_run: Gm37457
+  reason: NO_MATCH
+- name_in_run: Gm37479
+  reason: NO_MATCH
+- name_in_run: Gm37632
+  reason: NO_MATCH
+- name_in_run: Gm37640
+  reason: NO_NCBI_GENE
+- name_in_run: Gm37735
+  reason: NO_MATCH
+- name_in_run: Gm37754
+  reason: NO_NCBI_GENE
+- name_in_run: Gm37795
+  reason: NO_MATCH
+- name_in_run: Gm37811
+  reason: NO_MATCH
+- name_in_run: Gm37877
+  reason: NO_MATCH
+- name_in_run: Gm37893
+  reason: NO_MATCH
+- name_in_run: Gm38062
+  reason: NO_MATCH
+- name_in_run: Gm38073
+  reason: NO_MATCH
+- name_in_run: Gm38165
+  reason: NO_NCBI_GENE
+- name_in_run: Gm38240
+  reason: NO_MATCH
+- name_in_run: Gm38285
+  reason: NO_MATCH
+- name_in_run: Gm42535
+  reason: NO_MATCH
+- name_in_run: Gm42692
+  reason: NO_MATCH
+- name_in_run: Gm42730
+  reason: NO_MATCH
+- name_in_run: Gm42731
+  reason: NO_MATCH
+- name_in_run: Gm42735
+  reason: NO_MATCH
+- name_in_run: Gm42807
+  reason: NO_MATCH
+- name_in_run: Gm42981
+  reason: NO_MATCH
+- name_in_run: Gm43211
+  reason: NO_MATCH
+- name_in_run: Gm43326
+  reason: NO_MATCH
+- name_in_run: Gm43404
+  reason: NO_MATCH
+- name_in_run: Gm43419
+  reason: NO_MATCH
+- name_in_run: Gm43506
+  reason: NO_MATCH
+- name_in_run: Gm43508
+  reason: NO_MATCH
+- name_in_run: Gm43509
+  reason: NO_MATCH
+- name_in_run: Gm43671
+  reason: NO_MATCH
+- name_in_run: Gm43769
+  reason: NO_MATCH
+- name_in_run: Gm44056
+  reason: NO_MATCH
+- name_in_run: Gm44189
+  reason: NO_MATCH
+- name_in_run: Gm44645
+  reason: NO_MATCH
+- name_in_run: Gm44757
+  reason: NO_MATCH
+- name_in_run: Gm44786
+  reason: NO_NCBI_GENE
+- name_in_run: Gm45183
+  reason: NO_MATCH
+- name_in_run: Gm45188
+  reason: NO_NCBI_GENE
+- name_in_run: Gm45242
+  reason: NO_MATCH
+- name_in_run: Gm45359
+  reason: NO_MATCH
+- name_in_run: Gm45454
+  reason: NO_MATCH
+- name_in_run: Gm45696
+  reason: NO_MATCH
+- name_in_run: Gm45778
+  reason: NO_MATCH
+- name_in_run: Gm45853
+  reason: NO_MATCH
+- name_in_run: Gm45899
+  reason: NO_NCBI_GENE
+- name_in_run: Gm8113
+  reason: NO_NCBI_GENE
+- name_in_run: Gm9888
+  reason: NO_NCBI_GENE
+- name_in_run: Ighv2-6
+  reason: NO_NCBI_GENE
+- name_in_run: Igkc
+  reason: NO_NCBI_GENE
+- name_in_run: Igkj1
+  reason: NO_NCBI_GENE
+- name_in_run: Olfr1191-ps1
+  reason: NO_MATCH
+- name_in_run: Pantr1
+  reason: NO_NCBI_GENE
+- name_in_run: RP23-106F10.2
+  reason: NO_MATCH
+- name_in_run: RP23-137I3.3
+  reason: NO_MATCH
+- name_in_run: RP23-234F23.3
+  reason: NO_MATCH
+- name_in_run: RP23-284E19.9
+  reason: NO_MATCH
+- name_in_run: RP23-299H4.4
+  reason: NO_MATCH
+- name_in_run: RP23-408K7.1
+  reason: NO_MATCH
+- name_in_run: RP23-411J14.3
+  reason: NO_MATCH
+- name_in_run: RP23-416I23.4
+  reason: NO_MATCH
+- name_in_run: RP23-416K18.1
+  reason: NO_MATCH
+- name_in_run: RP23-427I4.2
+  reason: NO_MATCH
+- name_in_run: RP23-477K6.2
+  reason: NO_MATCH
+- name_in_run: RP23-81F24.1
+  reason: NO_MATCH
+- name_in_run: RP24-280M20.2
+  reason: NO_MATCH
+- name_in_run: RP24-282C4.13
+  reason: NO_MATCH
+- name_in_run: RP24-354M22.3
+  reason: NO_MATCH
+- name_in_run: RP24-418L10.2
+  reason: NO_MATCH
+- name_in_run: RP24-76M8.4
+  reason: NO_MATCH
+- name_in_run: Svet1
+  reason: NO_MATCH
+- name_in_run: Trbc1
+  reason: NO_NCBI_GENE
+- name_in_run: Trbc2
+  reason: NO_NCBI_GENE
+- name_in_run: Trbj2-7
+  reason: NO_NCBI_GENE
+- name_in_run: Zfhx2os
+  reason: NO_NCBI_GENE
+retrieved_at: '2026-12-04T11:38:50+00:00'
+notes: 'Phillips et al. 2019 (PMID:31527803). Projection is confounded with library batch (date_lib): Visual and Somatosensory cells each come from one library batch, so their vs-rest and pairwise comparisons are partly batch; the *_lib* comparisons hold batch fixed. sum_expr is the sum of CPM over the set''s cells; n_detected counts cells with a raw count > 0. Genes: the DE lists of de_run_20261204_phillips2019_projection_de plus the requested markers.'

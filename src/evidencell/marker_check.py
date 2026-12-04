@@ -250,7 +250,10 @@ def _fmt_de(de: dict) -> str:
         rest = f"not in top {de.get('limit')}"
     else:
         g = de["vs_rest"]
-        rest = f"{g['log_fold_change']:+.1f} (score #{g['rank_score'] or '–'})"
+        ranks = ", ".join(f"{k} #{g[f]}" for k, f in (("score", "rank_score"),
+                                                     ("lfc", "rank_log_fold_change"))
+                          if g.get(f) is not None)
+        rest = f"{g['log_fold_change']:+.1f} ({ranks})"
     sib = de["siblings"]
     if not sib:
         return rest
@@ -269,7 +272,10 @@ def render(node_id: str, blocks: list[dict]) -> str:
     lines = [f"# Marker check: {node_id}", "",
              f"Source detected = at least {SOURCE_DETECTED:.0%} of the set's cells with a count "
              "above 0. Atlas present = mean expression at or above MIN_DETECTABLE on the most "
-             "specific AT target. Report only; nothing is written to the node.", ""]
+             "specific AT target (values: most specific first). Siblings = the set's pairwise "
+             "comparisons; 'up' = in that comparison's top lists with log fold change > 0. "
+             "For a union label every member is checked against the union's AT targets. "
+             "Report only; nothing is written to the node.", ""]
     for b in blocks:
         lines.append(f"## {b['dataset']} · {b['label']} ({b['correspondence']})")
         lines.append("")
@@ -302,9 +308,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("node_id")
     ap.add_argument("--taxonomy", default="CCN20230722")
     a = ap.parse_args(argv)
+    from evidencell.expression_cache import ExpressionUnavailable
+
     try:
         print(render(a.node_id, check_node(a.node_id, a.taxonomy)))
-    except de_runs.DERunError as exc:
+    except (de_runs.DERunError, ExpressionUnavailable) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
     return 0
