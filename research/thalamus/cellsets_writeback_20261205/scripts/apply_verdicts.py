@@ -106,7 +106,8 @@ def apply_edge(edge, act: dict, v: dict) -> None:
         del edge["confidence_score"]  # stale once the ordinal verdict changes
     edge["relationship"] = act["rel"]
     card = CARDINALITY.get(act["rel"])
-    if card:
+    # broad/narrow fix the cardinality; a closeMatch keeps a curated 1:n
+    if card and (act["rel"] in ("skos:broadMatch", "skos:narrowMatch") or "mapping_cardinality" not in edge):
         edge["mapping_cardinality"] = DoubleQuotedScalarString(card)  # bare 1:1 reads as base-60 int
     edge["confidence"] = conf
     edge["mapping_justification"] = "semapv:ManualMappingCuration"
