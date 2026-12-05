@@ -320,4 +320,121 @@ nodes:
         thalamic neuron satisfies CL thalamic excitatory neuron in full; the
         node would need a CL term for anterior paraventricular thalamic
         neuron to be EXACT.
-edges: []
+  - id: CS20230722_SUPT_0645
+    name: 0645 PVT-PT Ntrk1 Glut_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0645
+edges:
+  - id: edge_apvt_glutamatergic_neuron_to_CS20230722_SUPT_0645
+    lit_type: apvt_glutamatergic_neuron
+    taxonomy_type: CS20230722_SUPT_0645
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0645 PVT-PT Ntrk1 Glut_3; region_fraction_100um=0.756; strict region_fraction=0.606.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: SUPPORT
+        source_dataset_accession: GEO:GSE208707
+        source_cluster_label: aPVT-biased (PVT3+PVT4)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of aPVT-biased (PVT3+PVT4) to CS20230722_SUPT_0645 — best F1 0.750 at supertype level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: PARTIAL
+        run_ref: at_run_20261126_gao2023_pvt_ap_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.999482936918304
+            purity: 0.2263201030324318
+            f1_score: 0.3690692124105012
+            n_cells_mapped: 1933
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 149 PVT-PT Ntrk1 Glut
+            best_target_accession: CS20230722_SUBC_149
+            coverage: 0.9938239835306227
+            purity: 0.4444188722669735
+            f1_score: 0.6141857506361323
+            n_cells_mapped: 1931
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0645 PVT-PT Ntrk1 Glut_3
+            best_target_accession: CS20230722_SUPT_0645
+            coverage: 0.6120319214241866
+            purity: 0.9689018464528668
+            f1_score: 0.7501881113619263
+            n_cells_mapped: 997
+            median_bootstrap: 1.0
+        best_mapping_rank: 1
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic (inferred)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Paraventricular nucleus of the thalamus [MBA:149]
+        node_b_value: Thalamus [MBA:549] count_100um=1271 [painted]; Paraventricular nucleus of the thalamus [MBA:149] count_100um=1009 [painted]; third ventricle [MBA:129] count_100um=524 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.756; strict region_fraction: 0.606; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.83; cohort_pct 0.981; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=9.83; cohort percentile 0.981; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: negative_marker_Gad1
+        node_a_value: Gad1 — ABSENT (classical negative marker)
+        node_b_value: 'Gad1: 0.10; cohort_pct 0.038'
+        alignment: CONSISTENT
+        notes: val=0.10; below MIN_DETECTABLE (0.1); cohort percentile 0.038; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 9
+      rank_in_cohort: 1
+      cohort_size: 50
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 50
+          filters:
+            - region=MBA:149
+            - nt_type=glutamatergic (inferred)
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.831239044460407
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.981
+          coverage: 1.0
+        - gene: -Gad1
+          val: 0.09797658013076933
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.038
+      region_fraction: 0.606
+      region_fraction_100um: 0.756
+      region_evidence: SELF
+      at_signal:
+        f1: 0.7501881113619263
+        n_cells: 997
+        target_level: supertype
+        target_name: 0645 PVT-PT Ntrk1 Glut_3
+        score: 3

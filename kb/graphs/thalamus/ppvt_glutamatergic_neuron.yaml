@@ -320,6 +320,15 @@ nodes:
 
       The ThalamoSeq overlap source on the PL target is a correlation
       (support: WEAK); the retrobead sources are retrograde tracing.
+
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_SUPT_0644
+      (evidencell:CrossCuttingMatch, edge written). Confidence cap: LOW.
+      Evidence: at_run_20261126_gao2023_pvt_ap_mmc_wmbv1 ("pPVT-biased
+      (PVT1+PVT2)" → 0644 and 0650). Circularity: YES (As
+      apvt_glutamatergic_neuron.). settle_by: AP-resolved dissection or
+      in-situ position of sequenced PVT cells. pPVT-biased splits 0644/0650
+      along PVT1/PVT2, not along AP. Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
     at_source_sets:
       - dataset_accession: GEO:GSE208707
         source_label: pPVT-biased (PVT1+PVT2)
@@ -355,4 +364,163 @@ nodes:
         thalamic neuron satisfies CL thalamic excitatory neuron in full; the
         node would need a CL term for posterior paraventricular thalamic
         neuron to be EXACT.
-edges: []
+  - id: CS20230722_SUPT_0644
+    name: 0644 PVT-PT Ntrk1 Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0644
+edges:
+  - id: edge_ppvt_glutamatergic_neuron_to_CS20230722_SUPT_0644
+    lit_type: ppvt_glutamatergic_neuron
+    taxonomy_type: CS20230722_SUPT_0644
+    relationship: evidencell:CrossCuttingMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0644 PVT-PT Ntrk1 Glut_2; region_fraction_100um=0.844; strict region_fraction=0.692.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE208707
+        source_cluster_label: pPVT-biased (PVT1+PVT2)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of pPVT-biased (PVT1+PVT2) to CS20230722_SUPT_0644 — best F1 0.567 at supertype level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261126_gao2023_pvt_ap_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 1.0
+            purity: 0.27174803887132654
+            f1_score: 0.42736144356472106
+            n_cells_mapped: 2321
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 149 PVT-PT Ntrk1 Glut
+            best_target_accession: CS20230722_SUBC_149
+            coverage: 0.6457446808510638
+            purity: 0.27940161104718064
+            f1_score: 0.39004016064257024
+            n_cells_mapped: 1214
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0644 PVT-PT Ntrk1 Glut_2
+            best_target_accession: CS20230722_SUPT_0644
+            coverage: 0.566699604743083
+            purity: 0.5672601384767557
+            f1_score: 0.5669797330696984
+            n_cells_mapped: 1147
+            median_bootstrap: 1.0
+        best_mapping_rank: 1
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic (pPVTGlu+)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Paraventricular nucleus of the thalamus [MBA:149]
+        node_b_value: Thalamus [MBA:549] count_100um=1661 [painted]; Paraventricular nucleus of the thalamus [MBA:149] count_100um=1421 [painted]; Mediodorsal nucleus of thalamus [MBA:362] count_100um=707 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.844; strict region_fraction: 0.692; region_evidence: SELF'
+      - property: marker_Esr1
+        node_a_value: Esr1 — defining marker
+        node_b_value: 'Esr1: 1.42; cohort_pct 0.731; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=1.42; cohort percentile 0.731; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Col12a1
+        node_a_value: Col12a1 — defining marker
+        node_b_value: 'Col12a1: 1.73; cohort_pct 0.865; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=1.73; cohort percentile 0.865; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.62; cohort_pct 0.865; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.62; cohort percentile 0.865; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Gad1
+        node_a_value: Gad1 — ABSENT (classical negative marker)
+        node_b_value: 'Gad1: 0.16; cohort_pct 0.308'
+        alignment: DISCORDANT
+        notes: 'val=0.16; cohort percentile 0.308; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Gad1. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 8
+      rank_in_cohort: 1
+      cohort_size: 44
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 44
+          filters:
+            - region=MBA:149
+            - nt_type=glutamatergic (pPVTGlu+)
+      expression_detail:
+        - gene: Esr1
+          val: 1.41704677950036
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.731
+          coverage: 1.0
+        - gene: Col12a1
+          val: 1.7309430926551501
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.865
+          coverage: 1.0
+        - gene: Slc17a6
+          val: 9.624417418275307
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.865
+          coverage: 1.0
+        - gene: -Gad1
+          val: 0.16332901357713525
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.308
+      region_fraction: 0.692
+      region_fraction_100um: 0.844
+      region_evidence: SELF
+      at_signal:
+        f1: 0.5669797330696984
+        n_cells: 1147
+        target_level: supertype
+        target_name: 0644 PVT-PT Ntrk1 Glut_2
+        score: 3
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap LOW] pPVT-biased lands
+      on 0644 (PVT1 part) and 0650 (PVT2 part)
+      (at_run_20261126_gao2023_pvt_ap_mmc_wmbv1); the split follows subtype,
+      not AP position. Circularity: As apvt_glutamatergic_neuron.
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - AP-resolved dissection or in-situ position of sequenced PVT cells.
