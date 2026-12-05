@@ -195,6 +195,44 @@ nodes:
         No nucleus-specific CL term (searched anterior/anteroventral thalamic,
         head direction cell); broad parent only. Mapping confidence MEDIUM.
         Potential CL contribution; CL has no head-direction cell term.
+    defining_markers:
+      - name_in_source: Gjc1
+        symbol: Gjc1
+        ncbi_gene_id: "NCBIGene:14615"
+        sources:
+          - ref: "PMID:38427564"
+            marker_type: TRANSCRIPT
+            method: "multiplexed FISH across the anterior-posterior axis of the ATN (Figures 4C-4E)"
+            scope: "adult male mouse ATN — Gjc1 expressed in AV (C1ql2 in AD, Foxp1 in AM)"
+            quote_key: "268122794_9df39bc3"
+            notes: >
+              Added 2026-12-05 (marker gap found in the thalamus write-back: the
+              quote was already cited on this node's correspondence). WMBv1
+              agrees against AD: 0642 6.2 vs 0641 1.5. It does not separate AV
+              from AM (0662 5.2), so read it as AV-vs-AD. Kapustina 2024 read
+              from the VOR PDF; quote PENDING in the store.
+            added_by: "thalamus_cellsets_writeback_20261205"
+          - ref: "PMID:38427564"
+            marker_type: TRANSCRIPT
+            method: "ISH of scRNA-seq cluster 2 markers (Figure S3C)"
+            scope: "adult male mouse ATN — cluster 2 (AV) markers Gjc1 and Myo5c most expressed in the AV region"
+            quote_key: "268122794_16133020"
+            added_by: "thalamus_cellsets_writeback_20261205"
+      - name_in_source: Myo5c
+        symbol: Myo5c
+        ncbi_gene_id: "NCBIGene:208943"
+        sources:
+          - ref: "PMID:38427564"
+            marker_type: TRANSCRIPT
+            method: "ISH of scRNA-seq cluster 2 markers (Figure S3C)"
+            scope: "adult male mouse ATN — cluster 2 (AV) markers Gjc1 and Myo5c most expressed in the AV region"
+            quote_key: "268122794_16133020"
+            notes: >
+              Added 2026-12-05. WMBv1: 0642 5.7 vs 0641 1.7 and 0662 3.2, so
+              Myo5c is the better AV-vs-AM gene of the two. The derived AV
+              label was named from Gjc1 and Myo5c, so DE on that label is
+              circular and is not attached; the atlas values are independent.
+            added_by: "thalamus_cellsets_writeback_20261205"
     at_source_sets:
       - dataset_accession: GEO:GSE227627
         source_label: AV
@@ -385,6 +423,16 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=715 [painted]; Anterodorsal nucleus [MBA:64] count_100um=715 [painted]; medial forebrain bundle system [MBA:991] count_100um=260 [painted]
         alignment: APPROXIMATE
         notes: 'region_fraction_100um: 0.243; strict region_fraction: 0.066; region_evidence: SELF'
+      - property: marker_Gjc1
+        node_a_value: Gjc1 — defining marker
+        node_b_value: 'Gjc1: 1.52'
+        alignment: CONSISTENT
+        notes: val=1.52; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Myo5c
+        node_a_value: Myo5c — defining marker
+        node_b_value: 'Myo5c: 1.66'
+        alignment: CONSISTENT
+        notes: val=1.66; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 6
@@ -448,6 +496,16 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=678 [painted]; Anterodorsal nucleus [MBA:64] count_100um=571 [painted]; medial forebrain bundle system [MBA:991] count_100um=458 [painted]
         alignment: APPROXIMATE
         notes: 'region_fraction_100um: 0.332; strict region_fraction: 0.179; region_evidence: SELF'
+      - property: marker_Gjc1
+        node_a_value: Gjc1 — defining marker
+        node_b_value: 'Gjc1: 1.45'
+        alignment: CONSISTENT
+        notes: val=1.45; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Myo5c
+        node_a_value: Myo5c — defining marker
+        node_b_value: 'Myo5c: 1.65'
+        alignment: CONSISTENT
+        notes: val=1.65; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 5
@@ -511,6 +569,16 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=901 [painted]; Anteroventral nucleus of thalamus [MBA:255] count_100um=837 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=235 [painted]
         alignment: CONSISTENT
         notes: 'region_fraction_100um: 0.929; strict region_fraction: 0.775; region_evidence: SELF'
+      - property: marker_Gjc1
+        node_a_value: Gjc1 — defining marker
+        node_b_value: 'Gjc1: 5.70'
+        alignment: CONSISTENT
+        notes: val=5.70; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Myo5c
+        node_a_value: Myo5c — defining marker
+        node_b_value: 'Myo5c: 5.56'
+        alignment: CONSISTENT
+        notes: val=5.56; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 5
@@ -577,6 +645,16 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=821 [painted]; Anteroventral nucleus of thalamus [MBA:255] count_100um=735 [painted]; Lateral dorsal nucleus of thalamus [MBA:155] count_100um=379 [painted]
         alignment: CONSISTENT
         notes: 'region_fraction_100um: 0.895; strict region_fraction: 0.659; region_evidence: SELF'
+      - property: marker_Gjc1
+        node_a_value: Gjc1 — defining marker
+        node_b_value: 'Gjc1: 6.78'
+        alignment: CONSISTENT
+        notes: val=6.78; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Myo5c
+        node_a_value: Myo5c — defining marker
+        node_b_value: 'Myo5c: 5.88'
+        alignment: CONSISTENT
+        notes: val=5.88; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 5
@@ -644,6 +722,16 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=268 [painted]; Mediodorsal nucleus of thalamus [MBA:362] count_100um=183 [painted]; Central medial nucleus of the thalamus [MBA:599] count_100um=158 [painted]
         alignment: APPROXIMATE
         notes: 'region_fraction_100um: 0.104; strict region_fraction: 0.019; region_evidence: SELF'
+      - property: marker_Gjc1
+        node_a_value: Gjc1 — defining marker
+        node_b_value: 'Gjc1: 3.23'
+        alignment: CONSISTENT
+        notes: val=3.23; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Myo5c
+        node_a_value: Myo5c — defining marker
+        node_b_value: 'Myo5c: 1.79'
+        alignment: CONSISTENT
+        notes: val=1.79; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 4
@@ -707,6 +795,16 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=1189 [painted]; Anterodorsal nucleus [MBA:64] count_100um=1181 [painted]; medial forebrain bundle system [MBA:991] count_100um=633 [painted]
         alignment: APPROXIMATE
         notes: 'region_fraction_100um: 0.288; strict region_fraction: 0.135; region_evidence: SELF'
+      - property: marker_Gjc1
+        node_a_value: Gjc1 — defining marker
+        node_b_value: 'Gjc1: 1.49'
+        alignment: CONSISTENT
+        notes: val=1.49; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Myo5c
+        node_a_value: Myo5c — defining marker
+        node_b_value: 'Myo5c: 1.66'
+        alignment: CONSISTENT
+        notes: val=1.66; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 6
@@ -772,6 +870,16 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=1722 [painted]; Anteroventral nucleus of thalamus [MBA:255] count_100um=1572 [painted]; Lateral dorsal nucleus of thalamus [MBA:155] count_100um=589 [painted]
         alignment: CONSISTENT
         notes: 'region_fraction_100um: 0.913; strict region_fraction: 0.719; region_evidence: SELF'
+      - property: marker_Gjc1
+        node_a_value: Gjc1 — defining marker
+        node_b_value: 'Gjc1: 6.24'
+        alignment: CONSISTENT
+        notes: val=6.24; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Myo5c
+        node_a_value: Myo5c — defining marker
+        node_b_value: 'Myo5c: 5.72'
+        alignment: CONSISTENT
+        notes: val=5.72; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 5
@@ -841,6 +949,16 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=1348 [painted]; Anteromedial nucleus [MBA:127] count_100um=1149 [painted]; Anteromedial nucleus, dorsal part [MBA:1096] count_100um=940 [painted]
         alignment: APPROXIMATE
         notes: 'region_fraction_100um: 0.182; strict region_fraction: 0.070; region_evidence: SELF'
+      - property: marker_Gjc1
+        node_a_value: Gjc1 — defining marker
+        node_b_value: 'Gjc1: 5.19'
+        alignment: CONSISTENT
+        notes: val=5.19; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Myo5c
+        node_a_value: Myo5c — defining marker
+        node_b_value: 'Myo5c: 3.24'
+        alignment: CONSISTENT
+        notes: val=3.24; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 3
@@ -906,6 +1024,16 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=1328 [painted]; Mediodorsal nucleus of thalamus [MBA:362] count_100um=997 [painted]; Central lateral nucleus of the thalamus [MBA:575] count_100um=511 [painted]
         alignment: DISCORDANT
         notes: 'region_fraction_100um: 0.047; strict region_fraction: 0.006; region_evidence: SELF'
+      - property: marker_Gjc1
+        node_a_value: Gjc1 — defining marker
+        node_b_value: 'Gjc1: 3.07'
+        alignment: CONSISTENT
+        notes: val=3.07; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Myo5c
+        node_a_value: Myo5c — defining marker
+        node_b_value: 'Myo5c: 1.48'
+        alignment: CONSISTENT
+        notes: val=1.48; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats:
       - caveat_type: AMBIGUOUS_MAPPING
         description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
@@ -973,6 +1101,16 @@ edges:
         node_b_value: Thalamus [MBA:549] count_100um=431 [painted]; medial forebrain bundle system [MBA:991] count_100um=287 [painted]; Pallidum [MBA:803] count_100um=259 [painted]
         alignment: APPROXIMATE
         notes: 'region_fraction_100um: 0.153; strict region_fraction: 0.012; region_evidence: SELF'
+      - property: marker_Gjc1
+        node_a_value: Gjc1 — defining marker
+        node_b_value: 'Gjc1: 0.00'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Myo5c
+        node_a_value: Myo5c — defining marker
+        node_b_value: 'Myo5c: 0.45'
+        alignment: CONSISTENT
+        notes: val=0.45; atlas expression from precomputed_stats_ABC_revision_230821.h5
     caveats: []
     discovery_score:
       score: 2
