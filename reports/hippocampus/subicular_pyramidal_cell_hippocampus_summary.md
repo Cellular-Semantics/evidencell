@@ -57,7 +57,7 @@ Annotation transfer from Yao 2021 (GSE185862) SMART-Seq v4 hippocampal subicular
 
 ![Annotation transfer F1 across taxonomy levels for SUB-ProS source cells onto WMBv1](../../kb/annotation_transfer_runs/at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1/figures/f1_tree.png)
 
-*F1 across taxonomy levels for the Yao 2021 SUB-ProS subclass source group (n=471) mapped onto WMBv1 (CCN20230722) by local MapMyCells. Nodes are coloured by F1 with **Purity** (Pur) = fraction of target cells from this source group and **Coverage** (Cov) = fraction of source cells landing on this target. F1 ≥ 0.5 at a level indicates a clean mapping. SUB-ProS cells resolve cleanly at supertype level on SUPT_0096 (F1=0.798; Cov=0.665; Pur=1.00), with the remaining SUB-ProS cells distributed across SUPT_0097 and SUPT_0098.*
+*F1 across taxonomy levels for the Yao 2021 SUB-ProS subclass source group (n=471) mapped onto WMBv1 (CCN20230722) by local MapMyCells. Nodes show F1, **Purity** (Pur) = fraction of target cells from this source group and **Coverage** (Cov) = fraction of source cells landing on this target, as three cells, each coloured by its own value. F1 ≥ 0.5 at a level indicates a clean mapping. SUB-ProS cells resolve cleanly at supertype level on SUPT_0096 (F1=0.798; Cov=0.665; Pur=1.00), with the remaining SUB-ProS cells distributed across SUPT_0097 and SUPT_0098.*
 
 ### 0096 SUB-ProS Glut_1 · 🟡 MODERATE
 

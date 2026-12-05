@@ -286,6 +286,12 @@ def _approx_equal(a: float, b: float, tol: float = PRUNE_TOL) -> bool:
     return abs(a - b) <= tol
 
 
+def _text_color_on(rgba: tuple[float, ...]) -> str:
+    """Black or white, whichever reads on ``rgba`` (any colormap)."""
+    r, g, b = rgba[:3]
+    return "black" if 0.299 * r + 0.587 * g + 0.114 * b > 0.5 else "white"
+
+
 def render_tree(
     rows: list[dict],
     levels: list[str],
@@ -412,7 +418,9 @@ def render_tree(
     max_rows = max(len(leaves_kept[s]) for s in source_labels)
     row_height = 0.75
     panel_height = 0.6 + row_height * max(max_rows, 1)
-    fig_w = min(8.3, x_max * 0.95)
+    # Fixed inches per data unit, so the fixed font sizes fit the
+    # Pur / Cov / F1 cells whatever the lane count.
+    fig_w = x_max * 0.85
     fig, axes = plt.subplots(
         len(source_labels),
         1,
@@ -493,7 +501,7 @@ def render_tree(
                             (x, node_y + _HEAD_TOP),
                             w,
                             _STRIP_TOP - _HEAD_TOP,
-                            boxstyle="round,pad=0.02,rounding_size=0.06",
+                            boxstyle="round,pad=0,rounding_size=0.06",
                             linewidth=0.8,
                             edgecolor="#333333",
                             facecolor="white",
@@ -530,6 +538,7 @@ def render_tree(
                         )
                     ):
                         cx = x + i * cell_w
+                        fill = f1_scalar.to_rgba(val)
                         ax.add_patch(
                             mpatches.Rectangle(
                                 (cx, node_y + _STRIP_TOP),
@@ -537,7 +546,7 @@ def render_tree(
                                 _STRIP_BOTTOM - _STRIP_TOP,
                                 linewidth=0.4,
                                 edgecolor="#333333",
-                                facecolor=f1_scalar.to_rgba(val),
+                                facecolor=fill,
                             )
                         )
                         ax.text(
@@ -547,7 +556,7 @@ def render_tree(
                             ha="center",
                             va="center",
                             fontsize=6,
-                            color="white" if val > 0.55 else "black",
+                            color=_text_color_on(fill),
                         )
                     rendered.add(key)
 

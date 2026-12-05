@@ -61,7 +61,7 @@ Annotation transfer of two distinct Hochgerner 2018 hilar source labels onto WMB
 
 ![Filtered AT figure for hilar mossy cell](figures/f1_for_hilar_mossy_cell_hippocampus.png)
 
-*F1 across taxonomy levels for the two hilar mossy-cell source groups from Hochgerner 2018 (Mossy-Adcyap1, n=28; Mossy-Cyp26b1, n=34). Each row is one source label; nodes are coloured by F1 with **Purity** (Pur) and **Coverage** (Cov) shown inline. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells coming from the source group. F1 >= 0.5 indicates a clean mapping at that resolution. Both supertypes lie inside the 017 CA3 Glut subclass at supertype rank, but split cleanly into two non-overlapping supertypes — SUPT_0079 (F1=0.83 for Mossy-Adcyap1) and SUPT_0078 (F1=0.94 for Mossy-Cyp26b1) — consistent with the Hochgerner 2018 report of three molecularly distinct hilar mossy-cell subtypes.*
+*F1 across taxonomy levels for the two hilar mossy-cell source groups from Hochgerner 2018 (Mossy-Adcyap1, n=28; Mossy-Cyp26b1, n=34). Each row is one source label; nodes show F1, **Purity** (Pur) and **Coverage** (Cov) as three cells, each coloured by its own value. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells coming from the source group. F1 >= 0.5 indicates a clean mapping at that resolution. Both supertypes lie inside the 017 CA3 Glut subclass at supertype rank, but split cleanly into two non-overlapping supertypes — SUPT_0079 (F1=0.83 for Mossy-Adcyap1) and SUPT_0078 (F1=0.94 for Mossy-Cyp26b1) — consistent with the Hochgerner 2018 report of three molecularly distinct hilar mossy-cell subtypes.*
 
 ### 0079 CA3 Glut_5 [CS20230722_SUPT_0079] · 🟢 HIGH
 

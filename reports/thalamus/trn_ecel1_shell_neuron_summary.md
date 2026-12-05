@@ -45,7 +45,7 @@ Annotation transfer of the deposited Ecel1+ population from Li et al. 2020 (sing
 
 ![AT figure for TRN Ecel1+ shell neuron](figures/f1_for_trn_ecel1_shell_neuron.png)
 
-*F1 across taxonomy levels for the Li et al. 2020 Ecel1+ source group (n=212 cells; 1 source group). Each panel row is a source-cell group; nodes are coloured by F1 with **Purity** (Pur) and **Coverage** (Cov) shown inline. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells coming from the source group. With a single source group, differences between targets are driven mainly by coverage. F1 >= 0.5 at a level indicates a clean mapping at that resolution; none is reached here below class level, and the cluster-level scatter fits a population defined as one end of a gradient.*
+*F1 across taxonomy levels for the Li et al. 2020 Ecel1+ source group (n=212 cells; 1 source group). Each panel row is a source-cell group; nodes show F1, **Purity** (Pur) and **Coverage** (Cov) as three cells, each coloured by its own value. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells coming from the source group. With a single source group, differences between targets are driven mainly by coverage. F1 >= 0.5 at a level indicates a clean mapping at that resolution; none is reached here below class level, and the cluster-level scatter fits a population defined as one end of a gradient.*
 
 The query was mapped as pre-normalised log2CPM derived from a transcripts-per-million table without counts, so the F1 values are indicative rather than counts-grade (see Methods).
 

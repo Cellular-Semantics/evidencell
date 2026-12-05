@@ -69,7 +69,7 @@ Annotation transfer of Yao 2021 mouse hippocampal SMART-Seq v4 CA3-labelled cell
 
 ![Filtered AT figure for CA3 pyramidal cell](figures/f1_for_ca3_pc_hippocampus.png)
 
-*F1 across taxonomy levels for the Yao 2021 (GSE185862) CA3 source group (n=322 cells) mapped onto WMBv1 (CCN20230722). Nodes are coloured by F1 with **Purity** (Pur) and **Coverage** (Cov) shown inline. Coverage = fraction of source cells landing on this target; Purity = fraction of target cells from the source group. With a single source group, Purity is 1.0 at every target and only Coverage discriminates. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution. Subclass-level mapping to 017 CA3 Glut is essentially complete (F1=0.99); supertype-level resolves a dominant 0078 CA3 Glut_4 with substantial scatter across the four sibling supertypes; cluster-level scatter within SUPT_0078 leaves CLUS_0315 as the best cluster.*
+*F1 across taxonomy levels for the Yao 2021 (GSE185862) CA3 source group (n=322 cells) mapped onto WMBv1 (CCN20230722). Nodes show F1, **Purity** (Pur) and **Coverage** (Cov) as three cells, each coloured by its own value. Coverage = fraction of source cells landing on this target; Purity = fraction of target cells from the source group. With a single source group, Purity is 1.0 at every target and only Coverage discriminates. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution. Subclass-level mapping to 017 CA3 Glut is essentially complete (F1=0.99); supertype-level resolves a dominant 0078 CA3 Glut_4 with substantial scatter across the four sibling supertypes; cluster-level scatter within SUPT_0078 leaves CLUS_0315 as the best cluster.*
 
 ### 0078 CA3 Glut_4 [CS20230722_SUPT_0078] · 🟡 MODERATE
 

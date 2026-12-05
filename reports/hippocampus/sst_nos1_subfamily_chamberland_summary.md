@@ -39,7 +39,7 @@ Direct annotation-transfer evidence places the Chamberland Sst::Nos1-IN subfamil
 
 ![Filtered AT figure for Sst::Nos1-IN](figures/f1_for_sst_nos1_subfamily_chamberland.png)
 
-*F1 across taxonomy levels for the Sst_Nos1 source group (n=35 source cells qualifying at subclass). Each panel row is a source-cell group; nodes are coloured by F1 with **Purity** (Pur) and **Coverage** (Cov) shown inline. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells coming from the source group. With a single source in the figure, Purity and Coverage both inform the mapping. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution. The Sst_Nos1 distribution collapses onto a single subclass (056 Sst Chodl Gaba) and supertype (0241 Sst Chodl Gaba_4), with cluster-level scatter limited to one dominant child (CLUS_0859) plus single-cell tails on sibling clusters.*
+*F1 across taxonomy levels for the Sst_Nos1 source group (n=35 source cells qualifying at subclass). Each panel row is a source-cell group; nodes show F1, **Purity** (Pur) and **Coverage** (Cov) as three cells, each coloured by its own value. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells coming from the source group. With a single source in the figure, Purity and Coverage both inform the mapping. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution. The Sst_Nos1 distribution collapses onto a single subclass (056 Sst Chodl Gaba) and supertype (0241 Sst Chodl Gaba_4), with cluster-level scatter limited to one dominant child (CLUS_0859) plus single-cell tails on sibling clusters.*
 
 ### Sst Chodl Gaba_4 supertype [CS20230722_SUPT_0241] · 🟢 HIGH
 

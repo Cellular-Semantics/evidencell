@@ -53,7 +53,7 @@ The classical CA2 marker triad (Pcp4, Rgs14, Amigo2) and atlas MERFISH soma coun
 
 ![Filtered AT figure for CA2 pyramidal cell](figures/f1_for_ca2_pc_hippocampus.png)
 
-*F1 across taxonomy levels for the Yao 2021 SSv4 CA2-IG-FC source group (n=19 cells), mapped via MapMyCells onto WMBv1. Each panel row is a source-cell group; nodes are coloured by F1 with **Purity** (Pur) and **Coverage** (Cov) shown inline. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells coming from the source group. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution. The subclass-level call onto 025 CA2-FC-IG Glut (F1=0.97) is the clean signal; supertype-level scatter onto 0101 CA2-FC-IG Glut_2 (F1=0.95) reflects the FC/IG component of Yao's mixed source label, not the CA2 pyramidal population proper — see Discussion for the MERFISH-anatomy reconciliation.*
+*F1 across taxonomy levels for the Yao 2021 SSv4 CA2-IG-FC source group (n=19 cells), mapped via MapMyCells onto WMBv1. Each panel row is a source-cell group; nodes show F1, **Purity** (Pur) and **Coverage** (Cov) as three cells, each coloured by its own value. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells coming from the source group. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution. The subclass-level call onto 025 CA2-FC-IG Glut (F1=0.97) is the clean signal; supertype-level scatter onto 0101 CA2-FC-IG Glut_2 (F1=0.95) reflects the FC/IG component of Yao's mixed source label, not the CA2 pyramidal population proper — see Discussion for the MERFISH-anatomy reconciliation.*
 
 ### 0100 CA2-FC-IG Glut_1 [CS20230722_SUPT_0100] · 🟡 MODERATE
 

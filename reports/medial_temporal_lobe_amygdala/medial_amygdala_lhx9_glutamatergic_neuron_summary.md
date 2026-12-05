@@ -69,8 +69,7 @@ MEA Glut supertypes becomes available.
 
 *F1 across taxonomy levels for VGLUT1-25-Plcxd3_Reln (Hochgerner 2023,
 `at_run_20260609_hochgerner2023_amygdala_mmc_wmbv1`), the source group relevant to this
-classical type. Each panel row is a taxonomy level; nodes are coloured by F1 with
-**Purity** (Pur) and **Coverage** (Cov) shown inline. Coverage = fraction of source-group
+classical type. Each panel row is a taxonomy level; nodes show F1, **Purity** (Pur) and **Coverage** (Cov) as three cells, each coloured by its own value. Coverage = fraction of source-group
 cells landing on this target; Purity = fraction of this target's cells coming from the
 source group. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution.*
 

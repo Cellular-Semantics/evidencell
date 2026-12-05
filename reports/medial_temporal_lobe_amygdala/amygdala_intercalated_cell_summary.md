@@ -78,8 +78,8 @@ consistent with the striatal/LGE molecular affinity of intercalated neurons
 *F1 across taxonomy levels for the four Foxp2+ intercalated source groups
 (GABA-1-Foxp2_Fmod, GABA-2-Foxp2_Adra2a, GABA-3-Foxp2_Col6a1,
 GABA-4-Foxp2_Htr1f) transferred from Hochgerner 2023 to WMBv1. Each panel is one
-source group; nodes are coloured by F1 with **Purity** (Pur) and **Coverage**
-(Cov) shown inline. Coverage = fraction of source-group cells landing on this
+source group; nodes show F1, **Purity** (Pur) and **Coverage**
+(Cov) as three cells, each coloured by its own value. Coverage = fraction of source-group cells landing on this
 target; Purity = fraction of this target's cells coming from the source group;
 F1 ≥ 0.5 at a level indicates a clean mapping at that resolution. Read down each
 panel: the four subtypes peak on four different branches — GABA-1 on the IA Mgp

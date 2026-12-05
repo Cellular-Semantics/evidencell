@@ -63,8 +63,8 @@ very small n.
 
 *F1 across taxonomy levels for the single Pvalb source group in the Yao 2021
 SSv4 → WMBv1 transfer (n=66 hippocampal Pvalb cells). Each panel row is a
-source-cell group; nodes are coloured by F1 with **Purity** (Pur) and
-**Coverage** (Cov) shown inline. Coverage = fraction of source-group cells
+source-cell group; nodes show F1, **Purity** (Pur) and
+**Coverage** (Cov) as three cells, each coloured by its own value. Coverage = fraction of source-group cells
 landing on this target; Purity = fraction of this target's cells coming from
 the source group. With a single source group in the figure, Purity is 1.0 at
 every retained target and only Coverage discriminates. F1 ≥ 0.5 at a level

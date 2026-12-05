@@ -35,7 +35,7 @@ Marker concordance and annotation transfer of the Sst subclass from Yao 2021 (GS
 
 ![Filtered AT figure for P-LM cell](figures/f1_for_p_lm_cell_hippocampus.png)
 
-*F1 across taxonomy levels for the single source group (Yao 2021 "Sst" subclass, n=273 HPF cells) relevant to the P-LM cell. Each panel row is a source-cell group; nodes are coloured by F1 with **Purity** (Pur) and **Coverage** (Cov) shown inline. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells coming from the source group. With a single pooled source, Purity is 1.0 at every target where any source-group cells land and only Coverage discriminates. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution. F1 collapses from 0.98 at subclass (053 Sst Gaba) to 0.23 at cluster (0786 Sst Gaba_6) — consistent with the source label pooling many distinct Sst-IN morphological types.*
+*F1 across taxonomy levels for the single source group (Yao 2021 "Sst" subclass, n=273 HPF cells) relevant to the P-LM cell. Each panel row is a source-cell group; nodes show F1, **Purity** (Pur) and **Coverage** (Cov) as three cells, each coloured by its own value. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells coming from the source group. With a single pooled source, Purity is 1.0 at every target where any source-group cells land and only Coverage discriminates. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution. F1 collapses from 0.98 at subclass (053 Sst Gaba) to 0.23 at cluster (0786 Sst Gaba_6) — consistent with the source label pooling many distinct Sst-IN morphological types.*
 
 ### 0216 Sst Gaba_3 · 🔴 LOW
 
