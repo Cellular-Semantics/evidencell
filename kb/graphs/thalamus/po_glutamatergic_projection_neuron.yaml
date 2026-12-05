@@ -299,6 +299,25 @@ nodes:
             Supports in vivo whisker-evoked responses in POm; the study reports
             sustained multi-unit responses, a property not yet in the
             description above.
+    at_source_sets:
+      - dataset_accession: GEO:GSE133912
+        source_label: "Som_2+Mot_2 (Po-like, pooled)"
+        source_node: "phillips2019_som2_mot2"
+        correspondence: PARTIAL
+        basis: CANDIDATE
+        sources:
+          - ref: "PMID:31527803"
+            method: "retrograde labelling from the projection field, single cells picked by hand"
+            scope: "adult mouse thalamus, retrogradely labelled single cells (Smart-seq2)"
+            quote_key: "202579938_fb2109fd"
+            support: PARTIAL
+        notes: >
+          CANDIDATE (writeback 2026-12-05): the Som_2 + Mot_2 union lands on
+          2663 (at_run_20261204_phillips2019_polike_mmc_wmbv1). A sibling
+          union, so its pooled purity is high by construction; read the
+          members. Its PO identity rests on 2663's MERFISH anatomy; against the
+          GSE133911 nucleus pools it sits between VB and PO (disagreement 4).
+          Edge confidence to 2663 is capped at LOW.
     definition_references:
       - "PMID:36096667"
       - "PMID:32620835"
@@ -317,4 +336,89 @@ nodes:
       2004; Lavallee 2005) while the node is mouse. The nt_type is supported only
       by review statements and by the pan-thalamic rule; no source in this run
       demonstrates glutamate (e.g. Slc17a6 in PO somata) directly.
-edges: []
+
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_CLUS_2663
+      (skos:closeMatch, edge written). Confidence cap: LOW. Evidence:
+      at_run_20261204_phillips2019_polike_mmc_wmbv1 ("Som_2+Mot_2 (Po-like,
+      pooled)" → 2663; sibling union, purity by construction);
+      research/thalamus/cellsets_20261204/expression/phillips_clusters_vs_gse133911_nuclei.tsv
+      (PO ≈ VB; exploration file). Circularity: YES (The PO identity of
+      Som_2/Mot_2 comes from 2663's MERFISH anatomy (PO 0.68); the
+      nucleus-pool test does not discriminate PO from VB.). settle_by:
+      Nucleus-resolved single cells (spatial), or retrograde label from a
+      Po-specific target (S2, or M1 L1/L5a) with a VPM comparison in the same
+      batch. AT + projection only; capped at LOW (disagreement 4). Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
+  - id: CS20230722_CLUS_2663
+    name: 2663 TH Prkcd Grin2c Glut_6
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2663
+edges:
+  - id: edge_po_glutamatergic_projection_neuron_to_CS20230722_CLUS_2663
+    lit_type: po_glutamatergic_projection_neuron
+    taxonomy_type: CS20230722_CLUS_2663
+    relationship: skos:closeMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2663 TH Prkcd Grin2c Glut_6; region_fraction_100um=0.840; strict region_fraction=0.677.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Posterior complex of the thalamus [MBA:1020]
+        node_b_value: Thalamus [MBA:549] count_100um=1636 [painted]; Posterior complex of the thalamus [MBA:1020] count_100um=1375 [painted]; Ventral posteromedial nucleus of the thalamus [MBA:733] count_100um=427 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.840; strict region_fraction: 0.677; region_evidence: SELF'
+      - property: marker_Slc17a6 (Vglut2)
+        node_a_value: Slc17a6 (Vglut2) — defining marker
+        node_b_value: 'Slc17a6 (Vglut2): 8.68; cohort_pct 0.109'
+        alignment: APPROXIMATE
+        notes: val=8.68; cohort percentile 0.109; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 1
+      cohort_size: 46
+      next_best_score: 4
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 46
+          filters:
+            - region=MBA:1020
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Slc17a6 (Vglut2)
+          val: 8.68430412488985
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.109
+      region_fraction: 0.677
+      region_fraction_100um: 0.84
+      region_evidence: SELF
+    mapping_cardinality: "1:1"
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap LOW] Som_2 and Mot_2
+      land on 2663 (at_run_20261204_phillips2019_polike_mmc_wmbv1), MERFISH
+      posterior complex 0.68. Their own expression sits between the GSE133911
+      PO and VB pools, so the PO reading is the atlas's anatomy. CANDIDATE
+      correspondence: no AT evidence attached by Stage B. Circularity: The PO
+      identity of Som_2/Mot_2 comes from 2663's MERFISH anatomy (PO 0.68); the
+      nucleus-pool test does not discriminate PO from VB.
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - Nucleus-resolved single cells (spatial), or retrograde label from a Po-specific target (S2, or M1 L1/L5a) with a VPM comparison in the same batch.

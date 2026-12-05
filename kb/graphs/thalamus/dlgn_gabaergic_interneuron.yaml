@@ -157,6 +157,13 @@ nodes:
             method: "statement in source (assay not stated)"
             scope: "rodent dLGN"
             quote_key: "15874961_3061f8b8"
+            notes: >
+              Writeback 2026-12-05: Grm5 transcript is detected in 99-100% of
+              every Bakken 2021 LGN cluster, glutamatergic included
+              (de_run_20261204_bakken2021_lgn_cellsets_expr). The sources here are
+              NOT_STATED / pharmacology / protein in F2 terminals, so this is no
+              conclusion on the assertion, but Grm5 is not discriminating at the
+              transcript level and should not drive atlas candidate scoring.
           - ref: "PMID:17192427"
             marker_type: NOT_STATED
             method: "pharmacology (DHPG agonist; MPEP antagonist) - no expression assay"
@@ -177,6 +184,15 @@ nodes:
             method: "cell-pool RT-PCR (HCN1-4 primers)"
             scope: "mouse dLGN interneurons — abundant HCN3 isoform expression"
             quote_key: "1898525_516c7674"
+            support: PARTIAL
+            notes: >
+              Re-scoped 2026-12-05 (writeback): "abundant" is relative to the
+              other HCN isoforms within interneurons, not to other cell types.
+              Hcn3 is detected in only 13-18% of Bakken Chrna1-3 cells vs
+              45-68% of GABA1 and GABA3-6 (de_run_20261204_bakken2021_lgn_cellsets_expr,
+              SMART-seq v4), and WMBv1 0872 is low (0.67 vs 3.0 in 0837). Supports
+              Hcn3 as the interneurons' main HCN isoform; does not support it as
+              a marker that tells interneurons from other LGN cells.
     morphology:
       description: >
         Local (intrinsic) interneuron of dLGN. Highly complex, widespread
@@ -413,6 +429,17 @@ nodes:
       species is in its scope. Previously the clade Euarchontoglires, inferred from the MeSH
       organisms of the cited primary papers (#216); narrowed to the species of the defining
       description per the schema's species rule.
+
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_SUPT_0872
+      (skos:broadMatch, edge rated). Confidence cap: MODERATE. Evidence:
+      at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 (Chrna1-3 → 0872);
+      de_run_20261204_bakken2021_lgn_cellsets_expr (Hcn3 13-18% in Chrna1-3;
+      Grm5 in 99-100% of every cluster). Circularity: no. settle_by: Which
+      0872 clusters are dLGN interneurons vs SC/pretectal cells: spatially
+      resolved 0872 cells inside LGd. Chrna1-3 land on 0872 (named for SCsg;
+      LGd is a minority of its MERFISH cells). Hcn3 and Grm5 are not
+      discriminating in the data (marker notes). Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
   - id: CS20230722_CLUS_3798
     name: 3798 SCsg Gabrr2 Gaba_1
     definition_basis: ATLAS_TRANSCRIPTOMIC

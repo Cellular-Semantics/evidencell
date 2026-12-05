@@ -1,0 +1,758 @@
+# Resolution verdicts for the thalamus literature nodes against WMBv1 (CCN20230722).
+#
+# Prototype for a schema record (there is no slot for this in the KB schema yet;
+# see the PR body and dev-request #356; related #357-#361). One entry per thalamus literature
+# node. `apply_verdicts.py` (beside this file) writes each entry's text to the
+# node's notes as a `RESOLUTION (WMBv1, 2026-12-05):` paragraph and applies the
+# `edges` actions (relationship, confidence ≤ cap, rationale) to the graph.
+#
+# Fields
+#   verdict      RESOLVED | BROADER_ONLY | NOT_SEPARABLE_FROM <node> | UNREACHABLE
+#   targets      WMBv1 accessions the verdict supports, with relationship and cap.
+#                edge: written (new, hypothesis mode) | rated (existing edge) |
+#                      not_emitted (Stage A filtered the target; see fit issues)
+#   cap          highest confidence any edge of this node may carry
+#   evidence     run ids and record ids (no prose numbers beyond what identifies a row)
+#   circularity  flag + what is circular
+#   settle_by    the observation that would decide the open question
+#   edges        actions; `why` becomes the edge-specific sentence of the rationale
+#
+# Sources: INFORMED run research/thalamus/cellsets_20261204/ (this branch's base,
+# PR #355) and GENERIC run origin/content/thalamus-cell-sets-generic
+# (research/thalamus/cellsets_generic_20261204/, never merged; its record ids
+# are not cited as records).
+
+date: "2026-12-05"
+taxonomy_id: CCN20230722
+generic_branch: origin/content/thalamus-cell-sets-generic
+
+disagreements:
+  - id: 1_igl_npy_vs_penk
+    decision: >
+      Separate WMBv1 targets for the two IGL types (NPY → 0836; Penk → 0837/0838),
+      at LOW and flagged circular. No at_source_sets entry for the NPY node.
+    reason: >
+      INFORMED is right that an Npy-defined subset of GABA6 is not an observation,
+      so it cannot be a correspondence. But the two-target split does not rest on
+      that subset alone: WMBv1's own clustering separates an Npy-high/Penk-low
+      supertype (0836) from Penk-high ones (0837/0838), and GABA6 lands on all
+      three (at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1,
+      "GABA6 | dLGN dissection"). GENERIC's near-disjoint Npy/Penk cells in GABA6
+      (its branch only; no record here) agree. The edge is marker-based, so it is
+      LOW and carries the circularity flag.
+  - id: 2_gaba5_zi_landings
+    decision: GENERIC's reading. ZI Pax6 (0469) is excluded from the vLGN targets.
+    reason: >
+      In at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1 the
+      "GABA5 | dLGN dissection" cells land on 0469 ZI Pax6 Gaba_11 (12 of 58),
+      the "GABA5 | LGv dissection" cells never do. 0469's MERFISH cells are in
+      ZI / LHA (0.62, 228 cells), not LGv. The KB already treats GABA2 the same
+      way (24/26 on ZI Pax6 0465, dropped as zona incerta contamination). So the
+      0469 landings are dissection leakage, not a vLGN target. Caveat: the two
+      dissections are also different batches.
+  - id: 3_dlgn_relay_vis1
+    decision: Not declared. Recorded as a note on dlgn_relay_neuron.
+    reason: >
+      The #265 decision bars per-system Phillips clusters from nucleus nodes
+      because the paper defined them irrespective of nuclear boundaries, and names
+      GSE133911 as the route to a nucleus-level declaration. INFORMED's
+      GSE133911 nucleus-pool correlation is that route, but it exists only as an
+      exploration file (no run type holds it), so there is no record to cite
+      as the basis. A CANDIDATE entry would add nothing to mapping either: Stage
+      B ignores it, and dlgn_relay_neuron → 2650 already rests on Bakken LGd.
+  - id: 4_po_cap
+    decision: Every po_* edge to 2663 is capped at LOW; circularity flag set.
+    reason: >
+      Som_2/Mot_2 reach 2663 (at_run_20261204_phillips2019_polike_mmc_wmbv1), but
+      their PO identity comes from 2663's MERFISH anatomy; against GSE133911 pools
+      they are as close to VB as to PO (INFORMED expression/ exploration files).
+  - id: 5_ld_second_route
+    decision: >
+      Added. laterodorsal_thalamic_nucleus_excitatory_neuron gets two CANDIDATE
+      entries, Phillips Vis_2 and Bakken LP cells from dLGN dissections (new
+      cell-set node bakken2021_lp_dlgn_dissected, reproducing GENERIC's set
+      with this branch's records).
+    reason: >
+      at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1 "LP | dLGN
+      dissection" puts 12 of 38 cells on 0658 (LD MERFISH 0.77); "LP | LP
+      dissection" puts none there. Two independent selections, neither an LD
+      selection, reach the same supertype.
+  - id: 6_dlgn_core_shell_de
+    decision: >
+      DE MarkerSources cite the stored INFORMED rows (the only ones on this
+      branch) with support PARTIAL; their notes quote GENERIC's batch- and
+      driver-fixed numbers and its null, which are preferred.
+    reason: >
+      de_run_20261204_bakken2021_lgn_cellsets_de lgd_shell_vs_lgd_core does not
+      hold batch or driver fixed. GENERIC's comparison (Snap25-Cre, batch 151102,
+      172 vs 61 cells; core-vs-core cross-batch null 92 genes) is the better
+      test, but its run is only on the unmerged branch, and the data sit in
+      other clones, so it was not re-run here.
+
+nodes:
+# ── dLGN ────────────────────────────────────────────────────────────────────
+  - node: dlgn_relay_neuron
+    verdict: RESOLVED
+    cap: MODERATE
+    targets:
+      - {accession: CS20230722_CLUS_2650, relationship: skos:closeMatch, edge: rated}
+      - {accession: CS20230722_SUPT_0655, relationship: skos:closeMatch, edge: rated}
+    evidence:
+      - at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 (LGd → 2650)
+      - at_run_20261115_phillips2019_syscluster_mmc_wmbv1 (Vis_1 → 2650; not declared, disagreement 3)
+      - research/thalamus/cellsets_20261204/expression/phillips_sensory_vs_5nuclei_1000.tsv (Vis_1 nearest GSE133911 pool LGd; exploration file)
+    circularity: {flag: false, note: "Bakken LGd is the paper's cluster; Vis_1 is not used as a correspondence."}
+    settle_by: "Nothing open at cluster level. HIGH would need a second observation-based set (e.g. GSE133911-anchored nucleus identity stored as a run)."
+    reason: >
+      2650 is the only LGd-dominant WMBv1 cluster; Bakken LGd and Phillips Vis_1
+      (independent selection) both land there. Calb1 and Necab1 are retired as
+      relay-level markers (shell-biased; see dlgn_shell_relay_neuron).
+    edges:
+      - {to: CS20230722_CLUS_2650, rel: skos:closeMatch, conf: MODERATE, why: "Bakken LGd lands on 2650 (run at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1); Phillips Vis_1, an independent visual-cortex retrograde set, lands there too (at_run_20261115_phillips2019_syscluster_mmc_wmbv1). Core and shell are not separated by the atlas (see the core/shell nodes)."}
+      - {to: CS20230722_SUPT_0655, rel: skos:closeMatch, conf: MODERATE, why: "0655 holds only cluster 2650; same population at supertype level."}
+  - node: dlgn_core_relay_neuron
+    verdict: NOT_SEPARABLE_FROM dlgn_shell_relay_neuron
+    cap: MODERATE
+    targets:
+      - {accession: CS20230722_CLUS_2650, relationship: skos:broadMatch, edge: rated}
+      - {accession: CS20230722_SUPT_0655, relationship: skos:broadMatch, edge: rated}
+    evidence:
+      - at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1 (LGd core and LGd shell both → 2650)
+      - de_run_20261204_bakken2021_lgn_cellsets_de lgd_core_vs_lgd_shell (graded, not on/off; batch not fixed)
+      - "GENERIC (unmerged) batch- and driver-fixed DE: Pvalb detected 95% vs 82%, Scnn1a 51% vs 15%"
+    circularity: {flag: false, note: "Dissection is the observation; it is leaky (quote 237389962_17579d9b)."}
+    settle_by: "Single cells whose core/shell position is fixed independently of dissection: CCF-registered MERFISH cells of 2650 placed on a core-shell axis, or retrograde label from V1 layer 4 (core) vs layer 1 (shell)."
+    reason: >
+      Core and shell are a graded axis within one transcriptomic type (quote
+      237389962_72e7c5bb); WMBv1's single cluster is the right resolution.
+    edges:
+      - {to: CS20230722_CLUS_2650, rel: skos:broadMatch, conf: MODERATE, why: "Core- and shell-dissected LGd cells land identically on 2650 (at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1); the cluster is broader than the core."}
+      - {to: CS20230722_SUPT_0655, rel: skos:broadMatch, conf: MODERATE, why: "0655 holds only 2650."}
+  - node: dlgn_shell_relay_neuron
+    verdict: NOT_SEPARABLE_FROM dlgn_core_relay_neuron
+    cap: LOW
+    targets:
+      - {accession: CS20230722_CLUS_2650, relationship: skos:broadMatch, edge: rated}
+      - {accession: CS20230722_SUPT_0655, relationship: skos:broadMatch, edge: rated}
+    evidence:
+      - at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1 (LGd shell → 2650)
+      - de_run_20261204_bakken2021_lgn_cellsets_de lgd_shell_vs_lgd_core (Necab1 score rank 3; batch not fixed)
+      - "GENERIC (unmerged) batch- and driver-fixed DE: Necab1 42% → 89%, Calb1 88% → 97%"
+      - at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1 (LP cells in dLGN dissections are LP cells, not shell cells)
+    circularity: {flag: false, note: "Shell set is a dissection; LP and LD cells leak into it, so shell-biased genes partly track contamination."}
+    settle_by: "Single cells whose core/shell position is fixed independently of dissection (CCF-registered MERFISH cells of 2650, or V1 layer-1 vs layer-4 retrograde label), or a shell driver line (lacking per 237389962_17579d9b)."
+    reason: Same cluster as the core; shell markers are enrichment, not on/off.
+    edges:
+      - {to: CS20230722_CLUS_2650, rel: skos:broadMatch, conf: LOW, why: "Shell-dissected LGd cells land on 2650 with the core cells (at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1); 2650 is low in the shell markers Calb1/Necab1 relative to LP clusters."}
+      - {to: CS20230722_SUPT_0655, rel: skos:broadMatch, conf: LOW, why: "0655 holds only 2650; lowered from MODERATE to match the cluster edge (one population at two levels)."}
+  - node: dlgn_gabaergic_interneuron
+    verdict: RESOLVED
+    cap: MODERATE
+    targets:
+      - {accession: CS20230722_SUPT_0872, relationship: skos:broadMatch, edge: rated}
+    evidence:
+      - at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 (Chrna1-3 → 0872)
+      - de_run_20261204_bakken2021_lgn_cellsets_expr (Hcn3 13-18% in Chrna1-3; Grm5 in 99-100% of every cluster)
+    circularity: {flag: false, note: ""}
+    settle_by: "Which 0872 clusters are dLGN interneurons vs SC/pretectal cells: spatially resolved 0872 cells inside LGd."
+    reason: >
+      Chrna1-3 land on 0872 (named for SCsg; LGd is a minority of its MERFISH
+      cells). Hcn3 and Grm5 are not discriminating in the data (marker notes).
+    edges: []
+  - node: dlgn_x_like_relay_cell
+    verdict: UNREACHABLE
+    cap: null
+    targets: []
+    evidence: ["Bakken found no transcriptomic types for X/Y/W (quote 237389962_124594e8)"]
+    circularity: {flag: false, note: ""}
+    settle_by: "Patch-seq of morphologically or physiologically typed dLGN relay cells."
+    reason: Defined by morphology/physiology; no dataset selects cells that way.
+    edges: []
+  - node: dlgn_y_like_relay_cell
+    verdict: UNREACHABLE
+    cap: null
+    targets: []
+    evidence: ["quote 237389962_124594e8"]
+    circularity: {flag: false, note: ""}
+    settle_by: "Patch-seq of Y-like (physiologically typed) dLGN relay cells."
+    reason: Physiological type; no dataset selects cells that way.
+    edges: []
+  - node: dlgn_w_like_relay_cell
+    verdict: UNREACHABLE
+    cap: null
+    targets: []
+    evidence: ["quote 237389962_124594e8"]
+    circularity: {flag: false, note: ""}
+    settle_by: "Patch-seq or retrograde-labelled (from SC-recipient input) W-like cells."
+    reason: Morphological/physiological type; no dataset selects cells that way.
+    edges: []
+  - node: dlgn_relay_mode_principal_neuron
+    verdict: UNREACHABLE
+    cap: null
+    targets: []
+    evidence: []
+    circularity: {flag: false, note: ""}
+    settle_by: "Transcriptomes of cells typed by input convergence (e.g. rabies tracing + sequencing)."
+    reason: Defined by retinal input convergence; no dataset selects cells that way.
+    edges: []
+  - node: dlgn_combination_mode_principal_neuron
+    verdict: UNREACHABLE
+    cap: null
+    targets: []
+    evidence: []
+    circularity: {flag: false, note: ""}
+    settle_by: "Transcriptomes of cells typed by input convergence."
+    reason: Defined by input convergence; no dataset selects cells that way.
+    edges: []
+  - node: dlgn_binocular_combination_mode_principal_neuron
+    verdict: UNREACHABLE
+    cap: null
+    targets: []
+    evidence: []
+    circularity: {flag: false, note: ""}
+    settle_by: "Transcriptomes of cells typed by binocular input."
+    reason: Defined by binocular input convergence; no dataset selects cells that way.
+    edges: []
+  - node: dlgn_direction_selective_neuron
+    verdict: UNREACHABLE
+    cap: null
+    targets: []
+    evidence: []
+    circularity: {flag: false, note: ""}
+    settle_by: "Patch-seq of direction-selective dLGN cells (shell-enriched)."
+    reason: Physiological type; no dataset selects cells that way.
+    edges: []
+# ── vLGN / IGL ──────────────────────────────────────────────────────────────
+  - node: lgv_igl_gabaergic_neuron
+    verdict: RESOLVED
+    cap: MODERATE
+    targets:
+      - {accession: CS20230722_SUBC_203, relationship: skos:closeMatch, edge: rated, note: "GABA3, GABA4, GABA6 (Sox14+ and Sox14- Nkx2-2 Tcf7l2 supertypes 0835-0840)"}
+      - {accession: CS20230722_SUBC_109, relationship: evidencell:CrossCuttingMatch, edge: rated, note: "GABA5 (LGv-ZI Otx2 0496-0500); subclass also holds ZI cells"}
+    evidence:
+      - at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1 (pooled GABA3-6; read members)
+      - at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 (GABA3 → 0840, GABA4 → 0835, GABA5 → 0496-0500, GABA6 → 0836-0838)
+    circularity: {flag: false, note: "Cluster LGv/IGL placement rests on Figure 4C only (quote 237389962_6fbaf310), no per-cluster text."}
+    settle_by: "IGL- and LGv-specific observation: SCN or contralateral-IGL retrograde label, or spatial data with an IGL annotation and enough cells."
+    reason: The pool spans two WMBv1 subclasses; Sox14 marks only the 203 part.
+    edges:
+      - {to: CS20230722_SUBC_203, rel: skos:closeMatch, conf: MODERATE, why: "GABA3, GABA4 and GABA6 land in 203 supertypes (0840, 0835, 0836-0838; at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1). GABA5 does not (109), so 203 is not the whole node."}
+      - {to: CS20230722_SUBC_109, rel: evidencell:CrossCuttingMatch, conf: LOW, why: "GABA5 lands on LGv-ZI Otx2 supertypes 0496-0500 (subclass 109), which also hold zona incerta cells; the dLGN-dissected GABA5 cells on ZI Pax6 0469 are leakage (disagreement 2)."}
+  - node: vlgn_gabaergic_neuron
+    verdict: RESOLVED
+    cap: LOW
+    targets:
+      - {accession: CS20230722_SUPT_0840, relationship: skos:narrowMatch, edge: written, note: "via GABA3"}
+      - {accession: CS20230722_SUBC_109, relationship: evidencell:CrossCuttingMatch, edge: written, note: "via GABA5; 0496-0500, excluding ZI Pax6 0469"}
+    evidence:
+      - at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 (GABA3 → 0840; GABA5 → 0496-0500)
+      - at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1 ("GABA5 | dLGN dissection" → 0469 ZI Pax6; "GABA5 | LGv dissection" not)
+      - de_run_20261204_bakken2021_lgn_cellsets_de gaba3_vs_gaba4 (Htr1a), gaba5_* (Dlx5/6, Ecel1)
+    circularity: {flag: false, note: "LGv placement per cluster from the Figure 4C schematic only."}
+    settle_by: "LGv-specific observation (dissection without dLGN/IGL leakage, LGv retrograde label, or spatial cells) per cluster; and vLGNe vs vLGNi lamina labels."
+    reason: >
+      One-to-many: GABA3 → 0840 (MERFISH LGv 0.78) and GABA5 → LGv-ZI Otx2.
+      The 0469 ZI Pax6 landings are leakage and not a target (disagreement 2).
+    edges:
+      - {to: CS20230722_SUPT_0840, rel: skos:narrowMatch, conf: LOW, why: "GABA3 lands on 0840 (at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1); 0840 is the most LGv-dominant supertype (MERFISH LGv 0.78). One of several vLGN types, so narrowMatch; LOW because the LGv placement of GABA3 is from Figure 4C only."}
+      - {to: CS20230722_SUBC_109, rel: evidencell:CrossCuttingMatch, conf: LOW, why: "GABA5 lands on LGv-ZI Otx2 supertypes 0496-0500 (at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1). The subclass also holds zona incerta cells, and GABA5's ZI Pax6 0469 landings come only from dLGN dissections (at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1), so they are treated as leakage. The NO_EVIDENCE AT items for GABA3/GABA4 on this edge are expected: those clusters are other vLGN types."}
+  - node: igl_gabaergic_neuron
+    verdict: RESOLVED
+    cap: LOW
+    targets:
+      - {accession: CS20230722_SUPT_0837, relationship: evidencell:CrossCuttingMatch, edge: written}
+      - {accession: CS20230722_SUPT_0838, relationship: evidencell:CrossCuttingMatch, edge: written}
+    evidence:
+      - at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 (GABA6 → 0837/0838/0836)
+      - at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1 (GABA6 lands the same from either dissection)
+    circularity: {flag: false, note: "GABA6's IGL placement is Figure 4C plus its dLGN-dissected share (72/82)."}
+    settle_by: "IGL-specific observation; WMBv1 MERFISH has too few IGL-registered cells per supertype (0837: 30) to place any supertype in IGL."
+    reason: >
+      GABA6 lands on 0837/0838 (and 0836). These supertypes are mostly LGv in
+      MERFISH, so IGL vs LGv is not separable in WMBv1.
+    caveats:
+      - {caveat_type: CROSS_SPECIES_EXTRAPOLATION, description: "Rat literature node mapped to mouse WMBv1 through mouse Bakken 2021 clusters."}
+    edges:
+      - {to: CS20230722_SUPT_0837, rel: evidencell:CrossCuttingMatch, conf: LOW, why: "GABA6 lands on 0837 (at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1); 0837's MERFISH cells are LGv 0.40, IGL 0.21, so the supertype is not IGL-specific."}
+      - {to: CS20230722_SUPT_0838, rel: evidencell:CrossCuttingMatch, conf: LOW, why: "GABA6 also lands on 0838 (MERFISH LGv 0.41, IGL 0.14)."}
+  - node: igl_npy_geniculohypothalamic_neuron
+    verdict: RESOLVED
+    cap: LOW
+    targets:
+      - {accession: CS20230722_SUPT_0836, relationship: evidencell:CrossCuttingMatch, edge: written}
+    evidence:
+      - at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1 ("GABA6 | dLGN dissection" → 0836, 17 of 72)
+      - "GENERIC (unmerged): Npy-high GABA6 cells 12/16 on 0836; Npy-high and Penk-high nearly disjoint (16 and 47 of 82, 3 both)"
+      - "WMBv1 expression: 0836 Npy 3.1 / Penk 0.3 vs 0837/0838 Penk 5.6/7.3 (INFORMED expression/atlas_markers.txt)"
+    circularity: {flag: true, note: "The NPY/0836 link rests on Npy itself (an expression-defined subset; disagreement 1). No observation isolates GHT neurons."}
+    settle_by: "An NPY reporter line or SCN-retrograde (geniculohypothalamic) labelled IGL cells, sequenced and mapped."
+    reason: Marker-based only; no correspondence declared.
+    caveats:
+      - {caveat_type: CROSS_SPECIES_EXTRAPOLATION, description: "Rat literature node mapped to mouse WMBv1 through mouse Bakken 2021 clusters."}
+    edges:
+      - {to: CS20230722_SUPT_0836, rel: evidencell:CrossCuttingMatch, conf: LOW, why: "Marker-based (circular): 0836 is the Npy-high, Penk-low supertype that part of GABA6 lands on (at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1). No AT evidence is attached because no observation-based set isolates NPY cells."}
+  - node: igl_enkephalinergic_geniculogeniculate_neuron
+    verdict: RESOLVED
+    cap: LOW
+    targets:
+      - {accession: CS20230722_SUPT_0837, relationship: evidencell:CrossCuttingMatch, edge: written}
+      - {accession: CS20230722_SUPT_0838, relationship: evidencell:CrossCuttingMatch, edge: written}
+    evidence:
+      - at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 (GABA4 → 0835/0838; GABA6 → 0837/0838)
+      - de_run_20261204_bakken2021_lgn_cellsets_de gaba4_vs_gaba3 / gaba6_vs_gaba3 (Penk)
+    circularity: {flag: true, note: "Penk-high is also how the target is picked within GABA6 (disagreement 1)."}
+    settle_by: "Contralateral-IGL retrograde (geniculogeniculate) labelled cells, sequenced and mapped."
+    reason: CANDIDATE sets GABA4/GABA6 (PARTIAL); Stage B cannot use them.
+    caveats:
+      - {caveat_type: CROSS_SPECIES_EXTRAPOLATION, description: "Rat literature node mapped to mouse WMBv1 through mouse Bakken 2021 clusters."}
+    edges:
+      - {to: CS20230722_SUPT_0837, rel: evidencell:CrossCuttingMatch, conf: LOW, why: "Penk-high supertype that GABA6 lands on (at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1). The GABA4/GABA6 correspondences are CANDIDATE, so Stage B attached no AT evidence."}
+      - {to: CS20230722_SUPT_0838, rel: evidencell:CrossCuttingMatch, conf: LOW, why: "Penk-high supertype that GABA4 and GABA6 both land on (same run)."}
+  - node: lgv_igl_sox14_gabaergic_neuron
+    verdict: RESOLVED
+    cap: LOW
+    targets:
+      - {accession: CS20230722_SUPT_0835, relationship: skos:narrowMatch, edge: written}
+      - {accession: CS20230722_SUPT_0836, relationship: skos:narrowMatch, edge: written}
+      - {accession: CS20230722_SUPT_0837, relationship: skos:narrowMatch, edge: written}
+      - {accession: CS20230722_SUPT_0838, relationship: skos:narrowMatch, edge: written}
+    evidence:
+      - at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 (GABA4 → 0835/0838; GABA6 → 0836-0838)
+      - de_run_20261204_bakken2021_lgn_cellsets_de gaba4_vs_gaba3, gaba6_vs_gaba3 (Sox14)
+    circularity: {flag: false, note: "Sox14 transcript selects no cells here; the node's Sox14 is a reporter marker."}
+    settle_by: "Sox14-reporter-sorted LGv/IGL cells, sequenced and mapped."
+    reason: Sox14-transcript-high clusters GABA4/GABA6 land on the Sox14+ 203 supertypes; 0840 (GABA3) is Sox14-low.
+    edges:
+      - {to: CS20230722_SUPT_0835, rel: skos:narrowMatch, conf: LOW, why: "GABA4 (Sox14 transcript in 95% of cells) lands on 0835 (at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1). CANDIDATE correspondence, so no AT evidence here."}
+      - {to: CS20230722_SUPT_0836, rel: skos:narrowMatch, conf: LOW, why: "Part of GABA6 (Sox14 82%) lands on 0836."}
+      - {to: CS20230722_SUPT_0837, rel: skos:narrowMatch, conf: LOW, why: "GABA6 lands on 0837."}
+      - {to: CS20230722_SUPT_0838, rel: skos:narrowMatch, conf: LOW, why: "GABA4 and GABA6 land on 0838."}
+  - node: vlgne_gabaergic_neuron
+    verdict: UNREACHABLE
+    cap: null
+    targets: []
+    evidence: []
+    circularity: {flag: false, note: ""}
+    settle_by: "Lamina-resolved vLGN cells (spatial transcriptomics with vLGNe/vLGNi annotation)."
+    reason: No dataset records vLGN lamina.
+    edges: []
+  - node: vlgni_gabaergic_neuron
+    verdict: UNREACHABLE
+    cap: null
+    targets: []
+    evidence: []
+    circularity: {flag: false, note: ""}
+    settle_by: "Lamina-resolved vLGN cells."
+    reason: No dataset records vLGN lamina.
+    edges: []
+  - node: vlgn_local_gabaergic_interneuron
+    verdict: UNREACHABLE
+    cap: null
+    targets: []
+    evidence: []
+    circularity: {flag: false, note: ""}
+    settle_by: "Gad67-GFP interneuron-sorted or morphologically typed vLGN cells, sequenced."
+    reason: No interneuron/projection observation in any dataset.
+    edges: []
+  - node: vlgn_sc_projecting_gabaergic_neuron
+    verdict: UNREACHABLE
+    cap: null
+    targets: []
+    evidence: []
+    circularity: {flag: false, note: ""}
+    settle_by: "SC-retrograde labelled vLGN cells, sequenced."
+    reason: No vLGN retrograde data.
+    edges: []
+  - node: lgv_igl_lhb_projecting_gabaergic_neuron
+    verdict: UNREACHABLE
+    cap: null
+    targets: []
+    evidence: []
+    circularity: {flag: false, note: ""}
+    settle_by: "LHb-retrograde labelled LGv/IGL cells, sequenced."
+    reason: No LGv/IGL retrograde data.
+    edges: []
+  - node: lgv_igl_lpbn_projecting_gabaergic_neuron
+    verdict: UNREACHABLE
+    cap: null
+    targets: []
+    evidence: []
+    circularity: {flag: false, note: ""}
+    settle_by: "LPBN-retrograde labelled LGv/IGL cells, sequenced."
+    reason: No LGv/IGL retrograde data.
+    edges: []
+  - node: lgv_igl_reuniens_projecting_neuron
+    verdict: UNREACHABLE
+    cap: null
+    targets: []
+    evidence: []
+    circularity: {flag: false, note: ""}
+    settle_by: "Re-retrograde labelled vLGN cells, sequenced."
+    reason: No LGv/IGL retrograde data.
+    edges: []
+# ── TRN ─────────────────────────────────────────────────────────────────────
+  - node: trn_gabaergic_neuron
+    verdict: RESOLVED
+    cap: MODERATE
+    targets:
+      - {accession: CS20230722_SUBC_093, relationship: skos:broadMatch, edge: rated}
+    evidence:
+      - at_run_20261117_li2020_trn_pvalb_mmc_wmbv1 ("TRN Pvalb+" → 093)
+      - de_run_20261204_li2020_trn_cellsets_de ecel1_vs_spp1 (Sst)
+    circularity: {flag: false, note: ""}
+    settle_by: "Nothing open at subclass level; 093 also holds ZI cells."
+    reason: "Whole-TRN dissection lands on 093. Sst is shell-biased (DE MarkerSource on Sst). Negative Gabra4/Gabrd (NOT_STATED) are detected in 19-47% of TRN nuclei (de_run_20261204_li2020_trn_cellsets_expr): no conclusion, nuclear transcripts in snRNA-seq."
+    edges: []
+  - node: trn_spp1_core_neuron
+    verdict: RESOLVED
+    cap: MODERATE
+    targets:
+      - {accession: CS20230722_CLUS_1604, relationship: skos:closeMatch, edge: rated}
+      - {accession: CS20230722_SUPT_0435, relationship: skos:broadMatch, edge: rated}
+    evidence:
+      - at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1 (Spp1+ → 1604; DP, DN mostly → 1604)
+      - de_run_20261204_li2020_trn_cellsets_de spp1_vs_ecel1 (non-circular genes Scn4b, Syt2, Pcp4l1, Kcna1)
+    circularity: {flag: true, note: "Spp1+/Ecel1+ labels are the authors' two-gene calls, so Spp1/Ecel1 on them are circular; other genes and the AT landing are not."}
+    settle_by: "Whether DP/DN are a third population: FO-projecting (core) vs HO-projecting (shell) TRN cells retrogradely labelled and sequenced in the same animals."
+    reason: "Spp1+ lands cleanly on 1604; 0435 also holds shell clusters 1601-1603. DP/DN cells sit mid-gradient (quote 220696191_2010a401) and land mostly on 1604, so 1604 is the core end, not a clean core-only cluster."
+    edges:
+      - {to: CS20230722_CLUS_1604, rel: skos:closeMatch, conf: MODERATE, why: "Spp1+ cells land on 1604 (at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1); DP and DN cells mostly do too, so 1604 may also hold the middle of the gradient."}
+      - {to: CS20230722_SUPT_0435, rel: skos:broadMatch, conf: MODERATE, why: "0435 holds 1604 and the shell clusters 1601-1603."}
+      - {to: CS20230722_CLUS_1601, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "Shell cluster: Spp1+ cells do not land here (same run); Ecel1+ cells do."}
+      - {to: CS20230722_CLUS_1602, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "Shell cluster: 1 Spp1+ cell lands here; Ecel1+ cells do."}
+      - {to: CS20230722_SUPT_0433, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "1 Spp1+ cell lands here; 0433 is an Ecel1+ (shell) target."}
+  - node: trn_ecel1_shell_neuron
+    verdict: RESOLVED
+    cap: MODERATE
+    targets:
+      - {accession: CS20230722_CLUS_1601, relationship: skos:narrowMatch, edge: rated}
+      - {accession: CS20230722_CLUS_1593, relationship: skos:narrowMatch, edge: rated}
+      - {accession: CS20230722_CLUS_1602, relationship: skos:narrowMatch, edge: written}
+      - {accession: CS20230722_CLUS_1603, relationship: skos:narrowMatch, edge: written}
+      - {accession: CS20230722_SUPT_0433, relationship: skos:narrowMatch, edge: rated}
+      - {accession: CS20230722_SUBC_093, relationship: skos:broadMatch, edge: rated}
+    evidence:
+      - at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1 (Ecel1+ spread: 1601, 1593, 1602, 1603, 1588)
+      - de_run_20261204_li2020_trn_cellsets_de ecel1_vs_spp1 (Slc6a1, Zcchc12, Atp1b2, Sst)
+    circularity: {flag: true, note: "Ecel1+ is a two-gene call (see trn_spp1_core_neuron)."}
+    settle_by: "HO-projecting TRN cells retrogradely labelled and sequenced."
+    reason: "One-to-many: 093 minus 1604. Weak edges to clusters the Ecel1+ cells barely reach are set REFUTED or UNCERTAIN."
+    edges:
+      - {to: CS20230722_CLUS_1601, rel: skos:narrowMatch, conf: LOW, why: "Ecel1+ cells land on 1601 (at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1), one of four shell clusters."}
+      - {to: CS20230722_CLUS_1593, rel: skos:narrowMatch, conf: LOW, why: "Ecel1+ cells land on 1593 (same run)."}
+      - {to: CS20230722_CLUS_1602, rel: skos:narrowMatch, conf: LOW, why: "Ecel1+ cells land on 1602 (same run)."}
+      - {to: CS20230722_CLUS_1603, rel: skos:narrowMatch, conf: LOW, why: "Ecel1+ cells land on 1603 (same run)."}
+      - {to: CS20230722_SUPT_0433, rel: skos:narrowMatch, conf: LOW, why: "Ecel1+ supertype landing (same run)."}
+      - {to: CS20230722_SUPT_0435, rel: evidencell:CrossCuttingMatch, conf: LOW, why: "Half the Ecel1+ cells land in 0435, which also holds the core cluster 1604."}
+      - {to: CS20230722_SUPT_0432, rel: skos:narrowMatch, conf: LOW, why: "A minority of Ecel1+ cells land in 0432 (1588)."}
+      - {to: CS20230722_SUBC_093, rel: skos:broadMatch, conf: MODERATE, why: "All Ecel1+ cells land in 093."}
+      - {to: CS20230722_SUPT_0431, rel: evidencell:UncertainRelationship, conf: UNCERTAIN, why: "8 Ecel1+ cells (4%) land in 0431 (same run)."}
+      - {to: CS20230722_CLUS_1580, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "No Ecel1+ landing among the top clusters (same run); reduced to the clusters the data support."}
+      - {to: CS20230722_CLUS_1581, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "No Ecel1+ landing among the top clusters (same run)."}
+      - {to: CS20230722_CLUS_1582, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "3 of the Ecel1+ cells land here (same run); not a supported target."}
+      - {to: CS20230722_CLUS_1583, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "1 Ecel1+ cell lands here (same run); not a supported target."}
+      - {to: CS20230722_CLUS_1584, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "No Ecel1+ landing among the top clusters (same run)."}
+      - {to: CS20230722_SUPT_0434, rel: evidencell:UncertainRelationship, conf: UNCERTAIN, why: "6 Ecel1+ cells (3%) land here (same run)."}
+      - {to: CS20230722_SUPT_0467, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "Outside 093; no Ecel1+ landing (same run)."}
+# ── PVT ─────────────────────────────────────────────────────────────────────
+  - node: pvt_glutamatergic_neuron
+    verdict: RESOLVED
+    cap: MODERATE
+    targets:
+      - {accession: CS20230722_SUBC_149, relationship: skos:closeMatch, edge: written}
+    evidence:
+      - at_run_20261126_gao2023_pvt_pooled_mmc_wmbv1 ("PVT" → 149; 150 for PVT2)
+    circularity: {flag: true, note: "PVT vs non-PVT is a derived label (DERIVED_FROM_EXPRESSION)."}
+    settle_by: "Deposited per-cell PVT labels, or position-resolved cells."
+    reason: Most PVT nuclei land in 149; the PVT2 share lands in 150 (CM-IAD-CL-PCN).
+    edges:
+      - {to: CS20230722_SUBC_149, rel: skos:closeMatch, conf: MODERATE, why: "Gao PVT nuclei land on 149 (at_run_20261126_gao2023_pvt_pooled_mmc_wmbv1); about a fifth (PVT2) land in 150, and 149 also holds PT cells."}
+  - node: apvt_glutamatergic_neuron
+    verdict: RESOLVED
+    cap: LOW
+    targets:
+      - {accession: CS20230722_SUPT_0645, relationship: skos:closeMatch, edge: written}
+    evidence:
+      - at_run_20261126_gao2023_pvt_ap_mmc_wmbv1 ("aPVT-biased (PVT3+PVT4)" → 0645)
+    circularity: {flag: true, note: "aPVT-biased is a grouping of derived labels; AP position was shown by ISH in other mice."}
+    settle_by: "AP-resolved dissection or in-situ position of sequenced PVT cells."
+    reason: aPVT-biased nuclei land on 0645 at high purity.
+    edges:
+      - {to: CS20230722_SUPT_0645, rel: skos:closeMatch, conf: LOW, why: "aPVT-biased (PVT3+PVT4) lands on 0645 (at_run_20261126_gao2023_pvt_ap_mmc_wmbv1). LOW: derived labels, AP position not observed on these cells."}
+  - node: ppvt_glutamatergic_neuron
+    verdict: RESOLVED
+    cap: LOW
+    targets:
+      - {accession: CS20230722_SUPT_0644, relationship: evidencell:CrossCuttingMatch, edge: written}
+    evidence:
+      - at_run_20261126_gao2023_pvt_ap_mmc_wmbv1 ("pPVT-biased (PVT1+PVT2)" → 0644 and 0650)
+    circularity: {flag: true, note: "As apvt_glutamatergic_neuron."}
+    settle_by: "AP-resolved dissection or in-situ position of sequenced PVT cells."
+    reason: pPVT-biased splits 0644/0650 along PVT1/PVT2, not along AP.
+    edges:
+      - {to: CS20230722_SUPT_0644, rel: evidencell:CrossCuttingMatch, conf: LOW, why: "pPVT-biased lands on 0644 (PVT1 part) and 0650 (PVT2 part) (at_run_20261126_gao2023_pvt_ap_mmc_wmbv1); the split follows subtype, not AP position."}
+  - node: pvt1_gao2023_neuron
+    verdict: RESOLVED
+    cap: LOW
+    targets:
+      - {accession: CS20230722_CLUS_2621, relationship: skos:closeMatch, edge: written}
+    evidence:
+      - at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1 (PVT1 → 2621)
+    circularity: {flag: true, note: "PVT1 is a derived label; Esr1/Drd2 on it are descriptive."}
+    settle_by: "Deposited author PVT1-5 labels or an Esr1-reporter-sorted set."
+    reason: Derived label lands on 2621.
+    edges:
+      - {to: CS20230722_CLUS_2621, rel: skos:closeMatch, conf: LOW, why: "PVT1 lands on 2621 (at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1). LOW: derived label, no author cluster isolates PVT1."}
+  - node: pvt2_gao2023_neuron
+    verdict: RESOLVED
+    cap: LOW
+    targets:
+      - {accession: CS20230722_CLUS_2639, relationship: skos:closeMatch, edge: written}
+    evidence:
+      - at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1 (PVT2 → 2639)
+    circularity: {flag: true, note: "PVT2 is a derived label."}
+    settle_by: "Deposited author PVT labels; Col12a1-ISH-positioned cells."
+    reason: Derived label lands on 2639, in CM-IAD-CL-PCN Sema5b (cross-subclass, already noted).
+    edges:
+      - {to: CS20230722_CLUS_2639, rel: skos:closeMatch, conf: LOW, why: "PVT2 lands on 2639 (at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1), a CM-IAD-CL-PCN Sema5b cluster whose MERFISH cells are MD/midline, not PVT-dominant."}
+  - node: pvt3_gao2023_neuron
+    verdict: RESOLVED
+    cap: MODERATE
+    targets:
+      - {accession: CS20230722_CLUS_2624, relationship: skos:closeMatch, edge: written}
+    evidence:
+      - at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1 (PVT3 → 2624)
+      - at_run_20261204_gao2023_pvt_authorclusters_mmc_wmbv1 ("Neurons (4)" → 2624, purity 1.00; non-circular)
+      - de_run_20261204_gao2023_pvt_cellsets_de n4_vs_n2 and pvt3_vs_pvt4 (same genes)
+    circularity: {flag: false, note: "Derived label is circular, but the author cluster Neurons (4) is not and lands the same way (CANDIDATE, unused by Stage B)."}
+    settle_by: "Nothing open at cluster level; Npffr1-ISH-positioned cells would raise it."
+    reason: PVT3 and PVT4 are separable in source and atlas (2624 vs 2626).
+    edges:
+      - {to: CS20230722_CLUS_2624, rel: skos:closeMatch, conf: MODERATE, why: "PVT3 lands on 2624 (at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1) and so does the non-circular author cluster Neurons (4) (at_run_20261204_gao2023_pvt_authorclusters_mmc_wmbv1, purity 1.00). That second item is a CANDIDATE correspondence and is not attached by Stage B. Npffr1 direction holds (3.3 vs 1.1 in 2626)."}
+  - node: pvt4_gao2023_neuron
+    verdict: RESOLVED
+    cap: LOW
+    targets:
+      - {accession: CS20230722_CLUS_2626, relationship: skos:closeMatch, edge: written}
+    evidence:
+      - at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1 (PVT4 → 2626)
+      - at_run_20261204_gao2023_pvt_authorclusters_mmc_wmbv1 ("Neurons (2)" → 2626, purity 0.74, coverage 0.29)
+    circularity: {flag: false, note: "As pvt3; Neurons (2) is more mixed."}
+    settle_by: "Hcrtr1/Npsr1-ISH-positioned cells, or a cleaner author split of Neurons (2)."
+    reason: Separable from PVT3; weaker non-circular support than PVT3.
+    edges:
+      - {to: CS20230722_CLUS_2626, rel: skos:closeMatch, conf: LOW, why: "PVT4 lands on 2626 (at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1); the non-circular author cluster Neurons (2) lands there at lower coverage (at_run_20261204_gao2023_pvt_authorclusters_mmc_wmbv1; CANDIDATE, not attached by Stage B)."}
+  - node: apvt_crh_neuron
+    verdict: UNREACHABLE
+    cap: null
+    targets: []
+    evidence: [de_run_20261204_gao2023_pvt_cellsets_expr (Crh detected in ≤ 2% of PVT nuclei)]
+    circularity: {flag: false, note: ""}
+    settle_by: "Crh-reporter-sorted aPVT cells, sequenced."
+    reason: No set isolates Crh+ cells except by the gene itself.
+    edges: []
+  - node: apvt_gck_neuron
+    verdict: UNREACHABLE
+    cap: null
+    targets: []
+    evidence: ["Gck is a pan-PVT identity gene (quote 251021326_f0709a5e)"]
+    circularity: {flag: false, note: ""}
+    settle_by: "Gck-reporter-sorted aPVT cells, sequenced."
+    reason: No set isolates the type.
+    edges: []
+# ── ATN ─────────────────────────────────────────────────────────────────────
+  - node: anterior_thalamic_nucleus_excitatory_neuron
+    verdict: RESOLVED
+    cap: LOW
+    targets:
+      - {accession: CS20230722_SUPT_0641, relationship: skos:narrowMatch, edge: not_emitted, note: "Stage A drops it (net negative marker score; Sox2/Cadm1)"}
+      - {accession: CS20230722_SUPT_0642, relationship: skos:narrowMatch, edge: rated}
+      - {accession: CS20230722_SUPT_0662, relationship: skos:narrowMatch, edge: rated}
+    evidence:
+      - at_run_20261117_kapustina2024_atn_mmc_wmbv1 ("ATN" whole dissection → 0642, 0662, 0652, 0641)
+      - at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1 (AD/AV/AM → 0641/0642/0662)
+    circularity: {flag: false, note: "Whole dissection; no per-cell observation."}
+    settle_by: "Nothing beyond the three nucleus nodes."
+    reason: One-to-many across three subclasses (147, 148, 151). Sox2 is low in AD.
+    edges:
+      - {to: CS20230722_SUPT_0642, rel: skos:narrowMatch, conf: LOW, why: "AV part (at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1)."}
+      - {to: CS20230722_SUPT_0662, rel: skos:narrowMatch, conf: LOW, why: "AM part (same run)."}
+      - {to: CS20230722_CLUS_2616, rel: skos:narrowMatch, conf: LOW, why: "AV cells split between 2615 and 2616 (same run)."}
+  - node: anterodorsal_thalamic_nucleus_excitatory_neuron
+    verdict: RESOLVED
+    cap: MODERATE
+    targets:
+      - {accession: CS20230722_SUPT_0641, relationship: skos:closeMatch, edge: rated}
+      - {accession: CS20230722_CLUS_2614, relationship: skos:closeMatch, edge: rated}
+    evidence:
+      - at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1 (AD → 0641 / 2614)
+      - "WMBv1 expression: 0641 Htr2a 2.9 vs 0.0 in 0642/0662 (INFORMED expression/atlas_markers.txt)"
+    circularity: {flag: true, note: "AD is a derived label (DERIVED_FROM_EXPRESSION); C1ql2 on it is circular. Htr2a is independent (atlas side)."}
+    settle_by: "The authors' per-cell clusters, or Kapustina Xenium cells (GSE255953) as an in-situ-position set."
+    reason: Three discrete ATN types (quote 268122794_5b4ed2e9) land on three supertypes.
+    edges:
+      - {to: CS20230722_SUPT_0641, rel: skos:closeMatch, conf: MODERATE, why: "AD lands on 0641 (at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1); Htr2a is expressed in 0641 and not in 0642/0662. Not HIGH: the AD label is derived from expression."}
+      - {to: CS20230722_CLUS_2614, rel: skos:closeMatch, conf: MODERATE, why: "AD cells land on 2614 within 0641 (same run)."}
+      - {to: CS20230722_CLUS_2613, rel: evidencell:UncertainRelationship, conf: UNCERTAIN, why: "Sibling AD cluster in 0641; no Kapustina AD cell lands here (same run)."}
+      - {to: CS20230722_SUPT_0642, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "AV supertype; AD cells do not land here (same run)."}
+      - {to: CS20230722_SUPT_0652, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "No AD landing (same run)."}
+      - {to: CS20230722_SUPT_0637, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "No AD landing (same run)."}
+      - {to: CS20230722_SUPT_1189, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "Non-neuronal; no AD landing (same run)."}
+      - {to: CS20230722_CLUS_2645, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "No AD landing (same run)."}
+      - {to: CS20230722_CLUS_5238, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "Non-neuronal; no AD landing (same run)."}
+      - {to: CS20230722_CLUS_5260, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "Non-neuronal; no AD landing (same run)."}
+  - node: anteroventral_thalamic_nucleus_excitatory_neuron
+    verdict: RESOLVED
+    cap: MODERATE
+    targets:
+      - {accession: CS20230722_SUPT_0642, relationship: skos:closeMatch, edge: rated}
+      - {accession: CS20230722_CLUS_2615, relationship: skos:narrowMatch, edge: rated}
+      - {accession: CS20230722_CLUS_2616, relationship: skos:narrowMatch, edge: rated}
+    evidence:
+      - at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1 (AV → 0642; 2615/2616 split)
+    circularity: {flag: true, note: "AV is a derived label."}
+    settle_by: "Whether 2615/2616 are the paper's within-AV gradient (quote 268122794_96ea51fb): in-situ position of AV cells."
+    reason: AV lands on 0642, split between its two clusters.
+    edges:
+      - {to: CS20230722_SUPT_0642, rel: skos:closeMatch, conf: MODERATE, why: "AV lands on 0642 (at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1). Not HIGH: derived label."}
+      - {to: CS20230722_CLUS_2615, rel: skos:narrowMatch, conf: LOW, why: "About half of AV lands on 2615 (same run); fits the within-nucleus gradient."}
+      - {to: CS20230722_CLUS_2616, rel: skos:narrowMatch, conf: LOW, why: "About half of AV lands on 2616 (same run)."}
+      - {to: CS20230722_SUPT_0641, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "AD supertype; 1 AV cell lands here (same run)."}
+      - {to: CS20230722_SUPT_0662, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "AM supertype; few AV cells (same run)."}
+      - {to: CS20230722_SUPT_0649, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "1 AV cell lands here (same run)."}
+      - {to: CS20230722_SUPT_0501, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "No AV landing (same run)."}
+      - {to: CS20230722_CLUS_2614, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "AD cluster; no AV landing (same run)."}
+      - {to: CS20230722_CLUS_2613, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "AD cluster; 1 AV cell lands here (same run)."}
+      - {to: CS20230722_CLUS_2636, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "No AV landing (same run)."}
+  - node: anteromedial_thalamic_nucleus_excitatory_neuron
+    verdict: RESOLVED
+    cap: MODERATE
+    targets:
+      - {accession: CS20230722_SUPT_0662, relationship: skos:closeMatch, edge: rated}
+      - {accession: CS20230722_CLUS_2676, relationship: skos:narrowMatch, edge: rated}
+      - {accession: CS20230722_CLUS_2674, relationship: skos:narrowMatch, edge: rated}
+    evidence:
+      - at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1 (AM → 0662, 2676/2674; some 0652)
+    circularity: {flag: true, note: "AM is a derived label; Calb1 on it is descriptive."}
+    settle_by: "In-situ position of AM cells; which part of 0652 CM-IAD is AM."
+    reason: AM lands on 0662, spread over its clusters, with a 0652 share.
+    edges:
+      - {to: CS20230722_SUPT_0662, rel: skos:closeMatch, conf: MODERATE, why: "AM lands on 0662 (at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1). Not HIGH: derived label, and part lands on 0652."}
+      - {to: CS20230722_CLUS_2676, rel: skos:narrowMatch, conf: LOW, why: "Largest AM cluster landing (same run)."}
+      - {to: CS20230722_CLUS_2674, rel: skos:narrowMatch, conf: LOW, why: "Second AM cluster landing (same run)."}
+      - {to: CS20230722_CLUS_2675, rel: skos:narrowMatch, conf: LOW, why: "Minor AM cluster landing (same run)."}
+      - {to: CS20230722_SUPT_0652, rel: evidencell:UncertainRelationship, conf: UNCERTAIN, why: "A minority of AM cells land on 0652 CM-IAD (same run)."}
+      - {to: CS20230722_SUPT_0664, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "No AM landing (same run)."}
+      - {to: CS20230722_SUPT_0667, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "No AM landing (same run)."}
+      - {to: CS20230722_SUPT_0661, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "1 AM cell lands here (same run)."}
+      - {to: CS20230722_CLUS_2668, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "No AM landing (same run)."}
+      - {to: CS20230722_CLUS_2677, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "No AM landing (same run)."}
+# ── PO / LD / umbrella ──────────────────────────────────────────────────────
+  - node: po_glutamatergic_projection_neuron
+    verdict: RESOLVED
+    cap: LOW
+    targets:
+      - {accession: CS20230722_CLUS_2663, relationship: skos:closeMatch, edge: written}
+    evidence:
+      - at_run_20261204_phillips2019_polike_mmc_wmbv1 ("Som_2+Mot_2 (Po-like, pooled)" → 2663; sibling union, purity by construction)
+      - research/thalamus/cellsets_20261204/expression/phillips_clusters_vs_gse133911_nuclei.tsv (PO ≈ VB; exploration file)
+    circularity: {flag: true, note: "The PO identity of Som_2/Mot_2 comes from 2663's MERFISH anatomy (PO 0.68); the nucleus-pool test does not discriminate PO from VB."}
+    settle_by: "Nucleus-resolved single cells (spatial), or retrograde label from a Po-specific target (S2, or M1 L1/L5a) with a VPM comparison in the same batch."
+    reason: AT + projection only; capped at LOW (disagreement 4).
+    edges:
+      - {to: CS20230722_CLUS_2663, rel: skos:closeMatch, conf: LOW, why: "Som_2 and Mot_2 land on 2663 (at_run_20261204_phillips2019_polike_mmc_wmbv1), MERFISH posterior complex 0.68. Their own expression sits between the GSE133911 PO and VB pools, so the PO reading is the atlas's anatomy. CANDIDATE correspondence: no AT evidence attached by Stage B."}
+  - node: po_s1_projecting_neuron
+    verdict: NOT_SEPARABLE_FROM po_m1_projecting_neuron
+    cap: LOW
+    targets:
+      - {accession: CS20230722_CLUS_2663, relationship: skos:broadMatch, edge: written}
+    evidence:
+      - at_run_20261115_phillips2019_syscluster_mmc_wmbv1 (Som_2 → 2663)
+      - de_run_20261204_phillips2019_cellsets_de som_2_vs_mot_2_lib1006 (no DE gene)
+    circularity: {flag: true, note: "As po_glutamatergic_projection_neuron."}
+    settle_by: "Dual retrograde labelling (M1 and S1 tracers in one animal) with sequencing of single- and double-labelled PO cells."
+    reason: S1- and M1-projecting PO-like cells share 2663 and have no DE between them.
+    edges:
+      - {to: CS20230722_CLUS_2663, rel: skos:broadMatch, conf: LOW, why: "Som_2 (S1-projecting) lands on 2663 with Mot_2 (M1-projecting) (at_run_20261115_phillips2019_syscluster_mmc_wmbv1) and the two have no DE gene within one batch (de_run_20261204_phillips2019_cellsets_de). The cluster is broader than the S1-projecting subset."}
+  - node: po_m1_projecting_neuron
+    verdict: NOT_SEPARABLE_FROM po_s1_projecting_neuron
+    cap: LOW
+    targets:
+      - {accession: CS20230722_CLUS_2663, relationship: skos:broadMatch, edge: not_emitted, note: "Stage A returns no candidates: nt_type name_in_source 'excitatory' fails the NT prefix filter"}
+    evidence:
+      - at_run_20261115_phillips2019_syscluster_mmc_wmbv1 (Mot_2 → 2663)
+      - de_run_20261204_phillips2019_cellsets_de som_2_vs_mot_2_lib1006 (no DE gene)
+    circularity: {flag: true, note: "As po_glutamatergic_projection_neuron."}
+    settle_by: "Dual retrograde labelling (M1 and S1 tracers in one animal) with sequencing of single- and double-labelled PO cells."
+    reason: As po_s1_projecting_neuron. The edge could not be emitted.
+    edges: []
+  - node: rostral_pom_trigeminal_recipient_neuron
+    verdict: UNREACHABLE
+    cap: null
+    targets: []
+    evidence: []
+    circularity: {flag: false, note: ""}
+    settle_by: "POm-subregion-resolved cells (spatial, or rostral vs caudal dissection)."
+    reason: No dataset records POm subregion.
+    edges: []
+  - node: caudal_pom_projection_neuron
+    verdict: UNREACHABLE
+    cap: null
+    targets: []
+    evidence: []
+    circularity: {flag: false, note: ""}
+    settle_by: "POm-subregion-resolved cells."
+    reason: No dataset records POm subregion.
+    edges: []
+  - node: laterodorsal_thalamic_nucleus_excitatory_neuron
+    verdict: RESOLVED
+    cap: LOW
+    targets:
+      - {accession: CS20230722_SUPT_0658, relationship: skos:closeMatch, edge: written}
+      - {accession: CS20230722_CLUS_2655, relationship: skos:narrowMatch, edge: written}
+    evidence:
+      - at_run_20261115_phillips2019_syscluster_mmc_wmbv1 (Vis_2 → 0658 / 2655)
+      - at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1 ("LP | dLGN dissection" → 0658, 12 of 38)
+      - research/thalamus/cellsets_20261204/expression/phillips_sensory_vs_5nuclei_1000.tsv (Vis_2 nearest pool LD; exploration file)
+    circularity: {flag: true, note: "Both routes are CANDIDATE; LD identity comes from 0658's MERFISH anatomy (LD 0.77) and the nucleus-pool file."}
+    settle_by: "LD dissection, or retrosplenial-retrograde labelled cells, sequenced."
+    reason: Two independent selections reach 0658 (disagreement 5); neither is an LD selection.
+    edges:
+      - {to: CS20230722_SUPT_0658, rel: skos:closeMatch, conf: LOW, why: "Phillips Vis_2 (at_run_20261115_phillips2019_syscluster_mmc_wmbv1) and Bakken LP cells from dLGN dissections (at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1) both land on 0658, MERFISH LD 0.77. Both correspondences are CANDIDATE, so Stage B attached no AT evidence."}
+      - {to: CS20230722_CLUS_2655, rel: skos:narrowMatch, conf: LOW, why: "Largest Vis_2 cluster landing within 0658 (same Phillips run); MERFISH LD 0.53."}
+  - node: thalamic_glutamatergic_projection_neuron
+    verdict: RESOLVED
+    cap: MODERATE
+    targets:
+      - {accession: CS20230722_CLAS_18, relationship: skos:closeMatch, edge: rated}
+      - {accession: CS20230722_SUBC_151, relationship: skos:narrowMatch, edge: rated}
+    evidence:
+      - at_run_20261127_phillips2019_pooled_mmc_wmbv1 (cortex-projecting union → 18 / 151; purity 1 by construction)
+    circularity: {flag: false, note: "Purity is 1 by construction (the union is the whole query); read coverage."}
+    settle_by: "Nothing open at class level."
+    reason: Tnnt1/Calb2/Necab1/Pvalb are PC1-position genes, not umbrella markers (marker notes).
+    edges: []
+
+new_type_candidates:
+  - name: LP glutamatergic relay neuron
+    targets: [CS20230722_SUPT_0659, CS20230722_SUPT_0657, CS20230722_SUPT_0660, CS20230722_SUPT_0661, CS20230722_CLUS_2664, CS20230722_CLUS_2654, CS20230722_CLUS_2660]
+    evidence:
+      - at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1 ("LP | LP dissection" → 0659, 0657, 0660, 0661)
+      - at_run_20261115_phillips2019_syscluster_mmc_wmbv1 (Vis_3 → 2660 / 2654)
+    source_sets: ["GSE182211_mouse:LP (LP dissection)", "GSE133912:Vis_3"]
+    note: "The paper names the LP type (quote 237389962_efeb9148). Two independent selections agree."
+  - name: VPM / VB relay neuron
+    targets: [CS20230722_SUPT_0654, CS20230722_CLUS_2649, CS20230722_CLUS_2648]
+    evidence: [at_run_20261115_phillips2019_syscluster_mmc_wmbv1 (Som_1 → 0654 / 2649, MERFISH VPM 0.64)]
+    source_sets: ["GSE133912:Som_1"]
+    note: "Som_1 is Pvalb-high and nearest the GSE133911 VB pool; a ready source set."
+  - name: VAL relay neuron
+    targets: [CS20230722_SUPT_0666, CS20230722_CLUS_2686]
+    evidence: [at_run_20261115_phillips2019_syscluster_mmc_wmbv1 (Mot_1 → 0666 / 2686)]
+    source_sets: ["GSE133912:Mot_1"]
+    note: "Mot_1 nearest the GSE133911 VL pool (0.67)."
+  - name: VM relay neuron
+    targets: [CS20230722_CLUS_2687]
+    evidence: [at_run_20261115_phillips2019_syscluster_mmc_wmbv1 (Som_3 → 2687, MERFISH VM 0.54; Mot_3 VA/VM-like)]
+    source_sets: ["GSE133912:Som_3", "GSE133912:Mot_3"]
+    note: "GENERIC also found M1- and S1-projecting VM-like cells land alike on 2687."

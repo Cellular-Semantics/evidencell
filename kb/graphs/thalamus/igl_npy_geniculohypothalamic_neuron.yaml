@@ -252,10 +252,29 @@ nodes:
 
       SPECIES: rat.
 
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_SUPT_0836
+      (evidencell:CrossCuttingMatch, edge written). Confidence cap: LOW.
+      Evidence: at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1
+      ("GABA6 | dLGN dissection" → 0836, 17 of 72); GENERIC (unmerged):
+      Npy-high GABA6 cells 12/16 on 0836; Npy-high and Penk-high nearly
+      disjoint (16 and 47 of 82, 3 both); WMBv1 expression: 0836 Npy 3.1 /
+      Penk 0.3 vs 0837/0838 Penk 5.6/7.3 (INFORMED
+      expression/atlas_markers.txt). Circularity: YES (The NPY/0836 link rests
+      on Npy itself (an expression-defined subset; disagreement 1). No
+      observation isolates GHT neurons.). settle_by: An NPY reporter line or
+      SCN-retrograde (geniculohypothalamic) labelled IGL cells, sequenced and
+      mapped. Marker-based only; no correspondence declared. Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
+
   - id: igl_gabaergic_neuron
     name: "Intergeniculate leaflet (IGL) GABAergic neuron"
     definition_basis: CLASSICAL_ANATOMICAL
     reference_stub: LIT_TYPE
+  - id: CS20230722_SUPT_0836
+    name: 0836 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0836
 edges:
   - id: edge_igl_npy_geniculohypothalamic_neuron_to_igl_gabaergic_neuron
     lit_type: igl_npy_geniculohypothalamic_neuron
@@ -294,3 +313,77 @@ edges:
           population divides into two distinct populations, and the
           NPY-positive geniculohypothalamic neurons are one of them.
         study_type: MULTIMODAL
+  - id: edge_igl_npy_geniculohypothalamic_neuron_to_CS20230722_SUPT_0836
+    lit_type: igl_npy_geniculohypothalamic_neuron
+    taxonomy_type: CS20230722_SUPT_0836
+    relationship: evidencell:CrossCuttingMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0836 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3; region_fraction_100um=0.304; strict region_fraction=0.128.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: intergeniculate leaflet of the lateral geniculate complex [UBERON:0035975]
+        node_b_value: Thalamus [MBA:549] count_100um=145 [painted]; Midbrain [MBA:313] count_100um=62 [painted]; Peripeduncular nucleus [MBA:1044] count_100um=58 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.304; strict region_fraction: 0.128; region_evidence: SELF'
+      - property: marker_Npy
+        node_a_value: Npy — defining marker
+        node_b_value: 'Npy: 3.12; cohort_pct 0.824; child-coverage 0.667'
+        alignment: CONSISTENT
+        notes: val=3.12; cohort percentile 0.824; child-cluster coverage 0.667; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_Npy
+        node_a_value: Npy — neuropeptide (classical)
+        node_b_value: 'Npy: 3.12; cohort_pct 0.824; child-coverage 0.667'
+        alignment: CONSISTENT
+        notes: val=3.12; cohort percentile 0.824; child-cluster coverage 0.667; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: CROSS_SPECIES_EXTRAPOLATION
+        description: Rat literature node mapped to mouse WMBv1 through mouse Bakken 2021 clusters.
+    discovery_score:
+      score: 2
+      rank_in_cohort: 4
+      cohort_size: 14
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 14
+          filters:
+            - region=MBA:27
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Npy
+          val: 3.121437338386538
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.816
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.824
+          coverage: 0.667
+      region_fraction: 0.128
+      region_fraction_100um: 0.304
+      region_evidence: SELF
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap LOW] Marker-based
+      (circular): 0836 is the Npy-high, Penk-low supertype that part of GABA6
+      lands on (at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1).
+      No AT evidence is attached because no observation-based set isolates NPY
+      cells. Circularity: The NPY/0836 link rests on Npy itself (an
+      expression-defined subset; disagreement 1). No observation isolates GHT
+      neurons.
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - An NPY reporter line or SCN-retrograde (geniculohypothalamic) labelled IGL cells, sequenced and mapped.

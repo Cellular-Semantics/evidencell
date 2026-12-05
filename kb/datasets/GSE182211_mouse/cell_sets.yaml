@@ -190,4 +190,48 @@ nodes:
   notes: '269 cells. The pool hides its members: at supertype GABA3 -> 0840 (40/42), GABA4 -> 0835 (13/19),
     GABA5 -> LGv-ZI Otx2 supertypes (spread), GABA6 -> 0837/0838/0836. Pooled supertype F1 is far below
     the members''; read the member rows, not the pool.'
+- id: bakken2021_lp_dlgn_dissected
+  name: Bakken 2021 LP-cluster cells from the dLGN core and shell microdissections
+  definition_basis: SELECTED_CELL_SET
+  species: *id002
+  cell_set:
+    kind: ANY_OF
+    dataset_accession: GEO:GSE182211
+    members:
+    - kind: FILTER
+      dataset_accession: GEO:GSE182211
+      where:
+      - labelset: dissection_roi
+        label: dLGN - Core
+      - labelset: cluster_label
+        label: LP
+    - kind: FILTER
+      dataset_accession: GEO:GSE182211
+      where:
+      - labelset: dissection_roi
+        label: dLGN - Shell
+      - labelset: cluster_label
+        label: LP
+  identification:
+    basis:
+    - ANATOMICAL_DISSECTION
+    sources: *id003
+    notes: LP-cluster cells from the dLGN core or shell dissections (no LP cell came from LGv). Dissections
+      are leaky (quote 237389962_93431f28), so these are cells near dLGN that the authors' clustering put
+      with LP.
+  label_origin: DERIVED_GROUPING
+  grouping_rationale:
+    basis:
+    - CURATOR_JUDGEMENT
+    notes: Core and shell dissections pooled as "dLGN dissection", as in the AT re-score; the question is
+      LP-cluster cells from outside the LP dissection.
+  runs:
+  - run_id: at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: LP | dLGN dissection
+  notes: '38 cells. Added 2026-12-05 (thalamus write-back) to hold the second route to LD: 12 of the 38
+    land on WMBv1 0658 (MERFISH LD 0.77), against none of the 155 LP-dissected LP cells; 17 land on
+    0659 like the LP-dissected ones. The same cells as the GENERIC run''s set of that name (branch
+    content/thalamus-cell-sets-generic, not merged), rebuilt on this branch''s run. The DE run holds the
+    same cells as a FILTER with exclude (lp_dlgndis), which the hook does not accept on a node.'
 notes: Thalamus cell-set backfill, 2026-12-04 (research/thalamus/cellsets_20261204/).

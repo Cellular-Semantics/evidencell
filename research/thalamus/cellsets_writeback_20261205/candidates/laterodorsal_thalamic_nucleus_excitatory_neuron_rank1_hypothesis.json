@@ -1,0 +1,70 @@
+{
+  "classical_node_id": "laterodorsal_thalamic_nucleus_excitatory_neuron",
+  "classical_node_name": "Laterodorsal thalamic nucleus (LD) excitatory projection neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 1,
+  "n_candidates": 1,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Slc17a6 (Vglut2)": {
+      "method": "PINNED_ID",
+      "symbol": "Slc17a6",
+      "ncbi_gene_id": "NCBIGene:140919"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUPT_0658",
+      "label": "0658 TH Prkcd Grin2c Glut_5",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_151",
+      "discovery_score": {
+        "score": 4,
+        "rank_in_cohort": 1,
+        "cohort_size": 24,
+        "next_best_score": 3,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 24,
+            "filters": [
+              "region=MBA:155",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Slc17a6 (Vglut2)",
+            "val": 9.022313719708572,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.375
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.778,
+        "region_fraction_100um": 0.865,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ],
+  "curator_hypothesis": [
+    "CS20230722_SUPT_0658"
+  ]
+}

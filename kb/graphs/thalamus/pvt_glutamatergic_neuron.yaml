@@ -511,4 +511,195 @@ nodes:
       pooled for some properties. Each source's species is in its scope. Previously the clade
       Euarchontoglires, inferred from the MeSH organisms of the cited primary papers (#216);
       narrowed to the species of the defining description per the schema's species rule.
-edges: []
+
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_SUBC_149
+      (skos:closeMatch, edge written). Confidence cap: MODERATE. Evidence:
+      at_run_20261126_gao2023_pvt_pooled_mmc_wmbv1 ("PVT" → 149; 150 for
+      PVT2). Circularity: YES (PVT vs non-PVT is a derived label
+      (DERIVED_FROM_EXPRESSION).). settle_by: Deposited per-cell PVT labels,
+      or position-resolved cells. Most PVT nuclei land in 149; the PVT2 share
+      lands in 150 (CM-IAD-CL-PCN). Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
+  - id: CS20230722_SUBC_149
+    name: 149 PVT-PT Ntrk1 Glut
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUBC_149
+edges:
+  - id: edge_pvt_glutamatergic_neuron_to_CS20230722_SUBC_149
+    lit_type: pvt_glutamatergic_neuron
+    taxonomy_type: CS20230722_SUBC_149
+    relationship: skos:closeMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 149 PVT-PT Ntrk1 Glut; region_fraction_100um=0.889; strict region_fraction=0.696; completeness=exact.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: SUPPORT
+        source_dataset_accession: GEO:GSE208707
+        source_cluster_label: PVT
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of PVT to CS20230722_SUBC_149 — best F1 0.825 at subclass level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261126_gao2023_pvt_pooled_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.9996249765610351
+            purity: 0.6241657885493502
+            f1_score: 0.7684878189419058
+            n_cells_mapped: 5331
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 149 PVT-PT Ntrk1 Glut
+            best_target_accession: CS20230722_SUBC_149
+            coverage: 0.7948007670999361
+            purity: 0.8584579976985041
+            f1_score: 0.8254038504093825
+            n_cells_mapped: 3730
+            median_bootstrap: 1.0
+        best_mapping_rank: 2
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: paraventricular nucleus of thalamus [UBERON:0001920]; midline nuclear group [UBERON:0002705]
+        node_b_value: Thalamus [MBA:549] count_100um=4179 [painted]; Paraventricular nucleus of the thalamus [MBA:149] count_100um=3036 [painted]; Parataenial nucleus [MBA:15] count_100um=1132 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.889; strict region_fraction: 0.696; region_count_completeness: exact; region_evidence: SELF'
+      - property: marker_Calb1
+        node_a_value: Calb1 — defining marker
+        node_b_value: 'Calb1: 6.04; cohort_pct 0.759; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.04; cohort percentile 0.759; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Calb2
+        node_a_value: Calb2 — defining marker
+        node_b_value: 'Calb2: 9.62; cohort_pct 0.931; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=9.62; cohort percentile 0.931; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.938)'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.54; cohort_pct 0.931; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.54; cohort percentile 0.931; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Drd3
+        node_a_value: Drd3 — defining marker
+        node_b_value: 'Drd3: 1.77; cohort_pct 0.897; child-coverage 0.812'
+        alignment: CONSISTENT
+        notes: 'val=1.77; cohort percentile 0.897; child-cluster coverage 0.812; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.938)'
+      - property: negative_marker_Gad1
+        node_a_value: Gad1 — ABSENT (classical negative marker)
+        node_b_value: 'Gad1: 0.11; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.11; cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_Gal
+        node_a_value: Gal — neuropeptide (classical)
+        node_b_value: 'Gal: 0.70; cohort_pct 0.828; child-coverage 0.750'
+        alignment: CONSISTENT
+        notes: val=0.70; cohort percentile 0.828; child-cluster coverage 0.750; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Gad1. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 9
+      rank_in_cohort: 2
+      cohort_size: 28
+      next_best_score: 9
+      rank: 2
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 2
+          n_members: 28
+          filters:
+            - region=MBA:149,MBA:571
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Calb1
+          val: 6.035656130663548
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.759
+          coverage: 1.0
+        - gene: Calb2
+          val: 9.618888127293355
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.931
+          coverage: 1.0
+        - gene: Slc17a6
+          val: 9.538465038210447
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.931
+          coverage: 1.0
+        - gene: Drd3
+          val: 1.766981750905793
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.901
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.897
+          coverage: 0.812
+        - gene: Gal
+          val: 0.6984453715967754
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.866
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.828
+          coverage: 0.75
+        - gene: -Gad1
+          val: 0.10951667875454181
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.696
+      region_fraction_100um: 0.889
+      region_count_completeness: exact
+      region_evidence: SELF
+      at_signal:
+        f1: 0.8254038504093825
+        n_cells: 3730
+        target_level: subclass
+        target_name: 149 PVT-PT Ntrk1 Glut
+        score: 3
+    mapping_cardinality: "1:1"
+    confidence: MODERATE
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] Gao PVT
+      nuclei land on 149 (at_run_20261126_gao2023_pvt_pooled_mmc_wmbv1); about
+      a fifth (PVT2) land in 150, and 149 also holds PT cells. Circularity:
+      PVT vs non-PVT is a derived label (DERIVED_FROM_EXPRESSION).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - Deposited per-cell PVT labels, or position-resolved cells.

@@ -130,6 +130,14 @@ nodes:
             method: "MERFISH + Thalamoseq RNA-seq re-analysis, confirmed by RNAScope FISH"
             scope: "adult mouse — AD expresses Htr2a more highly than all other thalamic nuclei"
             quote_key: "281327532_1964f7ee"
+            notes: >
+              Writeback 2026-12-05: atlas and source agree (WMBv1 0641 2.9 vs
+              0.0 in 0642/0662). Detected in only 3% of Kapustina derived-AD
+              cells (de_run_20261204_kapustina2024_atn_cellsets_expr): shallow
+              plate data, read as not measured, not as a contradiction. C1ql2 is
+              one of the genes the derived AD label was made from, so its
+              expression on that label (DE ad_vs_am score rank 1) is circular
+              and is not attached as evidence.
       - name_in_source: C1ql2
         symbol: C1ql2
         ncbi_gene_id: "NCBIGene:226359"
@@ -314,6 +322,18 @@ nodes:
       cited evidence is rat. Each source's species is in its scope. Previously the clade Murinae,
       inferred from the MeSH organisms of the cited primary papers (#216); narrowed to the species
       of the defining description per the schema's species rule.
+
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_SUPT_0641
+      (skos:closeMatch, edge rated); CS20230722_CLUS_2614 (skos:closeMatch,
+      edge rated). Confidence cap: MODERATE. Evidence:
+      at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1 (AD → 0641 / 2614);
+      WMBv1 expression: 0641 Htr2a 2.9 vs 0.0 in 0642/0662 (INFORMED
+      expression/atlas_markers.txt). Circularity: YES (AD is a derived label
+      (DERIVED_FROM_EXPRESSION); C1ql2 on it is circular. Htr2a is independent
+      (atlas side).). settle_by: The authors' per-cell clusters, or Kapustina
+      Xenium cells (GSE255953) as an in-situ-position set. Three discrete ATN
+      types (quote 268122794_5b4ed2e9) land on three supertypes. Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
   - id: CS20230722_CLUS_2614
     name: 2614 AD Serpinb7 Glut_1
     definition_basis: ATLAS_TRANSCRIPTOMIC
@@ -368,8 +388,8 @@ edges:
   - id: edge_anterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2614
     lit_type: anterodorsal_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2614
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:closeMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -432,11 +452,22 @@ edges:
       region_fraction: 0.963
       region_fraction_100um: 1.0
       region_evidence: SELF
+    mapping_cardinality: "1:1"
+    confidence: MODERATE
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] AD cells
+      land on 2614 within 0641 (same run). Circularity: AD is a derived label
+      (DERIVED_FROM_EXPRESSION); C1ql2 on it is circular. Htr2a is independent
+      (atlas side).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - The authors' per-cell clusters, or Kapustina Xenium cells (GSE255953) as an in-situ-position set.
   - id: edge_anterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2613
     lit_type: anterodorsal_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2613
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -499,11 +530,21 @@ edges:
       region_fraction: 0.654
       region_fraction_100um: 0.842
       region_evidence: SELF
+    confidence: UNCERTAIN
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] Sibling AD
+      cluster in 0641; no Kapustina AD cell lands here (same run).
+      Circularity: AD is a derived label (DERIVED_FROM_EXPRESSION); C1ql2 on
+      it is circular. Htr2a is independent (atlas side).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - The authors' per-cell clusters, or Kapustina Xenium cells (GSE255953) as an in-situ-position set.
   - id: edge_anterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_5238
     lit_type: anterodorsal_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_5238
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -566,11 +607,17 @@ edges:
       region_fraction: 0.052
       region_fraction_100um: 0.122
       region_evidence: SELF
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE]
+      Non-neuronal; no AD landing (same run).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_anterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2645
     lit_type: anterodorsal_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2645
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -635,11 +682,17 @@ edges:
       region_fraction: 0.005
       region_fraction_100um: 0.062
       region_evidence: SELF
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] No AD
+      landing (same run).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_anterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_5260
     lit_type: anterodorsal_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_5260
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -704,11 +757,17 @@ edges:
       region_fraction: 0.013
       region_fraction_100um: 0.038
       region_evidence: SELF
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE]
+      Non-neuronal; no AD landing (same run).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_anterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0641
     lit_type: anterodorsal_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0641
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:closeMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -773,11 +832,24 @@ edges:
       region_fraction: 0.897
       region_fraction_100um: 0.992
       region_evidence: SELF
+    mapping_cardinality: "1:1"
+    confidence: MODERATE
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] AD lands on
+      0641 (at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1); Htr2a is
+      expressed in 0641 and not in 0642/0662. Not HIGH: the AD label is
+      derived from expression. Circularity: AD is a derived label
+      (DERIVED_FROM_EXPRESSION); C1ql2 on it is circular. Htr2a is independent
+      (atlas side).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - The authors' per-cell clusters, or Kapustina Xenium cells (GSE255953) as an in-situ-position set.
   - id: edge_anterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_1189
     lit_type: anterodorsal_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_1189
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -844,11 +916,17 @@ edges:
       region_fraction: 0.008
       region_fraction_100um: 0.011
       region_evidence: SELF
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE]
+      Non-neuronal; no AD landing (same run).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_anterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0637
     lit_type: anterodorsal_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0637
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -915,11 +993,17 @@ edges:
       region_fraction: 0.0
       region_fraction_100um: 0.012
       region_evidence: SELF
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] No AD
+      landing (same run).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_anterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0642
     lit_type: anterodorsal_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0642
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -985,11 +1069,17 @@ edges:
       region_fraction: 0.036
       region_fraction_100um: 0.242
       region_evidence: SELF
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] AV
+      supertype; AD cells do not land here (same run).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_anterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0652
     lit_type: anterodorsal_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0652
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -1055,3 +1145,9 @@ edges:
       region_fraction: 0.014
       region_fraction_100um: 0.105
       region_evidence: SELF
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] No AD
+      landing (same run).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'

@@ -1,0 +1,96 @@
+{
+  "classical_node_id": "pvt1_gao2023_neuron",
+  "classical_node_name": "PVT1 (Gao 2023) posterior PVT Esr1+ glutamatergic neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 0,
+  "n_candidates": 1,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Esr1": {
+      "method": "PINNED_ID",
+      "symbol": "Esr1",
+      "ncbi_gene_id": "NCBIGene:13982"
+    },
+    "Drd2": {
+      "method": "PINNED_ID",
+      "symbol": "Drd2",
+      "ncbi_gene_id": "NCBIGene:13489"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_CLUS_2621",
+      "label": "2621 PVT-PT Ntrk1 Glut_2",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0644",
+      "male_female_ratio": 1.56,
+      "discovery_score": {
+        "score": 9,
+        "rank_in_cohort": 1,
+        "cohort_size": 134,
+        "next_best_score": 6,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 134,
+            "filters": [
+              "region=MBA:149",
+              "nt_type=glutamatergic (inferred)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Esr1",
+            "val": 2.55577944676972,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.866
+              }
+            ]
+          },
+          {
+            "gene": "Drd2",
+            "val": 4.44680763343692,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.986
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.686,
+        "region_fraction_100um": 0.841,
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.64,
+          "n_cells": 544,
+          "target_level": "cluster",
+          "target_name": "2621 PVT-PT Ntrk1 Glut_2",
+          "score": 3
+        }
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ],
+  "curator_hypothesis": [
+    "CS20230722_CLUS_2621"
+  ]
+}

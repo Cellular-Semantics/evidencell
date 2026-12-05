@@ -230,6 +230,21 @@ nodes:
 
       SPECIES: mouse: the cited primary evidence is mouse. Set from the MeSH organisms of the cited
       primary papers (#216); to be confirmed from primary literature.
+
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_CLUS_1601
+      (skos:narrowMatch, edge rated); CS20230722_CLUS_1593 (skos:narrowMatch,
+      edge rated); CS20230722_CLUS_1602 (skos:narrowMatch, edge written);
+      CS20230722_CLUS_1603 (skos:narrowMatch, edge written);
+      CS20230722_SUPT_0433 (skos:narrowMatch, edge rated); CS20230722_SUBC_093
+      (skos:broadMatch, edge rated). Confidence cap: MODERATE. Evidence:
+      {'at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1 (Ecel1+ spread': '1601,
+      1593, 1602, 1603, 1588)'}; de_run_20261204_li2020_trn_cellsets_de
+      ecel1_vs_spp1 (Slc6a1, Zcchc12, Atp1b2, Sst). Circularity: YES (Ecel1+
+      is a two-gene call (see trn_spp1_core_neuron).). settle_by:
+      HO-projecting TRN cells retrogradely labelled and sequenced.
+      One-to-many: 093 minus 1604. Weak edges to clusters the Ecel1+ cells
+      barely reach are set REFUTED or UNCERTAIN. Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
   - id: CS20230722_CLUS_1580
     name: 1580 RT-ZI Gnb3 Gaba_1
     definition_basis: ATLAS_TRANSCRIPTOMIC
@@ -300,12 +315,22 @@ nodes:
     definition_basis: ATLAS_TRANSCRIPTOMIC
     taxonomy_id: CCN20230722
     cell_set_accession: CS20230722_SUBC_093
+  - id: CS20230722_CLUS_1602
+    name: 1602 RT-ZI Gnb3 Gaba_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1602
+  - id: CS20230722_CLUS_1603
+    name: 1603 RT-ZI Gnb3 Gaba_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1603
 edges:
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_CLUS_1580
     lit_type: trn_ecel1_shell_neuron
     taxonomy_type: CS20230722_CLUS_1580
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -407,17 +432,23 @@ edges:
       region_fraction: 0.28
       region_fraction_100um: 0.68
       region_evidence: SELF
-    confidence: UNCERTAIN
-    confidence_score: 0.15
-    rationale: "[tier:CUT] Soma position is mostly zona incerta/hypothalamus (region_fraction_100um 0.68, strict 0.28) and no cluster-level transfer was recorded.\n"
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] No Ecel1+
+      landing among the top clusters (same run); reduced to the clusters the
+      data support. Earlier report-time rationale: [tier:CUT] Soma position is
+      mostly zona incerta/hypothalamus (region_fraction_100um 0.68, strict
+      0.28) and no cluster-level transfer was recorded.
     rationale_generated_at: '2026-11-29T19:49:58+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: 6eea2bfb
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_CLUS_1581
     lit_type: trn_ecel1_shell_neuron
     taxonomy_type: CS20230722_CLUS_1581
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -519,17 +550,22 @@ edges:
       region_fraction: 0.633
       region_fraction_100um: 0.753
       region_evidence: SELF
-    confidence: UNCERTAIN
-    confidence_score: 0.15
-    rationale: "[tier:CUT] Soma position is mostly hypothalamus/zona incerta and no cluster-level transfer was recorded.\n"
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] No Ecel1+
+      landing among the top clusters (same run). Earlier report-time
+      rationale: [tier:CUT] Soma position is mostly hypothalamus/zona incerta
+      and no cluster-level transfer was recorded.
     rationale_generated_at: '2026-11-29T19:49:58+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: fc6ceda8
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_CLUS_1582
     lit_type: trn_ecel1_shell_neuron
     taxonomy_type: CS20230722_CLUS_1582
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -640,17 +676,22 @@ edges:
       region_fraction: 0.718
       region_fraction_100um: 0.777
       region_evidence: SELF
-    confidence: LOW
-    confidence_score: 0.15
-    rationale: "[tier:CUT] Only three Ecel1+ cells land here (F1=0.04), negligible transfer.\n"
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] 3 of the
+      Ecel1+ cells land here (same run); not a supported target. Earlier
+      report-time rationale: [tier:CUT] Only three Ecel1+ cells land here
+      (F1=0.04), negligible transfer.
     rationale_generated_at: '2026-11-29T19:49:58+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: 1743459e
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_CLUS_1583
     lit_type: trn_ecel1_shell_neuron
     taxonomy_type: CS20230722_CLUS_1583
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -761,17 +802,22 @@ edges:
       region_fraction: 0.81
       region_fraction_100um: 0.905
       region_evidence: SELF
-    confidence: LOW
-    confidence_score: 0.1
-    rationale: "[tier:CUT] Only one Ecel1+ cell lands here (F1=0.02), negligible transfer.\n"
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] 1 Ecel1+
+      cell lands here (same run); not a supported target. Earlier report-time
+      rationale: [tier:CUT] Only one Ecel1+ cell lands here (F1=0.02),
+      negligible transfer.
     rationale_generated_at: '2026-11-29T19:49:58+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: e1d5da92
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_CLUS_1584
     lit_type: trn_ecel1_shell_neuron
     taxonomy_type: CS20230722_CLUS_1584
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -873,17 +919,22 @@ edges:
       region_fraction: 0.48
       region_fraction_100um: 0.654
       region_evidence: SELF
-    confidence: UNCERTAIN
-    confidence_score: 0.15
-    rationale: "[tier:CUT] Soma position is mostly hypothalamus/zona incerta and no cluster-level transfer was recorded.\n"
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] No Ecel1+
+      landing among the top clusters (same run). Earlier report-time
+      rationale: [tier:CUT] Soma position is mostly hypothalamus/zona incerta
+      and no cluster-level transfer was recorded.
     rationale_generated_at: '2026-11-29T19:49:58+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: 9c9a8b48
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_SUPT_0434
     lit_type: trn_ecel1_shell_neuron
     taxonomy_type: CS20230722_SUPT_0434
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -986,12 +1037,19 @@ edges:
       region_fraction: 0.24
       region_fraction_100um: 0.546
       region_evidence: SELF
-    confidence: LOW
-    confidence_score: 0.1
-    rationale: "[tier:CUT] Six Ecel1+ cells only (F1=0.06), negligible transfer.\n"
+    confidence: UNCERTAIN
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] 6 Ecel1+
+      cells (3%) land here (same run). Circularity: Ecel1+ is a two-gene call
+      (see trn_spp1_core_neuron). Earlier report-time rationale: [tier:CUT]
+      Six Ecel1+ cells only (F1=0.06), negligible transfer.
     rationale_generated_at: '2026-11-29T19:49:58+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: edf19f49
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - HO-projecting TRN cells retrogradely labelled and sequenced.
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_SUPT_0433
     lit_type: trn_ecel1_shell_neuron
     taxonomy_type: CS20230722_SUPT_0433
@@ -1111,21 +1169,32 @@ edges:
         score: 2
     confidence: LOW
     confidence_score: 0.35
-    rationale: "[tier:NEXT] CS20230722_SUPT_0433 is the best-concentrated supertype for Ecel1+ cells (F1=0.36 in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1, purity 0.72, coverage 0.24) with Ecel1 CONSISTENT and region_fraction_100um 0.947, but only a quarter of source cells land here and Spp1 is marginally detected (0.11).\n"
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] Ecel1+
+      supertype landing (same run). Circularity: Ecel1+ is a two-gene call
+      (see trn_spp1_core_neuron). Earlier report-time rationale: [tier:NEXT]
+      CS20230722_SUPT_0433 is the best-concentrated supertype for Ecel1+ cells
+      (F1=0.36 in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1, purity 0.72,
+      coverage 0.24) with Ecel1 CONSISTENT and region_fraction_100um 0.947,
+      but only a quarter of source cells land here and Spp1 is marginally
+      detected (0.11).
     reconciliation_note: "Paired with its best child CS20230722_CLUS_1593; the parent subclass edge CS20230722_SUBC_093 carries the supportable broader mapping.\n"
     mapping_cardinality: "n:1"
     proposed_experiments:
       - Counts-based annotation transfer of the Ecel1+ population to WMBv1, target F1 of at least 0.50 at supertype level.
+      - HO-projecting TRN cells retrogradely labelled and sequenced.
     rationale_generated_at: '2026-11-29T19:49:58+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     unresolved_questions:
       - Is marginal Spp1 detection in CS20230722_SUPT_0433 shell-neuron heterogeneity or ambient signal from adjacent Spp1-high cells?
     rationale_source_hash: 6b336c4a
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_SUPT_0432
     lit_type: trn_ecel1_shell_neuron
     taxonomy_type: CS20230722_SUPT_0432
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -1230,15 +1299,24 @@ edges:
       region_evidence: SELF
     confidence: LOW
     confidence_score: 0.15
-    rationale: "[tier:CUT] Minor transfer (F1=0.19).\n"
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] A minority
+      of Ecel1+ cells land in 0432 (1588). Circularity: Ecel1+ is a two-gene
+      call (see trn_spp1_core_neuron). Earlier report-time rationale:
+      [tier:CUT] Minor transfer (F1=0.19).
     rationale_generated_at: '2026-11-29T19:49:58+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: '19625491'
+    mapping_cardinality: "n:1"
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - HO-projecting TRN cells retrogradely labelled and sequenced.
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_SUPT_0431
     lit_type: trn_ecel1_shell_neuron
     taxonomy_type: CS20230722_SUPT_0431
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -1341,17 +1419,24 @@ edges:
       region_fraction: 0.729
       region_fraction_100um: 0.872
       region_evidence: SELF
-    confidence: LOW
-    confidence_score: 0.1
-    rationale: "[tier:CUT] Eight Ecel1+ cells only (F1=0.08), negligible transfer.\n"
+    confidence: UNCERTAIN
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] 8 Ecel1+
+      cells (4%) land in 0431 (same run). Circularity: Ecel1+ is a two-gene
+      call (see trn_spp1_core_neuron). Earlier report-time rationale:
+      [tier:CUT] Eight Ecel1+ cells only (F1=0.08), negligible transfer.
     rationale_generated_at: '2026-11-29T19:49:58+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: c1f630bc
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - HO-projecting TRN cells retrogradely labelled and sequenced.
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_SUPT_0467
     lit_type: trn_ecel1_shell_neuron
     taxonomy_type: CS20230722_SUPT_0467
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -1436,12 +1521,17 @@ edges:
       region_fraction: 0.073
       region_fraction_100um: 0.356
       region_evidence: SELF
-    confidence: UNCERTAIN
-    confidence_score: 0.1
-    rationale: "[tier:CUT] Zona incerta Pax6 supertype with region_fraction_100um 0.356 (strict 0.073) and no supertype-level Ecel1+ transfer.\n"
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] Outside 093;
+      no Ecel1+ landing (same run). Earlier report-time rationale: [tier:CUT]
+      Zona incerta Pax6 supertype with region_fraction_100um 0.356 (strict
+      0.073) and no supertype-level Ecel1+ transfer.
     rationale_generated_at: '2026-11-29T19:49:58+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: af90b617
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_CLUS_1593
     lit_type: trn_ecel1_shell_neuron
     taxonomy_type: CS20230722_CLUS_1593
@@ -1569,21 +1659,31 @@ edges:
         score: 2
     confidence: LOW
     confidence_score: 0.3
-    rationale: "[tier:WEAKEST] CS20230722_CLUS_1593 is the best-located child of CS20230722_SUPT_0433 (region_fraction_100um 0.986) with Purity=0.81 and F1=0.31 in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1, Ecel1 CONSISTENT; cluster F1 is far below 0.5 and Spp1 is marginally detected (0.14).\n"
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] Ecel1+ cells
+      land on 1593 (same run). Circularity: Ecel1+ is a two-gene call (see
+      trn_spp1_core_neuron). Earlier report-time rationale: [tier:WEAKEST]
+      CS20230722_CLUS_1593 is the best-located child of CS20230722_SUPT_0433
+      (region_fraction_100um 0.986) with Purity=0.81 and F1=0.31 in
+      at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1, Ecel1 CONSISTENT;
+      cluster F1 is far below 0.5 and Spp1 is marginally detected (0.14).
     reconciliation_note: "Paired with parent CS20230722_SUPT_0433. CS20230722_CLUS_1601 has a slightly higher cluster F1 but Spp1 at 1.15 and sits in CS20230722_SUPT_0435, so it was not preferred.\n"
     mapping_cardinality: "n:1"
     proposed_experiments:
       - Spatial or counts-based confirmation that TRN shell neurons segregate into the clusters of CS20230722_SUPT_0433.
+      - HO-projecting TRN cells retrogradely labelled and sequenced.
     rationale_generated_at: '2026-11-29T19:49:58+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     unresolved_questions:
       - Does Ecel1 gradient substructure within shell neurons explain the scatter across 093 clusters?
     rationale_source_hash: 99de9e02
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_CLUS_1601
     lit_type: trn_ecel1_shell_neuron
     taxonomy_type: CS20230722_CLUS_1601
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -1706,15 +1806,26 @@ edges:
         score: 2
     confidence: LOW
     confidence_score: 0.2
-    rationale: "[tier:CUT] Cluster-level F1=0.34 but the Spp1 negative marker is DISCORDANT (Spp1 1.15), indicating Spp1-expressing cells.\n"
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] Ecel1+ cells
+      land on 1601 (at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1), one of
+      four shell clusters. Circularity: Ecel1+ is a two-gene call (see
+      trn_spp1_core_neuron). Earlier report-time rationale: [tier:CUT]
+      Cluster-level F1=0.34 but the Spp1 negative marker is DISCORDANT (Spp1
+      1.15), indicating Spp1-expressing cells.
     rationale_generated_at: '2026-11-29T19:49:58+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: 360b40dc
+    mapping_cardinality: "n:1"
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - HO-projecting TRN cells retrogradely labelled and sequenced.
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_SUPT_0435
     lit_type: trn_ecel1_shell_neuron
     taxonomy_type: CS20230722_SUPT_0435
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: evidencell:CrossCuttingMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -1827,10 +1938,19 @@ edges:
         score: 2
     confidence: LOW
     confidence_score: 0.2
-    rationale: "[tier:CUT] Mixed supertype (purity 0.21) with Spp1 DISCORDANT at 1.96, so it includes Spp1-expressing neurons.\n"
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] Half the
+      Ecel1+ cells land in 0435, which also holds the core cluster 1604.
+      Circularity: Ecel1+ is a two-gene call (see trn_spp1_core_neuron).
+      Earlier report-time rationale: [tier:CUT] Mixed supertype (purity 0.21)
+      with Spp1 DISCORDANT at 1.96, so it includes Spp1-expressing neurons.
     rationale_generated_at: '2026-11-29T19:49:58+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     rationale_source_hash: 7e06bff8
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - HO-projecting TRN cells retrogradely labelled and sequenced.
   - id: edge_trn_ecel1_shell_neuron_to_CS20230722_SUBC_093
     lit_type: trn_ecel1_shell_neuron
     taxonomy_type: CS20230722_SUBC_093
@@ -1941,14 +2061,279 @@ edges:
         score: 2
     confidence: MODERATE
     confidence_score: 0.55
-    rationale: "[tier:STRONGEST] All Ecel1+ source cells map to CS20230722_SUBC_093 (F1=0.48 in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1, coverage 1.00); location region_fraction_100um 0.923 and Ecel1 marker are CONSISTENT. Below subclass the Ecel1+ population scatters across supertypes, so only a broader match is supportable.\n"
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] All Ecel1+
+      cells land in 093. Circularity: Ecel1+ is a two-gene call (see
+      trn_spp1_core_neuron). Earlier report-time rationale: [tier:STRONGEST]
+      All Ecel1+ source cells map to CS20230722_SUBC_093 (F1=0.48 in
+      at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1, coverage 1.00); location
+      region_fraction_100um 0.923 and Ecel1 marker are CONSISTENT. Below
+      subclass the Ecel1+ population scatters across supertypes, so only a
+      broader match is supportable.
     reconciliation_note: "Paired with CS20230722_SUPT_0433 and CS20230722_CLUS_1593 as the best-concentrated narrower targets within the same subclass; the Ecel1+ correspondence is one-to-many (093 minus the Spp1-high core-type cluster).\n"
     mapping_cardinality: "1:n"
     proposed_experiments:
       - Re-run annotation transfer with a counts-based TRN dataset against WMBv1 and target F1 of at least 0.50 at supertype level, because the completed GSE145273 run was mapped as log2CPM and is indicative only.
       - Confirm by MERFISH or smFISH registration which 093 clusters lie in the TRN shell versus zona incerta.
+      - HO-projecting TRN cells retrogradely labelled and sequenced.
     rationale_generated_at: '2026-11-29T19:49:58+00:00'
     report_path: reports/thalamus/trn_ecel1_shell_neuron_summary.md
     unresolved_questions:
       - Which Ecel1-high, Spp1-low clusters of CS20230722_SUBC_093 beyond CS20230722_CLUS_1593 belong to the TRN shell rather than zona incerta?
     rationale_source_hash: e983b9ca
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+  - id: edge_trn_ecel1_shell_neuron_to_CS20230722_CLUS_1602
+    lit_type: trn_ecel1_shell_neuron
+    taxonomy_type: CS20230722_CLUS_1602
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1602 RT-ZI Gnb3 Gaba_5; region_fraction_100um=0.946; strict region_fraction=0.819.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE145273
+        source_cluster_label: Ecel1+
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics), log2CPM query normalization
+        explanation: 'AT transfer of Ecel1+ to CS20230722_CLUS_1602 — best F1 0.482 at subclass level; per-level metrics populated programmatically from at_results.yaml. CAVEAT: the query was mapped as pre-normalised log2(CPM+1), not raw counts — typically a full-length (Smart-seq/TPM) dataset published without counts. TPM is gene-length normalised while the reference taxonomy is not, which biases the marker-wise correlation MapMyCells optimises, and the integer-count input check does not apply to such a run. Weigh these F1 values as indicative rather than on a par with a counts-based run.'
+        query_normalization: log2CPM
+        correspondence: EXACT
+        run_ref: at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 12 HY GABA
+            best_target_accession: CS20230722_CLAS_12
+            coverage: 1.0
+            purity: 0.3148148148148148
+            f1_score: 0.4788732394366197
+            n_cells_mapped: 204
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 093 RT-ZI Gnb3 Gaba
+            best_target_accession: CS20230722_SUBC_093
+            coverage: 1.0
+            purity: 0.31784107946026985
+            f1_score: 0.4823663253697383
+            n_cells_mapped: 212
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0435 RT-ZI Gnb3 Gaba_5
+            best_target_accession: CS20230722_SUPT_0435
+            coverage: 0.5789473684210527
+            purity: 0.2127659574468085
+            f1_score: 0.3111739745403112
+            n_cells_mapped: 110
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 1602 RT-ZI Gnb3 Gaba_5
+            best_target_accession: CS20230722_CLUS_1602
+            coverage: 0.12121212121212122
+            purity: 0.47058823529411764
+            f1_score: 0.1927710843373494
+            n_cells_mapped: 16
+            median_bootstrap: 0.965
+        best_mapping_rank: 2
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: thalamic reticular nucleus [UBERON:0001903]
+        node_b_value: Thalamus [MBA:549] count_100um=526 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=506 [painted]; lateral forebrain bundle system [MBA:983] count_100um=209 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.946; strict region_fraction: 0.819; region_evidence: SELF'
+      - property: marker_Ecel1
+        node_a_value: Ecel1 — defining marker
+        node_b_value: 'Ecel1: 4.24; cohort_pct 0.617'
+        alignment: CONSISTENT
+        notes: val=4.24; cohort percentile 0.617; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Spp1
+        node_a_value: Spp1 — ABSENT (classical negative marker)
+        node_b_value: 'Spp1: 0.79; cohort_pct 0.954'
+        alignment: DISCORDANT
+        notes: val=0.79; cohort percentile 0.954; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Spp1. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 2
+      rank_in_cohort: 144
+      cohort_size: 165
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 165
+          filters:
+            - region=MBA:262
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Ecel1
+          val: 4.24161989798209
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.617
+        - gene: -Spp1
+          val: 0.787620526496267
+          reliable: true
+          raw_tier: -2
+          applied_score: -2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.954
+      region_fraction: 0.819
+      region_fraction_100um: 0.946
+      region_evidence: SELF
+    mapping_cardinality: "n:1"
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] Ecel1+ cells
+      land on 1602 (same run). Circularity: Ecel1+ is a two-gene call (see
+      trn_spp1_core_neuron).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - HO-projecting TRN cells retrogradely labelled and sequenced.
+  - id: edge_trn_ecel1_shell_neuron_to_CS20230722_CLUS_1603
+    lit_type: trn_ecel1_shell_neuron
+    taxonomy_type: CS20230722_CLUS_1603
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1603 RT-ZI Gnb3 Gaba_5; region_fraction_100um=0.952; strict region_fraction=0.850.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE145273
+        source_cluster_label: Ecel1+
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics), log2CPM query normalization
+        explanation: 'AT transfer of Ecel1+ to CS20230722_CLUS_1603 — best F1 0.482 at subclass level; per-level metrics populated programmatically from at_results.yaml. CAVEAT: the query was mapped as pre-normalised log2(CPM+1), not raw counts — typically a full-length (Smart-seq/TPM) dataset published without counts. TPM is gene-length normalised while the reference taxonomy is not, which biases the marker-wise correlation MapMyCells optimises, and the integer-count input check does not apply to such a run. Weigh these F1 values as indicative rather than on a par with a counts-based run.'
+        query_normalization: log2CPM
+        correspondence: EXACT
+        run_ref: at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 12 HY GABA
+            best_target_accession: CS20230722_CLAS_12
+            coverage: 1.0
+            purity: 0.3148148148148148
+            f1_score: 0.4788732394366197
+            n_cells_mapped: 204
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 093 RT-ZI Gnb3 Gaba
+            best_target_accession: CS20230722_SUBC_093
+            coverage: 1.0
+            purity: 0.31784107946026985
+            f1_score: 0.4823663253697383
+            n_cells_mapped: 212
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0435 RT-ZI Gnb3 Gaba_5
+            best_target_accession: CS20230722_SUPT_0435
+            coverage: 0.5789473684210527
+            purity: 0.2127659574468085
+            f1_score: 0.3111739745403112
+            n_cells_mapped: 110
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 1603 RT-ZI Gnb3 Gaba_5
+            best_target_accession: CS20230722_CLUS_1603
+            coverage: 0.08333333333333333
+            purity: 0.44
+            f1_score: 0.14012738853503184
+            n_cells_mapped: 11
+            median_bootstrap: 0.97
+        best_mapping_rank: 2
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: thalamic reticular nucleus [UBERON:0001903]
+        node_b_value: Thalamus [MBA:549] count_100um=494 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=473 [painted]; lateral forebrain bundle system [MBA:983] count_100um=101 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.952; strict region_fraction: 0.850; region_evidence: SELF'
+      - property: marker_Ecel1
+        node_a_value: Ecel1 — defining marker
+        node_b_value: 'Ecel1: 5.18; cohort_pct 0.651'
+        alignment: CONSISTENT
+        notes: val=5.18; cohort percentile 0.651; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Spp1
+        node_a_value: Spp1 — ABSENT (classical negative marker)
+        node_b_value: 'Spp1: 0.26; cohort_pct 0.949'
+        alignment: DISCORDANT
+        notes: val=0.26; cohort percentile 0.949; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Spp1. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 3
+      rank_in_cohort: 70
+      cohort_size: 165
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 165
+          filters:
+            - region=MBA:262
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Ecel1
+          val: 5.18334453085786
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.651
+        - gene: -Spp1
+          val: 0.260829835837399
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.949
+      region_fraction: 0.85
+      region_fraction_100um: 0.952
+      region_evidence: SELF
+    mapping_cardinality: "n:1"
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] Ecel1+ cells
+      land on 1603 (same run). Circularity: Ecel1+ is a two-gene call (see
+      trn_spp1_core_neuron).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - HO-projecting TRN cells retrogradely labelled and sequenced.

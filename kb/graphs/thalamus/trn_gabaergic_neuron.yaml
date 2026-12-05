@@ -284,6 +284,28 @@ nodes:
             quote_key: "220696191_9424f461"
             marker_type: TRANSCRIPT
             notes: "Cluster-level marker against other regions; says nothing on the fraction of TRN cells. Moved here from defining_markers 2026-12-04."
+          - ref: "PMID:32699411"
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "within-dataset DE (evidencell local_de, Wilcoxon) between the authors' Spp1/Ecel1 on-off groups"
+            scope: "adult mouse TRN Pvalb+ nuclei, Smart-seq2 snRNA-seq (Li 2020, GEO:GSE145273)"
+            cell_set: {kind: LABEL, dataset_accession: "GEO:GSE145273", labelset: Type, label: "Ecel1+"}
+            comparator_set: {kind: LABEL, dataset_accession: "GEO:GSE145273", labelset: Type, label: "Spp1+"}
+            comparator: "Spp1+ (core-like) TRN nuclei of the same dataset"
+            de_ranking: SCORE
+            support: PARTIAL
+            notes: >
+              Scope, not presence (writeback 2026-12-05): Sst is shell-biased.
+              de_run_20261204_li2020_trn_cellsets_de ecel1_vs_spp1, Sst score
+              rank 34; dn_vs_spp1 rank 2. Detected in 41% of Spp1+ vs 74% of
+              Ecel1+, 74% DP, 69% DN nuclei (de_run_20261204_li2020_trn_cellsets_expr).
+              WMBv1 agrees: core cluster 1604 6.0 vs shell clusters 8.0-10.7.
+              Matches the edge-zone enrichment above (216071449_724446e0). Sst
+              is not one of the two genes the Spp1+/Ecel1+ labels were called
+              on, so this is not circular. Sst is a TRN-wide marker with a
+              shell bias; no literature source yet puts Sst on
+              trn_ecel1_shell_neuron, so it is not added there.
+            added_by: "thalamus_cellsets_writeback_20261205"
     morphology:
       description: >
         Somatodendritic morphology not described in the report. Neurons at
@@ -600,6 +622,17 @@ nodes:
       Previously the clade Boreoeutheria, inferred from the MeSH organisms of the cited primary
       papers (#216); narrowed to the species of the defining description per the schema's species
       rule.
+
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_SUBC_093
+      (skos:broadMatch, edge rated). Confidence cap: MODERATE. Evidence:
+      at_run_20261117_li2020_trn_pvalb_mmc_wmbv1 ("TRN Pvalb+" → 093);
+      de_run_20261204_li2020_trn_cellsets_de ecel1_vs_spp1 (Sst). Circularity:
+      no. settle_by: Nothing open at subclass level; 093 also holds ZI cells.
+      Whole-TRN dissection lands on 093. Sst is shell-biased (DE MarkerSource
+      on Sst). Negative Gabra4/Gabrd (NOT_STATED) are detected in 19-47% of
+      TRN nuclei (de_run_20261204_li2020_trn_cellsets_expr): no conclusion,
+      nuclear transcripts in snRNA-seq. Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
   - id: CS20230722_CLUS_1604
     name: 1604 RT-ZI Gnb3 Gaba_5
     definition_basis: ATLAS_TRANSCRIPTOMIC

@@ -222,6 +222,26 @@ nodes:
           method: "anterograde BDA labelling confined to Po"
           scope: "adult mouse S1 — Po axon arborizations in L5a and upper L1"
           quote_key: "211114196_77f7ab8b"
+    at_source_sets:
+      - dataset_accession: GEO:GSE133912
+        source_label: "Som_2"
+        source_node: "GSE133912:Som_2"
+        correspondence: PARTIAL
+        basis: CANDIDATE
+        sources:
+          - ref: "PMID:31527803"
+            method: "retrograde labelling from the projection field, single cells picked by hand"
+            scope: "adult mouse thalamus, retrogradely labelled single cells (Smart-seq2)"
+            quote_key: "202579938_fb2109fd"
+            support: PARTIAL
+        notes: >
+          CANDIDATE (writeback 2026-12-05): S1-projecting cluster Som_2 lands
+          on 2663 (at_run_20261115_phillips2019_syscluster_mmc_wmbv1; MERFISH
+          posterior complex 0.68). No source says Som_2 is PO: the PO identity
+          is the atlas's anatomy, and against GSE133911 pools Som_2 is as close
+          to VB as to PO (research/thalamus/cellsets_20261204/expression/,
+          exploration file). No DE gene separates it from Mot_2 within one
+          batch (de_run_20261204_phillips2019_cellsets_de).
     definition_references:
       - "PMID:32075900"
       - "https://doi.org/10.64898/2026.06.25.734453"
@@ -235,4 +255,73 @@ nodes:
       from a preprint and pool PO with the ethmoid nucleus. Laminar targets
       (L1/L5A) are reported for POm axons in barrel cortex generally, not for
       retrogradely identified S1 projectors.
-edges: []
+
+      RESOLUTION (WMBv1, 2026-12-05): NOT_SEPARABLE_FROM
+      po_m1_projecting_neuron. Targets: CS20230722_CLUS_2663 (skos:broadMatch,
+      edge written). Confidence cap: LOW. Evidence:
+      at_run_20261115_phillips2019_syscluster_mmc_wmbv1 (Som_2 → 2663);
+      de_run_20261204_phillips2019_cellsets_de som_2_vs_mot_2_lib1006 (no DE
+      gene). Circularity: YES (As po_glutamatergic_projection_neuron.).
+      settle_by: Dual retrograde labelling (M1 and S1 tracers in one animal)
+      with sequencing of single- and double-labelled PO cells. S1- and
+      M1-projecting PO-like cells share 2663 and have no DE between them.
+      Record: research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
+  - id: CS20230722_CLUS_2663
+    name: 2663 TH Prkcd Grin2c Glut_6
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2663
+edges:
+  - id: edge_po_s1_projecting_neuron_to_CS20230722_CLUS_2663
+    lit_type: po_s1_projecting_neuron
+    taxonomy_type: CS20230722_CLUS_2663
+    relationship: skos:broadMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2663 TH Prkcd Grin2c Glut_6; region_fraction_100um=0.840; strict region_fraction=0.677.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Posterior complex of the thalamus [MBA:1020]
+        node_b_value: Thalamus [MBA:549] count_100um=1636 [painted]; Posterior complex of the thalamus [MBA:1020] count_100um=1375 [painted]; Ventral posteromedial nucleus of the thalamus [MBA:733] count_100um=427 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.840; strict region_fraction: 0.677; region_evidence: SELF'
+    caveats: []
+    discovery_score:
+      score: 3
+      rank_in_cohort: 1
+      cohort_size: 46
+      next_best_score: 3
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 46
+          filters:
+            - region=MBA:1020
+            - nt_type=glutamatergic
+      expression_detail: []
+      region_fraction: 0.677
+      region_fraction_100um: 0.84
+      region_evidence: SELF
+    mapping_cardinality: "1:n"
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict NOT_SEPARABLE_FROM
+      po_m1_projecting_neuron, cap LOW] Som_2 (S1-projecting) lands on 2663
+      with Mot_2 (M1-projecting)
+      (at_run_20261115_phillips2019_syscluster_mmc_wmbv1) and the two have no
+      DE gene within one batch (de_run_20261204_phillips2019_cellsets_de). The
+      cluster is broader than the S1-projecting subset. Circularity: As
+      po_glutamatergic_projection_neuron.
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - Dual retrograde labelling (M1 and S1 tracers in one animal) with sequencing of single- and double-labelled PO cells.

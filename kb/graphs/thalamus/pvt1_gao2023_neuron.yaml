@@ -201,4 +201,148 @@ nodes:
       GLUTAMATERGIC IDENTITY is inferred from PVT-wide vGLUT2 expression.
       SPECIES: adult mouse (C57BL/6J), male, plus female nuclei added in
       the revision.
-edges: []
+
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_CLUS_2621
+      (skos:closeMatch, edge written). Confidence cap: LOW. Evidence:
+      at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1 (PVT1 → 2621).
+      Circularity: YES (PVT1 is a derived label; Esr1/Drd2 on it are
+      descriptive.). settle_by: Deposited author PVT1-5 labels or an
+      Esr1-reporter-sorted set. Derived label lands on 2621. Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
+  - id: CS20230722_CLUS_2621
+    name: 2621 PVT-PT Ntrk1 Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2621
+edges:
+  - id: edge_pvt1_gao2023_neuron_to_CS20230722_CLUS_2621
+    lit_type: pvt1_gao2023_neuron
+    taxonomy_type: CS20230722_CLUS_2621
+    relationship: skos:closeMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2621 PVT-PT Ntrk1 Glut_2; region_fraction_100um=0.841; strict region_fraction=0.686.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: SUPPORT
+        source_dataset_accession: GEO:GSE208707
+        source_cluster_label: PVT1
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of PVT1 to CS20230722_CLUS_2621 — best F1 0.640 at cluster level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 1.0
+            purity: 0.16040276314248916
+            f1_score: 0.2764604984360811
+            n_cells_mapped: 1370
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 149 PVT-PT Ntrk1 Glut
+            best_target_accession: CS20230722_SUBC_149
+            coverage: 0.9085257548845471
+            purity: 0.23544303797468355
+            f1_score: 0.37397185158106383
+            n_cells_mapped: 1023
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0644 PVT-PT Ntrk1 Glut_2
+            best_target_accession: CS20230722_SUPT_0644
+            coverage: 0.7643097643097643
+            purity: 0.44906033630069236
+            f1_score: 0.5657320872274143
+            n_cells_mapped: 908
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 2621 PVT-PT Ntrk1 Glut_2
+            best_target_accession: CS20230722_CLUS_2621
+            coverage: 0.6422668240850059
+            purity: 0.6377491207502931
+            f1_score: 0.64
+            n_cells_mapped: 544
+            median_bootstrap: 1.0
+        best_mapping_rank: 0
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic (inferred)"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Paraventricular nucleus of the thalamus [MBA:149]
+        node_b_value: Thalamus [MBA:549] count_100um=1231 [painted]; Paraventricular nucleus of the thalamus [MBA:149] count_100um=1038 [painted]; Mediodorsal nucleus of thalamus [MBA:362] count_100um=634 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.841; strict region_fraction: 0.686; region_evidence: SELF'
+      - property: marker_Esr1
+        node_a_value: Esr1 — defining marker
+        node_b_value: 'Esr1: 2.56; cohort_pct 0.866; atlas category: TF'
+        alignment: CONSISTENT
+        notes: val=2.56; cohort percentile 0.866; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Drd2
+        node_a_value: Drd2 — defining marker
+        node_b_value: 'Drd2: 4.45; cohort_pct 0.986'
+        alignment: CONSISTENT
+        notes: val=4.45; cohort percentile 0.986; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 9
+      rank_in_cohort: 1
+      cohort_size: 134
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 134
+          filters:
+            - region=MBA:149
+            - nt_type=glutamatergic (inferred)
+      expression_detail:
+        - gene: Esr1
+          val: 2.55577944676972
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.866
+        - gene: Drd2
+          val: 4.44680763343692
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.986
+      region_fraction: 0.686
+      region_fraction_100um: 0.841
+      region_evidence: SELF
+      at_signal:
+        f1: 0.64
+        n_cells: 544
+        target_level: cluster
+        target_name: 2621 PVT-PT Ntrk1 Glut_2
+        score: 3
+    mapping_cardinality: "1:1"
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap LOW] PVT1 lands on
+      2621 (at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1). LOW: derived
+      label, no author cluster isolates PVT1. Circularity: PVT1 is a derived
+      label; Esr1/Drd2 on it are descriptive.
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - Deposited author PVT1-5 labels or an Esr1-reporter-sorted set.

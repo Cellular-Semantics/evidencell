@@ -167,6 +167,27 @@ nodes:
           953 nuclei). Held-out validation: Hcrtr1 pct.1 0.16 derived vs 0.20
           published. Labels are graded (38% of PVT nuclei have an assignment
           margin < 0.5). Approved by the curator 2026-11-26 (#264 F1 gate).
+      - dataset_accession: GEO:GSE208707
+        source_label: Neurons (2)
+        source_node: GSE208707:Neurons (2)
+        correspondence: PARTIAL
+        basis: CANDIDATE
+        sources:
+          - ref: "PMID:36867023"
+            method: "phase-1 clusters assigned to major cell types (author clusters, not PVT subtypes)"
+            scope: "adult mouse PVT punches, 10x snRNA-seq"
+            quote_key: "251021326_b273b5ee"
+            support: WEAK
+        notes: >
+          CANDIDATE (writeback 2026-12-05): the non-circular check on PVT4.
+          Author phase-1 cluster Neurons (2) holds 672 of the 953 derived PVT4
+          nuclei, but also 322 PVT5, 264 PVT1 and 156 IMD
+          (kb/taxonomy/GSE208707/cluster.yaml). It lands on 2626 at purity
+          0.74, coverage 0.29 of passing cells
+          (at_run_20261204_gao2023_pvt_authorclusters_mmc_wmbv1); the rest
+          spreads over 2631 / 2623 / 2630. DE against Neurons (4) matches
+          PVT4 vs PVT3 (de_run_20261204_gao2023_pvt_cellsets_de n2_vs_n4).
+          PARTIAL and weaker than PVT3's check, so pvt4 → 2626 stays LOW.
     cl_mapping:
       cl_term:
         id: CL:4023068
@@ -198,4 +219,151 @@ nodes:
       GLUTAMATERGIC IDENTITY is inferred from PVT-wide vGLUT2 expression.
       SPECIES: adult mouse (C57BL/6J), male, plus female nuclei added in
       the revision.
-edges: []
+
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_CLUS_2626
+      (skos:closeMatch, edge written). Confidence cap: LOW. Evidence:
+      at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1 (PVT4 → 2626);
+      at_run_20261204_gao2023_pvt_authorclusters_mmc_wmbv1 ("Neurons (2)" →
+      2626, purity 0.74, coverage 0.29). Circularity: no (As pvt3; Neurons (2)
+      is more mixed.). settle_by: Hcrtr1/Npsr1-ISH-positioned cells, or a
+      cleaner author split of Neurons (2). Separable from PVT3; weaker
+      non-circular support than PVT3. Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
+  - id: CS20230722_CLUS_2626
+    name: 2626 PVT-PT Ntrk1 Glut_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2626
+edges:
+  - id: edge_pvt4_gao2023_neuron_to_CS20230722_CLUS_2626
+    lit_type: pvt4_gao2023_neuron
+    taxonomy_type: CS20230722_CLUS_2626
+    relationship: skos:closeMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2626 PVT-PT Ntrk1 Glut_3; region_fraction_100um=0.601; strict region_fraction=0.396.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: SUPPORT
+        source_dataset_accession: GEO:GSE208707
+        source_cluster_label: PVT4
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of PVT4 to CS20230722_CLUS_2626 — best F1 0.670 at cluster level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.9989339019189766
+            purity: 0.10970612340475354
+            f1_score: 0.19770017934381262
+            n_cells_mapped: 937
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 149 PVT-PT Ntrk1 Glut
+            best_target_accession: CS20230722_SUBC_149
+            coverage: 0.9946751863684771
+            purity: 0.2149597238204833
+            f1_score: 0.3535200605601817
+            n_cells_mapped: 934
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0645 PVT-PT Ntrk1 Glut_3
+            best_target_accession: CS20230722_SUPT_0645
+            coverage: 0.5659411011523687
+            purity: 0.4295432458697765
+            f1_score: 0.4883977900552486
+            n_cells_mapped: 442
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 2626 PVT-PT Ntrk1 Glut_3
+            best_target_accession: CS20230722_CLUS_2626
+            coverage: 0.5459610027855153
+            purity: 0.8653421633554084
+            f1_score: 0.6695132365499572
+            n_cells_mapped: 392
+            median_bootstrap: 1.0
+        best_mapping_rank: 0
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic (inferred)"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Paraventricular nucleus of the thalamus [MBA:149]
+        node_b_value: Thalamus [MBA:549] count_100um=543 [painted]; Paraventricular nucleus of the thalamus [MBA:149] count_100um=358 [painted]; third ventricle [MBA:129] count_100um=204 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.601; strict region_fraction: 0.396; region_evidence: SELF'
+      - property: marker_Hcrtr1
+        node_a_value: Hcrtr1 — defining marker
+        node_b_value: 'Hcrtr1: 2.89; cohort_pct 0.986'
+        alignment: CONSISTENT
+        notes: val=2.89; cohort percentile 0.986; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Npsr1
+        node_a_value: Npsr1 — defining marker
+        node_b_value: 'Npsr1: 3.75; cohort_pct 0.915; atlas category: DEFINING_SCOPED'
+        alignment: CONSISTENT
+        notes: val=3.75; cohort percentile 0.915; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 9
+      rank_in_cohort: 1
+      cohort_size: 118
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 118
+          filters:
+            - region=MBA:149
+            - nt_type=glutamatergic (inferred)
+      expression_detail:
+        - gene: Hcrtr1
+          val: 2.88898221162633
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.986
+        - gene: Npsr1
+          val: 3.74669628613405
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.915
+      region_fraction: 0.396
+      region_fraction_100um: 0.601
+      region_evidence: SELF
+      at_signal:
+        f1: 0.6695132365499572
+        n_cells: 392
+        target_level: cluster
+        target_name: 2626 PVT-PT Ntrk1 Glut_3
+        score: 3
+    mapping_cardinality: "1:1"
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap LOW] PVT4 lands on
+      2626 (at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1); the non-circular
+      author cluster Neurons (2) lands there at lower coverage
+      (at_run_20261204_gao2023_pvt_authorclusters_mmc_wmbv1; CANDIDATE, not
+      attached by Stage B).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - Hcrtr1/Npsr1-ISH-positioned cells, or a cleaner author split of Neurons (2).

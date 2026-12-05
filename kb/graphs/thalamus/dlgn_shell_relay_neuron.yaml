@@ -128,6 +128,32 @@ nodes:
             method: "scRNA-seq"
             scope: "adult mouse dLGN — Calb1-expressing TC neurons enriched in the shell (graded, not discrete)"
             marker_type: TRANSCRIPT
+            notes: "The cited passage does not name Calb1; the gradient statement is 237389962_c534c424 (writeback 2026-12-05)."
+          - ref: "PMID:34473054"
+            quote_key: "237389962_c534c424"
+            method: "scRNA-seq (graded expression across core and shell)"
+            scope: "adult mouse dLGN TC neurons; Calb1-expressing neurons enriched in the shell"
+            marker_type: TRANSCRIPT
+            added_by: "thalamus_cellsets_writeback_20261205"
+          - ref: "PMID:34473054"
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "within-dataset DE (evidencell local_de, Wilcoxon), LGd cluster held fixed, shell vs core dissection"
+            scope: "adult male mouse dLGN, SMART-seq v4 single cells (Bakken 2021, GEO:GSE182211)"
+            cell_set: {kind: FILTER, dataset_accession: "GEO:GSE182211", where: [{labelset: dissection_roi, label: "dLGN - Shell"}, {labelset: cluster_label, label: LGd}]}
+            comparator_set: {kind: FILTER, dataset_accession: "GEO:GSE182211", where: [{labelset: dissection_roi, label: "dLGN - Core"}, {labelset: cluster_label, label: LGd}]}
+            comparator: "LGd-cluster cells from the dLGN core dissection"
+            de_ranking: SCORE
+            support: WEAK
+            notes: >
+              de_run_20261204_bakken2021_lgn_cellsets_de, lgd_shell_vs_lgd_core:
+              Calb1 score rank 40. Weak and graded: detected in 87% of core vs
+              95% of shell cells, and in all LP cells. Batch and driver not held
+              fixed. GENERIC (content/thalamus-cell-sets-generic, not merged;
+              Snap25-Cre, batch 151102): 88% vs 97%. Calb1 is also high in LP
+              (WMBv1 LP clusters 6.8-7.9 vs 2650 3.3), so shell-dissected LP
+              leakage inflates it.
+            added_by: "thalamus_cellsets_writeback_20261205"
       - name_in_source: Necab1
         symbol: Necab1
         ncbi_gene_id: "NCBIGene:69352"
@@ -138,6 +164,33 @@ nodes:
             method: "scRNA-seq"
             scope: "adult mouse dLGN — Necab1-expressing TC neurons enriched in the shell (graded, not discrete)"
             marker_type: TRANSCRIPT
+            notes: "The cited passage does not name Necab1; the gradient statement is 237389962_c534c424 (writeback 2026-12-05)."
+          - ref: "PMID:34473054"
+            quote_key: "237389962_c534c424"
+            method: "scRNA-seq (graded expression across core and shell)"
+            scope: "adult mouse dLGN TC neurons; Necab1-expressing neurons enriched in the shell"
+            marker_type: TRANSCRIPT
+            added_by: "thalamus_cellsets_writeback_20261205"
+          - ref: "PMID:34473054"
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "within-dataset DE (evidencell local_de, Wilcoxon), LGd cluster held fixed, shell vs core dissection"
+            scope: "adult male mouse dLGN, SMART-seq v4 single cells (Bakken 2021, GEO:GSE182211)"
+            cell_set: {kind: FILTER, dataset_accession: "GEO:GSE182211", where: [{labelset: dissection_roi, label: "dLGN - Shell"}, {labelset: cluster_label, label: LGd}]}
+            comparator_set: {kind: FILTER, dataset_accession: "GEO:GSE182211", where: [{labelset: dissection_roi, label: "dLGN - Core"}, {labelset: cluster_label, label: LGd}]}
+            comparator: "LGd-cluster cells from the dLGN core dissection"
+            de_ranking: SCORE
+            support: PARTIAL
+            notes: >
+              de_run_20261204_bakken2021_lgn_cellsets_de, lgd_shell_vs_lgd_core:
+              Necab1 score rank 3, the sharpest shell gene. Graded: detected in
+              55% of core vs 86% of shell cells. Batch and driver not held fixed
+              here. GENERIC (content/thalamus-cell-sets-generic,
+              de_run_20261204_bakken2021_lgn_sets, not merged; Snap25-Cre, batch
+              151102, 172 vs 61 cells; core-vs-core null 92 genes): 42% vs 89%,
+              and Necab1 is one of three genes left in the Vglut2-Cre stratum.
+              Prefer those numbers.
+            added_by: "thalamus_cellsets_writeback_20261205"
     nt_type:
       name_in_source: "excitatory"
       cl_terms:
@@ -233,6 +286,25 @@ nodes:
       non-direction-selective neurons (Marshel et al. 2012). The V1 layer-1
       target rests on a review of retrograde tracing; shell neurons are not
       shown to project only to L1.
+
+      RESOLUTION (WMBv1, 2026-12-05): NOT_SEPARABLE_FROM
+      dlgn_core_relay_neuron. Targets: CS20230722_CLUS_2650 (skos:broadMatch,
+      edge rated); CS20230722_SUPT_0655 (skos:broadMatch, edge rated).
+      Confidence cap: LOW. Evidence:
+      at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1 (LGd shell → 2650);
+      de_run_20261204_bakken2021_lgn_cellsets_de lgd_shell_vs_lgd_core (Necab1
+      score rank 3; batch not fixed); GENERIC (unmerged) batch- and
+      driver-fixed DE: Necab1 42% → 89%, Calb1 88% → 97%;
+      at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1 (LP cells
+      in dLGN dissections are LP cells, not shell cells). Circularity: no
+      (Shell set is a dissection; LP and LD cells leak into it, so
+      shell-biased genes partly track contamination.). settle_by: Single cells
+      whose core/shell position is fixed independently of dissection
+      (CCF-registered MERFISH cells of 2650, or V1 layer-1 vs layer-4
+      retrograde label), or a shell driver line (lacking per
+      237389962_17579d9b). Same cluster as the core; shell markers are
+      enrichment, not on/off. Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
   - id: CS20230722_CLUS_2650
     name: 2650 TH Prkcd Grin2c Glut_2
     definition_basis: ATLAS_TRANSCRIPTOMIC
@@ -377,16 +449,29 @@ edges:
         score: 3
     confidence: LOW
     confidence_score: 0.4
-    rationale: "[tier:NEXT] CS20230722_CLUS_2650 is the dominant child cluster for dissected shell cells (F1=0.51 in at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1) with Calb1 and Necab1 present (2 of 2 markers CONSISTENT), but core-dissected cells land here as well, so it represents the broader relay population.\n"
+    rationale: >
+      [writeback 2026-12-05; node verdict NOT_SEPARABLE_FROM
+      dlgn_core_relay_neuron, cap LOW] Shell-dissected LGd cells land on 2650
+      with the core cells
+      (at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1); 2650 is low in the
+      shell markers Calb1/Necab1 relative to LP clusters. Earlier report-time
+      rationale: [tier:NEXT] CS20230722_CLUS_2650 is the dominant child
+      cluster for dissected shell cells (F1=0.51 in
+      at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1) with Calb1 and
+      Necab1 present (2 of 2 markers CONSISTENT), but core-dissected cells
+      land here as well, so it represents the broader relay population.
     reconciliation_note: "Paired with edge_dlgn_shell_relay_neuron_to_CS20230722_SUPT_0655; the cluster-level and supertype-level F1 are identical because CS20230722_CLUS_2650 is the dominant child. Boundary location scatter (region_fraction_100um: 0.419).\n"
     mapping_cardinality: "1:n"
     proposed_experiments:
       - Compare soma position and Calb1, Pvalb and Necab1 expression of shell-located and core-located cells within CS20230722_CLUS_2650 using spatially resolved data.
+      - Single cells whose core/shell position is fixed independently of dissection (CCF-registered MERFISH cells of 2650, or V1 layer-1 vs layer-4 retrograde label), or a shell driver line (lacking per 237389962_17579d9b).
     rationale_generated_at: '2026-12-01T11:27:02+00:00'
     report_path: reports/thalamus/dlgn_shell_relay_neuron_summary.md
     unresolved_questions:
       - Do shell-located cells in CS20230722_CLUS_2650 differ from core-located cells in expression?
     rationale_source_hash: ec33c5e5
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_dlgn_shell_relay_neuron_to_CS20230722_SUPT_0655
     lit_type: dlgn_shell_relay_neuron
     taxonomy_type: CS20230722_SUPT_0655
@@ -506,20 +591,31 @@ edges:
         target_level: supertype
         target_name: 0655 TH Prkcd Grin2c Glut_2
         score: 3
-    confidence: MODERATE
-    confidence_score: 0.55
-    rationale: "[tier:STRONGEST] Dissected shell cells transfer to CS20230722_SUPT_0655 (F1=0.51 in at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1) and Calb1 and Necab1 are both enriched there (2 of 2 markers CONSISTENT); core-dissected cells land on the same target, so the type is a part of a broader supertype.\n"
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict NOT_SEPARABLE_FROM
+      dlgn_core_relay_neuron, cap LOW] 0655 holds only 2650; lowered from
+      MODERATE to match the cluster edge (one population at two levels).
+      Earlier report-time rationale: [tier:STRONGEST] Dissected shell cells
+      transfer to CS20230722_SUPT_0655 (F1=0.51 in
+      at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1) and Calb1 and Necab1
+      are both enriched there (2 of 2 markers CONSISTENT); core-dissected
+      cells land on the same target, so the type is a part of a broader
+      supertype.
     reconciliation_note: "Paired with edge_dlgn_shell_relay_neuron_to_CS20230722_CLUS_2650, the dominant child cluster of CS20230722_SUPT_0655; shell and core cells share both targets, so the shell cannot be resolved from the core. Location is approximate (region_fraction_100um: 0.419).\n"
     mapping_cardinality: "1:n"
     proposed_experiments:
       - Annotation transfer of a shell-specific source (retrograde-labelled L1-projecting dLGN neurons or Calb1-defined cells) to CCN20230722, targeting F1 of at least 0.75 for a target distinct from the core's.
       - Compare Calb1, Necab1 and Pvalb expression across child clusters of CS20230722_SUPT_0655 to test for a graded shell to core axis.
+      - Single cells whose core/shell position is fixed independently of dissection (CCF-registered MERFISH cells of 2650, or V1 layer-1 vs layer-4 retrograde label), or a shell driver line (lacking per 237389962_17579d9b).
     rationale_generated_at: '2026-12-01T11:27:02+00:00'
     report_path: reports/thalamus/dlgn_shell_relay_neuron_summary.md
     unresolved_questions:
       - Is the dLGN shell resolvable from the core at any WMBv1 level, given both land on CS20230722_CLUS_2650?
       - Are Calb1 and Necab1 graded across the child clusters of CS20230722_SUPT_0655?
     rationale_source_hash: 9517fadb
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_dlgn_shell_relay_neuron_to_CS20230722_SUPT_0872
     lit_type: dlgn_shell_relay_neuron
     taxonomy_type: CS20230722_SUPT_0872
