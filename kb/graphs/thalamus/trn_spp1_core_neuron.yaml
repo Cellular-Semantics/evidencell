@@ -235,6 +235,22 @@ nodes:
 
       SPECIES: mouse: the cited primary evidence is mouse. Set from the MeSH organisms of the cited
       primary papers (#216); to be confirmed from primary literature.
+
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_CLUS_1604
+      (skos:closeMatch, edge rated); CS20230722_SUPT_0435 (skos:broadMatch,
+      edge rated). Confidence cap: MODERATE. Evidence:
+      at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1 (Spp1+ → 1604; DP, DN
+      mostly → 1604); de_run_20261204_li2020_trn_cellsets_de spp1_vs_ecel1
+      (non-circular genes Scn4b, Syt2, Pcp4l1, Kcna1). Circularity: YES
+      (Spp1+/Ecel1+ labels are the authors' two-gene calls, so Spp1/Ecel1 on
+      them are circular; other genes and the AT landing are not.). settle_by:
+      Whether DP/DN are a third population: FO-projecting (core) vs
+      HO-projecting (shell) TRN cells retrogradely labelled and sequenced in
+      the same animals. Spp1+ lands cleanly on 1604; 0435 also holds shell
+      clusters 1601-1603. DP/DN cells sit mid-gradient (quote
+      220696191_2010a401) and land mostly on 1604, so 1604 is the core end,
+      not a clean core-only cluster. Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
   - id: CS20230722_CLUS_1604
     name: 1604 RT-ZI Gnb3 Gaba_5
     definition_basis: ATLAS_TRANSCRIPTOMIC
@@ -413,18 +429,32 @@ edges:
         score: 3
     confidence: MODERATE
     confidence_score: 0.65
-    rationale: "[tier:STRONGEST] Spp1+ nuclei transfer to CS20230722_CLUS_1604 with F1=0.86 in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1; Spp1 is CONSISTENT and soma position is CONSISTENT (region_fraction_100um 0.976), while negative_marker_Ecel1 is DISCORDANT at low magnitude; 3 of 4 property comparisons CONSISTENT.\n"
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] Spp1+ cells
+      land on 1604 (at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1); DP and DN
+      cells mostly do too, so 1604 may also hold the middle of the gradient.
+      Circularity: Spp1+/Ecel1+ labels are the authors' two-gene calls, so
+      Spp1/Ecel1 on them are circular; other genes and the AT landing are not.
+      Earlier report-time rationale: [tier:STRONGEST] Spp1+ nuclei transfer to
+      CS20230722_CLUS_1604 with F1=0.86 in
+      at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1; Spp1 is CONSISTENT and
+      soma position is CONSISTENT (region_fraction_100um 0.976), while
+      negative_marker_Ecel1 is DISCORDANT at low magnitude; 3 of 4 property
+      comparisons CONSISTENT.
     reconciliation_note: "Paired with edge_trn_spp1_core_neuron_to_CS20230722_SUPT_0435 (broad supertype CS20230722_SUPT_0435); the cluster is the best child within it, and the supertype F1=0.67 is the broader view. Close rather than exact because Ecel1 is DISCORDANT and the transfer is indicative.\n"
     mapping_cardinality: "1:1"
     proposed_experiments:
       - Map TRN neurons by a counts-based method against CS20230722_CLUS_1604 with F1 target at least 0.75, attaching AnnotationTransferEvidence.
       - Quantify Spp1 and Ecel1 co-expression in cells of CS20230722_CLUS_1604 in situ.
+      - 'Whether DP/DN are a third population: FO-projecting (core) vs HO-projecting (shell) TRN cells retrogradely labelled and sequenced in the same animals.'
     rationale_generated_at: '2026-11-29T19:49:10+00:00'
     report_path: reports/thalamus/trn_spp1_core_neuron_summary.md
     unresolved_questions:
       - Is the Ecel1 signal in CS20230722_CLUS_1604 carried by a minority of cells or graded across all cells?
       - Do first-order-projecting TRN neurons defined by projection land on CS20230722_CLUS_1604?
     rationale_source_hash: a4cdd24c
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_trn_spp1_core_neuron_to_CS20230722_CLUS_5316
     lit_type: trn_spp1_core_neuron
     taxonomy_type: CS20230722_CLUS_5316
@@ -514,7 +544,7 @@ edges:
     lit_type: trn_spp1_core_neuron
     taxonomy_type: CS20230722_CLUS_1601
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -618,17 +648,23 @@ edges:
       region_fraction: 0.647
       region_fraction_100um: 0.877
       region_evidence: SELF
-    confidence: LOW
-    confidence_score: 0.2
-    rationale: "[tier:CUT] CS20230722_CLUS_1601 carries Ecel1 at 5.66 with Spp1 near background, an Ecel1-high shell-like profile rather than the Spp1 core pole.\n"
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] Shell
+      cluster: Spp1+ cells do not land here (same run); Ecel1+ cells do.
+      Earlier report-time rationale: [tier:CUT] CS20230722_CLUS_1601 carries
+      Ecel1 at 5.66 with Spp1 near background, an Ecel1-high shell-like
+      profile rather than the Spp1 core pole.
     rationale_generated_at: '2026-11-29T19:49:10+00:00'
     report_path: reports/thalamus/trn_spp1_core_neuron_summary.md
     rationale_source_hash: a6ea9789
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_trn_spp1_core_neuron_to_CS20230722_CLUS_1602
     lit_type: trn_spp1_core_neuron
     taxonomy_type: CS20230722_CLUS_1602
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -741,12 +777,17 @@ edges:
       region_fraction: 0.819
       region_fraction_100um: 0.946
       region_evidence: SELF
-    confidence: LOW
-    confidence_score: 0.15
-    rationale: "[tier:CUT] CS20230722_CLUS_1602 carries Ecel1 at 4.24 and received almost no Spp1+ nuclei in transfer (F1=0.01).\n"
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] Shell
+      cluster: 1 Spp1+ cell lands here; Ecel1+ cells do. Earlier report-time
+      rationale: [tier:CUT] CS20230722_CLUS_1602 carries Ecel1 at 4.24 and
+      received almost no Spp1+ nuclei in transfer (F1=0.01).
     rationale_generated_at: '2026-11-29T19:49:10+00:00'
     report_path: reports/thalamus/trn_spp1_core_neuron_summary.md
     rationale_source_hash: a9e5e1a3
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_trn_spp1_core_neuron_to_CS20230722_CLUS_5212
     lit_type: trn_spp1_core_neuron
     taxonomy_type: CS20230722_CLUS_5212
@@ -951,16 +992,28 @@ edges:
         score: 3
     confidence: MODERATE
     confidence_score: 0.55
-    rationale: "[tier:NEXT] Spp1+ nuclei transfer to CS20230722_SUPT_0435 with F1=0.67 in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1; soma position is CONSISTENT (region_fraction_100um 0.948) and Spp1 is CONSISTENT, but negative_marker_Ecel1 is DISCORDANT because the supertype mixes Ecel1-high children with the Spp1-high child.\n"
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] 0435 holds
+      1604 and the shell clusters 1601-1603. Circularity: Spp1+/Ecel1+ labels
+      are the authors' two-gene calls, so Spp1/Ecel1 on them are circular;
+      other genes and the AT landing are not. Earlier report-time rationale:
+      [tier:NEXT] Spp1+ nuclei transfer to CS20230722_SUPT_0435 with F1=0.67
+      in at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1; soma position is
+      CONSISTENT (region_fraction_100um 0.948) and Spp1 is CONSISTENT, but
+      negative_marker_Ecel1 is DISCORDANT because the supertype mixes
+      Ecel1-high children with the Spp1-high child.
     reconciliation_note: "Paired with edge_trn_spp1_core_neuron_to_CS20230722_CLUS_1604, the best child cluster 1604 RT-ZI Gnb3 Gaba_5; the supertype is the broader grouping and the cluster is the sharper address for the core pole.\n"
     mapping_cardinality: "1:n"
     proposed_experiments:
       - Resolve which children of CS20230722_SUPT_0435 are TRN versus zona incerta using spatial transcriptomics.
+      - 'Whether DP/DN are a third population: FO-projecting (core) vs HO-projecting (shell) TRN cells retrogradely labelled and sequenced in the same animals.'
     rationale_generated_at: '2026-11-29T19:49:10+00:00'
     report_path: reports/thalamus/trn_spp1_core_neuron_summary.md
     unresolved_questions:
       - Which children of CS20230722_SUPT_0435 are thalamic reticular and which are zona incerta?
     rationale_source_hash: 3e4eb9d9
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_trn_spp1_core_neuron_to_CS20230722_SUPT_1169
     lit_type: trn_spp1_core_neuron
     taxonomy_type: CS20230722_SUPT_1169
@@ -1051,7 +1104,7 @@ edges:
     lit_type: trn_spp1_core_neuron
     taxonomy_type: CS20230722_SUPT_0433
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -1156,12 +1209,18 @@ edges:
       region_fraction: 0.877
       region_fraction_100um: 0.947
       region_evidence: SELF
-    confidence: LOW
-    confidence_score: 0.1
-    rationale: "[tier:CUT] CS20230722_SUPT_0433 is an Ecel1-high supertype (5.92) with Spp1 near background and no Spp1+ nuclei transferring to it (F1=0.01).\n"
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] 1 Spp1+ cell
+      lands here; 0433 is an Ecel1+ (shell) target. Earlier report-time
+      rationale: [tier:CUT] CS20230722_SUPT_0433 is an Ecel1-high supertype
+      (5.92) with Spp1 near background and no Spp1+ nuclei transferring to it
+      (F1=0.01).
     rationale_generated_at: '2026-11-29T19:49:10+00:00'
     report_path: reports/thalamus/trn_spp1_core_neuron_summary.md
     rationale_source_hash: 17d43e05
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_trn_spp1_core_neuron_to_CS20230722_SUPT_1197
     lit_type: trn_spp1_core_neuron
     taxonomy_type: CS20230722_SUPT_1197

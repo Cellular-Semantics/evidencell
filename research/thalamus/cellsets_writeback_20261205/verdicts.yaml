@@ -401,7 +401,7 @@ nodes:
       - de_run_20261204_li2020_trn_cellsets_de ecel1_vs_spp1 (Sst)
     circularity: {flag: false, note: ""}
     settle_by: "Nothing open at subclass level; 093 also holds ZI cells."
-    reason: Whole-TRN dissection lands on 093. Sst is shell-biased (marker notes).
+    reason: "Whole-TRN dissection lands on 093. Sst is shell-biased (DE MarkerSource on Sst). Negative Gabra4/Gabrd (NOT_STATED) are detected in 19-47% of TRN nuclei (de_run_20261204_li2020_trn_cellsets_expr): no conclusion, nuclear transcripts in snRNA-seq."
     edges: []
   - node: trn_spp1_core_neuron
     verdict: RESOLVED
@@ -414,7 +414,7 @@ nodes:
       - de_run_20261204_li2020_trn_cellsets_de spp1_vs_ecel1 (non-circular genes Scn4b, Syt2, Pcp4l1, Kcna1)
     circularity: {flag: true, note: "Spp1+/Ecel1+ labels are the authors' two-gene calls, so Spp1/Ecel1 on them are circular; other genes and the AT landing are not."}
     settle_by: "Whether DP/DN are a third population: FO-projecting (core) vs HO-projecting (shell) TRN cells retrogradely labelled and sequenced in the same animals."
-    reason: Spp1+ lands cleanly on 1604; 0435 also holds shell clusters 1601-1603.
+    reason: "Spp1+ lands cleanly on 1604; 0435 also holds shell clusters 1601-1603. DP/DN cells sit mid-gradient (quote 220696191_2010a401) and land mostly on 1604, so 1604 is the core end, not a clean core-only cluster."
     edges:
       - {to: CS20230722_CLUS_1604, rel: skos:closeMatch, conf: MODERATE, why: "Spp1+ cells land on 1604 (at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1); DP and DN cells mostly do too, so 1604 may also hold the middle of the gradient."}
       - {to: CS20230722_SUPT_0435, rel: skos:broadMatch, conf: MODERATE, why: "0435 holds 1604 and the shell clusters 1601-1603."}
@@ -423,7 +423,7 @@ nodes:
       - {to: CS20230722_SUPT_0433, rel: evidencell:UncertainRelationship, conf: REFUTED, why: "1 Spp1+ cell lands here; 0433 is an Ecel1+ (shell) target."}
   - node: trn_ecel1_shell_neuron
     verdict: RESOLVED
-    cap: LOW
+    cap: MODERATE
     targets:
       - {accession: CS20230722_CLUS_1601, relationship: skos:narrowMatch, edge: rated}
       - {accession: CS20230722_CLUS_1593, relationship: skos:narrowMatch, edge: rated}
