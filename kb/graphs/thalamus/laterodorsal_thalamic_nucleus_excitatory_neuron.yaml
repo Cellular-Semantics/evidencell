@@ -224,6 +224,47 @@ nodes:
             send collaterals to both areas. Not yet reflected in the
             description above.
           added_by: "evidence_extraction_laterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
+    at_source_sets:
+      - dataset_accession: GEO:GSE133912
+        source_label: "Vis_2"
+        source_node: "GSE133912:Vis_2"
+        correspondence: PARTIAL
+        basis: CANDIDATE
+        sources:
+          - ref: "PMID:31527803"
+            method: "retrograde labelling from the projection field, single cells picked by hand"
+            scope: "adult mouse thalamus, retrogradely labelled single cells (Smart-seq2)"
+            quote_key: "202579938_fb2109fd"
+            support: PARTIAL
+        notes: >
+          CANDIDATE (writeback 2026-12-05): Phillips 2019 cluster Vis_2,
+          retrogradely labelled from visual cortex. 83 of its cells land on 0658
+          and 36 on 2655 (at_run_20261115_phillips2019_syscluster_mmc_wmbv1);
+          MERFISH puts 0658 in LD (0.77). Nearest GSE133911 nucleus pool LD
+          (research/thalamus/cellsets_20261204/expression/, exploration file,
+          not a run). LD projects to retrosplenial and visual areas, but no
+          quote in hand says the visual injections labelled LD, and per-system
+          clusters were defined irrespective of nuclear boundaries (#265), so
+          this stays CANDIDATE. Circular in part: the LD reading rests on
+          0658's MERFISH anatomy.
+      - dataset_accession: GEO:GSE182211
+        source_label: "LP | dLGN dissection"
+        source_node: "bakken2021_lp_dlgn_dissected"
+        correspondence: PARTIAL
+        basis: CANDIDATE
+        sources:
+          - ref: "PMID:34473054"
+            method: "microdissection of LP, LGv and dLGN as controls; dissections imperfect"
+            scope: "adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells"
+            quote_key: "237389962_93431f28"
+            support: WEAK
+        notes: >
+          CANDIDATE (writeback 2026-12-05; disagreement 5, from the GENERIC
+          run): LP-cluster cells from the dLGN dissections. 12 of 38 land on
+          0658, none of the 155 LP-dissected LP cells do
+          (at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1). A
+          second route to 0658, independent of Phillips, and also not an LD
+          selection. PARTIAL: 17 of the 38 land on LP-like 0659.
     definition_references:
       - "PMID:31265129"
       - "PMID:31333412"
@@ -242,4 +283,161 @@ nodes:
       Suspected heterogeneity: in rat, ventrolateral LD (LDVL) receives
       visual cortical input while medial LD does not (PMID:31265129), not
       resolved into mouse cell populations.
-edges: []
+
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_SUPT_0658
+      (skos:closeMatch, edge written); CS20230722_CLUS_2655 (skos:narrowMatch,
+      edge written). Confidence cap: LOW. Evidence:
+      at_run_20261115_phillips2019_syscluster_mmc_wmbv1 (Vis_2 → 0658 / 2655);
+      at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1 ("LP | dLGN
+      dissection" → 0658, 12 of 38);
+      research/thalamus/cellsets_20261204/expression/phillips_sensory_vs_5nuclei_1000.tsv
+      (Vis_2 nearest pool LD; exploration file). Circularity: YES (Both routes
+      are CANDIDATE; LD identity comes from 0658's MERFISH anatomy (LD 0.77)
+      and the nucleus-pool file.). settle_by: LD dissection, or
+      retrosplenial-retrograde labelled cells, sequenced. Two independent
+      selections reach 0658 (disagreement 5); neither is an LD selection.
+      Record: research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
+  - id: CS20230722_CLUS_2655
+    name: 2655 TH Prkcd Grin2c Glut_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2655
+  - id: CS20230722_SUPT_0658
+    name: 0658 TH Prkcd Grin2c Glut_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0658
+edges:
+  - id: edge_laterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2655
+    lit_type: laterodorsal_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_CLUS_2655
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2655 TH Prkcd Grin2c Glut_5; region_fraction_100um=0.747; strict region_fraction=0.514.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Lateral dorsal nucleus of thalamus [MBA:155]
+        node_b_value: Thalamus [MBA:549] count_100um=269 [painted]; Lateral dorsal nucleus of thalamus [MBA:155] count_100um=210 [painted]; cerebrum related [MBA:768] count_100um=170 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.747; strict region_fraction: 0.514; region_evidence: SELF'
+      - property: marker_Slc17a6 (Vglut2)
+        node_a_value: Slc17a6 (Vglut2) — defining marker
+        node_b_value: 'Slc17a6 (Vglut2): 8.96; cohort_pct 0.256'
+        alignment: APPROXIMATE
+        notes: val=8.96; cohort percentile 0.256; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 1
+      cohort_size: 42
+      next_best_score: 4
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 42
+          filters:
+            - region=MBA:155
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Slc17a6 (Vglut2)
+          val: 8.95712460367648
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.256
+      region_fraction: 0.514
+      region_fraction_100um: 0.747
+      region_evidence: SELF
+    mapping_cardinality: "n:1"
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap LOW] Largest Vis_2
+      cluster landing within 0658 (same Phillips run); MERFISH LD 0.53.
+      Circularity: Both routes are CANDIDATE; LD identity comes from 0658's
+      MERFISH anatomy (LD 0.77) and the nucleus-pool file.
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - LD dissection, or retrosplenial-retrograde labelled cells, sequenced.
+  - id: edge_laterodorsal_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0658
+    lit_type: laterodorsal_thalamic_nucleus_excitatory_neuron
+    taxonomy_type: CS20230722_SUPT_0658
+    relationship: skos:closeMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0658 TH Prkcd Grin2c Glut_5; region_fraction_100um=0.865; strict region_fraction=0.778.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Lateral dorsal nucleus of thalamus [MBA:155]
+        node_b_value: Thalamus [MBA:549] count_100um=2256 [painted]; Lateral dorsal nucleus of thalamus [MBA:155] count_100um=1952 [painted]; medial forebrain bundle system [MBA:991] count_100um=710 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.865; strict region_fraction: 0.778; region_evidence: SELF'
+      - property: marker_Slc17a6 (Vglut2)
+        node_a_value: Slc17a6 (Vglut2) — defining marker
+        node_b_value: 'Slc17a6 (Vglut2): 9.02; cohort_pct 0.375; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=9.02; cohort percentile 0.375; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 1
+      cohort_size: 24
+      next_best_score: 3
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 24
+          filters:
+            - region=MBA:155
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Slc17a6 (Vglut2)
+          val: 9.022313719708572
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.375
+          coverage: 1.0
+      region_fraction: 0.778
+      region_fraction_100um: 0.865
+      region_evidence: SELF
+    mapping_cardinality: "1:1"
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap LOW] Phillips Vis_2
+      (at_run_20261115_phillips2019_syscluster_mmc_wmbv1) and Bakken LP cells
+      from dLGN dissections
+      (at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1) both land
+      on 0658, MERFISH LD 0.77. Both correspondences are CANDIDATE, so Stage B
+      attached no AT evidence. Circularity: Both routes are CANDIDATE; LD
+      identity comes from 0658's MERFISH anatomy (LD 0.77) and the
+      nucleus-pool file.
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - LD dissection, or retrosplenial-retrograde labelled cells, sequenced.

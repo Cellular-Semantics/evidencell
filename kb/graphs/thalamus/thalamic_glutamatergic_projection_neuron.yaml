@@ -135,6 +135,14 @@ nodes:
             scope: "adult mouse VL — subpopulation/gradient marker (Tnnt1-selective cells), not pan-type"
             quote_key: "116905066_4cfb88d1"
             marker_type: TRANSCRIPT
+          - ref: "PMID:31527803"
+            marker_type: TRANSCRIPT
+            method: "single-cell RNA-seq + in situ of intermediate cells (Phillips 2019, Fig. 7 expansion)"
+            scope: "adult mouse thalamus — Tnnt1 preferentially in primary nuclear profiles: a position on the primary-secondary-tertiary axis, not an umbrella marker"
+            quote_key: "202579938_4c2e2aed"
+            support: PARTIAL
+            notes: "Writeback 2026-12-05: detected in some Phillips 2019 clusters only (de_run_20261204_phillips2019_cellsets_expr). Supports the gradient scope already on this marker."
+            added_by: "thalamus_cellsets_writeback_20261205"
       - name_in_source: Calb1
         symbol: Calb1
         ncbi_gene_id: "NCBIGene:12307"
@@ -172,6 +180,14 @@ nodes:
             scope: "adult mouse thalamus — topographic gradient marker across 6 modalities"
             quote_key: "116905066_57089776"
             marker_type: TRANSCRIPT
+          - ref: "PMID:31527803"
+            marker_type: TRANSCRIPT
+            method: "single-cell RNA-seq + in situ of intermediate cells (Phillips 2019, Fig. 7 expansion)"
+            scope: "adult mouse thalamus — Calb2 preferentially in tertiary nuclear profiles: a position on the primary-secondary-tertiary axis, not an umbrella marker"
+            quote_key: "202579938_4c2e2aed"
+            support: PARTIAL
+            notes: "Writeback 2026-12-05: detected in some Phillips 2019 clusters only (de_run_20261204_phillips2019_cellsets_expr). Supports the gradient scope already on this marker."
+            added_by: "thalamus_cellsets_writeback_20261205"
       - name_in_source: Necab1
         symbol: Necab1
         ncbi_gene_id: "NCBIGene:69352"
@@ -188,6 +204,14 @@ nodes:
             quote_key: "237389962_f6cab069"
             marker_type: TRANSCRIPT
             added_by: "evidence_extraction_thalamic_glutamatergic_projection_neuron_20261204"
+          - ref: "PMID:31527803"
+            marker_type: TRANSCRIPT
+            method: "single-cell RNA-seq + in situ of intermediate cells (Phillips 2019, Fig. 7 expansion)"
+            scope: "adult mouse thalamus — Necab1 preferentially in secondary nuclear profiles: a position on the primary-secondary-tertiary axis, not an umbrella marker"
+            quote_key: "202579938_4c2e2aed"
+            support: PARTIAL
+            notes: "Writeback 2026-12-05: detected in some Phillips 2019 clusters only (de_run_20261204_phillips2019_cellsets_expr). Supports the gradient scope already on this marker."
+            added_by: "thalamus_cellsets_writeback_20261205"
     morphology:
       description: >
         Relay-type projection neuron with "bushy" (elongated soma, longer and
@@ -376,6 +400,16 @@ nodes:
       snRNA-seq is pooled for markers. Each source's species is in its scope. Previously the clade
       Euarchontoglires, inferred from the MeSH organisms of the cited primary papers (#216);
       narrowed to the species of the defining description per the schema's species rule.
+
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_CLAS_18
+      (skos:closeMatch, edge rated); CS20230722_SUBC_151 (skos:narrowMatch,
+      edge rated). Confidence cap: MODERATE. Evidence:
+      at_run_20261127_phillips2019_pooled_mmc_wmbv1 (cortex-projecting union →
+      18 / 151; purity 1 by construction). Circularity: no (Purity is 1 by
+      construction (the union is the whole query); read coverage.). settle_by:
+      Nothing open at class level. Tnnt1/Calb2/Necab1/Pvalb are PC1-position
+      genes, not umbrella markers (marker notes). Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
   - id: CS20230722_CLUS_2684
     name: 2684 TH Prkcd Grin2c Glut_13
     definition_basis: ATLAS_TRANSCRIPTOMIC
