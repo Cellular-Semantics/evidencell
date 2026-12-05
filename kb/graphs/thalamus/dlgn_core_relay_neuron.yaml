@@ -122,6 +122,33 @@ nodes:
             method: "scRNA-seq"
             scope: "adult mouse dLGN — Pvalb-expressing TC neurons enriched in the core (graded, not discrete)"
             marker_type: TRANSCRIPT
+            notes: "The cited passage does not name Pvalb; the gradient statement is 237389962_c534c424 (writeback 2026-12-05)."
+          - ref: "PMID:34473054"
+            quote_key: "237389962_c534c424"
+            method: "scRNA-seq (graded expression across core and shell)"
+            scope: "adult mouse dLGN TC neurons; Pvalb-expressing neurons enriched in the core"
+            marker_type: TRANSCRIPT
+            added_by: "thalamus_cellsets_writeback_20261205"
+          - ref: "PMID:34473054"
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "within-dataset DE (evidencell local_de, Wilcoxon), LGd cluster held fixed, core vs shell dissection"
+            scope: "adult male mouse dLGN, SMART-seq v4 single cells (Bakken 2021, GEO:GSE182211)"
+            cell_set: {kind: FILTER, dataset_accession: "GEO:GSE182211", where: [{labelset: dissection_roi, label: "dLGN - Core"}, {labelset: cluster_label, label: LGd}]}
+            comparator_set: {kind: FILTER, dataset_accession: "GEO:GSE182211", where: [{labelset: dissection_roi, label: "dLGN - Shell"}, {labelset: cluster_label, label: LGd}]}
+            comparator: "LGd-cluster cells from the dLGN shell dissection"
+            de_ranking: SCORE
+            support: PARTIAL
+            notes: >
+              de_run_20261204_bakken2021_lgn_cellsets_de, lgd_core_vs_lgd_shell.
+              Graded, not on/off. This comparison does not hold batch or Cre
+              driver fixed. The GENERIC run (branch
+              content/thalamus-cell-sets-generic, de_run_20261204_bakken2021_lgn_sets,
+              not merged) held both fixed (Snap25-Cre, batch 151102; 172 core vs
+              61 shell cells): Pvalb detected in 95% vs 82% (CPM 53 vs 24), with a
+              core-vs-core cross-batch null of 92 genes. Prefer those numbers.
+              Scnn1a separates better (51% vs 15% there; score rank 3 here).
+            added_by: "thalamus_cellsets_writeback_20261205"
     nt_type:
       name_in_source: "excitatory"
       cl_terms:
@@ -233,6 +260,23 @@ nodes:
       review descriptions of core extent differ. The V1 layer-4 target is
       reported for dLGN axons as a whole; that core neurons are the main source
       of the dense L4 projection is inferred, not traced.
+
+      RESOLUTION (WMBv1, 2026-12-05): NOT_SEPARABLE_FROM
+      dlgn_shell_relay_neuron. Targets: CS20230722_CLUS_2650 (skos:broadMatch,
+      edge rated); CS20230722_SUPT_0655 (skos:broadMatch, edge rated).
+      Confidence cap: MODERATE. Evidence:
+      at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1 (LGd core and LGd
+      shell both → 2650); de_run_20261204_bakken2021_lgn_cellsets_de
+      lgd_core_vs_lgd_shell (graded, not on/off; batch not fixed); GENERIC
+      (unmerged) batch- and driver-fixed DE: Pvalb detected 95% vs 82%, Scnn1a
+      51% vs 15%. Circularity: no (Dissection is the observation; it is leaky
+      (quote 237389962_17579d9b).). settle_by: Single cells whose core/shell
+      position is fixed independently of dissection: CCF-registered MERFISH
+      cells of 2650 placed on a core-shell axis, or retrograde label from V1
+      layer 4 (core) vs layer 1 (shell). Core and shell are a graded axis
+      within one transcriptomic type (quote 237389962_72e7c5bb); WMBv1's
+      single cluster is the right resolution. Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
   - id: CS20230722_CLUS_2650
     name: 2650 TH Prkcd Grin2c Glut_2
     definition_basis: ATLAS_TRANSCRIPTOMIC
@@ -359,16 +403,29 @@ edges:
         score: 3
     confidence: MODERATE
     confidence_score: 0.6
-    rationale: "[tier:STRONGEST] Annotation transfer of the dissected dLGN core cells (F1=0.79 at CS20230722_SUPT_0655, run at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1) places them on CS20230722_CLUS_2650 with Pvalb CONSISTENT; the same cluster also receives the dLGN shell cells, so the cluster is broader than the core.\n"
+    rationale: >
+      [writeback 2026-12-05; node verdict NOT_SEPARABLE_FROM
+      dlgn_shell_relay_neuron, cap MODERATE] Core- and shell-dissected LGd
+      cells land identically on 2650
+      (at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1); the cluster is
+      broader than the core. Earlier report-time rationale: [tier:STRONGEST]
+      Annotation transfer of the dissected dLGN core cells (F1=0.79 at
+      CS20230722_SUPT_0655, run
+      at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1) places them on
+      CS20230722_CLUS_2650 with Pvalb CONSISTENT; the same cluster also
+      receives the dLGN shell cells, so the cluster is broader than the core.
     reconciliation_note: "Paired with edge_dlgn_core_relay_neuron_to_CS20230722_SUPT_0655: the supertype is carried by this single leading cluster, so both edges describe one population at two levels; core and shell are not separated by the atlas.\n"
     mapping_cardinality: "1:n"
     proposed_experiments:
       - Obtain a source dataset separating dLGN core from shell by identity rather than dissection and score it against the atlas.
+      - 'Single cells whose core/shell position is fixed independently of dissection: CCF-registered MERFISH cells of 2650 placed on a core-shell axis, or retrograde label from V1 layer 4 (core) vs layer 1 (shell).'
     rationale_generated_at: '2026-12-01T11:27:02+00:00'
     report_path: reports/thalamus/dlgn_core_relay_neuron_summary.md
     unresolved_questions:
       - Does any WMBv1 node resolve dLGN core relay neurons separately from shell relay neurons?
     rationale_source_hash: 1442e29b
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_dlgn_core_relay_neuron_to_CS20230722_SUPT_0655
     lit_type: dlgn_core_relay_neuron
     taxonomy_type: CS20230722_SUPT_0655
@@ -471,16 +528,26 @@ edges:
         score: 3
     confidence: MODERATE
     confidence_score: 0.55
-    rationale: "[tier:NEXT] Annotation transfer of the dissected dLGN core cells reaches CS20230722_SUPT_0655 at F1=0.79 (run at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1) with Pvalb CONSISTENT and dLGN core location CONSISTENT; the supertype also holds shell cells, so it is broader than the core.\n"
+    rationale: >
+      [writeback 2026-12-05; node verdict NOT_SEPARABLE_FROM
+      dlgn_shell_relay_neuron, cap MODERATE] 0655 holds only 2650. Earlier
+      report-time rationale: [tier:NEXT] Annotation transfer of the dissected
+      dLGN core cells reaches CS20230722_SUPT_0655 at F1=0.79 (run
+      at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1) with Pvalb
+      CONSISTENT and dLGN core location CONSISTENT; the supertype also holds
+      shell cells, so it is broader than the core.
     reconciliation_note: "Paired with edge_dlgn_core_relay_neuron_to_CS20230722_CLUS_2650, the single leading child cluster of this supertype.\n"
     mapping_cardinality: "1:n"
     proposed_experiments:
       - Obtain a source dataset separating dLGN core from shell by identity rather than dissection and score it against the atlas.
+      - 'Single cells whose core/shell position is fixed independently of dissection: CCF-registered MERFISH cells of 2650 placed on a core-shell axis, or retrograde label from V1 layer 4 (core) vs layer 1 (shell).'
     rationale_generated_at: '2026-12-01T11:27:02+00:00'
     report_path: reports/thalamus/dlgn_core_relay_neuron_summary.md
     unresolved_questions:
       - Does any WMBv1 node resolve dLGN core relay neurons separately from shell relay neurons?
     rationale_source_hash: 3026f933
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_dlgn_core_relay_neuron_to_CS20230722_SUPT_0872
     lit_type: dlgn_core_relay_neuron
     taxonomy_type: CS20230722_SUPT_0872
