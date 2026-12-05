@@ -1,9 +1,10 @@
 """Tree-style annotation transfer figures.
 
 Renders an F1 tree figure for a MapMyCells (or other AT) run: parent
-chain on the left (one lane per taxonomy rank), F1 bar plus purity (Pur)
-and coverage (Cov) as text on each node, vertical layout one panel per
-source group (or pooled group).
+chain on the left (one lane per taxonomy rank), vertical layout one panel
+per source group (or pooled group). Each node is a white header (target
+name, n cells) over a strip of three cells — purity (Pur), coverage (Cov)
+and F1 — each filled by its own value on one shared colour scale.
 
 Design points:
 
@@ -64,6 +65,14 @@ from .paths import repo_root
 DEFAULT_CUTOFF_PCT = 0.05
 PRUNE_TOL = 0.01           # P/R difference below this counts as "same"
 DEFAULT_CMAP = "YlOrRd"
+
+# Node geometry, as y offsets from the row centre (axis is inverted, so
+# negative = up): white header box, then the Pur | Cov | F1 strip below it.
+_HEAD_TOP = -0.42
+_NAME_Y = -0.27
+_N_Y = -0.08
+_STRIP_TOP = 0.06
+_STRIP_BOTTOM = 0.40
 
 
 # ─── Data loading ─────────────────────────────────────────────────────────────
@@ -394,14 +403,14 @@ def render_tree(
     cur_x = 0.2
     for lvl in surviving_levels:
         rank_idx = levels.index(lvl)
-        w = 1.5 + 0.25 * rank_idx
+        w = 1.9 + 0.15 * rank_idx
         lane_w[lvl] = w
         lane_x[lvl] = cur_x
         cur_x += w + 0.25
     x_max = cur_x + 0.05
 
     max_rows = max(len(leaves_kept[s]) for s in source_labels)
-    row_height = 0.55
+    row_height = 0.75
     panel_height = 0.6 + row_height * max(max_rows, 1)
     fig_w = min(8.3, x_max * 0.95)
     fig, axes = plt.subplots(
@@ -476,57 +485,83 @@ def render_tree(
                 x = lane_x[lvl]
                 w = lane_w[lvl]
 
+                # Node = white header (name, n) over a strip of three cells,
+                # each filled by its own value: Pur | Cov | F1.
                 if key not in rendered:
-                    color = f1_scalar.to_rgba(row["f1"])
                     ax.add_patch(
                         mpatches.FancyBboxPatch(
-                            (x, node_y - 0.38),
+                            (x, node_y + _HEAD_TOP),
                             w,
-                            0.76,
+                            _STRIP_TOP - _HEAD_TOP,
                             boxstyle="round,pad=0.02,rounding_size=0.06",
-                            linewidth=0.6,
-                            edgecolor="black",
-                            facecolor=color,
+                            linewidth=0.8,
+                            edgecolor="#333333",
+                            facecolor="white",
                         )
                     )
                     name = row["target_name"]
-                    max_chars = int(w * 14)
+                    max_chars = int(w * 11)
                     if len(name) > max_chars:
                         name = name[: max_chars - 1] + "…"
-                    pur_val = row["purity"]
-                    cov_val = row["coverage"]
-                    n_str = (
-                        f"  n={row['n_cells']}" if lvl == finest else ""
-                    )
-                    label = (
-                        f"{name}{n_str}\n"
-                        f"F1={row['f1']:.2f}  "
-                        f"(Pur={pur_val:.2f}, Cov={cov_val:.2f})"
-                    )
-                    text_color = (
-                        "white" if row["f1"] > 0.55 else "black"
+                    ax.text(
+                        x + w / 2,
+                        node_y + _NAME_Y,
+                        name,
+                        ha="center",
+                        va="center",
+                        fontsize=7,
+                        fontweight="bold",
                     )
                     ax.text(
                         x + w / 2,
-                        node_y,
-                        label,
+                        node_y + _N_Y,
+                        f"n={row['n_cells']}",
                         ha="center",
                         va="center",
-                        fontsize=6.4,
-                        color=text_color,
+                        fontsize=6,
+                        color="#555555",
                     )
+                    cell_w = w / 3
+                    for i, (tag, val) in enumerate(
+                        (
+                            ("Pur", row["purity"]),
+                            ("Cov", row["coverage"]),
+                            ("F1", row["f1"]),
+                        )
+                    ):
+                        cx = x + i * cell_w
+                        ax.add_patch(
+                            mpatches.Rectangle(
+                                (cx, node_y + _STRIP_TOP),
+                                cell_w,
+                                _STRIP_BOTTOM - _STRIP_TOP,
+                                linewidth=0.4,
+                                edgecolor="#333333",
+                                facecolor=f1_scalar.to_rgba(val),
+                            )
+                        )
+                        ax.text(
+                            cx + cell_w / 2,
+                            node_y + (_STRIP_TOP + _STRIP_BOTTOM) / 2,
+                            f"{tag} {val:.2f}",
+                            ha="center",
+                            va="center",
+                            fontsize=6,
+                            color="white" if val > 0.55 else "black",
+                        )
                     rendered.add(key)
 
+                link_y = node_y + (_HEAD_TOP + _STRIP_TOP) / 2
                 if prev_xy is not None:
                     px, py = prev_xy
                     ax.plot(
                         [px, x],
-                        [py, node_y],
+                        [py, link_y],
                         color="gray",
                         linewidth=0.8,
                         zorder=0,
                     )
-                prev_xy = (x + w, node_y)
+                prev_xy = (x + w, link_y)
 
         ax.set_xticks([])
         ax.set_yticks([])
@@ -537,7 +572,7 @@ def render_tree(
     cbar = fig.colorbar(
         f1_scalar, ax=axes.ravel().tolist(), shrink=0.5, pad=0.01
     )
-    cbar.set_label("F1 (tree fill)", fontsize=9)
+    cbar.set_label("Pur / Cov / F1 (cell fill)", fontsize=9)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=150, bbox_inches="tight")
     plt.close(fig)
@@ -684,7 +719,7 @@ def main(argv: list[str] | None = None) -> int:
 
     title = args.title or (
         f"Annotation Transfer ({args.run_id} → {taxonomy_id})  "
-        f"·  fill = F1 ({args.cmap})  ·  leaf cutoff "
+        f"·  fill = Pur / Cov / F1 ({args.cmap})  ·  leaf cutoff "
         f"{int(args.cutoff * 100)}%"
     )
 
