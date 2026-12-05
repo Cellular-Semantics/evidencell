@@ -228,7 +228,7 @@ nodes:
     cap: MODERATE
     targets:
       - {accession: CS20230722_SUBC_203, relationship: skos:closeMatch, edge: rated, note: "GABA3, GABA4, GABA6 (Sox14+ and Sox14- Nkx2-2 Tcf7l2 supertypes 0835-0840)"}
-      - {accession: CS20230722_SUBC_109, relationship: skos:relatedMatch, edge: rated, note: "GABA5 (LGv-ZI Otx2 0496-0500); subclass also holds ZI cells"}
+      - {accession: CS20230722_SUBC_109, relationship: evidencell:CrossCuttingMatch, edge: rated, note: "GABA5 (LGv-ZI Otx2 0496-0500); subclass also holds ZI cells"}
     evidence:
       - at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1 (pooled GABA3-6; read members)
       - at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 (GABA3 → 0840, GABA4 → 0835, GABA5 → 0496-0500, GABA6 → 0836-0838)
@@ -237,13 +237,13 @@ nodes:
     reason: The pool spans two WMBv1 subclasses; Sox14 marks only the 203 part.
     edges:
       - {to: CS20230722_SUBC_203, rel: skos:closeMatch, conf: MODERATE, why: "GABA3, GABA4 and GABA6 land in 203 supertypes (0840, 0835, 0836-0838; at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1). GABA5 does not (109), so 203 is not the whole node."}
-      - {to: CS20230722_SUBC_109, rel: skos:relatedMatch, conf: LOW, why: "GABA5 lands on LGv-ZI Otx2 supertypes 0496-0500 (subclass 109), which also hold zona incerta cells; the dLGN-dissected GABA5 cells on ZI Pax6 0469 are leakage (disagreement 2)."}
+      - {to: CS20230722_SUBC_109, rel: evidencell:CrossCuttingMatch, conf: LOW, why: "GABA5 lands on LGv-ZI Otx2 supertypes 0496-0500 (subclass 109), which also hold zona incerta cells; the dLGN-dissected GABA5 cells on ZI Pax6 0469 are leakage (disagreement 2)."}
   - node: vlgn_gabaergic_neuron
     verdict: RESOLVED
     cap: LOW
     targets:
       - {accession: CS20230722_SUPT_0840, relationship: skos:narrowMatch, edge: written, note: "via GABA3"}
-      - {accession: CS20230722_SUBC_109, relationship: skos:relatedMatch, edge: written, note: "via GABA5; 0496-0500, excluding ZI Pax6 0469"}
+      - {accession: CS20230722_SUBC_109, relationship: evidencell:CrossCuttingMatch, edge: written, note: "via GABA5; 0496-0500, excluding ZI Pax6 0469"}
     evidence:
       - at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 (GABA3 → 0840; GABA5 → 0496-0500)
       - at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1 ("GABA5 | dLGN dissection" → 0469 ZI Pax6; "GABA5 | LGv dissection" not)
@@ -255,13 +255,13 @@ nodes:
       The 0469 ZI Pax6 landings are leakage and not a target (disagreement 2).
     edges:
       - {to: CS20230722_SUPT_0840, rel: skos:narrowMatch, conf: LOW, why: "GABA3 lands on 0840 (at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1); 0840 is the most LGv-dominant supertype (MERFISH LGv 0.78). One of several vLGN types, so narrowMatch; LOW because the LGv placement of GABA3 is from Figure 4C only."}
-      - {to: CS20230722_SUBC_109, rel: skos:relatedMatch, conf: LOW, why: "GABA5 lands on LGv-ZI Otx2 supertypes 0496-0500 (at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1). The subclass also holds zona incerta cells, and GABA5's ZI Pax6 0469 landings come only from dLGN dissections (at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1), so they are treated as leakage. The NO_EVIDENCE AT items for GABA3/GABA4 on this edge are expected: those clusters are other vLGN types."}
+      - {to: CS20230722_SUBC_109, rel: evidencell:CrossCuttingMatch, conf: LOW, why: "GABA5 lands on LGv-ZI Otx2 supertypes 0496-0500 (at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1). The subclass also holds zona incerta cells, and GABA5's ZI Pax6 0469 landings come only from dLGN dissections (at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1), so they are treated as leakage. The NO_EVIDENCE AT items for GABA3/GABA4 on this edge are expected: those clusters are other vLGN types."}
   - node: igl_gabaergic_neuron
     verdict: RESOLVED
     cap: LOW
     targets:
-      - {accession: CS20230722_SUPT_0837, relationship: skos:relatedMatch, edge: written}
-      - {accession: CS20230722_SUPT_0838, relationship: skos:relatedMatch, edge: written}
+      - {accession: CS20230722_SUPT_0837, relationship: evidencell:CrossCuttingMatch, edge: written}
+      - {accession: CS20230722_SUPT_0838, relationship: evidencell:CrossCuttingMatch, edge: written}
     evidence:
       - at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 (GABA6 → 0837/0838/0836)
       - at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1 (GABA6 lands the same from either dissection)
@@ -270,14 +270,16 @@ nodes:
     reason: >
       GABA6 lands on 0837/0838 (and 0836). These supertypes are mostly LGv in
       MERFISH, so IGL vs LGv is not separable in WMBv1.
+    caveats:
+      - {caveat_type: CROSS_SPECIES_EXTRAPOLATION, description: "Rat literature node mapped to mouse WMBv1 through mouse Bakken 2021 clusters."}
     edges:
-      - {to: CS20230722_SUPT_0837, rel: skos:relatedMatch, conf: LOW, why: "GABA6 lands on 0837 (at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1); 0837's MERFISH cells are LGv 0.40, IGL 0.21, so the supertype is not IGL-specific."}
-      - {to: CS20230722_SUPT_0838, rel: skos:relatedMatch, conf: LOW, why: "GABA6 also lands on 0838 (MERFISH LGv 0.41, IGL 0.14)."}
+      - {to: CS20230722_SUPT_0837, rel: evidencell:CrossCuttingMatch, conf: LOW, why: "GABA6 lands on 0837 (at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1); 0837's MERFISH cells are LGv 0.40, IGL 0.21, so the supertype is not IGL-specific."}
+      - {to: CS20230722_SUPT_0838, rel: evidencell:CrossCuttingMatch, conf: LOW, why: "GABA6 also lands on 0838 (MERFISH LGv 0.41, IGL 0.14)."}
   - node: igl_npy_geniculohypothalamic_neuron
     verdict: RESOLVED
     cap: LOW
     targets:
-      - {accession: CS20230722_SUPT_0836, relationship: skos:relatedMatch, edge: written}
+      - {accession: CS20230722_SUPT_0836, relationship: evidencell:CrossCuttingMatch, edge: written}
     evidence:
       - at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1 ("GABA6 | dLGN dissection" → 0836, 17 of 72)
       - "GENERIC (unmerged): Npy-high GABA6 cells 12/16 on 0836; Npy-high and Penk-high nearly disjoint (16 and 47 of 82, 3 both)"
@@ -285,23 +287,27 @@ nodes:
     circularity: {flag: true, note: "The NPY/0836 link rests on Npy itself (an expression-defined subset; disagreement 1). No observation isolates GHT neurons."}
     settle_by: "An NPY reporter line or SCN-retrograde (geniculohypothalamic) labelled IGL cells, sequenced and mapped."
     reason: Marker-based only; no correspondence declared.
+    caveats:
+      - {caveat_type: CROSS_SPECIES_EXTRAPOLATION, description: "Rat literature node mapped to mouse WMBv1 through mouse Bakken 2021 clusters."}
     edges:
-      - {to: CS20230722_SUPT_0836, rel: skos:relatedMatch, conf: LOW, why: "Marker-based (circular): 0836 is the Npy-high, Penk-low supertype that part of GABA6 lands on (at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1). No AT evidence is attached because no observation-based set isolates NPY cells."}
+      - {to: CS20230722_SUPT_0836, rel: evidencell:CrossCuttingMatch, conf: LOW, why: "Marker-based (circular): 0836 is the Npy-high, Penk-low supertype that part of GABA6 lands on (at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1). No AT evidence is attached because no observation-based set isolates NPY cells."}
   - node: igl_enkephalinergic_geniculogeniculate_neuron
     verdict: RESOLVED
     cap: LOW
     targets:
-      - {accession: CS20230722_SUPT_0837, relationship: skos:relatedMatch, edge: written}
-      - {accession: CS20230722_SUPT_0838, relationship: skos:relatedMatch, edge: written}
+      - {accession: CS20230722_SUPT_0837, relationship: evidencell:CrossCuttingMatch, edge: written}
+      - {accession: CS20230722_SUPT_0838, relationship: evidencell:CrossCuttingMatch, edge: written}
     evidence:
       - at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 (GABA4 → 0835/0838; GABA6 → 0837/0838)
       - de_run_20261204_bakken2021_lgn_cellsets_de gaba4_vs_gaba3 / gaba6_vs_gaba3 (Penk)
     circularity: {flag: true, note: "Penk-high is also how the target is picked within GABA6 (disagreement 1)."}
     settle_by: "Contralateral-IGL retrograde (geniculogeniculate) labelled cells, sequenced and mapped."
     reason: CANDIDATE sets GABA4/GABA6 (PARTIAL); Stage B cannot use them.
+    caveats:
+      - {caveat_type: CROSS_SPECIES_EXTRAPOLATION, description: "Rat literature node mapped to mouse WMBv1 through mouse Bakken 2021 clusters."}
     edges:
-      - {to: CS20230722_SUPT_0837, rel: skos:relatedMatch, conf: LOW, why: "Penk-high supertype that GABA6 lands on (at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1). The GABA4/GABA6 correspondences are CANDIDATE, so Stage B attached no AT evidence."}
-      - {to: CS20230722_SUPT_0838, rel: skos:relatedMatch, conf: LOW, why: "Penk-high supertype that GABA4 and GABA6 both land on (same run)."}
+      - {to: CS20230722_SUPT_0837, rel: evidencell:CrossCuttingMatch, conf: LOW, why: "Penk-high supertype that GABA6 lands on (at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1). The GABA4/GABA6 correspondences are CANDIDATE, so Stage B attached no AT evidence."}
+      - {to: CS20230722_SUPT_0838, rel: evidencell:CrossCuttingMatch, conf: LOW, why: "Penk-high supertype that GABA4 and GABA6 both land on (same run)."}
   - node: lgv_igl_sox14_gabaergic_neuron
     verdict: RESOLVED
     cap: LOW
@@ -437,7 +443,7 @@ nodes:
       - {to: CS20230722_CLUS_1602, rel: skos:narrowMatch, conf: LOW, why: "Ecel1+ cells land on 1602 (same run)."}
       - {to: CS20230722_CLUS_1603, rel: skos:narrowMatch, conf: LOW, why: "Ecel1+ cells land on 1603 (same run)."}
       - {to: CS20230722_SUPT_0433, rel: skos:narrowMatch, conf: LOW, why: "Ecel1+ supertype landing (same run)."}
-      - {to: CS20230722_SUPT_0435, rel: skos:relatedMatch, conf: LOW, why: "Half the Ecel1+ cells land in 0435, which also holds the core cluster 1604."}
+      - {to: CS20230722_SUPT_0435, rel: evidencell:CrossCuttingMatch, conf: LOW, why: "Half the Ecel1+ cells land in 0435, which also holds the core cluster 1604."}
       - {to: CS20230722_SUPT_0432, rel: skos:narrowMatch, conf: LOW, why: "A minority of Ecel1+ cells land in 0432 (1588)."}
       - {to: CS20230722_SUBC_093, rel: skos:broadMatch, conf: MODERATE, why: "All Ecel1+ cells land in 093."}
       - {to: CS20230722_SUPT_0431, rel: evidencell:UncertainRelationship, conf: UNCERTAIN, why: "8 Ecel1+ cells (4%) land in 0431 (same run)."}
@@ -477,14 +483,14 @@ nodes:
     verdict: RESOLVED
     cap: LOW
     targets:
-      - {accession: CS20230722_SUPT_0644, relationship: skos:relatedMatch, edge: written}
+      - {accession: CS20230722_SUPT_0644, relationship: evidencell:CrossCuttingMatch, edge: written}
     evidence:
       - at_run_20261126_gao2023_pvt_ap_mmc_wmbv1 ("pPVT-biased (PVT1+PVT2)" → 0644 and 0650)
     circularity: {flag: true, note: "As apvt_glutamatergic_neuron."}
     settle_by: "AP-resolved dissection or in-situ position of sequenced PVT cells."
     reason: pPVT-biased splits 0644/0650 along PVT1/PVT2, not along AP.
     edges:
-      - {to: CS20230722_SUPT_0644, rel: skos:relatedMatch, conf: LOW, why: "pPVT-biased lands on 0644 (PVT1 part) and 0650 (PVT2 part) (at_run_20261126_gao2023_pvt_ap_mmc_wmbv1); the split follows subtype, not AP position."}
+      - {to: CS20230722_SUPT_0644, rel: evidencell:CrossCuttingMatch, conf: LOW, why: "pPVT-biased lands on 0644 (PVT1 part) and 0650 (PVT2 part) (at_run_20261126_gao2023_pvt_ap_mmc_wmbv1); the split follows subtype, not AP position."}
   - node: pvt1_gao2023_neuron
     verdict: RESOLVED
     cap: LOW

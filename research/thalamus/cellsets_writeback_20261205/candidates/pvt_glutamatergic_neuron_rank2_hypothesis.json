@@ -1,0 +1,190 @@
+{
+  "classical_node_id": "pvt_glutamatergic_neuron",
+  "classical_node_name": "Paraventricular thalamic nucleus (PVT) glutamatergic projection neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 2,
+  "n_candidates": 1,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Calb1": {
+      "method": "PINNED_ID",
+      "symbol": "Calb1",
+      "ncbi_gene_id": "NCBIGene:12307"
+    },
+    "Calb2": {
+      "method": "PINNED_ID",
+      "symbol": "Calb2",
+      "ncbi_gene_id": "NCBIGene:12308"
+    },
+    "Slc17a6": {
+      "method": "PINNED_ID",
+      "symbol": "Slc17a6",
+      "ncbi_gene_id": "NCBIGene:140919"
+    },
+    "Drd3": {
+      "method": "PINNED_ID",
+      "symbol": "Drd3",
+      "ncbi_gene_id": "NCBIGene:13490"
+    },
+    "Gal": {
+      "method": "PINNED_ID",
+      "symbol": "Gal",
+      "ncbi_gene_id": "NCBIGene:14419"
+    },
+    "Gad1": {
+      "method": "PINNED_ID",
+      "symbol": "Gad1",
+      "ncbi_gene_id": "NCBIGene:14415"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUBC_149",
+      "label": "149 PVT-PT Ntrk1 Glut",
+      "taxonomy_level": "subclass",
+      "taxonomy_rank": 2,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_CLAS_18",
+      "discovery_score": {
+        "score": 9,
+        "rank_in_cohort": 2,
+        "cohort_size": 28,
+        "next_best_score": 9,
+        "rank": 2,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 2,
+            "n_members": 28,
+            "filters": [
+              "region=MBA:149,MBA:571",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Calb1",
+            "val": 6.035656130663548,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.759
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Calb2",
+            "val": 9.618888127293355,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.931
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Slc17a6",
+            "val": 9.538465038210447,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.931
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Drd3",
+            "val": 1.766981750905793,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.901,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.897
+              }
+            ],
+            "coverage": 0.812
+          },
+          {
+            "gene": "Gal",
+            "val": 0.6984453715967754,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.866,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.828
+              }
+            ],
+            "coverage": 0.75
+          },
+          {
+            "gene": "-Gad1",
+            "val": 0.10951667875454181,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.696,
+        "region_fraction_100um": 0.889,
+        "region_count_completeness": "exact",
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.8254038504093825,
+          "n_cells": 3730,
+          "target_level": "subclass",
+          "target_name": "149 PVT-PT Ntrk1 Glut",
+          "score": 3
+        }
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "Calb2",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 9.619,
+          "sibling_pct": 0.938
+        },
+        {
+          "gene": "Drd3",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 1.767,
+          "sibling_pct": 0.938
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ],
+  "curator_hypothesis": [
+    "CS20230722_SUBC_149"
+  ]
+}

@@ -264,6 +264,15 @@ nodes:
           from the LGv dissection, 58 from dLGN-core/shell, 3 from LP; the
           authors note mouse microdissections are imperfect (quote
           237389962_93431f28). SUBSET: one of several LGv GABAergic clusters.
+          ZI LANDINGS (writeback 2026-12-05, disagreement 2): in
+          at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1 the
+          "GABA5 | dLGN dissection" cells land partly on 0469 ZI Pax6 Gaba_11
+          (12 of 58; MERFISH zona incerta / LHA 0.62), the "GABA5 | LGv
+          dissection" cells never do. Read as dissection leakage, as for
+          GABA2, so 0469 is not a vLGN target. The entry still points at the
+          whole cluster (the paper's LGv placement is per cluster); no
+          dissection-restricted cell set was made. Caveat: the two
+          dissections are also different batches.
       - dataset_accession: GEO:GSE182211
         source_label: GABA4
         source_node: GSE182211_mouse:GABA4
@@ -367,4 +376,289 @@ nodes:
       from the parent's pooled label (lgv_igl_gabaergic_neuron, now
       "LGv/IGL GABA (GABA3-6)", 2026-12-01, #283). Details:
       planning/content-notes/thalamus_bakken2021_labels.md.
-edges: []
+
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_SUPT_0840
+      (skos:narrowMatch, edge written: via GABA3); CS20230722_SUBC_109
+      (evidencell:CrossCuttingMatch, edge written: via GABA5; 0496-0500,
+      excluding ZI Pax6 0469). Confidence cap: LOW. Evidence:
+      at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 (GABA3 → 0840; GABA5 →
+      0496-0500); at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1
+      ("GABA5 | dLGN dissection" → 0469 ZI Pax6; "GABA5 | LGv dissection"
+      not); de_run_20261204_bakken2021_lgn_cellsets_de gaba3_vs_gaba4 (Htr1a),
+      gaba5_* (Dlx5/6, Ecel1). Circularity: no (LGv placement per cluster from
+      the Figure 4C schematic only.). settle_by: LGv-specific observation
+      (dissection without dLGN/IGL leakage, LGv retrograde label, or spatial
+      cells) per cluster; and vLGNe vs vLGNi lamina labels. One-to-many: GABA3
+      → 0840 (MERFISH LGv 0.78) and GABA5 → LGv-ZI Otx2. The 0469 ZI Pax6
+      landings are leakage and not a target (disagreement 2). Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
+  - id: CS20230722_SUPT_0840
+    name: 0840 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0840
+  - id: CS20230722_SUBC_109
+    name: 109 LGv-ZI Otx2 Gaba
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUBC_109
+edges:
+  - id: edge_vlgn_gabaergic_neuron_to_CS20230722_SUPT_0840
+    lit_type: vlgn_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0840
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0840 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7; region_fraction_100um=0.940; strict region_fraction=0.833.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: SUPPORT
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: GABA3
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of GABA3 to CS20230722_SUPT_0840 — best F1 0.976 at supertype level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 1.0
+            purity: 0.07035175879396985
+            f1_score: 0.13145539906103285
+            n_cells_mapped: 42
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
+            best_target_accession: CS20230722_SUBC_203
+            coverage: 1.0
+            purity: 0.2937062937062937
+            f1_score: 0.454054054054054
+            n_cells_mapped: 42
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0840 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7
+            best_target_accession: CS20230722_SUPT_0840
+            coverage: 0.975609756097561
+            purity: 0.975609756097561
+            f1_score: 0.975609756097561
+            n_cells_mapped: 40
+            median_bootstrap: 1.0
+        best_mapping_rank: 1
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: NO_EVIDENCE
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: GABA5
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of GABA5 to CS20230722_SUPT_0840 — best F1 0.008 at class level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 0.024
+            purity: 0.005025125628140704
+            f1_score: 0.008310249307479223
+            n_cells_mapped: 3
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
+            best_target_accession: CS20230722_SUBC_203
+            coverage: 0.008064516129032258
+            purity: 0.006993006993006993
+            f1_score: 0.007490636704119851
+            n_cells_mapped: 1
+            median_bootstrap: 1.0
+        best_mapping_rank: 3
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: GABA4
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of GABA4 to CS20230722_SUPT_0840 — best F1 0.235 at subclass level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: PARTIAL
+        run_ref: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 20 MB GABA
+            best_target_accession: CS20230722_CLAS_20
+            coverage: 1.0
+            purity: 0.031825795644891124
+            f1_score: 0.061688311688311695
+            n_cells_mapped: 19
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba
+            best_target_accession: CS20230722_SUBC_203
+            coverage: 1.0
+            purity: 0.13286713286713286
+            f1_score: 0.2345679012345679
+            n_cells_mapped: 19
+            median_bootstrap: 1.0
+        best_mapping_rank: 2
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Ventral part of the lateral geniculate complex [MBA:178]
+        node_b_value: Thalamus [MBA:549] count_100um=113 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=109 [painted]; Reticular nucleus of the thalamus [MBA:262] count_100um=34 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.940; strict region_fraction: 0.833; region_evidence: SELF'
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 1
+      cohort_size: 30
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 30
+          filters:
+            - region=MBA:178
+            - nt_type=GABAergic
+      expression_detail: []
+      region_fraction: 0.833
+      region_fraction_100um: 0.94
+      region_evidence: SELF
+      at_signal:
+        f1: 0.975609756097561
+        n_cells: 40
+        target_level: supertype
+        target_name: 0840 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_7
+        score: 3
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap LOW] GABA3 lands on
+      0840 (at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1); 0840 is the
+      most LGv-dominant supertype (MERFISH LGv 0.78). One of several vLGN
+      types, so narrowMatch; LOW because the LGv placement of GABA3 is from
+      Figure 4C only.
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - LGv-specific observation (dissection without dLGN/IGL leakage, LGv retrograde label, or spatial cells) per cluster; and vLGNe vs vLGNi lamina labels.
+    mapping_cardinality: n:1
+  - id: edge_vlgn_gabaergic_neuron_to_CS20230722_SUBC_109
+    lit_type: vlgn_gabaergic_neuron
+    taxonomy_type: CS20230722_SUBC_109
+    relationship: evidencell:CrossCuttingMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 109 LGv-ZI Otx2 Gaba; region_fraction_100um=0.556; strict region_fraction=0.291.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: NO_EVIDENCE
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: GABA3
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: Declared AT source 'GABA3' does not transfer to CS20230722_SUBC_109 — no metrics rows in at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 reach this target's lineage.
+        correspondence: SUBSET
+        run_ref: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: SUPPORT
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: GABA5
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of GABA5 to CS20230722_SUBC_109 — best F1 0.841 at subclass level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: SUBSET
+        run_ref: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 12 HY GABA
+            best_target_accession: CS20230722_CLAS_12
+            coverage: 0.888
+            purity: 0.581151832460733
+            f1_score: 0.7025316455696202
+            n_cells_mapped: 111
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 109 LGv-ZI Otx2 Gaba
+            best_target_accession: CS20230722_SUBC_109
+            coverage: 0.7258064516129032
+            purity: 1.0
+            f1_score: 0.8411214953271028
+            n_cells_mapped: 90
+            median_bootstrap: 1.0
+        best_mapping_rank: 2
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: NO_EVIDENCE
+        source_dataset_accession: GEO:GSE182211
+        source_cluster_label: GABA4
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: Declared AT source 'GABA4' does not transfer to CS20230722_SUBC_109 — no metrics rows in at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 reach this target's lineage.
+        correspondence: PARTIAL
+        run_ref: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: Ventral part of the lateral geniculate complex [MBA:178]
+        node_b_value: Thalamus [MBA:549] count_100um=1140 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=772 [painted]; Hypothalamus [MBA:1097] count_100um=615 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.556; strict region_fraction: 0.291; region_evidence: SELF'
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 1
+      cohort_size: 12
+      next_best_score: 4
+      rank: 2
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 2
+          n_members: 12
+          filters:
+            - region=MBA:178
+            - nt_type=GABAergic
+      expression_detail: []
+      region_fraction: 0.291
+      region_fraction_100um: 0.556
+      region_evidence: SELF
+      at_signal:
+        f1: 0.8411214953271028
+        n_cells: 90
+        target_level: subclass
+        target_name: 109 LGv-ZI Otx2 Gaba
+        score: 3
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap LOW] GABA5 lands on
+      LGv-ZI Otx2 supertypes 0496-0500
+      (at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1). The subclass also
+      holds zona incerta cells, and GABA5's ZI Pax6 0469 landings come only
+      from dLGN dissections
+      (at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1), so they
+      are treated as leakage. The NO_EVIDENCE AT items for GABA3/GABA4 on this
+      edge are expected: those clusters are other vLGN types.
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - LGv-specific observation (dissection without dLGN/IGL leakage, LGv retrograde label, or spatial cells) per cluster; and vLGNe vs vLGNi lamina labels.

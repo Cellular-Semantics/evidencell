@@ -164,6 +164,24 @@ nodes:
               citing prior work, no assay named); marker assay upgrade #340,
               2026-12-04. 247159795_78658d85 still supports nt_type.
             added_by: "vlgn_followup_20261204"
+          - ref: "PMID:34473054"
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "within-dataset DE (evidencell local_de, Wilcoxon) between Bakken 2021 LGv/IGL GABAergic clusters"
+            scope: "adult male mouse LGN region, SMART-seq v4 single cells (GEO:GSE182211); GABA4, a CANDIDATE source set of this node"
+            cell_set: {kind: LABEL, dataset_accession: "GEO:GSE182211", labelset: cluster_label, label: GABA4}
+            comparator_set: {kind: LABEL, dataset_accession: "GEO:GSE182211", labelset: cluster_label, label: GABA3}
+            comparator: "cells of Bakken 2021 cluster GABA3 (LGv, Sox14-negative)"
+            de_ranking: SCORE
+            support: PARTIAL
+            notes: >
+              de_run_20261204_bakken2021_lgn_cellsets_de gaba4_vs_gaba3: Sox14
+              score rank 3; also gaba6_vs_gaba3 rank 8 and gaba4_vs_gaba5 rank 5.
+              Detected in 95% of GABA4 and 82% of GABA6 vs about 2% of GABA3
+              (de_run_20261204_bakken2021_lgn_cellsets_expr). Transcript support
+              for the reporter marker; the reporter does not need it. Writeback
+              2026-12-05.
+            added_by: "thalamus_cellsets_writeback_20261205"
     markers:
       - name_in_source: "Gata2"
         ncbi_gene_id: "NCBIGene:14461"
@@ -240,6 +258,45 @@ nodes:
           quote_key: "247159795_a48b6e0b"
           notes: "Replaces retracted 247159795_fb7a534b (ASTA misattribution; IGL quote recheck 2026-12-04)."
           added_by: "vlgn_quote_recheck_20261204"
+    at_source_sets:
+      - dataset_accession: GEO:GSE182211
+        source_label: GABA4
+        source_node: GSE182211_mouse:GABA4
+        correspondence: PARTIAL
+        basis: CANDIDATE
+        sources:
+          - ref: "PMID:34473054"
+            method: "statement in source: some LGv/IGL GABAergic types express Sox14 (types not named)"
+            scope: "adult mouse dLGN, LGv and IGL"
+            quote_key: "237389962_23ad2cf2"
+            support: PARTIAL
+        notes: >
+          CANDIDATE (writeback 2026-12-05): data only. Sox14 transcript in 95%
+          of GABA4 cells (de_run_20261204_bakken2021_lgn_cellsets_expr; DE
+          gaba4_vs_gaba3 score rank 3); lands on 0835 / 0838
+          (at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1), both Sox14+ in
+          WMBv1. The paper says "some types" express Sox14 without naming
+          them, so the correspondence is ours. PARTIAL: the node's Sox14 is a
+          reporter, and the paper places GABA4 in both IGL and LGv. Not
+          circular for the reporter, but the cluster is chosen on Sox14
+          transcript.
+      - dataset_accession: GEO:GSE182211
+        source_label: GABA6
+        source_node: GSE182211_mouse:GABA6
+        correspondence: PARTIAL
+        basis: CANDIDATE
+        sources:
+          - ref: "PMID:34473054"
+            method: "statement in source: some LGv/IGL GABAergic types express Sox14 (types not named)"
+            scope: "adult mouse dLGN, LGv and IGL"
+            quote_key: "237389962_23ad2cf2"
+            support: PARTIAL
+        notes: >
+          CANDIDATE (writeback 2026-12-05): Sox14 transcript in 82% of GABA6
+          cells (DE gaba6_vs_gaba3 score rank 8); lands on 0836 / 0837 / 0838
+          (at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1). GABA6 is the IGL
+          cluster of Figure 4C. Stage B ignores CANDIDATE entries, so the
+          edges to 0835-0838 carry no AT evidence from these sets.
     definition_references:
       - "PMID:36280260"
     notes: >
@@ -296,4 +353,292 @@ nodes:
       The morphology "sparse local arborization with a main projection
       extending ventrally" was already dropped from the description for the
       same reason.
-edges: []
+
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_SUPT_0835
+      (skos:narrowMatch, edge written); CS20230722_SUPT_0836
+      (skos:narrowMatch, edge written); CS20230722_SUPT_0837
+      (skos:narrowMatch, edge written); CS20230722_SUPT_0838
+      (skos:narrowMatch, edge written). Confidence cap: LOW. Evidence:
+      at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 (GABA4 → 0835/0838;
+      GABA6 → 0836-0838); de_run_20261204_bakken2021_lgn_cellsets_de
+      gaba4_vs_gaba3, gaba6_vs_gaba3 (Sox14). Circularity: no (Sox14
+      transcript selects no cells here; the node's Sox14 is a reporter
+      marker.). settle_by: Sox14-reporter-sorted LGv/IGL cells, sequenced and
+      mapped. Sox14-transcript-high clusters GABA4/GABA6 land on the Sox14+
+      203 supertypes; 0840 (GABA3) is Sox14-low. Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
+  - id: CS20230722_SUPT_0835
+    name: 0835 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0835
+  - id: CS20230722_SUPT_0836
+    name: 0836 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0836
+  - id: CS20230722_SUPT_0837
+    name: 0837 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0837
+  - id: CS20230722_SUPT_0838
+    name: 0838 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0838
+edges:
+  - id: edge_lgv_igl_sox14_gabaergic_neuron_to_CS20230722_SUPT_0835
+    lit_type: lgv_igl_sox14_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0835
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0835 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_2; region_fraction_100um=0.566; strict region_fraction=0.289.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Ventral part of the lateral geniculate complex [MBA:178]; Intergeniculate leaflet of the lateral geniculate complex [MBA:27]
+        node_b_value: Thalamus [MBA:549] count_100um=417 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=303 [painted]; Hypothalamus [MBA:1097] count_100um=213 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.566; strict region_fraction: 0.289; region_evidence: SELF'
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 4.14; cohort_pct 0.900; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=4.14; cohort percentile 0.900; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 4
+      cohort_size: 22
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 22
+          filters:
+            - region=MBA:178,MBA:27
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sox14
+          val: 4.136992424452532
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.9
+          coverage: 1.0
+      region_fraction: 0.289
+      region_fraction_100um: 0.566
+      region_evidence: SELF
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap LOW] GABA4 (Sox14
+      transcript in 95% of cells) lands on 0835
+      (at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1). CANDIDATE
+      correspondence, so no AT evidence here.
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - Sox14-reporter-sorted LGv/IGL cells, sequenced and mapped.
+    mapping_cardinality: n:1
+  - id: edge_lgv_igl_sox14_gabaergic_neuron_to_CS20230722_SUPT_0836
+    lit_type: lgv_igl_sox14_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0836
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0836 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3; region_fraction_100um=0.348; strict region_fraction=0.161.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Ventral part of the lateral geniculate complex [MBA:178]; Intergeniculate leaflet of the lateral geniculate complex [MBA:27]
+        node_b_value: Thalamus [MBA:549] count_100um=145 [painted]; Midbrain [MBA:313] count_100um=62 [painted]; Peripeduncular nucleus [MBA:1044] count_100um=58 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.348; strict region_fraction: 0.161; region_evidence: SELF'
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 3.93; cohort_pct 0.867; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=3.93; cohort percentile 0.867; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 3
+      rank_in_cohort: 7
+      cohort_size: 22
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 22
+          filters:
+            - region=MBA:178,MBA:27
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sox14
+          val: 3.932950686020575
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.867
+          coverage: 1.0
+      region_fraction: 0.161
+      region_fraction_100um: 0.348
+      region_evidence: SELF
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap LOW] Part of GABA6
+      (Sox14 82%) lands on 0836.
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - Sox14-reporter-sorted LGv/IGL cells, sequenced and mapped.
+    mapping_cardinality: n:1
+  - id: edge_lgv_igl_sox14_gabaergic_neuron_to_CS20230722_SUPT_0837
+    lit_type: lgv_igl_sox14_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0837
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0837 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4; region_fraction_100um=0.789; strict region_fraction=0.527.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Ventral part of the lateral geniculate complex [MBA:178]; Intergeniculate leaflet of the lateral geniculate complex [MBA:27]
+        node_b_value: Thalamus [MBA:549] count_100um=165 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=135 [painted]; Intergeniculate leaflet of the lateral geniculate complex [MBA:27] count_100um=67 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.789; strict region_fraction: 0.527; region_evidence: SELF'
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 3.39; cohort_pct 0.833; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.39; cohort percentile 0.833; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 3
+      cohort_size: 22
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 22
+          filters:
+            - region=MBA:178,MBA:27
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sox14
+          val: 3.386343398750644
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.833
+          coverage: 1.0
+      region_fraction: 0.527
+      region_fraction_100um: 0.789
+      region_evidence: SELF
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap LOW] GABA6 lands on
+      0837.
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - Sox14-reporter-sorted LGv/IGL cells, sequenced and mapped.
+    mapping_cardinality: n:1
+  - id: edge_lgv_igl_sox14_gabaergic_neuron_to_CS20230722_SUPT_0838
+    lit_type: lgv_igl_sox14_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0838
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0838 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_5; region_fraction_100um=0.547; strict region_fraction=0.368.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Ventral part of the lateral geniculate complex [MBA:178]; Intergeniculate leaflet of the lateral geniculate complex [MBA:27]
+        node_b_value: Thalamus [MBA:549] count_100um=209 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=129 [painted]; Midbrain [MBA:313] count_100um=74 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.547; strict region_fraction: 0.368; region_evidence: SELF'
+      - property: marker_Sox14
+        node_a_value: Sox14 — defining marker
+        node_b_value: 'Sox14: 4.23; cohort_pct 0.933; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=4.23; cohort percentile 0.933; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.929)'
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 2
+      cohort_size: 22
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 22
+          filters:
+            - region=MBA:178,MBA:27
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Sox14
+          val: 4.227253148694252
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.933
+          coverage: 1.0
+      region_fraction: 0.368
+      region_fraction_100um: 0.547
+      region_evidence: SELF
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap LOW] GABA4 and GABA6
+      land on 0838.
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - Sox14-reporter-sorted LGv/IGL cells, sequenced and mapped.
+    mapping_cardinality: n:1

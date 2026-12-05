@@ -1,0 +1,70 @@
+{
+  "classical_node_id": "igl_npy_geniculohypothalamic_neuron",
+  "classical_node_name": "Intergeniculate leaflet NPY-positive geniculohypothalamic neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 1,
+  "n_candidates": 1,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Npy": {
+      "method": "PINNED_SYMBOL",
+      "symbol": "Npy",
+      "ncbi_gene_id": "NCBIGene:109648"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUPT_0836",
+      "label": "0836 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_3",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_203",
+      "discovery_score": {
+        "score": 2,
+        "rank_in_cohort": 4,
+        "cohort_size": 14,
+        "next_best_score": 3,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 14,
+            "filters": [
+              "region=MBA:27",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Npy",
+            "val": 3.121437338386538,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.816,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.824
+              }
+            ],
+            "coverage": 0.667
+          }
+        ],
+        "region_fraction": 0.128,
+        "region_fraction_100um": 0.304,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ],
+  "curator_hypothesis": [
+    "CS20230722_SUPT_0836"
+  ]
+}

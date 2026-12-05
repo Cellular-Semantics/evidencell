@@ -27,6 +27,8 @@ VERDICTS = HERE / "verdicts.yaml"
 DATE = "2026-12-05"
 TAG = f"RESOLUTION (WMBv1, {DATE}):"
 CURATOR = "thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)"
+# Predicate → cardinality pairing from the schema's MappingRelationship rubric.
+CARDINALITY = {"skos:exactMatch": "1:1", "skos:closeMatch": "1:1", "skos:broadMatch": "1:n", "skos:narrowMatch": "n:1"}
 ORDER = ["REFUTED", "UNCERTAIN", "LOW", "MODERATE", "HIGH"]
 
 
@@ -103,6 +105,9 @@ def apply_edge(edge, act: dict, v: dict) -> None:
     if edge.get("confidence") != conf and "confidence_score" in edge:
         del edge["confidence_score"]  # stale once the ordinal verdict changes
     edge["relationship"] = act["rel"]
+    card = CARDINALITY.get(act["rel"])
+    if card:
+        edge["mapping_cardinality"] = card
     edge["confidence"] = conf
     edge["mapping_justification"] = "semapv:ManualMappingCuration"
     edge["rationale"] = folded(text)
@@ -113,6 +118,13 @@ def apply_edge(edge, act: dict, v: dict) -> None:
         if v["settle_by"] not in exps:
             exps.append(v["settle_by"])
         edge["proposed_experiments"] = exps
+        cav = list(edge.get("caveats") or [])
+        have = {c["caveat_type"] for c in cav}
+        for c in v.get("caveats") or []:
+            if c["caveat_type"] not in have:
+                cav.append(dict(c))
+        if cav:
+            edge["caveats"] = cav
 
 
 def hook_ok(path: Path, content: str) -> bool:

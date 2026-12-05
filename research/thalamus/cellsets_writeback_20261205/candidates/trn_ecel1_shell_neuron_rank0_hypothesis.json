@@ -1,0 +1,153 @@
+{
+  "classical_node_id": "trn_ecel1_shell_neuron",
+  "classical_node_name": "TRN Ecel1+ shell (edge) GABAergic neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 0,
+  "n_candidates": 2,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Ecel1": {
+      "method": "PINNED_ID",
+      "symbol": "Ecel1",
+      "ncbi_gene_id": "NCBIGene:13599"
+    },
+    "Spp1": {
+      "method": "PINNED_ID",
+      "symbol": "Spp1",
+      "ncbi_gene_id": "NCBIGene:20750"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_CLUS_1602",
+      "label": "1602 RT-ZI Gnb3 Gaba_5",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "GABA",
+      "parent_id": "CS20230722_SUPT_0435",
+      "male_female_ratio": 1.08,
+      "discovery_score": {
+        "score": 2,
+        "rank_in_cohort": 144,
+        "cohort_size": 165,
+        "next_best_score": 5,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 165,
+            "filters": [
+              "region=MBA:262",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Ecel1",
+            "val": 4.24161989798209,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.617
+              }
+            ]
+          },
+          {
+            "gene": "-Spp1",
+            "val": 0.787620526496267,
+            "reliable": true,
+            "raw_tier": -2,
+            "applied_score": -2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.954
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.819,
+        "region_fraction_100um": 0.946,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_1603",
+      "label": "1603 RT-ZI Gnb3 Gaba_5",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "GABA",
+      "parent_id": "CS20230722_SUPT_0435",
+      "male_female_ratio": 1.17,
+      "discovery_score": {
+        "score": 3,
+        "rank_in_cohort": 70,
+        "cohort_size": 165,
+        "next_best_score": 5,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 165,
+            "filters": [
+              "region=MBA:262",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Ecel1",
+            "val": 5.18334453085786,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.651
+              }
+            ]
+          },
+          {
+            "gene": "-Spp1",
+            "val": 0.260829835837399,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.949
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.85,
+        "region_fraction_100um": 0.952,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ],
+  "curator_hypothesis": [
+    "CS20230722_CLUS_1602",
+    "CS20230722_CLUS_1603"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "classical_node_id": "apvt_glutamatergic_neuron",
+  "classical_node_name": "Anterior PVT (aPVT) glutamatergic neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 1,
+  "n_candidates": 1,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Slc17a6": {
+      "method": "PINNED_ID",
+      "symbol": "Slc17a6",
+      "ncbi_gene_id": "NCBIGene:140919"
+    },
+    "Gad1": {
+      "method": "PINNED_ID",
+      "symbol": "Gad1",
+      "ncbi_gene_id": "NCBIGene:14415"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUPT_0645",
+      "label": "0645 PVT-PT Ntrk1 Glut_3",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_149",
+      "discovery_score": {
+        "score": 9,
+        "rank_in_cohort": 1,
+        "cohort_size": 50,
+        "next_best_score": 4,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 50,
+            "filters": [
+              "region=MBA:149",
+              "nt_type=glutamatergic (inferred)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Slc17a6",
+            "val": 9.831239044460407,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.981
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "-Gad1",
+            "val": 0.09797658013076933,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.038
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.606,
+        "region_fraction_100um": 0.756,
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.7501881113619263,
+          "n_cells": 997,
+          "target_level": "supertype",
+          "target_name": "0645 PVT-PT Ntrk1 Glut_3",
+          "score": 3
+        }
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "Slc17a6",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 9.831,
+          "sibling_pct": 0.917
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ],
+  "curator_hypothesis": [
+    "CS20230722_SUPT_0645"
+  ]
+}

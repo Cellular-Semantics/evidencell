@@ -1,0 +1,115 @@
+{
+  "classical_node_id": "pvt2_gao2023_neuron",
+  "classical_node_name": "PVT2 (Gao 2023) ventral-edge pPVT Col12a1+ glutamatergic neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 0,
+  "n_candidates": 1,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Col12a1": {
+      "method": "PINNED_ID",
+      "symbol": "Col12a1",
+      "ncbi_gene_id": "NCBIGene:12816"
+    },
+    "Pde3a": {
+      "method": "PINNED_ID",
+      "symbol": "Pde3a",
+      "ncbi_gene_id": "NCBIGene:54611"
+    },
+    "Calb1": {
+      "method": "PINNED_ID",
+      "symbol": "Calb1",
+      "ncbi_gene_id": "NCBIGene:12307"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_CLUS_2639",
+      "label": "2639 CM-IAD-CL-PCN Sema5b Glut_2",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0650",
+      "male_female_ratio": 2.03,
+      "discovery_score": {
+        "score": 9,
+        "rank_in_cohort": 1,
+        "cohort_size": 137,
+        "next_best_score": 7,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 137,
+            "filters": [
+              "region=MBA:149",
+              "nt_type=glutamatergic (inferred)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Col12a1",
+            "val": 7.89033650753911,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.993
+              }
+            ]
+          },
+          {
+            "gene": "Pde3a",
+            "val": 4.1235900848662,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.944
+              }
+            ]
+          },
+          {
+            "gene": "Calb1",
+            "val": 8.15978574842772,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.803
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.148,
+        "region_fraction_100um": 0.387,
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.7068345323741008,
+          "n_cells": 393,
+          "target_level": "cluster",
+          "target_name": "2639 CM-IAD-CL-PCN Sema5b Glut_2",
+          "score": 3
+        }
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ],
+  "curator_hypothesis": [
+    "CS20230722_CLUS_2639"
+  ]
+}

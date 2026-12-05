@@ -214,6 +214,50 @@ nodes:
           method: "in vivo extracellular recording"
           scope: "urethane-anaesthetised Wistar rat; putatively enkephalinergic IGL neurons; light-on only"
           quote_key: "3372643_98d9d287"
+    at_source_sets:
+      - dataset_accession: GEO:GSE182211
+        source_label: GABA4
+        source_node: GSE182211_mouse:GABA4
+        correspondence: PARTIAL
+        basis: CANDIDATE
+        sources:
+          - ref: "PMID:34473054"
+            method: "Figure 4C placement (GABA2-6 only in IGL, LGv and LP)"
+            scope: "adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells"
+            quote_key: "237389962_6fbaf310"
+            support: PARTIAL
+        notes: >
+          CANDIDATE (writeback 2026-12-05), cross-species (mouse set, rat
+          node). Penk in 74% of GABA4 cells, Npy about 0
+          (de_run_20261204_bakken2021_lgn_cellsets_expr; Penk log-fold-change
+          rank 27 in gaba4_vs_gaba3, de_run_20261204_bakken2021_lgn_cellsets_de).
+          Lands on 0835 / 0838 (at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1).
+          PARTIAL: Figure 4C puts GABA4 in IGL and LGv, and no geniculo-geniculate
+          projection is observed. Circular for Penk: the cluster is chosen on
+          the node's own marker.
+      - dataset_accession: GEO:GSE182211
+        source_label: GABA6
+        source_node: GSE182211_mouse:GABA6
+        correspondence: PARTIAL
+        basis: CANDIDATE
+        sources:
+          - ref: "PMID:34473054"
+            method: "Figure 4C placement (GABA2-6 only in IGL, LGv and LP)"
+            scope: "adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells"
+            quote_key: "237389962_6fbaf310"
+            support: PARTIAL
+        notes: >
+          CANDIDATE (writeback 2026-12-05), cross-species. GABA6 is the IGL
+          cluster of Figure 4C; Penk in 70% of cells, but Npy in about a third,
+          against this node's negative Npy (PROTEIN, rat): a mixed cluster.
+          GENERIC (branch content/thalamus-cell-sets-generic, not merged)
+          found Npy-high and Penk-high GABA6 cells nearly disjoint (16 and 47
+          of 82, 3 both), the Penk-high ones on 0837/0838. No Penk-defined
+          subset is declared: it would be circular (disagreement 1,
+          research/thalamus/cellsets_writeback_20261205/verdicts.yaml).
+          NO DE SOURCE: the Bakken DE rows (Penk in gaba4_vs_gaba3,
+          gaba6_vs_gaba3) are mouse and this node's Penk is the rat gene, so
+          they are not attached to the marker.
     definition_references:
       - "PMID:23103793"
       - "PMID:27916729"
@@ -255,10 +299,33 @@ nodes:
 
       SPECIES: rat.
 
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_SUPT_0837
+      (evidencell:CrossCuttingMatch, edge written); CS20230722_SUPT_0838
+      (evidencell:CrossCuttingMatch, edge written). Confidence cap: LOW.
+      Evidence: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 (GABA4 →
+      0835/0838; GABA6 → 0837/0838);
+      de_run_20261204_bakken2021_lgn_cellsets_de gaba4_vs_gaba3 /
+      gaba6_vs_gaba3 (Penk). Circularity: YES (Penk-high is also how the
+      target is picked within GABA6 (disagreement 1).). settle_by:
+      Contralateral-IGL retrograde (geniculogeniculate) labelled cells,
+      sequenced and mapped. CANDIDATE sets GABA4/GABA6 (PARTIAL); Stage B
+      cannot use them. Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
+
   - id: igl_gabaergic_neuron
     name: "Intergeniculate leaflet (IGL) GABAergic neuron"
     definition_basis: CLASSICAL_ANATOMICAL
     reference_stub: LIT_TYPE
+  - id: CS20230722_SUPT_0837
+    name: 0837 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0837
+  - id: CS20230722_SUPT_0838
+    name: 0838 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0838
 edges:
   - id: edge_igl_enkephalinergic_geniculogeniculate_neuron_to_igl_gabaergic_neuron
     lit_type: igl_enkephalinergic_geniculogeniculate_neuron
@@ -295,3 +362,179 @@ edges:
           geniculo-geniculate neurons are the second of these, so they are a
           subset of the IGL GABAergic neuron.
         study_type: MULTIMODAL
+  - id: edge_igl_enkephalinergic_geniculogeniculate_neuron_to_CS20230722_SUPT_0837
+    lit_type: igl_enkephalinergic_geniculogeniculate_neuron
+    taxonomy_type: CS20230722_SUPT_0837
+    relationship: evidencell:CrossCuttingMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0837 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_4; region_fraction_100um=0.392; strict region_fraction=0.233.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: intergeniculate leaflet of the lateral geniculate complex [UBERON:0035975]
+        node_b_value: Thalamus [MBA:549] count_100um=165 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=135 [painted]; Intergeniculate leaflet of the lateral geniculate complex [MBA:27] count_100um=67 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.392; strict region_fraction: 0.233; region_evidence: SELF'
+      - property: marker_Penk
+        node_a_value: Penk — defining marker
+        node_b_value: 'Penk: 5.60; cohort_pct 0.882; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.60; cohort percentile 0.882; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Npy
+        node_a_value: Npy — ABSENT (classical negative marker)
+        node_b_value: 'Npy: 0.43; cohort_pct 0.588'
+        alignment: DISCORDANT
+        notes: val=0.43; cohort percentile 0.588; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_Penk
+        node_a_value: Penk — neuropeptide (classical)
+        node_b_value: 'Penk: 5.60; cohort_pct 0.882; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.60; cohort percentile 0.882; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Npy. Mapping has unresolved counter-evidence.'
+      - caveat_type: CROSS_SPECIES_EXTRAPOLATION
+        description: Rat literature node mapped to mouse WMBv1 through mouse Bakken 2021 clusters.
+    discovery_score:
+      score: 2
+      rank_in_cohort: 8
+      cohort_size: 14
+      next_best_score: 2
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 14
+          filters:
+            - region=MBA:27
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Penk
+          val: 5.599544977551924
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.882
+          coverage: 1.0
+        - gene: -Npy
+          val: 0.4346020235138409
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.588
+      region_fraction: 0.233
+      region_fraction_100um: 0.392
+      region_evidence: SELF
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap LOW] Penk-high
+      supertype that GABA6 lands on
+      (at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1). The GABA4/GABA6
+      correspondences are CANDIDATE, so Stage B attached no AT evidence.
+      Circularity: Penk-high is also how the target is picked within GABA6
+      (disagreement 1).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - Contralateral-IGL retrograde (geniculogeniculate) labelled cells, sequenced and mapped.
+  - id: edge_igl_enkephalinergic_geniculogeniculate_neuron_to_CS20230722_SUPT_0838
+    lit_type: igl_enkephalinergic_geniculogeniculate_neuron
+    taxonomy_type: CS20230722_SUPT_0838
+    relationship: evidencell:CrossCuttingMatch
+    mapping_justification: semapv:ManualMappingCuration
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0838 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba_5; region_fraction_100um=0.288; strict region_fraction=0.104.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: intergeniculate leaflet of the lateral geniculate complex [UBERON:0035975]
+        node_b_value: Thalamus [MBA:549] count_100um=209 [painted]; Ventral part of the lateral geniculate complex [MBA:178] count_100um=129 [painted]; Midbrain [MBA:313] count_100um=74 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.288; strict region_fraction: 0.104; region_evidence: SELF'
+      - property: marker_Penk
+        node_a_value: Penk — defining marker
+        node_b_value: 'Penk: 7.29; cohort_pct 0.941; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=7.29; cohort percentile 0.941; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.929)'
+      - property: negative_marker_Npy
+        node_a_value: Npy — ABSENT (classical negative marker)
+        node_b_value: 'Npy: 0.20; cohort_pct 0.412'
+        alignment: DISCORDANT
+        notes: val=0.20; cohort percentile 0.412; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_Penk
+        node_a_value: Penk — neuropeptide (classical)
+        node_b_value: 'Penk: 7.29; cohort_pct 0.941; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=7.29; cohort percentile 0.941; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.929)'
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Npy. Mapping has unresolved counter-evidence.'
+      - caveat_type: CROSS_SPECIES_EXTRAPOLATION
+        description: Rat literature node mapped to mouse WMBv1 through mouse Bakken 2021 clusters.
+    discovery_score:
+      score: 2
+      rank_in_cohort: 7
+      cohort_size: 14
+      next_best_score: 2
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 14
+          filters:
+            - region=MBA:27
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Penk
+          val: 7.290764559409354
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.941
+          coverage: 1.0
+        - gene: -Npy
+          val: 0.196610454639136
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.412
+      region_fraction: 0.104
+      region_fraction_100um: 0.288
+      region_evidence: SELF
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap LOW] Penk-high
+      supertype that GABA4 and GABA6 both land on (same run). Circularity:
+      Penk-high is also how the target is picked within GABA6 (disagreement
+      1).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - Contralateral-IGL retrograde (geniculogeniculate) labelled cells, sequenced and mapped.
