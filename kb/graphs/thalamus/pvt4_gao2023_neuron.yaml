@@ -219,6 +219,16 @@ nodes:
       GLUTAMATERGIC IDENTITY is inferred from PVT-wide vGLUT2 expression.
       SPECIES: adult mouse (C57BL/6J), male, plus female nuclei added in
       the revision.
+
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_CLUS_2626
+      (skos:closeMatch, edge written). Confidence cap: LOW. Evidence:
+      at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1 (PVT4 → 2626);
+      at_run_20261204_gao2023_pvt_authorclusters_mmc_wmbv1 ("Neurons (2)" →
+      2626, purity 0.74, coverage 0.29). Circularity: no (As pvt3; Neurons (2)
+      is more mixed.). settle_by: Hcrtr1/Npsr1-ISH-positioned cells, or a
+      cleaner author split of Neurons (2). Separable from PVT3; weaker
+      non-circular support than PVT3. Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
   - id: CS20230722_CLUS_2626
     name: 2626 PVT-PT Ntrk1 Glut_3
     definition_basis: ATLAS_TRANSCRIPTOMIC
@@ -228,8 +238,8 @@ edges:
   - id: edge_pvt4_gao2023_neuron_to_CS20230722_CLUS_2626
     lit_type: pvt4_gao2023_neuron
     taxonomy_type: CS20230722_CLUS_2626
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:closeMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -345,3 +355,15 @@ edges:
         target_level: cluster
         target_name: 2626 PVT-PT Ntrk1 Glut_3
         score: 3
+    mapping_cardinality: "1:1"
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap LOW] PVT4 lands on
+      2626 (at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1); the non-circular
+      author cluster Neurons (2) lands there at lower coverage
+      (at_run_20261204_gao2023_pvt_authorclusters_mmc_wmbv1; CANDIDATE, not
+      attached by Stage B).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - Hcrtr1/Npsr1-ISH-positioned cells, or a cleaner author split of Neurons (2).

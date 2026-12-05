@@ -285,6 +285,15 @@ nodes:
       GLUTAMATERGIC IDENTITY is inferred: shown for the PVT as a whole
       (PVT-wide vGLUT2 mRNA; GABAergic neurons lacking, PMID:34220458), not
       by a direct test on anterior cells.
+
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_SUPT_0645
+      (skos:closeMatch, edge written). Confidence cap: LOW. Evidence:
+      at_run_20261126_gao2023_pvt_ap_mmc_wmbv1 ("aPVT-biased (PVT3+PVT4)" →
+      0645). Circularity: YES (aPVT-biased is a grouping of derived labels; AP
+      position was shown by ISH in other mice.). settle_by: AP-resolved
+      dissection or in-situ position of sequenced PVT cells. aPVT-biased
+      nuclei land on 0645 at high purity. Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
     at_source_sets:
       - dataset_accession: GEO:GSE208707
         source_label: aPVT-biased (PVT3+PVT4)
@@ -329,8 +338,8 @@ edges:
   - id: edge_apvt_glutamatergic_neuron_to_CS20230722_SUPT_0645
     lit_type: apvt_glutamatergic_neuron
     taxonomy_type: CS20230722_SUPT_0645
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:closeMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -438,3 +447,15 @@ edges:
         target_level: supertype
         target_name: 0645 PVT-PT Ntrk1 Glut_3
         score: 3
+    mapping_cardinality: "1:1"
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap LOW] aPVT-biased
+      (PVT3+PVT4) lands on 0645 (at_run_20261126_gao2023_pvt_ap_mmc_wmbv1).
+      LOW: derived labels, AP position not observed on these cells.
+      Circularity: aPVT-biased is a grouping of derived labels; AP position
+      was shown by ISH in other mice.
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - AP-resolved dissection or in-situ position of sequenced PVT cells.

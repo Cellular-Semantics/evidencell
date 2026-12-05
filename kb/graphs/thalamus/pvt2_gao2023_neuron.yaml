@@ -246,6 +246,14 @@ nodes:
       GLUTAMATERGIC IDENTITY is inferred from PVT-wide vGLUT2 expression.
       SPECIES: adult mouse (C57BL/6J), male, plus female nuclei added in
       the revision.
+
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_CLUS_2639
+      (skos:closeMatch, edge written). Confidence cap: LOW. Evidence:
+      at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1 (PVT2 → 2639).
+      Circularity: YES (PVT2 is a derived label.). settle_by: Deposited author
+      PVT labels; Col12a1-ISH-positioned cells. Derived label lands on 2639,
+      in CM-IAD-CL-PCN Sema5b (cross-subclass, already noted). Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
   - id: CS20230722_CLUS_2639
     name: 2639 CM-IAD-CL-PCN Sema5b Glut_2
     definition_basis: ATLAS_TRANSCRIPTOMIC
@@ -255,8 +263,8 @@ edges:
   - id: edge_pvt2_gao2023_neuron_to_CS20230722_CLUS_2639
     lit_type: pvt2_gao2023_neuron
     taxonomy_type: CS20230722_CLUS_2639
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:closeMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -386,3 +394,14 @@ edges:
         target_level: cluster
         target_name: 2639 CM-IAD-CL-PCN Sema5b Glut_2
         score: 3
+    mapping_cardinality: "1:1"
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap LOW] PVT2 lands on
+      2639 (at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1), a CM-IAD-CL-PCN
+      Sema5b cluster whose MERFISH cells are MD/midline, not PVT-dominant.
+      Circularity: PVT2 is a derived label.
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - Deposited author PVT labels; Col12a1-ISH-positioned cells.

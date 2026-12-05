@@ -18,7 +18,7 @@ import tempfile
 from pathlib import Path
 
 import yaml
-from ruamel.yaml.scalarstring import FoldedScalarString
+from ruamel.yaml.scalarstring import DoubleQuotedScalarString, FoldedScalarString
 
 from evidencell.kb_io import roundtrip_yaml
 
@@ -107,7 +107,7 @@ def apply_edge(edge, act: dict, v: dict) -> None:
     edge["relationship"] = act["rel"]
     card = CARDINALITY.get(act["rel"])
     if card:
-        edge["mapping_cardinality"] = card
+        edge["mapping_cardinality"] = DoubleQuotedScalarString(card)  # bare 1:1 reads as base-60 int
     edge["confidence"] = conf
     edge["mapping_justification"] = "semapv:ManualMappingCuration"
     edge["rationale"] = folded(text)

@@ -511,6 +511,15 @@ nodes:
       pooled for some properties. Each source's species is in its scope. Previously the clade
       Euarchontoglires, inferred from the MeSH organisms of the cited primary papers (#216);
       narrowed to the species of the defining description per the schema's species rule.
+
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_SUBC_149
+      (skos:closeMatch, edge written). Confidence cap: MODERATE. Evidence:
+      at_run_20261126_gao2023_pvt_pooled_mmc_wmbv1 ("PVT" → 149; 150 for
+      PVT2). Circularity: YES (PVT vs non-PVT is a derived label
+      (DERIVED_FROM_EXPRESSION).). settle_by: Deposited per-cell PVT labels,
+      or position-resolved cells. Most PVT nuclei land in 149; the PVT2 share
+      lands in 150 (CM-IAD-CL-PCN). Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
   - id: CS20230722_SUBC_149
     name: 149 PVT-PT Ntrk1 Glut
     definition_basis: ATLAS_TRANSCRIPTOMIC
@@ -520,8 +529,8 @@ edges:
   - id: edge_pvt_glutamatergic_neuron_to_CS20230722_SUBC_149
     lit_type: pvt_glutamatergic_neuron
     taxonomy_type: CS20230722_SUBC_149
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:closeMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -683,3 +692,14 @@ edges:
         target_level: subclass
         target_name: 149 PVT-PT Ntrk1 Glut
         score: 3
+    mapping_cardinality: "1:1"
+    confidence: MODERATE
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] Gao PVT
+      nuclei land on 149 (at_run_20261126_gao2023_pvt_pooled_mmc_wmbv1); about
+      a fifth (PVT2) land in 150, and 149 also holds PT cells. Circularity:
+      PVT vs non-PVT is a derived label (DERIVED_FROM_EXPRESSION).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - Deposited per-cell PVT labels, or position-resolved cells.
