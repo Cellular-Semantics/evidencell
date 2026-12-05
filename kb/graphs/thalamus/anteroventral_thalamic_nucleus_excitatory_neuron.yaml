@@ -303,6 +303,17 @@ nodes:
       cited evidence is rat (e.g. PMID:22013412). Each source's species is in its scope. Set from
       the MeSH organisms of the cited primary papers (#216); to be confirmed from primary
       literature.
+
+      RESOLUTION (WMBv1, 2026-12-05): RESOLVED. Targets: CS20230722_SUPT_0642
+      (skos:closeMatch, edge rated); CS20230722_CLUS_2615 (skos:narrowMatch,
+      edge rated); CS20230722_CLUS_2616 (skos:narrowMatch, edge rated).
+      Confidence cap: MODERATE. Evidence:
+      at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1 (AV → 0642; 2615/2616
+      split). Circularity: YES (AV is a derived label.). settle_by: Whether
+      2615/2616 are the paper's within-AV gradient (quote 268122794_96ea51fb):
+      in-situ position of AV cells. AV lands on 0642, split between its two
+      clusters. Record:
+      research/thalamus/cellsets_writeback_20261205/verdicts.yaml.
   - id: CS20230722_CLUS_2614
     name: 2614 AD Serpinb7 Glut_1
     definition_basis: ATLAS_TRANSCRIPTOMIC
@@ -358,7 +369,7 @@ edges:
     lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2614
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -411,11 +422,17 @@ edges:
       region_fraction: 0.066
       region_fraction_100um: 0.243
       region_evidence: SELF
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] AD cluster;
+      no AV landing (same run).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2613
     lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2613
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -468,11 +485,17 @@ edges:
       region_fraction: 0.179
       region_fraction_100um: 0.332
       region_evidence: SELF
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] AD cluster;
+      1 AV cell lands here (same run).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2616
     lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2616
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -525,11 +548,20 @@ edges:
       region_fraction: 0.775
       region_fraction_100um: 0.929
       region_evidence: SELF
+    mapping_cardinality: "n:1"
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] About half
+      of AV lands on 2616 (same run). Circularity: AV is a derived label.
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - "Whether 2615/2616 are the paper's within-AV gradient (quote 268122794_96ea51fb): in-situ position of AV cells."
   - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2615
     lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2615
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:narrowMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -582,11 +614,21 @@ edges:
       region_fraction: 0.659
       region_fraction_100um: 0.895
       region_evidence: SELF
+    mapping_cardinality: "n:1"
+    confidence: LOW
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] About half
+      of AV lands on 2615 (same run); fits the within-nucleus gradient.
+      Circularity: AV is a derived label.
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - "Whether 2615/2616 are the paper's within-AV gradient (quote 268122794_96ea51fb): in-situ position of AV cells."
   - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_CLUS_2636
     lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_CLUS_2636
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -639,11 +681,17 @@ edges:
       region_fraction: 0.019
       region_fraction_100um: 0.104
       region_evidence: SELF
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] No AV
+      landing (same run).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0641
     lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0641
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -698,11 +746,17 @@ edges:
       region_fraction: 0.135
       region_fraction_100um: 0.288
       region_evidence: SELF
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] AD
+      supertype; 1 AV cell lands here (same run).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0642
     lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0642
-    relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    relationship: skos:closeMatch
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -757,11 +811,21 @@ edges:
       region_fraction: 0.719
       region_fraction_100um: 0.913
       region_evidence: SELF
+    mapping_cardinality: "1:1"
+    confidence: MODERATE
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] AV lands on
+      0642 (at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1). Not HIGH:
+      derived label. Circularity: AV is a derived label.
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
+    proposed_experiments:
+      - "Whether 2615/2616 are the paper's within-AV gradient (quote 268122794_96ea51fb): in-situ position of AV cells."
   - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0662
     lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0662
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -816,11 +880,17 @@ edges:
       region_fraction: 0.07
       region_fraction_100um: 0.182
       region_evidence: SELF
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] AM
+      supertype; few AV cells (same run).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0649
     lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0649
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -877,11 +947,17 @@ edges:
       region_fraction: 0.006
       region_fraction_100um: 0.047
       region_evidence: SELF
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] 1 AV cell
+      lands here (same run).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
   - id: edge_anteroventral_thalamic_nucleus_excitatory_neuron_to_CS20230722_SUPT_0501
     lit_type: anteroventral_thalamic_nucleus_excitatory_neuron
     taxonomy_type: CS20230722_SUPT_0501
     relationship: evidencell:UncertainRelationship
-    mapping_justification: semapv:UnreviewedManualMapping
+    mapping_justification: semapv:ManualMappingCuration
     evidence:
       - evidence_type: ATLAS_METADATA
         supports: PARTIAL
@@ -935,3 +1011,9 @@ edges:
       region_fraction: 0.012
       region_fraction_100um: 0.153
       region_evidence: SELF
+    confidence: REFUTED
+    rationale: >
+      [writeback 2026-12-05; node verdict RESOLVED, cap MODERATE] No AV
+      landing (same run).
+    curator: thalamus_cellsets_writeback_20261205 (Claude, evidencell_6)
+    updated_date: '2026-12-05'
