@@ -1,0 +1,83 @@
+id: de_run_20261204_li2020_trn_cellsets_de
+record_type: DifferentialExpressionRun
+kind: DIFFERENTIAL_EXPRESSION
+tool: evidencell local_de (scanpy 1.13.0 rank_genes_groups wilcoxon)
+scope:
+  dataset_accession: GEO:GSE145273
+  n_cells: 1687
+  dataset_name: Li et al. 2020 TRN Pvalb+ nuclei (Smart-seq2 snRNA-seq)
+cell_sets:
+- id: spp1
+  kind: LABEL
+  labelset: Type
+  label: Spp1+
+  n_cells: 264
+- id: ecel1
+  kind: LABEL
+  labelset: Type
+  label: Ecel1+
+  n_cells: 212
+- id: dp
+  kind: LABEL
+  labelset: Type
+  label: DP
+  n_cells: 34
+- id: dn
+  kind: LABEL
+  labelset: Type
+  label: DN
+  n_cells: 160
+design: PAIRWISE
+comparisons:
+- {id: spp1_vs_ecel1, foreground: spp1, background: ecel1}
+- {id: spp1_vs_dp, foreground: spp1, background: dp}
+- {id: spp1_vs_dn, foreground: spp1, background: dn}
+- {id: ecel1_vs_spp1, foreground: ecel1, background: spp1}
+- {id: ecel1_vs_dp, foreground: ecel1, background: dp}
+- {id: ecel1_vs_dn, foreground: ecel1, background: dn}
+- {id: dp_vs_spp1, foreground: dp, background: spp1}
+- {id: dp_vs_ecel1, foreground: dp, background: ecel1}
+- {id: dp_vs_dn, foreground: dp, background: dn}
+- {id: dn_vs_spp1, foreground: dn, background: spp1}
+- {id: dn_vs_ecel1, foreground: dn, background: ecel1}
+- {id: dn_vs_dp, foreground: dn, background: dp}
+parameters:
+  rankings_fetched:
+  - SCORE
+  - LOG_FOLD_CHANGE
+  limit_per_ranking: 50
+  max_pvalue: 0.01
+raw_calls:
+- file: raw/panel_spec.yaml
+  sha256: 4352dcb3d295d8c7607151602941eb040bdbf38a882e89c0476f0e0c891b92b5
+- file: raw/de_spp1_vs_ecel1.json.gz
+  sha256: e877ca2aa9ba48b6e81199c442d90df046e912cb0878258fd777ba86600ca669
+- file: raw/de_spp1_vs_dp.json.gz
+  sha256: 6083a83038d86eeae593d229db0ddf56fa84dfcb97a4c89627523f3e8878c2a4
+- file: raw/de_spp1_vs_dn.json.gz
+  sha256: 21d9bc979d201bea94c97ba6e58bf29db31d50d9fcccbd1972185516db548e37
+- file: raw/de_ecel1_vs_spp1.json.gz
+  sha256: 148f74dd511501405f3ec25e91ee1ee6d6c28a5f1ab70a2753b1421497d1f5ce
+- file: raw/de_ecel1_vs_dp.json.gz
+  sha256: 37cedd4269abbc7585a9d5109c3ec2a50f5b4856c9d29210e68b4721e2d3f633
+- file: raw/de_ecel1_vs_dn.json.gz
+  sha256: 6754fa6b335d89e811ddcc9f9bd852098b0dc998e4a3ac5cbc12389a1717137f
+- file: raw/de_dp_vs_spp1.json.gz
+  sha256: e1532731186389b9b76e2e89e7ea5597b8745c696c08ef2f550149c5468bd19a
+- file: raw/de_dp_vs_ecel1.json.gz
+  sha256: 0a34238056e60fa44a3695f4d65e08dfd4bb7a0ea62425bb154af39b296e7013
+- file: raw/de_dp_vs_dn.json.gz
+  sha256: 33835e11fc453eaa4dbcd1be0d3d804325a97852ff780db5d0de33f92aff5330
+- file: raw/de_dn_vs_spp1.json.gz
+  sha256: 7059158e566dff2a9883d12385dca8936f0a2561c3546f6ee7c8341afe534ea7
+- file: raw/de_dn_vs_ecel1.json.gz
+  sha256: 87e4a98caaaa4eeb20167e33e3d246bd2862a537d6e8985038ade516124ba48f
+- file: raw/de_dn_vs_dp.json.gz
+  sha256: 663eac1c17b268665b20724fc4ec74cdfd17551af57fc57f751f389a009cd2bd
+genes_unresolved:
+- name_in_run: AF529169
+  reason: NO_MATCH
+- name_in_run: Speer8-ps1
+  reason: NO_NCBI_GENE
+retrieved_at: '2026-12-04T22:39:57+00:00'
+notes: Genes resolved with the CCN20230722 gene table.

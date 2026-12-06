@@ -1,0 +1,46 @@
+# Phillips et al. 2019 (PMID:31527803) retrogradely labelled thalamic neurons.
+# Projection is the observation; clusters are made within projection. Every
+# comparison holds library batch (date_lib) fixed.
+dataset_accession: "GEO:GSE133912"
+dataset_name: Phillips et al. 2019 thalamic projection neurons (retrograde, single-cell)
+taxon: "NCBITaxon:10090"
+gene_table: CCN20230722
+matrices:
+  - inputs/datasets/GSE133912_phillips2019/GSE133912_thal_singlecell_counts.csv.gz
+orientation: cells_by_genes
+metadata:
+  - {path: inputs/datasets/GSE133912_phillips2019/GSE133912_thal_singlecell_metadata.csv.gz, origin: AUTHOR}
+drop_genes: ["^ERCC-"]
+scope_exclude:
+  - {labelset: is_ODC, label: "1"}
+rest_description: All other cells of GSE133912 except the 20 flagged is_ODC.
+limit_per_ranking: 50
+max_pvalue: 0.01
+cell_sets:
+  - {id: som_1, kind: LABEL, labelset: cluster, label: Som_1}
+  - {id: som_2, kind: LABEL, labelset: cluster, label: Som_2}
+  - {id: som_3, kind: LABEL, labelset: cluster, label: Som_3}
+  - id: mot_2_lib1006
+    kind: FILTER
+    where: [{labelset: cluster, label: Mot_2}, {labelset: date_lib, label: "2017-10-06"}]
+  - id: somatosensory_lib1006
+    kind: FILTER
+    where: [{labelset: Projection, label: Somatosensory}, {labelset: date_lib, label: "2017-10-06"}]
+  - id: motor_lib1006
+    kind: FILTER
+    where: [{labelset: Projection, label: Motor}, {labelset: date_lib, label: "2017-10-06"}]
+  - id: vis_1
+    kind: FILTER
+    where: [{labelset: cluster, label: Vis_1}, {labelset: date_lib, label: 2/21/2018}]
+  - id: vis_2
+    kind: FILTER
+    where: [{labelset: cluster, label: Vis_2}, {labelset: date_lib, label: 2/21/2018}]
+  - id: vis_3
+    kind: FILTER
+    where: [{labelset: cluster, label: Vis_3}, {labelset: date_lib, label: 2/21/2018}]
+pairwise:
+  - [som_1, som_2, som_3]
+  - [vis_1, vis_2, vis_3]
+comparisons:
+  - {foreground: som_2, background: mot_2_lib1006}
+  - {foreground: somatosensory_lib1006, background: motor_lib1006}

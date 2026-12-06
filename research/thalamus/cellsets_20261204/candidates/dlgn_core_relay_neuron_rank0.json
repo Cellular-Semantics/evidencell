@@ -1,0 +1,83 @@
+{
+  "classical_node_id": "dlgn_core_relay_neuron",
+  "classical_node_name": "dLGN core relay neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 0,
+  "n_candidates": 1,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Pvalb": {
+      "method": "PINNED_ID",
+      "symbol": "Pvalb",
+      "ncbi_gene_id": "NCBIGene:19293"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_CLUS_2650",
+      "label": "2650 TH Prkcd Grin2c Glut_2",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0655",
+      "male_female_ratio": 2.33,
+      "discovery_score": {
+        "score": 7,
+        "rank_in_cohort": 1,
+        "cohort_size": 1,
+        "next_best_score": 0,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 1,
+            "filters": [
+              "region=MBA:496345668",
+              "nt_type=excitatory"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Pvalb",
+            "val": 3.08445933586891,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.5
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.221,
+        "region_fraction_100um": 0.511,
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.795,
+          "n_cells": 636,
+          "target_level": "cluster",
+          "target_name": "2650 TH Prkcd Grin2c Glut_2",
+          "score": 3
+        }
+      },
+      "at_guaranteed": {
+        "source_label": "LGd core",
+        "source_dataset_accession": "GEO:GSE182211",
+        "run_ref": "at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1",
+        "taxonomy_rank": 0,
+        "coverage": 0.9953051643192489,
+        "purity": 0.6618106139438086,
+        "f1": 0.795
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}
