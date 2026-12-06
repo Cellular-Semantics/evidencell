@@ -11,3 +11,10 @@ with `cell-positions` 0.4.0. The specs are the ones in `spatial/` of this repo.
 Commit `f63be55` (the neighbour test) had not been reviewed when these files were
 copied. If PR #88 changes report 5's verdicts, rerun it and copy the results here
 again.
+
+## Step 2 data
+
+Step 2 reads the converted h5ad files from the `spatial-cell-positions`
+worktree's data root (`conf/spatial/`; rebuild steps in `spatial/README.md`),
+passed in as `CELL_POSITIONS_DATA`. It reads expression from
+`precomputed_stats_ABC_revision_230821.h5`, through `TaxonomyDB.expression`.
