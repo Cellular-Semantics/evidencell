@@ -44,6 +44,10 @@ conf/mba/
 # Downloaded MapMyCells taxonomy files (large, re-fetchable via just at-download-taxonomy)
 conf/mapmycells/
 
+# spatial-cell-positions data root: ABC Atlas source tables + converted h5ad
+# (re-fetchable; specs and manifests are committed under spatial/{id}/)
+conf/spatial/
+
 # Taxonomy SQLite DBs (binary build artifacts; rebuild with: just build-taxonomy-db <id>)
 kb/taxonomy/**/*.db
 

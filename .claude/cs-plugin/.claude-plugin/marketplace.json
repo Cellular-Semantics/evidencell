@@ -18,6 +18,16 @@
       "description": "Search CAP's dataset catalogue, pull differential expression, and check per-cell-type gene expression."
     },
     {
+      "name": "spatial-cell-positions",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Cellular-Semantics/atlas-skills.git",
+        "path": "plugins/spatial-cell-positions",
+        "ref": "spatial-cell-positions--v0.4.0"
+      },
+      "description": "Convert per-cell spatial transcriptomics tables into one AnnData layout, and test literature claims about where cell types sit relative to each other at a stated scale, with checked evidence records."
+    },
+    {
       "name": "evidencell-set",
       "source": "./evidencell-set",
       "description": "Installs every plugin evidencell uses, at the release pinned in plugins.toml. Carries nothing of its own."

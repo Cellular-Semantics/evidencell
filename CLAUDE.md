@@ -230,13 +230,16 @@ in `src/evidencell/expression_cache.py`.
 | `cl-mapping` | Setting, checking or acting on a node's `cl_mapping` (`.claude/skills/cl-mapping.md`): CL term search, EXACT / BROAD / RELATED, what each means for `cl-term-request`. |
 | `term-grounding` | Writing any other ontology term into KB YAML (`.claude/skills/term-grounding.md`): which ontology each field takes, which tool finds it, how to pass the hook. |
 | `cap-tools:cap-degs` (+ `cap-datasets`, `cap-gene-expression`, `cap-feedback`) | Differential expression for atlas cell types hosted on CAP (celltype.info), e.g. WMB or BG — server-side, no h5ad download. From the `cap-tools` plugin; see "Claude Code plugins" below. |
+| `spatial-cell-positions:score-colocation` (+ `convert-cell-positions`) | Testing a literature claim about where atlas cell types sit relative to each other ("X among / intermingles with / adjacent to Y", "X confined to region R") against WMB MERFISH (Yao 2023, Zhuang ABCA-1..4). From the `spatial-cell-positions` plugin; data set up under `spatial/` (see "Claude Code plugins" below). |
 | `retrieve-dataset` | Downloading and inspecting an expression dataset (h5ad, RDS, loom, mtx). | Any time an orchestrator is added, removed, renamed, or its status changes, update `WORKFLOW.md` in the same commit. The overview table, inputs table, and typical workflow diagram must all reflect the current state. Never leave a stale status entry or a duplicate section.
 ### Claude Code plugins (cs-plugin)
 
 External skill plugins are pinned in `plugins.toml` — the only file to edit —
 and managed with [cs-plugin](https://github.com/ubyndr/cs-plugin), a dev
 dependency (tag `pkg-cs-plugin--v0.1.5`). Currently pinned: `cap-tools` 0.4.1
-from [cap_skills](https://github.com/Cellular-Semantics/cap_skills).
+from [cap_skills](https://github.com/Cellular-Semantics/cap_skills), and
+`spatial-cell-positions` 0.4.0 from
+[atlas-skills](https://github.com/Cellular-Semantics/atlas-skills).
 
 `uv run cs-plugin add|remove|upgrade|generate` regenerates
 `.claude/cs-plugin/` (a project-local marketplace, `evidencell-plugins`, each
@@ -269,6 +272,21 @@ under that ranking. **DE never stands alone**: a marker needs a literature
 source too. See the schema for the fields. They do not replace
 `TaxonomyDB.expression()`, which stays the only source of atlas expression
 in Stage B and reports. Current state: `planning/differential_expression.md`.
+
+**Spatial co-location (`spatial-cell-positions`).** The skills call the
+`cell-positions` CLI through `uvx`, pinned to `pkg-cell-positions--v0.4.0`; `cell-positions resources` checks available RAM before a heavy run.
+Five WMB (`CCN20230722`) MERFISH datasets are set up, one directory each
+under `spatial/`: `yao2023-wmb-merfish` and `zhuang-abca-1` … `-4`. In this
+repo the skills' `datasets/<id>/` is **`spatial/<id>/`** (committed
+`spec.json`, copied unchanged from atlas-skills, plus the CLI-written
+`manifest.json` and `qc.json`); the data root is `conf/spatial/`
+(gitignored, set as `CELL_POSITIONS_DATA` in `.claude/settings.json`), with
+converted h5ad files in `conf/spatial/converted/`. Rebuild steps are in
+`spatial/README.md`. The plugin's own hooks deny hand edits to the h5ad and
+manifests and check every `*.colocation-evidence.json` written. Its accessions
+are WMB cell-set accessions, the same as the KB's atlas nodes. A co-location
+verdict is evidence about atlas types at a stated scale, not a property
+assertion: it does not go onto a node until it has a place in the schema.
 
 ### Provenance
 

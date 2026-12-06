@@ -1,0 +1,29 @@
+{
+  "report": "qc",
+  "tool_version": "0.3.0",
+  "file": "conf/spatial/converted/zhuang-abca-3.h5ad",
+  "dataset_id": "zhuang-abca-3",
+  "ok": true,
+  "complete": true,
+  "checks": [
+    {
+      "id": "qc.self_recovery",
+      "status": "pass",
+      "message": "71.8% of supertype halves recover their own other half top-1 (361 supertypes)",
+      "value": 0.7175,
+      "threshold": 0.7,
+      "details": {
+        "level": "supertype",
+        "voxel_um": 100.0,
+        "min_cells": 200,
+        "seed": 0,
+        "reference": "Yao 2023 WMB MERFISH: 0.824 top-1 at supertype, 100 \u00b5m, min 200 cells",
+        "n_types": 361,
+        "n_cells": 1510728,
+        "top1_recovery": 0.7175,
+        "both_halves_top1": 0.7036,
+        "median_self_rank": 1.0
+      }
+    }
+  ]
+}

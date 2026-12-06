@@ -1,0 +1,29 @@
+{
+  "report": "qc",
+  "tool_version": "0.3.0",
+  "file": "conf/spatial/converted/yao2023-wmb-merfish.h5ad",
+  "dataset_id": "yao2023-wmb-merfish",
+  "ok": true,
+  "complete": true,
+  "checks": [
+    {
+      "id": "qc.self_recovery",
+      "status": "pass",
+      "message": "82.9% of supertype halves recover their own other half top-1 (899 supertypes)",
+      "value": 0.8287,
+      "threshold": 0.7,
+      "details": {
+        "level": "supertype",
+        "voxel_um": 100.0,
+        "min_cells": 200,
+        "seed": 0,
+        "reference": "Yao 2023 WMB MERFISH: 0.824 top-1 at supertype, 100 \u00b5m, min 200 cells",
+        "n_types": 899,
+        "n_cells": 3707029,
+        "top1_recovery": 0.8287,
+        "both_halves_top1": 0.812,
+        "median_self_rank": 1.0
+      }
+    }
+  ]
+}
