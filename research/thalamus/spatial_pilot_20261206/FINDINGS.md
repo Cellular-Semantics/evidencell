@@ -28,3 +28,13 @@ Location (step 1) and annotation transfer (AT, step 5) share no data.
 3. **Nucleus boundaries can fail the gate where AT and position agree.** The anterior PVT clusters show this.
 4. **Location narrows the field; it doesn't choose.** In partitioned nuclei (AM, RT, PVT) location leaves several clusters. AT and position chose here. Markers can't choose for AV and AM, whose nodes have none.
 5. **When the atlas lumps or splits differently from the literature, the answer is a broad or narrow match, not a cut:** dLGN interneurons with SC (0872), and the TRN shell split across many clusters.
+
+## For later
+
+Agreed 2026-12-06: some mappings can be strengthened, and some of the
+conflicts above resolved, by revisiting the AT source annotations and by more
+research on markers. The cases:
+- PVT2 lands on CM-IAD;
+- the aPVT location-gate failures;
+- the Ecel1 shell split across many clusters;
+- AV and AM, whose nodes have no or few markers.
