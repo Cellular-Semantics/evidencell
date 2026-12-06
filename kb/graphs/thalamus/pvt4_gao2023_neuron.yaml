@@ -280,7 +280,9 @@ edges:
         node_b_value: 'Npsr1: 3.75; cohort_pct 0.915; atlas category: DEFINING_SCOPED'
         alignment: CONSISTENT
         notes: val=3.75; cohort percentile 0.915; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats: []
+    caveats:
+      - caveat_type: OTHER
+        description: "[pilot:spatial-location] Location-first candidate: discrete domain in PVT, gate fail (report 5: Yao across_boundary, purity 0.4743; ABCA-1 across_boundary, purity 0.4093). AT (PVT4): F1 0.67, coverage 0.55, purity 0.87. Median CCF AP: Yao 5831.0 µm, ABCA-1 5742.0 µm. Marker-based discovery rank 1. Spatial pilot 2026-12-06 (research/thalamus/spatial_pilot_20261206/); location also feeds this edge's location comparison, so it is not independent of it."
     discovery_score:
       score: 9
       rank_in_cohort: 1

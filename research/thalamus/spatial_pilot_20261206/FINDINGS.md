@@ -1,7 +1,7 @@
-# Spatial pilot: thalamus — findings so far (steps 1, 2, 5)
+# Spatial pilot: thalamus — findings so far (steps 1, 2, 3, 5)
 
 Each step is in its own script and summary file here. Inputs and their
-provenance are in `inputs/`. Nothing under `kb/` has been changed yet.
+provenance are in `inputs/`. Step 3 is the only step that changes `kb/`: it adds edges and caveats, listed below.
 
 ## Do location and annotation transfer agree?
 
@@ -20,6 +20,27 @@ Location (step 1) and annotation transfer (AT, step 5) share no data.
 | pPVT, PVT1 | 2617, 2619, 2621, 2623 | 2621 (0.55, 0.64) | 2621 posterior (AP about 6.5–6.8 mm) | agree: 2621 |
 | aPVT, PVT3, PVT4 | 2624, 2626 not passing | 2624 (0.50, 0.73), 2626 (0.67) | 2624 / 2626 anterior (AP about 5.8 mm) | position and AT agree; the location gate fails at the anterior PVT boundary |
 | PVT2 | — | 2639 CM-IAD (0.71) | AP about 6.1–6.3 mm | AT lands outside PVT: check the source label |
+
+## Step 3: edges in the main graph
+
+Every pilot-target edge carries a caveat of type `OTHER` whose description starts with
+`[pilot:spatial-location]`, giving the location gate, the AT numbers, the
+position where measured and the marker-based discovery rank (`step3_tag.py`).
+To find, harvest or revert them, filter on that prefix.
+
+- **New edges**, from Stage B in hypothesis mode (`stage_b/`; `find-candidates` output filtered to the agreed clusters):
+  - pPVT → 2621 and PVT1 → 2621;
+  - aPVT → 2624 and 2626;
+  - PVT3 → 2624 and PVT4 → 2626.
+
+  All six have NT, location and positive markers CONSISTENT. AT counts as SUPPORT for PVT1, PVT3 and PVT4, and PARTIAL for pPVT and aPVT.
+- **Gad1 discordance.** Gad1, a negative marker on pPVT and aPVT, comes out DISCORDANT: it is detected at a low level in these glutamatergic clusters. Possibly an expression-floor effect; it's a marker follow-up.
+- **Existing edges, tagged only:** AD → 2614, AV → 2615 and 2616, AM → 2676, TRN Spp1 core → 1604.
+- **Markers agree.** Each agreed cluster is marker-based discovery rank 1, except AV 2615 (2) and aPVT's 2624 and 2626 (3 and 7). For AM, rank 1 comes from region and AT, since the node has no markers.
+- **Not done:** gen-report on these edges. Predicate and confidence belong to gen-report, and running it rewrites verdicts on a node's other edges too, so it waits until we decide what to keep.
+- **Two problems found along the way:**
+  - `emit-stage-b --dry-run` crashes: `yaml.safe_dump` meets a ruamel string in the edge.
+  - Discovery needs the anatomy closure (`just build-anat-closure`). Without it, nodes located by UBERON fail with `no such table: anat_terms`.
 
 ## Lessons for the method
 
