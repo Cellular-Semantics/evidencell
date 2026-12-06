@@ -58,7 +58,7 @@ Marker alignment and annotation transfer of morphologically identified PV basket
 
 ![Filtered AT figure for PV basket cell (Que 2021 BC)](figures/f1_for_pv_basket_cell_hippocampus_que.png)
 
-*F1 across taxonomy levels for the Que 2021 morphologically identified basket cell cohort (BC = hBC + vBC, n=62; 31 cells mapped at cluster level). Each panel row is a source-cell group; nodes are coloured by F1 with **Purity** (Pur) and **Coverage** (Cov) shown inline. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells coming from the source group. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution. The cluster-level signal lands cleanly on 0739 Pvalb Gaba_2 within the 0206 Pvalb Gaba_2 supertype; the BC/BIC separation within SUPT_0206 (BC→CLUS_0739, BIC→CLUS_0737) is a genuine transcriptomic subtype signal from morphologically labelled cells.*
+*F1 across taxonomy levels for the Que 2021 morphologically identified basket cell cohort (BC = hBC + vBC, n=62; 31 cells mapped at cluster level). Each panel row is a source-cell group; nodes show F1, **Purity** (Pur) and **Coverage** (Cov) as three cells, each coloured by its own value. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells coming from the source group. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution. The cluster-level signal lands cleanly on 0739 Pvalb Gaba_2 within the 0206 Pvalb Gaba_2 supertype; the BC/BIC separation within SUPT_0206 (BC→CLUS_0739, BIC→CLUS_0737) is a genuine transcriptomic subtype signal from morphologically labelled cells.*
 
 **Annotation-transfer overview figure — Yao 2021 SSv4 Pvalb subclass (filtered)**
 

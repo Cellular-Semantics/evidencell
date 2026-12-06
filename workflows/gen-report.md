@@ -724,9 +724,12 @@ classical type being reported. For each cited AT run:
    ![Filtered AT figure for {classical_node_name}]({relative_path_to_filtered_png})
 
    *F1 across taxonomy levels for the {N} source group(s) relevant to
-   {classical_node_name}. Each panel row is a source-cell group; nodes
-   are coloured by F1 with **Purity** (Pur) and **Coverage** (Cov) shown
-   inline. Coverage = fraction of source-group cells landing on this
+   {classical_node_name}. Each panel row is a source-cell group; each
+   node shows **Purity** (Pur), **Coverage** (Cov) and F1 as three
+   cells, each coloured by its own value, under the target name and n
+   (source cells assigned to that target at its rank — on an internal
+   node this can exceed the sum of the leaves drawn under it, since
+   leaves below the cutoff are hidden). Coverage = fraction of source-group cells landing on this
    target; Purity = fraction of this target's cells coming from the
    source group. With multiple source groups in the figure, Purity
    differentiates them; with a single pooled source, Purity is 1.0 at

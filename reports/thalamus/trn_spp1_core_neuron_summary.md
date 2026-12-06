@@ -45,7 +45,7 @@ Marker expression alignment, soma-position registration and annotation transfer 
 
 ![Filtered AT figure for TRN Spp1+ core GABAergic neuron](figures/f1_for_trn_spp1_core_neuron.png)
 
-*F1 across taxonomy levels for the single source group relevant to the TRN Spp1+ core neuron (Spp1+ cells of Li et al. 2020, GSE145273, n=264 labelled nuclei). Each panel row is a source-cell group; nodes are coloured by F1 with **Purity** (Pur) and **Coverage** (Cov) shown inline. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells coming from the source group. With a single source group, Purity does not differentiate sources and Coverage together with Purity locates the best target. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution.*
+*F1 across taxonomy levels for the single source group relevant to the TRN Spp1+ core neuron (Spp1+ cells of Li et al. 2020, GSE145273, n=264 labelled nuclei). Each panel row is a source-cell group; nodes show F1, **Purity** (Pur) and **Coverage** (Cov) as three cells, each coloured by its own value. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells coming from the source group. With a single source group, Purity does not differentiate sources and Coverage together with Purity locates the best target. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution.*
 
 F1 rises with resolution (class 0.57, subclass 0.57, supertype 0.67, cluster 0.86), the signature of a label that concentrates in one cluster. The query was mapped as log2(CPM+1) derived from ln(TPM+1) with gene-length correction, because the deposit has no counts; read the values as indicative.
 

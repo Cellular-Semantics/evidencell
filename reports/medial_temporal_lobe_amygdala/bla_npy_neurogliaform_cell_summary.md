@@ -42,7 +42,7 @@ Annotation transfer of the Hochgerner 2023 Lamp5-Kit GABAergic type (GABA-46-Lam
 
 ![Filtered AT figure for Basolateral amygdala NPY neurogliaform cell](figures/f1_for_bla_npy_neurogliaform_cell.png)
 
-*F1 across taxonomy levels for the GABA-46-Lamp5-Kit source group (Hochgerner 2023; n=167 source cells mapped). Each panel row is a source-cell group; nodes are coloured by F1 with **Purity** (Pur) and **Coverage** (Cov) shown inline. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells coming from the source group. With a single source group, Purity differentiates the target at cluster level; with a single pooled source, Purity is 1.0 at every target and only Coverage discriminates. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution. Cluster-level scatter across multiple Lamp5 Gaba_1 children is consistent with transcriptomic heterogeneity within the source population.*
+*F1 across taxonomy levels for the GABA-46-Lamp5-Kit source group (Hochgerner 2023; n=167 source cells mapped). Each panel row is a source-cell group; nodes show F1, **Purity** (Pur) and **Coverage** (Cov) as three cells, each coloured by its own value. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells coming from the source group. With a single source group, Purity differentiates the target at cluster level; with a single pooled source, Purity is 1.0 at every target and only Coverage discriminates. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution. Cluster-level scatter across multiple Lamp5 Gaba_1 children is consistent with transcriptomic heterogeneity within the source population.*
 
 ---
 

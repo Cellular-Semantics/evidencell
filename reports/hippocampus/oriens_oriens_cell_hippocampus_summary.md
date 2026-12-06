@@ -37,7 +37,7 @@ Annotation transfer evidence from the Yao 2021 (GEO:GSE185862) hippocampal SMART
 
 ![Filtered AT figure for oriens-oriens cell](figures/f1_for_oriens_oriens_cell_hippocampus.png)
 
-*F1 across taxonomy levels for the Yao 2021 SSv4 "Sst" source group (n=273 hippocampal cells; the source label pools all Sst-expressing hippocampal interneuron morphological types). Each node is coloured by F1 with **Purity** (Pur, fraction of target cells from the source group) and **Coverage** (Cov, fraction of source cells on this target) shown inline. With a single pooled source, Purity is high at every level the source matches and Coverage discriminates the target's specificity. The supertype 0219 Sst Gaba_6 [CS20230722_SUPT_0219] is the best target at supertype level but cannot resolve O-O from the other Sst-IN morphological types collapsed into the SSv4 "Sst" pool; see Discussion and pool-candidates.*
+*F1 across taxonomy levels for the Yao 2021 SSv4 "Sst" source group (n=273 hippocampal cells; the source label pools all Sst-expressing hippocampal interneuron morphological types). Each node shows F1, **Purity** (Pur, fraction of target cells from the source group) and **Coverage** (Cov, fraction of source cells on this target) as three cells, each coloured by its own value. With a single pooled source, Purity is high at every level the source matches and Coverage discriminates the target's specificity. The supertype 0219 Sst Gaba_6 [CS20230722_SUPT_0219] is the best target at supertype level but cannot resolve O-O from the other Sst-IN morphological types collapsed into the SSv4 "Sst" pool; see Discussion and pool-candidates.*
 
 ### 0219 Sst Gaba_6 [CS20230722_SUPT_0219] · 🔴 LOW
 

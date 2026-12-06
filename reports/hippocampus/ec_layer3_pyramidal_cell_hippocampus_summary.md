@@ -44,7 +44,7 @@ Annotation transfer of Yao 2021 (GSE185862) SMART-Seq v4 hippocampal-formation c
 
 ![Annotation transfer F1 heatmap (GEO:GSE185862 → WMBv1)](../../kb/annotation_transfer_runs/at_run_20260508_yao2021_hpf_ssv4_mmc_wmbv1/figures/f1_tree.png)
 
-*F1 across taxonomy levels for the Yao 2021 (GSE185862) SSv4 source labels mapped onto WMBv1 (CCN20230722). Each panel row is a Yao 2021 subclass; nodes are coloured by F1 with **Purity** (Pur) and **Coverage** (Cov) shown inline. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells from the source group. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution.*
+*F1 across taxonomy levels for the Yao 2021 (GSE185862) SSv4 source labels mapped onto WMBv1 (CCN20230722). Each panel row is a Yao 2021 subclass; nodes show F1, **Purity** (Pur) and **Coverage** (Cov) as three cells, each coloured by its own value. Coverage = fraction of source-group cells landing on this target; Purity = fraction of this target's cells from the source group. F1 ≥ 0.5 at a level indicates a clean mapping at that resolution.*
 
 ### 0036 L2/3 IT ENT Glut_4 · 🟢 HIGH
 
