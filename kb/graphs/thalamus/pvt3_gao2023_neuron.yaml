@@ -203,4 +203,129 @@ nodes:
       GLUTAMATERGIC IDENTITY is inferred from PVT-wide vGLUT2 expression.
       SPECIES: adult mouse (C57BL/6J), male, plus female nuclei added in
       the revision.
-edges: []
+  - id: CS20230722_CLUS_2624
+    name: 2624 PVT-PT Ntrk1 Glut_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2624
+edges:
+  - id: edge_pvt3_gao2023_neuron_to_CS20230722_CLUS_2624
+    lit_type: pvt3_gao2023_neuron
+    taxonomy_type: CS20230722_CLUS_2624
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2624 PVT-PT Ntrk1 Glut_3; region_fraction_100um=0.783; strict region_fraction=0.618.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: SUPPORT
+        source_dataset_accession: GEO:GSE208707
+        source_cluster_label: PVT3
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of PVT3 to CS20230722_CLUS_2624 — best F1 0.731 at cluster level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: EXACT
+        run_ref: at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 1.0
+            purity: 0.11661397962767826
+            f1_score: 0.2088707140610255
+            n_cells_mapped: 996
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 149 PVT-PT Ntrk1 Glut
+            best_target_accession: CS20230722_SUBC_149
+            coverage: 0.9930278884462151
+            purity: 0.2294591484464902
+            f1_score: 0.37277995887081694
+            n_cells_mapped: 997
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0645 PVT-PT Ntrk1 Glut_3
+            best_target_accession: CS20230722_SUPT_0645
+            coverage: 0.6544811320754716
+            purity: 0.5393586005830904
+            f1_score: 0.5913692061800746
+            n_cells_mapped: 555
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 2624 PVT-PT Ntrk1 Glut_3
+            best_target_accession: CS20230722_CLUS_2624
+            coverage: 0.5959849435382685
+            purity: 0.9443339960238568
+            f1_score: 0.7307692307692308
+            n_cells_mapped: 475
+            median_bootstrap: 1.0
+        best_mapping_rank: 0
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic (inferred)"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Paraventricular nucleus of the thalamus [MBA:149]
+        node_b_value: Thalamus [MBA:549] count_100um=667 [painted]; Paraventricular nucleus of the thalamus [MBA:149] count_100um=531 [painted]; third ventricle [MBA:129] count_100um=273 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.783; strict region_fraction: 0.618; region_evidence: SELF'
+      - property: marker_Npffr1
+        node_a_value: Npffr1 — defining marker
+        node_b_value: 'Npffr1: 3.28; cohort_pct 0.979'
+        alignment: CONSISTENT
+        notes: val=3.28; cohort percentile 0.979; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Insrr
+        node_a_value: Insrr — defining marker
+        node_b_value: 'Insrr: 2.33; cohort_pct 0.986'
+        alignment: CONSISTENT
+        notes: val=2.33; cohort percentile 0.986; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 10
+      rank_in_cohort: 1
+      cohort_size: 125
+      next_best_score: 8
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 125
+          filters:
+            - region=MBA:149
+            - nt_type=glutamatergic (inferred)
+      expression_detail:
+        - gene: Npffr1
+          val: 3.27779490873138
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.979
+        - gene: Insrr
+          val: 2.3343689282011
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.986
+      region_fraction: 0.618
+      region_fraction_100um: 0.783
+      region_evidence: SELF
+      at_signal:
+        f1: 0.7307692307692308
+        n_cells: 475
+        target_level: cluster
+        target_name: 2624 PVT-PT Ntrk1 Glut_3
+        score: 3
