@@ -1,0 +1,185 @@
+dataset_id: GSE182211_mouse
+nodes:
+- id: bakken2021_lgd_core
+  name: Bakken 2021 LGd cells from the dLGN core microdissection
+  definition_basis: SELECTED_CELL_SET
+  species: &id002
+    id: NCBITaxon:10090
+    label: Mus musculus
+    name_in_source: Mouse
+  cell_set:
+    kind: FILTER
+    dataset_accession: GEO:GSE182211
+    where:
+    - labelset: dissection_roi
+      label: dLGN - Core
+    - labelset: cluster_label
+      label: LGd
+  within:
+  - GSE182211_mouse:LGd
+  identification:
+    basis:
+    - ANATOMICAL_DISSECTION
+    sources: &id003
+    - &id001
+      ref: PMID:34473054
+      method: dissections enrich for core and shell; imperfect
+      scope: adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells
+      quote_key: 237389962_7f2e4fd0
+    - ref: PMID:34473054
+      method: core/shell boundaries drawn against CCFv3
+      scope: adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells
+      quote_key: 237389962_63fa365f
+    - ref: PMID:34473054
+      method: 'author response: putative core and shell neurons'
+      scope: adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells
+      quote_key: 237389962_17579d9b
+    notes: Dissection is an enrichment, not a clean separation; the boundary rule is not stated. Restricted
+      to the LGd cluster, so the contrast with the other part holds cluster fixed.
+  label_origin: DERIVED_GROUPING
+  anatomical_location:
+  - id: UBERON:0002479
+    label: dorsal lateral geniculate nucleus
+    name_in_source: dLGN - Core
+    sources:
+    - *id001
+  runs:
+  - run_id: at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: LGd core
+  notes: '682 cells. AT: core and shell land on the same WMBv1 cluster (2650) at every level; the coreshell
+    run is a negative result for separating them in WMBv1.'
+- id: bakken2021_lgd_shell
+  name: Bakken 2021 LGd cells from the dLGN shell microdissection
+  definition_basis: SELECTED_CELL_SET
+  species: *id002
+  cell_set:
+    kind: FILTER
+    dataset_accession: GEO:GSE182211
+    where:
+    - labelset: dissection_roi
+      label: dLGN - Shell
+    - labelset: cluster_label
+      label: LGd
+  within:
+  - GSE182211_mouse:LGd
+  identification:
+    basis:
+    - ANATOMICAL_DISSECTION
+    sources: *id003
+    notes: Dissection is an enrichment, not a clean separation; the boundary rule is not stated. Restricted
+      to the LGd cluster, so the contrast with the other part holds cluster fixed.
+  label_origin: DERIVED_GROUPING
+  anatomical_location:
+  - id: UBERON:0002479
+    label: dorsal lateral geniculate nucleus
+    name_in_source: dLGN - Shell
+    sources:
+    - *id001
+  runs:
+  - run_id: at_run_20261117_bakken2021_lgn_coreshell_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: LGd shell
+  notes: '330 cells. AT: core and shell land on the same WMBv1 cluster (2650) at every level; the coreshell
+    run is a negative result for separating them in WMBv1.'
+- id: bakken2021_dlgn_gaba
+  name: Bakken 2021 dLGN GABAergic clusters (Chrna1-3) pooled
+  definition_basis: SELECTED_CELL_SET
+  species: *id002
+  cell_set:
+    kind: ANY_OF
+    dataset_accession: GEO:GSE182211
+    members:
+    - kind: LABEL
+      dataset_accession: GEO:GSE182211
+      labelset: cluster_label
+      label: Chrna1
+    - kind: LABEL
+      dataset_accession: GEO:GSE182211
+      labelset: cluster_label
+      label: Chrna2
+    - kind: LABEL
+      dataset_accession: GEO:GSE182211
+      labelset: cluster_label
+      label: Chrna3
+  label_origin: DERIVED_GROUPING
+  grouping_rationale:
+    basis:
+    - CURATOR_JUDGEMENT
+    sources:
+    - ref: PMID:34473054
+      method: three GABAergic types assigned to dLGN
+      scope: adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells
+      quote_key: 237389962_d5bb7157
+    - ref: PMID:34473054
+      method: mouse dLGN GABAergic types are Chrna6/Sox14-expressing
+      scope: adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells
+      quote_key: 237389962_35ac48b3
+    notes: The paper assigns three GABAergic types to dLGN and calls them Chrna6/Sox14-expressing, but
+      never names the deposited labels. Chrna1-3 are those three by count (9 GABA = 3 Chrna + GABA1-6)
+      and by name; that reading is ours. Pooled because the three are subtypes of one classical type and
+      split purity between them in the per-cluster run.
+  runs:
+  - run_id: at_run_20261117_bakken2021_lgn_dlgnin_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: dLGN GABA (Chrna1-3)
+  notes: 452 cells. All land on 0872 SCsg Gabrr2 Gaba_1; at cluster level Chrna1 -> 3798 (109/146) and
+    Chrna2 -> 3797/3799, so the members are not identical in WMBv1. Pooled purity among 2,114 cells is
+    informative (other GABAergic types are in the query).
+- id: bakken2021_lgv_igl_gaba
+  name: Bakken 2021 LGv/IGL GABAergic clusters (GABA3-6) pooled
+  definition_basis: SELECTED_CELL_SET
+  species: *id002
+  cell_set:
+    kind: ANY_OF
+    dataset_accession: GEO:GSE182211
+    members:
+    - kind: LABEL
+      dataset_accession: GEO:GSE182211
+      labelset: cluster_label
+      label: GABA3
+    - kind: LABEL
+      dataset_accession: GEO:GSE182211
+      labelset: cluster_label
+      label: GABA4
+    - kind: LABEL
+      dataset_accession: GEO:GSE182211
+      labelset: cluster_label
+      label: GABA5
+    - kind: LABEL
+      dataset_accession: GEO:GSE182211
+      labelset: cluster_label
+      label: GABA6
+  label_origin: DERIVED_GROUPING
+  grouping_rationale:
+    basis:
+    - CURATOR_JUDGEMENT
+    sources:
+    - ref: PMID:34473054
+      method: GABA2-6 not in dLGN; in IGL, LGv and LP
+      scope: adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells
+      quote_key: 237389962_6fbaf310
+    - ref: PMID:34473054
+      method: GABA2-6 share Npy, Nkx2-2, Dlx1/2/5/6
+      scope: adult male mouse dLGN, LP and LGv dissections, SMART-seq v4 single cells
+      quote_key: 237389962_23c05f79
+    notes: Clusters the paper places in LGv/IGL, pooled to match the classical LGv/IGL GABAergic population.
+      GABA2 left out on results (below).
+    excluded:
+    - cell_set:
+        kind: LABEL
+        dataset_accession: GEO:GSE182211
+        labelset: cluster_label
+        label: GABA2
+      reason: 'Only 3 of 26 cells from the LGv dissection; 24 of 26 map to WMBv1 0465 ZI Pax6 Gaba_7:
+        likely zona incerta.'
+      runs:
+      - at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+  runs:
+  - run_id: at_run_20261126_bakken2021_lgn_lgvigl_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: LGv/IGL GABA (GABA3-6)
+  notes: '269 cells. The pool hides its members: at supertype GABA3 -> 0840 (40/42), GABA4 -> 0835 (13/19),
+    GABA5 -> LGv-ZI Otx2 supertypes (spread), GABA6 -> 0837/0838/0836. Pooled supertype F1 is far below
+    the members''; read the member rows, not the pool.'
+notes: Thalamus cell-set backfill, 2026-12-04 (research/thalamus/cellsets_20261204/).
