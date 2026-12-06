@@ -5,7 +5,7 @@ WMB (`CCN20230722`) MERFISH datasets converted for the
 One directory per dataset:
 
 - `spec.json`: the conversion spec, copied unchanged from
-  `atlas-skills/datasets/<id>/spec.json` at tag `spatial-cell-positions--v0.3.0`.
+  `atlas-skills/datasets/<id>/spec.json` at tag `spatial-cell-positions--v0.3.0` (unchanged at v0.4.0).
   Every assumption in it carries its evidence.
 - `manifest.json`: written by `cell-positions convert` (source files with
   size and MD5, counts, coverage, CCF reference). Never edit by hand; the
@@ -27,7 +27,7 @@ relative paths; converted h5ad files in `conf/spatial/converted/<id>.h5ad`.
 ## Rebuild
 
 From the worktree root, with `cell-positions` standing for
-`uvx --from "cell-positions @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-cell-positions--v0.3.0.tar.gz#subdirectory=packages/cell-positions" cell-positions`:
+`uvx --from "cell-positions @ https://github.com/Cellular-Semantics/atlas-skills/archive/refs/tags/pkg-cell-positions--v0.4.0.tar.gz#subdirectory=packages/cell-positions" cell-positions`:
 
 ```sh
 export CELL_POSITIONS_DATA=conf/spatial

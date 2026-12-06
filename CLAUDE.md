@@ -238,7 +238,7 @@ External skill plugins are pinned in `plugins.toml` — the only file to edit �
 and managed with [cs-plugin](https://github.com/ubyndr/cs-plugin), a dev
 dependency (tag `pkg-cs-plugin--v0.1.5`). Currently pinned: `cap-tools` 0.4.1
 from [cap_skills](https://github.com/Cellular-Semantics/cap_skills), and
-`spatial-cell-positions` 0.3.0 from
+`spatial-cell-positions` 0.4.0 from
 [atlas-skills](https://github.com/Cellular-Semantics/atlas-skills).
 
 `uv run cs-plugin add|remove|upgrade|generate` regenerates
@@ -274,7 +274,7 @@ source too. See the schema for the fields. They do not replace
 in Stage B and reports. Current state: `planning/differential_expression.md`.
 
 **Spatial co-location (`spatial-cell-positions`).** The skills call the
-`cell-positions` CLI through `uvx`, pinned to `pkg-cell-positions--v0.3.0`.
+`cell-positions` CLI through `uvx`, pinned to `pkg-cell-positions--v0.4.0`; `cell-positions resources` checks available RAM before a heavy run.
 Five WMB (`CCN20230722`) MERFISH datasets are set up, one directory each
 under `spatial/`: `yao2023-wmb-merfish` and `zhuang-abca-1` … `-4`. In this
 repo the skills' `datasets/<id>/` is **`spatial/<id>/`** (committed
