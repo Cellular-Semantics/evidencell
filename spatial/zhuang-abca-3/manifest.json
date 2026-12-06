@@ -1,0 +1,198 @@
+{
+  "manifest_version": "0.1",
+  "dataset": {
+    "id": "zhuang-abca-3",
+    "title": "Zhang et al. 2023 (Zhuang lab), whole mouse brain MERFISH, Zhuang-ABCA-3 (sagittal sections)",
+    "doi": "10.1038/s41586-023-06808-9",
+    "species": "NCBITaxon:10090",
+    "taxonomy_id": "CCN20230722",
+    "abc_dataset": "Zhuang-ABCA-3, Zhuang-ABCA-3-CCF"
+  },
+  "ccf": {
+    "ccf_version": "Allen-CCF-2020",
+    "annotation_volume": {
+      "path": "image_volumes/Allen-CCF-2020/20250331/annotation_25.nii.gz",
+      "release": "20250331",
+      "resolution_um": 25,
+      "md5": "fa13b99f75a1beacdc4b2df6cc123cb4"
+    },
+    "parcellation_terms": {
+      "release": "20230630",
+      "parcellation": "metadata/Allen-CCF-2020/20230630/parcellation.csv"
+    },
+    "parcellation_index_source": "source"
+  },
+  "coordinate_spaces": {
+    "spatial": {
+      "description": "native section coordinates (in-plane x, y), before registration",
+      "unit": "um",
+      "axes": [
+        "x",
+        "y"
+      ],
+      "source_columns": [
+        "x",
+        "y"
+      ],
+      "source_unit": "mm"
+    },
+    "section_z": {
+      "source_column": "z",
+      "source_unit": "mm"
+    },
+    "spatial_ccf": {
+      "description": "Allen CCF coordinates (deformable registration)",
+      "unit": "um",
+      "axes": [
+        "AP",
+        "DV",
+        "ML"
+      ],
+      "source_columns": [
+        "x",
+        "y",
+        "z"
+      ],
+      "source_unit": "mm"
+    }
+  },
+  "accession": {
+    "method": "alias_membership",
+    "column": "cluster_alias",
+    "level": "cluster",
+    "n_unresolved": 0,
+    "cross_check": {
+      "method": "label_prefix",
+      "column": "cluster",
+      "n_disagree": 0
+    },
+    "n_accessions": 4924
+  },
+  "source_files": [
+    {
+      "role": "cells",
+      "path": "metadata/Zhuang-ABCA-3/20231215/views/cell_metadata_with_cluster_annotation.csv",
+      "release": "20231215",
+      "size": 489287971,
+      "md5": "52c620d60a40e04005531a51f9f17559",
+      "size_matches_release": true
+    },
+    {
+      "role": "ccf",
+      "path": "metadata/Zhuang-ABCA-3-CCF/20230830/ccf_coordinates.csv",
+      "release": "20230830",
+      "size": 132290292,
+      "md5": "84193b80d49ec9a2fa32f0aee74b9ca5",
+      "size_matches_release": true
+    },
+    {
+      "role": "taxonomy_membership",
+      "path": "metadata/WMB-taxonomy/20231215/cluster_to_cluster_annotation_membership.csv",
+      "release": "20231215",
+      "size": 2208190,
+      "md5": "9257eef8bc89e05467eaeeb0dad5d625",
+      "size_matches_release": true
+    },
+    {
+      "role": "taxonomy_terms",
+      "path": "metadata/WMB-taxonomy/20231215/cluster_annotation_term.csv",
+      "release": "20231215",
+      "size": 861405,
+      "md5": "bf307de084140187706b8efd3378f015",
+      "size_matches_release": true
+    },
+    {
+      "role": "annotation_volume",
+      "path": "image_volumes/Allen-CCF-2020/20250331/annotation_25.nii.gz",
+      "release": "20250331",
+      "size": 3629676,
+      "md5": "fa13b99f75a1beacdc4b2df6cc123cb4",
+      "size_matches_release": true
+    },
+    {
+      "role": "parcellation",
+      "path": "metadata/Allen-CCF-2020/20230630/parcellation.csv",
+      "release": "20230630",
+      "size": 41197,
+      "md5": "aea6f6925d7c84f4e5a2d022cbc9c7bb",
+      "size_matches_release": true
+    }
+  ],
+  "filters_applied": [],
+  "n_cells_source": 1585843,
+  "n_cells_output": 1585843,
+  "n_cells_joined_missing": {
+    "ccf": 19001
+  },
+  "n_cells_joined_unused": {
+    "ccf": 0
+  },
+  "ccf_missing": 19001,
+  "n_parcellation_unassigned": 18876,
+  "coverage": {
+    "n_sections": 23,
+    "n_specimens": 1,
+    "ap_extent_um": [
+      12.0,
+      13175.0
+    ],
+    "ml_extent_um": [
+      999.9,
+      5587.7
+    ],
+    "midline_ml_um": 5700.0,
+    "fraction_below_midline": 1.0,
+    "hemispheres": "below_midline"
+  },
+  "assumptions": [
+    {
+      "about": "coordinate_space",
+      "statement": "x, y, z in the cell table are native section coordinates; x, y, z in ccf_coordinates.csv are Allen CCF. The two files' x, y, z are different spaces with different axis orders.",
+      "evidence": "cell-positions inspect --coords x y z --parcellation parcellation_index on ccf_coordinates.csv (20,000 cells, 25 \u00b5m volume): 93.74% agreement with the file's own parcellation index. The cell table has no parcellation index, so its x, y, z cannot be shown to be CCF; read as (z, y, x) they land 96% in painted voxels (ABCA-1), which is why painted-only evidence is not accepted.",
+      "status": "confirmed"
+    },
+    {
+      "about": "axis_order",
+      "statement": "ccf_coordinates.csv x, y, z are AP, DV, ML in that order.",
+      "evidence": "inspect: (x, y, z) as (AP, DV, ML) agrees 93.74%; the next-best permutation (x, z, y) 13.7%.",
+      "status": "confirmed"
+    },
+    {
+      "about": "units",
+      "statement": "All coordinate columns are in mm.",
+      "evidence": "inspect: the mm reading of the CCF triple agrees 93.74%, the \u00b5m reading ~1%. Cell-table ranges: x -0.9-14.5, y 0.5-7.5, z 0.8-5.4, mm-sized for a mouse brain.",
+      "status": "confirmed"
+    },
+    {
+      "about": "coordinate_space",
+      "statement": "In the cell table, z is the section's position along the cutting axis, x and y are in-plane.",
+      "evidence": "inspect --section brain_section_label: z is constant within 100% of sections, x and y within none. z spans 0.8-5.4 mm (sagittal series).",
+      "status": "confirmed"
+    },
+    {
+      "about": "join",
+      "statement": "The cell table and ccf_coordinates.csv join one-to-one on cell_label, read as text.",
+      "evidence": "cell_label is a 39-digit integer: read as a number it loses precision and matches nothing. convert reads it as text, refuses duplicate keys, and records unmatched cells on each side in the manifest.",
+      "status": "confirmed"
+    },
+    {
+      "about": "label_mapping",
+      "statement": "cluster_alias is the WMB taxonomy's alias, mapped to a CS20230722_CLUS accession through the membership table; it is not the cluster number.",
+      "evidence": "Every cell is also mapped by the numeric prefix of the cluster label (cross_check); convert fails on any disagreement. Spot check: alias 704 is CS20230722_CLUS_0709 ('0709 Lamp5 Gaba_1'), alias 1881 is CS20230722_CLUS_1915.",
+      "status": "confirmed"
+    },
+    {
+      "about": "filter",
+      "statement": "No cells are filtered. high_quality_transfer and subclass confidence are carried in obs for consumers to filter on; cells with parcellation_index 0 are kept.",
+      "evidence": "Issue #65: every filter must apply to all types and downstream normalisation needs every cell; filtering on mapping quality is a scoring decision, not a conversion one.",
+      "status": "confirmed"
+    }
+  ],
+  "spec_path": "spatial/zhuang-abca-3/spec.json",
+  "spec_sha256": "18e480db2413c450e9ad3911ad7627504e34c0a12aa39331430ae6b9bfb786ef",
+  "converted_by": {
+    "tool": "cell-positions",
+    "version": "0.3.0"
+  },
+  "converted_on": "2026-12-06"
+}

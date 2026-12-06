@@ -1,0 +1,166 @@
+{
+  "spec_version": "0.1",
+  "dataset": {
+    "id": "zhuang-abca-3",
+    "title": "Zhang et al. 2023 (Zhuang lab), whole mouse brain MERFISH, Zhuang-ABCA-3 (sagittal sections)",
+    "doi": "10.1038/s41586-023-06808-9",
+    "species": "NCBITaxon:10090",
+    "taxonomy_id": "CCN20230722",
+    "abc_dataset": "Zhuang-ABCA-3, Zhuang-ABCA-3-CCF"
+  },
+  "release_manifests": [
+    "releases/20261201/manifest.json",
+    "releases/20240831/manifest.json"
+  ],
+  "sources": {
+    "cells": {
+      "path": "metadata/Zhuang-ABCA-3/20231215/views/cell_metadata_with_cluster_annotation.csv",
+      "release": "20231215"
+    },
+    "ccf": {
+      "path": "metadata/Zhuang-ABCA-3-CCF/20230830/ccf_coordinates.csv",
+      "release": "20230830",
+      "join_on": {
+        "primary_column": "cell_label",
+        "column": "cell_label"
+      }
+    }
+  },
+  "cell_id": {
+    "source": "cells",
+    "column": "cell_label"
+  },
+  "specimen_id": {
+    "source": "cells",
+    "column": "donor_label"
+  },
+  "section_id": {
+    "source": "cells",
+    "column": "brain_section_label"
+  },
+  "spatial": {
+    "source": "cells",
+    "columns": [
+      "x",
+      "y"
+    ],
+    "unit": "mm"
+  },
+  "section_z": {
+    "source": "cells",
+    "column": "z",
+    "unit": "mm"
+  },
+  "spatial_ccf": {
+    "source": "ccf",
+    "columns": [
+      "x",
+      "y",
+      "z"
+    ],
+    "unit": "mm"
+  },
+  "parcellation_index": {
+    "source": "ccf",
+    "column": "parcellation_index"
+  },
+  "confidence": {
+    "source": "cells",
+    "column": "cluster_confidence_score"
+  },
+  "accession": {
+    "source": "cells",
+    "method": "alias_membership",
+    "column": "cluster_alias",
+    "level": "cluster",
+    "cross_check": {
+      "method": "label_prefix",
+      "column": "cluster"
+    }
+  },
+  "type_columns": [
+    "class",
+    "subclass",
+    "supertype",
+    "cluster",
+    "neurotransmitter"
+  ],
+  "extra_obs": [
+    {
+      "source": "cells",
+      "column": "high_quality_transfer",
+      "name": "high_quality_transfer"
+    },
+    {
+      "source": "cells",
+      "column": "subclass_confidence_score",
+      "name": "subclass_confidence"
+    }
+  ],
+  "taxonomy": {
+    "membership": {
+      "path": "metadata/WMB-taxonomy/20231215/cluster_to_cluster_annotation_membership.csv",
+      "release": "20231215"
+    },
+    "terms": {
+      "path": "metadata/WMB-taxonomy/20231215/cluster_annotation_term.csv",
+      "release": "20231215"
+    }
+  },
+  "ccf": {
+    "version": "Allen-CCF-2020",
+    "annotation_volume": {
+      "path": "image_volumes/Allen-CCF-2020/20250331/annotation_25.nii.gz",
+      "release": "20250331",
+      "resolution_um": 25
+    },
+    "parcellation_terms": {
+      "release": "20230630",
+      "parcellation": "metadata/Allen-CCF-2020/20230630/parcellation.csv"
+    }
+  },
+  "assumptions": [
+    {
+      "about": "coordinate_space",
+      "statement": "x, y, z in the cell table are native section coordinates; x, y, z in ccf_coordinates.csv are Allen CCF. The two files' x, y, z are different spaces with different axis orders.",
+      "evidence": "cell-positions inspect --coords x y z --parcellation parcellation_index on ccf_coordinates.csv (20,000 cells, 25 µm volume): 93.74% agreement with the file's own parcellation index. The cell table has no parcellation index, so its x, y, z cannot be shown to be CCF; read as (z, y, x) they land 96% in painted voxels (ABCA-1), which is why painted-only evidence is not accepted.",
+      "status": "confirmed"
+    },
+    {
+      "about": "axis_order",
+      "statement": "ccf_coordinates.csv x, y, z are AP, DV, ML in that order.",
+      "evidence": "inspect: (x, y, z) as (AP, DV, ML) agrees 93.74%; the next-best permutation (x, z, y) 13.7%.",
+      "status": "confirmed"
+    },
+    {
+      "about": "units",
+      "statement": "All coordinate columns are in mm.",
+      "evidence": "inspect: the mm reading of the CCF triple agrees 93.74%, the µm reading ~1%. Cell-table ranges: x -0.9-14.5, y 0.5-7.5, z 0.8-5.4, mm-sized for a mouse brain.",
+      "status": "confirmed"
+    },
+    {
+      "about": "coordinate_space",
+      "statement": "In the cell table, z is the section's position along the cutting axis, x and y are in-plane.",
+      "evidence": "inspect --section brain_section_label: z is constant within 100% of sections, x and y within none. z spans 0.8-5.4 mm (sagittal series).",
+      "status": "confirmed"
+    },
+    {
+      "about": "join",
+      "statement": "The cell table and ccf_coordinates.csv join one-to-one on cell_label, read as text.",
+      "evidence": "cell_label is a 39-digit integer: read as a number it loses precision and matches nothing. convert reads it as text, refuses duplicate keys, and records unmatched cells on each side in the manifest.",
+      "status": "confirmed"
+    },
+    {
+      "about": "label_mapping",
+      "statement": "cluster_alias is the WMB taxonomy's alias, mapped to a CS20230722_CLUS accession through the membership table; it is not the cluster number.",
+      "evidence": "Every cell is also mapped by the numeric prefix of the cluster label (cross_check); convert fails on any disagreement. Spot check: alias 704 is CS20230722_CLUS_0709 ('0709 Lamp5 Gaba_1'), alias 1881 is CS20230722_CLUS_1915.",
+      "status": "confirmed"
+    },
+    {
+      "about": "filter",
+      "statement": "No cells are filtered. high_quality_transfer and subclass confidence are carried in obs for consumers to filter on; cells with parcellation_index 0 are kept.",
+      "evidence": "Issue #65: every filter must apply to all types and downstream normalisation needs every cell; filtering on mapping quality is a scoring decision, not a conversion one.",
+      "status": "confirmed"
+    }
+  ]
+}

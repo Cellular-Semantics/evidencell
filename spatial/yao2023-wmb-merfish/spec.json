@@ -1,0 +1,94 @@
+{
+  "spec_version": "0.1",
+  "dataset": {
+    "id": "yao2023-wmb-merfish",
+    "title": "Yao et al. 2023, whole mouse brain MERFISH (Allen), specimen C57BL6J-638850",
+    "doi": "10.1038/s41586-023-06812-z",
+    "species": "NCBITaxon:10090",
+    "taxonomy_id": "CCN20230722",
+    "abc_dataset": "MERFISH-C57BL6J-638850-CCF"
+  },
+  "release_manifests": ["releases/20261201/manifest.json"],
+  "sources": {
+    "cells": {
+      "path": "metadata/MERFISH-C57BL6J-638850-CCF/20231215/views/cell_metadata_with_parcellation_annotation.csv",
+      "release": "20231215"
+    }
+  },
+  "cell_id": { "source": "cells", "column": "cell_label" },
+  "specimen_id": { "source": "cells", "column": "donor_label" },
+  "section_id": { "source": "cells", "column": "brain_section_label" },
+  "spatial": { "source": "cells", "columns": ["x_section", "y_section"], "unit": "mm" },
+  "section_z": { "source": "cells", "column": "z_section", "unit": "mm" },
+  "spatial_ccf": { "source": "cells", "columns": ["x_ccf", "y_ccf", "z_ccf"], "unit": "mm", "missing_value": 0 },
+  "parcellation_index": { "source": "cells", "column": "parcellation_index" },
+  "confidence": { "source": "cells", "column": "average_correlation_score" },
+  "accession": {
+    "source": "cells",
+    "method": "alias_membership",
+    "column": "cluster_alias",
+    "level": "cluster",
+    "cross_check": { "method": "label_prefix", "column": "cluster" }
+  },
+  "type_columns": ["class", "subclass", "supertype", "cluster", "neurotransmitter"],
+  "taxonomy": {
+    "membership": { "path": "metadata/WMB-taxonomy/20231215/cluster_to_cluster_annotation_membership.csv", "release": "20231215" },
+    "terms": { "path": "metadata/WMB-taxonomy/20231215/cluster_annotation_term.csv", "release": "20231215" }
+  },
+  "ccf": {
+    "version": "Allen-CCF-2020",
+    "annotation_volume": {
+      "path": "image_volumes/Allen-CCF-2020/20250331/annotation_25.nii.gz",
+      "release": "20250331",
+      "resolution_um": 25
+    },
+    "parcellation_terms": {
+      "release": "20230630",
+      "parcellation": "metadata/Allen-CCF-2020/20230630/parcellation.csv"
+    }
+  },
+  "assumptions": [
+    {
+      "about": "coordinate_space",
+      "statement": "x_ccf, y_ccf, z_ccf are Allen CCF coordinates; x_reconstructed/y_reconstructed/z_reconstructed are not CCF and are not used.",
+      "evidence": "cell-positions inspect --coords x_ccf y_ccf z_ccf --parcellation parcellation_index (20,000 cells, 25 µm volume): 94.1% agreement with the source parcellation index. The same probe on the *_reconstructed and *_section triples: best reading 1.5% (verdict no_fit).",
+      "status": "confirmed"
+    },
+    {
+      "about": "axis_order",
+      "statement": "x_ccf, y_ccf, z_ccf are AP, DV, ML in that order.",
+      "evidence": "inspect: (x_ccf, y_ccf, z_ccf) as (AP, DV, ML) agrees 94.1%; the next-best permutation (x_ccf, z_ccf, y_ccf) 7.5%.",
+      "status": "confirmed"
+    },
+    {
+      "about": "units",
+      "statement": "All coordinate columns (section, CCF) are in mm.",
+      "evidence": "inspect: the mm reading of the CCF triple agrees 94.1%, the µm reading 1.3% (every cell in voxel 0). Profile ranges: x_section 0.5-10.6, y_section 1.9-8.7, CCF 0.2-12.8, all mm-sized for a mouse brain. The section and CCF columns come from one file and one pipeline.",
+      "status": "confirmed"
+    },
+    {
+      "about": "coordinate_space",
+      "statement": "x_section, y_section are the native in-plane section coordinates; z_section is the section's nominal position along the cutting axis.",
+      "evidence": "inspect --section brain_section_label: z_section is constant within 100% of sections, x_section and y_section within none. Issue #65 lists x/y/z_section as native section space and *_reconstructed as sections aligned to each other.",
+      "status": "confirmed"
+    },
+    {
+      "about": "label_mapping",
+      "statement": "cluster_alias is the WMB taxonomy's own alias, mapped to a CS20230722_CLUS accession through the membership table; it is not the cluster number.",
+      "evidence": "Every cell is also mapped by the numeric prefix of the cluster label (cross_check); convert fails on any disagreement. Spot check: alias 1408 is CS20230722_CLUS_0515 ('0515 DG-PIR Ex IMN_2').",
+      "status": "confirmed"
+    },
+    {
+      "about": "coordinate_space",
+      "statement": "A cell with x_ccf = y_ccf = z_ccf = 0 was not registered; 0, 0, 0 is a placeholder, not a position.",
+      "evidence": "15 cells sit exactly at the CCF origin, the volume's corner and outside the brain; all 15 have parcellation_index 0, and no other cell has any CCF coordinate exactly 0 (cell-positions validate, ccf.placeholder).",
+      "status": "confirmed"
+    },
+    {
+      "about": "filter",
+      "statement": "No cells are filtered; cells with parcellation_index 0 (outside any painted region) are kept.",
+      "evidence": "Issue #65: downstream sampled-volume normalisation needs every cell, and index-0 cells carry real biology (VLMC/ABC overlap).",
+      "status": "confirmed"
+    }
+  ]
+}
