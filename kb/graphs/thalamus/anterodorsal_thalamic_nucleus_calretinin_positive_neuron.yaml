@@ -146,4 +146,118 @@ nodes:
       ATLAS HYPOTHESIS (not evidence; for map-cell-type to test): WMBv1
       cluster 2613 (AD; mean Calb2 4.85 vs 0.68 in 2614; dorsomedial to 2614
       in MERFISH sections) — research/thalamus/spatial_pilot_20261206/.
-edges: []
+  - id: CS20230722_CLUS_2614
+    name: 2614 AD Serpinb7 Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2614
+  - id: CS20230722_CLUS_2613
+    name: 2613 AD Serpinb7 Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2613
+edges:
+  - id: edge_anterodorsal_thalamic_nucleus_calretinin_positive_neuron_to_CS20230722_CLUS_2614
+    lit_type: anterodorsal_thalamic_nucleus_calretinin_positive_neuron
+    taxonomy_type: CS20230722_CLUS_2614
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2614 AD Serpinb7 Glut_1; region_fraction_100um=1.000; strict region_fraction=0.963.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: Glut
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: anterodorsal nucleus of thalamus [UBERON:0002679]
+        node_b_value: Thalamus [MBA:549] count_100um=715 [painted]; Anterodorsal nucleus [MBA:64] count_100um=715 [painted]; medial forebrain bundle system [MBA:991] count_100um=260 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 1.000; strict region_fraction: 0.963; region_evidence: SELF'
+      - property: marker_CR
+        node_a_value: CR — defining marker
+        node_b_value: 'CR: 0.68; cohort_pct 0.125'
+        alignment: APPROXIMATE
+        notes: val=0.68; cohort percentile 0.125; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 4
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:64
+      expression_detail:
+        - gene: CR
+          val: 0.684820436945655
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.125
+      region_fraction: 0.963
+      region_fraction_100um: 1.0
+      region_evidence: SELF
+  - id: edge_anterodorsal_thalamic_nucleus_calretinin_positive_neuron_to_CS20230722_CLUS_2613
+    lit_type: anterodorsal_thalamic_nucleus_calretinin_positive_neuron
+    taxonomy_type: CS20230722_CLUS_2613
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2613 AD Serpinb7 Glut_1; region_fraction_100um=0.842; strict region_fraction=0.654.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: Glut
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: anterodorsal nucleus of thalamus [UBERON:0002679]
+        node_b_value: Thalamus [MBA:549] count_100um=678 [painted]; Anterodorsal nucleus [MBA:64] count_100um=571 [painted]; medial forebrain bundle system [MBA:991] count_100um=458 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.842; strict region_fraction: 0.654; region_evidence: SELF'
+      - property: marker_CR
+        node_a_value: CR — defining marker
+        node_b_value: 'CR: 4.85; cohort_pct 0.667'
+        alignment: CONSISTENT
+        notes: val=4.85; cohort percentile 0.667; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 4
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:64
+      expression_detail:
+        - gene: CR
+          val: 4.84950675870291
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.667
+      region_fraction: 0.654
+      region_fraction_100um: 0.842
+      region_evidence: SELF
