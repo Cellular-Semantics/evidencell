@@ -1,5 +1,5 @@
 const fs = require("fs");
-const { HEX, D, newDeck, card, quote, save } = require("./lib");
+const { THEME, HEX, D, newDeck, card, quote, save } = require("./lib");
 const { atBest, mapped } = require("./common_data");
 
 const { pres, C } = newDeck("Thalamus mapping examples");
@@ -51,18 +51,37 @@ tile(s, 6.3, 4.6, 6.45, "2", "Annotation transfer", `Li et al. 2020 Spp1+ cells 
 tile(s, 6.3, 5.6, 6.45, "3", "Location", "Inside RT in both MERFISH brains, in the middle of the sheet, with the Ecel1 clusters at its rim.", C.accent2, "loc");
 s.addNotes("Mapping: TRN Spp1 core neuron → 1604 RT-ZI Gnb3 Gaba_5, close match, moderate confidence (evidencell KB at df594a38). Expression: atlas mean expression (precomputed_stats_ABC_revision_230821.h5). AT: run at_run_20261117_li2020_trn_spp1ecel1_mmc_wmbv1; the query was log2CPM, so F1 is indicative. Location and position: spatial pilot steps 1 and 2 (Yao 2023 and Zhuang ABCA-1 MERFISH). The other 15 RT clusters are all Ecel1-high: the atlas splits the shell across many clusters.");
 
-// (b) PVT anterior / posterior
+// (b) PVT: where the paper puts each type, and where its atlas cluster sits
 pres.addSection({ title: "PVT" });
 s = pres.addSlide({ masterName: "Content", sectionTitle: "PVT" });
-s.addText("PVT: annotation transfer and position agree front to back", { placeholder: "title" });
-s.addText("The Gao et al. 2023 PVT types land on clusters that sit where the types are described: front or back", { placeholder: "sub" });
-s.addImage({ path: "ex_pvt.png", x: 0.6, y: 1.6, w: 7.6, h: 5.0, altText: "Side view of the PVT near the midline, built from the Yao 2023 coronal sections: clusters 2624 and 2626 (ochre) sit at the front, 2621 (teal) further back.", objectName: "PVT side view" });
-key(s, 0.6, 6.62, HEX.accent3, "2624, 2626", "dot");
-key(s, 2.2, 6.62, HEX.accent2, "2621", "dot");
-s.addText("Each slanted streak is one coronal section (cells within 250 µm of the midline)", { x: 3.5, y: 6.6, w: 4.7, h: 0.35, fontSize: 11, color: C.accent4, margin: 0, valign: "middle", isTextBox: true });
-card(pres, s, C, 8.55, 1.75, 4.2, 1.55, "Front of PVT", ["aPVT and PVT3 land on 2624; PVT4 on 2626 (annotation transfer, Gao et al. 2023)."], C.accent3, "ant", 14);
-card(pres, s, C, 8.55, 3.5, 4.2, 1.15, "Back of PVT", ["pPVT and PVT1 land on 2621."], C.accent2, "post", 14);
-s.addNotes("Side view: CCF anterior–posterior (x, anterior left) against dorsal–ventral (y, dorsal up) for every Yao 2023 cell within 250 µm of the midline; the coronal sections show as slanted streaks. Median CCF AP: 2624/2626 about 5.8 mm, 2621 about 6.5–6.8 mm in both brains (spatial pilot step 2). Labels: the Gao et al. 2023 source label whose annotation-transfer best cluster this is (step 5). The PVT types have no KB mapping edges yet in this snapshot (df594a38).");
+s.addText("PVT: each type lands on a cluster where the paper places it", { placeholder: "title" });
+s.addText("Gao et al. 2023 PVT types, mapped by annotation transfer, against cluster positions in MERFISH", { placeholder: "sub" });
+const hdr = (t) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: C.text1 }, fontSize: 13 } });
+const row = (type, paper, cl, col, where, fill) => [
+  { text: type, options: { bold: true, color: C.text1, fill: { color: fill } } },
+  { text: paper, options: { color: C.text2, fill: { color: fill } } },
+  { text: cl, options: { bold: true, color: col, fill: { color: fill } } },
+  { text: where, options: { color: C.text2, fill: { color: fill } } },
+];
+s.addTable([
+  [hdr("Gao type (marker)"), hdr("Where the paper puts it"), hdr("Lands on"), hdr("Where that cluster sits")],
+  row("PVT4 (Hcrtr1)", "antero-medial", "2626", C.accent3, "front of PVT", HEX.lt2),
+  row("PVT3 (Npffr1)", "antero-lateral", "2624", C.accent3, "front of PVT", "FFFFFF"),
+  row("PVT1 (Esr1)", "posterior, dorsal to ventral", "2621", C.accent2, "back of PVT", HEX.lt2),
+  row("PVT2 (Col12a1)", "ventral edge of posterior PVT", "2639", C.accent1, "below the back of PVT (a CM–IAD cluster)", "FFFFFF"),
+], { x: 0.6, y: 1.65, w: 7.6, colW: [1.75, 2.35, 0.95, 2.55], fontSize: 13, fontFace: THEME.bodyFontFace, rowH: 0.48,
+  margin: [3, 6, 3, 6], border: { type: "none" }, valign: "middle", objectName: "PVT types table" });
+quote(s, C, "PVT4/Hcrtr1 cells were localized more antero-medially (PVT4AM), whereas PVT3/Npffr1 cells were expressed more antero-laterally (PVT3AL). Also, while PVT1/Esr1 cells were located across the dorso-ventral axis of the pPVT (PVT1P), PVT2/Col12a1 cells were restricted to the ventral portion of the pPVT and seemed to have the strongest expression at the bottom ‘edge’ of the pPVT (PVT2edge).",
+  "Gao et al. 2023 (eLife), as quoted in the evidencell KB", { x: 0.6, y: 4.3, w: 7.6, h: 1.75, objectName: "Gao quote" });
+s.addText("Medial vs lateral (PVT4 vs PVT3) is not resolved in MERFISH: both clusters sit within about 150 µm of the midline.",
+  { x: 0.6, y: 5.95, w: 7.6, h: 0.5, fontSize: 12, color: C.accent4, margin: 0, valign: "top", isTextBox: true, objectName: "ML note" });
+s.addImage({ path: "ex_pvt.png", x: 8.55, y: 1.65, w: 4.2, h: 3.0, altText: "Side view of the PVT near the midline from the Yao 2023 sections: 2624/2626 at the front, 2621 further back, 2639 below the back of PVT.", objectName: "PVT side view" });
+key(s, 8.55, 4.75, HEX.accent3, "2624, 2626", "dot");
+key(s, 10.05, 4.75, HEX.accent2, "2621", "dot");
+key(s, 11.3, 4.75, HEX.accent1, "2639", "dot");
+s.addText("Side view near the midline, anterior to the left. Each slanted streak is one coronal section of the Yao 2023 brain.",
+  { x: 8.55, y: 5.15, w: 4.2, h: 0.8, fontSize: 11, color: C.accent4, margin: 0, valign: "top", isTextBox: true, objectName: "side view caption" });
+s.addNotes("Paper positions: Gao et al. 2023 (PMID:36867023), quote_key 251021326_644f9bee (and 251021326_d84aa264 for anterior vs posterior bias). Lands on: the annotation-transfer best cluster for each Gao source label (spatial pilot step 5). Cluster positions: median CCF position of each cluster's registered cells in Yao 2023 and Zhuang ABCA-1 (spatial pilot): 2624/2626 AP about 5.7–5.8 mm, 2621 6.5–6.8 mm, 2639 6.1–6.3 mm and more ventral than 2621 in both brains. 2639 is a CM-IAD-CL-PCN cluster; PVT2edge cells at the bottom edge of posterior PVT may be registered to the nucleus below. Median distance from the midline 120–150 µm for both 2624 and 2626, so the paper's medial vs lateral split is below what this resolves.");
 
 // (c) dLGN interneuron → 0872
 pres.addSection({ title: "dLGN interneuron" });

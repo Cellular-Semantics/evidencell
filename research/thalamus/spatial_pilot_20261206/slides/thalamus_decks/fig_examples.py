@@ -116,15 +116,17 @@ t = ds.types.astype(str)
 h = ds.has_ccf & (np.abs(ds.ccf_um[:, 2] - MID) <= 250)
 ant = h & np.isin(t, ["CS20230722_CLUS_2624", "CS20230722_CLUS_2626"])
 post = h & (t == "CS20230722_CLUS_2621")
+edge = h & (t == "CS20230722_CLUS_2639")
 ap, dv = ds.ccf_um[:, 0], ds.ccf_um[:, 1]
 pts = np.c_[ap[ant | post], dv[ant | post]]
 c = np.median(pts, 0)
 box = (c[0] - 1900, c[0] + 1900, c[1] - 1300, c[1] + 1300)
 inbox = h & (ap > box[0]) & (ap < box[1]) & (dv > box[2]) & (dv < box[3])
-fig, ax = plt.subplots(figsize=(8.2, 5.4), dpi=220)
+fig, ax = plt.subplots(figsize=(7.0, 5.0), dpi=220)
 ax.scatter(ap[inbox], dv[inbox], s=1.2, c=GREY, lw=0, rasterized=True)
 ax.scatter(ap[ant], dv[ant], s=9, c=OCHRE, lw=0, rasterized=True)
 ax.scatter(ap[post], dv[post], s=9, c=TEAL, lw=0, rasterized=True)
+ax.scatter(ap[edge], dv[edge], s=9, c=ACC, lw=0, rasterized=True)
 ax.set_xlim(box[0], box[1]); ax.set_ylim(box[3], box[2])  # anterior left, dorsal up (CCF DV grows ventrally)
 ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
 for sp in ax.spines.values():
