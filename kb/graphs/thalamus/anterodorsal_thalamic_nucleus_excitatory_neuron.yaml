@@ -57,6 +57,17 @@ nodes:
             method: "Epi-Retro-Seq"
             scope: "adult mouse — RSP-projecting cluster 47 annotated as AD"
             quote_key: "258464391_c47aa665"
+          - ref: "https://doi.org/10.1101/2025.09.08.674912"
+            method: "calretinin immunohistochemistry with biotin delineation of ADn; cell counts"
+            scope: "adult mouse ADn — whole population: CR+ cells (27.8%) along the medial aspect, CR- cells densest laterally"
+            quote_key: "282314049_19e050ad"
+            added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261206"
+            notes: "Hijazi et al. 2025, bioRxiv preprint. Places both CR+ (medial) and CR- (lateral) cells within the ADn boundary; the CR+/CR- split is a pending curator decision and Calb2 is not recorded as a marker of this node."
+          - ref: "https://doi.org/10.1101/2023.05.01.538832"
+            method: "Epi-Retro-Seq clusters mapped onto MERFISH"
+            scope: "adult mouse — RSP-projection-enriched AD cluster 47 maps to the dorsal anterior thalamus"
+            quote_key: "258464391_304d09b9"
+            added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261206"
       - id: MBA:254
         label: "Retrosplenial area"
         name_in_source: "retrosplenial cortex (RSC)"
@@ -82,6 +93,11 @@ nodes:
             scope: "mouse — AV and AD form one anterolateral thalamic cluster of inputs to RSP (reported jointly)"
             quote_key: "275580744_c286aae0"
             added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
+          - ref: "https://doi.org/10.1101/2023.05.01.538832"
+            method: "Epi-Retro-Seq (retrograde labelling from RSP + single-cell DNA methylation clustering)"
+            scope: "adult mouse — TH→RSP neurons uniquely enriched in AD cluster 47 (and AV clusters 13, 26)"
+            quote_key: "258464391_c9a12311"
+            added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261206"
       - id: MBA:1037
         label: "Postsubiculum"
         name_in_source: "postsubiculum"
@@ -93,6 +109,28 @@ nodes:
             quote_key: "222415014_223ae163"
             added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
             notes: "The same quote names presubiculum as a reciprocal partner; not recorded as a separate location from this one quote."
+      - id: MBA:1084
+        label: "Presubiculum"
+        name_in_source: "presubiculum"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "https://doi.org/10.1101/2025.09.08.674912"
+            method: "retrograde AAV tracing (ventral presubiculum/parasubiculum injection; Cre-dependent retrograde AAV into dorso-caudal RSC + presubiculum of C1ql2-Cre mice) + CR immunohistochemistry"
+            scope: "adult mouse ADn — ventral PrS/PaS injections label mainly medial CR+ cells (74%); dorso-caudal RSC/PrS injections in C1ql2-Cre label lateral, mainly CR- cells (7.5% CR+)"
+            quote_key: "282314049_32bc04f3"
+            added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261206"
+            notes: "Hijazi et al. 2025, bioRxiv preprint. Both AD subpopulations reach presubiculum-containing injection sites (medial CR+ cells ventral PrS/PaS; lateral CR- C1ql2+ cells dorso-caudal RSC + PrS); injections were not confined to presubiculum. CR+/CR- split is a pending curator decision."
+      - id: MBA:843
+        label: "Parasubiculum"
+        name_in_source: "parasubiculum"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "https://doi.org/10.1101/2025.09.08.674912"
+            method: "retrograde tracing + juxtacellular labelling with CR immunohistochemistry (summarised in Discussion)"
+            scope: "adult mouse ADn — CR+ (medial) subpopulation preferentially targets ventral retrohippocampal areas (presubiculum, parasubiculum); CR- cells target dorsal RSC"
+            quote_key: "282314049_5111a21c"
+            added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261206"
+            notes: "Hijazi et al. 2025, bioRxiv preprint. Concerns the CR+ subpopulation (~28% of AD); the same quote gives dorsal RSC as the CR- subpopulation's target. CR+/CR- split is a pending curator decision."
       - id: MBA:31
         label: "Anterior cingulate area"
         name_in_source: "anterior cingulate cortex (ACC)"
@@ -196,8 +234,10 @@ nodes:
       description: >
         In vivo: the anterodorsal nucleus contains head-direction cells — more
         prominently than the anteroventral nucleus — which signal heading
-        independent of location. No intrinsic (slice) electrophysiology
-        reported.
+        independent of location. Slice (whole-cell, mouse): calretinin CR+ and CR-
+        cells share passive properties, but CR+ cells have broader action
+        potentials, fewer spikes per rebound burst and a lower maximum firing
+        frequency (Hijazi et al. 2025, preprint).
       sources:
         - ref: "PMID:25195980"
           method: "review (in vivo single-unit recording literature)"
@@ -229,6 +269,12 @@ nodes:
           scope: "mouse ADN — high percentage of HD neurons"
           quote_key: "247765871_4eddcf8f"
           added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
+        - ref: "https://doi.org/10.1101/2025.09.08.674912"
+          method: "ex vivo whole-cell patch clamp, CR+ vs CR- cells identified post hoc"
+          scope: "adult mouse ADn slices — similar passive properties (RMP, sag, input resistance); CR+ cells have broader APs, fewer burst spikes and lower maximum firing frequency than CR- cells"
+          quote_key: "282314049_fb9650c2"
+          added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261206"
+          notes: "Hijazi et al. 2025, bioRxiv preprint. First intrinsic (slice) electrophysiology on this node: AD neurons are heterogeneous, CR+ (medial, ~28%) vs CR- (lateral). CR+/CR- split is a pending curator decision."
     morphology:
       description: >
         Dendrites: AD neurons extend their dendritic arbor asymmetrically, in
@@ -257,6 +303,12 @@ nodes:
           scope: "mouse — ADAV axons and terminal arbors laminate in the uppermost sublamina of RSG layer 1 (AD and AV labelled together)"
           quote_key: "221823772_bc42661a"
           added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261204"
+        - ref: "https://doi.org/10.1101/2025.09.08.674912"
+          method: "juxtacellular labelling of single HD cells in vivo, axon tracing + CR immunohistochemistry"
+          scope: "adult mouse ADn — three axonal projection patterns: type I (mainly CR-; TRN and cortical collaterals), type II (CR-; also DMS), type III (CR+, dorsomedial ADn)"
+          quote_key: "282314049_d2ea93da"
+          added_by: "evidence_extraction_anterodorsal_thalamic_nucleus_excitatory_neuron_20261206"
+          notes: "Hijazi et al. 2025, bioRxiv preprint. 13 of 40 labelled cells had axons followed; axons not traced to final targets. CR+/CR- split is a pending curator decision."
     cl_mapping:
       cl_term:
         id: CL:4023068

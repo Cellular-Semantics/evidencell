@@ -1,0 +1,35 @@
+{
+  "node_id": "anterodorsal_thalamic_nucleus_excitatory_neuron",
+  "summaries_read": 8,
+  "skipped_excluded": 0,
+  "skipped_duplicate_ref": 0,
+  "skipped_low_relevance": 0,
+  "skipped_redundant": 1,
+  "entries_written": 7,
+  "fields_populated": [
+    "anatomical_location[UBERON:0002679 SOMA].sources",
+    "anatomical_location[MBA:254 AXON_TARGET].sources",
+    "anatomical_location[MBA:1084 AXON_TARGET].sources (new entry)",
+    "anatomical_location[MBA:843 AXON_TARGET].sources (new entry)",
+    "electrophysiology.sources",
+    "morphology.sources"
+  ],
+  "fields_with_no_evidence": ["nt_type.sources", "synonyms", "defining_markers (Calb2 deliberately not added per curator)", "at_source_sets"],
+  "synonyms_found": ["ADn (abbreviation, not recorded)"],
+  "reference_store": "references/thalamus",
+  "entries": [
+    {"index": 0, "source_corpus_id": "282314049", "ref": "https://doi.org/10.1101/2025.09.08.674912", "field": "anatomical_location[UBERON:0002679 SOMA].sources", "quote_key": "282314049_19e050ad"},
+    {"index": 1, "source_corpus_id": "282314049", "ref": "https://doi.org/10.1101/2025.09.08.674912", "field": "anatomical_location[MBA:843 Parasubiculum AXON_TARGET].sources (new location)", "quote_key": "282314049_5111a21c"},
+    {"index": 2, "source_corpus_id": "282314049", "ref": "https://doi.org/10.1101/2025.09.08.674912", "field": "anatomical_location[MBA:1084 Presubiculum AXON_TARGET].sources (new location)", "quote_key": "282314049_32bc04f3"},
+    {"index": 3, "source_corpus_id": "282314049", "skipped": "redundant: CR+ ADn cells within AD and Kapustina's Calb2 exclusion already carried by entries 0/1; 32% of labelled HD cells CR+ adds nothing on node fields; human tau vulnerability is out of scope for this mouse node"},
+    {"index": 4, "source_corpus_id": "282314049", "ref": "https://doi.org/10.1101/2025.09.08.674912", "field": "electrophysiology.sources", "quote_key": "282314049_fb9650c2"},
+    {"index": 5, "source_corpus_id": "282314049", "ref": "https://doi.org/10.1101/2025.09.08.674912", "field": "morphology.sources", "quote_key": "282314049_d2ea93da"},
+    {"index": 6, "source_corpus_id": "258464391", "ref": "https://doi.org/10.1101/2023.05.01.538832", "field": "anatomical_location[MBA:254 Retrosplenial area AXON_TARGET].sources", "quote_key": "258464391_c9a12311", "notes": "Shorter substring of the passage already stored as 258464391_c47aa665 (on SOMA); new key, different field."},
+    {"index": 7, "source_corpus_id": "258464391", "ref": "https://doi.org/10.1101/2023.05.01.538832", "field": "anatomical_location[UBERON:0002679 SOMA].sources", "quote_key": "258464391_304d09b9"}
+  ],
+  "follow_ups": [
+    "electrophysiology.description still says 'No intrinsic (slice) electrophysiology reported'; now outdated by 282314049_fb9650c2 (left unedited: append-only task).",
+    "morphology.description could mention the type I/II/III axonal projection patterns (Hijazi 2025).",
+    "Calb2/calretinin CR+/CR- subtype split remains a curator decision; no marker added."
+  ]
+}
