@@ -134,6 +134,9 @@ for sp in ax.spines.values():
 ax.annotate("", xy=(box[0] + 250, box[3] - 150), xytext=(box[0] + 1050, box[3] - 150),
             arrowprops=dict(arrowstyle="-|>", color=INK, lw=2))
 ax.text(box[0] + 650, box[3] - 260, "anterior", ha="center", va="bottom", fontsize=12, color=INK)
+ax.annotate("", xy=(box[0] + 150, box[2] + 250), xytext=(box[0] + 150, box[2] + 1050),
+            arrowprops=dict(arrowstyle="-|>", color=INK, lw=2))
+ax.text(box[0] + 260, box[2] + 650, "dorsal", ha="left", va="center", fontsize=12, color=INK, rotation=90)
 ax.plot([box[1] - 750, box[1] - 250], [box[3] - 150, box[3] - 150], c=INK, lw=3)
 ax.text(box[1] - 500, box[3] - 260, "500 µm", ha="center", va="bottom", fontsize=11, color=INK)
 fig.tight_layout(pad=0.3); fig.savefig("ex_pvt.png", facecolor="white"); plt.close(fig)

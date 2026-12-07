@@ -26,9 +26,24 @@ const key = (s, x, y, col, label, kind) => {
   s.addText(label, { x: x + 0.36, y, w: 3.2, h: 0.3, fontSize: 12, color: C.text2, margin: 0, valign: "middle", isTextBox: true });
 };
 
+// (0) AD → 2614: mapping a discrete type
+pres.addSection({ title: "Discrete domain" });
+let s = pres.addSlide({ masterName: "Content", sectionTitle: "Discrete domain" });
+s.addText("Anterodorsal → 2614: a discrete domain that fills the nucleus", { placeholder: "title" });
+s.addText("A cluster's domain is found from its own cells in each MERFISH section, then compared with the nucleus as registered", { placeholder: "sub" });
+s.addImage({ path: "ex_ad.png", x: 0.6, y: 1.6, w: 6.4, h: 4.75, altText: "One coronal section of the Yao 2023 MERFISH brain: cluster 2614 cells (dark) form a compact domain (orange outline) that lies within the anterodorsal nucleus as registered (ochre outline).", objectName: "AD section" });
+key(s, 0.6, 6.45, HEX.dk1, "2614 cells", "dot");
+key(s, 2.3, 6.45, HEX.accent1, "its domain", "line");
+key(s, 3.95, 6.45, HEX.accent3, "AD as registered", "line");
+tile(s, 7.4, 1.75, 5.35, "D", "Discrete domain", "93% of 2614's cells sit in compact patches; 91% of the cells in its domain are registered to AD.", C.accent2, "dom");
+tile(s, 7.4, 3.05, 5.35, "M", "Markers", "Htr2a and C1ql2, the classical AD markers, are both expressed in 2614.", C.accent2, "mk");
+tile(s, 7.4, 4.35, 5.35, "AT", "Annotation transfer", "Kapustina et al. 2024 AD cells land on 2614: F1 0.97.", C.accent2, "at");
+card(pres, s, C, 7.4, 5.55, 5.35, 1.2, "Reading", ["Location, markers and annotation transfer all pick the same cluster."], C.text1, "read", 13);
+s.addNotes("Discrete domain (thalamus-colocation report 4): the cluster's share of all cells, smoothed over 50 µm in each section's own coordinates; the domain is where that share is at least half its typical value. 2614: 93% of cells in the domain; purity 0.91 (cells inside the domain registered to AD). Markers: node anterodorsal_thalamic_nucleus_excitatory_neuron, Htr2a 3.38 and C1ql2 9.09 on 2614 (KB edge property comparisons). AT: run at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1, source AD, F1 0.97, coverage 0.95, purity 1.00 (spatial pilot step 5). The KB edge is not yet scored by gen-report.");
+
 // (a) TRN Spp1 core → 1604
 pres.addSection({ title: "TRN core" });
-let s = pres.addSlide({ masterName: "Content", sectionTitle: "TRN core" });
+s = pres.addSlide({ masterName: "Content", sectionTitle: "TRN core" });
 s.addText("TRN Spp1 core → cluster 1604: three lines of evidence agree", { placeholder: "title" });
 s.addText("Whole Mouse Brain taxonomy, thalamic reticular nucleus (RT) clusters", { placeholder: "sub" });
 s.addImage({ path: "ex_trn.png", x: 0.6, y: 1.6, w: 5.3, h: 4.8, altText: "One coronal section of the Yao 2023 MERFISH brain through the reticular nucleus: cluster 1604 cells (teal) fill the middle of the RT sheet, the other RT clusters (ochre) its rim and ventral end.", objectName: "TRN section" });
@@ -82,6 +97,38 @@ key(s, 11.3, 4.75, HEX.accent1, "2639", "dot");
 s.addText("Side view near the midline, anterior to the left. Each slanted streak is one coronal section of the Yao 2023 brain.",
   { x: 8.55, y: 5.15, w: 4.2, h: 0.8, fontSize: 11, color: C.accent4, margin: 0, valign: "top", isTextBox: true, objectName: "side view caption" });
 s.addNotes("Paper positions: Gao et al. 2023 (PMID:36867023), quote_key 251021326_644f9bee (and 251021326_d84aa264 for anterior vs posterior bias). Lands on: the annotation-transfer best cluster for each Gao source label (spatial pilot step 5). Cluster positions: median CCF position of each cluster's registered cells in Yao 2023 and Zhuang ABCA-1 (spatial pilot): 2624/2626 AP about 5.7–5.8 mm, 2621 6.5–6.8 mm, 2639 6.1–6.3 mm and more ventral than 2621 in both brains. 2639 is a CM-IAD-CL-PCN cluster; PVT2edge cells at the bottom edge of posterior PVT may be registered to the nucleus below. Median distance from the midline 120–150 µm for both 2624 and 2626, so the paper's medial vs lateral split is below what this resolves.");
+
+// (b2) PVT: the paper's markers peak on the same clusters
+const PM = JSON.parse(fs.readFileSync(__dirname + "/pvt_markers.json", "utf8"));
+pres.addSection({ title: "PVT markers" });
+s = pres.addSlide({ masterName: "Content", sectionTitle: "PVT markers" });
+s.addText("PVT: each type's markers peak on the cluster it maps to", { placeholder: "title" });
+s.addText("Mean expression in the atlas of the markers recorded for each Gao et al. 2023 type, on the four clusters", { placeholder: "sub" });
+const CLS = ["2626", "2624", "2621", "2639"];
+const TYPES = [["pvt4_gao2023_neuron", "PVT4", "2626"], ["pvt3_gao2023_neuron", "PVT3", "2624"], ["pvt1_gao2023_neuron", "PVT1", "2621"], ["pvt2_gao2023_neuron", "PVT2", "2639"]];
+const blend = (f) => { const a = [0xff, 0xff, 0xff], b = [0x1b, 0x99, 0x8b]; return a.map((x, i) => Math.round(x + (b[i] - x) * f).toString(16).padStart(2, "0")).join("").toUpperCase(); };
+const head = (t) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: C.text1 }, align: "center" } });
+const rows = [[head("Type"), head("Marker"), ...CLS.map(head)]];
+TYPES.forEach(([id, name, own]) => {
+  const v = PM[id].values;
+  PM[id].markers.forEach((g, i) => {
+    const vals = CLS.map((c) => v["CS20230722_CLUS_" + c][g]);
+    const mx = Math.max(...vals);
+    rows.push([
+      { text: i === 0 ? `${name} → ${own}` : "", options: { bold: true, color: C.text1 } },
+      { text: g, options: { italic: true, color: C.text2 } },
+      ...vals.map((x, j) => ({ text: x.toFixed(1), options: { align: "center", fill: { color: blend(Math.min(x / mx, 1) * 0.85) },
+        color: x / mx > 0.6 ? C.background1 : C.text1, bold: CLS[j] === own } })),
+    ]);
+  });
+});
+s.addTable(rows, { x: 0.6, y: 1.65, w: 7.6, colW: [1.7, 1.5, 1.1, 1.1, 1.1, 1.1], fontSize: 13, fontFace: THEME.bodyFontFace,
+  rowH: 0.42, margin: [2, 6, 2, 6], border: { type: "solid", pt: 0.5, color: "FFFFFF" }, valign: "middle", objectName: "PVT marker table" });
+tile(s, 8.6, 1.75, 4.15, "1", "Front", "Hcrtr1 and Npsr1 (PVT4) peak on 2626; Npffr1 (PVT3) on 2624. Insrr is shared by the two front clusters.", C.accent3, "front");
+tile(s, 8.6, 3.2, 4.15, "2", "Back", "Esr1 and Drd2 (PVT1) peak on 2621.", C.accent2, "back");
+tile(s, 8.6, 4.4, 4.15, "3", "Ventral edge", "Col12a1, Pde3a and Calb1 (PVT2) peak on 2639: markers and position agree, though the atlas files 2639 under CM–IAD.", C.accent1, "edge");
+s.addText("Shading: each row scaled to its highest value. Bold: the cluster that type maps to.", { x: 0.6, y: 6.45, w: 7.6, h: 0.35, fontSize: 11, color: C.accent4, margin: 0, isTextBox: true, objectName: "table note" });
+s.addNotes("Expression: TaxonomyDB.expression (precomputed_stats_ABC_revision_230821.h5), mean per cluster, markers pinned by each node's NCBI Gene IDs. Markers are those recorded on the KB nodes (the paper's ISH-validated sets, plus Calb1 for PVT2). Mapping: annotation-transfer best cluster per Gao source label (spatial pilot step 5); PVT1, PVT3 and PVT4 also have Stage B edges on the pilot branch (step 3), with these markers CONSISTENT and marker-based discovery rank 1. PVT2 has no edge yet.");
 
 // (c) dLGN interneuron → 0872
 pres.addSection({ title: "dLGN interneuron" });
