@@ -36,10 +36,10 @@ key(s, 0.6, 6.45, HEX.dk1, "2614 cells", "dot");
 key(s, 2.3, 6.45, HEX.accent1, "its domain", "line");
 key(s, 3.95, 6.45, HEX.accent3, "AD as registered", "line");
 tile(s, 7.4, 1.75, 5.35, "D", "Discrete domain", "93% of 2614's cells sit in compact patches; 91% of the cells in its domain are registered to AD.", C.accent2, "dom");
-tile(s, 7.4, 3.05, 5.35, "M", "Markers", "Htr2a and C1ql2, the classical AD markers, are both expressed in 2614.", C.accent2, "mk");
+tile(s, 7.4, 3.05, 5.35, "M", "Markers", "Htr2a and C1ql2, the classical AD markers, are differentially expressed in 2614 against AV and the rest of the thalamus, but not against the other AD cluster, 2613.", C.accent2, "mk");
 tile(s, 7.4, 4.35, 5.35, "AT", "Annotation transfer", "Kapustina et al. 2024 AD cells land on 2614: F1 0.97.", C.accent2, "at");
-card(pres, s, C, 7.4, 5.55, 5.35, 1.2, "Reading", ["Location, markers and annotation transfer all pick the same cluster."], C.text1, "read", 13);
-s.addNotes("Discrete domain (thalamus-colocation report 4): the cluster's share of all cells, smoothed over 50 µm in each section's own coordinates; the domain is where that share is at least half its typical value. 2614: 93% of cells in the domain; purity 0.91 (cells inside the domain registered to AD). Markers: node anterodorsal_thalamic_nucleus_excitatory_neuron, Htr2a 3.38 and C1ql2 9.09 on 2614 (KB edge property comparisons). AT: run at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1, source AD, F1 0.97, coverage 0.95, purity 1.00 (spatial pilot step 5). The KB edge is not yet scored by gen-report.");
+card(pres, s, C, 7.4, 5.55, 5.35, 1.2, "Reading", ["Location and markers place it in AD; annotation transfer picks 2614 of the two AD clusters."], C.text1, "read", 13);
+s.addNotes("Discrete domain (thalamus-colocation report 4): the cluster's share of all cells, smoothed over 50 µm in each section's own coordinates; the domain is where that share is at least half its typical value. 2614: 93% of cells in the domain; purity 0.91 (cells inside the domain registered to AD). Markers: node anterodorsal_thalamic_nucleus_excitatory_neuron, Htr2a 3.38 and C1ql2 9.09 on 2614 (KB edge property comparisons). DE (CAP on demand, run de_run_20261206_wmb_th_atn_clusters_2613_2614_2615_2616, TH Glut partition): C1ql2 rank 1 by score vs the rest, 2 and 5 vs AV 2616 and 2615; Htr2a rank 7 by logFC vs the rest, 13 and 20 vs AV 2615 and 2616; neither separates 2614 from AD 2613. Annotation transfer is what picks 2614 over 2613. AT: run at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1, source AD, F1 0.97, coverage 0.95, purity 1.00 (spatial pilot step 5). The KB edge is not yet scored by gen-report.");
 
 // (a) TRN Spp1 core → 1604
 pres.addSection({ title: "TRN core" });
