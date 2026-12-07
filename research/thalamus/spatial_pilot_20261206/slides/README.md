@@ -50,3 +50,15 @@ converted data (`uv run --with "cell-positions @ …pkg-cell-positions--v0.4.0�
   `evidencell_wt/spatial-cell-positions/conf/spatial`.
 - **Taxonomy DB.** `extract.py` reads the pilot worktree's
   `kb/taxonomy/CCN20230722/CCN20230722.db`.
+
+## `registration_shift/` → `registration_shift_thalamus.pptx` (4 slides)
+
+Replaces slide 2 of the discrete-domain deck. Two cases drawn before and after one common
+shift over the registered CCF nuclei, each with a shift key (every domain's own best move from
+one origin) and purity per domain; then the two-brain check of the one-brain verdicts.
+
+- `fig_cases.py`: `case_{1,2}.png` and `key_{1,2}.png`, plus `cases.json`. Reads atlas-skills
+  `results/r5_shift.json` and the converted data; run with the atlas-skills cell-positions project
+  (`uv run --project …/packages/cell-positions --with matplotlib python fig_cases.py`).
+- `quant.py`: `quant.json` from `../inputs/r5_validate.json` and `../inputs/r5_shift.json`.
+- `build.js` via `build.sh build.js registration_shift_thalamus.pptx`.
