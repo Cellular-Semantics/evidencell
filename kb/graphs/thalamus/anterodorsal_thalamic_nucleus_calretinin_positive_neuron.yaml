@@ -1,0 +1,149 @@
+# Calretinin-positive medial AD neuron — thalamus
+# Source: Hijazi et al. 2025 (bioRxiv, DOI 10.1101/2025.09.08.674912)
+# Created: 2026-12-06 (split of anterodorsal_thalamic_nucleus_excitatory_neuron)
+# Property assertions reference quotes in references/thalamus/
+
+name: "Calretinin-positive Medial AD Neuron"
+description: >
+  Evidence graph component for the calretinin-positive (CR+) subpopulation of
+  anterodorsal thalamic nucleus (AD) neurons, medial in AD, described by
+  Hijazi et al. 2025. Subtype of the AD excitatory projection neuron;
+  its calretinin-negative lateral counterpart is
+  anterodorsal_thalamic_nucleus_calretinin_negative_neuron.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+  id: NCBITaxon:10090
+  label: Mus musculus
+  name_in_source: "mouse"
+creation_date: "2026-12-06"
+nodes:
+  - id: anterodorsal_thalamic_nucleus_calretinin_positive_neuron
+    name: "Calretinin-positive medial anterodorsal thalamic nucleus (AD) neuron"
+    definition_basis: CLASSICAL_MULTIMODAL
+    species:
+      id: NCBITaxon:10090
+      label: Mus musculus
+      name_in_source: mouse
+    subtype_of:
+      - parent: anterodorsal_thalamic_nucleus_excitatory_neuron
+        kind: DEFINITIONAL
+        confidence: MODERATE
+        sources:
+          - ref: "https://doi.org/10.1101/2025.09.08.674912"
+            method: "calretinin immunohistochemistry with biotin delineation of ADn; cell counts"
+            scope: "adult mouse ADn — CR+ cells (27.8% of ADn) lie within the ADn boundary, along its medial aspect"
+            quote_key: "282314049_19e050ad"
+    anatomical_location:
+      - id: UBERON:0002679
+        label: anterodorsal nucleus of thalamus
+        name_in_source: "medial aspect of the ADn"
+        compartment: SOMA
+        sources:
+          - ref: "https://doi.org/10.1101/2025.09.08.674912"
+            method: "calretinin immunohistochemistry with biotin delineation of ADn; cell counts"
+            scope: "adult mouse ADn — CR+ cells along the medial aspect, adjacent to the stria medullaris; the medial CR+ band extends ventrally into IAD"
+            quote_key: "282314049_19e050ad"
+      - id: MBA:1084
+        label: "Presubiculum"
+        name_in_source: "presubiculum"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "https://doi.org/10.1101/2025.09.08.674912"
+            method: "retrograde AAV injected into ventral presubiculum and parasubiculum + CR immunohistochemistry"
+            scope: "adult mouse — retrogradely labelled ADn cells mainly medial; 74% (81/109) CR+ (3 sections, 1 mouse)"
+            quote_key: "282314049_32bc04f3"
+          - ref: "https://doi.org/10.1101/2025.09.08.674912"
+            method: "retrograde tracing + juxtacellular labelling (summarised in Discussion)"
+            scope: "adult mouse ADn — CR+ subpopulation preferentially targets ventral retrohippocampal areas"
+            quote_key: "282314049_5111a21c"
+      - id: MBA:843
+        label: "Parasubiculum"
+        name_in_source: "parasubiculum"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "https://doi.org/10.1101/2025.09.08.674912"
+            method: "retrograde AAV injected into ventral presubiculum and parasubiculum + CR immunohistochemistry"
+            scope: "adult mouse — retrogradely labelled ADn cells mainly medial; 74% (81/109) CR+ (3 sections, 1 mouse)"
+            quote_key: "282314049_32bc04f3"
+            notes: "The injections targeted presubiculum and parasubiculum together; the quote does not separate the two."
+          - ref: "https://doi.org/10.1101/2025.09.08.674912"
+            method: "retrograde tracing + juxtacellular labelling (summarised in Discussion)"
+            scope: "adult mouse ADn — CR+ subpopulation preferentially targets ventral retrohippocampal areas"
+            quote_key: "282314049_5111a21c"
+    defining_markers:
+      - name_in_source: CR
+        symbol: Calb2
+        ncbi_gene_id: "NCBIGene:12308"
+        sources:
+          - ref: "https://doi.org/10.1101/2025.09.08.674912"
+            marker_type: PROTEIN
+            method: "juxtacellular labelling of recorded HD cells + calretinin immunohistochemistry"
+            scope: "adult mouse ADn, awake head-fixed recordings"
+            comparator: "lateral cells of the [anterodorsal nucleus of thalamus](UBERON:0002679)"
+            quote_key: "282314049_564d9f7e"
+            notes: "The paper defines CR as the Calb2 product ('Calb2-expressing cells (for CR)', quote 282314049_3169a6ef); the name CR alone is ambiguous between genes. CR forms a mediolateral gradient: weakly CR+ cells intermingle with CR- cells."
+          - ref: "https://doi.org/10.1101/2025.09.08.674912"
+            marker_type: PROTEIN
+            method: "calretinin immunohistochemistry with biotin delineation of ADn; cell counts"
+            scope: "adult mouse ADn, n=3 mice — 27.8% of ADn cells CR+"
+            comparator: "the rest of the [anterodorsal nucleus of thalamus](UBERON:0002679)"
+            quote_key: "282314049_19e050ad"
+    electrophysiology:
+      description: >
+        In vivo (awake mice, passive rotation), CR+ head-direction cells have
+        narrower directional tuning than CR- cells. In slices, CR+ and CR-
+        cells share passive properties (resting potential, sag, input
+        resistance), but CR+ cells have broader action potentials, fewer
+        spikes per rebound burst and a lower maximum firing frequency.
+      sources:
+        - ref: "https://doi.org/10.1101/2025.09.08.674912"
+          method: "in vivo extracellular recording + juxtacellular labelling, CR immunohistochemistry"
+          scope: "adult mouse ADn HD cells, CR+ vs CR-"
+          quote_key: "282314049_b33a2158"
+        - ref: "https://doi.org/10.1101/2025.09.08.674912"
+          method: "ex vivo whole-cell patch clamp, CR identified post hoc"
+          scope: "adult mouse ADn slices, n=8 CR+ vs 22 CR- cells"
+          quote_key: "282314049_fb9650c2"
+    morphology:
+      description: >
+        Axon pattern "type III": CR+ cells in dorsomedial AD with a projection
+        pattern unlike the mainly CR- type I and II cells (which form
+        collaterals in the thalamic reticular nucleus and cortex). Based on
+        two labelled cells.
+      sources:
+        - ref: "https://doi.org/10.1101/2025.09.08.674912"
+          method: "juxtacellular labelling of single HD cells in vivo, axon tracing + CR immunohistochemistry"
+          scope: "adult mouse ADn — type III cells CR+, dorsomedial"
+          quote_key: "282314049_d2ea93da"
+          notes: "Type III cells are a subset of the CR+ population, not all of it; most CR+ cells' axon patterns are not described. The paper names them tortuosa HD cells (twisted dendrites, descending axons avoiding the TRN); that passage is not in the store."
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: thalamic excitatory neuron
+        name_in_source: thalamic excitatory neuron
+      mapping_type: BROAD
+      mapping_notes: "As for the AD parent: no nucleus-specific or calretinin-specific thalamic CL term; broad parent only."
+    definition_references:
+      - "https://doi.org/10.1101/2025.09.08.674912"
+    notes: >
+      DEFINITION: AD neurons immunoreactive for calretinin (CR, Calb2), medial
+      in AD, which preferentially project to ventral retrohippocampal areas
+      (presubiculum, parasubiculum). One source, a preprint (Hijazi et al.
+      2025). The paper itself cautions that calretinin expression alone is
+      insufficient to define cell types; CR is a gradient, and weakly CR+
+      cells intermingle with CR- cells.
+      C1QL2: 26% of CR+ cells lacked C1ql2 immunoreactivity (quote
+      282314049_32bc04f3), so the AD parent's C1ql2 marker holds for most
+      but not all of this subtype.
+      KAPUSTINA 2024 excluded Calb2-expressing cells from its AD
+      classification (quote 282314049_3169a6ef), so Kapustina's AD
+      (GEO:GSE227627) is expected to sample mostly the CR- subtype; no
+      at_source_sets entry is recorded here.
+      ATLAS HYPOTHESIS (not evidence; for map-cell-type to test): WMBv1
+      cluster 2613 (AD; mean Calb2 4.85 vs 0.68 in 2614; dorsomedial to 2614
+      in MERFISH sections) — research/thalamus/spatial_pilot_20261206/.
+edges: []
