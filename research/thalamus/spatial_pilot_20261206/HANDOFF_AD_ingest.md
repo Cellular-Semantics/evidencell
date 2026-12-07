@@ -34,7 +34,7 @@ interneuron node. Check `references/thalamus/` before ingesting it again.
    `anterodorsal_thalamic_nucleus_excitatory_neuron`, using the passages in
    `lit_ad_projection/` (raw responses in `raw/`; regenerate with
    `search.py`). Its subagent steps must be dispatched, not run inline. Write
-   node content from the schema slices (`just schema-subset`). Quote keys must
+   node content following the schema as desecibed the schema slices (`just schema-subset`). Quote keys must
    come out of the ingest, never be made up.
 3. **Claims to look for**, verbatim from each paper's own text:
    - **282314049:**
@@ -67,5 +67,4 @@ interneuron node. Check `references/thalamus/` before ingesting it again.
 
 - **Kapustina 2024's reference list:** the API returns none, so get it from the paper itself.
 - **Epi-Retro-Seq data:** snmC-seq with predicted expression. Find the accession in the published version's data-availability section. Then check whether AD cluster 47's predicted expression matches 2614 (low Calb2, plus the genes that separate 2614 from 2613).
-- **Slide 1 of `thalamus_example_slides`:** update it once the sources are in the KB (build sources in `slides/thalamus_decks/`).
 - **Issue #367, item 9:** this work.
