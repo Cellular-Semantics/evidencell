@@ -82,3 +82,29 @@ To close the gap, look for data pairing retrograde labelling with
 transcriptomes or in situ hybridisation (retro-seq, Epi-Retro-Seq, tracing with
 FISH for C1ql2, Htr2a or the genes that separate 2613 from 2614).
 `lit_ad_projection/` holds the search for such data.
+
+### Search result (lit_ad_projection/; leads only, not yet in the KB)
+
+A literature search turned up two leads that tie AD's projections to cell-level
+identity. Both passages were checked in the raw API responses.
+
+- **"Granularity of thalamic head direction cells"** (S2 corpus 282314049).
+  - Single AD head-direction cells were labelled juxtacellularly, immunostained for calretinin (CR, Calb2), and their axons followed.
+  - CR+ cells in medial AD project to the presubiculum and parasubiculum; CR− cells in lateral AD project to dorsal RSC. This matches Hintiryan 2025's medial and lateral AD domains.
+  - It notes that Kapustina 2024 excluded Calb2-expressing cells from AD.
+- **Epi-Retro-Seq** (S2 corpus 258464391). Retrogradely labelled TH→RSP neurons fall in one molecular AD cluster (cluster 47). The snippets don't name its marker genes.
+
+The atlas fits the calretinin split:
+- Calb2 is 4.85 in 2613 and 0.68 in 2614 (atlas mean), and is differentially expressed for 2613 against 2614 (#31 by logFC, 3.1; run de_run_20261206_wmb_th_atn_clusters_2613_2614_2615_2616).
+- Kapustina's AD, with Calb2+ cells excluded, lands on 2614 (annotation transfer F1 0.97).
+
+**Hypothesis:**
+- 2614 is calretinin-negative lateral AD, projecting to dorsal RSC;
+- 2613 is calretinin-positive medial AD, projecting to the presubiculum and parasubiculum.
+
+Position doesn't settle it: 2613 is slightly more medial than 2614 in Yao, but not in ABCA-1. The AD node's axon targets (RSC, postsubiculum, ACC) would then belong partly to each cluster.
+
+**Next, through the standard ingest path only:**
+1. Ingest 282314049 and 258464391 into `references/thalamus/`.
+2. Extract their quotes with the evidence-extraction workflow, writing to the AD node from the schema slices (`just schema-subset`).
+3. Then decide whether AD should split into two subtypes, with calretinin (Calb2) as the distinguishing marker.
