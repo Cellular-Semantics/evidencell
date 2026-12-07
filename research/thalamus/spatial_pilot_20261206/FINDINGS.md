@@ -59,3 +59,26 @@ research on markers. The cases:
 - the aPVT location-gate failures;
 - the Ecel1 shell split across many clusters;
 - AV and AM, whose nodes have no or few markers.
+
+## Open question: what ties AD's projections to an atlas type?
+
+The AD node, "Anterodorsal thalamic nucleus (AD) excitatory projection neuron",
+gets "projection" from tract tracing recorded as axon targets:
+- retrograde tracing from retrosplenial cortex (PMID:35330554, PMID:39814996; review PMID:30833890);
+- AD connections with the postsubiculum, from a review (PMID:33069688);
+- rabies tracing from ACC (PMID:35240879).
+
+All of these label cells by nucleus. No source in the KB pairs a projection
+label with C1ql2, Htr2a or another cell-level marker. The Htr2a source
+(PMID:40957902) puts anterior-thalamic input to retrosplenial cortex and AD's
+high Htr2a in one passage, but at the level of the nucleus. So the mapping to
+2614 rests on location, markers, DE and annotation transfer, while the
+projection identity is inherited from AD as a whole. That matters because the
+atlas has two AD clusters (2613, 2614), and the node records connectional
+domains within AD (Hintiryan 2025) and graded transcriptional variation
+(Kapustina 2024).
+
+To close the gap, look for data pairing retrograde labelling with
+transcriptomes or in situ hybridisation (retro-seq, Epi-Retro-Seq, tracing with
+FISH for C1ql2, Htr2a or the genes that separate 2613 from 2614).
+`lit_ad_projection/` holds the search for such data.
