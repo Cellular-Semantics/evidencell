@@ -1,0 +1,221 @@
+id: de_run_20261206_wmb_th_atn_clusters_2613_2614_2615_2616
+record_type: DifferentialExpressionRun
+kind: DIFFERENTIAL_EXPRESSION
+tool: cap-client 0.4.0 (cap degs)
+taxonomy_id: CCN20230722
+scope:
+  dataset_accession: https://celltype.info/project/803/dataset/2365
+  dataset_name: Whole Mouse Brain Taxonomy, Thalamic excitatory neurons
+cell_sets:
+- id: cl2613
+  kind: LABEL
+  labelset: cluster
+  label: 2613 AD Serpinb7 Glut_1
+  accession: CS20230722_CLUS_2613
+  n_cells: 587
+- id: cl2614
+  kind: LABEL
+  labelset: cluster
+  label: 2614 AD Serpinb7 Glut_1
+  accession: CS20230722_CLUS_2614
+  n_cells: 133
+- id: cl2615
+  kind: LABEL
+  labelset: cluster
+  label: 2615 AV Col27a1 Glut_1
+  accession: CS20230722_CLUS_2615
+  n_cells: 3666
+- id: cl2616
+  kind: LABEL
+  labelset: cluster
+  label: 2616 AV Col27a1 Glut_1
+  accession: CS20230722_CLUS_2616
+  n_cells: 3865
+- id: rest
+  kind: REST
+  description: all other cells of the WMBv1 Thalamic excitatory neurons partition (CAP dataset 2365), not the whole brain
+design: PAIRWISE_AND_REST
+comparisons:
+- {id: cl2613_vs_cl2614, foreground: cl2613, background: cl2614}
+- {id: cl2613_vs_cl2615, foreground: cl2613, background: cl2615}
+- {id: cl2613_vs_cl2616, foreground: cl2613, background: cl2616}
+- {id: cl2613_vs_rest, foreground: cl2613, background: rest}
+- {id: cl2614_vs_cl2613, foreground: cl2614, background: cl2613}
+- {id: cl2614_vs_cl2615, foreground: cl2614, background: cl2615}
+- {id: cl2614_vs_cl2616, foreground: cl2614, background: cl2616}
+- {id: cl2614_vs_rest, foreground: cl2614, background: rest}
+- {id: cl2615_vs_cl2613, foreground: cl2615, background: cl2613}
+- {id: cl2615_vs_cl2614, foreground: cl2615, background: cl2614}
+- {id: cl2615_vs_cl2616, foreground: cl2615, background: cl2616}
+- {id: cl2615_vs_rest, foreground: cl2615, background: rest}
+- {id: cl2616_vs_cl2613, foreground: cl2616, background: cl2613}
+- {id: cl2616_vs_cl2614, foreground: cl2616, background: cl2614}
+- {id: cl2616_vs_cl2615, foreground: cl2616, background: cl2615}
+- {id: cl2616_vs_rest, foreground: cl2616, background: rest}
+parameters:
+  rankings_fetched:
+  - SCORE
+  - LOG_FOLD_CHANGE
+  limit_per_ranking: 100
+  max_pvalue: 0.01
+  seed: 42
+raw_calls:
+- file: raw/all_vs_rest_log_fold_change.json
+  command: 'cap degs https://celltype.info/project/803/dataset/2365 --labelset cluster --only 2613\ AD\ Serpinb7\ Glut_1 --only 2614\ AD\ Serpinb7\ Glut_1 --only 2615\ AV\ Col27a1\ Glut_1 --only 2616\ AV\ Col27a1\ Glut_1 --sort-by log_fold_change --limit 100 --max-pvalue 0.01 --seed 42 '
+  sha256: a7a0a0dc963794f746270b44d8afec613a8d989c57378cc87ca1eeea457162d5
+- file: raw/all_vs_rest_score.json
+  command: 'cap degs https://celltype.info/project/803/dataset/2365 --labelset cluster --only 2613\ AD\ Serpinb7\ Glut_1 --only 2614\ AD\ Serpinb7\ Glut_1 --only 2615\ AV\ Col27a1\ Glut_1 --only 2616\ AV\ Col27a1\ Glut_1 --sort-by score --limit 100 --max-pvalue 0.01 --seed 42 '
+  sha256: 0ba981e5b8031ec25cb89df9c5a812391191e5af681ed08a6d0e21c8da8cf58a
+- file: raw/vs_2613_log_fold_change.json
+  command: 'cap degs https://celltype.info/project/803/dataset/2365 --labelset cluster --only 2614\ AD\ Serpinb7\ Glut_1 --only 2615\ AV\ Col27a1\ Glut_1 --only 2616\ AV\ Col27a1\ Glut_1 --vs 2613\ AD\ Serpinb7\ Glut_1 --sort-by log_fold_change --limit 100 --max-pvalue 0.01 --seed 42 '
+  sha256: dccafa02de9c6723799321ec48fb5fecdffe8d81f9ef2c03183c01db5c68ab4f
+- file: raw/vs_2613_score.json
+  command: 'cap degs https://celltype.info/project/803/dataset/2365 --labelset cluster --only 2614\ AD\ Serpinb7\ Glut_1 --only 2615\ AV\ Col27a1\ Glut_1 --only 2616\ AV\ Col27a1\ Glut_1 --vs 2613\ AD\ Serpinb7\ Glut_1 --sort-by score --limit 100 --max-pvalue 0.01 --seed 42 '
+  sha256: 1671ff951bb655b0061edbf00493fc466a035cf3df3d153e79673338efc6866e
+- file: raw/vs_2614_log_fold_change.json
+  command: 'cap degs https://celltype.info/project/803/dataset/2365 --labelset cluster --only 2613\ AD\ Serpinb7\ Glut_1 --only 2615\ AV\ Col27a1\ Glut_1 --only 2616\ AV\ Col27a1\ Glut_1 --vs 2614\ AD\ Serpinb7\ Glut_1 --sort-by log_fold_change --limit 100 --max-pvalue 0.01 --seed 42 '
+  sha256: ae53937f36c0866e1b0fbd68e5185150b865dc82876af2909e43131ed992e76f
+- file: raw/vs_2614_score.json
+  command: 'cap degs https://celltype.info/project/803/dataset/2365 --labelset cluster --only 2613\ AD\ Serpinb7\ Glut_1 --only 2615\ AV\ Col27a1\ Glut_1 --only 2616\ AV\ Col27a1\ Glut_1 --vs 2614\ AD\ Serpinb7\ Glut_1 --sort-by score --limit 100 --max-pvalue 0.01 --seed 42 '
+  sha256: 181de829e830e4105d61b14d6a43286502dece100a9a824571f3a2000c3049d1
+- file: raw/vs_2615_log_fold_change.json
+  command: 'cap degs https://celltype.info/project/803/dataset/2365 --labelset cluster --only 2613\ AD\ Serpinb7\ Glut_1 --only 2614\ AD\ Serpinb7\ Glut_1 --only 2616\ AV\ Col27a1\ Glut_1 --vs 2615\ AV\ Col27a1\ Glut_1 --sort-by log_fold_change --limit 100 --max-pvalue 0.01 --seed 42 '
+  sha256: 48205e7f3a45aa2a01cae3e89e493ae3d86027c2a36521f521284a83bceb98cb
+- file: raw/vs_2615_score.json
+  command: 'cap degs https://celltype.info/project/803/dataset/2365 --labelset cluster --only 2613\ AD\ Serpinb7\ Glut_1 --only 2614\ AD\ Serpinb7\ Glut_1 --only 2616\ AV\ Col27a1\ Glut_1 --vs 2615\ AV\ Col27a1\ Glut_1 --sort-by score --limit 100 --max-pvalue 0.01 --seed 42 '
+  sha256: c76d19871239f2f0e322cd65b85bdd1dabaabc3ce50605edc488632be451988c
+- file: raw/vs_2616_log_fold_change.json
+  command: 'cap degs https://celltype.info/project/803/dataset/2365 --labelset cluster --only 2613\ AD\ Serpinb7\ Glut_1 --only 2614\ AD\ Serpinb7\ Glut_1 --only 2615\ AV\ Col27a1\ Glut_1 --vs 2616\ AV\ Col27a1\ Glut_1 --sort-by log_fold_change --limit 100 --max-pvalue 0.01 --seed 42 '
+  sha256: d95fc540f7f40b697684f347b66ef436971029461f2dd22ed49e1f212e867189
+- file: raw/vs_2616_score.json
+  command: 'cap degs https://celltype.info/project/803/dataset/2365 --labelset cluster --only 2613\ AD\ Serpinb7\ Glut_1 --only 2614\ AD\ Serpinb7\ Glut_1 --only 2615\ AV\ Col27a1\ Glut_1 --vs 2616\ AV\ Col27a1\ Glut_1 --sort-by score --limit 100 --max-pvalue 0.01 --seed 42 '
+  sha256: d341322d0a147359e067150400fb4363b276ca686515aa809c2072179ba4dbee
+genes_unresolved:
+- name_in_run: 4930426D05Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 5730522E02Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 6330411D24Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 6330576A10Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 9330121J05Rik
+  reason: NO_NCBI_GENE
+- name_in_run: B230209E15Rik
+  reason: NO_NCBI_GENE
+- name_in_run: C130073E24Rik
+  reason: NO_NCBI_GENE
+- name_in_run: C230034O21Rik
+  reason: NO_NCBI_GENE
+- name_in_run: Gm10138
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12198
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12703
+  reason: NO_NCBI_GENE
+- name_in_run: Gm13561
+  reason: NO_NCBI_GENE
+- name_in_run: Gm13816
+  reason: NO_NCBI_GENE
+- name_in_run: Gm14866
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15414
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15577
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15581
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15600
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15680
+  reason: NO_NCBI_GENE
+- name_in_run: Gm16263
+  reason: NO_NCBI_GENE
+- name_in_run: Gm16267
+  reason: NO_NCBI_GENE
+- name_in_run: Gm16337
+  reason: NO_NCBI_GENE
+- name_in_run: Gm16351
+  reason: NO_NCBI_GENE
+- name_in_run: Gm19744
+  reason: NO_NCBI_GENE
+- name_in_run: Gm26713
+  reason: NO_NCBI_GENE
+- name_in_run: Gm26861
+  reason: NO_NCBI_GENE
+- name_in_run: Gm26871
+  reason: NO_NCBI_GENE
+- name_in_run: Gm27016
+  reason: NO_NCBI_GENE
+- name_in_run: Gm27153
+  reason: NO_NCBI_GENE
+- name_in_run: Gm27188
+  reason: NO_NCBI_GENE
+- name_in_run: Gm27226
+  reason: NO_NCBI_GENE
+- name_in_run: Gm28905
+  reason: NO_NCBI_GENE
+- name_in_run: Gm29478
+  reason: NO_NCBI_GENE
+- name_in_run: Gm29530
+  reason: NO_NCBI_GENE
+- name_in_run: Gm30382
+  reason: NO_NCBI_GENE
+- name_in_run: Gm31087
+  reason: NO_NCBI_GENE
+- name_in_run: Gm31946
+  reason: NO_NCBI_GENE
+- name_in_run: Gm32647
+  reason: NO_NCBI_GENE
+- name_in_run: Gm35438-118020
+  reason: NO_MATCH
+- name_in_run: Gm36903
+  reason: NO_NCBI_GENE
+- name_in_run: Gm38910
+  reason: NO_NCBI_GENE
+- name_in_run: Gm4128
+  reason: NO_NCBI_GENE
+- name_in_run: Gm42702
+  reason: NO_NCBI_GENE
+- name_in_run: Gm43445
+  reason: NO_NCBI_GENE
+- name_in_run: Gm44643
+  reason: NO_MATCH
+- name_in_run: Gm44644
+  reason: NO_NCBI_GENE
+- name_in_run: Gm45470
+  reason: NO_NCBI_GENE
+- name_in_run: Gm46102
+  reason: NO_NCBI_GENE
+- name_in_run: Gm47033
+  reason: NO_NCBI_GENE
+- name_in_run: Gm47352
+  reason: NO_NCBI_GENE
+- name_in_run: Gm47405
+  reason: NO_NCBI_GENE
+- name_in_run: Gm47772
+  reason: NO_NCBI_GENE
+- name_in_run: Gm47990
+  reason: NO_NCBI_GENE
+- name_in_run: Gm48091
+  reason: NO_NCBI_GENE
+- name_in_run: Gm48094
+  reason: NO_NCBI_GENE
+- name_in_run: Gm48623
+  reason: NO_NCBI_GENE
+- name_in_run: Gm48657
+  reason: NO_NCBI_GENE
+- name_in_run: Gm49445
+  reason: NO_NCBI_GENE
+- name_in_run: Gm49698
+  reason: NO_NCBI_GENE
+- name_in_run: Gm50100
+  reason: NO_NCBI_GENE
+- name_in_run: Gm9885
+  reason: NO_NCBI_GENE
+- name_in_run: Kctd16-118202
+  reason: NO_NCBI_GENE
+- name_in_run: Pde2a
+  reason: NO_NCBI_GENE
+retrieved_at: '2026-12-07T00:55:49+00:00'
+notes: 'Anterior-nucleus panel for the thalamus spatial pilot: AD clusters 2613/2614 and AV clusters 2615/2616, each vs each and vs the rest of the TH Glut partition, ranked by logFC and score.'

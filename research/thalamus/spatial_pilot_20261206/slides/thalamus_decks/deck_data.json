@@ -1,0 +1,7050 @@
+{
+ "groups": {
+  "ATN": [
+   {
+    "id": "anterior_thalamic_nucleus_excitatory_neuron",
+    "name": "Anterior thalamic nuclei (ATN) excitatory projection neuron",
+    "markers": [
+     "Slc17a6",
+     "Sox2",
+     "Cadm1"
+    ],
+    "neg": [],
+    "nt": "excitatory (glutamatergic)",
+    "at_sources": [
+     "ATN"
+    ],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [
+     {
+      "target": "CS20230722_SUPT_0642",
+      "label": "0642 AV Col27a1 Glut_1",
+      "rel": "narrow",
+      "conf": "LOW",
+      "tier": "STRONGEST",
+      "markers": "2/3",
+      "marker_detail": [
+       [
+        "marker_Slc17a6",
+        "Slc17a6: 9.23; cohort_pct 0.833; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Sox2",
+        "Sox2: 5.36; cohort_pct 0.417; child-coverage 1.000",
+        "APPROXIMATE"
+       ],
+       [
+        "marker_Cadm1",
+        "Cadm1: 7.69; cohort_pct 0.500; child-coverage 1.000",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "NOT_ASSESSED",
+      "loc": "CONSISTENT",
+      "rf100": 1.0,
+      "at_f1": 0.68,
+      "at_cov": 0.51,
+      "at_pur": 1.0,
+      "gate": null,
+      "caveats": [
+       "The classical ATN node spans three nuclei while this supertype is AV-dominated; only part of the ATN is represented.",
+       "Annotation transfer is spread across child clusters, with cluster-level F1 below 0.5.",
+       "All annotation transfer evidence comes from one microdissected dataset with a pooled source label."
+      ],
+      "questions": [
+       "Which atlas supertype corresponds to AD and to AM, given the pooled ATN source label under-samples AD and leaves AM unresolved?"
+      ]
+     },
+     {
+      "target": "CS20230722_CLUS_2615",
+      "label": "2615 AV Col27a1 Glut_1",
+      "rel": "narrow",
+      "conf": "LOW",
+      "tier": "NEXT",
+      "markers": "3/3",
+      "marker_detail": [
+       [
+        "marker_Slc17a6",
+        "Slc17a6: 9.22; cohort_pct 0.818",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Sox2",
+        "Sox2: 4.63; cohort_pct 0.091",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Cadm1",
+        "Cadm1: 7.93; cohort_pct 0.909",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "CONSISTENT",
+      "loc": "CONSISTENT",
+      "rf100": 1.0,
+      "at_f1": 0.46,
+      "at_cov": 0.29,
+      "at_pur": 1.0,
+      "gate": null,
+      "caveats": [
+       "Cluster-level F1 is below 0.5; source cells are scattered across sibling clusters.",
+       "The pooled ATN source label spans several nuclei, so a single AV cluster cannot represent it."
+      ],
+      "questions": [
+       "Does the transfer scatter across the AV clusters reflect subtype structure within AV or noise in the pooled source label?"
+      ]
+     },
+     {
+      "target": "CS20230722_SUPT_0662",
+      "label": "0662 TH Prkcd Grin2c Glut_9",
+      "rel": "narrow",
+      "conf": "LOW",
+      "tier": "WEAKEST",
+      "markers": "2/3",
+      "marker_detail": [
+       [
+        "marker_Slc17a6",
+        "Slc17a6: 9.57; cohort_pct 0.917; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Sox2",
+        "Sox2: 5.15; cohort_pct 0.333; child-coverage 1.000",
+        "APPROXIMATE"
+       ],
+       [
+        "marker_Cadm1",
+        "Cadm1: 8.23; cohort_pct 0.667; child-coverage 1.000",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "NOT_ASSESSED",
+      "loc": "CONSISTENT",
+      "rf100": 0.967,
+      "at_f1": 0.38,
+      "at_cov": 0.24,
+      "at_pur": 1.0,
+      "gate": null,
+      "caveats": [
+       "Only the AM portion of the ATN scaffold is represented by this supertype.",
+       "Supported only by one pooled-label annotation transfer run."
+      ],
+      "questions": [
+       "Is the AM portion of the ATN carried by this supertype alone or also by neighbouring medial thalamic supertypes?"
+      ]
+     }
+    ],
+    "lit_parent": [],
+    "n_edges": 10
+   },
+   {
+    "id": "anterodorsal_thalamic_nucleus_excitatory_neuron",
+    "name": "Anterodorsal thalamic nucleus (AD) excitatory projection neuron",
+    "markers": [
+     "Htr2a",
+     "C1ql2"
+    ],
+    "neg": [],
+    "nt": "glutamatergic",
+    "at_sources": [
+     "AD"
+    ],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [
+     {
+      "target": "CS20230722_CLUS_2614",
+      "label": "2614 AD Serpinb7 Glut_1",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "2/2",
+      "marker_detail": [
+       [
+        "marker_Htr2a",
+        "Htr2a: 3.38; cohort_pct 0.913",
+        "CONSISTENT"
+       ],
+       [
+        "marker_C1ql2",
+        "C1ql2: 9.09",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "CONSISTENT",
+      "loc": "CONSISTENT",
+      "rf100": 1.0,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": "pass",
+      "caveats": [],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_CLUS_2613",
+      "label": "2613 AD Serpinb7 Glut_1",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "2/2",
+      "marker_detail": [
+       [
+        "marker_Htr2a",
+        "Htr2a: 2.38; cohort_pct 0.870",
+        "CONSISTENT"
+       ],
+       [
+        "marker_C1ql2",
+        "C1ql2: 8.38; atlas category: DEFINING",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "CONSISTENT",
+      "loc": "CONSISTENT",
+      "rf100": 0.842,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": "pass",
+      "caveats": [],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_CLUS_5238",
+      "label": "5238 Astroependymal NN_1",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "2/2",
+      "marker_detail": [
+       [
+        "marker_Htr2a",
+        "Htr2a: 0.12; cohort_pct 0.652",
+        "CONSISTENT"
+       ],
+       [
+        "marker_C1ql2",
+        "C1ql2: 0.12",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "NOT_ASSESSED",
+      "loc": "APPROXIMATE",
+      "rf100": 0.122,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_CLUS_2645",
+      "label": "2645 CM-IAD-CL-PCN Sema5b Glut_4",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "2/2",
+      "marker_detail": [
+       [
+        "marker_Htr2a",
+        "Htr2a: 0.68; cohort_pct 0.826",
+        "CONSISTENT"
+       ],
+       [
+        "marker_C1ql2",
+        "C1ql2: 0.11",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "CONSISTENT",
+      "loc": "DISCORDANT",
+      "rf100": 0.062,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [
+       "DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence."
+      ],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_CLUS_5260",
+      "label": "5260 Ependymal NN_2",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "1/2",
+      "marker_detail": [
+       [
+        "marker_Htr2a",
+        "Htr2a: 0.00; cohort_pct 0.000",
+        "DISCORDANT"
+       ],
+       [
+        "marker_C1ql2",
+        "C1ql2: 0.15",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "NOT_ASSESSED",
+      "loc": "DISCORDANT",
+      "rf100": 0.038,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [
+       "DISCORDANT property comparison(s): location, marker_Htr2a. Mapping has unresolved counter-evidence."
+      ],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_SUPT_0641",
+      "label": "0641 AD Serpinb7 Glut_1",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "2/2",
+      "marker_detail": [
+       [
+        "marker_Htr2a",
+        "Htr2a: 2.88; cohort_pct 0.875; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_C1ql2",
+        "C1ql2: 8.74; atlas category: DEFINING",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "NOT_ASSESSED",
+      "loc": "CONSISTENT",
+      "rf100": 0.992,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_SUPT_1189",
+      "label": "1189 VLMC NN_3",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "1/2",
+      "marker_detail": [
+       [
+        "marker_Htr2a",
+        "Htr2a: 0.11; cohort_pct 0.688; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_C1ql2",
+        "C1ql2: 0.06",
+        "DISCORDANT"
+       ]
+      ],
+      "nt": "NOT_ASSESSED",
+      "loc": "DISCORDANT",
+      "rf100": 0.011,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [
+       "DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence."
+      ],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_SUPT_0637",
+      "label": "0637 LH Pou4f1 Sox1 Glut_1",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "1/2",
+      "marker_detail": [
+       [
+        "marker_Htr2a",
+        "Htr2a: 3.24; cohort_pct 0.938; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_C1ql2",
+        "C1ql2: 0.01",
+        "DISCORDANT"
+       ]
+      ],
+      "nt": "NOT_ASSESSED",
+      "loc": "DISCORDANT",
+      "rf100": 0.012,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [
+       "DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence."
+      ],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_SUPT_0642",
+      "label": "0642 AV Col27a1 Glut_1",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "1/2",
+      "marker_detail": [
+       [
+        "marker_Htr2a",
+        "Htr2a: 0.01; cohort_pct 0.312",
+        "DISCORDANT"
+       ],
+       [
+        "marker_C1ql2",
+        "C1ql2: 1.01",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "NOT_ASSESSED",
+      "loc": "APPROXIMATE",
+      "rf100": 0.242,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [
+       "DISCORDANT property comparison(s): marker_Htr2a. Mapping has unresolved counter-evidence."
+      ],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_SUPT_0652",
+      "label": "0652 CM-IAD-CL-PCN Sema5b Glut_4",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "1/2",
+      "marker_detail": [
+       [
+        "marker_Htr2a",
+        "Htr2a: 0.29; cohort_pct 0.812; child-coverage 0.667",
+        "CONSISTENT"
+       ],
+       [
+        "marker_C1ql2",
+        "C1ql2: 0.06",
+        "DISCORDANT"
+       ]
+      ],
+      "nt": "NOT_ASSESSED",
+      "loc": "APPROXIMATE",
+      "rf100": 0.105,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [
+       "DISCORDANT property comparison(s): marker_Pvalb. Mapping has unresolved counter-evidence."
+      ],
+      "questions": []
+     }
+    ],
+    "lit_parent": [],
+    "n_edges": 10
+   },
+   {
+    "id": "anteromedial_thalamic_nucleus_excitatory_neuron",
+    "name": "Anteromedial thalamic nucleus (AM) excitatory projection neuron",
+    "markers": [],
+    "neg": [],
+    "nt": "glutamatergic",
+    "at_sources": [
+     "AM"
+    ],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [
+     {
+      "target": "CS20230722_CLUS_2668",
+      "label": "2668 TH Prkcd Grin2c Glut_8",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "none",
+      "marker_detail": [],
+      "nt": "CONSISTENT",
+      "loc": "CONSISTENT",
+      "rf100": 0.695,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": "pending",
+      "caveats": [],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_CLUS_2674",
+      "label": "2674 TH Prkcd Grin2c Glut_9",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "none",
+      "marker_detail": [],
+      "nt": "CONSISTENT",
+      "loc": "CONSISTENT",
+      "rf100": 0.756,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": "pass",
+      "caveats": [],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_CLUS_2676",
+      "label": "2676 TH Prkcd Grin2c Glut_9",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "none",
+      "marker_detail": [],
+      "nt": "CONSISTENT",
+      "loc": "CONSISTENT",
+      "rf100": 0.87,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": "pass",
+      "caveats": [],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_CLUS_2675",
+      "label": "2675 TH Prkcd Grin2c Glut_9",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "none",
+      "marker_detail": [],
+      "nt": "CONSISTENT",
+      "loc": "CONSISTENT",
+      "rf100": 0.916,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": "pass",
+      "caveats": [],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_CLUS_2677",
+      "label": "2677 TH Prkcd Grin2c Glut_10",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "none",
+      "marker_detail": [],
+      "nt": "CONSISTENT",
+      "loc": "APPROXIMATE",
+      "rf100": 0.102,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_SUPT_0664",
+      "label": "0664 TH Prkcd Grin2c Glut_11",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "none",
+      "marker_detail": [],
+      "nt": "NOT_ASSESSED",
+      "loc": "DISCORDANT",
+      "rf100": 0.016,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [
+       "DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence."
+      ],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_SUPT_0662",
+      "label": "0662 TH Prkcd Grin2c Glut_9",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "none",
+      "marker_detail": [],
+      "nt": "NOT_ASSESSED",
+      "loc": "CONSISTENT",
+      "rf100": 0.852,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_SUPT_0667",
+      "label": "0667 TH Prkcd Grin2c Glut_14",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "none",
+      "marker_detail": [],
+      "nt": "NOT_ASSESSED",
+      "loc": "APPROXIMATE",
+      "rf100": 0.111,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_SUPT_0652",
+      "label": "0652 CM-IAD-CL-PCN Sema5b Glut_4",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "none",
+      "marker_detail": [],
+      "nt": "NOT_ASSESSED",
+      "loc": "APPROXIMATE",
+      "rf100": 0.143,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_SUPT_0661",
+      "label": "0661 TH Prkcd Grin2c Glut_8",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "none",
+      "marker_detail": [],
+      "nt": "NOT_ASSESSED",
+      "loc": "APPROXIMATE",
+      "rf100": 0.125,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [],
+      "questions": []
+     }
+    ],
+    "lit_parent": [],
+    "n_edges": 10
+   },
+   {
+    "id": "anteroventral_thalamic_nucleus_excitatory_neuron",
+    "name": "Anteroventral thalamic nucleus (AV) excitatory projection neuron",
+    "markers": [],
+    "neg": [],
+    "nt": "glutamatergic",
+    "at_sources": [
+     "AV"
+    ],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [
+     {
+      "target": "CS20230722_CLUS_2614",
+      "label": "2614 AD Serpinb7 Glut_1",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "none",
+      "marker_detail": [],
+      "nt": "CONSISTENT",
+      "loc": "APPROXIMATE",
+      "rf100": 0.243,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_CLUS_2613",
+      "label": "2613 AD Serpinb7 Glut_1",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "none",
+      "marker_detail": [],
+      "nt": "CONSISTENT",
+      "loc": "APPROXIMATE",
+      "rf100": 0.332,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_CLUS_2616",
+      "label": "2616 AV Col27a1 Glut_1",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "none",
+      "marker_detail": [],
+      "nt": "CONSISTENT",
+      "loc": "CONSISTENT",
+      "rf100": 0.929,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": "pass",
+      "caveats": [],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_CLUS_2615",
+      "label": "2615 AV Col27a1 Glut_1",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "none",
+      "marker_detail": [],
+      "nt": "CONSISTENT",
+      "loc": "CONSISTENT",
+      "rf100": 0.895,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": "pass",
+      "caveats": [],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_CLUS_2636",
+      "label": "2636 CM-IAD-CL-PCN Sema5b Glut_1",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "none",
+      "marker_detail": [],
+      "nt": "CONSISTENT",
+      "loc": "APPROXIMATE",
+      "rf100": 0.104,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_SUPT_0641",
+      "label": "0641 AD Serpinb7 Glut_1",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "none",
+      "marker_detail": [],
+      "nt": "NOT_ASSESSED",
+      "loc": "APPROXIMATE",
+      "rf100": 0.288,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_SUPT_0642",
+      "label": "0642 AV Col27a1 Glut_1",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "none",
+      "marker_detail": [],
+      "nt": "NOT_ASSESSED",
+      "loc": "CONSISTENT",
+      "rf100": 0.913,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_SUPT_0662",
+      "label": "0662 TH Prkcd Grin2c Glut_9",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "none",
+      "marker_detail": [],
+      "nt": "NOT_ASSESSED",
+      "loc": "APPROXIMATE",
+      "rf100": 0.182,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_SUPT_0649",
+      "label": "0649 CM-IAD-CL-PCN Sema5b Glut_1",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "none",
+      "marker_detail": [],
+      "nt": "NOT_ASSESSED",
+      "loc": "DISCORDANT",
+      "rf100": 0.047,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [
+       "DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence."
+      ],
+      "questions": []
+     },
+     {
+      "target": "CS20230722_SUPT_0501",
+      "label": "0501 BST-po Iigp1 Glut_1",
+      "rel": "uncertain",
+      "conf": null,
+      "tier": null,
+      "markers": "none",
+      "marker_detail": [],
+      "nt": "NOT_ASSESSED",
+      "loc": "APPROXIMATE",
+      "rf100": 0.153,
+      "at_f1": null,
+      "at_cov": null,
+      "at_pur": null,
+      "gate": null,
+      "caveats": [],
+      "questions": []
+     }
+    ],
+    "lit_parent": [],
+    "n_edges": 10
+   }
+  ],
+  "TRN": [
+   {
+    "id": "trn_ecel1_shell_neuron",
+    "name": "TRN Ecel1+ shell (edge) GABAergic neuron",
+    "markers": [
+     "Ecel1"
+    ],
+    "neg": [
+     "Spp1"
+    ],
+    "nt": "GABAergic",
+    "at_sources": [
+     "Ecel1+"
+    ],
+    "cl": "GABAergic neuron",
+    "cl_type": "BROAD",
+    "best": [
+     {
+      "target": "CS20230722_SUBC_093",
+      "label": "093 RT-ZI Gnb3 Gaba",
+      "rel": "broad",
+      "conf": "MODERATE",
+      "tier": "STRONGEST",
+      "markers": "1/2",
+      "marker_detail": [
+       [
+        "marker_Ecel1",
+        "Ecel1: 6.06; cohort_pct 0.923; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "negative_marker_Spp1",
+        "Spp1: 0.41; cohort_pct 0.846",
+        "DISCORDANT"
+       ]
+      ],
+      "nt": "CONSISTENT",
+      "loc": "CONSISTENT",
+      "rf100": 0.923,
+      "at_f1": 0.48,
+      "at_cov": 1.0,
+      "at_pur": 0.32,
+      "gate": null,
+      "caveats": [
+       "Spp1 negative marker is DISCORDANT at subclass level (mean 0.41) because the subclass contains the Spp1-high core-type cluster; this is a mixture effect.",
+       "Ecel1+ cells scatter across several supertypes and clusters; no target below subclass reaches F1 0.5."
+      ],
+      "questions": [
+       "Which Ecel1-high, Spp1-low clusters of CS20230722_SUBC_093 beyond CS20230722_CLUS_1593 belong to the TRN shell rather than zona incerta?"
+      ]
+     },
+     {
+      "target": "CS20230722_SUPT_0433",
+      "label": "0433 RT-ZI Gnb3 Gaba_3",
+      "rel": "narrow",
+      "conf": "LOW",
+      "tier": "NEXT",
+      "markers": "1/2",
+      "marker_detail": [
+       [
+        "marker_Ecel1",
+        "Ecel1: 5.92; cohort_pct 0.818; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "negative_marker_Spp1",
+        "Spp1: 0.11; cohort_pct 0.896",
+        "DISCORDANT"
+       ]
+      ],
+      "nt": "NOT_ASSESSED",
+      "loc": "CONSISTENT",
+      "rf100": 0.947,
+      "at_f1": 0.36,
+      "at_cov": 0.24,
+      "at_pur": 0.72,
+      "gate": null,
+      "caveats": [
+       "Spp1 negative marker marginally DISCORDANT at 0.11, just above the 0.1 detection floor.",
+       "Ecel1+ cells also fall on other 093 supertypes (CS20230722_SUPT_0435, CS20230722_SUPT_0432), so this supertype captures only part of the population."
+      ],
+      "questions": [
+       "Is marginal Spp1 detection in CS20230722_SUPT_0433 shell-neuron heterogeneity or ambient signal from adjacent Spp1-high cells?"
+      ]
+     },
+     {
+      "target": "CS20230722_CLUS_1593",
+      "label": "1593 RT-ZI Gnb3 Gaba_3",
+      "rel": "narrow",
+      "conf": "LOW",
+      "tier": "WEAKEST",
+      "markers": "1/2",
+      "marker_detail": [
+       [
+        "marker_Ecel1",
+        "Ecel1: 5.21; cohort_pct 0.657",
+        "CONSISTENT"
+       ],
+       [
+        "negative_marker_Spp1",
+        "Spp1: 0.14; cohort_pct 0.914",
+        "DISCORDANT"
+       ]
+      ],
+      "nt": "CONSISTENT",
+      "loc": "CONSISTENT",
+      "rf100": 0.986,
+      "at_f1": 0.31,
+      "at_cov": 0.19,
+      "at_pur": 0.81,
+      "gate": "pass",
+      "caveats": [
+       "Spp1 negative marker marginally DISCORDANT at 0.14.",
+       "Cluster-level F1 0.31 is below 0.5; source cells scatter across clusters and a cleaner signal lives at coarser levels."
+      ],
+      "questions": [
+       "Does Ecel1 gradient substructure within shell neurons explain the scatter across 093 clusters?"
+      ]
+     }
+    ],
+    "lit_parent": [],
+    "n_edges": 14
+   },
+   {
+    "id": "trn_gabaergic_neuron",
+    "name": "Thalamic reticular nucleus (TRN/RT) GABAergic neuron",
+    "markers": [
+     "Pvalb",
+     "Gad1",
+     "Gad2"
+    ],
+    "neg": [
+     "Gabra4",
+     "Gabrd",
+     "Penk"
+    ],
+    "nt": "GABAergic",
+    "at_sources": [
+     "TRN Pvalb+"
+    ],
+    "cl": "GABAergic neuron",
+    "cl_type": "BROAD",
+    "best": [
+     {
+      "target": "CS20230722_SUPT_0435",
+      "label": "0435 RT-ZI Gnb3 Gaba_5",
+      "rel": "narrow",
+      "conf": "MODERATE",
+      "tier": "STRONGEST",
+      "markers": "3/6",
+      "marker_detail": [
+       [
+        "marker_Pvalb",
+        "Pvalb: 10.95; cohort_pct 0.987; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Gad1",
+        "Gad1: 10.73; cohort_pct 0.987; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Gad2",
+        "Gad2: 10.82; cohort_pct 0.909; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "negative_marker_Gabra4",
+        "Gabra4: 2.92; cohort_pct 0.208",
+        "DISCORDANT"
+       ],
+       [
+        "negative_marker_Gabrd",
+        "Gabrd: 2.31; cohort_pct 0.987",
+        "DISCORDANT"
+       ],
+       [
+        "negative_marker_Penk",
+        "Penk: 0.11; cohort_pct 0.078",
+        "DISCORDANT"
+       ]
+      ],
+      "nt": "NOT_ASSESSED",
+      "loc": "CONSISTENT",
+      "rf100": 0.948,
+      "at_f1": 0.91,
+      "at_cov": 0.83,
+      "at_pur": 1.0,
+      "gate": null,
+      "caveats": [
+       "Of 517 nuclei mapped to the supertype, 315 land on its best child cluster and the rest are spread over sibling clusters.",
+       "One source dataset, mapped as pre-normalised log2(CPM+1) expression; F1 is indicative, not counts-grade.",
+       "Negative markers Gabra4, Gabrd and Penk are DISCORDANT (Gabrd 2.31 at cohort percentile 0.987)."
+      ],
+      "questions": [
+       "Do the sibling supertypes in the reticular nucleus correspond to the Ecel1 shell population, and how should this umbrella node relate to them?",
+       "Does the supertype survive a counts-grade annotation transfer test with the same F1?"
+      ]
+     },
+     {
+      "target": "CS20230722_SUBC_093",
+      "label": "093 RT-ZI Gnb3 Gaba",
+      "rel": "broad",
+      "conf": "MODERATE",
+      "tier": "STRONGEST",
+      "markers": "3/6",
+      "marker_detail": [
+       [
+        "marker_Pvalb",
+        "Pvalb: 7.68; cohort_pct 0.962; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Gad1",
+        "Gad1: 9.66; cohort_pct 0.885; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Gad2",
+        "Gad2: 10.71; cohort_pct 0.923; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "negative_marker_Gabra4",
+        "Gabra4: 4.50; cohort_pct 0.654",
+        "DISCORDANT"
+       ],
+       [
+        "negative_marker_Gabrd",
+        "Gabrd: 0.75; cohort_pct 0.846",
+        "DISCORDANT"
+       ],
+       [
+        "negative_marker_Penk",
+        "Penk: 0.15; cohort_pct 0.077",
+        "DISCORDANT"
+       ]
+      ],
+      "nt": "CONSISTENT",
+      "loc": "CONSISTENT",
+      "rf100": 0.923,
+      "at_f1": 1.0,
+      "at_cov": 1.0,
+      "at_pur": 1.0,
+      "gate": null,
+      "caveats": [
+       "Subclass 093 RT-ZI Gnb3 Gaba also contains zona incerta neurons, so the transfer supports TRN to 093 only and not 093 to TRN.",
+       "One source dataset, mapped as pre-normalised log2(CPM+1) expression because only ln(TPM+1) was published; F1 is indicative, not counts-grade.",
+       "Gabra4, Gabrd and Penk, recorded as absent on the classical node, are detectable (negative_marker_Gabra4, negative_marker_Gabrd, negative_marker_Penk DISCORDANT)."
+      ],
+      "questions": [
+       "How much of subclass 093 RT-ZI Gnb3 Gaba is zona incerta, and can the broader mapping be narrowed without losing TRN cells?",
+       "Trawl literature for primary evidence on Gabra4, Gabrd and Penk in identified mouse TRN neurons; the detectable expression may be real subpopulation signal or tissue contamination."
+      ]
+     },
+     {
+      "target": "CS20230722_CLUS_1604",
+      "label": "1604 RT-ZI Gnb3 Gaba_5",
+      "rel": "narrow",
+      "conf": "LOW",
+      "tier": "NEXT",
+      "markers": "4/6",
+      "marker_detail": [
+       [
+        "marker_Pvalb",
+        "Pvalb: 11.17; cohort_pct 0.994",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Gad1",
+        "Gad1: 11.87; cohort_pct 0.994",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Gad2",
+        "Gad2: 10.84; cohort_pct 0.834",
+        "CONSISTENT"
+       ],
+       [
+        "negative_marker_Gabra4",
+        "Gabra4: 2.71; cohort_pct 0.183",
+        "DISCORDANT"
+       ],
+       [
+        "negative_marker_Gabrd",
+        "Gabrd: 2.51; cohort_pct 0.989",
+        "DISCORDANT"
+       ],
+       [
+        "negative_marker_Penk",
+        "Penk: 0.00; cohort_pct 0.000",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "CONSISTENT",
+      "loc": "CONSISTENT",
+      "rf100": 0.976,
+      "at_f1": 0.77,
+      "at_cov": 0.63,
+      "at_pur": 1.0,
+      "gate": "pass",
+      "caveats": [
+       "Only 315 of 670 nuclei map to this cluster; the source label mixes core and shell cells.",
+       "One source dataset, mapped as pre-normalised log2(CPM+1) expression; F1 is indicative, not counts-grade.",
+       "Negative markers Gabra4 and Gabrd are DISCORDANT (Gabrd 2.51 at cohort percentile 0.989)."
+      ],
+      "questions": [
+       "Does the cluster-level distribution reflect core substructure, or the pre-normalisation of the source data?"
+      ]
+     }
+    ],
+    "lit_parent": [],
+    "n_edges": 11
+   },
+   {
+    "id": "trn_spp1_core_neuron",
+    "name": "TRN Spp1+ core GABAergic neuron",
+    "markers": [
+     "Spp1"
+    ],
+    "neg": [
+     "Ecel1"
+    ],
+    "nt": "GABAergic",
+    "at_sources": [
+     "Spp1+"
+    ],
+    "cl": "GABAergic neuron",
+    "cl_type": "BROAD",
+    "best": [
+     {
+      "target": "CS20230722_CLUS_1604",
+      "label": "1604 RT-ZI Gnb3 Gaba_5",
+      "rel": "close",
+      "conf": "MODERATE",
+      "tier": "STRONGEST",
+      "markers": "1/2",
+      "marker_detail": [
+       [
+        "marker_Spp1",
+        "Spp1: 7.60; cohort_pct 0.994; atlas category: DEFINING_SCOPED",
+        "CONSISTENT"
+       ],
+       [
+        "negative_marker_Ecel1",
+        "Ecel1: 0.88; cohort_pct 0.400",
+        "DISCORDANT"
+       ]
+      ],
+      "nt": "CONSISTENT",
+      "loc": "CONSISTENT",
+      "rf100": 0.976,
+      "at_f1": 0.86,
+      "at_cov": 0.98,
+      "at_pur": 0.76,
+      "gate": "pass",
+      "caveats": [
+       "Ecel1 expression 0.88 versus classical absence (DISCORDANT, cohort percentile 0.40); read as residual signal at a gradient pole.",
+       "AT query was mapped as pre-normalised log2CPM with gene-length correction rather than counts; F1=0.86 is indicative, not counts-grade."
+      ],
+      "questions": [
+       "Is the Ecel1 signal in CS20230722_CLUS_1604 carried by a minority of cells or graded across all cells?",
+       "Do first-order-projecting TRN neurons defined by projection land on CS20230722_CLUS_1604?"
+      ]
+     },
+     {
+      "target": "CS20230722_SUPT_0435",
+      "label": "0435 RT-ZI Gnb3 Gaba_5",
+      "rel": "broad",
+      "conf": "MODERATE",
+      "tier": "NEXT",
+      "markers": "1/2",
+      "marker_detail": [
+       [
+        "marker_Spp1",
+        "Spp1: 1.96; cohort_pct 0.974; child-coverage 0.800",
+        "CONSISTENT"
+       ],
+       [
+        "negative_marker_Ecel1",
+        "Ecel1: 4.42; cohort_pct 0.740",
+        "DISCORDANT"
+       ]
+      ],
+      "nt": "NOT_ASSESSED",
+      "loc": "CONSISTENT",
+      "rf100": 0.948,
+      "at_f1": 0.67,
+      "at_cov": 1.0,
+      "at_pur": 0.5,
+      "gate": null,
+      "caveats": [
+       "Ecel1 mean 4.42 versus classical absence (DISCORDANT); the supertype includes Ecel1-high children.",
+       "AT query was mapped as pre-normalised log2CPM with gene-length correction rather than counts; F1=0.67 is indicative, not counts-grade."
+      ],
+      "questions": [
+       "Which children of CS20230722_SUPT_0435 are thalamic reticular and which are zona incerta?"
+      ]
+     }
+    ],
+    "lit_parent": [],
+    "n_edges": 10
+   }
+  ],
+  "dLGN": [
+   {
+    "id": "dlgn_binocular_combination_mode_principal_neuron",
+    "name": "dLGN binocular combination-mode principal neuron",
+    "markers": [],
+    "neg": [],
+    "nt": "principal cells (thalamocortical relay cells; excitatory)",
+    "at_sources": [],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "dlgn_combination_mode_principal_neuron",
+    "name": "dLGN combination-mode principal neuron",
+    "markers": [],
+    "neg": [],
+    "nt": "principal cells (thalamocortical relay cells; excitatory)",
+    "at_sources": [],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "dlgn_core_relay_neuron",
+    "name": "dLGN core relay neuron",
+    "markers": [
+     "Pvalb"
+    ],
+    "neg": [],
+    "nt": "excitatory",
+    "at_sources": [
+     "LGd core"
+    ],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [
+     {
+      "target": "CS20230722_CLUS_2650",
+      "label": "2650 TH Prkcd Grin2c Glut_2",
+      "rel": "broad",
+      "conf": "MODERATE",
+      "tier": "STRONGEST",
+      "markers": "1/1",
+      "marker_detail": [
+       [
+        "marker_Pvalb",
+        "Pvalb: 3.08; cohort_pct 0.500; atlas category: MERFISH",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "CONSISTENT",
+      "loc": "CONSISTENT",
+      "rf100": 0.511,
+      "at_f1": 0.8,
+      "at_cov": 1.0,
+      "at_pur": 0.66,
+      "gate": "pending",
+      "caveats": [
+       "Core and shell source labels both map to CS20230722_CLUS_2650, so the atlas does not resolve the core/shell axis; F1 reflects the core:shell cell ratio."
+      ],
+      "questions": [
+       "Does any WMBv1 node resolve dLGN core relay neurons separately from shell relay neurons?"
+      ]
+     },
+     {
+      "target": "CS20230722_SUPT_0655",
+      "label": "0655 TH Prkcd Grin2c Glut_2",
+      "rel": "broad",
+      "conf": "MODERATE",
+      "tier": "NEXT",
+      "markers": "1/1",
+      "marker_detail": [
+       [
+        "marker_Pvalb",
+        "Pvalb: 3.08; cohort_pct 0.667; child-coverage 1.000",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "NOT_ASSESSED",
+      "loc": "CONSISTENT",
+      "rf100": 0.511,
+      "at_f1": 0.79,
+      "at_cov": 0.99,
+      "at_pur": 0.66,
+      "gate": null,
+      "caveats": [
+       "Shell cells map to the same supertype, so core is not separated from shell; NT type is not asserted at supertype level."
+      ],
+      "questions": [
+       "Does any WMBv1 node resolve dLGN core relay neurons separately from shell relay neurons?"
+      ]
+     }
+    ],
+    "lit_parent": [],
+    "n_edges": 3
+   },
+   {
+    "id": "dlgn_direction_selective_neuron",
+    "name": "dLGN direction-selective neuron",
+    "markers": [],
+    "neg": [],
+    "nt": "excitatory",
+    "at_sources": [],
+    "cl": "neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "dlgn_gabaergic_interneuron",
+    "name": "Dorsal lateral geniculate nucleus (dLGN) local GABAergic interneuron",
+    "markers": [
+     "Gad1",
+     "Sox14",
+     "Otx2",
+     "Grm5",
+     "Hcn3"
+    ],
+    "neg": [],
+    "nt": "GABAergic",
+    "at_sources": [
+     "dLGN GABA (Chrna1-3)"
+    ],
+    "cl": "GABAergic interneuron",
+    "cl_type": "BROAD",
+    "best": [
+     {
+      "target": "CS20230722_SUPT_0872",
+      "label": "0872 SCsg Gabrr2 Gaba_1",
+      "rel": "broad",
+      "conf": "MODERATE",
+      "tier": "STRONGEST",
+      "markers": "5/5",
+      "marker_detail": [
+       [
+        "marker_Gad1",
+        "Gad1: 10.26; cohort_pct 0.905; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Sox14",
+        "Sox14: 5.46; cohort_pct 0.952; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Otx2",
+        "Otx2: 8.15; cohort_pct 0.952; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Grm5",
+        "Grm5: 11.32; cohort_pct 0.905; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Hcn3",
+        "Hcn3: 0.67; cohort_pct 0.048; child-coverage 1.000",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "NOT_ASSESSED",
+      "loc": "APPROXIMATE",
+      "rf100": 0.132,
+      "at_f1": 1.0,
+      "at_cov": 1.0,
+      "at_pur": 1.0,
+      "gate": null,
+      "caveats": [
+       "Source cells spread across several child clusters; best child-cluster F1 is well below the supertype F1=1.00.",
+       "region_fraction_100um 0.132 and strict region_fraction 0.108; the supertype is mainly superior colliculus rather than the dorsal lateral geniculate nucleus.",
+       "Annotation transfer rests on a single source dataset with a derived pooled label.",
+       "Best mapping is at supertype level rather than cluster."
+      ],
+      "questions": [
+       "Do the three published dLGN interneuron subtypes correspond to distinct child clusters of the 0872 supertype?",
+       "Why is Hcn3 low in the atlas for a classical defining marker of this type?"
+      ]
+     },
+     {
+      "target": "CS20230722_CLUS_3798",
+      "label": "3798 SCsg Gabrr2 Gaba_1",
+      "rel": "narrow",
+      "conf": "LOW",
+      "tier": "NEXT",
+      "markers": "5/5",
+      "marker_detail": [
+       [
+        "marker_Gad1",
+        "Gad1: 10.35; cohort_pct 0.918",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Sox14",
+        "Sox14: 6.09; cohort_pct 0.951",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Otx2",
+        "Otx2: 8.50; cohort_pct 0.967",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Grm5",
+        "Grm5: 11.41; cohort_pct 0.885",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Hcn3",
+        "Hcn3: 0.36; cohort_pct 0.033",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "CONSISTENT",
+      "loc": "APPROXIMATE",
+      "rf100": 0.282,
+      "at_f1": 0.5,
+      "at_cov": 0.34,
+      "at_pur": 1.0,
+      "gate": null,
+      "caveats": [
+       "Only 0.34 of source cells land on this cluster; the three published subtypes are pooled in the source group.",
+       "Single source dataset."
+      ],
+      "questions": [
+       "Do the three published dLGN interneuron subtypes correspond to distinct child clusters of the 0872 supertype?"
+      ]
+     },
+     {
+      "target": "CS20230722_CLUS_3797",
+      "label": "3797 SCsg Gabrr2 Gaba_1",
+      "rel": "narrow",
+      "conf": "LOW",
+      "tier": "NEXT",
+      "markers": "5/5",
+      "marker_detail": [
+       [
+        "marker_Gad1",
+        "Gad1: 10.34; cohort_pct 0.902",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Sox14",
+        "Sox14: 5.89; cohort_pct 0.934",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Otx2",
+        "Otx2: 8.36; cohort_pct 0.902",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Grm5",
+        "Grm5: 11.43; cohort_pct 0.918",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Hcn3",
+        "Hcn3: 0.63; cohort_pct 0.098",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "CONSISTENT",
+      "loc": "APPROXIMATE",
+      "rf100": 0.138,
+      "at_f1": 0.48,
+      "at_cov": 0.31,
+      "at_pur": 1.0,
+      "gate": null,
+      "caveats": [
+       "Only 0.31 of source cells land on this cluster.",
+       "region_fraction_100um 0.138 with a mainly collicular location; boundary-level overlap with the dorsal lateral geniculate nucleus."
+      ],
+      "questions": [
+       "Which child clusters of the 0872 supertype are LGd-resident?"
+      ]
+     }
+    ],
+    "lit_parent": [],
+    "n_edges": 10
+   },
+   {
+    "id": "dlgn_relay_mode_principal_neuron",
+    "name": "dLGN relay-mode principal neuron",
+    "markers": [],
+    "neg": [],
+    "nt": "principal cells (thalamocortical relay cells; excitatory)",
+    "at_sources": [],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "dlgn_relay_neuron",
+    "name": "Dorsal lateral geniculate nucleus (dLGN) principal thalamocortical relay neuron",
+    "markers": [
+     "Pvalb",
+     "Calb1",
+     "Necab1"
+    ],
+    "neg": [],
+    "nt": "glutamatergic",
+    "at_sources": [
+     "LGd"
+    ],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [
+     {
+      "target": "CS20230722_CLUS_2650",
+      "label": "2650 TH Prkcd Grin2c Glut_2",
+      "rel": "close",
+      "conf": "MODERATE",
+      "tier": "STRONGEST",
+      "markers": "1/3",
+      "marker_detail": [
+       [
+        "marker_Pvalb",
+        "Pvalb: 3.08; cohort_pct 0.867; atlas category: MERFISH",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Calb1",
+        "Calb1: 3.28; cohort_pct 0.233",
+        "APPROXIMATE"
+       ],
+       [
+        "marker_Necab1",
+        "Necab1: 2.83; cohort_pct 0.200",
+        "APPROXIMATE"
+       ]
+      ],
+      "nt": "CONSISTENT",
+      "loc": "CONSISTENT",
+      "rf100": 0.646,
+      "at_f1": 1.0,
+      "at_cov": 1.0,
+      "at_pur": 1.0,
+      "gate": "pending",
+      "caveats": [
+       "Strict in-region fraction is 0.476 versus 0.646 within 100 um, so the cluster extends beyond the dLGN and is not claimed to be exclusive to it.",
+       "Annotation transfer rests on one SMART-seq v4 dataset mapped as raw counts against a UMI-based reference, which could affect cluster-level assignments.",
+       "Calb1 and Necab1 are graded shell-enriched genes, so they are APPROXIMATE at population level."
+      ],
+      "questions": [
+       "Does the cluster cover both dLGN core and shell given the graded Pvalb versus Calb1/Necab1 axis?"
+      ]
+     },
+     {
+      "target": "CS20230722_SUPT_0655",
+      "label": "0655 TH Prkcd Grin2c Glut_2",
+      "rel": "close",
+      "conf": "MODERATE",
+      "tier": "STRONGEST",
+      "markers": "1/3",
+      "marker_detail": [
+       [
+        "marker_Pvalb",
+        "Pvalb: 3.08; cohort_pct 0.882; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Calb1",
+        "Calb1: 3.28; cohort_pct 0.353; child-coverage 1.000",
+        "APPROXIMATE"
+       ],
+       [
+        "marker_Necab1",
+        "Necab1: 2.83; cohort_pct 0.294; child-coverage 1.000",
+        "APPROXIMATE"
+       ]
+      ],
+      "nt": "NOT_ASSESSED",
+      "loc": "CONSISTENT",
+      "rf100": 0.646,
+      "at_f1": 1.0,
+      "at_cov": 0.99,
+      "at_pur": 1.0,
+      "gate": null,
+      "caveats": [
+       "Strict in-region fraction is 0.476 versus 0.646 within 100 um, so spatial registration could account for part of the soma spread beyond the dLGN.",
+       "Annotation transfer rests on one SMART-seq v4 dataset mapped as raw counts against a UMI-based reference.",
+       "Calb1 and Necab1 are graded shell-enriched genes, so they are APPROXIMATE at population level."
+      ],
+      "questions": [
+       "Does the supertype cover both dLGN core and shell given the graded Pvalb versus Calb1/Necab1 axis?",
+       "Trawl literature for quantitative Calb1 and Necab1 gradients along the mouse dLGN core-shell axis to anchor the single-source marker evidence."
+      ]
+     }
+    ],
+    "lit_parent": [],
+    "n_edges": 10
+   },
+   {
+    "id": "dlgn_shell_relay_neuron",
+    "name": "dLGN shell relay neuron",
+    "markers": [
+     "Calb1",
+     "Necab1"
+    ],
+    "neg": [],
+    "nt": "excitatory",
+    "at_sources": [
+     "LGd shell"
+    ],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [
+     {
+      "target": "CS20230722_SUPT_0655",
+      "label": "0655 TH Prkcd Grin2c Glut_2",
+      "rel": "broad",
+      "conf": "MODERATE",
+      "tier": "STRONGEST",
+      "markers": "2/2",
+      "marker_detail": [
+       [
+        "marker_Calb1",
+        "Calb1: 3.28; cohort_pct 0.500; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Necab1",
+        "Necab1: 2.83; cohort_pct 0.500; child-coverage 1.000",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "NOT_ASSESSED",
+      "loc": "APPROXIMATE",
+      "rf100": 0.419,
+      "at_f1": 0.51,
+      "at_cov": 1.0,
+      "at_pur": 0.34,
+      "gate": null,
+      "caveats": [
+       "Shell-dissected and core-dissected cells land on the same target (CS20230722_SUPT_0655), so the F1 of 0.51 reflects the core to shell cell ratio and not a shell-specific match.",
+       "Soma location is approximate (region_fraction_100um: 0.419; strict region_fraction 0.181), with cells spread across the thalamus, the whole dLGN and the core.",
+       "The only annotation transfer source is a dissection-derived relabel of one dataset, with read-count data mapped against a UMI reference."
+      ],
+      "questions": [
+       "Is the dLGN shell resolvable from the core at any WMBv1 level, given both land on CS20230722_CLUS_2650?",
+       "Are Calb1 and Necab1 graded across the child clusters of CS20230722_SUPT_0655?"
+      ]
+     },
+     {
+      "target": "CS20230722_CLUS_2650",
+      "label": "2650 TH Prkcd Grin2c Glut_2",
+      "rel": "broad",
+      "conf": "LOW",
+      "tier": "NEXT",
+      "markers": "2/2",
+      "marker_detail": [
+       [
+        "marker_Calb1",
+        "Calb1: 3.28; cohort_pct 0.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Necab1",
+        "Necab1: 2.83; cohort_pct 0.000",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "CONSISTENT",
+      "loc": "APPROXIMATE",
+      "rf100": 0.419,
+      "at_f1": 0.51,
+      "at_cov": 1.0,
+      "at_pur": 0.34,
+      "gate": "pending",
+      "caveats": [
+       "Shell and core relay cells share CS20230722_CLUS_2650, so the cluster is broader than the classical shell type.",
+       "Soma location is approximate (region_fraction_100um: 0.419; strict region_fraction 0.181).",
+       "The only annotation transfer source is a dissection-derived relabel of one dataset."
+      ],
+      "questions": [
+       "Do shell-located cells in CS20230722_CLUS_2650 differ from core-located cells in expression?"
+      ]
+     }
+    ],
+    "lit_parent": [],
+    "n_edges": 3
+   },
+   {
+    "id": "dlgn_w_like_relay_cell",
+    "name": "dLGN W-like relay cell",
+    "markers": [],
+    "neg": [],
+    "nt": "excitatory",
+    "at_sources": [],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "dlgn_x_like_relay_cell",
+    "name": "dLGN X-like relay cell",
+    "markers": [],
+    "neg": [],
+    "nt": "excitatory",
+    "at_sources": [],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "dlgn_y_like_relay_cell",
+    "name": "dLGN Y-like relay cell",
+    "markers": [],
+    "neg": [],
+    "nt": "excitatory",
+    "at_sources": [],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   }
+  ],
+  "LGv/IGL": [
+   {
+    "id": "igl_enkephalinergic_geniculogeniculate_neuron",
+    "name": "Intergeniculate leaflet enkephalinergic geniculo-geniculate neuron",
+    "markers": [
+     "Penk"
+    ],
+    "neg": [
+     "Npy"
+    ],
+    "nt": "GABAergic",
+    "at_sources": [],
+    "cl": null,
+    "cl_type": null,
+    "best": [],
+    "lit_parent": [
+     [
+      "igl_gabaergic_neuron",
+      "broad"
+     ]
+    ],
+    "n_edges": 1
+   },
+   {
+    "id": "igl_gabaergic_neuron",
+    "name": "Intergeniculate leaflet (IGL) GABAergic neuron",
+    "markers": [],
+    "neg": [],
+    "nt": "GABAergic",
+    "at_sources": [
+     "GABA6",
+     "GABA4"
+    ],
+    "cl": "GABAergic neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [
+     [
+      "lgv_igl_gabaergic_neuron",
+      "broad"
+     ]
+    ],
+    "n_edges": 1
+   },
+   {
+    "id": "lgv_igl_gabaergic_neuron",
+    "name": "Ventral lateral geniculate nucleus / intergeniculate leaflet (LGv/IGL) GABAergic neuron",
+    "markers": [
+     "Sox14"
+    ],
+    "neg": [],
+    "nt": "GABAergic",
+    "at_sources": [
+     "LGv/IGL GABA (GABA3-6)"
+    ],
+    "cl": "GABAergic neuron",
+    "cl_type": "BROAD",
+    "best": [
+     {
+      "target": "CS20230722_SUBC_203",
+      "label": "203 LGv-SPFp-SPFm Nkx2-2 Tcf7l2 Gaba",
+      "rel": "close",
+      "conf": "MODERATE",
+      "tier": "STRONGEST",
+      "markers": "1/1",
+      "marker_detail": [
+       [
+        "marker_Sox14",
+        "Sox14: 2.53; cohort_pct 0.833; child-coverage 0.833",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "CONSISTENT",
+      "loc": "APPROXIMATE",
+      "rf100": 0.348,
+      "at_f1": 0.7,
+      "at_cov": 0.54,
+      "at_pur": 1.0,
+      "gate": null,
+      "caveats": [
+       "The source group pools four published transcriptomic clusters (GABA3, GABA4, GABA5, GABA6) from LGv and IGL; transfer peaks at subclass level and splits across subclasses, and within this subclass the cells scatter over several supertypes and clusters.",
+       "region_fraction_100um is 0.348 (strict 0.201); the subclass also covers the subparafascicular nuclei and midbrain, so it is broader than LGv/IGL.",
+       "Annotation transfer rests on one dataset with a derived pooled label; about half of the pooled cells came from the dLGN dissection and the reads are SMART-seq counts against a UMI-based reference."
+      ],
+      "questions": [
+       "Should LGv and IGL be separate nodes, given that the pooled source group spans several atlas subclasses?",
+       "Which published source clusters (GABA3, GABA4, GABA6) correspond to which supertypes of this subclass?",
+       "Why does the supertype receiving the most transferred cells (0840) show low Sox14 despite being the most LGv-restricted?",
+       "Does Gata2, shown in embryonic pTh-R progenitors (Jager et al. 2016) and high in adult WMBv1 subclass 203, mark adult Sox14+ LGv/IGL neurons?"
+      ]
+     },
+     {
+      "target": "CS20230722_SUBC_109",
+      "label": "109 LGv-ZI Otx2 Gaba",
+      "rel": "uncertain",
+      "conf": "LOW",
+      "tier": "NEXT",
+      "markers": "0/1",
+      "marker_detail": [
+       [
+        "marker_Sox14",
+        "Sox14: 0.03; cohort_pct 0.583",
+        "DISCORDANT"
+       ]
+      ],
+      "nt": "CONSISTENT",
+      "loc": "CONSISTENT",
+      "rf100": 0.556,
+      "at_f1": 0.51,
+      "at_cov": 0.34,
+      "at_pur": 1.0,
+      "gate": null,
+      "caveats": [
+       "Sox14 (defining marker) and Gata2 (developmental TF marker, embryonic literature only) are both below the minimum detectable level on this subclass; both were established on the pTH-R-derived (Sox14+) lineage only.",
+       "The subclass also extends into zona incerta and hypothalamus; zona incerta is an LGv/IGL axon target, not a soma location.",
+       "All transferred cells come from one published cluster (GABA5) of one dataset, part of which also lands on a zona incerta subclass."
+      ],
+      "questions": [
+       "Trawl literature for Sox14-negative GABAergic neurons in LGv and IGL; the atlas-side marker absence may be a real subpopulation signal not yet captured in the synthesised evidence.",
+       "Is this subclass the prethalamic-derived, Sox14-negative component of LGv/IGL, and should the node be split by lineage?"
+      ]
+     }
+    ],
+    "lit_parent": [],
+    "n_edges": 12
+   },
+   {
+    "id": "igl_npy_geniculohypothalamic_neuron",
+    "name": "Intergeniculate leaflet NPY-positive geniculohypothalamic neuron",
+    "markers": [
+     "Npy"
+    ],
+    "neg": [],
+    "nt": "GABAergic",
+    "at_sources": [],
+    "cl": "NPY interneuron",
+    "cl_type": "RELATED",
+    "best": [],
+    "lit_parent": [
+     [
+      "igl_gabaergic_neuron",
+      "broad"
+     ]
+    ],
+    "n_edges": 1
+   },
+   {
+    "id": "lgv_igl_lhb_projecting_gabaergic_neuron",
+    "name": "Lateral habenula-projecting vLGN/IGL GABAergic neuron",
+    "markers": [],
+    "neg": [],
+    "nt": "GABA neurons",
+    "at_sources": [],
+    "cl": "GABAergic neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "lgv_igl_lpbn_projecting_gabaergic_neuron",
+    "name": "Lateral parabrachial nucleus-projecting vLGN/IGL GABAergic neuron",
+    "markers": [],
+    "neg": [],
+    "nt": "GABAergic neurons",
+    "at_sources": [],
+    "cl": "GABAergic neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "lgv_igl_reuniens_projecting_neuron",
+    "name": "Nucleus reuniens-projecting vLGN/IGL neuron",
+    "markers": [],
+    "neg": [],
+    "nt": "vLGNGABA",
+    "at_sources": [],
+    "cl": "GABAergic neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "lgv_igl_sox14_gabaergic_neuron",
+    "name": "LGv/IGL Sox14+ GABAergic projection neuron",
+    "markers": [
+     "Sox14"
+    ],
+    "neg": [],
+    "nt": "GABAergic",
+    "at_sources": [],
+    "cl": "GABAergic neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "vlgn_gabaergic_neuron",
+    "name": "Ventral lateral geniculate nucleus (vLGN) GABAergic neuron",
+    "markers": [],
+    "neg": [],
+    "nt": "GABAergic",
+    "at_sources": [
+     "GABA3",
+     "GABA5",
+     "GABA4"
+    ],
+    "cl": "GABAergic neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "vlgn_local_gabaergic_interneuron",
+    "name": "vLGN local GABAergic interneuron",
+    "markers": [
+     "Gad1"
+    ],
+    "neg": [],
+    "nt": "GABAergic",
+    "at_sources": [],
+    "cl": "GABAergic interneuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "vlgn_sc_projecting_gabaergic_neuron",
+    "name": "Superior colliculus-projecting vLGN GABAergic neuron",
+    "markers": [
+     "Slc32a1",
+     "Gad2"
+    ],
+    "neg": [],
+    "nt": "GABAergic",
+    "at_sources": [],
+    "cl": "GABAergic neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "vlgne_gabaergic_neuron",
+    "name": "External vLGN (vLGNe) retinorecipient GABAergic neuron",
+    "markers": [],
+    "neg": [],
+    "nt": "GABAergic",
+    "at_sources": [],
+    "cl": "GABAergic neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "vlgni_gabaergic_neuron",
+    "name": "Internal vLGN (vLGNi) non-retinorecipient GABAergic neuron",
+    "markers": [],
+    "neg": [],
+    "nt": "GABAergic",
+    "at_sources": [],
+    "cl": "GABAergic neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   }
+  ],
+  "PVT": [
+   {
+    "id": "apvt_crh_neuron",
+    "name": "Corticotropin-releasing factor-expressing anterior PVT (aPVT CRF+) neuron",
+    "markers": [
+     "Crh"
+    ],
+    "neg": [],
+    "nt": "glutamatergic (inferred)",
+    "at_sources": [],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "apvt_gck_neuron",
+    "name": "Glucokinase-expressing anterior PVT (Gck+ aPVT) glutamatergic neuron",
+    "markers": [
+     "Gck"
+    ],
+    "neg": [],
+    "nt": "glutamatergic (inferred)",
+    "at_sources": [],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "apvt_glutamatergic_neuron",
+    "name": "Anterior PVT (aPVT) glutamatergic neuron",
+    "markers": [
+     "Slc17a6"
+    ],
+    "neg": [
+     "Gad1"
+    ],
+    "nt": "glutamatergic (inferred)",
+    "at_sources": [
+     "aPVT-biased (PVT3+PVT4)"
+    ],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "ppvt_glutamatergic_neuron",
+    "name": "Posterior PVT (pPVT) glutamatergic neuron",
+    "markers": [
+     "Esr1",
+     "Col12a1",
+     "Slc17a6"
+    ],
+    "neg": [
+     "Gad1"
+    ],
+    "nt": "glutamatergic (pPVTGlu+)",
+    "at_sources": [
+     "pPVT-biased (PVT1+PVT2)"
+    ],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "pvt1_gao2023_neuron",
+    "name": "PVT1 (Gao 2023) posterior PVT Esr1+ glutamatergic neuron",
+    "markers": [
+     "Esr1",
+     "Drd2"
+    ],
+    "neg": [],
+    "nt": "glutamatergic (inferred)",
+    "at_sources": [
+     "PVT1"
+    ],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "pvt2_gao2023_neuron",
+    "name": "PVT2 (Gao 2023) ventral-edge pPVT Col12a1+ glutamatergic neuron",
+    "markers": [
+     "Col12a1",
+     "Pde3a",
+     "Calb1"
+    ],
+    "neg": [],
+    "nt": "glutamatergic (inferred)",
+    "at_sources": [
+     "PVT2"
+    ],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "pvt3_gao2023_neuron",
+    "name": "PVT3 (Gao 2023) antero-lateral PVT Npffr1+ glutamatergic neuron",
+    "markers": [
+     "Npffr1",
+     "Insrr"
+    ],
+    "neg": [],
+    "nt": "glutamatergic (inferred)",
+    "at_sources": [
+     "PVT3"
+    ],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "pvt4_gao2023_neuron",
+    "name": "PVT4 (Gao 2023) antero-medial PVT Hcrtr1+ glutamatergic neuron",
+    "markers": [
+     "Hcrtr1",
+     "Npsr1"
+    ],
+    "neg": [],
+    "nt": "glutamatergic (inferred)",
+    "at_sources": [
+     "PVT4"
+    ],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "pvt_glutamatergic_neuron",
+    "name": "Paraventricular thalamic nucleus (PVT) glutamatergic projection neuron",
+    "markers": [
+     "Calb1",
+     "Calb2",
+     "Slc17a6",
+     "Drd3"
+    ],
+    "neg": [
+     "Gad1"
+    ],
+    "nt": "glutamatergic",
+    "at_sources": [
+     "PVT"
+    ],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   }
+  ],
+  "PO": [
+   {
+    "id": "caudal_pom_projection_neuron",
+    "name": "Caudal POm projection neuron",
+    "markers": [],
+    "neg": [],
+    "nt": "glutamatergic",
+    "at_sources": [],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "po_glutamatergic_projection_neuron",
+    "name": "Posterior thalamic nucleus (PO/POm) glutamatergic projection neuron",
+    "markers": [
+     "Slc17a6"
+    ],
+    "neg": [],
+    "nt": "glutamatergic",
+    "at_sources": [],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "po_m1_projecting_neuron",
+    "name": "M1-projecting PO thalamocortical neuron",
+    "markers": [],
+    "neg": [],
+    "nt": "excitatory",
+    "at_sources": [],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "po_s1_projecting_neuron",
+    "name": "S1-projecting PO thalamocortical neuron",
+    "markers": [],
+    "neg": [],
+    "nt": "glutamatergic",
+    "at_sources": [],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "rostral_pom_trigeminal_recipient_neuron",
+    "name": "Rostral POm trigeminal-recipient projection neuron",
+    "markers": [],
+    "neg": [],
+    "nt": "glutamatergic",
+    "at_sources": [],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   }
+  ],
+  "Other": [
+   {
+    "id": "laterodorsal_thalamic_nucleus_excitatory_neuron",
+    "name": "Laterodorsal thalamic nucleus (LD) excitatory projection neuron",
+    "markers": [
+     "Slc17a6"
+    ],
+    "neg": [],
+    "nt": "glutamatergic",
+    "at_sources": [],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [],
+    "lit_parent": [],
+    "n_edges": 0
+   },
+   {
+    "id": "thalamic_glutamatergic_projection_neuron",
+    "name": "Thalamic glutamatergic projection (thalamocortical relay) neuron",
+    "markers": [
+     "Slc17a6",
+     "Pvalb",
+     "Tnnt1",
+     "Calb1",
+     "Calb2",
+     "Necab1"
+    ],
+    "neg": [],
+    "nt": "glutamatergic",
+    "at_sources": [
+     "cortex-projecting TC (all 5 systems)"
+    ],
+    "cl": "thalamic excitatory neuron",
+    "cl_type": "BROAD",
+    "best": [
+     {
+      "target": "CS20230722_CLAS_18",
+      "label": "18 TH Glut",
+      "rel": "close",
+      "conf": "MODERATE",
+      "tier": "STRONGEST",
+      "markers": "6/6",
+      "marker_detail": [
+       [
+        "marker_Slc17a6",
+        "Slc17a6: 9.15; cohort_pct 0.857; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Pvalb",
+        "Pvalb: 0.92; cohort_pct 0.857; child-coverage 0.699",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Tnnt1",
+        "Tnnt1: 2.78; cohort_pct 0.857; child-coverage 0.929",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Calb1",
+        "Calb1: 6.59; cohort_pct 0.857; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Calb2",
+        "Calb2: 5.52; cohort_pct 0.571; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Necab1",
+        "Necab1: 6.93; cohort_pct 0.857; child-coverage 1.000",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "NOT_ASSESSED",
+      "loc": "APPROXIMATE",
+      "rf100": 0.16,
+      "at_f1": 1.0,
+      "at_cov": 0.99,
+      "at_pur": 1.0,
+      "gate": null,
+      "caveats": [
+       "All annotation transfer evidence derives from one retrograde-tracing dataset (GEO:GSE133912, Phillips et al. 2019) with a single pooled source label, so purity is 1.0 at every target and carries no information; only coverage discriminates.\n",
+       "The classical node is a heterogeneous family, so resolution below the class is not supported; supertype and cluster transfer is low because cells spread across many nuclei.\n"
+      ],
+      "questions": [
+       "Which thalamic nuclei were dissected for each projection system in GEO:GSE133912 is not recorded.\n",
+       "Pvalb and Calb1 are subpopulation markers; whether the primate core/matrix correspondence holds in mouse remains unresolved.\n"
+      ]
+     },
+     {
+      "target": "CS20230722_SUBC_151",
+      "label": "151 TH Prkcd Grin2c Glut",
+      "rel": "narrow",
+      "conf": "MODERATE",
+      "tier": "NEXT",
+      "markers": "5/6",
+      "marker_detail": [
+       [
+        "marker_Slc17a6",
+        "Slc17a6: 9.19; cohort_pct 0.688; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Pvalb",
+        "Pvalb: 1.40; cohort_pct 0.875; child-coverage 0.929",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Tnnt1",
+        "Tnnt1: 5.15; cohort_pct 0.938; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Calb1",
+        "Calb1: 7.05; cohort_pct 0.812; child-coverage 1.000",
+        "CONSISTENT"
+       ],
+       [
+        "marker_Calb2",
+        "Calb2: 3.63; cohort_pct 0.375; child-coverage 1.000",
+        "APPROXIMATE"
+       ],
+       [
+        "marker_Necab1",
+        "Necab1: 7.04; cohort_pct 0.750; child-coverage 1.000",
+        "CONSISTENT"
+       ]
+      ],
+      "nt": "CONSISTENT",
+      "loc": "APPROXIMATE",
+      "rf100": 0.121,
+      "at_f1": 0.93,
+      "at_cov": 0.87,
+      "at_pur": 1.0,
+      "gate": null,
+      "caveats": [
+       "Single retrograde-tracing dataset; only the major projection complex per cortical target was sampled, so the dominance of this subclass partly reflects sampling.\n",
+       "Atlas location is dominated by somatosensory-related nuclei, which are within the family but only approximately match the regions named on the classical node.\n"
+      ],
+      "questions": [
+       "Is the family better represented as several subclass-level nodes than as one node?\n"
+      ]
+     }
+    ],
+    "lit_parent": [],
+    "n_edges": 16
+   }
+  ]
+ },
+ "counts": {
+  "nodes": 47,
+  "mapped_atlas": 13,
+  "mapped_moderate": 9,
+  "unscored": 3,
+  "lit_only": 3,
+  "unmapped": 31,
+  "with_at": 22,
+  "edges": 132,
+  "edges_by_conf": {
+   "LOW": 60,
+   "REFUTED": 19,
+   "None": 30,
+   "MODERATE": 17,
+   "UNCERTAIN": 6
+  }
+ },
+ "step5": [
+  {
+   "node": "anterodorsal_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AD",
+   "target": "CS20230722_CLUS_2614",
+   "label": "2614 AD Serpinb7 Glut_1",
+   "f1": "0.972972972972973",
+   "coverage": "0.9473684210526315",
+   "purity": "1.0",
+   "location_gate": "pass"
+  },
+  {
+   "node": "anterodorsal_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AD",
+   "target": "CS20230722_SUBC_147",
+   "label": "147 AD Serpinb7 Glut",
+   "f1": "0.9610389610389611",
+   "coverage": "0.9487179487179487",
+   "purity": "0.9736842105263158",
+   "location_gate": ""
+  },
+  {
+   "node": "anterodorsal_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AD",
+   "target": "CS20230722_SUPT_0641",
+   "label": "0641 AD Serpinb7 Glut_1",
+   "f1": "0.9610389610389611",
+   "coverage": "0.9487179487179487",
+   "purity": "0.9736842105263158",
+   "location_gate": ""
+  },
+  {
+   "node": "anterodorsal_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AD",
+   "target": "CS20230722_CLAS_18",
+   "label": "18 TH Glut",
+   "f1": "0.10206896551724139",
+   "coverage": "0.9487179487179487",
+   "purity": "0.05393586005830904",
+   "location_gate": ""
+  },
+  {
+   "node": "anterodorsal_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AD",
+   "target": "CS20230722_CLAS_12",
+   "label": "12 HY GABA",
+   "f1": "0.09523809523809523",
+   "coverage": "0.05128205128205128",
+   "purity": "0.6666666666666666",
+   "location_gate": ""
+  },
+  {
+   "node": "anterodorsal_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AD",
+   "target": "CS20230722_SUBC_093",
+   "label": "093 RT-ZI Gnb3 Gaba",
+   "f1": "0.09523809523809523",
+   "coverage": "0.05128205128205128",
+   "purity": "0.6666666666666666",
+   "location_gate": ""
+  },
+  {
+   "node": "anterodorsal_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AD",
+   "target": "CS20230722_SUPT_0435",
+   "label": "0435 RT-ZI Gnb3 Gaba_5",
+   "f1": "0.09523809523809523",
+   "coverage": "0.05128205128205128",
+   "purity": "0.6666666666666666",
+   "location_gate": ""
+  },
+  {
+   "node": "anterodorsal_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AD",
+   "target": "CS20230722_CLUS_1604",
+   "label": "1604 RT-ZI Gnb3 Gaba_5",
+   "f1": "0.05128205128205127",
+   "coverage": "0.02631578947368421",
+   "purity": "1.0",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "anterodorsal_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AD",
+   "target": "CS20230722_CLUS_1600",
+   "label": "1600 RT-ZI Gnb3 Gaba_5",
+   "f1": "0.05",
+   "coverage": "0.02631578947368421",
+   "purity": "0.5",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "anteroventral_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AV",
+   "target": "CS20230722_SUPT_0642",
+   "label": "0642 AV Col27a1 Glut_1",
+   "f1": "0.9718120805369128",
+   "coverage": "0.9602122015915119",
+   "purity": "0.9836956521739131",
+   "location_gate": ""
+  },
+  {
+   "node": "anteroventral_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AV",
+   "target": "CS20230722_SUBC_148",
+   "label": "148 AV Col27a1 Glut",
+   "f1": "0.9699453551912569",
+   "coverage": "0.9568733153638814",
+   "purity": "0.9833795013850416",
+   "location_gate": ""
+  },
+  {
+   "node": "anteroventral_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AV",
+   "target": "CS20230722_CLAS_18",
+   "label": "18 TH Glut",
+   "f1": "0.711737089201878",
+   "coverage": "1.0",
+   "purity": "0.5524781341107872",
+   "location_gate": ""
+  },
+  {
+   "node": "anteroventral_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AV",
+   "target": "CS20230722_CLUS_2615",
+   "label": "2615 AV Col27a1 Glut_1",
+   "f1": "0.6612244897959183",
+   "coverage": "0.49846153846153846",
+   "purity": "0.9818181818181818",
+   "location_gate": "pass"
+  },
+  {
+   "node": "anteroventral_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AV",
+   "target": "CS20230722_CLUS_2616",
+   "label": "2616 AV Col27a1 Glut_1",
+   "f1": "0.6247379454926625",
+   "coverage": "0.4584615384615385",
+   "purity": "0.9802631578947368",
+   "location_gate": "pass"
+  },
+  {
+   "node": "anteromedial_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AM",
+   "target": "CS20230722_SUPT_0662",
+   "label": "0662 TH Prkcd Grin2c Glut_9",
+   "f1": "0.8195488721804512",
+   "coverage": "0.8014705882352942",
+   "purity": "0.8384615384615385",
+   "location_gate": ""
+  },
+  {
+   "node": "anteromedial_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AM",
+   "target": "CS20230722_SUBC_151",
+   "label": "151 TH Prkcd Grin2c Glut",
+   "f1": "0.7595818815331011",
+   "coverage": "0.8650793650793651",
+   "purity": "0.6770186335403726",
+   "location_gate": ""
+  },
+  {
+   "node": "anteromedial_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AM",
+   "target": "CS20230722_CLUS_2676",
+   "label": "2676 TH Prkcd Grin2c Glut_9",
+   "f1": "0.5555555555555556",
+   "coverage": "0.4117647058823529",
+   "purity": "0.8536585365853658",
+   "location_gate": "pass"
+  },
+  {
+   "node": "anteromedial_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AM",
+   "target": "CS20230722_CLUS_2674",
+   "label": "2674 TH Prkcd Grin2c Glut_9",
+   "f1": "0.4444444444444444",
+   "coverage": "0.3058823529411765",
+   "purity": "0.8125",
+   "location_gate": "pass"
+  },
+  {
+   "node": "anteromedial_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AM",
+   "target": "CS20230722_CLAS_18",
+   "label": "18 TH Glut",
+   "f1": "0.3588516746411483",
+   "coverage": "1.0",
+   "purity": "0.21865889212827988",
+   "location_gate": ""
+  },
+  {
+   "node": "anteromedial_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AM",
+   "target": "CS20230722_CLUS_2643",
+   "label": "2643 CM-IAD-CL-PCN Sema5b Glut_4",
+   "f1": "0.1568627450980392",
+   "coverage": "0.09411764705882353",
+   "purity": "0.47058823529411764",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "anteromedial_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AM",
+   "target": "CS20230722_SUPT_0652",
+   "label": "0652 CM-IAD-CL-PCN Sema5b Glut_4",
+   "f1": "0.14851485148514854",
+   "coverage": "0.11029411764705882",
+   "purity": "0.22727272727272727",
+   "location_gate": ""
+  },
+  {
+   "node": "anteromedial_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AM",
+   "target": "CS20230722_CLUS_2675",
+   "label": "2675 TH Prkcd Grin2c Glut_9",
+   "f1": "0.14583333333333331",
+   "coverage": "0.08235294117647059",
+   "purity": "0.6363636363636364",
+   "location_gate": "pass"
+  },
+  {
+   "node": "anteromedial_thalamic_nucleus_excitatory_neuron",
+   "source_label": "AM",
+   "target": "CS20230722_SUBC_150",
+   "label": "150 CM-IAD-CL-PCN Sema5b Glut",
+   "f1": "0.10101010101010101",
+   "coverage": "0.07936507936507936",
+   "purity": "0.1388888888888889",
+   "location_gate": ""
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "source_label": "TRN Pvalb+",
+   "target": "CS20230722_CLAS_12",
+   "label": "12 HY GABA",
+   "f1": "1.0",
+   "coverage": "1.0",
+   "purity": "1.0",
+   "location_gate": ""
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "source_label": "TRN Pvalb+",
+   "target": "CS20230722_SUBC_093",
+   "label": "093 RT-ZI Gnb3 Gaba",
+   "f1": "0.9977561705310396",
+   "coverage": "0.9955223880597015",
+   "purity": "1.0",
+   "location_gate": ""
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "source_label": "TRN Pvalb+",
+   "target": "CS20230722_SUPT_0435",
+   "label": "0435 RT-ZI Gnb3 Gaba_5",
+   "f1": "0.9086115992970123",
+   "coverage": "0.8325281803542673",
+   "purity": "1.0",
+   "location_gate": ""
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "source_label": "TRN Pvalb+",
+   "target": "CS20230722_CLUS_1604",
+   "label": "1604 RT-ZI Gnb3 Gaba_5",
+   "f1": "0.7730061349693252",
+   "coverage": "0.63",
+   "purity": "1.0",
+   "location_gate": "pass"
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "source_label": "TRN Pvalb+",
+   "target": "CS20230722_SUPT_0433",
+   "label": "0433 RT-ZI Gnb3 Gaba_3",
+   "f1": "0.18686131386861313",
+   "coverage": "0.10305958132045089",
+   "purity": "1.0",
+   "location_gate": ""
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "source_label": "TRN Pvalb+",
+   "target": "CS20230722_CLUS_1601",
+   "label": "1601 RT-ZI Gnb3 Gaba_5",
+   "f1": "0.1378026070763501",
+   "coverage": "0.074",
+   "purity": "1.0",
+   "location_gate": "pending"
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "source_label": "TRN Pvalb+",
+   "target": "CS20230722_CLUS_1602",
+   "label": "1602 RT-ZI Gnb3 Gaba_5",
+   "f1": "0.12734082397003746",
+   "coverage": "0.068",
+   "purity": "1.0",
+   "location_gate": "pass"
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "source_label": "TRN Pvalb+",
+   "target": "CS20230722_CLUS_1593",
+   "label": "1593 RT-ZI Gnb3 Gaba_3",
+   "f1": "0.1167608286252354",
+   "coverage": "0.062",
+   "purity": "1.0",
+   "location_gate": "pass"
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "source_label": "TRN Pvalb+",
+   "target": "CS20230722_CLUS_1603",
+   "label": "1603 RT-ZI Gnb3 Gaba_5",
+   "f1": "0.09523809523809523",
+   "coverage": "0.05",
+   "purity": "1.0",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "source_label": "TRN Pvalb+",
+   "target": "CS20230722_SUPT_0432",
+   "label": "0432 RT-ZI Gnb3 Gaba_2",
+   "f1": "0.06842923794712286",
+   "coverage": "0.03542673107890499",
+   "purity": "1.0",
+   "location_gate": ""
+  },
+  {
+   "node": "trn_spp1_core_neuron",
+   "source_label": "Spp1+",
+   "target": "CS20230722_CLUS_1604",
+   "label": "1604 RT-ZI Gnb3 Gaba_5",
+   "f1": "0.8586762075134168",
+   "coverage": "0.9836065573770492",
+   "purity": "0.7619047619047619",
+   "location_gate": "pass"
+  },
+  {
+   "node": "trn_spp1_core_neuron",
+   "source_label": "Spp1+",
+   "target": "CS20230722_SUPT_0435",
+   "label": "0435 RT-ZI Gnb3 Gaba_5",
+   "f1": "0.6683804627249357",
+   "coverage": "0.9961685823754789",
+   "purity": "0.5029013539651838",
+   "location_gate": ""
+  },
+  {
+   "node": "trn_spp1_core_neuron",
+   "source_label": "Spp1+",
+   "target": "CS20230722_CLAS_12",
+   "label": "12 HY GABA",
+   "f1": "0.5742574257425743",
+   "coverage": "1.0",
+   "purity": "0.4027777777777778",
+   "location_gate": ""
+  },
+  {
+   "node": "trn_spp1_core_neuron",
+   "source_label": "Spp1+",
+   "target": "CS20230722_SUBC_093",
+   "label": "093 RT-ZI Gnb3 Gaba",
+   "f1": "0.5671321160042965",
+   "coverage": "1.0",
+   "purity": "0.39580209895052476",
+   "location_gate": ""
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "source_label": "Ecel1+",
+   "target": "CS20230722_SUBC_093",
+   "label": "093 RT-ZI Gnb3 Gaba",
+   "f1": "0.4823663253697383",
+   "coverage": "1.0",
+   "purity": "0.31784107946026985",
+   "location_gate": ""
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "source_label": "Ecel1+",
+   "target": "CS20230722_CLAS_12",
+   "label": "12 HY GABA",
+   "f1": "0.4788732394366197",
+   "coverage": "1.0",
+   "purity": "0.3148148148148148",
+   "location_gate": ""
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "source_label": "Ecel1+",
+   "target": "CS20230722_SUPT_0433",
+   "label": "0433 RT-ZI Gnb3 Gaba_3",
+   "f1": "0.36220472440944884",
+   "coverage": "0.24210526315789474",
+   "purity": "0.71875",
+   "location_gate": ""
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "source_label": "Ecel1+",
+   "target": "CS20230722_CLUS_1601",
+   "label": "1601 RT-ZI Gnb3 Gaba_5",
+   "f1": "0.3431952662721893",
+   "coverage": "0.2196969696969697",
+   "purity": "0.7837837837837838",
+   "location_gate": "pending"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "source_label": "Ecel1+",
+   "target": "CS20230722_SUPT_0435",
+   "label": "0435 RT-ZI Gnb3 Gaba_5",
+   "f1": "0.3111739745403112",
+   "coverage": "0.5789473684210527",
+   "purity": "0.2127659574468085",
+   "location_gate": ""
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "source_label": "Ecel1+",
+   "target": "CS20230722_CLUS_1593",
+   "label": "1593 RT-ZI Gnb3 Gaba_3",
+   "f1": "0.30674846625766866",
+   "coverage": "0.1893939393939394",
+   "purity": "0.8064516129032258",
+   "location_gate": "pass"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "source_label": "Ecel1+",
+   "target": "CS20230722_CLUS_1602",
+   "label": "1602 RT-ZI Gnb3 Gaba_5",
+   "f1": "0.1927710843373494",
+   "coverage": "0.12121212121212122",
+   "purity": "0.47058823529411764",
+   "location_gate": "pass"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "source_label": "Ecel1+",
+   "target": "CS20230722_SUPT_0432",
+   "label": "0432 RT-ZI Gnb3 Gaba_2",
+   "f1": "0.18867924528301885",
+   "coverage": "0.10526315789473684",
+   "purity": "0.9090909090909091",
+   "location_gate": ""
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "source_label": "Ecel1+",
+   "target": "CS20230722_CLUS_1588",
+   "label": "1588 RT-ZI Gnb3 Gaba_2",
+   "f1": "0.15277777777777776",
+   "coverage": "0.08333333333333333",
+   "purity": "0.9166666666666666",
+   "location_gate": "pass"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "source_label": "Ecel1+",
+   "target": "CS20230722_CLUS_1603",
+   "label": "1603 RT-ZI Gnb3 Gaba_5",
+   "f1": "0.14012738853503184",
+   "coverage": "0.08333333333333333",
+   "purity": "0.44",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "source_label": "Ecel1+",
+   "target": "CS20230722_CLUS_1600",
+   "label": "1600 RT-ZI Gnb3 Gaba_5",
+   "f1": "0.08571428571428572",
+   "coverage": "0.045454545454545456",
+   "purity": "0.75",
+   "location_gate": "pass"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "source_label": "Ecel1+",
+   "target": "CS20230722_SUPT_0431",
+   "label": "0431 RT-ZI Gnb3 Gaba_1",
+   "f1": "0.08040201005025124",
+   "coverage": "0.042105263157894736",
+   "purity": "0.8888888888888888",
+   "location_gate": ""
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "source_label": "Ecel1+",
+   "target": "CS20230722_CLUS_1592",
+   "label": "1592 RT-ZI Gnb3 Gaba_3",
+   "f1": "0.07246376811594203",
+   "coverage": "0.03787878787878788",
+   "purity": "0.8333333333333334",
+   "location_gate": "pass"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "source_label": "Ecel1+",
+   "target": "CS20230722_CLUS_1591",
+   "label": "1591 RT-ZI Gnb3 Gaba_3",
+   "f1": "0.07042253521126761",
+   "coverage": "0.03787878787878788",
+   "purity": "0.5",
+   "location_gate": "pass"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "source_label": "Ecel1+",
+   "target": "CS20230722_SUPT_0434",
+   "label": "0434 RT-ZI Gnb3 Gaba_4",
+   "f1": "0.061224489795918366",
+   "coverage": "0.031578947368421054",
+   "purity": "1.0",
+   "location_gate": ""
+  },
+  {
+   "node": "dlgn_relay_neuron",
+   "source_label": "LGd",
+   "target": "CS20230722_CLUS_2650",
+   "label": "2650 TH Prkcd Grin2c Glut_2",
+   "f1": "0.9984415584415585",
+   "coverage": "0.9968879668049793",
+   "purity": "1.0",
+   "location_gate": "pending"
+  },
+  {
+   "node": "dlgn_relay_neuron",
+   "source_label": "LGd",
+   "target": "CS20230722_SUPT_0655",
+   "label": "0655 TH Prkcd Grin2c Glut_2",
+   "f1": "0.9968879668049793",
+   "coverage": "0.9937952430196484",
+   "purity": "1.0",
+   "location_gate": ""
+  },
+  {
+   "node": "dlgn_relay_neuron",
+   "source_label": "LGd",
+   "target": "CS20230722_CLAS_18",
+   "label": "18 TH Glut",
+   "f1": "0.9129454217410915",
+   "coverage": "1.0",
+   "purity": "0.8398340248962656",
+   "location_gate": ""
+  },
+  {
+   "node": "dlgn_relay_neuron",
+   "source_label": "LGd",
+   "target": "CS20230722_SUBC_151",
+   "label": "151 TH Prkcd Grin2c Glut",
+   "f1": "0.9129454217410915",
+   "coverage": "1.0",
+   "purity": "0.8398340248962656",
+   "location_gate": ""
+  },
+  {
+   "node": "dlgn_core_relay_neuron",
+   "source_label": "LGd core",
+   "target": "CS20230722_CLAS_18",
+   "label": "18 TH Glut",
+   "f1": "0.8051948051948052",
+   "coverage": "1.0",
+   "purity": "0.6739130434782609",
+   "location_gate": ""
+  },
+  {
+   "node": "dlgn_core_relay_neuron",
+   "source_label": "LGd core",
+   "target": "CS20230722_SUBC_151",
+   "label": "151 TH Prkcd Grin2c Glut",
+   "f1": "0.8051948051948052",
+   "coverage": "1.0",
+   "purity": "0.6739130434782609",
+   "location_gate": ""
+  },
+  {
+   "node": "dlgn_core_relay_neuron",
+   "source_label": "LGd core",
+   "target": "CS20230722_CLUS_2650",
+   "label": "2650 TH Prkcd Grin2c Glut_2",
+   "f1": "0.795",
+   "coverage": "0.9953051643192489",
+   "purity": "0.6618106139438086",
+   "location_gate": "pending"
+  },
+  {
+   "node": "dlgn_core_relay_neuron",
+   "source_label": "LGd core",
+   "target": "CS20230722_SUPT_0655",
+   "label": "0655 TH Prkcd Grin2c Glut_2",
+   "f1": "0.793512164691204",
+   "coverage": "0.9906542056074766",
+   "purity": "0.6618106139438086",
+   "location_gate": ""
+  },
+  {
+   "node": "dlgn_shell_relay_neuron",
+   "source_label": "LGd shell",
+   "target": "CS20230722_SUPT_0655",
+   "label": "0655 TH Prkcd Grin2c Glut_2",
+   "f1": "0.505443234836703",
+   "coverage": "1.0",
+   "purity": "0.3381893860561915",
+   "location_gate": ""
+  },
+  {
+   "node": "dlgn_shell_relay_neuron",
+   "source_label": "LGd shell",
+   "target": "CS20230722_CLUS_2650",
+   "label": "2650 TH Prkcd Grin2c Glut_2",
+   "f1": "0.505443234836703",
+   "coverage": "1.0",
+   "purity": "0.3381893860561915",
+   "location_gate": "pending"
+  },
+  {
+   "node": "dlgn_shell_relay_neuron",
+   "source_label": "LGd shell",
+   "target": "CS20230722_CLAS_18",
+   "label": "18 TH Glut",
+   "f1": "0.4918032786885246",
+   "coverage": "1.0",
+   "purity": "0.32608695652173914",
+   "location_gate": ""
+  },
+  {
+   "node": "dlgn_shell_relay_neuron",
+   "source_label": "LGd shell",
+   "target": "CS20230722_SUBC_151",
+   "label": "151 TH Prkcd Grin2c Glut",
+   "f1": "0.4918032786885246",
+   "coverage": "1.0",
+   "purity": "0.32608695652173914",
+   "location_gate": ""
+  },
+  {
+   "node": "dlgn_gabaergic_interneuron",
+   "source_label": "dLGN GABA (Chrna1-3)",
+   "target": "CS20230722_SUBC_213",
+   "label": "213 SCsg Gabrr2 Gaba",
+   "f1": "0.9988950276243094",
+   "coverage": "1.0",
+   "purity": "0.9977924944812362",
+   "location_gate": ""
+  },
+  {
+   "node": "dlgn_gabaergic_interneuron",
+   "source_label": "dLGN GABA (Chrna1-3)",
+   "target": "CS20230722_SUPT_0872",
+   "label": "0872 SCsg Gabrr2 Gaba_1",
+   "f1": "0.9977477477477478",
+   "coverage": "0.9977477477477478",
+   "purity": "0.9977477477477478",
+   "location_gate": ""
+  },
+  {
+   "node": "dlgn_gabaergic_interneuron",
+   "source_label": "dLGN GABA (Chrna1-3)",
+   "target": "CS20230722_CLAS_20",
+   "label": "20 MB GABA",
+   "f1": "0.8617731172545281",
+   "coverage": "1.0",
+   "purity": "0.7571189279731994",
+   "location_gate": ""
+  },
+  {
+   "node": "dlgn_gabaergic_interneuron",
+   "source_label": "dLGN GABA (Chrna1-3)",
+   "target": "CS20230722_CLUS_3798",
+   "label": "3798 SCsg Gabrr2 Gaba_1",
+   "f1": "0.5041322314049588",
+   "coverage": "0.3370165745856354",
+   "purity": "1.0",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "dlgn_gabaergic_interneuron",
+   "source_label": "dLGN GABA (Chrna1-3)",
+   "target": "CS20230722_CLUS_3797",
+   "label": "3797 SCsg Gabrr2 Gaba_1",
+   "f1": "0.4757894736842105",
+   "coverage": "0.31215469613259667",
+   "purity": "1.0",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "dlgn_gabaergic_interneuron",
+   "source_label": "dLGN GABA (Chrna1-3)",
+   "target": "CS20230722_CLUS_3799",
+   "label": "3799 SCsg Gabrr2 Gaba_1",
+   "f1": "0.29245283018867924",
+   "coverage": "0.1712707182320442",
+   "purity": "1.0",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "dlgn_gabaergic_interneuron",
+   "source_label": "dLGN GABA (Chrna1-3)",
+   "target": "CS20230722_CLUS_3804",
+   "label": "3804 SCsg Gabrr2 Gaba_1",
+   "f1": "0.10966057441253263",
+   "coverage": "0.058011049723756904",
+   "purity": "1.0",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "dlgn_gabaergic_interneuron",
+   "source_label": "dLGN GABA (Chrna1-3)",
+   "target": "CS20230722_CLUS_3802",
+   "label": "3802 SCsg Gabrr2 Gaba_1",
+   "f1": "0.07446808510638298",
+   "coverage": "0.03867403314917127",
+   "purity": "1.0",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "dlgn_gabaergic_interneuron",
+   "source_label": "dLGN GABA (Chrna1-3)",
+   "target": "CS20230722_CLUS_3801",
+   "label": "3801 SCsg Gabrr2 Gaba_1",
+   "f1": "0.058981233243967826",
+   "coverage": "0.03038674033149171",
+   "purity": "1.0",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "source_label": "aPVT-biased (PVT3+PVT4)",
+   "target": "CS20230722_SUPT_0645",
+   "label": "0645 PVT-PT Ntrk1 Glut_3",
+   "f1": "0.7501881113619263",
+   "coverage": "0.6120319214241866",
+   "purity": "0.9689018464528668",
+   "location_gate": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "source_label": "aPVT-biased (PVT3+PVT4)",
+   "target": "CS20230722_SUBC_149",
+   "label": "149 PVT-PT Ntrk1 Glut",
+   "f1": "0.6141857506361323",
+   "coverage": "0.9938239835306227",
+   "purity": "0.4444188722669735",
+   "location_gate": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "source_label": "aPVT-biased (PVT3+PVT4)",
+   "target": "CS20230722_CLUS_2624",
+   "label": "2624 PVT-PT Ntrk1 Glut_3",
+   "f1": "0.49752229930624375",
+   "coverage": "0.33135313531353133",
+   "purity": "0.9980119284294234",
+   "location_gate": "pending"
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "source_label": "aPVT-biased (PVT3+PVT4)",
+   "target": "CS20230722_CLUS_2626",
+   "label": "2626 PVT-PT Ntrk1 Glut_3",
+   "f1": "0.4308943089430894",
+   "coverage": "0.27986798679867986",
+   "purity": "0.9359823399558499",
+   "location_gate": "fail"
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "source_label": "aPVT-biased (PVT3+PVT4)",
+   "target": "CS20230722_CLAS_18",
+   "label": "18 TH Glut",
+   "f1": "0.3690692124105012",
+   "coverage": "0.999482936918304",
+   "purity": "0.2263201030324318",
+   "location_gate": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "source_label": "aPVT-biased (PVT3+PVT4)",
+   "target": "CS20230722_CLUS_2623",
+   "label": "2623 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.24751381215469612",
+   "coverage": "0.14785478547854786",
+   "purity": "0.7593220338983051",
+   "location_gate": "pass"
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "source_label": "aPVT-biased (PVT3+PVT4)",
+   "target": "CS20230722_SUPT_0647",
+   "label": "0647 PVT-PT Ntrk1 Glut_5",
+   "f1": "0.2069605568445476",
+   "coverage": "0.1368937998772253",
+   "purity": "0.42395437262357416",
+   "location_gate": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "source_label": "aPVT-biased (PVT3+PVT4)",
+   "target": "CS20230722_CLUS_2631",
+   "label": "2631 PVT-PT Ntrk1 Glut_5",
+   "f1": "0.16856987493202827",
+   "coverage": "0.10231023102310231",
+   "purity": "0.4783950617283951",
+   "location_gate": "pending"
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "source_label": "aPVT-biased (PVT3+PVT4)",
+   "target": "CS20230722_SUPT_0644",
+   "label": "0644 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.14845247877293893",
+   "coverage": "0.1663597298956415",
+   "purity": "0.13402571711177053",
+   "location_gate": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "source_label": "aPVT-biased (PVT3+PVT4)",
+   "target": "CS20230722_SUPT_0643",
+   "label": "0643 PVT-PT Ntrk1 Glut_1",
+   "f1": "0.10131926121372031",
+   "coverage": "0.058931860036832415",
+   "purity": "0.3609022556390977",
+   "location_gate": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "source_label": "aPVT-biased (PVT3+PVT4)",
+   "target": "CS20230722_CLUS_2619",
+   "label": "2619 PVT-PT Ntrk1 Glut_1",
+   "f1": "0.09353846153846153",
+   "coverage": "0.050165016501650166",
+   "purity": "0.6909090909090909",
+   "location_gate": "pass"
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "source_label": "aPVT-biased (PVT3+PVT4)",
+   "target": "CS20230722_CLUS_2630",
+   "label": "2630 PVT-PT Ntrk1 Glut_5",
+   "f1": "0.05914302957151479",
+   "coverage": "0.03234323432343234",
+   "purity": "0.34507042253521125",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "source_label": "pPVT-biased (PVT1+PVT2)",
+   "target": "CS20230722_SUPT_0644",
+   "label": "0644 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.5669797330696984",
+   "coverage": "0.566699604743083",
+   "purity": "0.5672601384767557",
+   "location_gate": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "source_label": "pPVT-biased (PVT1+PVT2)",
+   "target": "CS20230722_CLUS_2621",
+   "label": "2621 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.5523481258078414",
+   "coverage": "0.4366485013623978",
+   "purity": "0.7514654161781946",
+   "location_gate": "pass"
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "source_label": "pPVT-biased (PVT1+PVT2)",
+   "target": "CS20230722_CLUS_2639",
+   "label": "2639 CM-IAD-CL-PCN Sema5b Glut_2",
+   "f1": "0.44308320571720267",
+   "coverage": "0.2956403269754768",
+   "purity": "0.8839103869653768",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "source_label": "pPVT-biased (PVT1+PVT2)",
+   "target": "CS20230722_CLAS_18",
+   "label": "18 TH Glut",
+   "f1": "0.42736144356472106",
+   "coverage": "1.0",
+   "purity": "0.27174803887132654",
+   "location_gate": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "source_label": "pPVT-biased (PVT1+PVT2)",
+   "target": "CS20230722_SUPT_0650",
+   "label": "0650 CM-IAD-CL-PCN Sema5b Glut_2",
+   "f1": "0.4189233278955955",
+   "coverage": "0.31719367588932806",
+   "purity": "0.6167146974063401",
+   "location_gate": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "source_label": "pPVT-biased (PVT1+PVT2)",
+   "target": "CS20230722_SUBC_150",
+   "label": "150 CM-IAD-CL-PCN Sema5b Glut",
+   "f1": "0.4082259054634746",
+   "coverage": "0.3537234042553192",
+   "purity": "0.4825834542815675",
+   "location_gate": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "source_label": "pPVT-biased (PVT1+PVT2)",
+   "target": "CS20230722_SUBC_149",
+   "label": "149 PVT-PT Ntrk1 Glut",
+   "f1": "0.39004016064257024",
+   "coverage": "0.6457446808510638",
+   "purity": "0.27940161104718064",
+   "location_gate": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "source_label": "pPVT-biased (PVT1+PVT2)",
+   "target": "CS20230722_CLUS_2622",
+   "label": "2622 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.12176909821941412",
+   "coverage": "0.07220708446866485",
+   "purity": "0.3882783882783883",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "source_label": "pPVT-biased (PVT1+PVT2)",
+   "target": "CS20230722_CLUS_2630",
+   "label": "2630 PVT-PT Ntrk1 Glut_5",
+   "f1": "0.07080745341614907",
+   "coverage": "0.0388283378746594",
+   "purity": "0.4014084507042254",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "source_label": "pPVT-biased (PVT1+PVT2)",
+   "target": "CS20230722_SUPT_0651",
+   "label": "0651 CM-IAD-CL-PCN Sema5b Glut_3",
+   "f1": "0.06868686868686869",
+   "coverage": "0.04199604743083004",
+   "purity": "0.188470066518847",
+   "location_gate": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "source_label": "pPVT-biased (PVT1+PVT2)",
+   "target": "CS20230722_SUPT_0647",
+   "label": "0647 PVT-PT Ntrk1 Glut_5",
+   "f1": "0.06196078431372548",
+   "coverage": "0.03903162055335968",
+   "purity": "0.15019011406844107",
+   "location_gate": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "source_label": "pPVT-biased (PVT1+PVT2)",
+   "target": "CS20230722_CLUS_2623",
+   "label": "2623 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.06125921724333523",
+   "coverage": "0.03678474114441417",
+   "purity": "0.18305084745762712",
+   "location_gate": "pass"
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "source_label": "pPVT-biased (PVT1+PVT2)",
+   "target": "CS20230722_CLUS_2640",
+   "label": "2640 CM-IAD-CL-PCN Sema5b Glut_3",
+   "f1": "0.0567741935483871",
+   "coverage": "0.02997275204359673",
+   "purity": "0.5365853658536586",
+   "location_gate": "fail"
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "source_label": "PVT",
+   "target": "CS20230722_SUBC_149",
+   "label": "149 PVT-PT Ntrk1 Glut",
+   "f1": "0.8254038504093825",
+   "coverage": "0.7948007670999361",
+   "purity": "0.8584579976985041",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "source_label": "PVT",
+   "target": "CS20230722_CLAS_18",
+   "label": "18 TH Glut",
+   "f1": "0.7684878189419058",
+   "coverage": "0.9996249765610351",
+   "purity": "0.6241657885493502",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "source_label": "PVT",
+   "target": "CS20230722_SUPT_0644",
+   "label": "0644 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.5206474058387536",
+   "coverage": "0.37502723904990193",
+   "purity": "0.8511374876360039",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "source_label": "PVT",
+   "target": "CS20230722_CLUS_2621",
+   "label": "2621 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.37195931003980537",
+   "coverage": "0.22921777050967565",
+   "purity": "0.9859320046893317",
+   "location_gate": "pass"
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "source_label": "PVT",
+   "target": "CS20230722_SUPT_0645",
+   "label": "0645 PVT-PT Ntrk1 Glut_3",
+   "f1": "0.35599857600569595",
+   "coverage": "0.21791239921551536",
+   "purity": "0.9718172983479106",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "source_label": "PVT",
+   "target": "CS20230722_SUPT_0650",
+   "label": "0650 CM-IAD-CL-PCN Sema5b Glut_2",
+   "f1": "0.3442273534635879",
+   "coverage": "0.21115711483983438",
+   "purity": "0.930835734870317",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "source_label": "PVT",
+   "target": "CS20230722_SUBC_150",
+   "label": "150 CM-IAD-CL-PCN Sema5b Glut",
+   "f1": "0.3136221380332729",
+   "coverage": "0.20285531642872362",
+   "purity": "0.690856313497823",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "source_label": "PVT",
+   "target": "CS20230722_CLUS_2624",
+   "label": "2624 PVT-PT Ntrk1 Glut_3",
+   "f1": "0.24113135186960688",
+   "coverage": "0.1370945761787953",
+   "purity": "1.0",
+   "location_gate": "pending"
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "source_label": "PVT",
+   "target": "CS20230722_CLUS_2639",
+   "label": "2639 CM-IAD-CL-PCN Sema5b Glut_2",
+   "f1": "0.21875",
+   "coverage": "0.12401199236849278",
+   "purity": "0.9266802443991853",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "source_label": "PVT",
+   "target": "CS20230722_CLUS_2626",
+   "label": "2626 PVT-PT Ntrk1 Glut_3",
+   "f1": "0.20669577874818051",
+   "coverage": "0.116107931316435",
+   "purity": "0.9403973509933775",
+   "location_gate": "fail"
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "source_label": "PVT",
+   "target": "CS20230722_SUPT_0647",
+   "label": "0647 PVT-PT Ntrk1 Glut_5",
+   "f1": "0.1919843597262952",
+   "coverage": "0.10699498801481805",
+   "purity": "0.9334600760456274",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "source_label": "PVT",
+   "target": "CS20230722_CLUS_2631",
+   "label": "2631 PVT-PT Ntrk1 Glut_5",
+   "f1": "0.1592787377911345",
+   "coverage": "0.0866721177432543",
+   "purity": "0.9814814814814815",
+   "location_gate": "pending"
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "source_label": "PVT",
+   "target": "CS20230722_CLUS_2623",
+   "label": "2623 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.14682139253279516",
+   "coverage": "0.07931316434995912",
+   "purity": "0.9864406779661017",
+   "location_gate": "pass"
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "source_label": "PVT",
+   "target": "CS20230722_CLUS_2637",
+   "label": "2637 CM-IAD-CL-PCN Sema5b Glut_2",
+   "f1": "0.1149012567324955",
+   "coverage": "0.06105205778141183",
+   "purity": "0.9739130434782609",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "source_label": "PVT",
+   "target": "CS20230722_CLUS_2630",
+   "label": "2630 PVT-PT Ntrk1 Glut_5",
+   "f1": "0.06402519023878248",
+   "coverage": "0.033251567184518944",
+   "purity": "0.8591549295774648",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "source_label": "PVT",
+   "target": "CS20230722_CLUS_2622",
+   "label": "2622 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.061897513952308476",
+   "coverage": "0.033251567184518944",
+   "purity": "0.4468864468864469",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "source_label": "PVT",
+   "target": "CS20230722_CLUS_2619",
+   "label": "2619 PVT-PT Ntrk1 Glut_1",
+   "f1": "0.055041016141836464",
+   "coverage": "0.028345598255655493",
+   "purity": "0.9454545454545454",
+   "location_gate": "pass"
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "source_label": "PVT",
+   "target": "CS20230722_SUPT_0643",
+   "label": "0643 PVT-PT Ntrk1 Glut_1",
+   "f1": "0.052317198764160654",
+   "coverage": "0.02767487470037045",
+   "purity": "0.4774436090225564",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "source_label": "PVT1",
+   "target": "CS20230722_CLUS_2621",
+   "label": "2621 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.64",
+   "coverage": "0.6422668240850059",
+   "purity": "0.6377491207502931",
+   "location_gate": "pass"
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "source_label": "PVT1",
+   "target": "CS20230722_SUPT_0644",
+   "label": "0644 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.5657320872274143",
+   "coverage": "0.7643097643097643",
+   "purity": "0.44906033630069236",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "source_label": "PVT1",
+   "target": "CS20230722_SUBC_149",
+   "label": "149 PVT-PT Ntrk1 Glut",
+   "f1": "0.37397185158106383",
+   "coverage": "0.9085257548845471",
+   "purity": "0.23544303797468355",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "source_label": "PVT1",
+   "target": "CS20230722_CLAS_18",
+   "label": "18 TH Glut",
+   "f1": "0.2764604984360811",
+   "coverage": "1.0",
+   "purity": "0.16040276314248916",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "source_label": "PVT1",
+   "target": "CS20230722_CLUS_2622",
+   "label": "2622 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.12678571428571428",
+   "coverage": "0.08382526564344746",
+   "purity": "0.2600732600732601",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "source_label": "PVT1",
+   "target": "CS20230722_SUPT_0650",
+   "label": "0650 CM-IAD-CL-PCN Sema5b Glut_2",
+   "f1": "0.11664423508299684",
+   "coverage": "0.10942760942760943",
+   "purity": "0.12487992315081652",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "source_label": "PVT1",
+   "target": "CS20230722_CLUS_2630",
+   "label": "2630 PVT-PT Ntrk1 Glut_5",
+   "f1": "0.1031344792719919",
+   "coverage": "0.0602125147579693",
+   "purity": "0.3591549295774648",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "source_label": "PVT1",
+   "target": "CS20230722_CLUS_2623",
+   "label": "2623 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.08756567425569177",
+   "coverage": "0.0590318772136954",
+   "purity": "0.1694915254237288",
+   "location_gate": "pass"
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "source_label": "PVT1",
+   "target": "CS20230722_SUPT_0647",
+   "label": "0647 PVT-PT Ntrk1 Glut_5",
+   "f1": "0.08284714119019837",
+   "coverage": "0.05976430976430976",
+   "purity": "0.13498098859315588",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "source_label": "PVT1",
+   "target": "CS20230722_SUBC_150",
+   "label": "150 CM-IAD-CL-PCN Sema5b Glut",
+   "f1": "0.08226837060702875",
+   "coverage": "0.09147424511545293",
+   "purity": "0.07474600870827286",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "source_label": "PVT1",
+   "target": "CS20230722_CLUS_2639",
+   "label": "2639 CM-IAD-CL-PCN Sema5b Glut_2",
+   "f1": "0.061285500747384154",
+   "coverage": "0.048406139315230225",
+   "purity": "0.0835030549898167",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "source_label": "PVT1",
+   "target": "CS20230722_CLUS_2619",
+   "label": "2619 PVT-PT Ntrk1 Glut_1",
+   "f1": "0.054336468129571575",
+   "coverage": "0.030696576151121605",
+   "purity": "0.23636363636363636",
+   "location_gate": "pass"
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "source_label": "PVT1",
+   "target": "CS20230722_CLUS_2640",
+   "label": "2640 CM-IAD-CL-PCN Sema5b Glut_3",
+   "f1": "0.05166846071044132",
+   "coverage": "0.02833530106257379",
+   "purity": "0.2926829268292683",
+   "location_gate": "fail"
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "source_label": "PVT1",
+   "target": "CS20230722_SUPT_0651",
+   "label": "0651 CM-IAD-CL-PCN Sema5b Glut_3",
+   "f1": "0.051250762660158634",
+   "coverage": "0.03535353535353535",
+   "purity": "0.09312638580931264",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "source_label": "PVT2",
+   "target": "CS20230722_CLUS_2639",
+   "label": "2639 CM-IAD-CL-PCN Sema5b Glut_2",
+   "f1": "0.7068345323741008",
+   "coverage": "0.6328502415458938",
+   "purity": "0.8004073319755601",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "source_label": "PVT2",
+   "target": "CS20230722_SUPT_0650",
+   "label": "0650 CM-IAD-CL-PCN Sema5b Glut_2",
+   "f1": "0.5455514118273841",
+   "coverage": "0.6124401913875598",
+   "purity": "0.4918347742555235",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "source_label": "PVT2",
+   "target": "CS20230722_SUBC_150",
+   "label": "150 CM-IAD-CL-PCN Sema5b Glut",
+   "f1": "0.527204502814259",
+   "coverage": "0.7453580901856764",
+   "purity": "0.40783744557329465",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "source_label": "PVT2",
+   "target": "CS20230722_CLAS_18",
+   "label": "18 TH Glut",
+   "f1": "0.20037926675094817",
+   "coverage": "1.0",
+   "purity": "0.11134527572883737",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "source_label": "PVT2",
+   "target": "CS20230722_SUPT_0644",
+   "label": "0644 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.16724982505248426",
+   "coverage": "0.28588516746411485",
+   "purity": "0.11819980217606331",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "source_label": "PVT2",
+   "target": "CS20230722_CLUS_2621",
+   "label": "2621 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.13161465400271372",
+   "coverage": "0.15619967793880837",
+   "purity": "0.11371629542790153",
+   "location_gate": "pass"
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "source_label": "PVT2",
+   "target": "CS20230722_CLUS_2622",
+   "label": "2622 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.07829977628635347",
+   "coverage": "0.05636070853462158",
+   "purity": "0.1282051282051282",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "source_label": "PVT2",
+   "target": "CS20230722_SUBC_149",
+   "label": "149 PVT-PT Ntrk1 Glut",
+   "f1": "0.07491665032359285",
+   "coverage": "0.253315649867374",
+   "purity": "0.04395857307249712",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "source_label": "PVT2",
+   "target": "CS20230722_SUPT_0651",
+   "label": "0651 CM-IAD-CL-PCN Sema5b Glut_3",
+   "f1": "0.06682206682206682",
+   "coverage": "0.05143540669856459",
+   "purity": "0.09534368070953436",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "source_label": "PVT2",
+   "target": "CS20230722_CLUS_2640",
+   "label": "2640 CM-IAD-CL-PCN Sema5b Glut_3",
+   "f1": "0.05689900426742532",
+   "coverage": "0.0322061191626409",
+   "purity": "0.24390243902439024",
+   "location_gate": "fail"
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "source_label": "PVT2",
+   "target": "CS20230722_CLUS_2637",
+   "label": "2637 CM-IAD-CL-PCN Sema5b Glut_2",
+   "f1": "0.05405405405405406",
+   "coverage": "0.037037037037037035",
+   "purity": "0.1",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "source_label": "PVT3",
+   "target": "CS20230722_CLUS_2624",
+   "label": "2624 PVT-PT Ntrk1 Glut_3",
+   "f1": "0.7307692307692308",
+   "coverage": "0.5959849435382685",
+   "purity": "0.9443339960238568",
+   "location_gate": "pending"
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "source_label": "PVT3",
+   "target": "CS20230722_SUPT_0645",
+   "label": "0645 PVT-PT Ntrk1 Glut_3",
+   "f1": "0.5913692061800746",
+   "coverage": "0.6544811320754716",
+   "purity": "0.5393586005830904",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "source_label": "PVT3",
+   "target": "CS20230722_SUBC_149",
+   "label": "149 PVT-PT Ntrk1 Glut",
+   "f1": "0.37277995887081694",
+   "coverage": "0.9930278884462151",
+   "purity": "0.2294591484464902",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "source_label": "PVT3",
+   "target": "CS20230722_CLUS_2623",
+   "label": "2623 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.30036630036630035",
+   "coverage": "0.205771643663739",
+   "purity": "0.5559322033898305",
+   "location_gate": "pass"
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "source_label": "PVT3",
+   "target": "CS20230722_CLAS_18",
+   "label": "18 TH Glut",
+   "f1": "0.2088707140610255",
+   "coverage": "1.0",
+   "purity": "0.11661397962767826",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "source_label": "PVT3",
+   "target": "CS20230722_CLUS_2631",
+   "label": "2631 PVT-PT Ntrk1 Glut_5",
+   "f1": "0.1552185548617306",
+   "coverage": "0.10915934755332497",
+   "purity": "0.26851851851851855",
+   "location_gate": "pending"
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "source_label": "PVT3",
+   "target": "CS20230722_SUPT_0647",
+   "label": "0647 PVT-PT Ntrk1 Glut_5",
+   "f1": "0.14992721979621543",
+   "coverage": "0.1214622641509434",
+   "purity": "0.1958174904942966",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "source_label": "PVT3",
+   "target": "CS20230722_SUPT_0644",
+   "label": "0644 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.12125435540069687",
+   "coverage": "0.20518867924528303",
+   "purity": "0.08605341246290801",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "source_label": "PVT3",
+   "target": "CS20230722_CLUS_2626",
+   "label": "2626 PVT-PT Ntrk1 Glut_3",
+   "f1": "0.0512",
+   "coverage": "0.04015056461731493",
+   "purity": "0.0706401766004415",
+   "location_gate": "fail"
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "source_label": "PVT4",
+   "target": "CS20230722_CLUS_2626",
+   "label": "2626 PVT-PT Ntrk1 Glut_3",
+   "f1": "0.6695132365499572",
+   "coverage": "0.5459610027855153",
+   "purity": "0.8653421633554084",
+   "location_gate": "fail"
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "source_label": "PVT4",
+   "target": "CS20230722_SUPT_0645",
+   "label": "0645 PVT-PT Ntrk1 Glut_3",
+   "f1": "0.4883977900552486",
+   "coverage": "0.5659411011523687",
+   "purity": "0.4295432458697765",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "source_label": "PVT4",
+   "target": "CS20230722_SUBC_149",
+   "label": "149 PVT-PT Ntrk1 Glut",
+   "f1": "0.3535200605601817",
+   "coverage": "0.9946751863684771",
+   "purity": "0.2149597238204833",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "source_label": "PVT4",
+   "target": "CS20230722_CLAS_18",
+   "label": "18 TH Glut",
+   "f1": "0.19770017934381262",
+   "coverage": "0.9989339019189766",
+   "purity": "0.10970612340475354",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "source_label": "PVT4",
+   "target": "CS20230722_SUPT_0647",
+   "label": "0647 PVT-PT Ntrk1 Glut_5",
+   "f1": "0.18362662586074982",
+   "coverage": "0.15364916773367476",
+   "purity": "0.22813688212927757",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "source_label": "PVT4",
+   "target": "CS20230722_CLUS_2619",
+   "label": "2619 PVT-PT Ntrk1 Glut_1",
+   "f1": "0.18357487922705312",
+   "coverage": "0.10584958217270195",
+   "purity": "0.6909090909090909",
+   "location_gate": "pass"
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "source_label": "PVT4",
+   "target": "CS20230722_SUPT_0643",
+   "label": "0643 PVT-PT Ntrk1 Glut_1",
+   "f1": "0.1833810888252149",
+   "coverage": "0.12291933418693982",
+   "purity": "0.3609022556390977",
+   "location_gate": ""
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "source_label": "PVT4",
+   "target": "CS20230722_CLUS_2631",
+   "label": "2631 PVT-PT Ntrk1 Glut_5",
+   "f1": "0.13051823416506717",
+   "coverage": "0.0947075208913649",
+   "purity": "0.20987654320987653",
+   "location_gate": "pending"
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "source_label": "PVT4",
+   "target": "CS20230722_CLUS_2623",
+   "label": "2623 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.11846001974333663",
+   "coverage": "0.08356545961002786",
+   "purity": "0.2033898305084746",
+   "location_gate": "pass"
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "source_label": "PVT4",
+   "target": "CS20230722_CLUS_2630",
+   "label": "2630 PVT-PT Ntrk1 Glut_5",
+   "f1": "0.09069767441860464",
+   "coverage": "0.054317548746518104",
+   "purity": "0.2746478873239437",
+   "location_gate": "not a candidate"
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "source_label": "PVT4",
+   "target": "CS20230722_SUPT_0644",
+   "label": "0644 PVT-PT Ntrk1 Glut_2",
+   "f1": "0.06921155904388156",
+   "coverage": "0.12419974391805377",
+   "purity": "0.04797230464886251",
+   "location_gate": ""
+  }
+ ],
+ "trn": [
+  {
+   "cluster": "CS20230722_CLUS_1581",
+   "label": "1581 RT-ZI Gnb3 Gaba_1",
+   "Spp1": "0.0",
+   "Ecel1": "5.79",
+   "yao202_n": "97",
+   "yao202_depth": "0.3",
+   "yao202_rim": "0.58",
+   "zhuang_n": "58",
+   "zhuang_depth": "0.54",
+   "zhuang_rim": "0.14"
+  },
+  {
+   "cluster": "CS20230722_CLUS_1582",
+   "label": "1582 RT-ZI Gnb3 Gaba_1",
+   "Spp1": "0.0",
+   "Ecel1": "6.09",
+   "yao202_n": "171",
+   "yao202_depth": "0.43",
+   "yao202_rim": "0.35",
+   "zhuang_n": "74",
+   "zhuang_depth": "0.54",
+   "zhuang_rim": "0.16"
+  },
+  {
+   "cluster": "CS20230722_CLUS_1583",
+   "label": "1583 RT-ZI Gnb3 Gaba_1",
+   "Spp1": "0.0",
+   "Ecel1": "7.0",
+   "yao202_n": "59",
+   "yao202_depth": "0.34",
+   "yao202_rim": "0.47",
+   "zhuang_n": "26",
+   "zhuang_depth": "0.44",
+   "zhuang_rim": "0.35"
+  },
+  {
+   "cluster": "CS20230722_CLUS_1585",
+   "label": "1585 RT-ZI Gnb3 Gaba_1",
+   "Spp1": "0.0",
+   "Ecel1": "6.28",
+   "yao202_n": "42",
+   "yao202_depth": "0.5",
+   "yao202_rim": "0.24",
+   "zhuang_n": "4",
+   "zhuang_depth": "0.48",
+   "zhuang_rim": "0.25"
+  },
+  {
+   "cluster": "CS20230722_CLUS_1586",
+   "label": "1586 RT-ZI Gnb3 Gaba_2",
+   "Spp1": "0.0",
+   "Ecel1": "6.05",
+   "yao202_n": "100",
+   "yao202_depth": "0.4",
+   "yao202_rim": "0.33",
+   "zhuang_n": "11",
+   "zhuang_depth": "0.5",
+   "zhuang_rim": "0.18"
+  },
+  {
+   "cluster": "CS20230722_CLUS_1587",
+   "label": "1587 RT-ZI Gnb3 Gaba_2",
+   "Spp1": "0.0",
+   "Ecel1": "7.23",
+   "yao202_n": "45",
+   "yao202_depth": "0.41",
+   "yao202_rim": "0.38",
+   "zhuang_n": "9",
+   "zhuang_depth": "0.36",
+   "zhuang_rim": "0.22"
+  },
+  {
+   "cluster": "CS20230722_CLUS_1588",
+   "label": "1588 RT-ZI Gnb3 Gaba_2",
+   "Spp1": "0.04",
+   "Ecel1": "6.82",
+   "yao202_n": "238",
+   "yao202_depth": "0.47",
+   "yao202_rim": "0.2",
+   "zhuang_n": "189",
+   "zhuang_depth": "0.58",
+   "zhuang_rim": "0.13"
+  },
+  {
+   "cluster": "CS20230722_CLUS_1590",
+   "label": "1590 RT-ZI Gnb3 Gaba_2",
+   "Spp1": "0.0",
+   "Ecel1": "6.6",
+   "yao202_n": "64",
+   "yao202_depth": "0.55",
+   "yao202_rim": "0.11",
+   "zhuang_n": "35",
+   "zhuang_depth": "0.64",
+   "zhuang_rim": "0.0"
+  },
+  {
+   "cluster": "CS20230722_CLUS_1591",
+   "label": "1591 RT-ZI Gnb3 Gaba_3",
+   "Spp1": "0.17",
+   "Ecel1": "5.82",
+   "yao202_n": "381",
+   "yao202_depth": "0.38",
+   "yao202_rim": "0.37",
+   "zhuang_n": "21",
+   "zhuang_depth": "0.42",
+   "zhuang_rim": "0.33"
+  },
+  {
+   "cluster": "CS20230722_CLUS_1592",
+   "label": "1592 RT-ZI Gnb3 Gaba_3",
+   "Spp1": "0.12",
+   "Ecel1": "5.59",
+   "yao202_n": "483",
+   "yao202_depth": "0.58",
+   "yao202_rim": "0.2",
+   "zhuang_n": "31",
+   "zhuang_depth": "0.54",
+   "zhuang_rim": "0.19"
+  },
+  {
+   "cluster": "CS20230722_CLUS_1593",
+   "label": "1593 RT-ZI Gnb3 Gaba_3",
+   "Spp1": "0.14",
+   "Ecel1": "5.21",
+   "yao202_n": "463",
+   "yao202_depth": "0.41",
+   "yao202_rim": "0.34",
+   "zhuang_n": "288",
+   "zhuang_depth": "0.48",
+   "zhuang_rim": "0.25"
+  },
+  {
+   "cluster": "CS20230722_CLUS_1598",
+   "label": "1598 RT-ZI Gnb3 Gaba_4",
+   "Spp1": "0.0",
+   "Ecel1": "7.05",
+   "yao202_n": "35",
+   "yao202_depth": "0.22",
+   "yao202_rim": "0.71",
+   "zhuang_n": "29",
+   "zhuang_depth": "0.28",
+   "zhuang_rim": "0.55"
+  },
+  {
+   "cluster": "CS20230722_CLUS_1600",
+   "label": "1600 RT-ZI Gnb3 Gaba_5",
+   "Spp1": "0.0",
+   "Ecel1": "6.12",
+   "yao202_n": "244",
+   "yao202_depth": "0.34",
+   "yao202_rim": "0.48",
+   "zhuang_n": "74",
+   "zhuang_depth": "0.39",
+   "zhuang_rim": "0.36"
+  },
+  {
+   "cluster": "CS20230722_CLUS_1601",
+   "label": "1601 RT-ZI Gnb3 Gaba_5",
+   "Spp1": "1.15",
+   "Ecel1": "5.66",
+   "yao202_n": "624",
+   "yao202_depth": "0.37",
+   "yao202_rim": "0.4",
+   "zhuang_n": "304",
+   "zhuang_depth": "0.45",
+   "zhuang_rim": "0.33"
+  },
+  {
+   "cluster": "CS20230722_CLUS_1602",
+   "label": "1602 RT-ZI Gnb3 Gaba_5",
+   "Spp1": "0.79",
+   "Ecel1": "4.24",
+   "yao202_n": "304",
+   "yao202_depth": "0.36",
+   "yao202_rim": "0.43",
+   "zhuang_n": "229",
+   "zhuang_depth": "0.45",
+   "zhuang_rim": "0.26"
+  },
+  {
+   "cluster": "CS20230722_CLUS_1604",
+   "label": "1604 RT-ZI Gnb3 Gaba_5",
+   "Spp1": "7.6",
+   "Ecel1": "0.88",
+   "yao202_n": "3463",
+   "yao202_depth": "0.52",
+   "yao202_rim": "0.22",
+   "zhuang_n": "643",
+   "zhuang_depth": "0.53",
+   "zhuang_rim": "0.19"
+  }
+ ],
+ "pvt": [
+  {
+   "cluster": "CS20230722_CLUS_2617",
+   "label": "2617 PVT-PT Ntrk1 Glut_1",
+   "yao202_n": "63",
+   "yao202_ap_um": "6770.0",
+   "zhuang_n": "9",
+   "zhuang_ap_um": ""
+  },
+  {
+   "cluster": "CS20230722_CLUS_2619",
+   "label": "2619 PVT-PT Ntrk1 Glut_1",
+   "yao202_n": "151",
+   "yao202_ap_um": "6069.0",
+   "zhuang_n": "26",
+   "zhuang_ap_um": "6212.0"
+  },
+  {
+   "cluster": "CS20230722_CLUS_2620",
+   "label": "2620 PVT-PT Ntrk1 Glut_2",
+   "yao202_n": "115",
+   "yao202_ap_um": "7248.0",
+   "zhuang_n": "35",
+   "zhuang_ap_um": "7211.0"
+  },
+  {
+   "cluster": "CS20230722_CLUS_2621",
+   "label": "2621 PVT-PT Ntrk1 Glut_2",
+   "yao202_n": "810",
+   "yao202_ap_um": "6808.0",
+   "zhuang_n": "767",
+   "zhuang_ap_um": "6517.0"
+  },
+  {
+   "cluster": "CS20230722_CLUS_2623",
+   "label": "2623 PVT-PT Ntrk1 Glut_2",
+   "yao202_n": "159",
+   "yao202_ap_um": "6996.0",
+   "zhuang_n": "228",
+   "zhuang_ap_um": "6516.0"
+  },
+  {
+   "cluster": "CS20230722_CLUS_2624",
+   "label": "2624 PVT-PT Ntrk1 Glut_3",
+   "yao202_n": "547",
+   "yao202_ap_um": "5836.0",
+   "zhuang_n": "457",
+   "zhuang_ap_um": "5786.0"
+  },
+  {
+   "cluster": "CS20230722_CLUS_2625",
+   "label": "2625 PVT-PT Ntrk1 Glut_3",
+   "yao202_n": "316",
+   "yao202_ap_um": "5771.0",
+   "zhuang_n": "43",
+   "zhuang_ap_um": "5729.0"
+  },
+  {
+   "cluster": "CS20230722_CLUS_2626",
+   "label": "2626 PVT-PT Ntrk1 Glut_3",
+   "yao202_n": "335",
+   "yao202_ap_um": "5831.0",
+   "zhuang_n": "400",
+   "zhuang_ap_um": "5742.0"
+  },
+  {
+   "cluster": "CS20230722_CLUS_2627",
+   "label": "2627 PVT-PT Ntrk1 Glut_4",
+   "yao202_n": "120",
+   "yao202_ap_um": "6775.0",
+   "zhuang_n": "6",
+   "zhuang_ap_um": ""
+  },
+  {
+   "cluster": "CS20230722_CLUS_2628",
+   "label": "2628 PVT-PT Ntrk1 Glut_4",
+   "yao202_n": "141",
+   "yao202_ap_um": "6091.0",
+   "zhuang_n": "5",
+   "zhuang_ap_um": ""
+  },
+  {
+   "cluster": "CS20230722_CLUS_2631",
+   "label": "2631 PVT-PT Ntrk1 Glut_5",
+   "yao202_n": "358",
+   "yao202_ap_um": "5805.0",
+   "zhuang_n": "116",
+   "zhuang_ap_um": "5791.0"
+  },
+  {
+   "cluster": "CS20230722_CLUS_2640",
+   "label": "2640 CM-IAD-CL-PCN Sema5b Glut_3",
+   "yao202_n": "219",
+   "yao202_ap_um": "7138.0",
+   "zhuang_n": "1",
+   "zhuang_ap_um": ""
+  },
+  {
+   "cluster": "CS20230722_CLUS_2692",
+   "label": "2692 RE-Xi Nox4 Glut_1",
+   "yao202_n": "399",
+   "yao202_ap_um": "6785.0",
+   "zhuang_n": "19",
+   "zhuang_ap_um": ""
+  },
+  {
+   "cluster": "CS20230722_CLUS_2716",
+   "label": "2716 PF Fzd5 Glut_1",
+   "yao202_n": "110",
+   "yao202_ap_um": "7331.0",
+   "zhuang_n": "14",
+   "zhuang_ap_um": ""
+  },
+  {
+   "cluster": "CS20230722_CLUS_2718",
+   "label": "2718 PF Fzd5 Glut_1",
+   "yao202_n": "99",
+   "yao202_ap_um": "7345.0",
+   "zhuang_n": "77",
+   "zhuang_ap_um": "7297.0"
+  },
+  {
+   "cluster": "CS20230722_CLUS_2639",
+   "label": "2639 CM-IAD-CL-PCN Sema5b Glut_2",
+   "yao202_n": "181",
+   "yao202_ap_um": "6334.0",
+   "zhuang_n": "138",
+   "zhuang_ap_um": "6138.0"
+  }
+ ],
+ "step1": [
+  {
+   "node": "anterodorsal_thalamic_nucleus_excitatory_neuron",
+   "nucleus": "AD",
+   "cluster": "CS20230722_CLUS_2613",
+   "label": "2613 AD Serpinb7 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0641",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "registration_corrected",
+   "yao202_purity0": "0.7603",
+   "zhuang_purity0": "0.3937",
+   "edge_target": "CS20230722_CLUS_2613",
+   "edge_confidence": ""
+  },
+  {
+   "node": "anterodorsal_thalamic_nucleus_excitatory_neuron",
+   "nucleus": "AD",
+   "cluster": "CS20230722_CLUS_2614",
+   "label": "2614 AD Serpinb7 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0641",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "registration_corrected",
+   "yao202_purity0": "0.9126",
+   "zhuang_purity0": "0.6975",
+   "edge_target": "CS20230722_CLUS_2614",
+   "edge_confidence": ""
+  },
+  {
+   "node": "anteroventral_thalamic_nucleus_excitatory_neuron",
+   "nucleus": "AV",
+   "cluster": "CS20230722_CLUS_2615",
+   "label": "2615 AV Col27a1 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0642",
+   "gate": "pass",
+   "yao202_verdict": "registration_corrected",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.6599",
+   "zhuang_purity0": "0.75",
+   "edge_target": "CS20230722_CLUS_2615",
+   "edge_confidence": ""
+  },
+  {
+   "node": "anteroventral_thalamic_nucleus_excitatory_neuron",
+   "nucleus": "AV",
+   "cluster": "CS20230722_CLUS_2616",
+   "label": "2616 AV Col27a1 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0642",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "registration_corrected",
+   "yao202_purity0": "0.751",
+   "zhuang_purity0": "0.7226",
+   "edge_target": "CS20230722_CLUS_2616",
+   "edge_confidence": ""
+  },
+  {
+   "node": "anteromedial_thalamic_nucleus_excitatory_neuron",
+   "nucleus": "AM",
+   "cluster": "CS20230722_CLUS_2668",
+   "label": "2668 TH Prkcd Grin2c Glut_8",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0661",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.5104",
+   "zhuang_purity0": "",
+   "edge_target": "CS20230722_CLUS_2668",
+   "edge_confidence": ""
+  },
+  {
+   "node": "anteromedial_thalamic_nucleus_excitatory_neuron",
+   "nucleus": "AM",
+   "cluster": "CS20230722_CLUS_2674",
+   "label": "2674 TH Prkcd Grin2c Glut_9",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0662",
+   "gate": "pass",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "registration_corrected",
+   "yao202_purity0": "0.49",
+   "zhuang_purity0": "0.5506",
+   "edge_target": "CS20230722_CLUS_2674",
+   "edge_confidence": ""
+  },
+  {
+   "node": "anteromedial_thalamic_nucleus_excitatory_neuron",
+   "nucleus": "AM",
+   "cluster": "CS20230722_CLUS_2675",
+   "label": "2675 TH Prkcd Grin2c Glut_9",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0662",
+   "gate": "pass",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.7171",
+   "zhuang_purity0": "0.9865",
+   "edge_target": "CS20230722_CLUS_2675",
+   "edge_confidence": ""
+  },
+  {
+   "node": "anteromedial_thalamic_nucleus_excitatory_neuron",
+   "nucleus": "AM",
+   "cluster": "CS20230722_CLUS_2676",
+   "label": "2676 TH Prkcd Grin2c Glut_9",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0662",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.9008",
+   "zhuang_purity0": "0.9757",
+   "edge_target": "CS20230722_CLUS_2676",
+   "edge_confidence": ""
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1581",
+   "label": "1581 RT-ZI Gnb3 Gaba_1",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0431",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "other_nucleus",
+   "yao202_purity0": "0.7914",
+   "zhuang_purity0": "0.6581",
+   "edge_target": "CS20230722_SUBC_093",
+   "edge_confidence": "MODERATE"
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1582",
+   "label": "1582 RT-ZI Gnb3 Gaba_1",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0431",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.8891",
+   "zhuang_purity0": "0.8346",
+   "edge_target": "CS20230722_SUBC_093",
+   "edge_confidence": "MODERATE"
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1583",
+   "label": "1583 RT-ZI Gnb3 Gaba_1",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0431",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "offset_unresolved",
+   "yao202_purity0": "0.8497",
+   "zhuang_purity0": "0.6098",
+   "edge_target": "CS20230722_SUBC_093",
+   "edge_confidence": "MODERATE"
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1585",
+   "label": "1585 RT-ZI Gnb3 Gaba_1",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0431",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.9487",
+   "zhuang_purity0": "",
+   "edge_target": "CS20230722_SUBC_093",
+   "edge_confidence": "MODERATE"
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1586",
+   "label": "1586 RT-ZI Gnb3 Gaba_2",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0432",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.8504",
+   "zhuang_purity0": "",
+   "edge_target": "CS20230722_CLUS_1586",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1587",
+   "label": "1587 RT-ZI Gnb3 Gaba_2",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0432",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.8167",
+   "zhuang_purity0": "",
+   "edge_target": "CS20230722_SUPT_0432",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1588",
+   "label": "1588 RT-ZI Gnb3 Gaba_2",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0432",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.9262",
+   "zhuang_purity0": "0.7612",
+   "edge_target": "CS20230722_SUPT_0432",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1590",
+   "label": "1590 RT-ZI Gnb3 Gaba_2",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0432",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.9847",
+   "zhuang_purity0": "0.8406",
+   "edge_target": "CS20230722_SUPT_0432",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1591",
+   "label": "1591 RT-ZI Gnb3 Gaba_3",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0433",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.9046",
+   "zhuang_purity0": "",
+   "edge_target": "CS20230722_SUPT_0433",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1592",
+   "label": "1592 RT-ZI Gnb3 Gaba_3",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0433",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.9748",
+   "zhuang_purity0": "0.9778",
+   "edge_target": "CS20230722_SUPT_0433",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1593",
+   "label": "1593 RT-ZI Gnb3 Gaba_3",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0433",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.8627",
+   "zhuang_purity0": "0.8821",
+   "edge_target": "CS20230722_CLUS_1593",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1598",
+   "label": "1598 RT-ZI Gnb3 Gaba_4",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0434",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "offset_unresolved",
+   "yao202_purity0": "0.5204",
+   "zhuang_purity0": "0.5226",
+   "edge_target": "CS20230722_SUPT_0434",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1600",
+   "label": "1600 RT-ZI Gnb3 Gaba_5",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0435",
+   "gate": "pass",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.6295",
+   "zhuang_purity0": "0.7823",
+   "edge_target": "CS20230722_SUPT_0435",
+   "edge_confidence": "MODERATE"
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1601",
+   "label": "1601 RT-ZI Gnb3 Gaba_5",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0435",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.6266",
+   "zhuang_purity0": "0.5346",
+   "edge_target": "CS20230722_SUPT_0435",
+   "edge_confidence": "MODERATE"
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1602",
+   "label": "1602 RT-ZI Gnb3 Gaba_5",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0435",
+   "gate": "pass",
+   "yao202_verdict": "registration_corrected",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.6017",
+   "zhuang_purity0": "0.815",
+   "edge_target": "CS20230722_SUPT_0435",
+   "edge_confidence": "MODERATE"
+  },
+  {
+   "node": "trn_gabaergic_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1604",
+   "label": "1604 RT-ZI Gnb3 Gaba_5",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0435",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.8496",
+   "zhuang_purity0": "0.8186",
+   "edge_target": "CS20230722_CLUS_1604",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_spp1_core_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1581",
+   "label": "1581 RT-ZI Gnb3 Gaba_1",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0431",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "other_nucleus",
+   "yao202_purity0": "0.7914",
+   "zhuang_purity0": "0.6581",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "trn_spp1_core_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1582",
+   "label": "1582 RT-ZI Gnb3 Gaba_1",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0431",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.8891",
+   "zhuang_purity0": "0.8346",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "trn_spp1_core_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1583",
+   "label": "1583 RT-ZI Gnb3 Gaba_1",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0431",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "offset_unresolved",
+   "yao202_purity0": "0.8497",
+   "zhuang_purity0": "0.6098",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "trn_spp1_core_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1585",
+   "label": "1585 RT-ZI Gnb3 Gaba_1",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0431",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.9487",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "trn_spp1_core_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1586",
+   "label": "1586 RT-ZI Gnb3 Gaba_2",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0432",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.8504",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "trn_spp1_core_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1587",
+   "label": "1587 RT-ZI Gnb3 Gaba_2",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0432",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.8167",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "trn_spp1_core_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1588",
+   "label": "1588 RT-ZI Gnb3 Gaba_2",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0432",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.9262",
+   "zhuang_purity0": "0.7612",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "trn_spp1_core_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1590",
+   "label": "1590 RT-ZI Gnb3 Gaba_2",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0432",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.9847",
+   "zhuang_purity0": "0.8406",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "trn_spp1_core_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1591",
+   "label": "1591 RT-ZI Gnb3 Gaba_3",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0433",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.9046",
+   "zhuang_purity0": "",
+   "edge_target": "CS20230722_SUPT_0433",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_spp1_core_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1592",
+   "label": "1592 RT-ZI Gnb3 Gaba_3",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0433",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.9748",
+   "zhuang_purity0": "0.9778",
+   "edge_target": "CS20230722_SUPT_0433",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_spp1_core_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1593",
+   "label": "1593 RT-ZI Gnb3 Gaba_3",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0433",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.8627",
+   "zhuang_purity0": "0.8821",
+   "edge_target": "CS20230722_SUPT_0433",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_spp1_core_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1598",
+   "label": "1598 RT-ZI Gnb3 Gaba_4",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0434",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "offset_unresolved",
+   "yao202_purity0": "0.5204",
+   "zhuang_purity0": "0.5226",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "trn_spp1_core_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1600",
+   "label": "1600 RT-ZI Gnb3 Gaba_5",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0435",
+   "gate": "pass",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.6295",
+   "zhuang_purity0": "0.7823",
+   "edge_target": "CS20230722_SUPT_0435",
+   "edge_confidence": "MODERATE"
+  },
+  {
+   "node": "trn_spp1_core_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1601",
+   "label": "1601 RT-ZI Gnb3 Gaba_5",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0435",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.6266",
+   "zhuang_purity0": "0.5346",
+   "edge_target": "CS20230722_CLUS_1601",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_spp1_core_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1602",
+   "label": "1602 RT-ZI Gnb3 Gaba_5",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0435",
+   "gate": "pass",
+   "yao202_verdict": "registration_corrected",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.6017",
+   "zhuang_purity0": "0.815",
+   "edge_target": "CS20230722_CLUS_1602",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_spp1_core_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1604",
+   "label": "1604 RT-ZI Gnb3 Gaba_5",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0435",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.8496",
+   "zhuang_purity0": "0.8186",
+   "edge_target": "CS20230722_CLUS_1604",
+   "edge_confidence": "MODERATE"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1581",
+   "label": "1581 RT-ZI Gnb3 Gaba_1",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0431",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "other_nucleus",
+   "yao202_purity0": "0.7914",
+   "zhuang_purity0": "0.6581",
+   "edge_target": "CS20230722_CLUS_1581",
+   "edge_confidence": "UNCERTAIN"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1582",
+   "label": "1582 RT-ZI Gnb3 Gaba_1",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0431",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.8891",
+   "zhuang_purity0": "0.8346",
+   "edge_target": "CS20230722_CLUS_1582",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1583",
+   "label": "1583 RT-ZI Gnb3 Gaba_1",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0431",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "offset_unresolved",
+   "yao202_purity0": "0.8497",
+   "zhuang_purity0": "0.6098",
+   "edge_target": "CS20230722_CLUS_1583",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1585",
+   "label": "1585 RT-ZI Gnb3 Gaba_1",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0431",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.9487",
+   "zhuang_purity0": "",
+   "edge_target": "CS20230722_SUPT_0431",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1586",
+   "label": "1586 RT-ZI Gnb3 Gaba_2",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0432",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.8504",
+   "zhuang_purity0": "",
+   "edge_target": "CS20230722_SUPT_0432",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1587",
+   "label": "1587 RT-ZI Gnb3 Gaba_2",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0432",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.8167",
+   "zhuang_purity0": "",
+   "edge_target": "CS20230722_SUPT_0432",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1588",
+   "label": "1588 RT-ZI Gnb3 Gaba_2",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0432",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.9262",
+   "zhuang_purity0": "0.7612",
+   "edge_target": "CS20230722_SUPT_0432",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1590",
+   "label": "1590 RT-ZI Gnb3 Gaba_2",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0432",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.9847",
+   "zhuang_purity0": "0.8406",
+   "edge_target": "CS20230722_SUPT_0432",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1591",
+   "label": "1591 RT-ZI Gnb3 Gaba_3",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0433",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.9046",
+   "zhuang_purity0": "",
+   "edge_target": "CS20230722_SUPT_0433",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1592",
+   "label": "1592 RT-ZI Gnb3 Gaba_3",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0433",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.9748",
+   "zhuang_purity0": "0.9778",
+   "edge_target": "CS20230722_SUPT_0433",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1593",
+   "label": "1593 RT-ZI Gnb3 Gaba_3",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0433",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.8627",
+   "zhuang_purity0": "0.8821",
+   "edge_target": "CS20230722_CLUS_1593",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1598",
+   "label": "1598 RT-ZI Gnb3 Gaba_4",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0434",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "offset_unresolved",
+   "yao202_purity0": "0.5204",
+   "zhuang_purity0": "0.5226",
+   "edge_target": "CS20230722_SUPT_0434",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1600",
+   "label": "1600 RT-ZI Gnb3 Gaba_5",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0435",
+   "gate": "pass",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.6295",
+   "zhuang_purity0": "0.7823",
+   "edge_target": "CS20230722_SUPT_0435",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1601",
+   "label": "1601 RT-ZI Gnb3 Gaba_5",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0435",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.6266",
+   "zhuang_purity0": "0.5346",
+   "edge_target": "CS20230722_CLUS_1601",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1602",
+   "label": "1602 RT-ZI Gnb3 Gaba_5",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0435",
+   "gate": "pass",
+   "yao202_verdict": "registration_corrected",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.6017",
+   "zhuang_purity0": "0.815",
+   "edge_target": "CS20230722_SUPT_0435",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "trn_ecel1_shell_neuron",
+   "nucleus": "RT",
+   "cluster": "CS20230722_CLUS_1604",
+   "label": "1604 RT-ZI Gnb3 Gaba_5",
+   "nt": "GABA",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0435",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.8496",
+   "zhuang_purity0": "0.8186",
+   "edge_target": "CS20230722_SUPT_0435",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "dlgn_relay_neuron",
+   "nucleus": "LGd",
+   "cluster": "CS20230722_CLUS_2650",
+   "label": "2650 TH Prkcd Grin2c Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0655",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.736",
+   "zhuang_purity0": "0.5502",
+   "edge_target": "CS20230722_CLUS_2650",
+   "edge_confidence": "MODERATE"
+  },
+  {
+   "node": "dlgn_core_relay_neuron",
+   "nucleus": "LGd",
+   "cluster": "CS20230722_CLUS_2650",
+   "label": "2650 TH Prkcd Grin2c Glut_2",
+   "nt": "Glut",
+   "nt_match": "False",
+   "supertype": "CS20230722_SUPT_0655",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.736",
+   "zhuang_purity0": "0.5502",
+   "edge_target": "CS20230722_CLUS_2650",
+   "edge_confidence": "MODERATE"
+  },
+  {
+   "node": "dlgn_shell_relay_neuron",
+   "nucleus": "LGd",
+   "cluster": "CS20230722_CLUS_2650",
+   "label": "2650 TH Prkcd Grin2c Glut_2",
+   "nt": "Glut",
+   "nt_match": "False",
+   "supertype": "CS20230722_SUPT_0655",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.736",
+   "zhuang_purity0": "0.5502",
+   "edge_target": "CS20230722_CLUS_2650",
+   "edge_confidence": "LOW"
+  },
+  {
+   "node": "dlgn_gabaergic_interneuron",
+   "nucleus": "LGd",
+   "cluster": "CS20230722_CLUS_2650",
+   "label": "2650 TH Prkcd Grin2c Glut_2",
+   "nt": "Glut",
+   "nt_match": "False",
+   "supertype": "CS20230722_SUPT_0655",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.736",
+   "zhuang_purity0": "0.5502",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2617",
+   "label": "2617 PVT-PT Ntrk1 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0643",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.9153",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2619",
+   "label": "2619 PVT-PT Ntrk1 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0643",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.7641",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2620",
+   "label": "2620 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.738",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2621",
+   "label": "2621 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.8211",
+   "zhuang_purity0": "0.75",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2623",
+   "label": "2623 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.7836",
+   "zhuang_purity0": "0.7891",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2624",
+   "label": "2624 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "pending",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.7528",
+   "zhuang_purity0": "0.4543",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2625",
+   "label": "2625 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "other_nucleus",
+   "yao202_purity0": "0.6857",
+   "zhuang_purity0": "0.3741",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2626",
+   "label": "2626 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.4743",
+   "zhuang_purity0": "0.4093",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2627",
+   "label": "2627 PVT-PT Ntrk1 Glut_4",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0646",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.4765",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2628",
+   "label": "2628 PVT-PT Ntrk1 Glut_4",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0646",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.3301",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2631",
+   "label": "2631 PVT-PT Ntrk1 Glut_5",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0647",
+   "gate": "pending",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.8805",
+   "zhuang_purity0": "0.6318",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2640",
+   "label": "2640 CM-IAD-CL-PCN Sema5b Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0651",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.572",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2692",
+   "label": "2692 RE-Xi Nox4 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0668",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.1445",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2716",
+   "label": "2716 PF Fzd5 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0674",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.7492",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "apvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2718",
+   "label": "2718 PF Fzd5 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0674",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "not_discrete",
+   "yao202_purity0": "0.434",
+   "zhuang_purity0": "0.3205",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2617",
+   "label": "2617 PVT-PT Ntrk1 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0643",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.9153",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2619",
+   "label": "2619 PVT-PT Ntrk1 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0643",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.7641",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2620",
+   "label": "2620 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.738",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2621",
+   "label": "2621 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.8211",
+   "zhuang_purity0": "0.75",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2623",
+   "label": "2623 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.7836",
+   "zhuang_purity0": "0.7891",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2624",
+   "label": "2624 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "pending",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.7528",
+   "zhuang_purity0": "0.4543",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2625",
+   "label": "2625 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "other_nucleus",
+   "yao202_purity0": "0.6857",
+   "zhuang_purity0": "0.3741",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2626",
+   "label": "2626 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.4743",
+   "zhuang_purity0": "0.4093",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2627",
+   "label": "2627 PVT-PT Ntrk1 Glut_4",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0646",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.4765",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2628",
+   "label": "2628 PVT-PT Ntrk1 Glut_4",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0646",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.3301",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2631",
+   "label": "2631 PVT-PT Ntrk1 Glut_5",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0647",
+   "gate": "pending",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.8805",
+   "zhuang_purity0": "0.6318",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2640",
+   "label": "2640 CM-IAD-CL-PCN Sema5b Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0651",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.572",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2692",
+   "label": "2692 RE-Xi Nox4 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0668",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.1445",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2716",
+   "label": "2716 PF Fzd5 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0674",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.7492",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "ppvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2718",
+   "label": "2718 PF Fzd5 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0674",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "not_discrete",
+   "yao202_purity0": "0.434",
+   "zhuang_purity0": "0.3205",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2617",
+   "label": "2617 PVT-PT Ntrk1 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0643",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.9153",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2619",
+   "label": "2619 PVT-PT Ntrk1 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0643",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.7641",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2620",
+   "label": "2620 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.738",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2621",
+   "label": "2621 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.8211",
+   "zhuang_purity0": "0.75",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2623",
+   "label": "2623 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.7836",
+   "zhuang_purity0": "0.7891",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2624",
+   "label": "2624 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "pending",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.7528",
+   "zhuang_purity0": "0.4543",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2625",
+   "label": "2625 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "other_nucleus",
+   "yao202_purity0": "0.6857",
+   "zhuang_purity0": "0.3741",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2626",
+   "label": "2626 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.4743",
+   "zhuang_purity0": "0.4093",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2627",
+   "label": "2627 PVT-PT Ntrk1 Glut_4",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0646",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.4765",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2628",
+   "label": "2628 PVT-PT Ntrk1 Glut_4",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0646",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.3301",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2631",
+   "label": "2631 PVT-PT Ntrk1 Glut_5",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0647",
+   "gate": "pending",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.8805",
+   "zhuang_purity0": "0.6318",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2640",
+   "label": "2640 CM-IAD-CL-PCN Sema5b Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0651",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.572",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2692",
+   "label": "2692 RE-Xi Nox4 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0668",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.1445",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2716",
+   "label": "2716 PF Fzd5 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0674",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.7492",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt_glutamatergic_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2718",
+   "label": "2718 PF Fzd5 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0674",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "not_discrete",
+   "yao202_purity0": "0.434",
+   "zhuang_purity0": "0.3205",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2617",
+   "label": "2617 PVT-PT Ntrk1 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0643",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.9153",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2619",
+   "label": "2619 PVT-PT Ntrk1 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0643",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.7641",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2620",
+   "label": "2620 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.738",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2621",
+   "label": "2621 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.8211",
+   "zhuang_purity0": "0.75",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2623",
+   "label": "2623 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.7836",
+   "zhuang_purity0": "0.7891",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2624",
+   "label": "2624 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "pending",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.7528",
+   "zhuang_purity0": "0.4543",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2625",
+   "label": "2625 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "other_nucleus",
+   "yao202_purity0": "0.6857",
+   "zhuang_purity0": "0.3741",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2626",
+   "label": "2626 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.4743",
+   "zhuang_purity0": "0.4093",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2627",
+   "label": "2627 PVT-PT Ntrk1 Glut_4",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0646",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.4765",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2628",
+   "label": "2628 PVT-PT Ntrk1 Glut_4",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0646",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.3301",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2631",
+   "label": "2631 PVT-PT Ntrk1 Glut_5",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0647",
+   "gate": "pending",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.8805",
+   "zhuang_purity0": "0.6318",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2640",
+   "label": "2640 CM-IAD-CL-PCN Sema5b Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0651",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.572",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2692",
+   "label": "2692 RE-Xi Nox4 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0668",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.1445",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2716",
+   "label": "2716 PF Fzd5 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0674",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.7492",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt1_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2718",
+   "label": "2718 PF Fzd5 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0674",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "not_discrete",
+   "yao202_purity0": "0.434",
+   "zhuang_purity0": "0.3205",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2617",
+   "label": "2617 PVT-PT Ntrk1 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0643",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.9153",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2619",
+   "label": "2619 PVT-PT Ntrk1 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0643",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.7641",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2620",
+   "label": "2620 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.738",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2621",
+   "label": "2621 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.8211",
+   "zhuang_purity0": "0.75",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2623",
+   "label": "2623 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.7836",
+   "zhuang_purity0": "0.7891",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2624",
+   "label": "2624 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "pending",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.7528",
+   "zhuang_purity0": "0.4543",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2625",
+   "label": "2625 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "other_nucleus",
+   "yao202_purity0": "0.6857",
+   "zhuang_purity0": "0.3741",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2626",
+   "label": "2626 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.4743",
+   "zhuang_purity0": "0.4093",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2627",
+   "label": "2627 PVT-PT Ntrk1 Glut_4",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0646",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.4765",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2628",
+   "label": "2628 PVT-PT Ntrk1 Glut_4",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0646",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.3301",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2631",
+   "label": "2631 PVT-PT Ntrk1 Glut_5",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0647",
+   "gate": "pending",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.8805",
+   "zhuang_purity0": "0.6318",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2640",
+   "label": "2640 CM-IAD-CL-PCN Sema5b Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0651",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.572",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2692",
+   "label": "2692 RE-Xi Nox4 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0668",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.1445",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2716",
+   "label": "2716 PF Fzd5 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0674",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.7492",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt2_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2718",
+   "label": "2718 PF Fzd5 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0674",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "not_discrete",
+   "yao202_purity0": "0.434",
+   "zhuang_purity0": "0.3205",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2617",
+   "label": "2617 PVT-PT Ntrk1 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0643",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.9153",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2619",
+   "label": "2619 PVT-PT Ntrk1 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0643",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.7641",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2620",
+   "label": "2620 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.738",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2621",
+   "label": "2621 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.8211",
+   "zhuang_purity0": "0.75",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2623",
+   "label": "2623 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.7836",
+   "zhuang_purity0": "0.7891",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2624",
+   "label": "2624 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "pending",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.7528",
+   "zhuang_purity0": "0.4543",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2625",
+   "label": "2625 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "other_nucleus",
+   "yao202_purity0": "0.6857",
+   "zhuang_purity0": "0.3741",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2626",
+   "label": "2626 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.4743",
+   "zhuang_purity0": "0.4093",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2627",
+   "label": "2627 PVT-PT Ntrk1 Glut_4",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0646",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.4765",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2628",
+   "label": "2628 PVT-PT Ntrk1 Glut_4",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0646",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.3301",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2631",
+   "label": "2631 PVT-PT Ntrk1 Glut_5",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0647",
+   "gate": "pending",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.8805",
+   "zhuang_purity0": "0.6318",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2640",
+   "label": "2640 CM-IAD-CL-PCN Sema5b Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0651",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.572",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2692",
+   "label": "2692 RE-Xi Nox4 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0668",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.1445",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2716",
+   "label": "2716 PF Fzd5 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0674",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.7492",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt3_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2718",
+   "label": "2718 PF Fzd5 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0674",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "not_discrete",
+   "yao202_purity0": "0.434",
+   "zhuang_purity0": "0.3205",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2617",
+   "label": "2617 PVT-PT Ntrk1 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0643",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.9153",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2619",
+   "label": "2619 PVT-PT Ntrk1 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0643",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.7641",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2620",
+   "label": "2620 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.738",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2621",
+   "label": "2621 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.8211",
+   "zhuang_purity0": "0.75",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2623",
+   "label": "2623 PVT-PT Ntrk1 Glut_2",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0644",
+   "gate": "pass",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "aligned",
+   "yao202_purity0": "0.7836",
+   "zhuang_purity0": "0.7891",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2624",
+   "label": "2624 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "pending",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.7528",
+   "zhuang_purity0": "0.4543",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2625",
+   "label": "2625 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "other_nucleus",
+   "yao202_purity0": "0.6857",
+   "zhuang_purity0": "0.3741",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2626",
+   "label": "2626 PVT-PT Ntrk1 Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0645",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.4743",
+   "zhuang_purity0": "0.4093",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2627",
+   "label": "2627 PVT-PT Ntrk1 Glut_4",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0646",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.4765",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2628",
+   "label": "2628 PVT-PT Ntrk1 Glut_4",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0646",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.3301",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2631",
+   "label": "2631 PVT-PT Ntrk1 Glut_5",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0647",
+   "gate": "pending",
+   "yao202_verdict": "aligned",
+   "zhuang_verdict": "across_boundary",
+   "yao202_purity0": "0.8805",
+   "zhuang_purity0": "0.6318",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2640",
+   "label": "2640 CM-IAD-CL-PCN Sema5b Glut_3",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0651",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.572",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2692",
+   "label": "2692 RE-Xi Nox4 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0668",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.1445",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2716",
+   "label": "2716 PF Fzd5 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0674",
+   "gate": "pending",
+   "yao202_verdict": "offset_unresolved",
+   "zhuang_verdict": "absent",
+   "yao202_purity0": "0.7492",
+   "zhuang_purity0": "",
+   "edge_target": "",
+   "edge_confidence": ""
+  },
+  {
+   "node": "pvt4_gao2023_neuron",
+   "nucleus": "PVT",
+   "cluster": "CS20230722_CLUS_2718",
+   "label": "2718 PF Fzd5 Glut_1",
+   "nt": "Glut",
+   "nt_match": "True",
+   "supertype": "CS20230722_SUPT_0674",
+   "gate": "fail",
+   "yao202_verdict": "across_boundary",
+   "zhuang_verdict": "not_discrete",
+   "yao202_purity0": "0.434",
+   "zhuang_purity0": "0.3205",
+   "edge_target": "",
+   "edge_confidence": ""
+  }
+ ]
+}

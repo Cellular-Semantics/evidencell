@@ -1,0 +1,93 @@
+{
+ "classical_node_id": "pvt3_gao2023_neuron",
+ "classical_node_name": "PVT3 (Gao 2023) antero-lateral PVT Npffr1+ glutamatergic neuron",
+ "taxonomy_id": "CCN20230722",
+ "rank": 0,
+ "n_candidates": 1,
+ "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+ "not_measured_genes": {},
+ "gene_resolution": {
+  "Npffr1": {
+   "method": "PINNED_ID",
+   "symbol": "Npffr1",
+   "ncbi_gene_id": "NCBIGene:237362"
+  },
+  "Insrr": {
+   "method": "PINNED_ID",
+   "symbol": "Insrr",
+   "ncbi_gene_id": "NCBIGene:23920"
+  }
+ },
+ "candidates": [
+  {
+   "node_id": "CS20230722_CLUS_2624",
+   "label": "2624 PVT-PT Ntrk1 Glut_3",
+   "taxonomy_level": "cluster",
+   "taxonomy_rank": 0,
+   "nt_type": "Glut",
+   "parent_id": "CS20230722_SUPT_0645",
+   "male_female_ratio": 1.78,
+   "discovery_score": {
+    "score": 10,
+    "rank_in_cohort": 1,
+    "cohort_size": 125,
+    "next_best_score": 8,
+    "rank": 0,
+    "contexts": [
+     {
+      "id": "cohort",
+      "kind": "SURVIVAL_COHORT",
+      "rank": 0,
+      "n_members": 125,
+      "filters": [
+       "region=MBA:149",
+       "nt_type=glutamatergic (inferred)"
+      ]
+     }
+    ],
+    "expression_detail": [
+     {
+      "gene": "Npffr1",
+      "val": 3.27779490873138,
+      "reliable": true,
+      "raw_tier": 2,
+      "applied_score": 2.0,
+      "source": "EXPRESSION",
+      "percentiles": [
+       {
+        "context_id": "cohort",
+        "pct": 0.979
+       }
+      ]
+     },
+     {
+      "gene": "Insrr",
+      "val": 2.3343689282011,
+      "reliable": true,
+      "raw_tier": 2,
+      "applied_score": 2.0,
+      "source": "EXPRESSION",
+      "percentiles": [
+       {
+        "context_id": "cohort",
+        "pct": 0.986
+       }
+      ]
+     }
+    ],
+    "region_fraction": 0.618,
+    "region_fraction_100um": 0.783,
+    "region_evidence": "SELF",
+    "at_signal": {
+     "f1": 0.7307692307692308,
+     "n_cells": 475,
+     "target_level": "cluster",
+     "target_name": "2624 PVT-PT Ntrk1 Glut_3",
+     "score": 3
+    }
+   },
+   "marker_discrepancies": [],
+   "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+  }
+ ]
+}
