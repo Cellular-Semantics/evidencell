@@ -1,0 +1,806 @@
+{
+  "classical_node_id": "pir_immature_neuron",
+  "classical_node_name": "Piriform Cortex Layer II Immature Neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 0,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {
+    "CaMKII": "NO_GENE_ID",
+    "NMDA-receptor": "NO_GENE_ID",
+    "PSA-NCAM": "NO_GENE_ID",
+    "phospho-CREB": "NO_GENE_ID"
+  },
+  "gene_resolution": {
+    "DCX": {
+      "method": "PINNED_ID",
+      "symbol": "Dcx",
+      "ncbi_gene_id": "NCBIGene:13193"
+    },
+    "PSA-NCAM": {
+      "method": "NO_GENE_ID",
+      "symbol": null,
+      "ncbi_gene_id": null
+    },
+    "TBR1": {
+      "method": "PINNED_ID",
+      "symbol": "Tbr1",
+      "ncbi_gene_id": "NCBIGene:21375"
+    },
+    "CaMKII": {
+      "method": "NO_GENE_ID",
+      "symbol": null,
+      "ncbi_gene_id": null
+    },
+    "CRMP-4": {
+      "method": "PINNED_ID",
+      "symbol": "Dpysl3",
+      "ncbi_gene_id": "NCBIGene:22240"
+    },
+    "phospho-CREB": {
+      "method": "NO_GENE_ID",
+      "symbol": null,
+      "ncbi_gene_id": null
+    },
+    "NeuN": {
+      "method": "PINNED_ID",
+      "symbol": "Rbfox3",
+      "ncbi_gene_id": "NCBIGene:52897"
+    },
+    "c-Fos": {
+      "method": "PINNED_ID",
+      "symbol": "Fos",
+      "ncbi_gene_id": "NCBIGene:14281"
+    },
+    "Arc": {
+      "method": "PINNED_ID",
+      "symbol": "Arc",
+      "ncbi_gene_id": "NCBIGene:11838"
+    },
+    "NMDA-receptor": {
+      "method": "NO_GENE_ID",
+      "symbol": null,
+      "ncbi_gene_id": null
+    },
+    "glucocorticoid-receptor": {
+      "method": "PINNED_ID",
+      "symbol": "Nr3c1",
+      "ncbi_gene_id": "NCBIGene:14815"
+    },
+    "GFAP": {
+      "method": "PINNED_ID",
+      "symbol": "Gfap",
+      "ncbi_gene_id": "NCBIGene:14580"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_CLUS_2131",
+      "label": "2131 ADP-MPO Trp73 Glut_3",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0529",
+      "male_female_ratio": 1.44,
+      "discovery_score": {
+        "score": 6,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 5,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "nt_type=glutamatergic (upon maturation)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "DCX",
+            "val": 6.73404396902024,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.99
+              }
+            ]
+          },
+          {
+            "gene": "TBR1",
+            "val": 7.46600434370979,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.991
+              }
+            ]
+          },
+          {
+            "gene": "CRMP-4",
+            "val": 6.84130897229412,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.935
+              }
+            ]
+          },
+          {
+            "gene": "-NeuN",
+            "val": 7.84216812858513,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.401
+              }
+            ]
+          },
+          {
+            "gene": "-c-Fos",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "-Arc",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "-glucocorticoid-receptor",
+            "val": 5.0332452321993,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.445
+              }
+            ]
+          },
+          {
+            "gene": "-GFAP",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ]
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_0517",
+      "label": "0517 DG-PIR Ex IMN_3",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0142",
+      "male_female_ratio": 1.08,
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 5,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "nt_type=glutamatergic (upon maturation)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "DCX",
+            "val": 8.3037326794611,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.996
+              }
+            ]
+          },
+          {
+            "gene": "TBR1",
+            "val": 8.35720392254782,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 1.0
+              }
+            ]
+          },
+          {
+            "gene": "CRMP-4",
+            "val": 8.34413631710736,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.996
+              }
+            ]
+          },
+          {
+            "gene": "-NeuN",
+            "val": 7.7326039336978,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.355
+              }
+            ]
+          },
+          {
+            "gene": "-c-Fos",
+            "val": 2.01537017738402,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.692
+              }
+            ]
+          },
+          {
+            "gene": "-Arc",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "-glucocorticoid-receptor",
+            "val": 2.78406128082264,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.122
+              }
+            ]
+          },
+          {
+            "gene": "-GFAP",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ]
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_4578",
+      "label": "4578 SPVC Ccdc172 Glut_1",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_1020",
+      "male_female_ratio": 0.67,
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 5,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "nt_type=glutamatergic (upon maturation)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "DCX",
+            "val": 3.87335607289524,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.163
+              }
+            ]
+          },
+          {
+            "gene": "TBR1",
+            "val": 0.483705025537947,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.719
+              }
+            ]
+          },
+          {
+            "gene": "CRMP-4",
+            "val": 8.37365517274914,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.997
+              }
+            ]
+          },
+          {
+            "gene": "-NeuN",
+            "val": 8.07426603010242,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.5
+              }
+            ]
+          },
+          {
+            "gene": "-c-Fos",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "-Arc",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "-glucocorticoid-receptor",
+            "val": 2.68885831056189,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.116
+              }
+            ]
+          },
+          {
+            "gene": "-GFAP",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ]
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "TBR1",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 0.484,
+          "sibling_pct": 0.944
+        },
+        {
+          "gene": "CRMP-4",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 8.374,
+          "sibling_pct": 0.944
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_0622",
+      "label": "0622 OB-STR-CTX Inh IMN_7",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUPT_0172",
+      "male_female_ratio": 0.52,
+      "discovery_score": {
+        "score": 4,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 5,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "nt_type=glutamatergic (upon maturation)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "DCX",
+            "val": 9.3980375274776,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.999
+              }
+            ]
+          },
+          {
+            "gene": "TBR1",
+            "val": 0.228416723371618,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.651
+              }
+            ]
+          },
+          {
+            "gene": "CRMP-4",
+            "val": 9.01273755843934,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.999
+              }
+            ]
+          },
+          {
+            "gene": "-NeuN",
+            "val": 4.751098731362,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.072
+              }
+            ]
+          },
+          {
+            "gene": "-c-Fos",
+            "val": 3.54142567530535,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.881
+              }
+            ]
+          },
+          {
+            "gene": "-Arc",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "-glucocorticoid-receptor",
+            "val": 2.30939474613847,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.081
+              }
+            ]
+          },
+          {
+            "gene": "-GFAP",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ]
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_4488",
+      "label": "4488 MV-SPIV Phox2b Ebf3 Lbx1 Glut_4",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0995",
+      "male_female_ratio": 0.59,
+      "discovery_score": {
+        "score": 4,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 5,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "nt_type=glutamatergic (upon maturation)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "DCX",
+            "val": 4.35848239728465,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.24
+              }
+            ]
+          },
+          {
+            "gene": "TBR1",
+            "val": 0.109445477953827,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.525
+              }
+            ]
+          },
+          {
+            "gene": "CRMP-4",
+            "val": 6.21551437898251,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.716
+              }
+            ]
+          },
+          {
+            "gene": "-NeuN",
+            "val": 3.28933354243352,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.059
+              }
+            ]
+          },
+          {
+            "gene": "-c-Fos",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "-Arc",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "-glucocorticoid-receptor",
+            "val": 2.26459454757364,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.077
+              }
+            ]
+          },
+          {
+            "gene": "-GFAP",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ]
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+uv run python -m evidencell.taxonomy_db find-candidates kb/graphs/immature_neurons/pir_immature_neuron.yaml pir_immature_neuron CCN20230722 0 5
+  Loaded expression for 4 gene(s) from precomputed_stats_ABC_revision_230821.h5 into the taxonomy DB cache
+  Expression: 8/12 queried gene(s) measured in precomputed_stats_ABC_revision_230821.h5
+  NOT MEASURED (score 0): CaMKII (NO_GENE_ID), NMDA-receptor (NO_GENE_ID), PSA-NCAM (NO_GENE_ID), phospho-CREB (NO_GENE_ID) — to give a marker its gene, see docs/marker_gene_ids.md; NO_GENE_ID markers that name no single gene (glycoform, PTM, gene family) stay unmeasured
+  WARNING: UBERON:0004725 (layer II of piriform cortex) has no MBA mapping — skipped
+Classical node: pir_immature_neuron (Piriform Cortex Layer II Immature Neuron)
+  NT type: glutamatergic (upon maturation)
+  Markers (defining + neuropeptides): ['DCX', 'PSA-NCAM', 'TBR1', 'CaMKII', 'CRMP-4', 'phospho-CREB']
+  Negative markers: ['NeuN', 'c-Fos', 'Arc', 'NMDA-receptor', 'glucocorticoid-receptor', 'GFAP']
+  Soma locations: ['UBERON:0004725']
+  Resolved MBA IDs: []
+  Query rank: 0
+  Taxonomy: CCN20230722
+  AT signal: no at_source_sets on node (proceeding without AT scoring)
+  Marker discrepancies (metadata lists vs expression; not scored):
+    CS20230722_CLUS_2131 (2131 ADP-MPO Trp73 Glut_3): no metadata/expression discrepancies
+    CS20230722_CLUS_0517 (0517 DG-PIR Ex IMN_3): no metadata/expression discrepancies
+    CS20230722_CLUS_4578 (4578 SPVC Ccdc172 Glut_1): expressed-not-listed: TBR1, CRMP-4
+    CS20230722_CLUS_0622 (0622 OB-STR-CTX Inh IMN_7): no metadata/expression discrepancies
+    CS20230722_CLUS_4488 (4488 MV-SPIV Phox2b Ebf3 Lbx1 Glut_4): no metadata/expression discrepancies

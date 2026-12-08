@@ -14,7 +14,7 @@ brain_region:
   id: MBA:1097
   label: Hypothalamus
   name_in_source: "lateral hypothalamic area (LHA)"
-target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+target_atlas: "WMBv1 (CCN20230722)"
 species:
   id: NCBITaxon:10090
   label: Mus musculus
@@ -201,4 +201,1083 @@ nodes:
       26RFa-positive cells; it is inherited from lha_orexin_neuron. No
       electrophysiological or morphological characterisation of this subtype
       is reported.
-edges: []
+  - id: CS20230722_CLUS_2269
+    name: 2269 DMH Hmx2 Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2269
+  - id: CS20230722_CLUS_2286
+    name: 2286 DMH-LHA Vgll2 Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2286
+  - id: CS20230722_CLUS_2288
+    name: 2288 DMH-LHA Vgll2 Glut_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2288
+  - id: CS20230722_CLUS_2287
+    name: 2287 DMH-LHA Vgll2 Glut_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2287
+  - id: CS20230722_CLUS_2512
+    name: 2512 PH-LHA Foxb1 Glut_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2512
+  - id: CS20230722_SUPT_0560
+    name: 0560 DMH-LHA Vgll2 Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0560
+  - id: CS20230722_SUPT_0561
+    name: 0561 DMH-LHA Vgll2 Glut_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0561
+  - id: CS20230722_SUPT_0572
+    name: 0572 LHA Pmch Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0572
+  - id: CS20230722_SUPT_0619
+    name: 0619 PMd-LHA Foxb1 Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0619
+  - id: CS20230722_SUPT_0616
+    name: 0616 PH-LHA Foxb1 Glut_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0616
+edges:
+  - id: edge_lha_26rfa_orexin_neuron_to_CS20230722_CLUS_2269
+    lit_type: lha_26rfa_orexin_neuron
+    taxonomy_type: CS20230722_CLUS_2269
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2269 DMH Hmx2 Glut_1; region_fraction_100um=0.588; strict region_fraction=0.412.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Lateral hypothalamic area [MBA:194]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=17 [painted]; Lateral hypothalamic area [MBA:194] count_100um=10 [painted]; cerebrum related [MBA:768] count_100um=7 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.588; strict region_fraction: 0.412; region_evidence: SELF'
+      - property: marker_26RFa
+        node_a_value: 26RFa — defining marker
+        node_b_value: '26RFa: 0.16; cohort_pct 0.977'
+        alignment: CONSISTENT
+        notes: val=0.16; cohort percentile 0.977; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_orexin
+        node_a_value: orexin — defining marker
+        node_b_value: 'orexin: 0.66; cohort_pct 0.968'
+        alignment: CONSISTENT
+        notes: 'val=0.66; cohort percentile 0.968; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.944)'
+      - property: marker_NeuN
+        node_a_value: NeuN — defining marker
+        node_b_value: 'NeuN: 8.42; cohort_pct 0.670'
+        alignment: CONSISTENT
+        notes: 'val=8.42; cohort percentile 0.670; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.944)'
+      - property: neuropeptide_26RFa
+        node_a_value: 26RFa — neuropeptide (classical)
+        node_b_value: '26RFa: 0.16; cohort_pct 0.977'
+        alignment: CONSISTENT
+        notes: val=0.16; cohort percentile 0.977; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin A
+        node_a_value: orexin A — neuropeptide (classical)
+        node_b_value: 'orexin A: 0.66; cohort_pct 0.968'
+        alignment: CONSISTENT
+        notes: 'val=0.66; cohort percentile 0.968; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.944)'
+    caveats: []
+    discovery_score:
+      score: 10
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 10
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:194
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: 26RFa
+          val: 0.162887539189044
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.977
+        - gene: orexin
+          val: 0.65628209887731
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.968
+        - gene: NeuN
+          val: 8.4198111171453
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.67
+        - gene: orexin A
+          val: 0.65628209887731
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.968
+      region_fraction: 0.412
+      region_fraction_100um: 0.588
+      region_evidence: SELF
+  - id: edge_lha_26rfa_orexin_neuron_to_CS20230722_CLUS_2286
+    lit_type: lha_26rfa_orexin_neuron
+    taxonomy_type: CS20230722_CLUS_2286
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2286 DMH-LHA Vgll2 Glut_2; region_fraction_100um=0.699; strict region_fraction=0.545.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Lateral hypothalamic area [MBA:194]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=335 [painted]; Lateral hypothalamic area [MBA:194] count_100um=235 [painted]; Perifornical nucleus [MBA:576073704] count_100um=130 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.699; strict region_fraction: 0.545; region_evidence: SELF'
+      - property: marker_26RFa
+        node_a_value: 26RFa — defining marker
+        node_b_value: '26RFa: 0.73; cohort_pct 0.991'
+        alignment: CONSISTENT
+        notes: val=0.73; cohort percentile 0.991; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_orexin
+        node_a_value: orexin — defining marker
+        node_b_value: 'orexin: 13.60; cohort_pct 0.997; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=13.60; cohort percentile 0.997; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_NeuN
+        node_a_value: NeuN — defining marker
+        node_b_value: 'NeuN: 4.81; cohort_pct 0.011'
+        alignment: CONSISTENT
+        notes: val=4.81; cohort percentile 0.011; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_26RFa
+        node_a_value: 26RFa — neuropeptide (classical)
+        node_b_value: '26RFa: 0.73; cohort_pct 0.991'
+        alignment: CONSISTENT
+        notes: val=0.73; cohort percentile 0.991; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin A
+        node_a_value: orexin A — neuropeptide (classical)
+        node_b_value: 'orexin A: 13.60; cohort_pct 0.997; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=13.60; cohort percentile 0.997; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 10
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 10
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:194
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: 26RFa
+          val: 0.726793232659596
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.991
+        - gene: orexin
+          val: 13.6025410357845
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.997
+        - gene: NeuN
+          val: 4.80839481427144
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.011
+        - gene: orexin A
+          val: 13.6025410357845
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.997
+      region_fraction: 0.545
+      region_fraction_100um: 0.699
+      region_evidence: SELF
+  - id: edge_lha_26rfa_orexin_neuron_to_CS20230722_CLUS_2288
+    lit_type: lha_26rfa_orexin_neuron
+    taxonomy_type: CS20230722_CLUS_2288
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2288 DMH-LHA Vgll2 Glut_3; region_fraction_100um=0.109; strict region_fraction=0.051.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Lateral hypothalamic area [MBA:194]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=64 [painted]; Tuberal nucleus [MBA:614] count_100um=43 [painted]; Retrochiasmatic area [MBA:173] count_100um=23 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.109; strict region_fraction: 0.051; region_evidence: SELF'
+      - property: marker_26RFa
+        node_a_value: 26RFa — defining marker
+        node_b_value: '26RFa: 8.83; cohort_pct 0.997; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=8.83; cohort percentile 0.997; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_orexin
+        node_a_value: orexin — defining marker
+        node_b_value: 'orexin: 3.33; cohort_pct 0.994; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=3.33; cohort percentile 0.994; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_NeuN
+        node_a_value: NeuN — defining marker
+        node_b_value: 'NeuN: 7.46; cohort_pct 0.172'
+        alignment: APPROXIMATE
+        notes: val=7.46; cohort percentile 0.172; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_26RFa
+        node_a_value: 26RFa — neuropeptide (classical)
+        node_b_value: '26RFa: 8.83; cohort_pct 0.997; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=8.83; cohort percentile 0.997; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin A
+        node_a_value: orexin A — neuropeptide (classical)
+        node_b_value: 'orexin A: 3.33; cohort_pct 0.994; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=3.33; cohort percentile 0.994; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 9
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 10
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:194
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: 26RFa
+          val: 8.8321728213596
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.997
+        - gene: orexin
+          val: 3.32799123322265
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.994
+        - gene: NeuN
+          val: 7.4625395661431
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.172
+        - gene: orexin A
+          val: 3.32799123322265
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.994
+      region_fraction: 0.051
+      region_fraction_100um: 0.109
+      region_evidence: SELF
+  - id: edge_lha_26rfa_orexin_neuron_to_CS20230722_CLUS_2287
+    lit_type: lha_26rfa_orexin_neuron
+    taxonomy_type: CS20230722_CLUS_2287
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2287 DMH-LHA Vgll2 Glut_3; region_fraction_100um=0.047; strict region_fraction=0.024.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Lateral hypothalamic area [MBA:194]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=43 [painted]; Periventricular hypothalamic nucleus, intermediate part [MBA:118] count_100um=14 [painted]; Tuberal nucleus [MBA:614] count_100um=14 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.047; strict region_fraction: 0.024; region_evidence: SELF'
+      - property: marker_26RFa
+        node_a_value: 26RFa — defining marker
+        node_b_value: '26RFa: 8.35; cohort_pct 0.994; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=8.35; cohort percentile 0.994; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_orexin
+        node_a_value: orexin — defining marker
+        node_b_value: 'orexin: 1.06; cohort_pct 0.989'
+        alignment: CONSISTENT
+        notes: val=1.06; cohort percentile 0.989; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_NeuN
+        node_a_value: NeuN — defining marker
+        node_b_value: 'NeuN: 7.44; cohort_pct 0.163'
+        alignment: APPROXIMATE
+        notes: val=7.44; cohort percentile 0.163; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_26RFa
+        node_a_value: 26RFa — neuropeptide (classical)
+        node_b_value: '26RFa: 8.35; cohort_pct 0.994; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=8.35; cohort percentile 0.994; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin A
+        node_a_value: orexin A — neuropeptide (classical)
+        node_b_value: 'orexin A: 1.06; cohort_pct 0.989'
+        alignment: CONSISTENT
+        notes: val=1.06; cohort percentile 0.989; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 8
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 10
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:194
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: 26RFa
+          val: 8.34818435690118
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.994
+        - gene: orexin
+          val: 1.05571474340661
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.989
+        - gene: NeuN
+          val: 7.4376738061961
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.163
+        - gene: orexin A
+          val: 1.05571474340661
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.989
+      region_fraction: 0.024
+      region_fraction_100um: 0.047
+      region_evidence: SELF
+  - id: edge_lha_26rfa_orexin_neuron_to_CS20230722_CLUS_2512
+    lit_type: lha_26rfa_orexin_neuron
+    taxonomy_type: CS20230722_CLUS_2512
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2512 PH-LHA Foxb1 Glut_3; region_fraction_100um=0.960; strict region_fraction=0.840.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Lateral hypothalamic area [MBA:194]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=25 [painted]; Lateral hypothalamic area [MBA:194] count_100um=24 [painted]; medial forebrain bundle system [MBA:991] count_100um=7 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.960; strict region_fraction: 0.840; region_evidence: SELF'
+      - property: marker_26RFa
+        node_a_value: 26RFa — defining marker
+        node_b_value: '26RFa: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_orexin
+        node_a_value: orexin — defining marker
+        node_b_value: 'orexin: 0.62; cohort_pct 0.957'
+        alignment: CONSISTENT
+        notes: 'val=0.62; cohort percentile 0.957; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: marker_NeuN
+        node_a_value: NeuN — defining marker
+        node_b_value: 'NeuN: 8.96; cohort_pct 0.977'
+        alignment: CONSISTENT
+        notes: 'val=8.96; cohort percentile 0.977; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: neuropeptide_26RFa
+        node_a_value: 26RFa — neuropeptide (classical)
+        node_b_value: '26RFa: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin A
+        node_a_value: orexin A — neuropeptide (classical)
+        node_b_value: 'orexin A: 0.62; cohort_pct 0.957'
+        alignment: CONSISTENT
+        notes: 'val=0.62; cohort percentile 0.957; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_26RFa, neuropeptide_26RFa. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 8
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 10
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:194
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: 26RFa
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: orexin
+          val: 0.620038839632675
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.957
+        - gene: NeuN
+          val: 8.95681986544984
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.977
+        - gene: orexin A
+          val: 0.620038839632675
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.957
+      region_fraction: 0.84
+      region_fraction_100um: 0.96
+      region_evidence: SELF
+  - id: edge_lha_26rfa_orexin_neuron_to_CS20230722_SUPT_0560
+    lit_type: lha_26rfa_orexin_neuron
+    taxonomy_type: CS20230722_SUPT_0560
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0560 DMH-LHA Vgll2 Glut_2; region_fraction_100um=0.699; strict region_fraction=0.545.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Lateral hypothalamic area [MBA:194]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=335 [painted]; Lateral hypothalamic area [MBA:194] count_100um=235 [painted]; Perifornical nucleus [MBA:576073704] count_100um=130 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.699; strict region_fraction: 0.545; region_evidence: SELF'
+      - property: marker_26RFa
+        node_a_value: 26RFa — defining marker
+        node_b_value: '26RFa: 0.73; cohort_pct 0.983; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.73; cohort percentile 0.983; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_orexin
+        node_a_value: orexin — defining marker
+        node_b_value: 'orexin: 13.60; cohort_pct 0.991; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=13.60; cohort percentile 0.991; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_NeuN
+        node_a_value: NeuN — defining marker
+        node_b_value: 'NeuN: 4.81; cohort_pct 0.043; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=4.81; cohort percentile 0.043; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_26RFa
+        node_a_value: 26RFa — neuropeptide (classical)
+        node_b_value: '26RFa: 0.73; cohort_pct 0.983; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.73; cohort percentile 0.983; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin A
+        node_a_value: orexin A — neuropeptide (classical)
+        node_b_value: 'orexin A: 13.60; cohort_pct 0.991; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=13.60; cohort percentile 0.991; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 10
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:194
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: 26RFa
+          val: 0.726793232659596
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.983
+          coverage: 1.0
+        - gene: orexin
+          val: 13.6025410357845
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.991
+          coverage: 1.0
+        - gene: NeuN
+          val: 4.80839481427144
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.043
+          coverage: 1.0
+        - gene: orexin A
+          val: 13.6025410357845
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.991
+          coverage: 1.0
+      region_fraction: 0.545
+      region_fraction_100um: 0.699
+      region_evidence: SELF
+  - id: edge_lha_26rfa_orexin_neuron_to_CS20230722_SUPT_0561
+    lit_type: lha_26rfa_orexin_neuron
+    taxonomy_type: CS20230722_SUPT_0561
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0561 DMH-LHA Vgll2 Glut_3; region_fraction_100um=0.084; strict region_fraction=0.030.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Lateral hypothalamic area [MBA:194]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=107 [painted]; Tuberal nucleus [MBA:614] count_100um=57 [painted]; Retrochiasmatic area [MBA:173] count_100um=28 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.084; strict region_fraction: 0.030; region_evidence: SELF'
+      - property: marker_26RFa
+        node_a_value: 26RFa — defining marker
+        node_b_value: '26RFa: 8.59; cohort_pct 0.991; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=8.59; cohort percentile 0.991; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_orexin
+        node_a_value: orexin — defining marker
+        node_b_value: 'orexin: 2.19; cohort_pct 0.983; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.19; cohort percentile 0.983; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_NeuN
+        node_a_value: NeuN — defining marker
+        node_b_value: 'NeuN: 7.45; cohort_pct 0.267; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=7.45; cohort percentile 0.267; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_26RFa
+        node_a_value: 26RFa — neuropeptide (classical)
+        node_b_value: '26RFa: 8.59; cohort_pct 0.991; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=8.59; cohort percentile 0.991; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin A
+        node_a_value: orexin A — neuropeptide (classical)
+        node_b_value: 'orexin A: 2.19; cohort_pct 0.983; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.19; cohort percentile 0.983; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 8
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:194
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: 26RFa
+          val: 8.59017858913039
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.991
+          coverage: 1.0
+        - gene: orexin
+          val: 2.19185298831463
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.983
+          coverage: 1.0
+        - gene: NeuN
+          val: 7.4501066861696
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.267
+          coverage: 1.0
+        - gene: orexin A
+          val: 2.19185298831463
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.983
+          coverage: 1.0
+      region_fraction: 0.03
+      region_fraction_100um: 0.084
+      region_evidence: SELF
+  - id: edge_lha_26rfa_orexin_neuron_to_CS20230722_SUPT_0572
+    lit_type: lha_26rfa_orexin_neuron
+    taxonomy_type: CS20230722_SUPT_0572
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0572 LHA Pmch Glut_1; region_fraction_100um=0.692; strict region_fraction=0.530.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Lateral hypothalamic area [MBA:194]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=297 [painted]; Lateral hypothalamic area [MBA:194] count_100um=209 [painted]; Zona incerta [MBA:797] count_100um=59 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.692; strict region_fraction: 0.530; region_evidence: SELF'
+      - property: marker_26RFa
+        node_a_value: 26RFa — defining marker
+        node_b_value: '26RFa: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_orexin
+        node_a_value: orexin — defining marker
+        node_b_value: 'orexin: 0.47; cohort_pct 0.957; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.47; cohort percentile 0.957; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_NeuN
+        node_a_value: NeuN — defining marker
+        node_b_value: 'NeuN: 7.06; cohort_pct 0.172; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=7.06; cohort percentile 0.172; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_26RFa
+        node_a_value: 26RFa — neuropeptide (classical)
+        node_b_value: '26RFa: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin A
+        node_a_value: orexin A — neuropeptide (classical)
+        node_b_value: 'orexin A: 0.47; cohort_pct 0.957; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.47; cohort percentile 0.957; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_26RFa, neuropeptide_26RFa. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 7
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:194
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: 26RFa
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: orexin
+          val: 0.4708216995804367
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.957
+          coverage: 1.0
+        - gene: NeuN
+          val: 7.0625454487987795
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.172
+          coverage: 1.0
+        - gene: orexin A
+          val: 0.4708216995804367
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.957
+          coverage: 1.0
+      region_fraction: 0.53
+      region_fraction_100um: 0.692
+      region_evidence: SELF
+  - id: edge_lha_26rfa_orexin_neuron_to_CS20230722_SUPT_0619
+    lit_type: lha_26rfa_orexin_neuron
+    taxonomy_type: CS20230722_SUPT_0619
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0619 PMd-LHA Foxb1 Glut_1; region_fraction_100um=0.750; strict region_fraction=0.591.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Lateral hypothalamic area [MBA:194]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=44 [painted]; Lateral hypothalamic area [MBA:194] count_100um=33 [painted]; Tuberal nucleus [MBA:614] count_100um=11 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.750; strict region_fraction: 0.591; region_evidence: SELF'
+      - property: marker_26RFa
+        node_a_value: 26RFa — defining marker
+        node_b_value: '26RFa: 0.04; cohort_pct 0.871'
+        alignment: DISCORDANT
+        notes: val=0.04; below MIN_DETECTABLE (0.1); cohort percentile 0.871; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_orexin
+        node_a_value: orexin — defining marker
+        node_b_value: 'orexin: 0.24; cohort_pct 0.733; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.24; cohort percentile 0.733; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_NeuN
+        node_a_value: NeuN — defining marker
+        node_b_value: 'NeuN: 8.81; cohort_pct 0.974; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.81; cohort percentile 0.974; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_26RFa
+        node_a_value: 26RFa — neuropeptide (classical)
+        node_b_value: '26RFa: 0.04; cohort_pct 0.871'
+        alignment: DISCORDANT
+        notes: val=0.04; below MIN_DETECTABLE (0.1); cohort percentile 0.871; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin A
+        node_a_value: orexin A — neuropeptide (classical)
+        node_b_value: 'orexin A: 0.24; cohort_pct 0.733; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.24; cohort percentile 0.733; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_26RFa, neuropeptide_26RFa. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 6
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:194
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: 26RFa
+          val: 0.0382107844290506
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.871
+        - gene: orexin
+          val: 0.237181567033355
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.733
+          coverage: 1.0
+        - gene: NeuN
+          val: 8.807707463069999
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.974
+          coverage: 1.0
+        - gene: orexin A
+          val: 0.237181567033355
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.733
+          coverage: 1.0
+      region_fraction: 0.591
+      region_fraction_100um: 0.75
+      region_evidence: SELF
+  - id: edge_lha_26rfa_orexin_neuron_to_CS20230722_SUPT_0616
+    lit_type: lha_26rfa_orexin_neuron
+    taxonomy_type: CS20230722_SUPT_0616
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0616 PH-LHA Foxb1 Glut_5; region_fraction_100um=0.712; strict region_fraction=0.658.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Lateral hypothalamic area [MBA:194]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=73 [painted]; Lateral hypothalamic area [MBA:194] count_100um=52 [painted]; Posterior hypothalamic nucleus [MBA:946] count_100um=24 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.712; strict region_fraction: 0.658; region_evidence: SELF'
+      - property: marker_26RFa
+        node_a_value: 26RFa — defining marker
+        node_b_value: '26RFa: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_orexin
+        node_a_value: orexin — defining marker
+        node_b_value: 'orexin: 0.29; cohort_pct 0.862; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.29; cohort percentile 0.862; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_NeuN
+        node_a_value: NeuN — defining marker
+        node_b_value: 'NeuN: 8.77; cohort_pct 0.966; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=8.77; cohort percentile 0.966; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.929)'
+      - property: neuropeptide_26RFa
+        node_a_value: 26RFa — neuropeptide (classical)
+        node_b_value: '26RFa: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin A
+        node_a_value: orexin A — neuropeptide (classical)
+        node_b_value: 'orexin A: 0.29; cohort_pct 0.862; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.29; cohort percentile 0.862; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_26RFa, neuropeptide_26RFa. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 6
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:194
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: 26RFa
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: orexin
+          val: 0.2878981363260605
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.862
+          coverage: 1.0
+        - gene: NeuN
+          val: 8.773409016800745
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.966
+          coverage: 1.0
+        - gene: orexin A
+          val: 0.2878981363260605
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.862
+          coverage: 1.0
+      region_fraction: 0.658
+      region_fraction_100um: 0.712
+      region_evidence: SELF

@@ -1,0 +1,811 @@
+{
+  "classical_node_id": "dg_neuroblast_imn",
+  "classical_node_name": "Dentate Gyrus Neuroblast (Type-3 Progenitor)",
+  "taxonomy_id": "CCN20230722",
+  "rank": 1,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {
+    "PSA-NCAM": "NO_GENE_ID"
+  },
+  "gene_resolution": {
+    "DCX": {
+      "method": "PINNED_ID",
+      "symbol": "Dcx",
+      "ncbi_gene_id": "NCBIGene:13193"
+    },
+    "PSA-NCAM": {
+      "method": "NO_GENE_ID",
+      "symbol": null,
+      "ncbi_gene_id": null
+    },
+    "Ki67": {
+      "method": "PINNED_ID",
+      "symbol": "Mki67",
+      "ncbi_gene_id": "NCBIGene:17345"
+    },
+    "Nestin": {
+      "method": "PINNED_ID",
+      "symbol": "Nes",
+      "ncbi_gene_id": "NCBIGene:18008"
+    },
+    "Tbr2": {
+      "method": "PINNED_ID",
+      "symbol": "Eomes",
+      "ncbi_gene_id": "NCBIGene:13813"
+    },
+    "Tis21": {
+      "method": "PINNED_ID",
+      "symbol": "Btg2",
+      "ncbi_gene_id": "NCBIGene:12227"
+    },
+    "NeuN": {
+      "method": "PINNED_ID",
+      "symbol": "Rbfox3",
+      "ncbi_gene_id": "NCBIGene:52897"
+    },
+    "Calbindin": {
+      "method": "PINNED_ID",
+      "symbol": "Calb1",
+      "ncbi_gene_id": "NCBIGene:12307"
+    },
+    "GFAP": {
+      "method": "PINNED_ID",
+      "symbol": "Gfap",
+      "ncbi_gene_id": "NCBIGene:14580"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUPT_0141",
+      "label": "0141 DG-PIR Ex IMN_2",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_038",
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 3,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:726",
+              "nt_type=glutamatergic (committed but not yet functional)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "DCX",
+            "val": 9.099932776784946,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.99
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Ki67",
+            "val": 0.4820171864650077,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.866,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.907
+              }
+            ],
+            "coverage": 0.75
+          },
+          {
+            "gene": "Nestin",
+            "val": 0.24227263382042175,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.835
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Tbr2",
+            "val": 3.306930342648859,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 1.732,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.99
+              }
+            ],
+            "coverage": 0.75
+          },
+          {
+            "gene": "Tis21",
+            "val": 2.484775911189815,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.722
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "-NeuN",
+            "val": 9.201856408849034,
+            "reliable": true,
+            "raw_tier": -2,
+            "applied_score": -2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.959
+              }
+            ]
+          },
+          {
+            "gene": "-Calbindin",
+            "val": 0.509322563338503,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.34
+              }
+            ]
+          },
+          {
+            "gene": "-GFAP",
+            "val": 0.5560023236234453,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.918
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.941,
+        "region_fraction_100um": 0.983,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_1196",
+      "label": "1196 Monocytes NN_1",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_336",
+      "discovery_score": {
+        "score": 3,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 3,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:726",
+              "nt_type=glutamatergic (committed but not yet functional)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "DCX",
+            "val": 0.289858958465253,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.196
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Ki67",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "Nestin",
+            "val": 0.223559984773581,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.825
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Tbr2",
+            "val": 0.272711827100771,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.938
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Tis21",
+            "val": 9.13601058565774,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.969
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "-NeuN",
+            "val": 0.861958994354261,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.113
+              }
+            ]
+          },
+          {
+            "gene": "-Calbindin",
+            "val": 0.521089912567384,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.371
+              }
+            ]
+          },
+          {
+            "gene": "-GFAP",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.0,
+        "region_fraction_100um": 0.017,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0135",
+      "label": "0135 HPF CR Glut_1",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_036",
+      "discovery_score": {
+        "score": 3,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 3,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:726",
+              "nt_type=glutamatergic (committed but not yet functional)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "DCX",
+            "val": 2.3465282435043813,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.34
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Ki67",
+            "val": 0.16352677686395506,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.632,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.68
+              }
+            ],
+            "coverage": 0.4
+          },
+          {
+            "gene": "Nestin",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "Tbr2",
+            "val": 1.0534320745633514,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 1.789,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.969
+              }
+            ],
+            "coverage": 0.8
+          },
+          {
+            "gene": "Tis21",
+            "val": 2.73962890349471,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.742
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "-NeuN",
+            "val": 2.1884282960269092,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.247
+              }
+            ]
+          },
+          {
+            "gene": "-Calbindin",
+            "val": 0.5920609530697546,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.392
+              }
+            ]
+          },
+          {
+            "gene": "-GFAP",
+            "val": 0.10683773942032801,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.464
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.542,
+        "region_fraction_100um": 0.67,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_1180",
+      "label": "1180 OPC NN_2",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_326",
+      "discovery_score": {
+        "score": 2,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 3,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:726",
+              "nt_type=glutamatergic (committed but not yet functional)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "DCX",
+            "val": 2.11605013109761,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.33
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Ki67",
+            "val": 7.89679956221048,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.99
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Nestin",
+            "val": 1.23990671655161,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.918
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Tbr2",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "Tis21",
+            "val": 0.88102321509078,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.144
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "-NeuN",
+            "val": 0.950833138905711,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.144
+              }
+            ]
+          },
+          {
+            "gene": "-Calbindin",
+            "val": 0.319867754254658,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.196
+              }
+            ]
+          },
+          {
+            "gene": "-GFAP",
+            "val": 0.263286743159796,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.639
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.018,
+        "region_fraction_100um": 0.031,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_1179",
+      "label": "1179 OPC NN_1",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_326",
+      "discovery_score": {
+        "score": 2,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 3,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:726",
+              "nt_type=glutamatergic (committed but not yet functional)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "DCX",
+            "val": 3.656729718603716,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.464
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Ki67",
+            "val": 3.273828813949721,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.979
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Nestin",
+            "val": 0.7929845096666819,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.897
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Tbr2",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "Tis21",
+            "val": 0.5047678825935674,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.041
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "-NeuN",
+            "val": 0.8543767649131544,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.103
+              }
+            ]
+          },
+          {
+            "gene": "-Calbindin",
+            "val": 0.2166878953098405,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.103
+              }
+            ]
+          },
+          {
+            "gene": "-GFAP",
+            "val": 0.14660181749634332,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.515
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.019,
+        "region_fraction_100um": 0.032,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}

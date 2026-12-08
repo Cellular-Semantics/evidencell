@@ -1,0 +1,580 @@
+{
+  "classical_node_id": "ob_neuroblast",
+  "classical_node_name": "Olfactory Bulb Neuroblast / Immature Interneuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 1,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {
+    "PSA-NCAM": "NO_GENE_ID"
+  },
+  "gene_resolution": {
+    "DCX": {
+      "method": "PINNED_ID",
+      "symbol": "Dcx",
+      "ncbi_gene_id": "NCBIGene:13193"
+    },
+    "PSA-NCAM": {
+      "method": "NO_GENE_ID",
+      "symbol": null,
+      "ncbi_gene_id": null
+    },
+    "TuJ1": {
+      "method": "PINNED_ID",
+      "symbol": "Tubb3",
+      "ncbi_gene_id": "NCBIGene:22152"
+    },
+    "Nestin": {
+      "method": "PINNED_ID",
+      "symbol": "Nes",
+      "ncbi_gene_id": "NCBIGene:18008"
+    },
+    "GFAP": {
+      "method": "PINNED_ID",
+      "symbol": "Gfap",
+      "ncbi_gene_id": "NCBIGene:14580"
+    },
+    "vimentin": {
+      "method": "PINNED_ID",
+      "symbol": "Vim",
+      "ncbi_gene_id": "NCBIGene:22352"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUPT_0161",
+      "label": "0161 OB-mi Frmd7 Gaba_1",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_043",
+      "discovery_score": {
+        "score": 7,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 6,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "nt_type=GABAergic (terminal interneuron fate)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "DCX",
+            "val": 8.63588665256922,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.975
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "TuJ1",
+            "val": 4.312643339981217,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.108
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Nestin",
+            "val": 1.2450188655990282,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.973
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "-GFAP",
+            "val": 0.07564141182738683,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.611
+              }
+            ]
+          },
+          {
+            "gene": "-vimentin",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ]
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0165",
+      "label": "0165 OB Dopa-Gaba_4",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_044",
+      "discovery_score": {
+        "score": 6,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 6,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "nt_type=GABAergic (terminal interneuron fate)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "DCX",
+            "val": 10.4680530088396,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.998
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "TuJ1",
+            "val": 7.79764456076394,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.975
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Nestin",
+            "val": 0.679043133491612,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.961
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "-GFAP",
+            "val": 0.0754325420621463,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.61
+              }
+            ]
+          },
+          {
+            "gene": "-vimentin",
+            "val": 0.160428414843136,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.7
+              }
+            ]
+          }
+        ]
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0196",
+      "label": "0196 RHP-COA Ndnf Gaba_4",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_048",
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 6,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "nt_type=GABAergic (terminal interneuron fate)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "DCX",
+            "val": 6.879656906329725,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.951
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "TuJ1",
+            "val": 6.8890474445535155,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.686
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Nestin",
+            "val": 0.1470088495235469,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.707,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.926
+              }
+            ],
+            "coverage": 0.5
+          },
+          {
+            "gene": "-GFAP",
+            "val": 0.09903165939626385,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.698
+              }
+            ]
+          },
+          {
+            "gene": "-vimentin",
+            "val": 0.038493480985655,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.3
+              }
+            ]
+          }
+        ]
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "DCX",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 6.88,
+          "sibling_pct": 0.917
+        },
+        {
+          "gene": "Nestin",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 0.147,
+          "sibling_pct": 0.917
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0169",
+      "label": "0169 OB-STR-CTX Inh IMN_4",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_045",
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 6,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "nt_type=GABAergic (terminal interneuron fate)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "DCX",
+            "val": 10.19728925234532,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.996
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "TuJ1",
+            "val": 7.617510466878068,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.945
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Nestin",
+            "val": 0.44532189021490043,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.951
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "-GFAP",
+            "val": 0.0231619465152706,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.228
+              }
+            ]
+          },
+          {
+            "gene": "-vimentin",
+            "val": 0.36516616727045215,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.848
+              }
+            ]
+          }
+        ]
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "DCX",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 10.197,
+          "sibling_pct": 0.929
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_1065",
+      "label": "1065 PDTg Otp Shroom3 Gaba_1",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_274",
+      "discovery_score": {
+        "score": 4,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 6,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "nt_type=GABAergic (terminal interneuron fate)"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "DCX",
+            "val": 5.142119186786315,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.518
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "TuJ1",
+            "val": 6.731600447369106,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.604
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Nestin",
+            "val": 0.1367807559503736,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.707,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.922
+              }
+            ],
+            "coverage": 0.5
+          },
+          {
+            "gene": "-GFAP",
+            "val": 0.0334316339329449,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.346
+              }
+            ]
+          },
+          {
+            "gene": "-vimentin",
+            "val": 0.0471146708003428,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.357
+              }
+            ]
+          }
+        ]
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}
