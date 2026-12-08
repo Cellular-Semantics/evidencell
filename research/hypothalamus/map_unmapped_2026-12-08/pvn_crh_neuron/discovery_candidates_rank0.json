@@ -1,0 +1,645 @@
+{
+  "classical_node_id": "pvn_crh_neuron",
+  "classical_node_name": "Paraventricular hypothalamic corticotropin-releasing hormone (CRH) neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 0,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "CRH": {
+      "method": "PINNED_ID",
+      "symbol": "Crh",
+      "ncbi_gene_id": "NCBIGene:12918"
+    },
+    "Vglut2 (Slc17a6)": {
+      "method": "PINNED_ID",
+      "symbol": "Slc17a6",
+      "ncbi_gene_id": "NCBIGene:140919"
+    },
+    "SIM1": {
+      "method": "PINNED_ID",
+      "symbol": "Sim1",
+      "ncbi_gene_id": "NCBIGene:20464"
+    },
+    "connexin 36": {
+      "method": "PINNED_ID",
+      "symbol": "Gjd2",
+      "ncbi_gene_id": "NCBIGene:14617"
+    },
+    "AVP (arginine vasopressin)": {
+      "method": "PINNED_ID",
+      "symbol": "Avp",
+      "ncbi_gene_id": "NCBIGene:11998"
+    },
+    "Vgat (Slc32a1)": {
+      "method": "PINNED_ID",
+      "symbol": "Slc32a1",
+      "ncbi_gene_id": "NCBIGene:22348"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_CLUS_2364",
+      "label": "2364 PVH-SO-PVa Otp Glut_1",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0585",
+      "male_female_ratio": 2.45,
+      "discovery_score": {
+        "score": 11,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 10,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:38,MBA:94",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "CRH",
+            "val": 3.45405287217544,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.959
+              }
+            ]
+          },
+          {
+            "gene": "Vglut2 (Slc17a6)",
+            "val": 8.31165799807108,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.561
+              }
+            ]
+          },
+          {
+            "gene": "SIM1",
+            "val": 8.36929984346345,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.967
+              }
+            ]
+          },
+          {
+            "gene": "connexin 36",
+            "val": 0.539429455571356,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.22
+              }
+            ]
+          },
+          {
+            "gene": "AVP (arginine vasopressin)",
+            "val": 0.584957941657294,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.65
+              }
+            ]
+          },
+          {
+            "gene": "-Vgat (Slc32a1)",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.667,
+        "region_fraction_100um": 0.9,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_2373",
+      "label": "2373 PVH-SO-PVa Otp Glut_2",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0586",
+      "male_female_ratio": 4.26,
+      "discovery_score": {
+        "score": 10,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 10,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:38,MBA:94",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "CRH",
+            "val": 2.42269948473767,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.927
+              }
+            ]
+          },
+          {
+            "gene": "Vglut2 (Slc17a6)",
+            "val": 7.99650533337598,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.317
+              }
+            ]
+          },
+          {
+            "gene": "SIM1",
+            "val": 7.74052554139484,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.821
+              }
+            ]
+          },
+          {
+            "gene": "connexin 36",
+            "val": 1.13773106585842,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.659
+              }
+            ]
+          },
+          {
+            "gene": "AVP (arginine vasopressin)",
+            "val": 3.87376078899887,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.959
+              }
+            ]
+          },
+          {
+            "gene": "-Vgat (Slc32a1)",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.426,
+        "region_fraction_100um": 0.752,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "CRH",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 2.423,
+          "sibling_pct": 0.917
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_2368",
+      "label": "2368 PVH-SO-PVa Otp Glut_1",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0585",
+      "male_female_ratio": 1.94,
+      "discovery_score": {
+        "score": 9,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 10,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:38,MBA:94",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "CRH",
+            "val": 0.707497570364117,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.846
+              }
+            ]
+          },
+          {
+            "gene": "Vglut2 (Slc17a6)",
+            "val": 8.94579868015447,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.829
+              }
+            ]
+          },
+          {
+            "gene": "SIM1",
+            "val": 7.13180150561686,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.715
+              }
+            ]
+          },
+          {
+            "gene": "connexin 36",
+            "val": 1.3300600659913,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.764
+              }
+            ]
+          },
+          {
+            "gene": "AVP (arginine vasopressin)",
+            "val": 0.476915500505843,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.553
+              }
+            ]
+          },
+          {
+            "gene": "-Vgat (Slc32a1)",
+            "val": 0.0743566520233159,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.268
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.269,
+        "region_fraction_100um": 0.557,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_2377",
+      "label": "2377 PVH-SO-PVa Otp Glut_3",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0587",
+      "male_female_ratio": 1.56,
+      "discovery_score": {
+        "score": 9,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 10,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:38,MBA:94",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "CRH",
+            "val": 7.96645768050257,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.992
+              }
+            ]
+          },
+          {
+            "gene": "Vglut2 (Slc17a6)",
+            "val": 7.29828196360424,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.138
+              }
+            ]
+          },
+          {
+            "gene": "SIM1",
+            "val": 7.85465289831539,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.846
+              }
+            ]
+          },
+          {
+            "gene": "connexin 36",
+            "val": 0.823611172951591,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.472
+              }
+            ]
+          },
+          {
+            "gene": "AVP (arginine vasopressin)",
+            "val": 4.36682166412316,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.967
+              }
+            ]
+          },
+          {
+            "gene": "-Vgat (Slc32a1)",
+            "val": 0.355122641926388,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.74
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.821,
+        "region_fraction_100um": 0.97,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_2376",
+      "label": "2376 PVH-SO-PVa Otp Glut_3",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0587",
+      "male_female_ratio": 3.35,
+      "discovery_score": {
+        "score": 9,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 10,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:38,MBA:94",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "CRH",
+            "val": 6.17148764695875,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.984
+              }
+            ]
+          },
+          {
+            "gene": "Vglut2 (Slc17a6)",
+            "val": 7.54421740959887,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.195
+              }
+            ]
+          },
+          {
+            "gene": "SIM1",
+            "val": 7.87693337069646,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.862
+              }
+            ]
+          },
+          {
+            "gene": "connexin 36",
+            "val": 1.03298377505855,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.585
+              }
+            ]
+          },
+          {
+            "gene": "AVP (arginine vasopressin)",
+            "val": 3.501341601647,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.951
+              }
+            ]
+          },
+          {
+            "gene": "-Vgat (Slc32a1)",
+            "val": 0.284632193473176,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.61
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.701,
+        "region_fraction_100um": 0.915,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}
