@@ -1,0 +1,1395 @@
+{
+  "classical_node_id": "lha_orexin_neuron",
+  "classical_node_name": "Orexin/hypocretin (Hcrt) neuron of the lateral hypothalamic area",
+  "taxonomy_id": "CCN20230722",
+  "rank": 0,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {
+    "Ahr1": "NO_GENE_ID"
+  },
+  "gene_resolution": {
+    "prepro-orexin": {
+      "method": "PINNED_ID",
+      "symbol": "Hcrt",
+      "ncbi_gene_id": "NCBIGene:15171"
+    },
+    "Slc17a6": {
+      "method": "PINNED_ID",
+      "symbol": "Slc17a6",
+      "ncbi_gene_id": "NCBIGene:140919"
+    },
+    "VGLUT1": {
+      "method": "PINNED_ID",
+      "symbol": "Slc17a7",
+      "ncbi_gene_id": "NCBIGene:72961"
+    },
+    "Lhx9": {
+      "method": "PINNED_ID",
+      "symbol": "Lhx9",
+      "ncbi_gene_id": "NCBIGene:16876"
+    },
+    "Nkx2.2": {
+      "method": "PINNED_ID",
+      "symbol": "Nkx2-2",
+      "ncbi_gene_id": "NCBIGene:18088"
+    },
+    "Peg3": {
+      "method": "PINNED_ID",
+      "symbol": "Peg3",
+      "ncbi_gene_id": "NCBIGene:18616"
+    },
+    "Six6": {
+      "method": "PINNED_ID",
+      "symbol": "Six6",
+      "ncbi_gene_id": "NCBIGene:20476"
+    },
+    "Nr2f2": {
+      "method": "PINNED_ID",
+      "symbol": "Nr2f2",
+      "ncbi_gene_id": "NCBIGene:11819"
+    },
+    "Prrx1": {
+      "method": "PINNED_ID",
+      "symbol": "Prrx1",
+      "ncbi_gene_id": "NCBIGene:18933"
+    },
+    "Ahr1": {
+      "method": "NO_GENE_ID",
+      "symbol": null,
+      "ncbi_gene_id": null
+    },
+    "orexin A": {
+      "method": "PINNED_ID",
+      "symbol": "Hcrt",
+      "ncbi_gene_id": "NCBIGene:15171"
+    },
+    "orexin B": {
+      "method": "PINNED_ID",
+      "symbol": "Hcrt",
+      "ncbi_gene_id": "NCBIGene:15171"
+    },
+    "dynorphin": {
+      "method": "PINNED_ID",
+      "symbol": "Pdyn",
+      "ncbi_gene_id": "NCBIGene:18610"
+    },
+    "neuronal activity-regulated pentraxin (NARP)": {
+      "method": "PINNED_ID",
+      "symbol": "Nptx2",
+      "ncbi_gene_id": "NCBIGene:53324"
+    },
+    "neurotensin": {
+      "method": "PINNED_ID",
+      "symbol": "Nts",
+      "ncbi_gene_id": "NCBIGene:67405"
+    },
+    "melanin-concentrating hormone": {
+      "method": "PINNED_ID",
+      "symbol": "Pmch",
+      "ncbi_gene_id": "NCBIGene:110312"
+    },
+    "vesicular GABA release pathway": {
+      "method": "PINNED_ID",
+      "symbol": "Slc32a1",
+      "ncbi_gene_id": "NCBIGene:22348"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_CLUS_2997",
+      "label": "2997 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut_9",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0726",
+      "male_female_ratio": 0.41,
+      "discovery_score": {
+        "score": 16,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 16,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:194,MBA:576073704,MBA:830,MBA:946",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "prepro-orexin",
+            "val": 0.30579318332647,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.8
+              }
+            ]
+          },
+          {
+            "gene": "Slc17a6",
+            "val": 8.64471075037758,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.703
+              }
+            ]
+          },
+          {
+            "gene": "VGLUT1",
+            "val": 0.302247466772312,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.915
+              }
+            ]
+          },
+          {
+            "gene": "Lhx9",
+            "val": 3.89976607157854,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.873
+              }
+            ]
+          },
+          {
+            "gene": "Nkx2.2",
+            "val": 5.01456227229486,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.967
+              }
+            ]
+          },
+          {
+            "gene": "Peg3",
+            "val": 10.3197597523491,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.667
+              }
+            ]
+          },
+          {
+            "gene": "Six6",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "Nr2f2",
+            "val": 2.38552755116328,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.447
+              }
+            ]
+          },
+          {
+            "gene": "Prrx1",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "orexin A",
+            "val": 0.30579318332647,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.8
+              }
+            ]
+          },
+          {
+            "gene": "orexin B",
+            "val": 0.30579318332647,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.8
+              }
+            ]
+          },
+          {
+            "gene": "dynorphin",
+            "val": 0.839645586915036,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.711
+              }
+            ]
+          },
+          {
+            "gene": "neuronal activity-regulated pentraxin (NARP)",
+            "val": 0.267931640783119,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.466
+              }
+            ]
+          },
+          {
+            "gene": "neurotensin",
+            "val": 3.5518848479252,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.938
+              }
+            ]
+          },
+          {
+            "gene": "-melanin-concentrating hormone",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "-vesicular GABA release pathway",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.267,
+        "region_fraction_100um": 0.667,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_2996",
+      "label": "2996 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut_9",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0726",
+      "male_female_ratio": 0.82,
+      "discovery_score": {
+        "score": 16,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 16,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:194,MBA:576073704,MBA:830,MBA:946",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "prepro-orexin",
+            "val": 0.110103917976136,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.424
+              }
+            ]
+          },
+          {
+            "gene": "Slc17a6",
+            "val": 8.95958247120067,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.894
+              }
+            ]
+          },
+          {
+            "gene": "VGLUT1",
+            "val": 0.136240621256429,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.813
+              }
+            ]
+          },
+          {
+            "gene": "Lhx9",
+            "val": 4.53770695318835,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.888
+              }
+            ]
+          },
+          {
+            "gene": "Nkx2.2",
+            "val": 5.74748264677531,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.99
+              }
+            ]
+          },
+          {
+            "gene": "Peg3",
+            "val": 9.72077433801278,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.081
+              }
+            ]
+          },
+          {
+            "gene": "Six6",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "Nr2f2",
+            "val": 0.770385271715481,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.306
+              }
+            ]
+          },
+          {
+            "gene": "Prrx1",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "orexin A",
+            "val": 0.110103917976136,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.424
+              }
+            ]
+          },
+          {
+            "gene": "orexin B",
+            "val": 0.110103917976136,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.424
+              }
+            ]
+          },
+          {
+            "gene": "dynorphin",
+            "val": 0.365334448053867,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.565
+              }
+            ]
+          },
+          {
+            "gene": "neuronal activity-regulated pentraxin (NARP)",
+            "val": 0.278404347434755,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.468
+              }
+            ]
+          },
+          {
+            "gene": "neurotensin",
+            "val": 0.908764513622119,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.8
+              }
+            ]
+          },
+          {
+            "gene": "-melanin-concentrating hormone",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "-vesicular GABA release pathway",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.043,
+        "region_fraction_100um": 0.522,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_2287",
+      "label": "2287 DMH-LHA Vgll2 Glut_3",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0561",
+      "male_female_ratio": 3.35,
+      "discovery_score": {
+        "score": 16,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 16,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:194,MBA:576073704,MBA:830,MBA:946",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "prepro-orexin",
+            "val": 1.05571474340661,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.99
+              }
+            ]
+          },
+          {
+            "gene": "Slc17a6",
+            "val": 5.59803789885411,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.031
+              }
+            ]
+          },
+          {
+            "gene": "VGLUT1",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "Lhx9",
+            "val": 7.16199628068033,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.975
+              }
+            ]
+          },
+          {
+            "gene": "Nkx2.2",
+            "val": 6.01976708867428,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.996
+              }
+            ]
+          },
+          {
+            "gene": "Peg3",
+            "val": 10.3908003763273,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.759
+              }
+            ]
+          },
+          {
+            "gene": "Six6",
+            "val": 1.77033091129208,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.981
+              }
+            ]
+          },
+          {
+            "gene": "Nr2f2",
+            "val": 1.83803884181588,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.405
+              }
+            ]
+          },
+          {
+            "gene": "Prrx1",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "orexin A",
+            "val": 1.05571474340661,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.99
+              }
+            ]
+          },
+          {
+            "gene": "orexin B",
+            "val": 1.05571474340661,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.99
+              }
+            ]
+          },
+          {
+            "gene": "dynorphin",
+            "val": 4.31137535725065,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.927
+              }
+            ]
+          },
+          {
+            "gene": "neuronal activity-regulated pentraxin (NARP)",
+            "val": 1.84756002503285,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.809
+              }
+            ]
+          },
+          {
+            "gene": "neurotensin",
+            "val": 0.214763091180619,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.451
+              }
+            ]
+          },
+          {
+            "gene": "-melanin-concentrating hormone",
+            "val": 0.291313084112599,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.578
+              }
+            ]
+          },
+          {
+            "gene": "-vesicular GABA release pathway",
+            "val": 0.113852623159281,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.229
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.095,
+        "region_fraction_100um": 0.233,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_2286",
+      "label": "2286 DMH-LHA Vgll2 Glut_2",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0560",
+      "male_female_ratio": 0.45,
+      "discovery_score": {
+        "score": 16,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 16,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:194,MBA:576073704,MBA:830,MBA:946",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "prepro-orexin",
+            "val": 13.6025410357845,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.998
+              }
+            ]
+          },
+          {
+            "gene": "Slc17a6",
+            "val": 7.79172335200186,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.154
+              }
+            ]
+          },
+          {
+            "gene": "VGLUT1",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "Lhx9",
+            "val": 7.64800119043242,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.992
+              }
+            ]
+          },
+          {
+            "gene": "Nkx2.2",
+            "val": 5.1634868344477,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.971
+              }
+            ]
+          },
+          {
+            "gene": "Peg3",
+            "val": 10.7246371274688,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.979
+              }
+            ]
+          },
+          {
+            "gene": "Six6",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "Nr2f2",
+            "val": 3.57553009601585,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.52
+              }
+            ]
+          },
+          {
+            "gene": "Prrx1",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "orexin A",
+            "val": 13.6025410357845,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.998
+              }
+            ]
+          },
+          {
+            "gene": "orexin B",
+            "val": 13.6025410357845,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.998
+              }
+            ]
+          },
+          {
+            "gene": "dynorphin",
+            "val": 9.75715209003358,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.994
+              }
+            ]
+          },
+          {
+            "gene": "neuronal activity-regulated pentraxin (NARP)",
+            "val": 8.40182857393487,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.998
+              }
+            ]
+          },
+          {
+            "gene": "neurotensin",
+            "val": 0.630823030157946,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.738
+              }
+            ]
+          },
+          {
+            "gene": "-melanin-concentrating hormone",
+            "val": 2.80476923525561,
+            "reliable": true,
+            "raw_tier": -2,
+            "applied_score": -2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.988
+              }
+            ]
+          },
+          {
+            "gene": "-vesicular GABA release pathway",
+            "val": 0.115083676746632,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.235
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.545,
+        "region_fraction_100um": 0.699,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_2289",
+      "label": "2289 DMH-LHA Vgll2 Glut_4",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0562",
+      "male_female_ratio": 2.23,
+      "discovery_score": {
+        "score": 15,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 16,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:194,MBA:576073704,MBA:830,MBA:946",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "prepro-orexin",
+            "val": 2.15199931463141,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.994
+              }
+            ]
+          },
+          {
+            "gene": "Slc17a6",
+            "val": 6.79165446298705,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.044
+              }
+            ]
+          },
+          {
+            "gene": "VGLUT1",
+            "val": 0.0172698694918581,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.676
+              }
+            ]
+          },
+          {
+            "gene": "Lhx9",
+            "val": 7.07607721106857,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.973
+              }
+            ]
+          },
+          {
+            "gene": "Nkx2.2",
+            "val": 5.21674453342068,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.975
+              }
+            ]
+          },
+          {
+            "gene": "Peg3",
+            "val": 10.587826482772,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.938
+              }
+            ]
+          },
+          {
+            "gene": "Six6",
+            "val": 0.0174763293924676,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.844
+              }
+            ]
+          },
+          {
+            "gene": "Nr2f2",
+            "val": 5.75394359001121,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.607
+              }
+            ]
+          },
+          {
+            "gene": "Prrx1",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "orexin A",
+            "val": 2.15199931463141,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.994
+              }
+            ]
+          },
+          {
+            "gene": "orexin B",
+            "val": 2.15199931463141,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.994
+              }
+            ]
+          },
+          {
+            "gene": "dynorphin",
+            "val": 6.27832284213534,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.965
+              }
+            ]
+          },
+          {
+            "gene": "neuronal activity-regulated pentraxin (NARP)",
+            "val": 3.42633020902069,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.915
+              }
+            ]
+          },
+          {
+            "gene": "neurotensin",
+            "val": 0.126654799259133,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.27
+              }
+            ]
+          },
+          {
+            "gene": "-melanin-concentrating hormone",
+            "val": 0.437944101041598,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.669
+              }
+            ]
+          },
+          {
+            "gene": "-vesicular GABA release pathway",
+            "val": 0.216931705162531,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.455
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.434,
+        "region_fraction_100um": 0.741,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}

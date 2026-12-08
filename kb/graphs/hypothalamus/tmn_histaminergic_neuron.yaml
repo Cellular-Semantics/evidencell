@@ -14,7 +14,7 @@ brain_region:
   id: MBA:1097
   label: Hypothalamus
   name_in_source: "tuberomammillary nucleus (TMN)"
-target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+target_atlas: "WMBv1 (CCN20230722)"
 species:
   id: NCBITaxon:10090
   label: Mus musculus
@@ -166,4 +166,418 @@ nodes:
       developmental origin are not characterised for TMN Hdc+ neurons in the
       supplied sources. The cross-species source cited on nt_type covers
       human as well as mouse neurons; this node's species is mouse.
-edges: []
+  - id: CS20230722_CLUS_1575
+    name: 1575 TMv-PMv Tbx3 Hist-Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1575
+  - id: CS20230722_CLUS_1576
+    name: 1576 TMv-PMv Tbx3 Hist-Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1576
+  - id: CS20230722_CLUS_1577
+    name: 1577 TMv-PMv Tbx3 Hist-Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1577
+  - id: CS20230722_CLUS_1573
+    name: 1573 TMv-PMv Tbx3 Hist-Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1573
+  - id: CS20230722_CLUS_1574
+    name: 1574 TMv-PMv Tbx3 Hist-Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1574
+  - id: CS20230722_SUPT_0429
+    name: 0429 TMv-PMv Tbx3 Hist-Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0429
+  - id: CS20230722_SUPT_1176
+    name: 1176 Ependymal NN_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_1176
+edges:
+  - id: edge_tmn_histaminergic_neuron_to_CS20230722_CLUS_1575
+    lit_type: tmn_histaminergic_neuron
+    taxonomy_type: CS20230722_CLUS_1575
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1575 TMv-PMv Tbx3 Hist-Gaba_1; region_fraction_100um=0.245; strict region_fraction=0.057; completeness=exact.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "histaminergic (Hdc)"
+        node_b_value: Hist
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Tuberomammillary nucleus [MBA:557]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=53 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=40 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=31 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.245; strict region_fraction: 0.057; region_count_completeness: exact; region_evidence: SELF'
+      - property: marker_Hdc
+        node_a_value: Hdc — defining marker
+        node_b_value: 'Hdc: 10.46; cohort_pct 0.500; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=10.46; cohort percentile 0.500; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 3
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 3
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:557
+            - nt_type=histaminergic (Hdc)
+      expression_detail:
+        - gene: Hdc
+          val: 10.4618362126253
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.5
+      region_fraction: 0.057
+      region_fraction_100um: 0.245
+      region_count_completeness: exact
+      region_evidence: SELF
+  - id: edge_tmn_histaminergic_neuron_to_CS20230722_CLUS_1576
+    lit_type: tmn_histaminergic_neuron
+    taxonomy_type: CS20230722_CLUS_1576
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1576 TMv-PMv Tbx3 Hist-Gaba_1; region_fraction_100um=0.321; strict region_fraction=0.142; completeness=exact.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "histaminergic (Hdc)"
+        node_b_value: Hist
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Tuberomammillary nucleus [MBA:557]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=385 [painted]; Tuberal nucleus [MBA:614] count_100um=115 [painted]; Tuberomammillary nucleus, ventral part [MBA:1] count_100um=113 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.321; strict region_fraction: 0.142; region_count_completeness: exact; region_evidence: SELF'
+      - property: marker_Hdc
+        node_a_value: Hdc — defining marker
+        node_b_value: 'Hdc: 10.84; cohort_pct 0.833; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=10.84; cohort percentile 0.833; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 3
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 3
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:557
+            - nt_type=histaminergic (Hdc)
+      expression_detail:
+        - gene: Hdc
+          val: 10.8403526567483
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.833
+      region_fraction: 0.142
+      region_fraction_100um: 0.321
+      region_count_completeness: exact
+      region_evidence: SELF
+  - id: edge_tmn_histaminergic_neuron_to_CS20230722_CLUS_1577
+    lit_type: tmn_histaminergic_neuron
+    taxonomy_type: CS20230722_CLUS_1577
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1577 TMv-PMv Tbx3 Hist-Gaba_1; region_fraction_100um=0.265; strict region_fraction=0.088; completeness=exact.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "histaminergic (Hdc)"
+        node_b_value: Hist
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Tuberomammillary nucleus [MBA:557]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=34 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=20 [painted]; Posterior hypothalamic nucleus [MBA:946] count_100um=10 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.265; strict region_fraction: 0.088; region_count_completeness: exact; region_evidence: SELF'
+      - property: marker_Hdc
+        node_a_value: Hdc — defining marker
+        node_b_value: 'Hdc: 10.80; cohort_pct 0.667; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=10.80; cohort percentile 0.667; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 3
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 3
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:557
+            - nt_type=histaminergic (Hdc)
+      expression_detail:
+        - gene: Hdc
+          val: 10.7982239869271
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.667
+      region_fraction: 0.088
+      region_fraction_100um: 0.265
+      region_count_completeness: exact
+      region_evidence: SELF
+  - id: edge_tmn_histaminergic_neuron_to_CS20230722_CLUS_1573
+    lit_type: tmn_histaminergic_neuron
+    taxonomy_type: CS20230722_CLUS_1573
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1573 TMv-PMv Tbx3 Hist-Gaba_1; region_fraction_100um=0.250; strict region_fraction=0.000; completeness=exact.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "histaminergic (Hdc)"
+        node_b_value: Hist
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Tuberomammillary nucleus [MBA:557]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=8 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=7 [painted]; Ventral premammillary nucleus [MBA:1004] count_100um=4 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.250; strict region_fraction: 0.000; region_count_completeness: exact; region_evidence: SELF'
+      - property: marker_Hdc
+        node_a_value: Hdc — defining marker
+        node_b_value: 'Hdc: 7.55; cohort_pct 0.167; atlas category: DEFINING'
+        alignment: APPROXIMATE
+        notes: val=7.55; cohort percentile 0.167; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 2
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 3
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:557
+            - nt_type=histaminergic (Hdc)
+      expression_detail:
+        - gene: Hdc
+          val: 7.55294622026548
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.167
+      region_fraction: 0.0
+      region_fraction_100um: 0.25
+      region_count_completeness: exact
+      region_evidence: SELF
+  - id: edge_tmn_histaminergic_neuron_to_CS20230722_CLUS_1574
+    lit_type: tmn_histaminergic_neuron
+    taxonomy_type: CS20230722_CLUS_1574
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1574 TMv-PMv Tbx3 Hist-Gaba_1; region_fraction_100um=0.136; strict region_fraction=0.000; completeness=exact.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "histaminergic (Hdc)"
+        node_b_value: Hist
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Tuberomammillary nucleus [MBA:557]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=22 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=13 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=7 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.136; strict region_fraction: 0.000; region_count_completeness: exact; region_evidence: SELF'
+      - property: marker_Hdc
+        node_a_value: Hdc — defining marker
+        node_b_value: 'Hdc: 10.23; cohort_pct 0.333; atlas category: DEFINING'
+        alignment: APPROXIMATE
+        notes: val=10.23; cohort percentile 0.333; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 2
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 3
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:557
+            - nt_type=histaminergic (Hdc)
+      expression_detail:
+        - gene: Hdc
+          val: 10.2325091497089
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.333
+      region_fraction: 0.0
+      region_fraction_100um: 0.136
+      region_count_completeness: exact
+      region_evidence: SELF
+  - id: edge_tmn_histaminergic_neuron_to_CS20230722_SUPT_0429
+    lit_type: tmn_histaminergic_neuron
+    taxonomy_type: CS20230722_SUPT_0429
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0429 TMv-PMv Tbx3 Hist-Gaba_1; region_fraction_100um=0.320; strict region_fraction=0.133; completeness=exact.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "histaminergic (Hdc)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Tuberomammillary nucleus [MBA:557]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=460 [painted]; Tuberal nucleus [MBA:614] count_100um=122 [painted]; Tuberomammillary nucleus, ventral part [MBA:1] count_100um=122 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.320; strict region_fraction: 0.133; region_count_completeness: exact; region_evidence: SELF'
+      - property: marker_Hdc
+        node_a_value: Hdc — defining marker
+        node_b_value: 'Hdc: 9.98; cohort_pct 0.750; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=9.98; cohort percentile 0.750; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 3
+      rank_in_cohort: 1
+      cohort_size: 2
+      next_best_score: 1
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 2
+          filters:
+            - region=MBA:557
+            - nt_type=histaminergic (Hdc)
+      expression_detail:
+        - gene: Hdc
+          val: 9.977173645255016
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.75
+          coverage: 1.0
+      region_fraction: 0.133
+      region_fraction_100um: 0.32
+      region_count_completeness: exact
+      region_evidence: SELF
+  - id: edge_tmn_histaminergic_neuron_to_CS20230722_SUPT_1176
+    lit_type: tmn_histaminergic_neuron
+    taxonomy_type: CS20230722_SUPT_1176
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1176 Ependymal NN_2.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "histaminergic (Hdc)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Tuberomammillary nucleus [MBA:557]
+        node_b_value: lateral ventricle [MBA:81] count_100um=540 [painted]; choroid plexus [MBA:108] count_100um=473 [painted]; medial forebrain bundle system [MBA:991] count_100um=411 [painted]
+        alignment: DISCORDANT
+        notes: 'region_evidence: DESCENDANT_ONLY'
+      - property: marker_Hdc
+        node_a_value: Hdc — defining marker
+        node_b_value: 'Hdc: 4.35; cohort_pct 0.500; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=4.35; cohort percentile 0.500; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 1
+      rank_in_cohort: 2
+      cohort_size: 2
+      next_best_score: 1
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 2
+          filters:
+            - region=MBA:557
+            - nt_type=histaminergic (Hdc)
+      expression_detail:
+        - gene: Hdc
+          val: 4.352658331478617
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.5
+          coverage: 1.0
+      region_evidence: DESCENDANT_ONLY

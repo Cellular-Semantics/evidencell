@@ -14,7 +14,7 @@ brain_region:
   id: MBA:1097
   label: Hypothalamus
   name_in_source: "lateral posterior part of the arcuate nucleus (ArcLP)"
-target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+target_atlas: "WMBv1 (CCN20230722)"
 species:
   id: NCBITaxon:10090
   label: Mus musculus
@@ -182,4 +182,1081 @@ nodes:
       hypothalamic nucleus (MBA:223) with the sub-regional wording preserved in
       name_in_source. Sex bias is not reported for this population and is left
       unset.
-edges: []
+  - id: CS20230722_CLUS_1961
+    name: 1961 ARH-PVp Tbx3 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1961
+  - id: CS20230722_CLUS_1962
+    name: 1962 ARH-PVp Tbx3 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1962
+  - id: CS20230722_CLUS_1578
+    name: 1578 TMv-PMv Tbx3 Hist-Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1578
+  - id: CS20230722_CLUS_1963
+    name: 1963 ARH-PVp Tbx3 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1963
+  - id: CS20230722_CLUS_1964
+    name: 1964 ARH-PVp Tbx3 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1964
+  - id: CS20230722_SUPT_0430
+    name: 0430 TMv-PMv Tbx3 Hist-Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0430
+  - id: CS20230722_SUPT_0493
+    name: 0493 ARH-PVp Tbx3 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0493
+  - id: CS20230722_SUPT_1174
+    name: 1174 Tanycyte NN_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_1174
+  - id: CS20230722_SUPT_1172
+    name: 1172 Tanycyte NN_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_1172
+  - id: CS20230722_SUPT_0443
+    name: 0443 PVHd-SBPV Six3 Prox1 Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0443
+edges:
+  - id: edge_arc_npgl_neuron_to_CS20230722_CLUS_1961
+    lit_type: arc_npgl_neuron
+    taxonomy_type: CS20230722_CLUS_1961
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1961 ARH-PVp Tbx3 Gaba_1; region_fraction_100um=0.880; strict region_fraction=0.701.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: Arcuate hypothalamic nucleus [MBA:223]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=289 [painted]; Arcuate hypothalamic nucleus [MBA:223] count_100um=256 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=79 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.880; strict region_fraction: 0.701; region_evidence: SELF'
+      - property: marker_NPGL
+        node_a_value: NPGL — defining marker
+        node_b_value: 'NPGL: 0.34; cohort_pct 0.951'
+        alignment: CONSISTENT
+        notes: val=0.34; cohort percentile 0.951; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_glutamate decarboxylase 67
+        node_a_value: glutamate decarboxylase 67 — defining marker
+        node_b_value: 'glutamate decarboxylase 67: 8.30; cohort_pct 0.671'
+        alignment: CONSISTENT
+        notes: val=8.30; cohort percentile 0.671; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_tyrosine hydroxylase
+        node_a_value: tyrosine hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'tyrosine hydroxylase: 0.03; cohort_pct 0.146'
+        alignment: CONSISTENT
+        notes: val=0.03; below MIN_DETECTABLE (0.1); cohort percentile 0.146; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vesicular glutamate transporter-2
+        node_a_value: vesicular glutamate transporter-2 — ABSENT (classical negative marker)
+        node_b_value: 'vesicular glutamate transporter-2: 0.82; cohort_pct 0.780'
+        alignment: DISCORDANT
+        notes: val=0.82; cohort percentile 0.780; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_NPGL
+        node_a_value: NPGL — neuropeptide (classical)
+        node_b_value: 'NPGL: 0.34; cohort_pct 0.951'
+        alignment: CONSISTENT
+        notes: val=0.34; cohort percentile 0.951; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_vesicular glutamate transporter-2. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 6
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:223
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: NPGL
+          val: 0.337584692310404
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.951
+        - gene: glutamate decarboxylase 67
+          val: 8.29823549847796
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.671
+        - gene: -tyrosine hydroxylase
+          val: 0.0318865075880091
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.146
+        - gene: -vesicular glutamate transporter-2
+          val: 0.815420229340004
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.78
+      region_fraction: 0.701
+      region_fraction_100um: 0.88
+      region_evidence: SELF
+  - id: edge_arc_npgl_neuron_to_CS20230722_CLUS_1962
+    lit_type: arc_npgl_neuron
+    taxonomy_type: CS20230722_CLUS_1962
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1962 ARH-PVp Tbx3 Gaba_1; region_fraction_100um=0.976; strict region_fraction=0.847.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: Arcuate hypothalamic nucleus [MBA:223]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=170 [painted]; Arcuate hypothalamic nucleus [MBA:223] count_100um=166 [painted]; third ventricle [MBA:129] count_100um=57 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.976; strict region_fraction: 0.847; region_evidence: SELF'
+      - property: marker_NPGL
+        node_a_value: NPGL — defining marker
+        node_b_value: 'NPGL: 0.57; cohort_pct 0.963'
+        alignment: CONSISTENT
+        notes: val=0.57; cohort percentile 0.963; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_glutamate decarboxylase 67
+        node_a_value: glutamate decarboxylase 67 — defining marker
+        node_b_value: 'glutamate decarboxylase 67: 8.14; cohort_pct 0.524'
+        alignment: CONSISTENT
+        notes: val=8.14; cohort percentile 0.524; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_tyrosine hydroxylase
+        node_a_value: tyrosine hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'tyrosine hydroxylase: 0.08; cohort_pct 0.232'
+        alignment: CONSISTENT
+        notes: val=0.08; below MIN_DETECTABLE (0.1); cohort percentile 0.232; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vesicular glutamate transporter-2
+        node_a_value: vesicular glutamate transporter-2 — ABSENT (classical negative marker)
+        node_b_value: 'vesicular glutamate transporter-2: 0.67; cohort_pct 0.585'
+        alignment: DISCORDANT
+        notes: val=0.67; cohort percentile 0.585; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_NPGL
+        node_a_value: NPGL — neuropeptide (classical)
+        node_b_value: 'NPGL: 0.57; cohort_pct 0.963'
+        alignment: CONSISTENT
+        notes: val=0.57; cohort percentile 0.963; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_vesicular glutamate transporter-2. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 6
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:223
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: NPGL
+          val: 0.565806302051797
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.963
+        - gene: glutamate decarboxylase 67
+          val: 8.13801831499785
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.524
+        - gene: -tyrosine hydroxylase
+          val: 0.0823140045118189
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.232
+        - gene: -vesicular glutamate transporter-2
+          val: 0.668927722131493
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.585
+      region_fraction: 0.847
+      region_fraction_100um: 0.976
+      region_evidence: SELF
+  - id: edge_arc_npgl_neuron_to_CS20230722_CLUS_1578
+    lit_type: arc_npgl_neuron
+    taxonomy_type: CS20230722_CLUS_1578
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1578 TMv-PMv Tbx3 Hist-Gaba_2; region_fraction_100um=0.185; strict region_fraction=0.097.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: Arcuate hypothalamic nucleus [MBA:223]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=124 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=54 [painted]; Tuberal nucleus [MBA:614] count_100um=31 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.185; strict region_fraction: 0.097; region_evidence: SELF'
+      - property: marker_NPGL
+        node_a_value: NPGL — defining marker
+        node_b_value: 'NPGL: 5.91; cohort_pct 0.988'
+        alignment: CONSISTENT
+        notes: val=5.91; cohort percentile 0.988; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_glutamate decarboxylase 67
+        node_a_value: glutamate decarboxylase 67 — defining marker
+        node_b_value: 'glutamate decarboxylase 67: 8.86; cohort_pct 0.902'
+        alignment: CONSISTENT
+        notes: val=8.86; cohort percentile 0.902; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_tyrosine hydroxylase
+        node_a_value: tyrosine hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'tyrosine hydroxylase: 0.04; cohort_pct 0.171'
+        alignment: CONSISTENT
+        notes: val=0.04; below MIN_DETECTABLE (0.1); cohort percentile 0.171; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vesicular glutamate transporter-2
+        node_a_value: vesicular glutamate transporter-2 — ABSENT (classical negative marker)
+        node_b_value: 'vesicular glutamate transporter-2: 0.72; cohort_pct 0.659'
+        alignment: DISCORDANT
+        notes: val=0.72; cohort percentile 0.659; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_NPGL
+        node_a_value: NPGL — neuropeptide (classical)
+        node_b_value: 'NPGL: 5.91; cohort_pct 0.988'
+        alignment: CONSISTENT
+        notes: val=5.91; cohort percentile 0.988; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_vesicular glutamate transporter-2. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 5
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:223
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: NPGL
+          val: 5.90984958696706
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.988
+        - gene: glutamate decarboxylase 67
+          val: 8.85654829286259
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.902
+        - gene: -tyrosine hydroxylase
+          val: 0.0391910526246853
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.171
+        - gene: -vesicular glutamate transporter-2
+          val: 0.724238113454361
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.659
+      region_fraction: 0.097
+      region_fraction_100um: 0.185
+      region_evidence: SELF
+  - id: edge_arc_npgl_neuron_to_CS20230722_CLUS_1963
+    lit_type: arc_npgl_neuron
+    taxonomy_type: CS20230722_CLUS_1963
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1963 ARH-PVp Tbx3 Gaba_1; region_fraction_100um=0.952; strict region_fraction=0.762.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: Arcuate hypothalamic nucleus [MBA:223]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=63 [painted]; Arcuate hypothalamic nucleus [MBA:223] count_100um=60 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=26 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.952; strict region_fraction: 0.762; region_evidence: SELF'
+      - property: marker_NPGL
+        node_a_value: NPGL — defining marker
+        node_b_value: 'NPGL: 0.11; cohort_pct 0.927'
+        alignment: CONSISTENT
+        notes: val=0.11; cohort percentile 0.927; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_glutamate decarboxylase 67
+        node_a_value: glutamate decarboxylase 67 — defining marker
+        node_b_value: 'glutamate decarboxylase 67: 8.17; cohort_pct 0.561'
+        alignment: CONSISTENT
+        notes: val=8.17; cohort percentile 0.561; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_tyrosine hydroxylase
+        node_a_value: tyrosine hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'tyrosine hydroxylase: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vesicular glutamate transporter-2
+        node_a_value: vesicular glutamate transporter-2 — ABSENT (classical negative marker)
+        node_b_value: 'vesicular glutamate transporter-2: 0.35; cohort_pct 0.122'
+        alignment: DISCORDANT
+        notes: val=0.35; cohort percentile 0.122; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_NPGL
+        node_a_value: NPGL — neuropeptide (classical)
+        node_b_value: 'NPGL: 0.11; cohort_pct 0.927'
+        alignment: CONSISTENT
+        notes: val=0.11; cohort percentile 0.927; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_vesicular glutamate transporter-2. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 5
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:223
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: NPGL
+          val: 0.114860348312263
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.927
+        - gene: glutamate decarboxylase 67
+          val: 8.16526298348349
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.561
+        - gene: -tyrosine hydroxylase
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -vesicular glutamate transporter-2
+          val: 0.345093107900526
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.122
+      region_fraction: 0.762
+      region_fraction_100um: 0.952
+      region_evidence: SELF
+  - id: edge_arc_npgl_neuron_to_CS20230722_CLUS_1964
+    lit_type: arc_npgl_neuron
+    taxonomy_type: CS20230722_CLUS_1964
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1964 ARH-PVp Tbx3 Gaba_1; region_fraction_100um=0.753; strict region_fraction=0.494.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: Arcuate hypothalamic nucleus [MBA:223]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=85 [painted]; Arcuate hypothalamic nucleus [MBA:223] count_100um=64 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=49 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.753; strict region_fraction: 0.494; region_evidence: SELF'
+      - property: marker_NPGL
+        node_a_value: NPGL — defining marker
+        node_b_value: 'NPGL: 1.22; cohort_pct 0.976'
+        alignment: CONSISTENT
+        notes: val=1.22; cohort percentile 0.976; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_glutamate decarboxylase 67
+        node_a_value: glutamate decarboxylase 67 — defining marker
+        node_b_value: 'glutamate decarboxylase 67: 8.64; cohort_pct 0.841'
+        alignment: CONSISTENT
+        notes: val=8.64; cohort percentile 0.841; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_tyrosine hydroxylase
+        node_a_value: tyrosine hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'tyrosine hydroxylase: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vesicular glutamate transporter-2
+        node_a_value: vesicular glutamate transporter-2 — ABSENT (classical negative marker)
+        node_b_value: 'vesicular glutamate transporter-2: 1.56; cohort_pct 0.976'
+        alignment: DISCORDANT
+        notes: val=1.56; cohort percentile 0.976; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_NPGL
+        node_a_value: NPGL — neuropeptide (classical)
+        node_b_value: 'NPGL: 1.22; cohort_pct 0.976'
+        alignment: CONSISTENT
+        notes: val=1.22; cohort percentile 0.976; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_vesicular glutamate transporter-2. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 5
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:223
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: NPGL
+          val: 1.21514324828105
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.976
+        - gene: glutamate decarboxylase 67
+          val: 8.64281157546358
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.841
+        - gene: -tyrosine hydroxylase
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -vesicular glutamate transporter-2
+          val: 1.55799867681135
+          reliable: true
+          raw_tier: -2
+          applied_score: -2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.976
+      region_fraction: 0.494
+      region_fraction_100um: 0.753
+      region_evidence: SELF
+  - id: edge_arc_npgl_neuron_to_CS20230722_SUPT_0430
+    lit_type: arc_npgl_neuron
+    taxonomy_type: CS20230722_SUPT_0430
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0430 TMv-PMv Tbx3 Hist-Gaba_2; region_fraction_100um=0.145; strict region_fraction=0.075.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Arcuate hypothalamic nucleus [MBA:223]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=159 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=58 [painted]; Tuberal nucleus [MBA:614] count_100um=34 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.145; strict region_fraction: 0.075; region_evidence: SELF'
+      - property: marker_NPGL
+        node_a_value: NPGL — defining marker
+        node_b_value: 'NPGL: 3.01; cohort_pct 0.968; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.01; cohort percentile 0.968; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_glutamate decarboxylase 67
+        node_a_value: glutamate decarboxylase 67 — defining marker
+        node_b_value: 'glutamate decarboxylase 67: 8.69; cohort_pct 0.839; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.69; cohort percentile 0.839; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_tyrosine hydroxylase
+        node_a_value: tyrosine hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'tyrosine hydroxylase: 0.02; cohort_pct 0.065'
+        alignment: CONSISTENT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.065; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vesicular glutamate transporter-2
+        node_a_value: vesicular glutamate transporter-2 — ABSENT (classical negative marker)
+        node_b_value: 'vesicular glutamate transporter-2: 0.82; cohort_pct 0.677'
+        alignment: DISCORDANT
+        notes: val=0.82; cohort percentile 0.677; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_NPGL
+        node_a_value: NPGL — neuropeptide (classical)
+        node_b_value: 'NPGL: 3.01; cohort_pct 0.968; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.01; cohort percentile 0.968; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_vesicular glutamate transporter-2. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 5
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:223
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: NPGL
+          val: 3.0120116281439957
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.968
+          coverage: 1.0
+        - gene: glutamate decarboxylase 67
+          val: 8.694894270047826
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.839
+          coverage: 1.0
+        - gene: -tyrosine hydroxylase
+          val: 0.01959552631234265
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.065
+        - gene: -vesicular glutamate transporter-2
+          val: 0.8187807972022185
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.677
+      region_fraction: 0.075
+      region_fraction_100um: 0.145
+      region_evidence: SELF
+  - id: edge_arc_npgl_neuron_to_CS20230722_SUPT_0493
+    lit_type: arc_npgl_neuron
+    taxonomy_type: CS20230722_SUPT_0493
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0493 ARH-PVp Tbx3 Gaba_1; region_fraction_100um=0.897; strict region_fraction=0.719.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Arcuate hypothalamic nucleus [MBA:223]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=607 [painted]; Arcuate hypothalamic nucleus [MBA:223] count_100um=546 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=195 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.897; strict region_fraction: 0.719; region_evidence: SELF'
+      - property: marker_NPGL
+        node_a_value: NPGL — defining marker
+        node_b_value: 'NPGL: 0.56; cohort_pct 0.935; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.56; cohort percentile 0.935; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_glutamate decarboxylase 67
+        node_a_value: glutamate decarboxylase 67 — defining marker
+        node_b_value: 'glutamate decarboxylase 67: 8.31; cohort_pct 0.645; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.31; cohort percentile 0.645; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_tyrosine hydroxylase
+        node_a_value: tyrosine hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'tyrosine hydroxylase: 0.03; cohort_pct 0.194'
+        alignment: CONSISTENT
+        notes: val=0.03; below MIN_DETECTABLE (0.1); cohort percentile 0.194; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vesicular glutamate transporter-2
+        node_a_value: vesicular glutamate transporter-2 — ABSENT (classical negative marker)
+        node_b_value: 'vesicular glutamate transporter-2: 0.85; cohort_pct 0.710'
+        alignment: DISCORDANT
+        notes: val=0.85; cohort percentile 0.710; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_NPGL
+        node_a_value: NPGL — neuropeptide (classical)
+        node_b_value: 'NPGL: 0.56; cohort_pct 0.935; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.56; cohort percentile 0.935; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_vesicular glutamate transporter-2. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 5
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:223
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: NPGL
+          val: 0.5583486477388786
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.935
+          coverage: 1.0
+        - gene: glutamate decarboxylase 67
+          val: 8.31108209310572
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.645
+          coverage: 1.0
+        - gene: -tyrosine hydroxylase
+          val: 0.028550128024957003
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.194
+        - gene: -vesicular glutamate transporter-2
+          val: 0.8468599340458433
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.71
+      region_fraction: 0.719
+      region_fraction_100um: 0.897
+      region_evidence: SELF
+  - id: edge_arc_npgl_neuron_to_CS20230722_SUPT_1174
+    lit_type: arc_npgl_neuron
+    taxonomy_type: CS20230722_SUPT_1174
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1174 Tanycyte NN_3; region_fraction_100um=0.743; strict region_fraction=0.508.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Arcuate hypothalamic nucleus [MBA:223]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=487 [painted]; Median eminence [MBA:10671] count_100um=374 [painted]; Arcuate hypothalamic nucleus [MBA:223] count_100um=362 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.743; strict region_fraction: 0.508; region_evidence: SELF'
+      - property: marker_NPGL
+        node_a_value: NPGL — defining marker
+        node_b_value: 'NPGL: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_glutamate decarboxylase 67
+        node_a_value: glutamate decarboxylase 67 — defining marker
+        node_b_value: 'glutamate decarboxylase 67: 0.82; cohort_pct 0.032; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.82; cohort percentile 0.032; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_tyrosine hydroxylase
+        node_a_value: tyrosine hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'tyrosine hydroxylase: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vesicular glutamate transporter-2
+        node_a_value: vesicular glutamate transporter-2 — ABSENT (classical negative marker)
+        node_b_value: 'vesicular glutamate transporter-2: 1.14; cohort_pct 0.806'
+        alignment: DISCORDANT
+        notes: val=1.14; cohort percentile 0.806; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_NPGL
+        node_a_value: NPGL — neuropeptide (classical)
+        node_b_value: 'NPGL: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_NPGL, negative_marker_vesicular glutamate transporter-2, neuropeptide_NPGL. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 3
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:223
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: NPGL
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: glutamate decarboxylase 67
+          val: 0.816733587839979
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.032
+          coverage: 1.0
+        - gene: -tyrosine hydroxylase
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -vesicular glutamate transporter-2
+          val: 1.1378601472218
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.806
+      region_fraction: 0.508
+      region_fraction_100um: 0.743
+      region_evidence: SELF
+  - id: edge_arc_npgl_neuron_to_CS20230722_SUPT_1172
+    lit_type: arc_npgl_neuron
+    taxonomy_type: CS20230722_SUPT_1172
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1172 Tanycyte NN_1; region_fraction_100um=0.046; strict region_fraction=0.035.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Arcuate hypothalamic nucleus [MBA:223]
+        node_b_value: third ventricle [MBA:129] count_100um=455 [painted]; Hypothalamus [MBA:1097] count_100um=317 [painted]; lateral ventricle [MBA:81] count_100um=219 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.046; strict region_fraction: 0.035; region_evidence: SELF'
+      - property: marker_NPGL
+        node_a_value: NPGL — defining marker
+        node_b_value: 'NPGL: 0.03; cohort_pct 0.742'
+        alignment: DISCORDANT
+        notes: val=0.03; below MIN_DETECTABLE (0.1); cohort percentile 0.742; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_glutamate decarboxylase 67
+        node_a_value: glutamate decarboxylase 67 — defining marker
+        node_b_value: 'glutamate decarboxylase 67: 0.95; cohort_pct 0.065; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.95; cohort percentile 0.065; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_tyrosine hydroxylase
+        node_a_value: tyrosine hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'tyrosine hydroxylase: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vesicular glutamate transporter-2
+        node_a_value: vesicular glutamate transporter-2 — ABSENT (classical negative marker)
+        node_b_value: 'vesicular glutamate transporter-2: 0.20; cohort_pct 0.032'
+        alignment: DISCORDANT
+        notes: val=0.20; cohort percentile 0.032; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_NPGL
+        node_a_value: NPGL — neuropeptide (classical)
+        node_b_value: 'NPGL: 0.03; cohort_pct 0.742'
+        alignment: DISCORDANT
+        notes: val=0.03; below MIN_DETECTABLE (0.1); cohort percentile 0.742; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location, marker_NPGL, negative_marker_vesicular glutamate transporter-2, neuropeptide_NPGL. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 1
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:223
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: NPGL
+          val: 0.02617130321438405
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.742
+        - gene: glutamate decarboxylase 67
+          val: 0.9478887492008085
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.065
+          coverage: 1.0
+        - gene: -tyrosine hydroxylase
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -vesicular glutamate transporter-2
+          val: 0.2023989695182225
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.032
+      region_fraction: 0.035
+      region_fraction_100um: 0.046
+      region_evidence: SELF
+  - id: edge_arc_npgl_neuron_to_CS20230722_SUPT_0443
+    lit_type: arc_npgl_neuron
+    taxonomy_type: CS20230722_SUPT_0443
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0443 PVHd-SBPV Six3 Prox1 Gaba_2; region_fraction_100um=0.005; strict region_fraction=0.003.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Arcuate hypothalamic nucleus [MBA:223]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=379 [painted]; Anterior hypothalamic nucleus [MBA:88] count_100um=271 [painted]; Subparaventricular zone [MBA:347] count_100um=151 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.005; strict region_fraction: 0.003; region_evidence: SELF'
+      - property: marker_NPGL
+        node_a_value: NPGL — defining marker
+        node_b_value: 'NPGL: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_glutamate decarboxylase 67
+        node_a_value: glutamate decarboxylase 67 — defining marker
+        node_b_value: 'glutamate decarboxylase 67: 8.54; cohort_pct 0.806; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.54; cohort percentile 0.806; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_tyrosine hydroxylase
+        node_a_value: tyrosine hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'tyrosine hydroxylase: 0.07; cohort_pct 0.290'
+        alignment: CONSISTENT
+        notes: val=0.07; below MIN_DETECTABLE (0.1); cohort percentile 0.290; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vesicular glutamate transporter-2
+        node_a_value: vesicular glutamate transporter-2 — ABSENT (classical negative marker)
+        node_b_value: 'vesicular glutamate transporter-2: 0.50; cohort_pct 0.290'
+        alignment: DISCORDANT
+        notes: val=0.50; cohort percentile 0.290; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_NPGL
+        node_a_value: NPGL — neuropeptide (classical)
+        node_b_value: 'NPGL: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location, marker_NPGL, negative_marker_vesicular glutamate transporter-2, neuropeptide_NPGL. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 1
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:223
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: NPGL
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: glutamate decarboxylase 67
+          val: 8.54123299135825
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.806
+          coverage: 1.0
+        - gene: -tyrosine hydroxylase
+          val: 0.0746203806061309
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.29
+        - gene: -vesicular glutamate transporter-2
+          val: 0.5016665845841474
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.29
+      region_fraction: 0.003
+      region_fraction_100um: 0.005
+      region_evidence: SELF

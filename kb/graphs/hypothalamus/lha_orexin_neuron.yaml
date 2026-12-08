@@ -14,7 +14,7 @@ brain_region:
   id: MBA:1097
   label: Hypothalamus
   name_in_source: "lateral hypothalamus (LH)"
-target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+target_atlas: "WMBv1 (CCN20230722)"
 species:
   id: NCBITaxon:10090
   label: Mus musculus
@@ -553,4 +553,2807 @@ nodes:
       reductase that does not fit a list of transcription factors — so it is
       recorded by name_in_source only and left for evidence-extraction to
       settle from the primary paper.
-edges: []
+  - id: CS20230722_CLUS_2997
+    name: 2997 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut_9
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2997
+  - id: CS20230722_CLUS_2996
+    name: 2996 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut_9
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2996
+  - id: CS20230722_CLUS_2287
+    name: 2287 DMH-LHA Vgll2 Glut_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2287
+  - id: CS20230722_CLUS_2286
+    name: 2286 DMH-LHA Vgll2 Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2286
+  - id: CS20230722_CLUS_2289
+    name: 2289 DMH-LHA Vgll2 Glut_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2289
+  - id: CS20230722_SUPT_0561
+    name: 0561 DMH-LHA Vgll2 Glut_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0561
+  - id: CS20230722_SUPT_0562
+    name: 0562 DMH-LHA Vgll2 Glut_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0562
+  - id: CS20230722_SUPT_0560
+    name: 0560 DMH-LHA Vgll2 Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0560
+  - id: CS20230722_SUPT_0720
+    name: 0720 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0720
+  - id: CS20230722_SUPT_0725
+    name: 0725 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut_8
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0725
+edges:
+  - id: edge_lha_orexin_neuron_to_CS20230722_CLUS_2997
+    lit_type: lha_orexin_neuron
+    taxonomy_type: CS20230722_CLUS_2997
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2997 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut_9; region_fraction_100um=0.667; strict region_fraction=0.267.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Lateral hypothalamic area [MBA:194]; Perifornical nucleus [MBA:576073704]; Dorsomedial nucleus of the hypothalamus [MBA:830]; Posterior hypothalamic nucleus [MBA:946]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=12 [painted]; Thalamus [MBA:549] count_100um=12 [painted]; Posterior hypothalamic nucleus [MBA:946] count_100um=10 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.667; strict region_fraction: 0.267; region_evidence: SELF'
+      - property: marker_prepro-orexin
+        node_a_value: prepro-orexin — defining marker
+        node_b_value: 'prepro-orexin: 0.31; cohort_pct 0.800'
+        alignment: CONSISTENT
+        notes: val=0.31; cohort percentile 0.800; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 8.64; cohort_pct 0.703'
+        alignment: CONSISTENT
+        notes: val=8.64; cohort percentile 0.703; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_VGLUT1
+        node_a_value: VGLUT1 — defining marker
+        node_b_value: 'VGLUT1: 0.30; cohort_pct 0.915'
+        alignment: CONSISTENT
+        notes: val=0.30; cohort percentile 0.915; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Lhx9
+        node_a_value: Lhx9 — defining marker
+        node_b_value: 'Lhx9: 3.90; cohort_pct 0.873'
+        alignment: CONSISTENT
+        notes: val=3.90; cohort percentile 0.873; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nkx2.2
+        node_a_value: Nkx2.2 — defining marker
+        node_b_value: 'Nkx2.2: 5.01; cohort_pct 0.967; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=5.01; cohort percentile 0.967; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Peg3
+        node_a_value: Peg3 — defining marker
+        node_b_value: 'Peg3: 10.32; cohort_pct 0.667'
+        alignment: CONSISTENT
+        notes: val=10.32; cohort percentile 0.667; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Six6
+        node_a_value: Six6 — defining marker
+        node_b_value: 'Six6: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nr2f2
+        node_a_value: Nr2f2 — defining marker
+        node_b_value: 'Nr2f2: 2.39; cohort_pct 0.447'
+        alignment: APPROXIMATE
+        notes: val=2.39; cohort percentile 0.447; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Prrx1
+        node_a_value: Prrx1 — defining marker
+        node_b_value: 'Prrx1: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Ahr1
+        node_a_value: Ahr1 — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_melanin-concentrating hormone
+        node_a_value: melanin-concentrating hormone — ABSENT (classical negative marker)
+        node_b_value: 'melanin-concentrating hormone: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vesicular GABA release pathway
+        node_a_value: vesicular GABA release pathway — ABSENT (classical negative marker)
+        node_b_value: 'vesicular GABA release pathway: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin A
+        node_a_value: orexin A — neuropeptide (classical)
+        node_b_value: 'orexin A: 0.31; cohort_pct 0.800'
+        alignment: CONSISTENT
+        notes: val=0.31; cohort percentile 0.800; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin B
+        node_a_value: orexin B — neuropeptide (classical)
+        node_b_value: 'orexin B: 0.31; cohort_pct 0.800'
+        alignment: CONSISTENT
+        notes: val=0.31; cohort percentile 0.800; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_dynorphin
+        node_a_value: dynorphin — neuropeptide (classical)
+        node_b_value: 'dynorphin: 0.84; cohort_pct 0.711'
+        alignment: CONSISTENT
+        notes: val=0.84; cohort percentile 0.711; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neuronal activity-regulated pentraxin (NARP)
+        node_a_value: neuronal activity-regulated pentraxin (NARP) — neuropeptide (classical)
+        node_b_value: 'neuronal activity-regulated pentraxin (NARP): 0.27; cohort_pct 0.466'
+        alignment: APPROXIMATE
+        notes: val=0.27; cohort percentile 0.466; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neurotensin
+        node_a_value: neurotensin — neuropeptide (classical)
+        node_b_value: 'neurotensin: 3.55; cohort_pct 0.938; atlas category: MERFISH'
+        alignment: CONSISTENT
+        notes: val=3.55; cohort percentile 0.938; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_Six6, marker_Prrx1. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 16
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 16
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:194,MBA:576073704,MBA:830,MBA:946
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: prepro-orexin
+          val: 0.30579318332647
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.8
+        - gene: Slc17a6
+          val: 8.64471075037758
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.703
+        - gene: VGLUT1
+          val: 0.302247466772312
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.915
+        - gene: Lhx9
+          val: 3.89976607157854
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.873
+        - gene: Nkx2.2
+          val: 5.01456227229486
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.967
+        - gene: Peg3
+          val: 10.3197597523491
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.667
+        - gene: Six6
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: Nr2f2
+          val: 2.38552755116328
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.447
+        - gene: Prrx1
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: orexin A
+          val: 0.30579318332647
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.8
+        - gene: orexin B
+          val: 0.30579318332647
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.8
+        - gene: dynorphin
+          val: 0.839645586915036
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.711
+        - gene: neuronal activity-regulated pentraxin (NARP)
+          val: 0.267931640783119
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.466
+        - gene: neurotensin
+          val: 3.5518848479252
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.938
+        - gene: -melanin-concentrating hormone
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -vesicular GABA release pathway
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.267
+      region_fraction_100um: 0.667
+      region_evidence: SELF
+  - id: edge_lha_orexin_neuron_to_CS20230722_CLUS_2996
+    lit_type: lha_orexin_neuron
+    taxonomy_type: CS20230722_CLUS_2996
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2996 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut_9; region_fraction_100um=0.522; strict region_fraction=0.043.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Lateral hypothalamic area [MBA:194]; Perifornical nucleus [MBA:576073704]; Dorsomedial nucleus of the hypothalamus [MBA:830]; Posterior hypothalamic nucleus [MBA:946]
+        node_b_value: Thalamus [MBA:549] count_100um=18 [painted]; Hypothalamus [MBA:1097] count_100um=16 [painted]; Posterior hypothalamic nucleus [MBA:946] count_100um=12 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.522; strict region_fraction: 0.043; region_evidence: SELF'
+      - property: marker_prepro-orexin
+        node_a_value: prepro-orexin — defining marker
+        node_b_value: 'prepro-orexin: 0.11; cohort_pct 0.424'
+        alignment: APPROXIMATE
+        notes: val=0.11; cohort percentile 0.424; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 8.96; cohort_pct 0.894'
+        alignment: CONSISTENT
+        notes: val=8.96; cohort percentile 0.894; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_VGLUT1
+        node_a_value: VGLUT1 — defining marker
+        node_b_value: 'VGLUT1: 0.14; cohort_pct 0.813'
+        alignment: CONSISTENT
+        notes: val=0.14; cohort percentile 0.813; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Lhx9
+        node_a_value: Lhx9 — defining marker
+        node_b_value: 'Lhx9: 4.54; cohort_pct 0.888'
+        alignment: CONSISTENT
+        notes: val=4.54; cohort percentile 0.888; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nkx2.2
+        node_a_value: Nkx2.2 — defining marker
+        node_b_value: 'Nkx2.2: 5.75; cohort_pct 0.990; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=5.75; cohort percentile 0.990; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Peg3
+        node_a_value: Peg3 — defining marker
+        node_b_value: 'Peg3: 9.72; cohort_pct 0.081'
+        alignment: CONSISTENT
+        notes: val=9.72; cohort percentile 0.081; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Six6
+        node_a_value: Six6 — defining marker
+        node_b_value: 'Six6: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nr2f2
+        node_a_value: Nr2f2 — defining marker
+        node_b_value: 'Nr2f2: 0.77; cohort_pct 0.306'
+        alignment: APPROXIMATE
+        notes: val=0.77; cohort percentile 0.306; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Prrx1
+        node_a_value: Prrx1 — defining marker
+        node_b_value: 'Prrx1: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Ahr1
+        node_a_value: Ahr1 — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_melanin-concentrating hormone
+        node_a_value: melanin-concentrating hormone — ABSENT (classical negative marker)
+        node_b_value: 'melanin-concentrating hormone: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vesicular GABA release pathway
+        node_a_value: vesicular GABA release pathway — ABSENT (classical negative marker)
+        node_b_value: 'vesicular GABA release pathway: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin A
+        node_a_value: orexin A — neuropeptide (classical)
+        node_b_value: 'orexin A: 0.11; cohort_pct 0.424'
+        alignment: APPROXIMATE
+        notes: val=0.11; cohort percentile 0.424; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin B
+        node_a_value: orexin B — neuropeptide (classical)
+        node_b_value: 'orexin B: 0.11; cohort_pct 0.424'
+        alignment: APPROXIMATE
+        notes: val=0.11; cohort percentile 0.424; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_dynorphin
+        node_a_value: dynorphin — neuropeptide (classical)
+        node_b_value: 'dynorphin: 0.37; cohort_pct 0.565'
+        alignment: CONSISTENT
+        notes: val=0.37; cohort percentile 0.565; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neuronal activity-regulated pentraxin (NARP)
+        node_a_value: neuronal activity-regulated pentraxin (NARP) — neuropeptide (classical)
+        node_b_value: 'neuronal activity-regulated pentraxin (NARP): 0.28; cohort_pct 0.468'
+        alignment: APPROXIMATE
+        notes: val=0.28; cohort percentile 0.468; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neurotensin
+        node_a_value: neurotensin — neuropeptide (classical)
+        node_b_value: 'neurotensin: 0.91; cohort_pct 0.800'
+        alignment: CONSISTENT
+        notes: val=0.91; cohort percentile 0.800; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_Six6, marker_Prrx1. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 16
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 16
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:194,MBA:576073704,MBA:830,MBA:946
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: prepro-orexin
+          val: 0.110103917976136
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.424
+        - gene: Slc17a6
+          val: 8.95958247120067
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.894
+        - gene: VGLUT1
+          val: 0.136240621256429
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.813
+        - gene: Lhx9
+          val: 4.53770695318835
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.888
+        - gene: Nkx2.2
+          val: 5.74748264677531
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.99
+        - gene: Peg3
+          val: 9.72077433801278
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.081
+        - gene: Six6
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: Nr2f2
+          val: 0.770385271715481
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.306
+        - gene: Prrx1
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: orexin A
+          val: 0.110103917976136
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.424
+        - gene: orexin B
+          val: 0.110103917976136
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.424
+        - gene: dynorphin
+          val: 0.365334448053867
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.565
+        - gene: neuronal activity-regulated pentraxin (NARP)
+          val: 0.278404347434755
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.468
+        - gene: neurotensin
+          val: 0.908764513622119
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.8
+        - gene: -melanin-concentrating hormone
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -vesicular GABA release pathway
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.043
+      region_fraction_100um: 0.522
+      region_evidence: SELF
+  - id: edge_lha_orexin_neuron_to_CS20230722_CLUS_2287
+    lit_type: lha_orexin_neuron
+    taxonomy_type: CS20230722_CLUS_2287
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2287 DMH-LHA Vgll2 Glut_3; region_fraction_100um=0.233; strict region_fraction=0.095.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Lateral hypothalamic area [MBA:194]; Perifornical nucleus [MBA:576073704]; Dorsomedial nucleus of the hypothalamus [MBA:830]; Posterior hypothalamic nucleus [MBA:946]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=43 [painted]; Periventricular hypothalamic nucleus, intermediate part [MBA:118] count_100um=14 [painted]; Tuberal nucleus [MBA:614] count_100um=14 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.233; strict region_fraction: 0.095; region_evidence: SELF'
+      - property: marker_prepro-orexin
+        node_a_value: prepro-orexin — defining marker
+        node_b_value: 'prepro-orexin: 1.06; cohort_pct 0.990'
+        alignment: CONSISTENT
+        notes: val=1.06; cohort percentile 0.990; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 5.60; cohort_pct 0.031'
+        alignment: CONSISTENT
+        notes: val=5.60; cohort percentile 0.031; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_VGLUT1
+        node_a_value: VGLUT1 — defining marker
+        node_b_value: 'VGLUT1: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Lhx9
+        node_a_value: Lhx9 — defining marker
+        node_b_value: 'Lhx9: 7.16; cohort_pct 0.975; atlas category: TF'
+        alignment: CONSISTENT
+        notes: val=7.16; cohort percentile 0.975; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nkx2.2
+        node_a_value: Nkx2.2 — defining marker
+        node_b_value: 'Nkx2.2: 6.02; cohort_pct 0.996'
+        alignment: CONSISTENT
+        notes: val=6.02; cohort percentile 0.996; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Peg3
+        node_a_value: Peg3 — defining marker
+        node_b_value: 'Peg3: 10.39; cohort_pct 0.759'
+        alignment: CONSISTENT
+        notes: val=10.39; cohort percentile 0.759; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Six6
+        node_a_value: Six6 — defining marker
+        node_b_value: 'Six6: 1.77; cohort_pct 0.981'
+        alignment: CONSISTENT
+        notes: val=1.77; cohort percentile 0.981; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nr2f2
+        node_a_value: Nr2f2 — defining marker
+        node_b_value: 'Nr2f2: 1.84; cohort_pct 0.405'
+        alignment: APPROXIMATE
+        notes: val=1.84; cohort percentile 0.405; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Prrx1
+        node_a_value: Prrx1 — defining marker
+        node_b_value: 'Prrx1: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Ahr1
+        node_a_value: Ahr1 — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_melanin-concentrating hormone
+        node_a_value: melanin-concentrating hormone — ABSENT (classical negative marker)
+        node_b_value: 'melanin-concentrating hormone: 0.29; cohort_pct 0.578'
+        alignment: DISCORDANT
+        notes: val=0.29; cohort percentile 0.578; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vesicular GABA release pathway
+        node_a_value: vesicular GABA release pathway — ABSENT (classical negative marker)
+        node_b_value: 'vesicular GABA release pathway: 0.11; cohort_pct 0.229'
+        alignment: DISCORDANT
+        notes: val=0.11; cohort percentile 0.229; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin A
+        node_a_value: orexin A — neuropeptide (classical)
+        node_b_value: 'orexin A: 1.06; cohort_pct 0.990'
+        alignment: CONSISTENT
+        notes: val=1.06; cohort percentile 0.990; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin B
+        node_a_value: orexin B — neuropeptide (classical)
+        node_b_value: 'orexin B: 1.06; cohort_pct 0.990'
+        alignment: CONSISTENT
+        notes: val=1.06; cohort percentile 0.990; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_dynorphin
+        node_a_value: dynorphin — neuropeptide (classical)
+        node_b_value: 'dynorphin: 4.31; cohort_pct 0.927; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=4.31; cohort percentile 0.927; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neuronal activity-regulated pentraxin (NARP)
+        node_a_value: neuronal activity-regulated pentraxin (NARP) — neuropeptide (classical)
+        node_b_value: 'neuronal activity-regulated pentraxin (NARP): 1.85; cohort_pct 0.809'
+        alignment: CONSISTENT
+        notes: val=1.85; cohort percentile 0.809; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neurotensin
+        node_a_value: neurotensin — neuropeptide (classical)
+        node_b_value: 'neurotensin: 0.21; cohort_pct 0.451'
+        alignment: APPROXIMATE
+        notes: val=0.21; cohort percentile 0.451; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_VGLUT1, marker_Prrx1, negative_marker_melanin-concentrating hormone, negative_marker_vesicular GABA release pathway. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 16
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 16
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:194,MBA:576073704,MBA:830,MBA:946
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: prepro-orexin
+          val: 1.05571474340661
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.99
+        - gene: Slc17a6
+          val: 5.59803789885411
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.031
+        - gene: VGLUT1
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: Lhx9
+          val: 7.16199628068033
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.975
+        - gene: Nkx2.2
+          val: 6.01976708867428
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.996
+        - gene: Peg3
+          val: 10.3908003763273
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.759
+        - gene: Six6
+          val: 1.77033091129208
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.981
+        - gene: Nr2f2
+          val: 1.83803884181588
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.405
+        - gene: Prrx1
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: orexin A
+          val: 1.05571474340661
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.99
+        - gene: orexin B
+          val: 1.05571474340661
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.99
+        - gene: dynorphin
+          val: 4.31137535725065
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.927
+        - gene: neuronal activity-regulated pentraxin (NARP)
+          val: 1.84756002503285
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.809
+        - gene: neurotensin
+          val: 0.214763091180619
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.451
+        - gene: -melanin-concentrating hormone
+          val: 0.291313084112599
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.578
+        - gene: -vesicular GABA release pathway
+          val: 0.113852623159281
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.229
+      region_fraction: 0.095
+      region_fraction_100um: 0.233
+      region_evidence: SELF
+  - id: edge_lha_orexin_neuron_to_CS20230722_CLUS_2286
+    lit_type: lha_orexin_neuron
+    taxonomy_type: CS20230722_CLUS_2286
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2286 DMH-LHA Vgll2 Glut_2; region_fraction_100um=0.699; strict region_fraction=0.545.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Lateral hypothalamic area [MBA:194]; Perifornical nucleus [MBA:576073704]; Dorsomedial nucleus of the hypothalamus [MBA:830]; Posterior hypothalamic nucleus [MBA:946]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=335 [painted]; Lateral hypothalamic area [MBA:194] count_100um=235 [painted]; Perifornical nucleus [MBA:576073704] count_100um=130 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.699; strict region_fraction: 0.545; region_evidence: SELF'
+      - property: marker_prepro-orexin
+        node_a_value: prepro-orexin — defining marker
+        node_b_value: 'prepro-orexin: 13.60; cohort_pct 0.998; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=13.60; cohort percentile 0.998; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 7.79; cohort_pct 0.154'
+        alignment: APPROXIMATE
+        notes: val=7.79; cohort percentile 0.154; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_VGLUT1
+        node_a_value: VGLUT1 — defining marker
+        node_b_value: 'VGLUT1: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Lhx9
+        node_a_value: Lhx9 — defining marker
+        node_b_value: 'Lhx9: 7.65; cohort_pct 0.992; atlas category: TF'
+        alignment: CONSISTENT
+        notes: val=7.65; cohort percentile 0.992; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nkx2.2
+        node_a_value: Nkx2.2 — defining marker
+        node_b_value: 'Nkx2.2: 5.16; cohort_pct 0.971'
+        alignment: CONSISTENT
+        notes: val=5.16; cohort percentile 0.971; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Peg3
+        node_a_value: Peg3 — defining marker
+        node_b_value: 'Peg3: 10.72; cohort_pct 0.979'
+        alignment: CONSISTENT
+        notes: val=10.72; cohort percentile 0.979; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Six6
+        node_a_value: Six6 — defining marker
+        node_b_value: 'Six6: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nr2f2
+        node_a_value: Nr2f2 — defining marker
+        node_b_value: 'Nr2f2: 3.58; cohort_pct 0.520'
+        alignment: CONSISTENT
+        notes: val=3.58; cohort percentile 0.520; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Prrx1
+        node_a_value: Prrx1 — defining marker
+        node_b_value: 'Prrx1: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Ahr1
+        node_a_value: Ahr1 — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_melanin-concentrating hormone
+        node_a_value: melanin-concentrating hormone — ABSENT (classical negative marker)
+        node_b_value: 'melanin-concentrating hormone: 2.80; cohort_pct 0.988'
+        alignment: DISCORDANT
+        notes: val=2.80; cohort percentile 0.988; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vesicular GABA release pathway
+        node_a_value: vesicular GABA release pathway — ABSENT (classical negative marker)
+        node_b_value: 'vesicular GABA release pathway: 0.12; cohort_pct 0.235'
+        alignment: DISCORDANT
+        notes: val=0.12; cohort percentile 0.235; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin A
+        node_a_value: orexin A — neuropeptide (classical)
+        node_b_value: 'orexin A: 13.60; cohort_pct 0.998; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=13.60; cohort percentile 0.998; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin B
+        node_a_value: orexin B — neuropeptide (classical)
+        node_b_value: 'orexin B: 13.60; cohort_pct 0.998; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=13.60; cohort percentile 0.998; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_dynorphin
+        node_a_value: dynorphin — neuropeptide (classical)
+        node_b_value: 'dynorphin: 9.76; cohort_pct 0.994; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=9.76; cohort percentile 0.994; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neuronal activity-regulated pentraxin (NARP)
+        node_a_value: neuronal activity-regulated pentraxin (NARP) — neuropeptide (classical)
+        node_b_value: 'neuronal activity-regulated pentraxin (NARP): 8.40; cohort_pct 0.998'
+        alignment: CONSISTENT
+        notes: val=8.40; cohort percentile 0.998; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neurotensin
+        node_a_value: neurotensin — neuropeptide (classical)
+        node_b_value: 'neurotensin: 0.63; cohort_pct 0.738'
+        alignment: CONSISTENT
+        notes: val=0.63; cohort percentile 0.738; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_VGLUT1, marker_Six6, marker_Prrx1, negative_marker_melanin-concentrating hormone, negative_marker_vesicular GABA release pathway. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 16
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 16
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:194,MBA:576073704,MBA:830,MBA:946
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: prepro-orexin
+          val: 13.6025410357845
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.998
+        - gene: Slc17a6
+          val: 7.79172335200186
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.154
+        - gene: VGLUT1
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: Lhx9
+          val: 7.64800119043242
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.992
+        - gene: Nkx2.2
+          val: 5.1634868344477
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.971
+        - gene: Peg3
+          val: 10.7246371274688
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.979
+        - gene: Six6
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: Nr2f2
+          val: 3.57553009601585
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.52
+        - gene: Prrx1
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: orexin A
+          val: 13.6025410357845
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.998
+        - gene: orexin B
+          val: 13.6025410357845
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.998
+        - gene: dynorphin
+          val: 9.75715209003358
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.994
+        - gene: neuronal activity-regulated pentraxin (NARP)
+          val: 8.40182857393487
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.998
+        - gene: neurotensin
+          val: 0.630823030157946
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.738
+        - gene: -melanin-concentrating hormone
+          val: 2.80476923525561
+          reliable: true
+          raw_tier: -2
+          applied_score: -2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.988
+        - gene: -vesicular GABA release pathway
+          val: 0.115083676746632
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.235
+      region_fraction: 0.545
+      region_fraction_100um: 0.699
+      region_evidence: SELF
+  - id: edge_lha_orexin_neuron_to_CS20230722_CLUS_2289
+    lit_type: lha_orexin_neuron
+    taxonomy_type: CS20230722_CLUS_2289
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2289 DMH-LHA Vgll2 Glut_4; region_fraction_100um=0.741; strict region_fraction=0.434.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Lateral hypothalamic area [MBA:194]; Perifornical nucleus [MBA:576073704]; Dorsomedial nucleus of the hypothalamus [MBA:830]; Posterior hypothalamic nucleus [MBA:946]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=142 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=106 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=32 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.741; strict region_fraction: 0.434; region_evidence: SELF'
+      - property: marker_prepro-orexin
+        node_a_value: prepro-orexin — defining marker
+        node_b_value: 'prepro-orexin: 2.15; cohort_pct 0.994'
+        alignment: CONSISTENT
+        notes: val=2.15; cohort percentile 0.994; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 6.79; cohort_pct 0.044'
+        alignment: CONSISTENT
+        notes: val=6.79; cohort percentile 0.044; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_VGLUT1
+        node_a_value: VGLUT1 — defining marker
+        node_b_value: 'VGLUT1: 0.02; cohort_pct 0.676'
+        alignment: DISCORDANT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.676; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Lhx9
+        node_a_value: Lhx9 — defining marker
+        node_b_value: 'Lhx9: 7.08; cohort_pct 0.973; atlas category: TF'
+        alignment: CONSISTENT
+        notes: val=7.08; cohort percentile 0.973; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nkx2.2
+        node_a_value: Nkx2.2 — defining marker
+        node_b_value: 'Nkx2.2: 5.22; cohort_pct 0.975'
+        alignment: CONSISTENT
+        notes: val=5.22; cohort percentile 0.975; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Peg3
+        node_a_value: Peg3 — defining marker
+        node_b_value: 'Peg3: 10.59; cohort_pct 0.938'
+        alignment: CONSISTENT
+        notes: val=10.59; cohort percentile 0.938; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Six6
+        node_a_value: Six6 — defining marker
+        node_b_value: 'Six6: 0.02; cohort_pct 0.844'
+        alignment: DISCORDANT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.844; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nr2f2
+        node_a_value: Nr2f2 — defining marker
+        node_b_value: 'Nr2f2: 5.75; cohort_pct 0.607'
+        alignment: CONSISTENT
+        notes: val=5.75; cohort percentile 0.607; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Prrx1
+        node_a_value: Prrx1 — defining marker
+        node_b_value: 'Prrx1: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Ahr1
+        node_a_value: Ahr1 — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_melanin-concentrating hormone
+        node_a_value: melanin-concentrating hormone — ABSENT (classical negative marker)
+        node_b_value: 'melanin-concentrating hormone: 0.44; cohort_pct 0.669'
+        alignment: DISCORDANT
+        notes: val=0.44; cohort percentile 0.669; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vesicular GABA release pathway
+        node_a_value: vesicular GABA release pathway — ABSENT (classical negative marker)
+        node_b_value: 'vesicular GABA release pathway: 0.22; cohort_pct 0.455'
+        alignment: DISCORDANT
+        notes: val=0.22; cohort percentile 0.455; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin A
+        node_a_value: orexin A — neuropeptide (classical)
+        node_b_value: 'orexin A: 2.15; cohort_pct 0.994'
+        alignment: CONSISTENT
+        notes: val=2.15; cohort percentile 0.994; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin B
+        node_a_value: orexin B — neuropeptide (classical)
+        node_b_value: 'orexin B: 2.15; cohort_pct 0.994'
+        alignment: CONSISTENT
+        notes: val=2.15; cohort percentile 0.994; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_dynorphin
+        node_a_value: dynorphin — neuropeptide (classical)
+        node_b_value: 'dynorphin: 6.28; cohort_pct 0.965; atlas category: MERFISH'
+        alignment: CONSISTENT
+        notes: val=6.28; cohort percentile 0.965; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neuronal activity-regulated pentraxin (NARP)
+        node_a_value: neuronal activity-regulated pentraxin (NARP) — neuropeptide (classical)
+        node_b_value: 'neuronal activity-regulated pentraxin (NARP): 3.43; cohort_pct 0.915'
+        alignment: CONSISTENT
+        notes: val=3.43; cohort percentile 0.915; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neurotensin
+        node_a_value: neurotensin — neuropeptide (classical)
+        node_b_value: 'neurotensin: 0.13; cohort_pct 0.270'
+        alignment: APPROXIMATE
+        notes: val=0.13; cohort percentile 0.270; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_VGLUT1, marker_Six6, marker_Prrx1, negative_marker_melanin-concentrating hormone, negative_marker_vesicular GABA release pathway. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 15
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 16
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:194,MBA:576073704,MBA:830,MBA:946
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: prepro-orexin
+          val: 2.15199931463141
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.994
+        - gene: Slc17a6
+          val: 6.79165446298705
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.044
+        - gene: VGLUT1
+          val: 0.0172698694918581
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.676
+        - gene: Lhx9
+          val: 7.07607721106857
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.973
+        - gene: Nkx2.2
+          val: 5.21674453342068
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.975
+        - gene: Peg3
+          val: 10.587826482772
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.938
+        - gene: Six6
+          val: 0.0174763293924676
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.844
+        - gene: Nr2f2
+          val: 5.75394359001121
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.607
+        - gene: Prrx1
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: orexin A
+          val: 2.15199931463141
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.994
+        - gene: orexin B
+          val: 2.15199931463141
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.994
+        - gene: dynorphin
+          val: 6.27832284213534
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.965
+        - gene: neuronal activity-regulated pentraxin (NARP)
+          val: 3.42633020902069
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.915
+        - gene: neurotensin
+          val: 0.126654799259133
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.27
+        - gene: -melanin-concentrating hormone
+          val: 0.437944101041598
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.669
+        - gene: -vesicular GABA release pathway
+          val: 0.216931705162531
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.455
+      region_fraction: 0.434
+      region_fraction_100um: 0.741
+      region_evidence: SELF
+  - id: edge_lha_orexin_neuron_to_CS20230722_SUPT_0561
+    lit_type: lha_orexin_neuron
+    taxonomy_type: CS20230722_SUPT_0561
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0561 DMH-LHA Vgll2 Glut_3; region_fraction_100um=0.112; strict region_fraction=0.040.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Lateral hypothalamic area [MBA:194]; Perifornical nucleus [MBA:576073704]; Dorsomedial nucleus of the hypothalamus [MBA:830]; Posterior hypothalamic nucleus [MBA:946]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=107 [painted]; Tuberal nucleus [MBA:614] count_100um=57 [painted]; Retrochiasmatic area [MBA:173] count_100um=28 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.112; strict region_fraction: 0.040; region_evidence: SELF'
+      - property: marker_prepro-orexin
+        node_a_value: prepro-orexin — defining marker
+        node_b_value: 'prepro-orexin: 2.19; cohort_pct 0.987; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.19; cohort percentile 0.987; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 6.60; cohort_pct 0.168; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=6.60; cohort percentile 0.168; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_VGLUT1
+        node_a_value: VGLUT1 — defining marker
+        node_b_value: 'VGLUT1: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Lhx9
+        node_a_value: Lhx9 — defining marker
+        node_b_value: 'Lhx9: 7.48; cohort_pct 0.987; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.48; cohort percentile 0.987; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nkx2.2
+        node_a_value: Nkx2.2 — defining marker
+        node_b_value: 'Nkx2.2: 5.92; cohort_pct 0.994; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.92; cohort percentile 0.994; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Peg3
+        node_a_value: Peg3 — defining marker
+        node_b_value: 'Peg3: 10.42; cohort_pct 0.800; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=10.42; cohort percentile 0.800; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Six6
+        node_a_value: Six6 — defining marker
+        node_b_value: 'Six6: 1.19; cohort_pct 0.955; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=1.19; cohort percentile 0.955; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nr2f2
+        node_a_value: Nr2f2 — defining marker
+        node_b_value: 'Nr2f2: 1.50; cohort_pct 0.329; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=1.50; cohort percentile 0.329; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Prrx1
+        node_a_value: Prrx1 — defining marker
+        node_b_value: 'Prrx1: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Ahr1
+        node_a_value: Ahr1 — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_melanin-concentrating hormone
+        node_a_value: melanin-concentrating hormone — ABSENT (classical negative marker)
+        node_b_value: 'melanin-concentrating hormone: 0.59; cohort_pct 0.761'
+        alignment: DISCORDANT
+        notes: val=0.59; cohort percentile 0.761; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vesicular GABA release pathway
+        node_a_value: vesicular GABA release pathway — ABSENT (classical negative marker)
+        node_b_value: 'vesicular GABA release pathway: 0.35; cohort_pct 0.671'
+        alignment: DISCORDANT
+        notes: val=0.35; cohort percentile 0.671; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin A
+        node_a_value: orexin A — neuropeptide (classical)
+        node_b_value: 'orexin A: 2.19; cohort_pct 0.987; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.19; cohort percentile 0.987; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin B
+        node_a_value: orexin B — neuropeptide (classical)
+        node_b_value: 'orexin B: 2.19; cohort_pct 0.987; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.19; cohort percentile 0.987; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_dynorphin
+        node_a_value: dynorphin — neuropeptide (classical)
+        node_b_value: 'dynorphin: 6.68; cohort_pct 0.961; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.68; cohort percentile 0.961; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neuronal activity-regulated pentraxin (NARP)
+        node_a_value: neuronal activity-regulated pentraxin (NARP) — neuropeptide (classical)
+        node_b_value: 'neuronal activity-regulated pentraxin (NARP): 2.22; cohort_pct 0.839; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.22; cohort percentile 0.839; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neurotensin
+        node_a_value: neurotensin — neuropeptide (classical)
+        node_b_value: 'neurotensin: 0.11; cohort_pct 0.148; child-coverage 0.500'
+        alignment: APPROXIMATE
+        notes: val=0.11; cohort percentile 0.148; child-cluster coverage 0.500; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_VGLUT1, marker_Prrx1, negative_marker_melanin-concentrating hormone, negative_marker_vesicular GABA release pathway. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 16
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 16
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:194,MBA:576073704,MBA:830,MBA:946
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: prepro-orexin
+          val: 2.19185298831463
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.987
+          coverage: 1.0
+        - gene: Slc17a6
+          val: 6.60200451544841
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.168
+          coverage: 1.0
+        - gene: VGLUT1
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: Lhx9
+          val: 7.4752550486765745
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.987
+          coverage: 1.0
+        - gene: Nkx2.2
+          val: 5.917376691467535
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.994
+          coverage: 1.0
+        - gene: Peg3
+          val: 10.4179812195592
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.8
+          coverage: 1.0
+        - gene: Six6
+          val: 1.1924283337316985
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.955
+          coverage: 1.0
+        - gene: Nr2f2
+          val: 1.503175365096285
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.329
+          coverage: 1.0
+        - gene: Prrx1
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: orexin A
+          val: 2.19185298831463
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.987
+          coverage: 1.0
+        - gene: orexin B
+          val: 2.19185298831463
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.987
+          coverage: 1.0
+        - gene: dynorphin
+          val: 6.68453879938276
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.961
+          coverage: 1.0
+        - gene: neuronal activity-regulated pentraxin (NARP)
+          val: 2.220077930830465
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.839
+          coverage: 1.0
+        - gene: neurotensin
+          val: 0.1073815455903095
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.707
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.148
+          coverage: 0.5
+        - gene: -melanin-concentrating hormone
+          val: 0.592308266048198
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.761
+        - gene: -vesicular GABA release pathway
+          val: 0.3482659940320505
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.671
+      region_fraction: 0.04
+      region_fraction_100um: 0.112
+      region_evidence: SELF
+  - id: edge_lha_orexin_neuron_to_CS20230722_SUPT_0562
+    lit_type: lha_orexin_neuron
+    taxonomy_type: CS20230722_SUPT_0562
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0562 DMH-LHA Vgll2 Glut_4; region_fraction_100um=0.741; strict region_fraction=0.434.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Lateral hypothalamic area [MBA:194]; Perifornical nucleus [MBA:576073704]; Dorsomedial nucleus of the hypothalamus [MBA:830]; Posterior hypothalamic nucleus [MBA:946]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=142 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=106 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=32 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.741; strict region_fraction: 0.434; region_evidence: SELF'
+      - property: marker_prepro-orexin
+        node_a_value: prepro-orexin — defining marker
+        node_b_value: 'prepro-orexin: 2.15; cohort_pct 0.981; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.15; cohort percentile 0.981; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 6.79; cohort_pct 0.174; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=6.79; cohort percentile 0.174; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_VGLUT1
+        node_a_value: VGLUT1 — defining marker
+        node_b_value: 'VGLUT1: 0.02; cohort_pct 0.568'
+        alignment: DISCORDANT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.568; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Lhx9
+        node_a_value: Lhx9 — defining marker
+        node_b_value: 'Lhx9: 7.08; cohort_pct 0.968; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.08; cohort percentile 0.968; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nkx2.2
+        node_a_value: Nkx2.2 — defining marker
+        node_b_value: 'Nkx2.2: 5.22; cohort_pct 0.974; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.22; cohort percentile 0.974; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Peg3
+        node_a_value: Peg3 — defining marker
+        node_b_value: 'Peg3: 10.59; cohort_pct 0.955; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=10.59; cohort percentile 0.955; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Six6
+        node_a_value: Six6 — defining marker
+        node_b_value: 'Six6: 0.02; cohort_pct 0.703'
+        alignment: DISCORDANT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.703; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nr2f2
+        node_a_value: Nr2f2 — defining marker
+        node_b_value: 'Nr2f2: 5.75; cohort_pct 0.729; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.75; cohort percentile 0.729; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Prrx1
+        node_a_value: Prrx1 — defining marker
+        node_b_value: 'Prrx1: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Ahr1
+        node_a_value: Ahr1 — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_melanin-concentrating hormone
+        node_a_value: melanin-concentrating hormone — ABSENT (classical negative marker)
+        node_b_value: 'melanin-concentrating hormone: 0.44; cohort_pct 0.710'
+        alignment: DISCORDANT
+        notes: val=0.44; cohort percentile 0.710; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vesicular GABA release pathway
+        node_a_value: vesicular GABA release pathway — ABSENT (classical negative marker)
+        node_b_value: 'vesicular GABA release pathway: 0.22; cohort_pct 0.361'
+        alignment: DISCORDANT
+        notes: val=0.22; cohort percentile 0.361; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin A
+        node_a_value: orexin A — neuropeptide (classical)
+        node_b_value: 'orexin A: 2.15; cohort_pct 0.981; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.15; cohort percentile 0.981; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin B
+        node_a_value: orexin B — neuropeptide (classical)
+        node_b_value: 'orexin B: 2.15; cohort_pct 0.981; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.15; cohort percentile 0.981; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_dynorphin
+        node_a_value: dynorphin — neuropeptide (classical)
+        node_b_value: 'dynorphin: 6.28; cohort_pct 0.955; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.28; cohort percentile 0.955; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neuronal activity-regulated pentraxin (NARP)
+        node_a_value: neuronal activity-regulated pentraxin (NARP) — neuropeptide (classical)
+        node_b_value: 'neuronal activity-regulated pentraxin (NARP): 3.43; cohort_pct 0.884; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.43; cohort percentile 0.884; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neurotensin
+        node_a_value: neurotensin — neuropeptide (classical)
+        node_b_value: 'neurotensin: 0.13; cohort_pct 0.174; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=0.13; cohort percentile 0.174; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_VGLUT1, marker_Six6, marker_Prrx1, negative_marker_melanin-concentrating hormone, negative_marker_vesicular GABA release pathway. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 16
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 16
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:194,MBA:576073704,MBA:830,MBA:946
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: prepro-orexin
+          val: 2.15199931463141
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.981
+          coverage: 1.0
+        - gene: Slc17a6
+          val: 6.79165446298705
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.174
+          coverage: 1.0
+        - gene: VGLUT1
+          val: 0.0172698694918581
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.568
+        - gene: Lhx9
+          val: 7.07607721106857
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.968
+          coverage: 1.0
+        - gene: Nkx2.2
+          val: 5.21674453342068
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.974
+          coverage: 1.0
+        - gene: Peg3
+          val: 10.587826482772
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.955
+          coverage: 1.0
+        - gene: Six6
+          val: 0.0174763293924676
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.703
+        - gene: Nr2f2
+          val: 5.75394359001121
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.729
+          coverage: 1.0
+        - gene: Prrx1
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: orexin A
+          val: 2.15199931463141
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.981
+          coverage: 1.0
+        - gene: orexin B
+          val: 2.15199931463141
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.981
+          coverage: 1.0
+        - gene: dynorphin
+          val: 6.27832284213534
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.955
+          coverage: 1.0
+        - gene: neuronal activity-regulated pentraxin (NARP)
+          val: 3.42633020902069
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.884
+          coverage: 1.0
+        - gene: neurotensin
+          val: 0.126654799259133
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.174
+          coverage: 1.0
+        - gene: -melanin-concentrating hormone
+          val: 0.437944101041598
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.71
+        - gene: -vesicular GABA release pathway
+          val: 0.216931705162531
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.361
+      region_fraction: 0.434
+      region_fraction_100um: 0.741
+      region_evidence: SELF
+  - id: edge_lha_orexin_neuron_to_CS20230722_SUPT_0560
+    lit_type: lha_orexin_neuron
+    taxonomy_type: CS20230722_SUPT_0560
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0560 DMH-LHA Vgll2 Glut_2; region_fraction_100um=0.699; strict region_fraction=0.545.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Lateral hypothalamic area [MBA:194]; Perifornical nucleus [MBA:576073704]; Dorsomedial nucleus of the hypothalamus [MBA:830]; Posterior hypothalamic nucleus [MBA:946]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=335 [painted]; Lateral hypothalamic area [MBA:194] count_100um=235 [painted]; Perifornical nucleus [MBA:576073704] count_100um=130 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.699; strict region_fraction: 0.545; region_evidence: SELF'
+      - property: marker_prepro-orexin
+        node_a_value: prepro-orexin — defining marker
+        node_b_value: 'prepro-orexin: 13.60; cohort_pct 0.994; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=13.60; cohort percentile 0.994; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 7.79; cohort_pct 0.265; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=7.79; cohort percentile 0.265; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_VGLUT1
+        node_a_value: VGLUT1 — defining marker
+        node_b_value: 'VGLUT1: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Lhx9
+        node_a_value: Lhx9 — defining marker
+        node_b_value: 'Lhx9: 7.65; cohort_pct 0.994; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.65; cohort percentile 0.994; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nkx2.2
+        node_a_value: Nkx2.2 — defining marker
+        node_b_value: 'Nkx2.2: 5.16; cohort_pct 0.968; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.16; cohort percentile 0.968; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Peg3
+        node_a_value: Peg3 — defining marker
+        node_b_value: 'Peg3: 10.72; cohort_pct 0.987; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=10.72; cohort percentile 0.987; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Six6
+        node_a_value: Six6 — defining marker
+        node_b_value: 'Six6: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nr2f2
+        node_a_value: Nr2f2 — defining marker
+        node_b_value: 'Nr2f2: 3.58; cohort_pct 0.516; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.58; cohort percentile 0.516; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Prrx1
+        node_a_value: Prrx1 — defining marker
+        node_b_value: 'Prrx1: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Ahr1
+        node_a_value: Ahr1 — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_melanin-concentrating hormone
+        node_a_value: melanin-concentrating hormone — ABSENT (classical negative marker)
+        node_b_value: 'melanin-concentrating hormone: 2.80; cohort_pct 0.981'
+        alignment: DISCORDANT
+        notes: val=2.80; cohort percentile 0.981; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vesicular GABA release pathway
+        node_a_value: vesicular GABA release pathway — ABSENT (classical negative marker)
+        node_b_value: 'vesicular GABA release pathway: 0.12; cohort_pct 0.123'
+        alignment: DISCORDANT
+        notes: val=0.12; cohort percentile 0.123; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin A
+        node_a_value: orexin A — neuropeptide (classical)
+        node_b_value: 'orexin A: 13.60; cohort_pct 0.994; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=13.60; cohort percentile 0.994; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin B
+        node_a_value: orexin B — neuropeptide (classical)
+        node_b_value: 'orexin B: 13.60; cohort_pct 0.994; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=13.60; cohort percentile 0.994; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_dynorphin
+        node_a_value: dynorphin — neuropeptide (classical)
+        node_b_value: 'dynorphin: 9.76; cohort_pct 0.994; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.76; cohort percentile 0.994; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neuronal activity-regulated pentraxin (NARP)
+        node_a_value: neuronal activity-regulated pentraxin (NARP) — neuropeptide (classical)
+        node_b_value: 'neuronal activity-regulated pentraxin (NARP): 8.40; cohort_pct 0.994; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.40; cohort percentile 0.994; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neurotensin
+        node_a_value: neurotensin — neuropeptide (classical)
+        node_b_value: 'neurotensin: 0.63; cohort_pct 0.671; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.63; cohort percentile 0.671; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_VGLUT1, marker_Six6, marker_Prrx1, negative_marker_melanin-concentrating hormone, negative_marker_vesicular GABA release pathway. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 16
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 16
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:194,MBA:576073704,MBA:830,MBA:946
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: prepro-orexin
+          val: 13.6025410357845
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.994
+          coverage: 1.0
+        - gene: Slc17a6
+          val: 7.79172335200186
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.265
+          coverage: 1.0
+        - gene: VGLUT1
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: Lhx9
+          val: 7.64800119043242
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.994
+          coverage: 1.0
+        - gene: Nkx2.2
+          val: 5.1634868344477
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.968
+          coverage: 1.0
+        - gene: Peg3
+          val: 10.7246371274688
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.987
+          coverage: 1.0
+        - gene: Six6
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: Nr2f2
+          val: 3.57553009601585
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.516
+          coverage: 1.0
+        - gene: Prrx1
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: orexin A
+          val: 13.6025410357845
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.994
+          coverage: 1.0
+        - gene: orexin B
+          val: 13.6025410357845
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.994
+          coverage: 1.0
+        - gene: dynorphin
+          val: 9.75715209003358
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.994
+          coverage: 1.0
+        - gene: neuronal activity-regulated pentraxin (NARP)
+          val: 8.40182857393487
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.994
+          coverage: 1.0
+        - gene: neurotensin
+          val: 0.630823030157946
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.671
+          coverage: 1.0
+        - gene: -melanin-concentrating hormone
+          val: 2.80476923525561
+          reliable: true
+          raw_tier: -2
+          applied_score: -2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.981
+        - gene: -vesicular GABA release pathway
+          val: 0.115083676746632
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.123
+      region_fraction: 0.545
+      region_fraction_100um: 0.699
+      region_evidence: SELF
+  - id: edge_lha_orexin_neuron_to_CS20230722_SUPT_0720
+    lit_type: lha_orexin_neuron
+    taxonomy_type: CS20230722_SUPT_0720
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0720 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut_3; region_fraction_100um=0.031; strict region_fraction=0.002.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Lateral hypothalamic area [MBA:194]; Perifornical nucleus [MBA:576073704]; Dorsomedial nucleus of the hypothalamus [MBA:830]; Posterior hypothalamic nucleus [MBA:946]
+        node_b_value: Thalamus [MBA:549] count_100um=546 [painted]; Paraventricular nucleus of the thalamus [MBA:149] count_100um=202 [painted]; Hypothalamus [MBA:1097] count_100um=171 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.031; strict region_fraction: 0.002; region_evidence: SELF'
+      - property: marker_prepro-orexin
+        node_a_value: prepro-orexin — defining marker
+        node_b_value: 'prepro-orexin: 0.10; cohort_pct 0.361; child-coverage 0.600'
+        alignment: APPROXIMATE
+        notes: val=0.10; cohort percentile 0.361; child-cluster coverage 0.600; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 8.21; cohort_pct 0.400; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=8.21; cohort percentile 0.400; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_VGLUT1
+        node_a_value: VGLUT1 — defining marker
+        node_b_value: 'VGLUT1: 0.06; cohort_pct 0.684'
+        alignment: DISCORDANT
+        notes: val=0.06; below MIN_DETECTABLE (0.1); cohort percentile 0.684; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Lhx9
+        node_a_value: Lhx9 — defining marker
+        node_b_value: 'Lhx9: 7.17; cohort_pct 0.974; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.17; cohort percentile 0.974; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nkx2.2
+        node_a_value: Nkx2.2 — defining marker
+        node_b_value: 'Nkx2.2: 0.02; cohort_pct 0.368'
+        alignment: DISCORDANT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.368; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Peg3
+        node_a_value: Peg3 — defining marker
+        node_b_value: 'Peg3: 10.04; cohort_pct 0.245; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=10.04; cohort percentile 0.245; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Six6
+        node_a_value: Six6 — defining marker
+        node_b_value: 'Six6: 0.00; cohort_pct 0.574'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.574; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nr2f2
+        node_a_value: Nr2f2 — defining marker
+        node_b_value: 'Nr2f2: 1.70; cohort_pct 0.348; child-coverage 0.900'
+        alignment: APPROXIMATE
+        notes: val=1.70; cohort percentile 0.348; child-cluster coverage 0.900; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Prrx1
+        node_a_value: Prrx1 — defining marker
+        node_b_value: 'Prrx1: 0.01; cohort_pct 0.516'
+        alignment: DISCORDANT
+        notes: val=0.01; below MIN_DETECTABLE (0.1); cohort percentile 0.516; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Ahr1
+        node_a_value: Ahr1 — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_melanin-concentrating hormone
+        node_a_value: melanin-concentrating hormone — ABSENT (classical negative marker)
+        node_b_value: 'melanin-concentrating hormone: 0.02; cohort_pct 0.226'
+        alignment: CONSISTENT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.226; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vesicular GABA release pathway
+        node_a_value: vesicular GABA release pathway — ABSENT (classical negative marker)
+        node_b_value: 'vesicular GABA release pathway: 0.08; cohort_pct 0.058'
+        alignment: CONSISTENT
+        notes: val=0.08; below MIN_DETECTABLE (0.1); cohort percentile 0.058; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin A
+        node_a_value: orexin A — neuropeptide (classical)
+        node_b_value: 'orexin A: 0.10; cohort_pct 0.361; child-coverage 0.600'
+        alignment: APPROXIMATE
+        notes: val=0.10; cohort percentile 0.361; child-cluster coverage 0.600; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin B
+        node_a_value: orexin B — neuropeptide (classical)
+        node_b_value: 'orexin B: 0.10; cohort_pct 0.361; child-coverage 0.600'
+        alignment: APPROXIMATE
+        notes: val=0.10; cohort percentile 0.361; child-cluster coverage 0.600; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_dynorphin
+        node_a_value: dynorphin — neuropeptide (classical)
+        node_b_value: 'dynorphin: 0.39; cohort_pct 0.471; child-coverage 0.900'
+        alignment: APPROXIMATE
+        notes: val=0.39; cohort percentile 0.471; child-cluster coverage 0.900; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neuronal activity-regulated pentraxin (NARP)
+        node_a_value: neuronal activity-regulated pentraxin (NARP) — neuropeptide (classical)
+        node_b_value: 'neuronal activity-regulated pentraxin (NARP): 0.34; cohort_pct 0.400; child-coverage 0.700'
+        alignment: APPROXIMATE
+        notes: val=0.34; cohort percentile 0.400; child-cluster coverage 0.700; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neurotensin
+        node_a_value: neurotensin — neuropeptide (classical)
+        node_b_value: 'neurotensin: 3.16; cohort_pct 0.961; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.16; cohort percentile 0.961; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location, marker_VGLUT1, marker_Nkx2.2, marker_Six6, marker_Prrx1. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 10
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 16
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:194,MBA:576073704,MBA:830,MBA:946
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: prepro-orexin
+          val: 0.10472089315892932
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.775
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.361
+          coverage: 0.6
+        - gene: Slc17a6
+          val: 8.205169441211744
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.4
+          coverage: 1.0
+        - gene: VGLUT1
+          val: 0.06414636126443604
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.684
+        - gene: Lhx9
+          val: 7.1667240262834015
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.974
+          coverage: 1.0
+        - gene: Nkx2.2
+          val: 0.02303619398756692
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.368
+        - gene: Peg3
+          val: 10.042111162647682
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.245
+          coverage: 1.0
+        - gene: Six6
+          val: 0.004167348076084839
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.574
+        - gene: Nr2f2
+          val: 1.6982870973414166
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.949
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.348
+          coverage: 0.9
+        - gene: Prrx1
+          val: 0.01401609195652823
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.516
+        - gene: orexin A
+          val: 0.10472089315892932
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.775
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.361
+          coverage: 0.6
+        - gene: orexin B
+          val: 0.10472089315892932
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.775
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.361
+          coverage: 0.6
+        - gene: dynorphin
+          val: 0.38629533827610474
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.949
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.471
+          coverage: 0.9
+        - gene: neuronal activity-regulated pentraxin (NARP)
+          val: 0.34463948789341226
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.837
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.4
+          coverage: 0.7
+        - gene: neurotensin
+          val: 3.157517466125164
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.961
+          coverage: 1.0
+        - gene: -melanin-concentrating hormone
+          val: 0.016770429945771
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.226
+        - gene: -vesicular GABA release pathway
+          val: 0.07775567279287363
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.058
+      region_fraction: 0.002
+      region_fraction_100um: 0.031
+      region_evidence: SELF
+  - id: edge_lha_orexin_neuron_to_CS20230722_SUPT_0725
+    lit_type: lha_orexin_neuron
+    taxonomy_type: CS20230722_SUPT_0725
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0725 SPA-SPFm-SPFp-POL-PIL-PoT Sp9 Glut_8.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Lateral hypothalamic area [MBA:194]; Perifornical nucleus [MBA:576073704]; Dorsomedial nucleus of the hypothalamus [MBA:830]; Posterior hypothalamic nucleus [MBA:946]
+        node_b_value: Thalamus [MBA:549] count_100um=471 [painted]; Midbrain [MBA:313] count_100um=467 [painted]; Substantia nigra, reticular part [MBA:381] count_100um=183 [painted]
+        alignment: DISCORDANT
+        notes: 'region_evidence: DESCENDANT_ONLY'
+      - property: marker_prepro-orexin
+        node_a_value: prepro-orexin — defining marker
+        node_b_value: 'prepro-orexin: 0.10; cohort_pct 0.342; child-coverage 0.571'
+        alignment: APPROXIMATE
+        notes: val=0.10; cohort percentile 0.342; child-cluster coverage 0.571; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 8.11; cohort_pct 0.342; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=8.11; cohort percentile 0.342; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_VGLUT1
+        node_a_value: VGLUT1 — defining marker
+        node_b_value: 'VGLUT1: 0.58; cohort_pct 0.903; child-coverage 0.857'
+        alignment: CONSISTENT
+        notes: val=0.58; cohort percentile 0.903; child-cluster coverage 0.857; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Lhx9
+        node_a_value: Lhx9 — defining marker
+        node_b_value: 'Lhx9: 7.00; cohort_pct 0.961; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.00; cohort percentile 0.961; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nkx2.2
+        node_a_value: Nkx2.2 — defining marker
+        node_b_value: 'Nkx2.2: 3.99; cohort_pct 0.935; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=3.99; cohort percentile 0.935; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Peg3
+        node_a_value: Peg3 — defining marker
+        node_b_value: 'Peg3: 9.99; cohort_pct 0.194; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=9.99; cohort percentile 0.194; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Six6
+        node_a_value: Six6 — defining marker
+        node_b_value: 'Six6: 0.00; cohort_pct 0.000'
+        alignment: DISCORDANT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nr2f2
+        node_a_value: Nr2f2 — defining marker
+        node_b_value: 'Nr2f2: 4.33; cohort_pct 0.594; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=4.33; cohort percentile 0.594; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Prrx1
+        node_a_value: Prrx1 — defining marker
+        node_b_value: 'Prrx1: 0.06; cohort_pct 0.839'
+        alignment: DISCORDANT
+        notes: val=0.06; below MIN_DETECTABLE (0.1); cohort percentile 0.839; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Ahr1
+        node_a_value: Ahr1 — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_melanin-concentrating hormone
+        node_a_value: melanin-concentrating hormone — ABSENT (classical negative marker)
+        node_b_value: 'melanin-concentrating hormone: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vesicular GABA release pathway
+        node_a_value: vesicular GABA release pathway — ABSENT (classical negative marker)
+        node_b_value: 'vesicular GABA release pathway: 0.06; cohort_pct 0.045'
+        alignment: CONSISTENT
+        notes: val=0.06; below MIN_DETECTABLE (0.1); cohort percentile 0.045; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin A
+        node_a_value: orexin A — neuropeptide (classical)
+        node_b_value: 'orexin A: 0.10; cohort_pct 0.342; child-coverage 0.571'
+        alignment: APPROXIMATE
+        notes: val=0.10; cohort percentile 0.342; child-cluster coverage 0.571; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_orexin B
+        node_a_value: orexin B — neuropeptide (classical)
+        node_b_value: 'orexin B: 0.10; cohort_pct 0.342; child-coverage 0.571'
+        alignment: APPROXIMATE
+        notes: val=0.10; cohort percentile 0.342; child-cluster coverage 0.571; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_dynorphin
+        node_a_value: dynorphin — neuropeptide (classical)
+        node_b_value: 'dynorphin: 0.07; cohort_pct 0.155'
+        alignment: DISCORDANT
+        notes: val=0.07; below MIN_DETECTABLE (0.1); cohort percentile 0.155; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neuronal activity-regulated pentraxin (NARP)
+        node_a_value: neuronal activity-regulated pentraxin (NARP) — neuropeptide (classical)
+        node_b_value: 'neuronal activity-regulated pentraxin (NARP): 0.23; cohort_pct 0.335; child-coverage 0.714'
+        alignment: APPROXIMATE
+        notes: val=0.23; cohort percentile 0.335; child-cluster coverage 0.714; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neurotensin
+        node_a_value: neurotensin — neuropeptide (classical)
+        node_b_value: 'neurotensin: 0.59; cohort_pct 0.665; child-coverage 0.714'
+        alignment: CONSISTENT
+        notes: val=0.59; cohort percentile 0.665; child-cluster coverage 0.714; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location, marker_Six6, marker_Prrx1, neuropeptide_dynorphin. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 9
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 16
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:194,MBA:576073704,MBA:830,MBA:946
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: prepro-orexin
+          val: 0.10194193486654024
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.756
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.342
+          coverage: 0.571
+        - gene: Slc17a6
+          val: 8.10873913130312
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.342
+          coverage: 1.0
+        - gene: VGLUT1
+          val: 0.5816121014660266
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.926
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.903
+          coverage: 0.857
+        - gene: Lhx9
+          val: 6.997901066542882
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.961
+          coverage: 1.0
+        - gene: Nkx2.2
+          val: 3.99394903836358
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.935
+          coverage: 1.0
+        - gene: Peg3
+          val: 9.987343238138468
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.194
+          coverage: 1.0
+        - gene: Six6
+          val: 0.0
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: Nr2f2
+          val: 4.328888236884433
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.594
+          coverage: 1.0
+        - gene: Prrx1
+          val: 0.059367326765650805
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.839
+        - gene: orexin A
+          val: 0.10194193486654024
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.756
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.342
+          coverage: 0.571
+        - gene: orexin B
+          val: 0.10194193486654024
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.756
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.342
+          coverage: 0.571
+        - gene: dynorphin
+          val: 0.07331703095028959
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.155
+        - gene: neuronal activity-regulated pentraxin (NARP)
+          val: 0.23201381386571043
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.845
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.335
+          coverage: 0.714
+        - gene: neurotensin
+          val: 0.5922103600503906
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.845
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.665
+          coverage: 0.714
+        - gene: -melanin-concentrating hormone
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -vesicular GABA release pathway
+          val: 0.0625113820105289
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.045
+      region_evidence: DESCENDANT_ONLY
