@@ -1,0 +1,18 @@
+uv run python -m evidencell.taxonomy_db find-candidates kb/graphs/immature_neurons/dg_neuroblast_imn.yaml dg_neuroblast_imn CCN20230722 1 5
+  Expression: 8/9 queried gene(s) measured in precomputed_stats_ABC_revision_230821.h5
+  NOT MEASURED (score 0): PSA-NCAM (NO_GENE_ID) — to give a marker its gene, see docs/marker_gene_ids.md; NO_GENE_ID markers that name no single gene (glycoform, PTM, gene family) stay unmeasured
+Classical node: dg_neuroblast_imn (Dentate Gyrus Neuroblast (Type-3 Progenitor))
+  NT type: glutamatergic (committed but not yet functional)
+  Markers (defining + neuropeptides): ['DCX', 'PSA-NCAM', 'Ki67', 'Nestin', 'Tbr2', 'Tis21']
+  Negative markers: ['NeuN', 'Calbindin', 'GFAP']
+  Soma locations: ['UBERON:0001885']
+  Resolved MBA IDs: ['MBA:726']
+  Query rank: 1
+  Taxonomy: CCN20230722
+  AT signal: no at_source_sets on node (proceeding without AT scoring)
+  Marker discrepancies (metadata lists vs expression; not scored):
+    CS20230722_SUPT_0141 (0141 DG-PIR Ex IMN_2): no metadata/expression discrepancies
+    CS20230722_SUPT_1196 (1196 Monocytes NN_1): no metadata/expression discrepancies
+    CS20230722_SUPT_0135 (0135 HPF CR Glut_1): no metadata/expression discrepancies
+    CS20230722_SUPT_1180 (1180 OPC NN_2): no metadata/expression discrepancies
+    CS20230722_SUPT_1179 (1179 OPC NN_1): no metadata/expression discrepancies
