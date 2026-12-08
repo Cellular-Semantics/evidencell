@@ -14,7 +14,7 @@ brain_region:
   id: MBA:1097
   label: Hypothalamus
   name_in_source: "dorsomedial hypothalamus (DMH)"
-target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+target_atlas: "WMBv1 (CCN20230722)"
 species:
   id: NCBITaxon:10090
   label: Mus musculus
@@ -246,4 +246,2424 @@ nodes:
       inferred evidence. The relation of this type to the neighbouring Grp,
       Cck and Ppp1r17 DMH classes is unresolved in the supplied material and
       may involve substantial overlap.
-edges: []
+  - id: CS20230722_CLUS_2230
+    name: 2230 DMH Nkx2-4 Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2230
+  - id: CS20230722_CLUS_1824
+    name: 1824 PVHd-DMH Lhx6 Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1824
+  - id: CS20230722_CLUS_1624
+    name: 1624 DMH Prdm13 Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1624
+  - id: CS20230722_CLUS_1966
+    name: 1966 ARH-PVp Tbx3 Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1966
+  - id: CS20230722_CLUS_1629
+    name: 1629 PVHd-SBPV Six3 Prox1 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1629
+  - id: CS20230722_SUPT_0609
+    name: 0609 PH-an Pitx2 Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0609
+  - id: CS20230722_SUPT_0487
+    name: 0487 DMH Hmx2 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0487
+  - id: CS20230722_SUPT_0472
+    name: 0472 DMH-LHA Gsx1 Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0472
+  - id: CS20230722_SUPT_0475
+    name: 0475 PVHd-DMH Lhx6 Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0475
+  - id: CS20230722_SUPT_0443
+    name: 0443 PVHd-SBPV Six3 Prox1 Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0443
+edges:
+  - id: edge_dmh_pdyn_neuron_to_CS20230722_CLUS_2230
+    lit_type: dmh_pdyn_neuron
+    taxonomy_type: CS20230722_CLUS_2230
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2230 DMH Nkx2-4 Glut_2; region_fraction_100um=1.000; strict region_fraction=0.829.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: Glut
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsomedial nucleus of the hypothalamus [MBA:830]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=41 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=41 [painted]; Periventricular hypothalamic nucleus, intermediate part [MBA:118] count_100um=25 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 1.000; strict region_fraction: 0.829; region_evidence: SELF'
+      - property: marker_Pdyn
+        node_a_value: Pdyn — defining marker
+        node_b_value: 'Pdyn: 10.49; cohort_pct 0.997; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=10.49; cohort percentile 0.997; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Sim1
+        node_a_value: Sim1 — ABSENT (classical negative marker)
+        node_b_value: 'Sim1: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Slit3
+        node_a_value: Slit3 — ABSENT (classical negative marker)
+        node_b_value: 'Slit3: 0.69; cohort_pct 0.211'
+        alignment: DISCORDANT
+        notes: val=0.69; cohort percentile 0.211; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Qrfpr
+        node_a_value: Qrfpr — ABSENT (classical negative marker)
+        node_b_value: 'Qrfpr: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Arpp21
+        node_a_value: Arpp21 — ABSENT (classical negative marker)
+        node_b_value: 'Arpp21: 1.70; cohort_pct 0.148'
+        alignment: DISCORDANT
+        notes: val=1.70; cohort percentile 0.148; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nr5a1
+        node_a_value: Nr5a1 — ABSENT (classical negative marker)
+        node_b_value: 'Nr5a1: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Fezf1
+        node_a_value: Fezf1 — ABSENT (classical negative marker)
+        node_b_value: 'Fezf1: 0.15; cohort_pct 0.875'
+        alignment: DISCORDANT
+        notes: val=0.15; cohort percentile 0.875; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Prlr
+        node_a_value: Prlr — ABSENT (classical negative marker)
+        node_b_value: 'Prlr: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nr5a2
+        node_a_value: Nr5a2 — ABSENT (classical negative marker)
+        node_b_value: 'Nr5a2: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Pvalb
+        node_a_value: Pvalb — ABSENT (classical negative marker)
+        node_b_value: 'Pvalb: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Klk6
+        node_a_value: Klk6 — ABSENT (classical negative marker)
+        node_b_value: 'Klk6: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nts
+        node_a_value: Nts — ABSENT (classical negative marker)
+        node_b_value: 'Nts: 0.07; cohort_pct 0.203'
+        alignment: CONSISTENT
+        notes: val=0.07; below MIN_DETECTABLE (0.1); cohort percentile 0.203; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Hdc
+        node_a_value: Hdc — ABSENT (classical negative marker)
+        node_b_value: 'Hdc: 0.07; cohort_pct 0.656'
+        alignment: CONSISTENT
+        notes: val=0.07; below MIN_DETECTABLE (0.1); cohort percentile 0.656; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — neuropeptide (classical)
+        node_b_value: 'prodynorphin (pdyn): 10.49; cohort_pct 0.997; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=10.49; cohort percentile 0.997; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Slit3, negative_marker_Arpp21, negative_marker_Fezf1. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 13
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 11
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:830
+      expression_detail:
+        - gene: Pdyn
+          val: 10.485707282065
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.997
+        - gene: prodynorphin (pdyn)
+          val: 10.485707282065
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.997
+        - gene: -Sim1
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Slit3
+          val: 0.693842504921404
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.211
+        - gene: -Qrfpr
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Arpp21
+          val: 1.69553860416875
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.148
+        - gene: -Nr5a1
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Fezf1
+          val: 0.150328993217854
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.875
+        - gene: -Prlr
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Nr5a2
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Pvalb
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Klk6
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Nts
+          val: 0.0715745508814279
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.203
+        - gene: -Hdc
+          val: 0.0705580744507182
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.656
+      region_fraction: 0.829
+      region_fraction_100um: 1.0
+      region_evidence: SELF
+  - id: edge_dmh_pdyn_neuron_to_CS20230722_CLUS_1824
+    lit_type: dmh_pdyn_neuron
+    taxonomy_type: CS20230722_CLUS_1824
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1824 PVHd-DMH Lhx6 Gaba_2; region_fraction_100um=0.091; strict region_fraction=0.048.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: GABA
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsomedial nucleus of the hypothalamus [MBA:830]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=22 [painted]; Lateral hypothalamic area [MBA:194] count_100um=10 [painted]; Paraventricular hypothalamic nucleus, descending division [MBA:63] count_100um=8 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.091; strict region_fraction: 0.048; region_evidence: SELF'
+      - property: marker_Pdyn
+        node_a_value: Pdyn — defining marker
+        node_b_value: 'Pdyn: 0.45; cohort_pct 0.438'
+        alignment: APPROXIMATE
+        notes: val=0.45; cohort percentile 0.438; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Sim1
+        node_a_value: Sim1 — ABSENT (classical negative marker)
+        node_b_value: 'Sim1: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Slit3
+        node_a_value: Slit3 — ABSENT (classical negative marker)
+        node_b_value: 'Slit3: 0.09; cohort_pct 0.018'
+        alignment: CONSISTENT
+        notes: val=0.09; below MIN_DETECTABLE (0.1); cohort percentile 0.018; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Qrfpr
+        node_a_value: Qrfpr — ABSENT (classical negative marker)
+        node_b_value: 'Qrfpr: 0.09; cohort_pct 0.612'
+        alignment: CONSISTENT
+        notes: val=0.09; below MIN_DETECTABLE (0.1); cohort percentile 0.612; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Arpp21
+        node_a_value: Arpp21 — ABSENT (classical negative marker)
+        node_b_value: 'Arpp21: 8.55; cohort_pct 0.898'
+        alignment: DISCORDANT
+        notes: val=8.55; cohort percentile 0.898; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nr5a1
+        node_a_value: Nr5a1 — ABSENT (classical negative marker)
+        node_b_value: 'Nr5a1: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Fezf1
+        node_a_value: Fezf1 — ABSENT (classical negative marker)
+        node_b_value: 'Fezf1: 0.09; cohort_pct 0.766'
+        alignment: CONSISTENT
+        notes: val=0.09; below MIN_DETECTABLE (0.1); cohort percentile 0.766; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Prlr
+        node_a_value: Prlr — ABSENT (classical negative marker)
+        node_b_value: 'Prlr: 1.54; cohort_pct 0.284'
+        alignment: DISCORDANT
+        notes: 'val=1.54; cohort percentile 0.284; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.944)'
+      - property: negative_marker_Nr5a2
+        node_a_value: Nr5a2 — ABSENT (classical negative marker)
+        node_b_value: 'Nr5a2: 0.09; cohort_pct 0.826'
+        alignment: CONSISTENT
+        notes: val=0.09; below MIN_DETECTABLE (0.1); cohort percentile 0.826; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Pvalb
+        node_a_value: Pvalb — ABSENT (classical negative marker)
+        node_b_value: 'Pvalb: 0.10; cohort_pct 0.534'
+        alignment: CONSISTENT
+        notes: val=0.10; below MIN_DETECTABLE (0.1); cohort percentile 0.534; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Klk6
+        node_a_value: Klk6 — ABSENT (classical negative marker)
+        node_b_value: 'Klk6: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nts
+        node_a_value: Nts — ABSENT (classical negative marker)
+        node_b_value: 'Nts: 0.09; cohort_pct 0.227'
+        alignment: CONSISTENT
+        notes: val=0.09; below MIN_DETECTABLE (0.1); cohort percentile 0.227; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Hdc
+        node_a_value: Hdc — ABSENT (classical negative marker)
+        node_b_value: 'Hdc: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — neuropeptide (classical)
+        node_b_value: 'prodynorphin (pdyn): 0.45; cohort_pct 0.438'
+        alignment: APPROXIMATE
+        notes: val=0.45; cohort percentile 0.438; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location, negative_marker_Arpp21, negative_marker_Prlr. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 11
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 11
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:830
+      expression_detail:
+        - gene: Pdyn
+          val: 0.447532383145752
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.438
+        - gene: prodynorphin (pdyn)
+          val: 0.447532383145752
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.438
+        - gene: -Sim1
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Slit3
+          val: 0.0882287834828551
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.018
+        - gene: -Qrfpr
+          val: 0.0923948944224989
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.612
+        - gene: -Arpp21
+          val: 8.54970193220239
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.898
+        - gene: -Nr5a1
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Fezf1
+          val: 0.0852203822809201
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.766
+        - gene: -Prlr
+          val: 1.54414839496392
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.284
+        - gene: -Nr5a2
+          val: 0.088239372301577
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.826
+        - gene: -Pvalb
+          val: 0.0950932311411867
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.534
+        - gene: -Klk6
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Nts
+          val: 0.086515239282357
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.227
+        - gene: -Hdc
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.048
+      region_fraction_100um: 0.091
+      region_evidence: SELF
+  - id: edge_dmh_pdyn_neuron_to_CS20230722_CLUS_1624
+    lit_type: dmh_pdyn_neuron
+    taxonomy_type: CS20230722_CLUS_1624
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1624 DMH Prdm13 Gaba_2; region_fraction_100um=1.000; strict region_fraction=0.615.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: GABA
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsomedial nucleus of the hypothalamus [MBA:830]
+        node_b_value: Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=26 [painted]; Hypothalamus [MBA:1097] count_100um=26 [painted]; Periventricular hypothalamic nucleus, intermediate part [MBA:118] count_100um=17 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 1.000; strict region_fraction: 0.615; region_evidence: SELF'
+      - property: marker_Pdyn
+        node_a_value: Pdyn — defining marker
+        node_b_value: 'Pdyn: 7.30; cohort_pct 0.974; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=7.30; cohort percentile 0.974; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Sim1
+        node_a_value: Sim1 — ABSENT (classical negative marker)
+        node_b_value: 'Sim1: 0.23; cohort_pct 0.727'
+        alignment: DISCORDANT
+        notes: val=0.23; cohort percentile 0.727; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Slit3
+        node_a_value: Slit3 — ABSENT (classical negative marker)
+        node_b_value: 'Slit3: 0.21; cohort_pct 0.068'
+        alignment: DISCORDANT
+        notes: val=0.21; cohort percentile 0.068; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Qrfpr
+        node_a_value: Qrfpr — ABSENT (classical negative marker)
+        node_b_value: 'Qrfpr: 0.06; cohort_pct 0.544'
+        alignment: CONSISTENT
+        notes: val=0.06; below MIN_DETECTABLE (0.1); cohort percentile 0.544; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Arpp21
+        node_a_value: Arpp21 — ABSENT (classical negative marker)
+        node_b_value: 'Arpp21: 7.72; cohort_pct 0.784'
+        alignment: DISCORDANT
+        notes: val=7.72; cohort percentile 0.784; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nr5a1
+        node_a_value: Nr5a1 — ABSENT (classical negative marker)
+        node_b_value: 'Nr5a1: 0.09; cohort_pct 0.883'
+        alignment: CONSISTENT
+        notes: val=0.09; below MIN_DETECTABLE (0.1); cohort percentile 0.883; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Fezf1
+        node_a_value: Fezf1 — ABSENT (classical negative marker)
+        node_b_value: 'Fezf1: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Prlr
+        node_a_value: Prlr — ABSENT (classical negative marker)
+        node_b_value: 'Prlr: 0.76; cohort_pct 0.177'
+        alignment: DISCORDANT
+        notes: val=0.76; cohort percentile 0.177; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nr5a2
+        node_a_value: Nr5a2 — ABSENT (classical negative marker)
+        node_b_value: 'Nr5a2: 0.04; cohort_pct 0.706'
+        alignment: CONSISTENT
+        notes: val=0.04; below MIN_DETECTABLE (0.1); cohort percentile 0.706; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Pvalb
+        node_a_value: Pvalb — ABSENT (classical negative marker)
+        node_b_value: 'Pvalb: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Klk6
+        node_a_value: Klk6 — ABSENT (classical negative marker)
+        node_b_value: 'Klk6: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nts
+        node_a_value: Nts — ABSENT (classical negative marker)
+        node_b_value: 'Nts: 0.05; cohort_pct 0.164'
+        alignment: CONSISTENT
+        notes: val=0.05; below MIN_DETECTABLE (0.1); cohort percentile 0.164; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Hdc
+        node_a_value: Hdc — ABSENT (classical negative marker)
+        node_b_value: 'Hdc: 0.09; cohort_pct 0.734'
+        alignment: CONSISTENT
+        notes: val=0.09; below MIN_DETECTABLE (0.1); cohort percentile 0.734; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — neuropeptide (classical)
+        node_b_value: 'prodynorphin (pdyn): 7.30; cohort_pct 0.974; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=7.30; cohort percentile 0.974; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Sim1, negative_marker_Slit3, negative_marker_Arpp21, negative_marker_Prlr. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 11
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 11
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:830
+      expression_detail:
+        - gene: Pdyn
+          val: 7.30324639266416
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.974
+        - gene: prodynorphin (pdyn)
+          val: 7.30324639266416
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.974
+        - gene: -Sim1
+          val: 0.22575901967254
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.727
+        - gene: -Slit3
+          val: 0.208677577612566
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.068
+        - gene: -Qrfpr
+          val: 0.0574566289180379
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.544
+        - gene: -Arpp21
+          val: 7.72251083794675
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.784
+        - gene: -Nr5a1
+          val: 0.0914072152367262
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.883
+        - gene: -Fezf1
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Prlr
+          val: 0.762154565548548
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.177
+        - gene: -Nr5a2
+          val: 0.0445567181615139
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.706
+        - gene: -Pvalb
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Klk6
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Nts
+          val: 0.0460493792900266
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.164
+        - gene: -Hdc
+          val: 0.094440313651657
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.734
+      region_fraction: 0.615
+      region_fraction_100um: 1.0
+      region_evidence: SELF
+  - id: edge_dmh_pdyn_neuron_to_CS20230722_CLUS_1966
+    lit_type: dmh_pdyn_neuron
+    taxonomy_type: CS20230722_CLUS_1966
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1966 ARH-PVp Tbx3 Gaba_2; region_fraction_100um=0.933; strict region_fraction=0.267.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: GABA
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsomedial nucleus of the hypothalamus [MBA:830]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=15 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=14 [painted]; Periventricular hypothalamic nucleus, intermediate part [MBA:118] count_100um=13 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.933; strict region_fraction: 0.267; region_evidence: SELF'
+      - property: marker_Pdyn
+        node_a_value: Pdyn — defining marker
+        node_b_value: 'Pdyn: 4.18; cohort_pct 0.922; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=4.18; cohort percentile 0.922; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Sim1
+        node_a_value: Sim1 — ABSENT (classical negative marker)
+        node_b_value: 'Sim1: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Slit3
+        node_a_value: Slit3 — ABSENT (classical negative marker)
+        node_b_value: 'Slit3: 2.23; cohort_pct 0.464'
+        alignment: DISCORDANT
+        notes: val=2.23; cohort percentile 0.464; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Qrfpr
+        node_a_value: Qrfpr — ABSENT (classical negative marker)
+        node_b_value: 'Qrfpr: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Arpp21
+        node_a_value: Arpp21 — ABSENT (classical negative marker)
+        node_b_value: 'Arpp21: 5.09; cohort_pct 0.484'
+        alignment: DISCORDANT
+        notes: val=5.09; cohort percentile 0.484; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nr5a1
+        node_a_value: Nr5a1 — ABSENT (classical negative marker)
+        node_b_value: 'Nr5a1: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Fezf1
+        node_a_value: Fezf1 — ABSENT (classical negative marker)
+        node_b_value: 'Fezf1: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Prlr
+        node_a_value: Prlr — ABSENT (classical negative marker)
+        node_b_value: 'Prlr: 0.60; cohort_pct 0.143'
+        alignment: DISCORDANT
+        notes: val=0.60; cohort percentile 0.143; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nr5a2
+        node_a_value: Nr5a2 — ABSENT (classical negative marker)
+        node_b_value: 'Nr5a2: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Pvalb
+        node_a_value: Pvalb — ABSENT (classical negative marker)
+        node_b_value: 'Pvalb: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Klk6
+        node_a_value: Klk6 — ABSENT (classical negative marker)
+        node_b_value: 'Klk6: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nts
+        node_a_value: Nts — ABSENT (classical negative marker)
+        node_b_value: 'Nts: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Hdc
+        node_a_value: Hdc — ABSENT (classical negative marker)
+        node_b_value: 'Hdc: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — neuropeptide (classical)
+        node_b_value: 'prodynorphin (pdyn): 4.18; cohort_pct 0.922; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=4.18; cohort percentile 0.922; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Slit3, negative_marker_Arpp21, negative_marker_Prlr. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 11
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 11
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:830
+      expression_detail:
+        - gene: Pdyn
+          val: 4.1750556386628
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.922
+        - gene: prodynorphin (pdyn)
+          val: 4.1750556386628
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.922
+        - gene: -Sim1
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Slit3
+          val: 2.22835382077427
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.464
+        - gene: -Qrfpr
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Arpp21
+          val: 5.09004353141263
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.484
+        - gene: -Nr5a1
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Fezf1
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Prlr
+          val: 0.604976285781141
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.143
+        - gene: -Nr5a2
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Pvalb
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Klk6
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Nts
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Hdc
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.267
+      region_fraction_100um: 0.933
+      region_evidence: SELF
+  - id: edge_dmh_pdyn_neuron_to_CS20230722_CLUS_1629
+    lit_type: dmh_pdyn_neuron
+    taxonomy_type: CS20230722_CLUS_1629
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1629 PVHd-SBPV Six3 Prox1 Gaba_1; region_fraction_100um=0.116; strict region_fraction=0.011.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: GABA
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsomedial nucleus of the hypothalamus [MBA:830]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=93 [painted]; Lateral hypothalamic area [MBA:194] count_100um=21 [painted]; Anterior hypothalamic nucleus [MBA:88] count_100um=20 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.116; strict region_fraction: 0.011; region_evidence: SELF'
+      - property: marker_Pdyn
+        node_a_value: Pdyn — defining marker
+        node_b_value: 'Pdyn: 0.18; cohort_pct 0.216'
+        alignment: APPROXIMATE
+        notes: val=0.18; cohort percentile 0.216; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Sim1
+        node_a_value: Sim1 — ABSENT (classical negative marker)
+        node_b_value: 'Sim1: 0.10; cohort_pct 0.562'
+        alignment: CONSISTENT
+        notes: val=0.10; below MIN_DETECTABLE (0.1); cohort percentile 0.562; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Slit3
+        node_a_value: Slit3 — ABSENT (classical negative marker)
+        node_b_value: 'Slit3: 7.35; cohort_pct 0.911'
+        alignment: DISCORDANT
+        notes: val=7.35; cohort percentile 0.911; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Qrfpr
+        node_a_value: Qrfpr — ABSENT (classical negative marker)
+        node_b_value: 'Qrfpr: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Arpp21
+        node_a_value: Arpp21 — ABSENT (classical negative marker)
+        node_b_value: 'Arpp21: 5.16; cohort_pct 0.490'
+        alignment: DISCORDANT
+        notes: val=5.16; cohort percentile 0.490; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nr5a1
+        node_a_value: Nr5a1 — ABSENT (classical negative marker)
+        node_b_value: 'Nr5a1: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Fezf1
+        node_a_value: Fezf1 — ABSENT (classical negative marker)
+        node_b_value: 'Fezf1: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Prlr
+        node_a_value: Prlr — ABSENT (classical negative marker)
+        node_b_value: 'Prlr: 2.08; cohort_pct 0.346'
+        alignment: DISCORDANT
+        notes: val=2.08; cohort percentile 0.346; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nr5a2
+        node_a_value: Nr5a2 — ABSENT (classical negative marker)
+        node_b_value: 'Nr5a2: 0.08; cohort_pct 0.807'
+        alignment: CONSISTENT
+        notes: val=0.08; below MIN_DETECTABLE (0.1); cohort percentile 0.807; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Pvalb
+        node_a_value: Pvalb — ABSENT (classical negative marker)
+        node_b_value: 'Pvalb: 0.08; cohort_pct 0.495'
+        alignment: CONSISTENT
+        notes: val=0.08; below MIN_DETECTABLE (0.1); cohort percentile 0.495; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Klk6
+        node_a_value: Klk6 — ABSENT (classical negative marker)
+        node_b_value: 'Klk6: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nts
+        node_a_value: Nts — ABSENT (classical negative marker)
+        node_b_value: 'Nts: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Hdc
+        node_a_value: Hdc — ABSENT (classical negative marker)
+        node_b_value: 'Hdc: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — neuropeptide (classical)
+        node_b_value: 'prodynorphin (pdyn): 0.18; cohort_pct 0.216'
+        alignment: APPROXIMATE
+        notes: val=0.18; cohort percentile 0.216; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Slit3, negative_marker_Arpp21, negative_marker_Prlr. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 10
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 11
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:830
+      expression_detail:
+        - gene: Pdyn
+          val: 0.179949421362021
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.216
+        - gene: prodynorphin (pdyn)
+          val: 0.179949421362021
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.216
+        - gene: -Sim1
+          val: 0.0954145599517868
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.562
+        - gene: -Slit3
+          val: 7.35157295880309
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.911
+        - gene: -Qrfpr
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Arpp21
+          val: 5.15666467094821
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.49
+        - gene: -Nr5a1
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Fezf1
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Prlr
+          val: 2.0823304721559
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.346
+        - gene: -Nr5a2
+          val: 0.0810242269718262
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.807
+        - gene: -Pvalb
+          val: 0.0780484972704513
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.495
+        - gene: -Klk6
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Nts
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Hdc
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.011
+      region_fraction_100um: 0.116
+      region_evidence: SELF
+  - id: edge_dmh_pdyn_neuron_to_CS20230722_SUPT_0609
+    lit_type: dmh_pdyn_neuron
+    taxonomy_type: CS20230722_SUPT_0609
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0609 PH-an Pitx2 Glut_2; region_fraction_100um=0.570; strict region_fraction=0.383.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsomedial nucleus of the hypothalamus [MBA:830]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=118 [painted]; Posterior hypothalamic nucleus [MBA:946] count_100um=107 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=73 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.570; strict region_fraction: 0.383; region_evidence: SELF'
+      - property: marker_Pdyn
+        node_a_value: Pdyn — defining marker
+        node_b_value: 'Pdyn: 0.39; cohort_pct 0.296; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=0.39; cohort percentile 0.296; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Sim1
+        node_a_value: Sim1 — ABSENT (classical negative marker)
+        node_b_value: 'Sim1: 7.49; cohort_pct 0.936'
+        alignment: DISCORDANT
+        notes: val=7.49; cohort percentile 0.936; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Slit3
+        node_a_value: Slit3 — ABSENT (classical negative marker)
+        node_b_value: 'Slit3: 2.23; cohort_pct 0.384'
+        alignment: DISCORDANT
+        notes: val=2.23; cohort percentile 0.384; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Qrfpr
+        node_a_value: Qrfpr — ABSENT (classical negative marker)
+        node_b_value: 'Qrfpr: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Arpp21
+        node_a_value: Arpp21 — ABSENT (classical negative marker)
+        node_b_value: 'Arpp21: 6.54; cohort_pct 0.712'
+        alignment: DISCORDANT
+        notes: val=6.54; cohort percentile 0.712; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nr5a1
+        node_a_value: Nr5a1 — ABSENT (classical negative marker)
+        node_b_value: 'Nr5a1: 0.04; cohort_pct 0.792'
+        alignment: CONSISTENT
+        notes: val=0.04; below MIN_DETECTABLE (0.1); cohort percentile 0.792; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Fezf1
+        node_a_value: Fezf1 — ABSENT (classical negative marker)
+        node_b_value: 'Fezf1: 0.06; cohort_pct 0.656'
+        alignment: CONSISTENT
+        notes: val=0.06; below MIN_DETECTABLE (0.1); cohort percentile 0.656; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Prlr
+        node_a_value: Prlr — ABSENT (classical negative marker)
+        node_b_value: 'Prlr: 2.78; cohort_pct 0.392'
+        alignment: DISCORDANT
+        notes: val=2.78; cohort percentile 0.392; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nr5a2
+        node_a_value: Nr5a2 — ABSENT (classical negative marker)
+        node_b_value: 'Nr5a2: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Pvalb
+        node_a_value: Pvalb — ABSENT (classical negative marker)
+        node_b_value: 'Pvalb: 0.09; cohort_pct 0.440'
+        alignment: CONSISTENT
+        notes: val=0.09; below MIN_DETECTABLE (0.1); cohort percentile 0.440; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Klk6
+        node_a_value: Klk6 — ABSENT (classical negative marker)
+        node_b_value: 'Klk6: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nts
+        node_a_value: Nts — ABSENT (classical negative marker)
+        node_b_value: 'Nts: 0.07; cohort_pct 0.056'
+        alignment: CONSISTENT
+        notes: val=0.07; below MIN_DETECTABLE (0.1); cohort percentile 0.056; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Hdc
+        node_a_value: Hdc — ABSENT (classical negative marker)
+        node_b_value: 'Hdc: 0.02; cohort_pct 0.312'
+        alignment: CONSISTENT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.312; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — neuropeptide (classical)
+        node_b_value: 'prodynorphin (pdyn): 0.39; cohort_pct 0.296; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=0.39; cohort percentile 0.296; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Sim1, negative_marker_Slit3, negative_marker_Arpp21, negative_marker_Prlr. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 9
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:830
+      expression_detail:
+        - gene: Pdyn
+          val: 0.3906798099724166
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.296
+          coverage: 1.0
+        - gene: prodynorphin (pdyn)
+          val: 0.3906798099724166
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.296
+          coverage: 1.0
+        - gene: -Sim1
+          val: 7.485378511513676
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.936
+        - gene: -Slit3
+          val: 2.22696597837722
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.384
+        - gene: -Qrfpr
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Arpp21
+          val: 6.544091309515022
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.712
+        - gene: -Nr5a1
+          val: 0.044139910330136
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.792
+        - gene: -Fezf1
+          val: 0.0554656660003562
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.656
+        - gene: -Prlr
+          val: 2.7799809908730877
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.392
+        - gene: -Nr5a2
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Pvalb
+          val: 0.0928446303875824
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.44
+        - gene: -Klk6
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Nts
+          val: 0.072251198044607
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.056
+        - gene: -Hdc
+          val: 0.0224588373482444
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.312
+      region_fraction: 0.383
+      region_fraction_100um: 0.57
+      region_evidence: SELF
+  - id: edge_dmh_pdyn_neuron_to_CS20230722_SUPT_0487
+    lit_type: dmh_pdyn_neuron
+    taxonomy_type: CS20230722_SUPT_0487
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0487 DMH Hmx2 Gaba_1; region_fraction_100um=0.650; strict region_fraction=0.444.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsomedial nucleus of the hypothalamus [MBA:830]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=716 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=470 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=168 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.650; strict region_fraction: 0.444; region_evidence: SELF'
+      - property: marker_Pdyn
+        node_a_value: Pdyn — defining marker
+        node_b_value: 'Pdyn: 0.37; cohort_pct 0.288; child-coverage 0.727'
+        alignment: APPROXIMATE
+        notes: val=0.37; cohort percentile 0.288; child-cluster coverage 0.727; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Sim1
+        node_a_value: Sim1 — ABSENT (classical negative marker)
+        node_b_value: 'Sim1: 0.05; cohort_pct 0.328'
+        alignment: CONSISTENT
+        notes: val=0.05; below MIN_DETECTABLE (0.1); cohort percentile 0.328; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Slit3
+        node_a_value: Slit3 — ABSENT (classical negative marker)
+        node_b_value: 'Slit3: 2.71; cohort_pct 0.464'
+        alignment: DISCORDANT
+        notes: val=2.71; cohort percentile 0.464; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Qrfpr
+        node_a_value: Qrfpr — ABSENT (classical negative marker)
+        node_b_value: 'Qrfpr: 0.10; cohort_pct 0.400'
+        alignment: CONSISTENT
+        notes: val=0.10; below MIN_DETECTABLE (0.1); cohort percentile 0.400; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Arpp21
+        node_a_value: Arpp21 — ABSENT (classical negative marker)
+        node_b_value: 'Arpp21: 5.75; cohort_pct 0.640'
+        alignment: DISCORDANT
+        notes: 'val=5.75; cohort percentile 0.640; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: negative_marker_Nr5a1
+        node_a_value: Nr5a1 — ABSENT (classical negative marker)
+        node_b_value: 'Nr5a1: 0.01; cohort_pct 0.432'
+        alignment: CONSISTENT
+        notes: val=0.01; below MIN_DETECTABLE (0.1); cohort percentile 0.432; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Fezf1
+        node_a_value: Fezf1 — ABSENT (classical negative marker)
+        node_b_value: 'Fezf1: 0.08; cohort_pct 0.752'
+        alignment: CONSISTENT
+        notes: val=0.08; below MIN_DETECTABLE (0.1); cohort percentile 0.752; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Prlr
+        node_a_value: Prlr — ABSENT (classical negative marker)
+        node_b_value: 'Prlr: 4.75; cohort_pct 0.696'
+        alignment: DISCORDANT
+        notes: val=4.75; cohort percentile 0.696; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nr5a2
+        node_a_value: Nr5a2 — ABSENT (classical negative marker)
+        node_b_value: 'Nr5a2: 0.03; cohort_pct 0.520'
+        alignment: CONSISTENT
+        notes: val=0.03; below MIN_DETECTABLE (0.1); cohort percentile 0.520; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Pvalb
+        node_a_value: Pvalb — ABSENT (classical negative marker)
+        node_b_value: 'Pvalb: 0.04; cohort_pct 0.240'
+        alignment: CONSISTENT
+        notes: val=0.04; below MIN_DETECTABLE (0.1); cohort percentile 0.240; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Klk6
+        node_a_value: Klk6 — ABSENT (classical negative marker)
+        node_b_value: 'Klk6: 0.00; cohort_pct 0.656'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.656; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nts
+        node_a_value: Nts — ABSENT (classical negative marker)
+        node_b_value: 'Nts: 0.34; cohort_pct 0.584'
+        alignment: DISCORDANT
+        notes: val=0.34; cohort percentile 0.584; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Hdc
+        node_a_value: Hdc — ABSENT (classical negative marker)
+        node_b_value: 'Hdc: 0.03; cohort_pct 0.400'
+        alignment: CONSISTENT
+        notes: val=0.03; below MIN_DETECTABLE (0.1); cohort percentile 0.400; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — neuropeptide (classical)
+        node_b_value: 'prodynorphin (pdyn): 0.37; cohort_pct 0.288; child-coverage 0.727'
+        alignment: APPROXIMATE
+        notes: val=0.37; cohort percentile 0.288; child-cluster coverage 0.727; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Slit3, negative_marker_Arpp21, negative_marker_Prlr, negative_marker_Nts. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 8
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:830
+      expression_detail:
+        - gene: Pdyn
+          val: 0.36924025648450504
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.853
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.288
+          coverage: 0.727
+        - gene: prodynorphin (pdyn)
+          val: 0.36924025648450504
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.853
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.288
+          coverage: 0.727
+        - gene: -Sim1
+          val: 0.04510953376273722
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.328
+        - gene: -Slit3
+          val: 2.708519705707349
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.464
+        - gene: -Qrfpr
+          val: 0.09720651696761463
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.4
+        - gene: -Arpp21
+          val: 5.745152147567295
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.64
+        - gene: -Nr5a1
+          val: 0.009178662187133636
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.432
+        - gene: -Fezf1
+          val: 0.07895567590061571
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.752
+        - gene: -Prlr
+          val: 4.752109396197619
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.696
+        - gene: -Nr5a2
+          val: 0.03102782791865139
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.52
+        - gene: -Pvalb
+          val: 0.035760651944112654
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.24
+        - gene: -Klk6
+          val: 0.0022649580943462453
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.656
+        - gene: -Nts
+          val: 0.338159728823947
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.584
+        - gene: -Hdc
+          val: 0.03216778792927066
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.4
+      region_fraction: 0.444
+      region_fraction_100um: 0.65
+      region_evidence: SELF
+  - id: edge_dmh_pdyn_neuron_to_CS20230722_SUPT_0472
+    lit_type: dmh_pdyn_neuron
+    taxonomy_type: CS20230722_SUPT_0472
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0472 DMH-LHA Gsx1 Gaba_3; region_fraction_100um=0.132; strict region_fraction=0.078.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsomedial nucleus of the hypothalamus [MBA:830]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=287 [painted]; Arcuate hypothalamic nucleus [MBA:223] count_100um=231 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=105 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.132; strict region_fraction: 0.078; region_evidence: SELF'
+      - property: marker_Pdyn
+        node_a_value: Pdyn — defining marker
+        node_b_value: 'Pdyn: 2.09; cohort_pct 0.736; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.09; cohort percentile 0.736; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Sim1
+        node_a_value: Sim1 — ABSENT (classical negative marker)
+        node_b_value: 'Sim1: 0.05; cohort_pct 0.352'
+        alignment: CONSISTENT
+        notes: val=0.05; below MIN_DETECTABLE (0.1); cohort percentile 0.352; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Slit3
+        node_a_value: Slit3 — ABSENT (classical negative marker)
+        node_b_value: 'Slit3: 1.57; cohort_pct 0.240'
+        alignment: DISCORDANT
+        notes: val=1.57; cohort percentile 0.240; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Qrfpr
+        node_a_value: Qrfpr — ABSENT (classical negative marker)
+        node_b_value: 'Qrfpr: 0.02; cohort_pct 0.144'
+        alignment: CONSISTENT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.144; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Arpp21
+        node_a_value: Arpp21 — ABSENT (classical negative marker)
+        node_b_value: 'Arpp21: 2.45; cohort_pct 0.152'
+        alignment: DISCORDANT
+        notes: val=2.45; cohort percentile 0.152; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nr5a1
+        node_a_value: Nr5a1 — ABSENT (classical negative marker)
+        node_b_value: 'Nr5a1: 0.07; cohort_pct 0.872'
+        alignment: CONSISTENT
+        notes: val=0.07; below MIN_DETECTABLE (0.1); cohort percentile 0.872; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Fezf1
+        node_a_value: Fezf1 — ABSENT (classical negative marker)
+        node_b_value: 'Fezf1: 0.02; cohort_pct 0.248'
+        alignment: CONSISTENT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.248; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Prlr
+        node_a_value: Prlr — ABSENT (classical negative marker)
+        node_b_value: 'Prlr: 0.32; cohort_pct 0.040'
+        alignment: DISCORDANT
+        notes: val=0.32; cohort percentile 0.040; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nr5a2
+        node_a_value: Nr5a2 — ABSENT (classical negative marker)
+        node_b_value: 'Nr5a2: 0.05; cohort_pct 0.744'
+        alignment: CONSISTENT
+        notes: val=0.05; below MIN_DETECTABLE (0.1); cohort percentile 0.744; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Pvalb
+        node_a_value: Pvalb — ABSENT (classical negative marker)
+        node_b_value: 'Pvalb: 0.02; cohort_pct 0.096'
+        alignment: CONSISTENT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.096; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Klk6
+        node_a_value: Klk6 — ABSENT (classical negative marker)
+        node_b_value: 'Klk6: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nts
+        node_a_value: Nts — ABSENT (classical negative marker)
+        node_b_value: 'Nts: 0.46; cohort_pct 0.680'
+        alignment: DISCORDANT
+        notes: val=0.46; cohort percentile 0.680; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Hdc
+        node_a_value: Hdc — ABSENT (classical negative marker)
+        node_b_value: 'Hdc: 0.02; cohort_pct 0.264'
+        alignment: CONSISTENT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.264; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — neuropeptide (classical)
+        node_b_value: 'prodynorphin (pdyn): 2.09; cohort_pct 0.736; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.09; cohort percentile 0.736; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Slit3, negative_marker_Arpp21, negative_marker_Prlr, negative_marker_Nts. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 8
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:830
+      expression_detail:
+        - gene: Pdyn
+          val: 2.09151265898678
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.736
+          coverage: 1.0
+        - gene: prodynorphin (pdyn)
+          val: 2.09151265898678
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.736
+          coverage: 1.0
+        - gene: -Sim1
+          val: 0.0471785251844898
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.352
+        - gene: -Slit3
+          val: 1.56922131438266
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.24
+        - gene: -Qrfpr
+          val: 0.0155403953011461
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.144
+        - gene: -Arpp21
+          val: 2.45255902925246
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.152
+        - gene: -Nr5a1
+          val: 0.0667567083772179
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.872
+        - gene: -Fezf1
+          val: 0.0151898894225649
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.248
+        - gene: -Prlr
+          val: 0.324875791954318
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.04
+        - gene: -Nr5a2
+          val: 0.0519656569052429
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.744
+        - gene: -Pvalb
+          val: 0.0170286880353191
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.096
+        - gene: -Klk6
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Nts
+          val: 0.461778144059274
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.68
+        - gene: -Hdc
+          val: 0.0166124124794205
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.264
+      region_fraction: 0.078
+      region_fraction_100um: 0.132
+      region_evidence: SELF
+  - id: edge_dmh_pdyn_neuron_to_CS20230722_SUPT_0475
+    lit_type: dmh_pdyn_neuron
+    taxonomy_type: CS20230722_SUPT_0475
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0475 PVHd-DMH Lhx6 Gaba_2; region_fraction_100um=0.394; strict region_fraction=0.214.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsomedial nucleus of the hypothalamus [MBA:830]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=220 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=87 [painted]; Posterior hypothalamic nucleus [MBA:946] count_100um=73 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.394; strict region_fraction: 0.214; region_evidence: SELF'
+      - property: marker_Pdyn
+        node_a_value: Pdyn — defining marker
+        node_b_value: 'Pdyn: 1.44; cohort_pct 0.680; child-coverage 0.778'
+        alignment: CONSISTENT
+        notes: val=1.44; cohort percentile 0.680; child-cluster coverage 0.778; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Sim1
+        node_a_value: Sim1 — ABSENT (classical negative marker)
+        node_b_value: 'Sim1: 0.04; cohort_pct 0.232'
+        alignment: CONSISTENT
+        notes: val=0.04; below MIN_DETECTABLE (0.1); cohort percentile 0.232; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Slit3
+        node_a_value: Slit3 — ABSENT (classical negative marker)
+        node_b_value: 'Slit3: 0.52; cohort_pct 0.072'
+        alignment: DISCORDANT
+        notes: val=0.52; cohort percentile 0.072; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Qrfpr
+        node_a_value: Qrfpr — ABSENT (classical negative marker)
+        node_b_value: 'Qrfpr: 0.02; cohort_pct 0.192'
+        alignment: CONSISTENT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.192; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Arpp21
+        node_a_value: Arpp21 — ABSENT (classical negative marker)
+        node_b_value: 'Arpp21: 6.99; cohort_pct 0.760'
+        alignment: DISCORDANT
+        notes: val=6.99; cohort percentile 0.760; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nr5a1
+        node_a_value: Nr5a1 — ABSENT (classical negative marker)
+        node_b_value: 'Nr5a1: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Fezf1
+        node_a_value: Fezf1 — ABSENT (classical negative marker)
+        node_b_value: 'Fezf1: 0.09; cohort_pct 0.784'
+        alignment: CONSISTENT
+        notes: val=0.09; below MIN_DETECTABLE (0.1); cohort percentile 0.784; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Prlr
+        node_a_value: Prlr — ABSENT (classical negative marker)
+        node_b_value: 'Prlr: 0.82; cohort_pct 0.096'
+        alignment: DISCORDANT
+        notes: val=0.82; cohort percentile 0.096; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nr5a2
+        node_a_value: Nr5a2 — ABSENT (classical negative marker)
+        node_b_value: 'Nr5a2: 0.03; cohort_pct 0.592'
+        alignment: CONSISTENT
+        notes: val=0.03; below MIN_DETECTABLE (0.1); cohort percentile 0.592; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Pvalb
+        node_a_value: Pvalb — ABSENT (classical negative marker)
+        node_b_value: 'Pvalb: 0.05; cohort_pct 0.328'
+        alignment: CONSISTENT
+        notes: val=0.05; below MIN_DETECTABLE (0.1); cohort percentile 0.328; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Klk6
+        node_a_value: Klk6 — ABSENT (classical negative marker)
+        node_b_value: 'Klk6: 0.01; cohort_pct 0.776'
+        alignment: CONSISTENT
+        notes: val=0.01; below MIN_DETECTABLE (0.1); cohort percentile 0.776; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nts
+        node_a_value: Nts — ABSENT (classical negative marker)
+        node_b_value: 'Nts: 0.11; cohort_pct 0.128'
+        alignment: DISCORDANT
+        notes: val=0.11; cohort percentile 0.128; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Hdc
+        node_a_value: Hdc — ABSENT (classical negative marker)
+        node_b_value: 'Hdc: 0.08; cohort_pct 0.712'
+        alignment: CONSISTENT
+        notes: val=0.08; below MIN_DETECTABLE (0.1); cohort percentile 0.712; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — neuropeptide (classical)
+        node_b_value: 'prodynorphin (pdyn): 1.44; cohort_pct 0.680; child-coverage 0.778'
+        alignment: CONSISTENT
+        notes: val=1.44; cohort percentile 0.680; child-cluster coverage 0.778; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Slit3, negative_marker_Arpp21, negative_marker_Prlr, negative_marker_Nts. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 7
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:830
+      expression_detail:
+        - gene: Pdyn
+          val: 1.440380404138393
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.882
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.68
+          coverage: 0.778
+        - gene: prodynorphin (pdyn)
+          val: 1.440380404138393
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.882
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.68
+          coverage: 0.778
+        - gene: -Sim1
+          val: 0.03823976455546721
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.232
+        - gene: -Slit3
+          val: 0.5157008451951299
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.072
+        - gene: -Qrfpr
+          val: 0.019950938526172777
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.192
+        - gene: -Arpp21
+          val: 6.986731932465972
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.76
+        - gene: -Nr5a1
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Fezf1
+          val: 0.08676875475978278
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.784
+        - gene: -Prlr
+          val: 0.8183782714828678
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.096
+        - gene: -Nr5a2
+          val: 0.03467603208252347
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.592
+        - gene: -Pvalb
+          val: 0.051978826579999755
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.328
+        - gene: -Klk6
+          val: 0.010408311330661056
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.776
+        - gene: -Nts
+          val: 0.11340564652376416
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.128
+        - gene: -Hdc
+          val: 0.07585201072653366
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.712
+      region_fraction: 0.214
+      region_fraction_100um: 0.394
+      region_evidence: SELF
+  - id: edge_dmh_pdyn_neuron_to_CS20230722_SUPT_0443
+    lit_type: dmh_pdyn_neuron
+    taxonomy_type: CS20230722_SUPT_0443
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0443 PVHd-SBPV Six3 Prox1 Gaba_2; region_fraction_100um=0.025; strict region_fraction=0.003.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsomedial nucleus of the hypothalamus [MBA:830]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=379 [painted]; Anterior hypothalamic nucleus [MBA:88] count_100um=271 [painted]; Subparaventricular zone [MBA:347] count_100um=151 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.025; strict region_fraction: 0.003; region_evidence: SELF'
+      - property: marker_Pdyn
+        node_a_value: Pdyn — defining marker
+        node_b_value: 'Pdyn: 0.15; cohort_pct 0.128; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=0.15; cohort percentile 0.128; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Sim1
+        node_a_value: Sim1 — ABSENT (classical negative marker)
+        node_b_value: 'Sim1: 0.05; cohort_pct 0.368'
+        alignment: CONSISTENT
+        notes: val=0.05; below MIN_DETECTABLE (0.1); cohort percentile 0.368; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Slit3
+        node_a_value: Slit3 — ABSENT (classical negative marker)
+        node_b_value: 'Slit3: 3.75; cohort_pct 0.608'
+        alignment: DISCORDANT
+        notes: val=3.75; cohort percentile 0.608; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Qrfpr
+        node_a_value: Qrfpr — ABSENT (classical negative marker)
+        node_b_value: 'Qrfpr: 1.08; cohort_pct 0.880'
+        alignment: DISCORDANT
+        notes: val=1.08; cohort percentile 0.880; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Arpp21
+        node_a_value: Arpp21 — ABSENT (classical negative marker)
+        node_b_value: 'Arpp21: 7.65; cohort_pct 0.824'
+        alignment: DISCORDANT
+        notes: val=7.65; cohort percentile 0.824; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nr5a1
+        node_a_value: Nr5a1 — ABSENT (classical negative marker)
+        node_b_value: 'Nr5a1: 0.00; cohort_pct 0.360'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.360; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Fezf1
+        node_a_value: Fezf1 — ABSENT (classical negative marker)
+        node_b_value: 'Fezf1: 0.03; cohort_pct 0.456'
+        alignment: CONSISTENT
+        notes: val=0.03; below MIN_DETECTABLE (0.1); cohort percentile 0.456; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Prlr
+        node_a_value: Prlr — ABSENT (classical negative marker)
+        node_b_value: 'Prlr: 2.39; cohort_pct 0.320'
+        alignment: DISCORDANT
+        notes: val=2.39; cohort percentile 0.320; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nr5a2
+        node_a_value: Nr5a2 — ABSENT (classical negative marker)
+        node_b_value: 'Nr5a2: 0.02; cohort_pct 0.432'
+        alignment: CONSISTENT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.432; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Pvalb
+        node_a_value: Pvalb — ABSENT (classical negative marker)
+        node_b_value: 'Pvalb: 0.03; cohort_pct 0.152'
+        alignment: CONSISTENT
+        notes: val=0.03; below MIN_DETECTABLE (0.1); cohort percentile 0.152; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Klk6
+        node_a_value: Klk6 — ABSENT (classical negative marker)
+        node_b_value: 'Klk6: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nts
+        node_a_value: Nts — ABSENT (classical negative marker)
+        node_b_value: 'Nts: 0.09; cohort_pct 0.096'
+        alignment: CONSISTENT
+        notes: val=0.09; below MIN_DETECTABLE (0.1); cohort percentile 0.096; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Hdc
+        node_a_value: Hdc — ABSENT (classical negative marker)
+        node_b_value: 'Hdc: 0.09; cohort_pct 0.776'
+        alignment: CONSISTENT
+        notes: val=0.09; below MIN_DETECTABLE (0.1); cohort percentile 0.776; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — neuropeptide (classical)
+        node_b_value: 'prodynorphin (pdyn): 0.15; cohort_pct 0.128; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=0.15; cohort percentile 0.128; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location, negative_marker_Slit3, negative_marker_Qrfpr, negative_marker_Arpp21, negative_marker_Prlr. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 7
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:830
+      expression_detail:
+        - gene: Pdyn
+          val: 0.147014279739899
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.128
+          coverage: 1.0
+        - gene: prodynorphin (pdyn)
+          val: 0.147014279739899
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.128
+          coverage: 1.0
+        - gene: -Sim1
+          val: 0.048803461358276325
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.368
+        - gene: -Slit3
+          val: 3.753470902584862
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.608
+        - gene: -Qrfpr
+          val: 1.0813968199378912
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.88
+        - gene: -Arpp21
+          val: 7.647611037043886
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.824
+        - gene: -Nr5a1
+          val: 0.00482711377800522
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.36
+        - gene: -Fezf1
+          val: 0.031305106767160924
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.456
+        - gene: -Prlr
+          val: 2.3870304753612364
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.32
+        - gene: -Nr5a2
+          val: 0.02289813901957368
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.432
+        - gene: -Pvalb
+          val: 0.02718941998880034
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.152
+        - gene: -Klk6
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Nts
+          val: 0.08670334390142961
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.096
+        - gene: -Hdc
+          val: 0.08945741085388512
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.776
+      region_fraction: 0.003
+      region_fraction_100um: 0.025
+      region_evidence: SELF
