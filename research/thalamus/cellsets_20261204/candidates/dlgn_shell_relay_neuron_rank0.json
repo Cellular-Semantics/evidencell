@@ -1,0 +1,93 @@
+{
+  "classical_node_id": "dlgn_shell_relay_neuron",
+  "classical_node_name": "dLGN shell relay neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 0,
+  "n_candidates": 1,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Calb1": {
+      "method": "PINNED_ID",
+      "symbol": "Calb1",
+      "ncbi_gene_id": "NCBIGene:12307"
+    },
+    "Necab1": {
+      "method": "PINNED_ID",
+      "symbol": "Necab1",
+      "ncbi_gene_id": "NCBIGene:69352"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_CLUS_2650",
+      "label": "2650 TH Prkcd Grin2c Glut_2",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0655",
+      "male_female_ratio": 2.33,
+      "discovery_score": {
+        "score": 7,
+        "rank_in_cohort": 1,
+        "cohort_size": 1,
+        "next_best_score": 0,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 1,
+            "filters": [
+              "region=MBA:496345664",
+              "nt_type=excitatory"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Calb1",
+            "val": 3.27964307678476,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "Necab1",
+            "val": 2.82880882167722,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.181,
+        "region_fraction_100um": 0.419,
+        "region_evidence": "SELF",
+        "at_signal": {
+          "f1": 0.505443234836703,
+          "n_cells": 325,
+          "target_level": "cluster",
+          "target_name": "2650 TH Prkcd Grin2c Glut_2",
+          "score": 3
+        }
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}

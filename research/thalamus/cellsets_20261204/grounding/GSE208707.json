@@ -1,0 +1,333 @@
+{
+ "paper": {
+  "title": "Molecular and spatial profiling of the paraventricular nucleus of the thalamus",
+  "authors": "Gao C, Gohel CA, Leng Y, Ma J, Goldman D, Levine AJ, Penzo MA",
+  "journal": "eLife 2023;12:e81818",
+  "pmid": "PMID:36867023",
+  "pmcid": "PMC10014079",
+  "doi": "10.7554/eLife.81818",
+  "corpus_id": "251021326",
+  "dataset": "GEO:GSE208707"
+ },
+ "fulltext_route": "Europe PMC REST fullTextXML for PMC10014079 (eLife version of record, includes decision letter and author response); tags stripped, whitespace normalised; every quote checked as an exact substring in code.",
+ "items": [
+  {
+   "question": 1,
+   "claim": "Punches covered the whole AP extent of PVT; four mice pooled per sample; four (male) biological replicates. No separate aPVT/pPVT samples are described.",
+   "quote_key": "251021326_4907d87c",
+   "quote": "Tissue punches from the entire antero-posterior PVT from four P90 adult C57BL/6 J mice (12 weeks) were dissected and pooled together for each individual sample and a total of four biological replicates were collected.",
+   "section": "Methods — Sample collection and single nucleus RNA sequencing"
+  },
+  {
+   "question": 1,
+   "claim": "Punches included PVT and surrounding regions.",
+   "quote_key": "251021326_d05bfedf",
+   "quote": "single nuclei suspensions were first collected from tissue punches of the PVT and surrounding regions of the mouse brain and sequenced at the single-nuclei level",
+   "section": "Results — Single-nucleus RNA-sequencing in and around the mouse PVT"
+  },
+  {
+   "question": 1,
+   "claim": "Dissection target shown only as a sagittal schematic.",
+   "quote_key": "251021326_e6ba7d2c",
+   "quote": "Sagittal view of the PVT (red) illustrating the dissection target location.",
+   "section": "Figure 1 legend"
+  },
+  {
+   "question": 1,
+   "claim": "Nuclear isolation: mechanical-detergent lysis (Matson et al. 2018).",
+   "quote_key": "251021326_9a272170",
+   "quote": "Nuclei were obtained using the mechanical-detergent lysis protocol described step-by-step in Matson et al., 2018.",
+   "section": "Methods — Sample collection and single nucleus RNA sequencing"
+  },
+  {
+   "question": 1,
+   "claim": "10x Chromium Single Cell 3' kit at NHLBI core (chemistry version not stated).",
+   "quote_key": "251021326_40f245e4",
+   "quote": "Following sample preparation, the single nuclei suspensions were delivered to collaborators at the NHLBI genomics core facility and processed for single-cell sequencing using the 10 X Genomics Chromium Single Cell 3’ Kit.",
+   "section": "Methods — Sample collection and single nucleus RNA sequencing"
+  },
+  {
+   "question": 1,
+   "claim": "Sequencing and alignment.",
+   "quote_key": "251021326_5cc84e4f",
+   "quote": "Samples were sequenced using the Illumina, Inc NovaSeq 6000 system to yield a single nuclei dataset. 10 x Genomics Cellranger 3.0.0 was used to map sequences to a reference mouse genome",
+   "section": "Methods — Sample collection and single nucleus RNA sequencing"
+  },
+  {
+   "question": 1,
+   "claim": "Both sexes, 8-12 weeks, stated generically for all experiments.",
+   "quote_key": "251021326_4269b82d",
+   "quote": "Male and female mice 8–12 weeks of age were used for all experiments.",
+   "section": "Methods — Mice"
+  },
+  {
+   "question": 2,
+   "claim": "Female nuclei (7,501) added in revision to 13,002 male nuclei.",
+   "quote_key": "251021326_c48ad581",
+   "quote": "As such, in the revised manuscript we have added 7,501 nuclei collected from adult female mice to our original dataset of 13,002 nuclei collected from adult male mice, for a total of 20,503 nuclei.",
+   "section": "Author response (eLife peer review)"
+  },
+  {
+   "question": 2,
+   "claim": "Males and females analysed together.",
+   "quote_key": "251021326_54090216",
+   "quote": "Combined analyses of these additional samples confirm the original findings of 5 PVT cell types and their respective markers.",
+   "section": "Author response (eLife peer review)"
+  },
+  {
+   "question": 2,
+   "claim": "Each PVT type has similar male/female nucleus counts.",
+   "quote_key": "251021326_330d3d32",
+   "quote": "With the addition of female mice (as noted above under Essential Revisions), we found that each cell type contains a similar number of nuclei from both males and females and Esr1 still emerges as a top marker for PVT1 cell type.",
+   "section": "Author response (eLife peer review)"
+  },
+  {
+   "question": 2,
+   "claim": "Sex differences not examined.",
+   "quote_key": "251021326_26212d54",
+   "quote": "While we did not examine sex differences in the present study, we hope that our dataset can provide a resource for future studies to examine more closely the presence of sex-related differences in gene expression in the PVT.",
+   "section": "Author response (eLife peer review)"
+  },
+  {
+   "question": 2,
+   "claim": "Phase-1 clustering run on all 20,503 nuclei (both sexes) giving 16 clusters.",
+   "quote_key": "251021326_1ad51ced",
+   "quote": "Clustering analyses were performed on 20,503 single-nuclei transcriptomes yielding a total of sixteen clusters visualized by uniform manifold approximation and projection (UMAP)",
+   "section": "Results — Single-nucleus RNA-sequencing in and around the mouse PVT"
+  },
+  {
+   "question": 2,
+   "claim": "Harmony integration across samples.",
+   "quote_key": "251021326_3b7afd5d",
+   "quote": "The Harmony algorithm was used to penalize clusters biased by sample origin",
+   "section": "Methods — Clustering analysis"
+  },
+  {
+   "question": 3,
+   "claim": "Three clustering phases.",
+   "quote_key": "251021326_a61efbe8",
+   "quote": "Clustering was performed in three phases on (1) all cell types, (2) all neurons, and (3) putative PVT neurons, based on the methods described in Russ et al., 2021 with the following adaptations",
+   "section": "Methods — Clustering analysis"
+  },
+  {
+   "question": 3,
+   "claim": "Phase-1 QC filters.",
+   "quote_key": "251021326_754cf175",
+   "quote": "For phase one, data from all samples were pooled together and filtered based on the following criteria: nuclei containing less than 200 genes (to filter empty droplets), nuclei with greater than 5% mitochondrial genes were removed (to filter low-quality nuclei).",
+   "section": "Methods — Clustering analysis"
+  },
+  {
+   "question": 3,
+   "claim": "Phase-1 parameters (18 PCs, res 0.7).",
+   "quote_key": "251021326_5760c135",
+   "quote": "18 PCs were used for clustering. To select cluster resolution, a range of values was tested from 0.1 to 0.8, and UMAPs and top differentially expressed gene lists were generated and visually inspected, and resolution 0.7 was selected.",
+   "section": "Methods — Clustering analysis"
+  },
+  {
+   "question": 3,
+   "claim": "Phase-1 cluster cell-type assignment (source of cluster.ids labels).",
+   "quote_key": "251021326_b273b5ee",
+   "quote": "The nuclei from these clusters were then assigned to seven major cell types based on their differential gene expression of canonical marker genes such as: astrocytes (Agt, A2m), endothelial cells (Flt1), ependymal cells (Tmem212), fibroblasts (Cped1), microglia (Cx3cr1), neurons (Rbfox3), oligodendrocyte precursor cells (OPCs) (Pdgfra), and oligodendrocytes (Mal)",
+   "section": "Results — Single-nucleus RNA-sequencing in and around the mouse PVT"
+  },
+  {
+   "question": 3,
+   "claim": "Neurons (1-8) are the eight phase-1 neuron clusters, re-clustered in phase 2.",
+   "quote_key": "251021326_ab20a3df",
+   "quote": "To assess neuronal cell types specifically, the eight clusters of neurons (1-8), containing a total of 9845 nuclei, were then filtered for nuclei containing greater than 1000 genes and re-clustered for further classification",
+   "section": "Results — Single-nucleus RNA-sequencing in and around the mouse PVT"
+  },
+  {
+   "question": 3,
+   "claim": "Phase-2 parameters (6 PCs, res 0.3).",
+   "quote_key": "251021326_196e4378",
+   "quote": "For phase 2, raw data from all cells in neuronal clusters were used, filtered for nuclei containing at least 1000 detected genes, re-scaled, re-normalized, and re-integrated. The top six PCs were selected and resolution 0.3 was selected, using the approach described above.",
+   "section": "Methods — Clustering analysis"
+  },
+  {
+   "question": 3,
+   "claim": "Phase-3 parameters (18 PCs, res 0.4, silhouette).",
+   "quote_key": "251021326_2ba8b673",
+   "quote": "For phase 3, targeted sub-clustering was performed to investigate PVT-specific subtypes. The above procedure was repeated and 18 PCs and a resolution of 0.4 were used. Clustering resolution was selected by calculating the highest mean silhouette score across cluster resolutions",
+   "section": "Methods — Clustering analysis"
+  },
+  {
+   "question": 3,
+   "claim": "Non-PVT neurons removed; 5737 PVT nuclei carried to phase 3.",
+   "quote_key": "251021326_422f694c",
+   "quote": "we removed all non-PVT neurons from subsequent analysis and focused our attention on the characterization of a total of 5737 PVT nuclei",
+   "section": "Results — Classification of PVT neuronal subtypes"
+  },
+  {
+   "question": 3,
+   "claim": "PVT1-5 from phase 3.",
+   "quote_key": "251021326_ff15cb48",
+   "quote": "Clustering analysis of PVT neurons revealed five neuronal subtypes (PVT1-5), each expressing a unique genetic profile",
+   "section": "Results — Classification of PVT neuronal subtypes"
+  },
+  {
+   "question": 3,
+   "claim": "Data availability names GEO only (no statement on which labels are deposited).",
+   "quote_key": "251021326_6b716a2f",
+   "quote": "All RNA-seq data generated in our study have been deposited into the Gene Expression Omnibus repository (GSE208707).",
+   "section": "Data availability"
+  },
+  {
+   "question": 3,
+   "claim": "Figure legend counts are pre-revision (male-only): 13,220 nuclei, 14 clusters, four samples.",
+   "quote_key": "251021326_60d44702",
+   "quote": "The uniform manifold approximation and projection (UMAP) plot of all 13,220 nuclei from the combined dataset shows 14 cell clusters.",
+   "section": "Figure 1 legend"
+  },
+  {
+   "question": 3,
+   "claim": "Figure 1b legend: four samples.",
+   "quote_key": "251021326_5451ad33",
+   "quote": "Distribution of nuclei from four samples across all cell types.",
+   "section": "Figure 1 legend"
+  },
+  {
+   "question": 3,
+   "claim": "Supplementary PVT UMAP shows 4067 PVT nuclei (vs 5737 in text).",
+   "quote_key": "251021326_35fdbdda",
+   "quote": "The uniform manifold approximation and projection (UMAP) plot of 4067 paraventricular nucleus of the thalamus (PVT) neuronal nuclei shows five clusters.",
+   "section": "Figure 2—figure supplement 1 legend"
+  },
+  {
+   "question": 4,
+   "claim": "AP bias by ISH: PVT1/2 posterior, PVT3/4 anterior with low dorsal pPVT expression, PVT5 pan-PVT.",
+   "quote_key": "251021326_639993d2",
+   "quote": "We observed that PVT1/Esr1 and PVT2/Col12a1 were significantly expressed in the pPVT, with little to no expression in the aPVT. In contrast, we found that PVT3/Npffr1 and PVT4/Hcrtr1 represented two aPVT biased cell types, which consistent with our previous report (Gao et al., 2020), are distributed in a gradient-like manner with low levels of expression localized to the dorsal pPVT. Finally, PVT5/Drd3 was expressed across both the aPVT and pPVT in a pan-PVT-like manner (PVT5pan)",
+   "section": "Results — Spatial distribution of five PVT neuron subtypes"
+  },
+  {
+   "question": 4,
+   "claim": "ML and DV positions.",
+   "quote_key": "251021326_644f9bee",
+   "quote": "PVT4/Hcrtr1 cells were localized more antero-medially (PVT4AM), whereas PVT3/Npffr1 cells were expressed more antero-laterally (PVT3AL). Also, while PVT1/Esr1 cells were located across the dorso-ventral axis of the pPVT (PVT1P), PVT2/Col12a1 cells were restricted to the ventral portion of the pPVT and seemed to have the strongest expression at the bottom ‘edge’ of the pPVT (PVT2edge).",
+   "section": "Results — Spatial distribution of five PVT neuron subtypes"
+  },
+  {
+   "question": 4,
+   "claim": "ISH markers used.",
+   "quote_key": "251021326_b52caf3b",
+   "quote": "Using this method, we labeled the following cell type-specific markers: Esr1 (PVT1), Col12a1 (PVT2), Npffr1 (PVT3), Hcrtr1 (PVT4), and Drd3 (PVT5) across the antero-posterior axis of the PVT",
+   "section": "Results — Spatial distribution of five PVT neuron subtypes"
+  },
+  {
+   "question": 4,
+   "claim": "Second marker set; within-type overlap <=30%.",
+   "quote_key": "251021326_9c6817d1",
+   "quote": "Labeling of this second set of markers across the anterior and posterior PVT revealed a similar spatial distribution as our initial selected markers (i.e. AM, AL, P, edge) with only 30% or less overlap at the single-cell level among PVT subtype marker sets",
+   "section": "Results — Spatial distribution of five PVT neuron subtypes"
+  },
+  {
+   "question": 4,
+   "claim": "ISH was in male mice.",
+   "quote_key": "251021326_0a7d9c65",
+   "quote": "Fresh-frozen brains from adult male C57BL/6 J mice (8–12 weeks) were sectioned at a thickness of 16 µm using a Cryostat (Leica Biosystems).",
+   "section": "Methods — In situ hybridization"
+  },
+  {
+   "question": 4,
+   "claim": "ThalamoSeq integration cluster correspondence.",
+   "quote_key": "251021326_f3404a06",
+   "quote": "DGE analysis on the integrated dataset revealed that our original PVT subtypes (PVT1-5) could be mapped onto clusters 0, 1, 3, 5, and 4, respectively, of the integrated dataset",
+   "section": "Results — Cross-validation with ThalamoSeq dataset"
+  },
+  {
+   "question": 4,
+   "claim": "ThalamoSeq projection overlap: PVT1/2 PFC; PVT4 auditory/visual.",
+   "quote_key": "251021326_213325aa",
+   "quote": "Following this, comparing the proportion of cortical-projectors in the integrated dataset showed that the clusters representing PVT1P and PVT2edge contained overlap with PFC-projectors, whereas, unexpectedly, the cluster representing PVT4AM had a small amount of overlap with auditory and visual projectors",
+   "section": "Results — Cross-validation with ThalamoSeq dataset"
+  },
+  {
+   "question": 4,
+   "claim": "PVT3 small PFC overlap; PVT5 small visual overlap.",
+   "quote_key": "251021326_72784fa0",
+   "quote": "The clusters representing PVT3AL and PVT5pan exhibited a small degree of overlap with prefrontal and visual cortical projectors, respectively",
+   "section": "Results — Cross-validation with ThalamoSeq dataset"
+  },
+  {
+   "question": 4,
+   "claim": "Greatest overlap PVT2edge with PFC projectors.",
+   "quote_key": "251021326_e5ccba07",
+   "quote": "Notably, the greatest amount of overlap was observed between ThalamoSeq PFC-projectors and the PVT2edge subtype, represented in cluster 1 of the integrated dataset.",
+   "section": "Results — Cross-validation with ThalamoSeq dataset"
+  },
+  {
+   "question": 4,
+   "claim": "Retrobeads from PL label ventral-edge pPVT cells partly co-localised with Col12a1.",
+   "quote_key": "251021326_3299630f",
+   "quote": "Consistent with the RPCA analysis, the results of this experiment revealed that the majority of retrobeads-labeled cells resided in the ventral edge of the PVT and partially co-localized with Col12a1-expressing cells",
+   "section": "Results — Cross-validation with ThalamoSeq dataset"
+  },
+  {
+   "question": 4,
+   "claim": "Allen connectivity: aPVT (not pPVT) projects to auditory/visual cortex.",
+   "quote_key": "251021326_bbcc2953",
+   "quote": "this search revealed four experiments demonstrating that anterior-biased thalamic regions including the aPVT (but not the pPVT) send projections to known auditory and visual cortical areas, such as the temporal association cortex",
+   "section": "Results — Cross-validation with ThalamoSeq dataset"
+  },
+  {
+   "question": 5,
+   "claim": "PVT neurons = phase-2 neuron clusters 0,2,3,4 (5737 nuclei, 58.3%).",
+   "quote_key": "251021326_5d0d6920",
+   "quote": "From this comparison, we found that PVT neurons (5737 nuclei; 58.3% of all neurons) expressed markers such as Gck, C1ql3, and Hcn1, and were thus represented in neuron clusters 0, 2, 3, and 4",
+   "section": "Results — Single-nucleus RNA-sequencing in and around the mouse PVT"
+  },
+  {
+   "question": 5,
+   "claim": "Neighbouring-region neurons in the punches: MD, IMD, BSTpr, habenula.",
+   "quote_key": "251021326_7cba07a8",
+   "quote": "Neurons associated with other brain regions surrounding the PVT and represented in our sample include: MD (1758 nuclei, 17.9% of neurons), IMD (609 nuclei, 6.19% of neurons), the principal nucleus of the posterior bed nucleus of the stria terminalis (BSTpr; 879 nuclei, 8.93% of neurons), and habenula (Hb; 862 nuclei, 8.76% of neurons)",
+   "section": "Results — Single-nucleus RNA-sequencing in and around the mouse PVT"
+  },
+  {
+   "question": 5,
+   "claim": "Nine phase-2 neuron clusters, PVT plus adjacent nuclei.",
+   "quote_key": "251021326_9b8db0d0",
+   "quote": "Altogether, we observed nine unique neuronal clusters representing PVT and other adjacent nuclei, almost all of which are thalamic.",
+   "section": "Results — Single-nucleus RNA-sequencing in and around the mouse PVT"
+  },
+  {
+   "question": 5,
+   "claim": "Paper frames MD/IMD nuclei as a resource.",
+   "quote_key": "251021326_7883e55b",
+   "quote": "our dataset contains complementary and previously unexplored mouse thalamic single-nuclei transcriptomes, including mediodorsal thalamus (MD) and intermediodorsal (IMD) thalamus",
+   "section": "Introduction"
+  },
+  {
+   "question": 5,
+   "claim": "Low-quality/doublet cluster exclusion criteria (all phases).",
+   "quote_key": "251021326_44ab5983",
+   "quote": "For all three phases, each cluster was analyzed for candidate marker genes and excluded if the cluster met either of the following criteria. Clusters were considered low-quality if they had fewer than three significant markers relevant to cell type, particularly if they showed very low nGene (<100). Clusters were considered doublets if they had significant markers for multiple unrelated cell types and boxplots indicate they had a significant range of nGene.",
+   "section": "Methods — Clustering analysis"
+  }
+ ],
+ "open": [
+  "No anterior/posterior split of samples: Methods describe punches of the entire antero-posterior PVT pooled per sample; no per-sample or per-nucleus AP information is described.",
+  "Female sample collection is not described anywhere in Methods (number of animals per female sample, pooling, punch extent, chemistry, sequencing run). Methods still state four biological replicates; only the author response mentions the 7,501 female nuclei.",
+  "Whether DoubletFinder was run, and on which samples, is not stated (Methods describe cluster-level doublet exclusion only).",
+  "10x Chromium 3' chemistry version (v2/v3) is not stated.",
+  "Punch dimensions, coordinates, section thickness and AP range in mm are not given; only a sagittal schematic (Fig 1a).",
+  "Paper does not say which labels were deposited; per-nucleus PVT1-5 or phase-2 neuron-cluster labels are not mentioned as deposited.",
+  "Which phase-1 neuron clusters 'Neurons (1)...(8)' correspond to which phase-2 neuron clusters or regions (PVT/MD/IMD/BSTpr/Hb) is not stated.",
+  "Phase-2 has 9 neuron clusters but only 5 regional identities are named (PVT=clusters 0,2,3,4; MD, IMD, BSTpr, Hb); which cluster numbers are MD/IMD/BSTpr/Hb is not stated in text.",
+  "Whether the reported counts (9845 neurons, 5737 PVT nuclei, region counts) are male-only or include the female nuclei is not stated; Figure 2-figure supplement 1 shows 4067 PVT nuclei.",
+  "ISH (Figure 3) used male mice only (N=3); sex specificity of the spatial pattern is not tested. Sex differences were explicitly not examined.",
+  "ThalamoSeq integration does not state whether female nuclei were included."
+ ],
+ "data_vs_paper": [
+  "GEO metadata has 10 samples (4 male: CG5745_1, CG5745_2, CG6039_2, CG6978_3; 6 female: '1'..'6'); Methods describe four biological replicates and Figure 1b shows four samples (pre-revision text).",
+  "GEO Sex counts (Male 13002, Female 7501, total 20503) match the author response exactly.",
+  "GEO cluster.ids has 16 phase-1 clusters (Neurons (1)-(8), Astrocytes (1)/(2), Oligodendrocytes, Microglia, OPCs, Ependymal, Endothelial, Fibroblast), matching the Results 'sixteen clusters' on 20,503 nuclei; Figure 1c/d legends still describe 13,220 nuclei and 14 clusters (male-only, pre-revision).",
+  "GEO 13,002 male nuclei vs Figure 1c 13,220: the legend number differs from the deposited male count.",
+  "Results list eight cell-type names while saying 'seven major cell types'.",
+  "DF.classifications (DoubletFinder) is present for male nuclei only (NA for females); DoubletFinder is not mentioned in the paper.",
+  "PVT1-5 and phase-2 neuron clusters are not deposited; our labels were re-derived (research/thalamus/annotation_transfer/gao2023_pvt/derived/derivation_report.md).",
+  "Text gives 5737 PVT nuclei; Figure 2-figure supplement 1 legend gives 4067 PVT nuclei."
+ ],
+ "observation_selection": "Neither AP position nor anything other than sex is recorded per nucleus. The only observation-based split available in the deposit is Sex (whole-sample, by animal sex). AP subregion is not an observation: all samples are whole-AP PVT punches including surrounding regions; aPVT/pPVT assignment of PVT1-5 comes from ISH of marker genes, not from dissection."
+}

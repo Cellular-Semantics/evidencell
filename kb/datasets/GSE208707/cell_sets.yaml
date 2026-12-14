@@ -1,0 +1,110 @@
+dataset_id: GSE208707
+nodes:
+- id: gao2023_pvt_all
+  name: Gao 2023 PVT neurons (derived PVT1-5 pooled)
+  definition_basis: SELECTED_CELL_SET
+  species: &id001
+    id: NCBITaxon:10090
+    label: Mus musculus
+    name_in_source: mouse
+  cell_set:
+    kind: ANY_OF
+    dataset_accession: GEO:GSE208707
+    members:
+    - kind: LABEL
+      dataset_accession: GEO:GSE208707
+      labelset: derived_pvt
+      label: PVT1
+    - kind: LABEL
+      dataset_accession: GEO:GSE208707
+      labelset: derived_pvt
+      label: PVT2
+    - kind: LABEL
+      dataset_accession: GEO:GSE208707
+      labelset: derived_pvt
+      label: PVT3
+    - kind: LABEL
+      dataset_accession: GEO:GSE208707
+      labelset: derived_pvt
+      label: PVT4
+    - kind: LABEL
+      dataset_accession: GEO:GSE208707
+      labelset: derived_pvt
+      label: PVT5
+  label_origin: DERIVED_GROUPING
+  grouping_rationale:
+    basis:
+    - SOURCE_STATES_EQUIVALENT
+    sources:
+    - ref: PMID:36867023
+      method: PVT neurons are phase-2 clusters 0, 2, 3 and 4
+      scope: adult mouse PVT punches, 10x snRNA-seq
+      quote_key: 251021326_5d0d6920
+    notes: 'All five derived PVT labels: the PVT neuron set of the paper (quote 251021326_5d0d6920). Members
+      are DERIVED_FROM_EXPRESSION labels, so the grouping is too.'
+  runs:
+  - run_id: at_run_20261126_gao2023_pvt_pooled_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: PVT
+  notes: 5373 nuclei.
+- id: gao2023_apvt_biased
+  name: Gao 2023 aPVT-biased PVT neurons (derived PVT3+PVT4)
+  definition_basis: SELECTED_CELL_SET
+  species: *id001
+  cell_set:
+    kind: ANY_OF
+    dataset_accession: GEO:GSE208707
+    members:
+    - kind: LABEL
+      dataset_accession: GEO:GSE208707
+      labelset: derived_pvt
+      label: PVT3
+    - kind: LABEL
+      dataset_accession: GEO:GSE208707
+      labelset: derived_pvt
+      label: PVT4
+  label_origin: DERIVED_GROUPING
+  grouping_rationale:
+    basis:
+    - SOURCE_STATES_EQUIVALENT
+    sources: &id002
+    - ref: PMID:36867023
+      method: 'ISH: PVT1/2 posterior, PVT3/4 anterior-biased, PVT5 pan-PVT'
+      scope: adult mouse PVT punches, 10x snRNA-seq
+      quote_key: 251021326_639993d2
+    notes: The paper's anterior-biased pair (ISH, not per-nucleus position). Members are DERIVED_FROM_EXPRESSION
+      labels, so the grouping is too.
+  runs:
+  - run_id: at_run_20261126_gao2023_pvt_ap_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: aPVT-biased (PVT3+PVT4)
+  notes: 1966 nuclei.
+- id: gao2023_ppvt_biased
+  name: Gao 2023 pPVT-biased PVT neurons (derived PVT1+PVT2)
+  definition_basis: SELECTED_CELL_SET
+  species: *id001
+  cell_set:
+    kind: ANY_OF
+    dataset_accession: GEO:GSE208707
+    members:
+    - kind: LABEL
+      dataset_accession: GEO:GSE208707
+      labelset: derived_pvt
+      label: PVT1
+    - kind: LABEL
+      dataset_accession: GEO:GSE208707
+      labelset: derived_pvt
+      label: PVT2
+  label_origin: DERIVED_GROUPING
+  grouping_rationale:
+    basis:
+    - SOURCE_STATES_EQUIVALENT
+    sources: *id002
+    notes: The paper's posterior-biased pair (ISH, not per-nucleus position). Members are DERIVED_FROM_EXPRESSION
+      labels, so the grouping is too.
+  runs:
+  - run_id: at_run_20261126_gao2023_pvt_ap_mmc_wmbv1
+    kind: ANNOTATION_TRANSFER
+    source_label: pPVT-biased (PVT1+PVT2)
+  notes: 2325 nuclei.
+notes: Groupings of derived labels only; no observation sets exist for this dataset.

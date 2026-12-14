@@ -1,0 +1,18 @@
+run_id: at_run_20261204_gao2023_pvt_authorclusters_mmc_wmbv1
+parent_run: at_run_20261126_gao2023_pvt_pooled_mmc_wmbv1
+mmc_csv: kb/annotation_transfer_runs/at_run_20261126_gao2023_pvt_pooled_mmc_wmbv1/mmc_results.csv
+cells_tsv: research/thalamus/cellsets_20261204/cells/gao_cells.tsv.gz
+label_name: authorclusters
+label_rule: r["cluster.ids"]
+source_cluster_label: >
+  Gao et al. 2023 (PMID:36867023) neuron nuclei of GEO:GSE208707 labelled by the
+  deposited AUTHOR phase-1 cluster (metadata column cluster.ids, Neurons (1)-(8)).
+  Same 10,307 neuron nuclei as the parent run; non-neuronal nuclei were never mapped.
+caveats: >
+  (1) Purpose: a non-circular check of the derived PVT1-5 labels. Neurons (4)
+  holds 848 of 1,013 derived PVT3 nuclei and Neurons (2) 672 of 953 derived PVT4;
+  neither author label was made from the PVT3/PVT4 marker genes. (2) Phase-1
+  clusters mix PVT with neighbouring MD, IMD, Hb and BSTpr neurons (quote
+  251021326_7cba07a8), so a label's spread over targets partly reflects that
+  mixture. (3) Purity is within this dataset's neuron nuclei only. (4) 10x
+  nuclei mapped against a 10x-based atlas; see the parent run's caveats.

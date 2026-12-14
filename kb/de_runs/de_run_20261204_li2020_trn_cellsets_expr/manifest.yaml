@@ -1,0 +1,55 @@
+id: de_run_20261204_li2020_trn_cellsets_expr
+record_type: DifferentialExpressionRun
+kind: EXPRESSION_COMPARISON
+tool: evidencell local_de (scanpy 1.13.0)
+scope:
+  dataset_accession: GEO:GSE145273
+  n_cells: 1687
+  dataset_name: Li et al. 2020 TRN Pvalb+ nuclei (Smart-seq2 snRNA-seq)
+cell_sets:
+- id: spp1
+  kind: LABEL
+  labelset: Type
+  label: Spp1+
+  n_cells: 264
+- id: ecel1
+  kind: LABEL
+  labelset: Type
+  label: Ecel1+
+  n_cells: 212
+- id: dp
+  kind: LABEL
+  labelset: Type
+  label: DP
+  n_cells: 34
+- id: dn
+  kind: LABEL
+  labelset: Type
+  label: DN
+  n_cells: 160
+design: PAIRWISE
+comparisons:
+- {id: spp1_vs_ecel1, foreground: spp1, background: ecel1}
+- {id: spp1_vs_dp, foreground: spp1, background: dp}
+- {id: spp1_vs_dn, foreground: spp1, background: dn}
+- {id: ecel1_vs_spp1, foreground: ecel1, background: spp1}
+- {id: ecel1_vs_dp, foreground: ecel1, background: dp}
+- {id: ecel1_vs_dn, foreground: ecel1, background: dn}
+- {id: dp_vs_spp1, foreground: dp, background: spp1}
+- {id: dp_vs_ecel1, foreground: dp, background: ecel1}
+- {id: dp_vs_dn, foreground: dp, background: dn}
+- {id: dn_vs_spp1, foreground: dn, background: spp1}
+- {id: dn_vs_ecel1, foreground: dn, background: ecel1}
+- {id: dn_vs_dp, foreground: dn, background: dp}
+raw_calls:
+- file: raw/panel_spec.yaml
+  sha256: 4352dcb3d295d8c7607151602941eb040bdbf38a882e89c0476f0e0c891b92b5
+- file: raw/expression.json.gz
+  sha256: fdf49ff3c7bcb23945f9e7c785be58a0137705d9d173323925b52757fcf0fdcd
+genes_unresolved:
+- name_in_run: AF529169
+  reason: NO_MATCH
+- name_in_run: Speer8-ps1
+  reason: NO_NCBI_GENE
+retrieved_at: '2026-12-04T22:39:57+00:00'
+notes: 'sum_expr is the sum of the scaled values (per million) over the set''s cells; n_detected counts cells with a value > 0. Genes: the DE lists of de_run_20261204_li2020_trn_cellsets_de plus the requested markers. Genes resolved with the CCN20230722 gene table.'

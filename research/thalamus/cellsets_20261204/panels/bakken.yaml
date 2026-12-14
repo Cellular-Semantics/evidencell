@@ -1,0 +1,68 @@
+# Bakken et al. 2021 (PMID:34473054) mouse LGN, SMART-seq v4. Cluster sets are
+# descriptive; dissection-within-cluster sets are the tests (cluster held fixed).
+dataset_accession: "GEO:GSE182211"
+dataset_name: Bakken et al. 2021 mouse LGN, SMART-seq v4 (mouse cells only)
+taxon: "NCBITaxon:10090"
+gene_table: CCN20230722
+matrices:
+  - inputs/datasets/GSE182211_bakken2021/GSE182211_mouse_LGN_2021_exon-matrix.csv.gz
+  - inputs/datasets/GSE182211_bakken2021/GSE182211_mouse_LGN_2021_intron-matrix.csv.gz
+orientation: genes_by_cells
+metadata:
+  - {path: inputs/datasets/GSE182211_bakken2021/GSE182211_mouse_LGN_2021_metadata.csv.gz, cell_id_column: sample_name, origin: AUTHOR}
+drop_genes: ["^ERCC-"]
+scope_exclude:
+  - {labelset: cluster_label, label: Low Quality}
+rest_description: All other mouse cells of GSE182211 (2,114 cells), excluding the 73 labelled "Low Quality".
+limit_per_ranking: 50
+max_pvalue: 0.01
+cell_sets:
+  - {id: lgd, kind: LABEL, labelset: cluster_label, label: LGd}
+  - {id: lp, kind: LABEL, labelset: cluster_label, label: LP}
+  - {id: chrna1, kind: LABEL, labelset: cluster_label, label: Chrna1}
+  - {id: chrna2, kind: LABEL, labelset: cluster_label, label: Chrna2}
+  - {id: chrna3, kind: LABEL, labelset: cluster_label, label: Chrna3}
+  - {id: gaba1, kind: LABEL, labelset: cluster_label, label: GABA1}
+  - {id: gaba3, kind: LABEL, labelset: cluster_label, label: GABA3}
+  - {id: gaba4, kind: LABEL, labelset: cluster_label, label: GABA4}
+  - {id: gaba5, kind: LABEL, labelset: cluster_label, label: GABA5}
+  - {id: gaba6, kind: LABEL, labelset: cluster_label, label: GABA6}
+  - id: lgd_core
+    kind: FILTER
+    where: [{labelset: dissection_roi, label: dLGN - Core}, {labelset: cluster_label, label: LGd}]
+  - id: lgd_shell
+    kind: FILTER
+    where: [{labelset: dissection_roi, label: dLGN - Shell}, {labelset: cluster_label, label: LGd}]
+  - id: lp_lpdis
+    kind: FILTER
+    where: [{labelset: dissection_roi, label: LP}, {labelset: cluster_label, label: LP}]
+  - id: lp_dlgndis
+    kind: FILTER
+    where: [{labelset: cluster_label, label: LP}]
+    exclude: [lp_lpdis]
+  - id: gaba5_lgvdis
+    kind: FILTER
+    where: [{labelset: dissection_roi, label: LGv}, {labelset: cluster_label, label: GABA5}]
+  - id: gaba5_otherdis
+    kind: FILTER
+    where: [{labelset: cluster_label, label: GABA5}]
+    exclude: [gaba5_lgvdis]
+  - id: gaba6_lgvdis
+    kind: FILTER
+    where: [{labelset: dissection_roi, label: LGv}, {labelset: cluster_label, label: GABA6}]
+  - id: gaba6_otherdis
+    kind: FILTER
+    where: [{labelset: cluster_label, label: GABA6}]
+    exclude: [gaba6_lgvdis]
+vs_rest: [lgd, lp]
+pairwise:
+  - [lgd_core, lgd_shell]
+  - [gaba3, gaba4, gaba5, gaba6]
+  - [chrna1, chrna2, chrna3]
+comparisons:
+  - {foreground: lgd_shell, background: lp_lpdis}
+  - {foreground: lgd_core, background: lp_lpdis}
+  - {foreground: lp_dlgndis, background: lp_lpdis}
+  - {foreground: gaba5_otherdis, background: gaba5_lgvdis}
+  - {foreground: gaba6_otherdis, background: gaba6_lgvdis}
+  - {foreground: gaba1, background: gaba5}

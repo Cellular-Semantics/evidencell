@@ -1,0 +1,74 @@
+taxonomy_id: GSE145273
+taxonomy_level: CLUSTER
+taxonomy_rank: 0
+nodes:
+- id: GSE145273:Spp1+
+  name: Spp1+
+  taxonomy_id: GSE145273
+  taxonomy_level: CLUSTER
+  taxonomy_rank: 0
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+  species: &id001
+    id: NCBITaxon:10090
+    label: Mus musculus
+    name_in_source: mouse
+  definition_references:
+  - PMID:32699411
+  notes: '264 nuclei (SCP344 Type). Assigned by the authors from whether Spp1 or Ecel1 is expressed (quote
+    220696191_9b59d333), along a continuum with no discrete subtypes (quote 220696191_0771aa24): Spp1
+    and Ecel1 on these sets are circular. Spp1 on, Ecel1 off. FISH: TRN core (quote 220696191_4670cd19);
+    FO-projecting TRN cells are 85.7% Spp1+ in separate retrograde-bead animals (quote 220696191_6604c52c).'
+  parent_hierarchy:
+  - level: CLASS
+    name: TRN Pvalb+
+- id: GSE145273:Ecel1+
+  name: Ecel1+
+  taxonomy_id: GSE145273
+  taxonomy_level: CLUSTER
+  taxonomy_rank: 0
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+  species: *id001
+  definition_references:
+  - PMID:32699411
+  notes: '212 nuclei (SCP344 Type). Assigned by the authors from whether Spp1 or Ecel1 is expressed (quote
+    220696191_9b59d333), along a continuum with no discrete subtypes (quote 220696191_0771aa24): Spp1
+    and Ecel1 on these sets are circular. Ecel1 on, Spp1 off. FISH: TRN shell; HO-projecting TRN cells
+    are 86.0% Ecel1+ in separate animals (quote 220696191_6604c52c).'
+  parent_hierarchy:
+  - level: CLASS
+    name: TRN Pvalb+
+- id: GSE145273:DP
+  name: DP
+  taxonomy_id: GSE145273
+  taxonomy_level: CLUSTER
+  taxonomy_rank: 0
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+  species: *id001
+  definition_references:
+  - PMID:32699411
+  notes: '34 nuclei (SCP344 Type). Assigned by the authors from whether Spp1 or Ecel1 is expressed (quote
+    220696191_9b59d333), along a continuum with no discrete subtypes (quote 220696191_0771aa24): Spp1
+    and Ecel1 on these sets are circular. Both on. Intermediate on the gradient, intermingled in situ
+    (quotes 220696191_2010a401, _4670cd19). The DP/DN split counts are not in the paper.'
+  parent_hierarchy:
+  - level: CLASS
+    name: TRN Pvalb+
+- id: GSE145273:DN
+  name: DN
+  taxonomy_id: GSE145273
+  taxonomy_level: CLUSTER
+  taxonomy_rank: 0
+  definition_basis: PRIOR_TRANSCRIPTOMIC
+  label_origin: AUTHOR
+  species: *id001
+  definition_references:
+  - PMID:32699411
+  notes: '160 nuclei (SCP344 Type). Assigned by the authors from whether Spp1 or Ecel1 is expressed (quote
+    220696191_9b59d333), along a continuum with no discrete subtypes (quote 220696191_0771aa24): Spp1
+    and Ecel1 on these sets are circular. Both off. As DP.'
+  parent_hierarchy:
+  - level: CLASS
+    name: TRN Pvalb+

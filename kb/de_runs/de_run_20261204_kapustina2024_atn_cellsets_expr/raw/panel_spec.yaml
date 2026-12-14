@@ -1,0 +1,22 @@
+# Kapustina et al. 2024 (PMID:38427564) ATN. Labels re-derived by us from
+# expression (DERIVED_FROM_EXPRESSION): descriptive only, circular for the
+# genes used to derive them.
+dataset_accession: "GEO:GSE227627"
+dataset_name: Kapustina et al. 2024 anterior thalamus scRNA-seq
+taxon: "NCBITaxon:10090"
+gene_table: CCN20230722
+matrices:
+  - {path: inputs/datasets/GSE227627_kapustina2024/GSE227627_merged_counts.txt.gz, orientation: genes_by_cells, index_column: gene_name, drop_columns: [gene_id]}
+metadata:
+  - {path: inputs/datasets/GSE227627_kapustina2024/GSE227627_metadata.txt.gz, cell_id_column: identifier, columns: [source, animalId], origin: AUTHOR}
+  - {path: research/thalamus/cellsets_20261204/cells/kapustina_derived_labels.tsv.gz, cell_id_column: cell_id, origin: DERIVED_FROM_EXPRESSION,
+     notes: "labels_nuclei.json of at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1"}
+limit_per_ranking: 50
+max_pvalue: 0.01
+cell_sets:
+  - {id: ad, kind: LABEL, labelset: derived_nucleus, label: AD}
+  - {id: av, kind: LABEL, labelset: derived_nucleus, label: AV}
+  - {id: am, kind: LABEL, labelset: derived_nucleus, label: AM}
+  - {id: peri_atn, kind: LABEL, labelset: derived_nucleus, label: peri-ATN}
+pairwise:
+  - [ad, av, am]

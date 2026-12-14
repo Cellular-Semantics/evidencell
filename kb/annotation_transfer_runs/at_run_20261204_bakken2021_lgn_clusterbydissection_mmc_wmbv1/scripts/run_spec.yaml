@@ -1,0 +1,20 @@
+run_id: at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1
+parent_run: at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1
+mmc_csv: kb/annotation_transfer_runs/at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1/mmc_results.csv
+cells_tsv: research/thalamus/cellsets_20261204/cells/bakken_cells.tsv.gz
+label_name: clusterbydissection
+label_rule: >-
+  None if r.cluster_label == "Low Quality" else (r.cluster_label + (" | LGv dissection" if r.dissection_roi == "LGv" else " | LP dissection" if r.dissection_roi == "LP" else " | dLGN dissection") if r.cluster_label in ("GABA3", "GABA4", "GABA5", "GABA6", "LP") else r.cluster_label)
+source_cluster_label: >
+  Bakken et al. 2021 (PMID:34473054) mouse cells of GEO:GSE182211 labelled by
+  published cluster, with GABA3-6 and LP split by dissection_roi (dLGN core and
+  shell pooled as "dLGN dissection"). 'Low Quality' dropped (2,114 cells).
+caveats: >
+  (1) Purpose: observation within a cluster. Does where a GABA3-6 or LP cell was
+  dissected change where it lands in WMBv1? IGL has no dissection of its own; it
+  lies between dLGN and LGv, so IGL cells are expected in dLGN dissections.
+  (2) Dissection is per sample and leaky (quote 237389962_dbdd05c3). (3) Thin
+  sets: GABA4 | dLGN (2), GABA5 | LP (3), GABA6 | LGv (10), GABA3 | dLGN (11);
+  read their rows as counts, not rates. (4) Sibling labels of one cluster split
+  purity between them; compare coverage, and pool when the question is the
+  cluster. (5) Shares mmc_results.csv with the parent run.

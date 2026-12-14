@@ -1,0 +1,190 @@
+id: de_run_20261204_phillips2019_cellsets_de
+record_type: DifferentialExpressionRun
+kind: DIFFERENTIAL_EXPRESSION
+tool: evidencell local_de (scanpy 1.13.0 rank_genes_groups wilcoxon)
+scope:
+  dataset_accession: GEO:GSE133912
+  n_cells: 1952
+  dataset_name: Phillips et al. 2019 thalamic projection neurons (retrograde, single-cell)
+cell_sets:
+- id: som_1
+  kind: LABEL
+  labelset: cluster
+  label: Som_1
+  n_cells: 90
+- id: som_2
+  kind: LABEL
+  labelset: cluster
+  label: Som_2
+  n_cells: 132
+- id: som_3
+  kind: LABEL
+  labelset: cluster
+  label: Som_3
+  n_cells: 60
+- id: mot_2_lib1006
+  kind: FILTER
+  where:
+  - labelset: cluster
+    label: Mot_2
+  - labelset: date_lib
+    label: '2017-10-06'
+  resolved:
+    file: raw/cells_mot_2_lib1006.txt
+    sha256: bc3f74c9fd9839222796953a7482181e62c0a3dafc5789a2c878f7d8dbb4d1a6
+    n_cells: 97
+  n_cells: 97
+- id: somatosensory_lib1006
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Somatosensory
+  - labelset: date_lib
+    label: '2017-10-06'
+  resolved:
+    file: raw/cells_somatosensory_lib1006.txt
+    sha256: fb2d788a0f020b9147af04ea2cec13a1887e237cab0ccb3c9f62bfaea24d7680
+    n_cells: 282
+  n_cells: 282
+- id: motor_lib1006
+  kind: FILTER
+  where:
+  - labelset: Projection
+    label: Motor
+  - labelset: date_lib
+    label: '2017-10-06'
+  resolved:
+    file: raw/cells_motor_lib1006.txt
+    sha256: f6299b8689960af99dbc54107693edea16357236b7ca86b08c795343c253c692
+    n_cells: 165
+  n_cells: 165
+- id: vis_1
+  kind: FILTER
+  where:
+  - labelset: cluster
+    label: Vis_1
+  - labelset: date_lib
+    label: 2/21/2018
+  resolved:
+    file: raw/cells_vis_1.txt
+    sha256: 8d20e8d4c114d83d68f0553a5e47bd583b7db7ba0dd64036cd70eac6283fc321
+    n_cells: 89
+  n_cells: 89
+- id: vis_2
+  kind: FILTER
+  where:
+  - labelset: cluster
+    label: Vis_2
+  - labelset: date_lib
+    label: 2/21/2018
+  resolved:
+    file: raw/cells_vis_2.txt
+    sha256: 9d7c09c0ffec286579b37cfc4d16c4723436c6bc968dfa9cade578f7e983e8ad
+    n_cells: 184
+  n_cells: 184
+- id: vis_3
+  kind: FILTER
+  where:
+  - labelset: cluster
+    label: Vis_3
+  - labelset: date_lib
+    label: 2/21/2018
+  resolved:
+    file: raw/cells_vis_3.txt
+    sha256: ff6c521dbc63f410d042771978b1c2c88016e99b341e8564c22732116f4a867b
+    n_cells: 126
+  n_cells: 126
+design: CUSTOM
+comparisons:
+- {id: som_1_vs_som_2, foreground: som_1, background: som_2}
+- {id: som_1_vs_som_3, foreground: som_1, background: som_3}
+- {id: som_2_vs_som_1, foreground: som_2, background: som_1}
+- {id: som_2_vs_som_3, foreground: som_2, background: som_3}
+- {id: som_3_vs_som_1, foreground: som_3, background: som_1}
+- {id: som_3_vs_som_2, foreground: som_3, background: som_2}
+- {id: vis_1_vs_vis_2, foreground: vis_1, background: vis_2}
+- {id: vis_1_vs_vis_3, foreground: vis_1, background: vis_3}
+- {id: vis_2_vs_vis_1, foreground: vis_2, background: vis_1}
+- {id: vis_2_vs_vis_3, foreground: vis_2, background: vis_3}
+- {id: vis_3_vs_vis_1, foreground: vis_3, background: vis_1}
+- {id: vis_3_vs_vis_2, foreground: vis_3, background: vis_2}
+- {id: som_2_vs_mot_2_lib1006, foreground: som_2, background: mot_2_lib1006}
+- {id: somatosensory_lib1006_vs_motor_lib1006, foreground: somatosensory_lib1006, background: motor_lib1006}
+parameters:
+  rankings_fetched:
+  - SCORE
+  - LOG_FOLD_CHANGE
+  limit_per_ranking: 50
+  max_pvalue: 0.01
+raw_calls:
+- file: raw/panel_spec.yaml
+  sha256: 4c42b0ae7779ae5fa987aa0acdbde2928dcbeeeafbbf2faf15567a75ba1d4a12
+- file: raw/de_som_1_vs_som_2.json.gz
+  sha256: 3059b62071793b84088bc6a412639eb23f8c78c9ccfe2075ef132f2712fb2c01
+- file: raw/de_som_1_vs_som_3.json.gz
+  sha256: 22fd3d311b23709c529de7bfc95051b8b52dab5a55431982926d74f69ac1695d
+- file: raw/de_som_2_vs_som_1.json.gz
+  sha256: 962795ccb66286256b50f38fa988d234e371ecd2302f128538180aa734f20694
+- file: raw/de_som_2_vs_som_3.json.gz
+  sha256: a0e75c09d1dae420b2ac68f37d566e08c618d553d67399931ecb8e012a5bd21d
+- file: raw/de_som_3_vs_som_1.json.gz
+  sha256: b4ae52129a9c5798f55dbedbc96668f5f3056ef192807c000cb1fc4effb1f9bb
+- file: raw/de_som_3_vs_som_2.json.gz
+  sha256: a43482ef06dc44578ec07f76803ecd6172ec754dbf3207d97a855dd583a3b2cd
+- file: raw/de_vis_1_vs_vis_2.json.gz
+  sha256: a9e3c4412fc195b9b1c58570a2eb9dbad5a4998080b2c18ba840ded4fafa13df
+- file: raw/de_vis_1_vs_vis_3.json.gz
+  sha256: 2f32f58c71d81815e5d9569493f638aa7af8f01a728092b5227b2dc59de69c63
+- file: raw/de_vis_2_vs_vis_1.json.gz
+  sha256: 1628347208d7b0dfbd0f4e657ac7bfcf4d1e3dcd2882f61617265a1253228647
+- file: raw/de_vis_2_vs_vis_3.json.gz
+  sha256: 0e51ec6fb2ca812170a23f6a8f678795792ed9d4f87c26f0531c37c90ee9bdef
+- file: raw/de_vis_3_vs_vis_1.json.gz
+  sha256: 6ad89f3e2ffdb3a89b9d6d273432594f85818459bfbf69e2c87e7e5f85dc8878
+- file: raw/de_vis_3_vs_vis_2.json.gz
+  sha256: e656ffccde0ae1eb295f7b57fbd05e872b1e1a2ad25ef431cb4408ed247f8176
+- file: raw/de_som_2_vs_mot_2_lib1006.json.gz
+  sha256: e0dae14e195c841a698be5932120a945ec649131469a60750dee5c77b69abae7
+- file: raw/de_somatosensory_lib1006_vs_motor_lib1006.json.gz
+  sha256: 82604b465d9b83d536d6fc3e42fce638f3c6360405488f2b969fcd51b41a7703
+- file: raw/cells_mot_2_lib1006.txt
+  sha256: bc3f74c9fd9839222796953a7482181e62c0a3dafc5789a2c878f7d8dbb4d1a6
+- file: raw/cells_somatosensory_lib1006.txt
+  sha256: fb2d788a0f020b9147af04ea2cec13a1887e237cab0ccb3c9f62bfaea24d7680
+- file: raw/cells_motor_lib1006.txt
+  sha256: f6299b8689960af99dbc54107693edea16357236b7ca86b08c795343c253c692
+- file: raw/cells_vis_1.txt
+  sha256: 8d20e8d4c114d83d68f0553a5e47bd583b7db7ba0dd64036cd70eac6283fc321
+- file: raw/cells_vis_2.txt
+  sha256: 9d7c09c0ffec286579b37cfc4d16c4723436c6bc968dfa9cade578f7e983e8ad
+- file: raw/cells_vis_3.txt
+  sha256: ff6c521dbc63f410d042771978b1c2c88016e99b341e8564c22732116f4a867b
+genes_unresolved:
+- name_in_run: AC149090.1
+  reason: NO_MATCH
+- name_in_run: Aim1
+  reason: AMBIGUOUS
+- name_in_run: B230209E15Rik
+  reason: NO_NCBI_GENE
+- name_in_run: C130073E24Rik
+  reason: NO_NCBI_GENE
+- name_in_run: Gm42692
+  reason: NO_MATCH
+- name_in_run: Gm42772
+  reason: NO_MATCH
+- name_in_run: Gm44644
+  reason: NO_NCBI_GENE
+- name_in_run: Gm44898
+  reason: NO_MATCH
+- name_in_run: Gm5514
+  reason: NO_MATCH
+- name_in_run: Lhfp
+  reason: AMBIGUOUS
+- name_in_run: Muc3a
+  reason: NO_NCBI_GENE
+- name_in_run: RP23-137I3.2
+  reason: NO_MATCH
+- name_in_run: RP23-203P12.5
+  reason: NO_MATCH
+retrieved_at: '2026-12-04T22:34:36+00:00'
+notes: Genes resolved with the CCN20230722 gene table.

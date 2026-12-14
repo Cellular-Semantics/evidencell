@@ -1,0 +1,25 @@
+# Gao et al. 2023 (PMID:36867023) PVT snRNA-seq. Neurons (2)/(4) are AUTHOR
+# phase-1 clusters; PVT3/PVT4 are our DERIVED_FROM_EXPRESSION labels (circular
+# for the published PVT markers used to assign them).
+dataset_accession: "GEO:GSE208707"
+dataset_name: Gao et al. 2023 PVT snRNA-seq (10x)
+taxon: "NCBITaxon:10090"
+gene_table: CCN20230722
+matrices:
+  - {path: inputs/datasets/GSE208707_gao2023/GSE208707_allnuclei_matrix.mtx.gz, format: mtx,
+     barcodes: inputs/datasets/GSE208707_gao2023/GSE208707_allnuclei_barcodes.tsv.gz,
+     genes: inputs/datasets/GSE208707_gao2023/GSE208707_allnuclei_genes.tsv.gz, gene_column: 1}
+metadata:
+  - {path: inputs/datasets/GSE208707_gao2023/GSE208707_allnuclei_metadata.csv.gz, columns: [cluster.ids, Sex, sample], origin: AUTHOR}
+  - {path: research/thalamus/cellsets_20261204/cells/gao_derived_labels.tsv.gz, cell_id_column: cell_id, origin: DERIVED_FROM_EXPRESSION,
+     notes: "labels_pvt_clusters.json of at_run_20261126_gao2023_pvt_cluster_mmc_wmbv1"}
+limit_per_ranking: 50
+max_pvalue: 0.01
+cell_sets:
+  - {id: n2, kind: LABEL, labelset: cluster.ids, label: Neurons (2)}
+  - {id: n4, kind: LABEL, labelset: cluster.ids, label: Neurons (4)}
+  - {id: pvt3, kind: LABEL, labelset: derived_pvt, label: PVT3}
+  - {id: pvt4, kind: LABEL, labelset: derived_pvt, label: PVT4}
+pairwise:
+  - [n2, n4]
+  - [pvt3, pvt4]

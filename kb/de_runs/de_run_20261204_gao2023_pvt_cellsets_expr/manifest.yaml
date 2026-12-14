@@ -1,0 +1,115 @@
+id: de_run_20261204_gao2023_pvt_cellsets_expr
+record_type: DifferentialExpressionRun
+kind: EXPRESSION_COMPARISON
+tool: evidencell local_de (scanpy 1.13.0)
+scope:
+  dataset_accession: GEO:GSE208707
+  n_cells: 20503
+  dataset_name: Gao et al. 2023 PVT snRNA-seq (10x)
+cell_sets:
+- id: n2
+  kind: LABEL
+  labelset: cluster.ids
+  label: Neurons (2)
+  n_cells: 1664
+- id: n4
+  kind: LABEL
+  labelset: cluster.ids
+  label: Neurons (4)
+  n_cells: 1064
+- id: pvt3
+  kind: LABEL
+  labelset: derived_pvt
+  label: PVT3
+  n_cells: 1013
+- id: pvt4
+  kind: LABEL
+  labelset: derived_pvt
+  label: PVT4
+  n_cells: 953
+design: CUSTOM
+comparisons:
+- {id: n2_vs_n4, foreground: n2, background: n4}
+- {id: n4_vs_n2, foreground: n4, background: n2}
+- {id: pvt3_vs_pvt4, foreground: pvt3, background: pvt4}
+- {id: pvt4_vs_pvt3, foreground: pvt4, background: pvt3}
+raw_calls:
+- file: raw/panel_spec.yaml
+  sha256: 028fe46a681f914bddb78a7eb10cca32f5a03e88b147ed27b3c3967b298af98b
+- file: raw/expression.json.gz
+  sha256: 31ff79afca7c20032b9e6a8a46ef5b081d56572dd388f7904a9781ebb0fc7571
+genes_unresolved:
+- name_in_run: 2310002F09Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 2610027F03Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 4921539H07Rik
+  reason: NO_NCBI_GENE
+- name_in_run: 4930488N15Rik
+  reason: NO_NCBI_GENE
+- name_in_run: A830012C17Rik
+  reason: NO_NCBI_GENE
+- name_in_run: AC116769.1
+  reason: NO_MATCH
+- name_in_run: AC123724.1
+  reason: NO_MATCH
+- name_in_run: AC134560.1
+  reason: NO_MATCH
+- name_in_run: D030055H07Rik
+  reason: NO_NCBI_GENE
+- name_in_run: Dnah2os
+  reason: NO_NCBI_GENE
+- name_in_run: Gm12198
+  reason: NO_NCBI_GENE
+- name_in_run: Gm13403
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15234
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15398
+  reason: NO_NCBI_GENE
+- name_in_run: Gm15870
+  reason: NO_NCBI_GENE
+- name_in_run: Gm16701
+  reason: NO_NCBI_GENE
+- name_in_run: Gm19276
+  reason: NO_NCBI_GENE
+- name_in_run: Gm20535
+  reason: NO_NCBI_GENE
+- name_in_run: Gm26778
+  reason: NO_MATCH
+- name_in_run: Gm28905
+  reason: NO_NCBI_GENE
+- name_in_run: Gm29543
+  reason: NO_NCBI_GENE
+- name_in_run: Gm32647
+  reason: NO_NCBI_GENE
+- name_in_run: Gm36363
+  reason: NO_NCBI_GENE
+- name_in_run: Gm40055
+  reason: NO_NCBI_GENE
+- name_in_run: Gm42711
+  reason: NO_NCBI_GENE
+- name_in_run: Gm44079
+  reason: NO_NCBI_GENE
+- name_in_run: Gm44617
+  reason: NO_NCBI_GENE
+- name_in_run: Gm44618
+  reason: NO_NCBI_GENE
+- name_in_run: Gm45346
+  reason: NO_NCBI_GENE
+- name_in_run: Gm46563
+  reason: NO_NCBI_GENE
+- name_in_run: Gm48140
+  reason: NO_NCBI_GENE
+- name_in_run: Gm48485
+  reason: NO_MATCH
+- name_in_run: Gm5784
+  reason: NO_NCBI_GENE
+- name_in_run: Lhfp
+  reason: AMBIGUOUS
+- name_in_run: Mrgpra6
+  reason: NO_NCBI_GENE
+- name_in_run: Runx2os1
+  reason: NO_NCBI_GENE
+retrieved_at: '2026-12-04T22:39:15+00:00'
+notes: 'sum_expr is the sum of the scaled values (per million) over the set''s cells; n_detected counts cells with a value > 0. Genes: the DE lists of de_run_20261204_gao2023_pvt_cellsets_de plus the requested markers. Genes resolved with the CCN20230722 gene table.'

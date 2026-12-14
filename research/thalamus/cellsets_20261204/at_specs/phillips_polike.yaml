@@ -1,0 +1,19 @@
+run_id: at_run_20261204_phillips2019_polike_mmc_wmbv1
+parent_run: at_run_20261115_phillips2019_projection_mmc_wmbv1
+mmc_csv: kb/annotation_transfer_runs/at_run_20261115_phillips2019_projection_mmc_wmbv1/mmc_results.csv
+cells_tsv: research/thalamus/cellsets_20261204/cells/phillips_cells.tsv.gz
+label_name: polike
+label_rule: >-
+  None if r.is_ODC == "1" else ("Som_2+Mot_2 (Po-like, pooled)" if r.cluster in ("Som_2", "Mot_2") else r.cluster)
+source_cluster_label: >
+  Phillips et al. 2019 (PMID:31527803) cells of GEO:GSE133912 labelled by
+  per-projection cluster, with Som_2 and Mot_2 pooled. 1,952 cells (is_ODC removed).
+caveats: >
+  (1) FROM_RESULTS pooling: Som_2 (S1-projecting) and Mot_2 (M1-projecting) were
+  pooled because both land mainly on WMBv1 2663 TH Prkcd Grin2c Glut_6 (MERFISH:
+  Posterior complex 0.68) in at_run_20261115_phillips2019_syscluster_mmc_wmbv1.
+  Read the pooled row beside the members' rows in that run, never alone.
+  (2) Purity counts the other 15 clusters as off-target; Som_2 and Mot_2 were
+  each the main other contributor to 2663, so pooling raises purity by
+  construction. (3) Batch: Som_2 is all 2017-10-06; Mot_2 is 97/152 2017-10-06,
+  40 2/21/2018, 12 2017-06-12, 3 NA. (4) Shares mmc_results.csv with the parent run.

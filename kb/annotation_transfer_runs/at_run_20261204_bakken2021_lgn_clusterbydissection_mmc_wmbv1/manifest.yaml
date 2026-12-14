@@ -1,0 +1,51 @@
+id: at_run_20261204_bakken2021_lgn_clusterbydissection_mmc_wmbv1
+record_type: AnnotationTransferRun
+source_dataset_accession: GEO:GSE182211
+source_cluster_label: 'Bakken et al. 2021 (PMID:34473054) mouse cells of GEO:GSE182211 labelled by published
+  cluster, with GABA3-6 and LP split by dissection_roi (dLGN core and shell pooled as "dLGN dissection").
+  ''Low Quality'' dropped (2,114 cells). Labels (cells): LGd (1012), Chrna2 (252), LP | LP dissection
+  (155), Chrna1 (146), GABA6 | dLGN dissection (72), GABA5 | LGv dissection (65), GABA5 | dLGN dissection
+  (58), GABA1 (54), Chrna3 (54), Oligo1 (53), LP | dLGN dissection (38), GABA3 | LGv dissection (31),
+  Oligo2 (28), GABA2 (26), GABA4 | LGv dissection (17), LGv (15), Oligo3 (12), GABA3 | dLGN dissection
+  (11), GABA6 | LGv dissection (10), GABA5 | LP dissection (3), GABA4 | dLGN dissection (2).'
+source_species: NCBITaxon:10090
+target_atlas: WMBv1
+target_taxonomy_id: CCN20230722
+target_species: NCBITaxon:10090
+method: 'Re-score of the MapMyCells output of at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1 (kb/annotation_transfer_runs/at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1/mmc_results.csv)
+  on new labels with `just at-score` (bootstrap 0.8). No new mapping. Parent method: MapMyCells local
+  (cell_type_mapper v1.7.5, hierarchical, default parameters, raw normalization, 100 bootstrap iterations)
+  via `annotation-transfer map-local`. Query counts = exon + intron read counts per gene (the paper''s
+  quantification), raw integer SMART-seq v4 read counts, not UMIs. Gene symbols remapped to Ensembl IDs
+  with conf/gene_mapping_CCN20230722.tsv (22,304 of 45,768 symbols mapped to unique Ensembl IDs). 73 "Low
+  Quality" cells removed -> 2,114 cells. F1 scored with `annotation-transfer score` at bootstrap threshold
+  0.8 against labels_cluster.json. Cells passing the threshold: class 2112, subclass 2111, supertype 2024,
+  cluster 1943.'
+tool_version: cell_type_mapper v1.7.5
+code_reference: https://github.com/AllenInstitute/cell_type_mapper
+bootstrap_threshold: 0.8
+n_cells_total: 2187
+n_cells_after_filter: 2114
+atlas:
+  taxonomy_id: CCN20230722
+  pseudobulk_source: conf/mapmycells/CCN20230722/precomputed_stats.h5
+  sha256: b21ca985652fb25f9608f99005139a40757133a76fbe845ae5b175c5c26a447b
+script:
+  relpath: scripts/make_at_run.py
+  python_version: '>=3.12'
+  packages:
+  - pandas
+  - pyyaml
+  git_repo_url: https://github.com/Cellular-Semantics/evidencell
+  git_commit: branch content/thalamus-cell-sets (2026-12-04)
+output:
+  relpath: f1_matrix.csv
+  format: csv
+caveats: '(1) Purpose: observation within a cluster. Does where a GABA3-6 or LP cell was dissected change
+  where it lands in WMBv1? IGL has no dissection of its own; it lies between dLGN and LGv, so IGL cells
+  are expected in dLGN dissections. (2) Dissection is per sample and leaky (quote 237389962_dbdd05c3).
+  (3) Thin sets: GABA4 | dLGN (2), GABA5 | LP (3), GABA6 | LGv (10), GABA3 | dLGN (11); read their rows
+  as counts, not rates. (4) Sibling labels of one cluster split purity between them; compare coverage,
+  and pool when the question is the cluster. (5) Shares mmc_results.csv with the parent run.'
+metadata: parent_run=at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1; mmc_results=kb/annotation_transfer_runs/at_run_20261117_bakken2021_lgn_cluster_mmc_wmbv1/mmc_results.csv;
+  labels=labels_clusterbydissection.json; label_distribution=label_distribution.tsv; spec=scripts/run_spec.yaml

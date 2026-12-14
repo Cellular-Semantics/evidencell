@@ -1,0 +1,51 @@
+id: GSE227627
+record_type: Dataset
+accessions:
+- GEO:GSE227627
+describing_paper: PMID:38427564
+authors:
+- Mariya Kapustina
+- et al.
+year: 2024
+title: The cell-type-specific spatial organization of the anterior thalamic nuclei of the mouse brain
+assay: plate-based single-cell RNA-seq (chemistry not retrievable this session)
+species: NCBITaxon:10090
+n_cells: 1344
+labelsets:
+- name: derived_nucleus
+  kind: CLUSTER
+  origin: DERIVED_FROM_EXPRESSION
+  taxonomy_id: GSE227627
+  meaning: Our AD / AV / AM / peri-ATN labels for 697 neurons.
+  sources:
+  - ref: PMID:38427564
+    method: scRNA-seq clusters 1-4 and their markers
+    scope: adult mouse anterior thalamus, plate scRNA-seq
+    quote_key: 268122794_126cc313
+  - ref: PMID:38427564
+    method: 696 neurons kept after QC
+    scope: adult mouse anterior thalamus, plate scRNA-seq
+    quote_key: 268122794_693c5e10
+  notes: 'Not a GEO column: labels_nuclei.json in at_run_20261202_kapustina2024_atn_nuclei_mmc_wmbv1.
+    215 further cells of the AT run''s 912 are unlabelled.'
+- name: source
+  kind: TECHNICAL
+  meaning: Plate and collection date ('Mark_Anterior Thalamus_MMDDYY_n'), plus control wells (qRNA, ERCC,
+    blank).
+- name: animalId
+  kind: TECHNICAL
+  meaning: Animal (1, 2, 3; -1 for control wells).
+  notes: Each animal matches one collection date with 9 exceptions; number and sex of animals not retrievable
+    from the text this session.
+data_files:
+- relpath: inputs/datasets/GSE227627_kapustina2024/GSE227627_merged_counts.txt.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE227nnn/GSE227627/suppl/GSE227627_merged_counts.txt.gz
+  keyed_by: gene_name
+- relpath: inputs/datasets/GSE227627_kapustina2024/GSE227627_metadata.txt.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE227nnn/GSE227627/suppl/GSE227627_metadata.txt.gz
+  keyed_by: cell
+scope_note: 'No per-cell observation: one ATN dissection, no cluster column. Our derived labels: GSE227627.
+  No cell-set nodes.'
+notes: 'GEO 1,344 wells (incl. control wells); the paper keeps 696 neurons after QC, our labels cover
+  697; the AT run''s 912 include non-neurons. Methods text (dissection boundaries, collection, chemistry)
+  could not be retrieved: the paper is not in Europe PMC full text and the PDF is outside this clone.'
