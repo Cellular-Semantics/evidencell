@@ -1,0 +1,475 @@
+{
+  "classical_node_id": "pevn_onecut3_nmur2_dopamine_neuron",
+  "classical_node_name": "Onecut3/Nmur2-expressing medio-posterior periventricular (A14) dopamine neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 0,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {
+    "enzymatically active TH phosphorylated at residue Ser40": "NO_GENE_ID"
+  },
+  "gene_resolution": {
+    "Onecut3": {
+      "method": "PINNED_ID",
+      "symbol": "Onecut3",
+      "ncbi_gene_id": "NCBIGene:246086"
+    },
+    "Nmur2": {
+      "method": "PINNED_ID",
+      "symbol": "Nmur2",
+      "ncbi_gene_id": "NCBIGene:216749"
+    },
+    "Slc6a3": {
+      "method": "PINNED_ID",
+      "symbol": "Slc6a3",
+      "ncbi_gene_id": "NCBIGene:13162"
+    },
+    "TH": {
+      "method": "PINNED_ID",
+      "symbol": "Th",
+      "ncbi_gene_id": "NCBIGene:21823"
+    },
+    "enzymatically active TH phosphorylated at residue Ser40": {
+      "method": "NO_GENE_ID",
+      "symbol": null,
+      "ncbi_gene_id": null
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_CLUS_5066",
+      "label": "5066 MV Nr4a2 Gly-Gaba_1",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Dopa",
+      "parent_id": "CS20230722_SUPT_1127",
+      "male_female_ratio": 0.25,
+      "discovery_score": {
+        "score": 6,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 6,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "nt_type=dopamine"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Onecut3",
+            "val": 0.183884928233519,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.964
+              }
+            ]
+          },
+          {
+            "gene": "Nmur2",
+            "val": 1.82936300635598,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.954
+              }
+            ]
+          },
+          {
+            "gene": "Slc6a3",
+            "val": 0.432204365931922,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.722
+              }
+            ]
+          },
+          {
+            "gene": "TH",
+            "val": 6.36417694104186,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.732
+              }
+            ]
+          }
+        ]
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_1572",
+      "label": "1572 ARH-PVi Six6 Dopa-Gaba_2",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Dopa",
+      "parent_id": "CS20230722_SUPT_0428",
+      "male_female_ratio": 3.76,
+      "discovery_score": {
+        "score": 6,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 6,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "nt_type=dopamine"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Onecut3",
+            "val": 7.62296775314669,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.995
+              }
+            ]
+          },
+          {
+            "gene": "Nmur2",
+            "val": 7.04462493848872,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.995
+              }
+            ]
+          },
+          {
+            "gene": "Slc6a3",
+            "val": 7.39956929898582,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.851
+              }
+            ]
+          },
+          {
+            "gene": "TH",
+            "val": 7.7824343490869,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.804
+              }
+            ]
+          }
+        ]
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_3346",
+      "label": "3346 CUN-PPN Evx2 Meis2 Glut_4",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Dopa",
+      "parent_id": "CS20230722_SUPT_0779",
+      "male_female_ratio": 1.13,
+      "discovery_score": {
+        "score": 6,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 6,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "nt_type=dopamine"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Onecut3",
+            "val": 4.02685340506975,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.985
+              }
+            ]
+          },
+          {
+            "gene": "Nmur2",
+            "val": 2.21441366413021,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.964
+              }
+            ]
+          },
+          {
+            "gene": "Slc6a3",
+            "val": 1.44214196624715,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.763
+              }
+            ]
+          },
+          {
+            "gene": "TH",
+            "val": 6.40794084776022,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.737
+              }
+            ]
+          }
+        ]
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_1729",
+      "label": "1729 ZI Pax6 Gaba_2",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Dopa",
+      "parent_id": "CS20230722_SUPT_0460",
+      "male_female_ratio": 1.63,
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 6,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "nt_type=dopamine"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Onecut3",
+            "val": 3.3345511518086,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.979
+              }
+            ]
+          },
+          {
+            "gene": "Nmur2",
+            "val": 0.760672990738078,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.871
+              }
+            ]
+          },
+          {
+            "gene": "Slc6a3",
+            "val": 0.90734885469973,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.747
+              }
+            ]
+          },
+          {
+            "gene": "TH",
+            "val": 8.32998696909395,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.845
+              }
+            ]
+          }
+        ]
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_3353",
+      "label": "3353 PAG Tcf24 Glut_1",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Dopa",
+      "parent_id": "CS20230722_SUPT_0782",
+      "male_female_ratio": 0.69,
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 6,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "nt_type=dopamine"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Onecut3",
+            "val": 5.01890895454463,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.99
+              }
+            ]
+          },
+          {
+            "gene": "Nmur2",
+            "val": 0.476687394401736,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.82
+              }
+            ]
+          },
+          {
+            "gene": "Slc6a3",
+            "val": 0.188884297727126,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.696
+              }
+            ]
+          },
+          {
+            "gene": "TH",
+            "val": 8.51716618070288,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.861
+              }
+            ]
+          }
+        ]
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}

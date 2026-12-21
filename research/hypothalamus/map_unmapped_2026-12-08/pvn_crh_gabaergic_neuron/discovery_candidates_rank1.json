@@ -1,0 +1,516 @@
+{
+  "classical_node_id": "pvn_crh_gabaergic_neuron",
+  "classical_node_name": "GABAergic (Gad2+) CRH neuron of the paraventricular hypothalamic nucleus",
+  "taxonomy_id": "CCN20230722",
+  "rank": 1,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "Crh": {
+      "method": "PINNED_ID",
+      "symbol": "Crh",
+      "ncbi_gene_id": "NCBIGene:12918"
+    },
+    "Gad2": {
+      "method": "PINNED_ID",
+      "symbol": "Gad2",
+      "ncbi_gene_id": "NCBIGene:14417"
+    },
+    "neurotensinergic": {
+      "method": "PINNED_ID",
+      "symbol": "Nts",
+      "ncbi_gene_id": "NCBIGene:67405"
+    },
+    "CRH": {
+      "method": "PINNED_ID",
+      "symbol": "Crh",
+      "ncbi_gene_id": "NCBIGene:12918"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUPT_0397",
+      "label": "0397 SI-MPO-LPO Lhx8 Gaba_2",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_085",
+      "discovery_score": {
+        "score": 8,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 8,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:38",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Crh",
+            "val": 4.62361209730445,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 1.897,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.985
+              }
+            ],
+            "coverage": 0.9
+          },
+          {
+            "gene": "Gad2",
+            "val": 10.140145920862661,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.597
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "neurotensinergic",
+            "val": 5.379281262748643,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.955
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "CRH",
+            "val": 4.62361209730445,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 1.897,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.985
+              }
+            ],
+            "coverage": 0.9
+          }
+        ],
+        "region_fraction": 0.008,
+        "region_fraction_100um": 0.025,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0586",
+      "label": "0586 PVH-SO-PVa Otp Glut_2",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_133",
+      "discovery_score": {
+        "score": 8,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 8,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:38",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Crh",
+            "val": 0.796489528666089,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 1.633,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.955
+              }
+            ],
+            "coverage": 0.667
+          },
+          {
+            "gene": "Gad2",
+            "val": 4.924220968666057,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.045
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "neurotensinergic",
+            "val": 0.4980618098541734,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.816,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.776
+              }
+            ],
+            "coverage": 0.667
+          },
+          {
+            "gene": "CRH",
+            "val": 0.796489528666089,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 1.633,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.955
+              }
+            ],
+            "coverage": 0.667
+          }
+        ],
+        "region_fraction": 0.361,
+        "region_fraction_100um": 0.61,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "Gad2",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 4.924,
+          "sibling_pct": 0.917
+        },
+        {
+          "gene": "neurotensinergic",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 0.498,
+          "sibling_pct": 0.917
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0407",
+      "label": "0407 MPN-MPO-LPO Lhx6 Zfhx3 Gaba_1",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_087",
+      "discovery_score": {
+        "score": 7,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 8,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:38",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Crh",
+            "val": 0.9844998371480917,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.97
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Gad2",
+            "val": 10.087887329643374,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.493
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "neurotensinergic",
+            "val": 0.22813979326952785,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.448
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "CRH",
+            "val": 0.9844998371480917,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.97
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.03,
+        "region_fraction_100um": 0.056,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0574",
+      "label": "0574 LHA-AHN-PVH Otp Trh Glut_1",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_131",
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 8,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:38",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Crh",
+            "val": 0.6774700785543958,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.925
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Gad2",
+            "val": 4.160505820643008,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.03
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "neurotensinergic",
+            "val": 0.5396827576644014,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.791
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "CRH",
+            "val": 0.6774700785543958,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.925
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.027,
+        "region_fraction_100um": 0.078,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0484",
+      "label": "0484 PVpo-VMPO-MPN Hmx2 Gaba_3",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_106",
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 8,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:38",
+              "nt_type=GABAergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "Crh",
+            "val": 0.12801830473752535,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.707,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.716
+              }
+            ],
+            "coverage": 0.5
+          },
+          {
+            "gene": "Gad2",
+            "val": 10.048925914531997,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.478
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "neurotensinergic",
+            "val": 0.8611596623147739,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.836
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "CRH",
+            "val": 0.12801830473752535,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.707,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.716
+              }
+            ],
+            "coverage": 0.5
+          }
+        ],
+        "region_fraction": 0.088,
+        "region_fraction_100um": 0.134,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}

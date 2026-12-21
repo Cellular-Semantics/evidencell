@@ -1,0 +1,20 @@
+uv run python -m evidencell.taxonomy_db find-candidates kb/graphs/immature_neurons/ob_neuroblast.yaml ob_neuroblast CCN20230722 0 5
+  Loaded expression for 2 gene(s) from precomputed_stats_ABC_revision_230821.h5 into the taxonomy DB cache
+  Expression: 5/6 queried gene(s) measured in precomputed_stats_ABC_revision_230821.h5
+  NOT MEASURED (score 0): PSA-NCAM (NO_GENE_ID) — to give a marker its gene, see docs/marker_gene_ids.md; NO_GENE_ID markers that name no single gene (glycoform, PTM, gene family) stay unmeasured
+  WARNING: UBERON:0004922 (subventricular zone (SVZ) / rostral migratory stream (RMS) / olfactory bulb) has no MBA mapping — skipped
+Classical node: ob_neuroblast (Olfactory Bulb Neuroblast / Immature Interneuron)
+  NT type: GABAergic (terminal interneuron fate)
+  Markers (defining + neuropeptides): ['DCX', 'PSA-NCAM', 'TuJ1', 'Nestin']
+  Negative markers: ['GFAP', 'vimentin']
+  Soma locations: ['UBERON:0004922']
+  Resolved MBA IDs: []
+  Query rank: 0
+  Taxonomy: CCN20230722
+  AT signal: no at_source_sets on node (proceeding without AT scoring)
+  Marker discrepancies (metadata lists vs expression; not scored):
+    CS20230722_CLUS_0614 (0614 OB-STR-CTX Inh IMN_4): no metadata/expression discrepancies
+    CS20230722_CLUS_0570 (0570 OB-out Frmd7 Gaba_1): expressed-not-listed: DCX
+    CS20230722_CLUS_0579 (0579 OB-mi Frmd7 Gaba_1): no metadata/expression discrepancies
+    CS20230722_CLUS_0580 (0580 OB-mi Frmd7 Gaba_1): no metadata/expression discrepancies
+    CS20230722_CLUS_0569 (0569 OB-out Frmd7 Gaba_1): no metadata/expression discrepancies

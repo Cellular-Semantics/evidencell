@@ -1,0 +1,504 @@
+{
+  "classical_node_id": "dmh_compact_refeeding_neuron",
+  "classical_node_name": "Refeeding-activated neuron of the compact part of the dorsomedial hypothalamus",
+  "taxonomy_id": "CCN20230722",
+  "rank": 1,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "prodynorphin (pdyn)": {
+      "method": "PINNED_ID",
+      "symbol": "Pdyn",
+      "ncbi_gene_id": "NCBIGene:18610"
+    },
+    "gastrin-releasing peptide (GRP)": {
+      "method": "PINNED_ID",
+      "symbol": "Grp",
+      "ncbi_gene_id": "NCBIGene:225642"
+    },
+    "cholecystokinin (CCK)": {
+      "method": "PINNED_ID",
+      "symbol": "Cck",
+      "ncbi_gene_id": "NCBIGene:12424"
+    },
+    "thyrotropin-releasing hormone receptor (Trhr)": {
+      "method": "PINNED_ID",
+      "symbol": "Trhr",
+      "ncbi_gene_id": "NCBIGene:22045"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUPT_0544",
+      "label": "0544 DMH Nkx2-4 Glut_1",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_123",
+      "discovery_score": {
+        "score": 10,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 9,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:830"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "prodynorphin (pdyn)",
+            "val": 7.616584710755,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.968
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "gastrin-releasing peptide (GRP)",
+            "val": 6.66306532581937,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.992
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "cholecystokinin (CCK)",
+            "val": 6.10038814634497,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.976
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "thyrotropin-releasing hormone receptor (Trhr)",
+            "val": 1.51686522853256,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.584
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.514,
+        "region_fraction_100um": 0.78,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0545",
+      "label": "0545 DMH Nkx2-4 Glut_2",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_123",
+      "discovery_score": {
+        "score": 9,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 9,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:830"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "prodynorphin (pdyn)",
+            "val": 8.660166314919556,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.984
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "gastrin-releasing peptide (GRP)",
+            "val": 2.0515611867498684,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.952
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "cholecystokinin (CCK)",
+            "val": 2.739734350652623,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.936
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "thyrotropin-releasing hormone receptor (Trhr)",
+            "val": 3.2601645343785,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.896
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.522,
+        "region_fraction_100um": 0.614,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0626",
+      "label": "0626 PH-SUM Foxa1 Glut_5",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_141",
+      "discovery_score": {
+        "score": 7,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 9,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:830"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "prodynorphin (pdyn)",
+            "val": 0.12247191885756452,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.816,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.088
+              }
+            ],
+            "coverage": 0.667
+          },
+          {
+            "gene": "gastrin-releasing peptide (GRP)",
+            "val": 2.5435211877465846,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 1.826,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.968
+              }
+            ],
+            "coverage": 0.833
+          },
+          {
+            "gene": "cholecystokinin (CCK)",
+            "val": 3.4338480696831155,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.952
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "thyrotropin-releasing hormone receptor (Trhr)",
+            "val": 0.5107637364628089,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.913,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.336
+              }
+            ],
+            "coverage": 0.833
+          }
+        ],
+        "region_fraction": 0.031,
+        "region_fraction_100um": 0.069,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "gastrin-releasing peptide (GRP)",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 2.544,
+          "sibling_pct": 0.917
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0562",
+      "label": "0562 DMH-LHA Vgll2 Glut_4",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_127",
+      "discovery_score": {
+        "score": 7,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 9,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:830"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "prodynorphin (pdyn)",
+            "val": 6.27832284213534,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.952
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "gastrin-releasing peptide (GRP)",
+            "val": 0.0177087763590483,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.264
+              }
+            ]
+          },
+          {
+            "gene": "cholecystokinin (CCK)",
+            "val": 1.03923464549599,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.752
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "thyrotropin-releasing hormone receptor (Trhr)",
+            "val": 5.74928081160922,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.984
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.434,
+        "region_fraction_100um": 0.741,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0609",
+      "label": "0609 PH-an Pitx2 Glut_2",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_137",
+      "discovery_score": {
+        "score": 6,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 9,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:830"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "prodynorphin (pdyn)",
+            "val": 0.3906798099724166,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.296
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "gastrin-releasing peptide (GRP)",
+            "val": 0.1995985722811544,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.775,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.768
+              }
+            ],
+            "coverage": 0.6
+          },
+          {
+            "gene": "cholecystokinin (CCK)",
+            "val": 0.14709161385699418,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 0.775,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.384
+              }
+            ],
+            "coverage": 0.6
+          },
+          {
+            "gene": "thyrotropin-releasing hormone receptor (Trhr)",
+            "val": 1.416018098634417,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.552
+              }
+            ],
+            "coverage": 1.0
+          }
+        ],
+        "region_fraction": 0.383,
+        "region_fraction_100um": 0.57,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}

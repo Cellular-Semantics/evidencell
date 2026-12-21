@@ -15,7 +15,7 @@ brain_region:
   id: MBA:1097
   label: Hypothalamus
   name_in_source: "anterior subdivision of the periventricular nucleus (PeVN)"
-target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+target_atlas: "WMBv1 (CCN20230722)"
 species:
   id: NCBITaxon:10090
   label: Mus musculus
@@ -289,4 +289,694 @@ nodes:
       proposed role in locomotion have no schema field and are not asserted
       here; they are recorded in
       research/hypothalamus/20261127_periventricular_dopamine_report_ingest/unplaced/anterior_pevn_ls_projecting_dopamine_neuron.yaml.
-edges: []
+  - id: CS20230722_CLUS_3848
+    name: 3848 SNc-VTA-RAmb Foxa1 Dopa_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_3848
+  - id: CS20230722_CLUS_3850
+    name: 3850 SNc-VTA-RAmb Foxa1 Dopa_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_3850
+  - id: CS20230722_CLUS_3853
+    name: 3853 SNc-VTA-RAmb Foxa1 Dopa_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_3853
+  - id: CS20230722_CLUS_3854
+    name: 3854 SNc-VTA-RAmb Foxa1 Dopa_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_3854
+  - id: CS20230722_CLUS_3871
+    name: 3871 SNc-VTA-RAmb Foxa1 Dopa_6
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_3871
+  - id: CS20230722_SUPT_0886
+    name: 0886 SNc-VTA-RAmb Foxa1 Dopa_7
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0886
+  - id: CS20230722_SUPT_0885
+    name: 0885 SNc-VTA-RAmb Foxa1 Dopa_6
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0885
+  - id: CS20230722_SUPT_0884
+    name: 0884 SNc-VTA-RAmb Foxa1 Dopa_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0884
+  - id: CS20230722_SUPT_0882
+    name: 0882 SNc-VTA-RAmb Foxa1 Dopa_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0882
+  - id: CS20230722_SUPT_0881
+    name: 0881 SNc-VTA-RAmb Foxa1 Dopa_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0881
+edges:
+  - id: edge_anterior_pevn_ls_projecting_dopamine_neuron_to_CS20230722_CLUS_3848
+    lit_type: anterior_pevn_ls_projecting_dopamine_neuron
+    taxonomy_type: CS20230722_CLUS_3848
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 3848 SNc-VTA-RAmb Foxa1 Dopa_2.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: Dopa
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]
+        node_b_value: Midbrain [MBA:313] count_100um=236 [painted]; Ventral tegmental area [MBA:749] count_100um=157 [painted]; hypothalamus related [MBA:824] count_100um=55 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Th
+        node_a_value: Th — defining marker
+        node_b_value: 'Th: 10.37; cohort_pct 0.990'
+        alignment: CONSISTENT
+        notes: 'val=10.37; cohort percentile 0.990; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.938)'
+      - property: marker_Dat1
+        node_a_value: Dat1 — defining marker
+        node_b_value: 'Dat1: 11.79; cohort_pct 0.964; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=11.79; cohort percentile 0.964; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 4
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=dopamine
+      expression_detail:
+        - gene: Th
+          val: 10.3685834116848
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.99
+        - gene: Dat1
+          val: 11.7941347428605
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.964
+  - id: edge_anterior_pevn_ls_projecting_dopamine_neuron_to_CS20230722_CLUS_3850
+    lit_type: anterior_pevn_ls_projecting_dopamine_neuron
+    taxonomy_type: CS20230722_CLUS_3850
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 3850 SNc-VTA-RAmb Foxa1 Dopa_2.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: Dopa
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]
+        node_b_value: Midbrain [MBA:313] count_100um=125 [painted]; Interfascicular nucleus raphe [MBA:12] count_100um=55 [painted]; Ventral tegmental area [MBA:749] count_100um=48 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Th
+        node_a_value: Th — defining marker
+        node_b_value: 'Th: 9.80; cohort_pct 0.969'
+        alignment: CONSISTENT
+        notes: val=9.80; cohort percentile 0.969; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Dat1
+        node_a_value: Dat1 — defining marker
+        node_b_value: 'Dat1: 11.45; cohort_pct 0.954; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=11.45; cohort percentile 0.954; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 4
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=dopamine
+      expression_detail:
+        - gene: Th
+          val: 9.79903499661472
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.969
+        - gene: Dat1
+          val: 11.4545671246218
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.954
+  - id: edge_anterior_pevn_ls_projecting_dopamine_neuron_to_CS20230722_CLUS_3853
+    lit_type: anterior_pevn_ls_projecting_dopamine_neuron
+    taxonomy_type: CS20230722_CLUS_3853
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 3853 SNc-VTA-RAmb Foxa1 Dopa_3.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: Dopa
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]
+        node_b_value: Midbrain [MBA:313] count_100um=160 [painted]; Ventral tegmental area [MBA:749] count_100um=112 [painted]; Substantia nigra, compact part [MBA:374] count_100um=84 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Th
+        node_a_value: Th — defining marker
+        node_b_value: 'Th: 9.79; cohort_pct 0.964'
+        alignment: CONSISTENT
+        notes: val=9.79; cohort percentile 0.964; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Dat1
+        node_a_value: Dat1 — defining marker
+        node_b_value: 'Dat1: 12.03; cohort_pct 0.979; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=12.03; cohort percentile 0.979; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 4
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=dopamine
+      expression_detail:
+        - gene: Th
+          val: 9.79099533175643
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.964
+        - gene: Dat1
+          val: 12.0286960999329
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.979
+  - id: edge_anterior_pevn_ls_projecting_dopamine_neuron_to_CS20230722_CLUS_3854
+    lit_type: anterior_pevn_ls_projecting_dopamine_neuron
+    taxonomy_type: CS20230722_CLUS_3854
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 3854 SNc-VTA-RAmb Foxa1 Dopa_3.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: Dopa
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]
+        node_b_value: Midbrain [MBA:313] count_100um=954 [painted]; Substantia nigra, reticular part [MBA:381] count_100um=418 [painted]; Substantia nigra, compact part [MBA:374] count_100um=396 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Th
+        node_a_value: Th — defining marker
+        node_b_value: 'Th: 10.41; cohort_pct 0.995'
+        alignment: CONSISTENT
+        notes: 'val=10.41; cohort percentile 0.995; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.929)'
+      - property: marker_Dat1
+        node_a_value: Dat1 — defining marker
+        node_b_value: 'Dat1: 12.15; cohort_pct 0.995; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=12.15; cohort percentile 0.995; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 4
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=dopamine
+      expression_detail:
+        - gene: Th
+          val: 10.4065702540558
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.995
+        - gene: Dat1
+          val: 12.1530121517694
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.995
+  - id: edge_anterior_pevn_ls_projecting_dopamine_neuron_to_CS20230722_CLUS_3871
+    lit_type: anterior_pevn_ls_projecting_dopamine_neuron
+    taxonomy_type: CS20230722_CLUS_3871
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 3871 SNc-VTA-RAmb Foxa1 Dopa_6.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: Dopa
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]
+        node_b_value: Midbrain [MBA:313] count_100um=161 [painted]; Ventral tegmental area [MBA:749] count_100um=100 [painted]; medial forebrain bundle system [MBA:991] count_100um=42 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Th
+        node_a_value: Th — defining marker
+        node_b_value: 'Th: 9.86; cohort_pct 0.974'
+        alignment: CONSISTENT
+        notes: val=9.86; cohort percentile 0.974; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Dat1
+        node_a_value: Dat1 — defining marker
+        node_b_value: 'Dat1: 11.60; cohort_pct 0.959; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=11.60; cohort percentile 0.959; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 4
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=dopamine
+      expression_detail:
+        - gene: Th
+          val: 9.86408609200639
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.974
+        - gene: Dat1
+          val: 11.5986987443101
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.959
+  - id: edge_anterior_pevn_ls_projecting_dopamine_neuron_to_CS20230722_SUPT_0886
+    lit_type: anterior_pevn_ls_projecting_dopamine_neuron
+    taxonomy_type: CS20230722_SUPT_0886
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0886 SNc-VTA-RAmb Foxa1 Dopa_7.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]
+        node_b_value: Midbrain [MBA:313] count_100um=205 [painted]; Ventral tegmental area [MBA:749] count_100um=84 [painted]; Periaqueductal gray [MBA:795] count_100um=31 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Th
+        node_a_value: Th — defining marker
+        node_b_value: 'Th: 9.37; cohort_pct 0.970; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.37; cohort percentile 0.970; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Dat1
+        node_a_value: Dat1 — defining marker
+        node_b_value: 'Dat1: 10.08; cohort_pct 0.970; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=10.08; cohort percentile 0.970; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=dopamine
+      expression_detail:
+        - gene: Th
+          val: 9.367179504407126
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.97
+          coverage: 1.0
+        - gene: Dat1
+          val: 10.082388709634554
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.97
+          coverage: 1.0
+  - id: edge_anterior_pevn_ls_projecting_dopamine_neuron_to_CS20230722_SUPT_0885
+    lit_type: anterior_pevn_ls_projecting_dopamine_neuron
+    taxonomy_type: CS20230722_SUPT_0885
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0885 SNc-VTA-RAmb Foxa1 Dopa_6.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]
+        node_b_value: Midbrain [MBA:313] count_100um=291 [painted]; Ventral tegmental area [MBA:749] count_100um=169 [painted]; medial forebrain bundle system [MBA:991] count_100um=57 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Th
+        node_a_value: Th — defining marker
+        node_b_value: 'Th: 8.52; cohort_pct 0.963; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.52; cohort percentile 0.963; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Dat1
+        node_a_value: Dat1 — defining marker
+        node_b_value: 'Dat1: 10.89; cohort_pct 0.985; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=10.89; cohort percentile 0.985; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=dopamine
+      expression_detail:
+        - gene: Th
+          val: 8.521000413843185
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.963
+          coverage: 1.0
+        - gene: Dat1
+          val: 10.887453164580418
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.985
+          coverage: 1.0
+  - id: edge_anterior_pevn_ls_projecting_dopamine_neuron_to_CS20230722_SUPT_0884
+    lit_type: anterior_pevn_ls_projecting_dopamine_neuron
+    taxonomy_type: CS20230722_SUPT_0884
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0884 SNc-VTA-RAmb Foxa1 Dopa_5.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]
+        node_b_value: Midbrain [MBA:313] count_100um=256 [painted]; Ventral tegmental area [MBA:749] count_100um=86 [painted]; extrapyramidal fiber systems [MBA:1000] count_100um=64 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Th
+        node_a_value: Th — defining marker
+        node_b_value: 'Th: 9.37; cohort_pct 0.978; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.37; cohort percentile 0.978; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Dat1
+        node_a_value: Dat1 — defining marker
+        node_b_value: 'Dat1: 9.28; cohort_pct 0.963; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=9.28; cohort percentile 0.963; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=dopamine
+      expression_detail:
+        - gene: Th
+          val: 9.367744488943233
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.978
+          coverage: 1.0
+        - gene: Dat1
+          val: 9.278165475385357
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.963
+          coverage: 1.0
+  - id: edge_anterior_pevn_ls_projecting_dopamine_neuron_to_CS20230722_SUPT_0882
+    lit_type: anterior_pevn_ls_projecting_dopamine_neuron
+    taxonomy_type: CS20230722_SUPT_0882
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0882 SNc-VTA-RAmb Foxa1 Dopa_3.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]
+        node_b_value: Midbrain [MBA:313] count_100um=1613 [painted]; Substantia nigra, compact part [MBA:374] count_100um=780 [painted]; Substantia nigra, reticular part [MBA:381] count_100um=771 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Th
+        node_a_value: Th — defining marker
+        node_b_value: 'Th: 9.44; cohort_pct 0.985; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.44; cohort percentile 0.985; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Dat1
+        node_a_value: Dat1 — defining marker
+        node_b_value: 'Dat1: 11.91; cohort_pct 0.993; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=11.91; cohort percentile 0.993; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=dopamine
+      expression_detail:
+        - gene: Th
+          val: 9.438376812305815
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.985
+          coverage: 1.0
+        - gene: Dat1
+          val: 11.913998815744145
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.993
+          coverage: 1.0
+  - id: edge_anterior_pevn_ls_projecting_dopamine_neuron_to_CS20230722_SUPT_0881
+    lit_type: anterior_pevn_ls_projecting_dopamine_neuron
+    taxonomy_type: CS20230722_SUPT_0881
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0881 SNc-VTA-RAmb Foxa1 Dopa_2.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]
+        node_b_value: Midbrain [MBA:313] count_100um=666 [painted]; Ventral tegmental area [MBA:749] count_100um=312 [painted]; Interfascicular nucleus raphe [MBA:12] count_100um=165 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Th
+        node_a_value: Th — defining marker
+        node_b_value: 'Th: 9.46; cohort_pct 0.993; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=9.46; cohort percentile 0.993; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.938)'
+      - property: marker_Dat1
+        node_a_value: Dat1 — defining marker
+        node_b_value: 'Dat1: 10.75; cohort_pct 0.978; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=10.75; cohort percentile 0.978; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=dopamine
+      expression_detail:
+        - gene: Th
+          val: 9.462541661730882
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.993
+          coverage: 1.0
+        - gene: Dat1
+          val: 10.7536367576131
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.978
+          coverage: 1.0

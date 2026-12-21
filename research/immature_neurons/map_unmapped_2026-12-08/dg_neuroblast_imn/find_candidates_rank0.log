@@ -1,0 +1,19 @@
+uv run python -m evidencell.taxonomy_db find-candidates kb/graphs/immature_neurons/dg_neuroblast_imn.yaml dg_neuroblast_imn CCN20230722 0 5
+  Loaded expression for 2 gene(s) from precomputed_stats_ABC_revision_230821.h5 into the taxonomy DB cache
+  Expression: 8/9 queried gene(s) measured in precomputed_stats_ABC_revision_230821.h5
+  NOT MEASURED (score 0): PSA-NCAM (NO_GENE_ID) — to give a marker its gene, see docs/marker_gene_ids.md; NO_GENE_ID markers that name no single gene (glycoform, PTM, gene family) stay unmeasured
+Classical node: dg_neuroblast_imn (Dentate Gyrus Neuroblast (Type-3 Progenitor))
+  NT type: glutamatergic (committed but not yet functional)
+  Markers (defining + neuropeptides): ['DCX', 'PSA-NCAM', 'Ki67', 'Nestin', 'Tbr2', 'Tis21']
+  Negative markers: ['NeuN', 'Calbindin', 'GFAP']
+  Soma locations: ['UBERON:0001885']
+  Resolved MBA IDs: ['MBA:726']
+  Query rank: 0
+  Taxonomy: CCN20230722
+  AT signal: no at_source_sets on node (proceeding without AT scoring)
+  Marker discrepancies (metadata lists vs expression; not scored):
+    CS20230722_CLUS_0513 (0513 DG-PIR Ex IMN_2): no metadata/expression discrepancies
+    CS20230722_CLUS_0515 (0515 DG-PIR Ex IMN_2): no metadata/expression discrepancies
+    CS20230722_CLUS_0593 (0593 OB-STR-CTX Inh IMN_1): expressed-not-listed: Ki67
+    CS20230722_CLUS_0596 (0596 OB-STR-CTX Inh IMN_1): expressed-not-listed: Tbr2
+    CS20230722_CLUS_0598 (0598 OB-STR-CTX Inh IMN_1): expressed-not-listed: Nestin

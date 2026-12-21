@@ -15,7 +15,7 @@ description: >
   (layer II immature neuron), striatum (SVZ-derived immature neuron), and
   cerebral cortex (layer II immature neuron). Classical cell types defined
   by marker expression, maturational stage, and anatomical location.
-target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+target_atlas: "WMBv1 (CCN20230722)"
 species:
 creation_date: "2026-04-22"
 nodes:
@@ -143,4 +143,1173 @@ nodes:
 
   # ── Striatum Immature Neuron (SVZ-derived) ──────────────────────
 
-edges: []
+  - id: CS20230722_CLUS_0614
+    name: 0614 OB-STR-CTX Inh IMN_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0614
+  - id: CS20230722_CLUS_0570
+    name: 0570 OB-out Frmd7 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0570
+  - id: CS20230722_CLUS_0579
+    name: 0579 OB-mi Frmd7 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0579
+  - id: CS20230722_CLUS_0580
+    name: 0580 OB-mi Frmd7 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0580
+  - id: CS20230722_CLUS_0569
+    name: 0569 OB-out Frmd7 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0569
+  - id: CS20230722_SUPT_0161
+    name: 0161 OB-mi Frmd7 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0161
+  - id: CS20230722_SUPT_0165
+    name: 0165 OB Dopa-Gaba_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0165
+  - id: CS20230722_SUPT_0196
+    name: 0196 RHP-COA Ndnf Gaba_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0196
+  - id: CS20230722_SUPT_0169
+    name: 0169 OB-STR-CTX Inh IMN_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0169
+  - id: CS20230722_SUPT_1065
+    name: 1065 PDTg Otp Shroom3 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_1065
+edges:
+  - id: edge_ob_neuroblast_to_CS20230722_CLUS_0614
+    lit_type: ob_neuroblast
+    taxonomy_type: CS20230722_CLUS_0614
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0614 OB-STR-CTX Inh IMN_4.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic (terminal interneuron fate)"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: postnatal subventricular zone [UBERON:0004922]
+        node_b_value: Olfactory areas [MBA:698] count_100um=121 [painted]; Main olfactory bulb [MBA:507] count_100um=118 [painted]; Main olfactory bulb, granule layer [MBA:220] count_100um=115 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 10.35; cohort_pct 0.998'
+        alignment: CONSISTENT
+        notes: val=10.35; cohort percentile 0.998; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_PSA-NCAM
+        node_a_value: PSA-NCAM — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_TuJ1
+        node_a_value: TuJ1 — defining marker
+        node_b_value: 'TuJ1: 7.86; cohort_pct 0.960'
+        alignment: CONSISTENT
+        notes: val=7.86; cohort percentile 0.960; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nestin
+        node_a_value: Nestin — defining marker
+        node_b_value: 'Nestin: 0.35; cohort_pct 0.960'
+        alignment: CONSISTENT
+        notes: val=0.35; cohort percentile 0.960; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_GFAP
+        node_a_value: GFAP — ABSENT (classical negative marker)
+        node_b_value: 'GFAP: 0.06; cohort_pct 0.596'
+        alignment: CONSISTENT
+        notes: val=0.06; below MIN_DETECTABLE (0.1); cohort percentile 0.596; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vimentin
+        node_a_value: vimentin — ABSENT (classical negative marker)
+        node_b_value: 'vimentin: 0.07; cohort_pct 0.536'
+        alignment: CONSISTENT
+        notes: val=0.07; below MIN_DETECTABLE (0.1); cohort percentile 0.536; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 8
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 7
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=GABAergic (terminal interneuron fate)
+      expression_detail:
+        - gene: DCX
+          val: 10.3529827448041
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.998
+        - gene: TuJ1
+          val: 7.85999456121641
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.96
+        - gene: Nestin
+          val: 0.3523658413384
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.96
+        - gene: -GFAP
+          val: 0.0629463174395288
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.596
+        - gene: -vimentin
+          val: 0.0650674978527036
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.536
+  - id: edge_ob_neuroblast_to_CS20230722_CLUS_0570
+    lit_type: ob_neuroblast
+    taxonomy_type: CS20230722_CLUS_0570
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0570 OB-out Frmd7 Gaba_1.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic (terminal interneuron fate)"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: postnatal subventricular zone [UBERON:0004922]
+        node_b_value: Olfactory areas [MBA:698] count_100um=1540 [painted]; Main olfactory bulb [MBA:507] count_100um=1503 [painted]; Main olfactory bulb, outer plexiform layer [MBA:244] count_100um=1210 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 8.61; cohort_pct 0.977'
+        alignment: CONSISTENT
+        notes: 'val=8.61; cohort percentile 0.977; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.929)'
+      - property: marker_PSA-NCAM
+        node_a_value: PSA-NCAM — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_TuJ1
+        node_a_value: TuJ1 — defining marker
+        node_b_value: 'TuJ1: 4.02; cohort_pct 0.082'
+        alignment: CONSISTENT
+        notes: val=4.02; cohort percentile 0.082; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nestin
+        node_a_value: Nestin — defining marker
+        node_b_value: 'Nestin: 0.19; cohort_pct 0.951'
+        alignment: CONSISTENT
+        notes: val=0.19; cohort percentile 0.951; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_GFAP
+        node_a_value: GFAP — ABSENT (classical negative marker)
+        node_b_value: 'GFAP: 0.06; cohort_pct 0.573'
+        alignment: CONSISTENT
+        notes: val=0.06; below MIN_DETECTABLE (0.1); cohort percentile 0.573; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vimentin
+        node_a_value: vimentin — ABSENT (classical negative marker)
+        node_b_value: 'vimentin: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 7
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 7
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=GABAergic (terminal interneuron fate)
+      expression_detail:
+        - gene: DCX
+          val: 8.60993524288802
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.977
+        - gene: TuJ1
+          val: 4.01568801656586
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.082
+        - gene: Nestin
+          val: 0.186349056063034
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.951
+        - gene: -GFAP
+          val: 0.0565995971235706
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.573
+        - gene: -vimentin
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+  - id: edge_ob_neuroblast_to_CS20230722_CLUS_0579
+    lit_type: ob_neuroblast
+    taxonomy_type: CS20230722_CLUS_0579
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0579 OB-mi Frmd7 Gaba_1.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic (terminal interneuron fate)"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: postnatal subventricular zone [UBERON:0004922]
+        node_b_value: Olfactory areas [MBA:698] count_100um=2044 [painted]; Main olfactory bulb [MBA:507] count_100um=1993 [painted]; Main olfactory bulb, outer plexiform layer [MBA:244] count_100um=1811 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 8.61; cohort_pct 0.978'
+        alignment: CONSISTENT
+        notes: val=8.61; cohort percentile 0.978; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_PSA-NCAM
+        node_a_value: PSA-NCAM — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_TuJ1
+        node_a_value: TuJ1 — defining marker
+        node_b_value: 'TuJ1: 6.09; cohort_pct 0.367'
+        alignment: APPROXIMATE
+        notes: val=6.09; cohort percentile 0.367; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nestin
+        node_a_value: Nestin — defining marker
+        node_b_value: 'Nestin: 2.86; cohort_pct 0.989'
+        alignment: CONSISTENT
+        notes: val=2.86; cohort percentile 0.989; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_GFAP
+        node_a_value: GFAP — ABSENT (classical negative marker)
+        node_b_value: 'GFAP: 0.04; cohort_pct 0.510'
+        alignment: CONSISTENT
+        notes: val=0.04; below MIN_DETECTABLE (0.1); cohort percentile 0.510; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vimentin
+        node_a_value: vimentin — ABSENT (classical negative marker)
+        node_b_value: 'vimentin: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 7
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 7
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=GABAergic (terminal interneuron fate)
+      expression_detail:
+        - gene: DCX
+          val: 8.61183873916855
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.978
+        - gene: TuJ1
+          val: 6.08910544236644
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.367
+        - gene: Nestin
+          val: 2.8590020321133
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.989
+        - gene: -GFAP
+          val: 0.0428721967284526
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.51
+        - gene: -vimentin
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+  - id: edge_ob_neuroblast_to_CS20230722_CLUS_0580
+    lit_type: ob_neuroblast
+    taxonomy_type: CS20230722_CLUS_0580
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0580 OB-mi Frmd7 Gaba_1.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic (terminal interneuron fate)"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: postnatal subventricular zone [UBERON:0004922]
+        node_b_value: Olfactory areas [MBA:698] count_100um=1486 [painted]; Main olfactory bulb [MBA:507] count_100um=1434 [painted]; Main olfactory bulb, outer plexiform layer [MBA:244] count_100um=1194 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 8.86; cohort_pct 0.984'
+        alignment: CONSISTENT
+        notes: val=8.86; cohort percentile 0.984; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_PSA-NCAM
+        node_a_value: PSA-NCAM — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_TuJ1
+        node_a_value: TuJ1 — defining marker
+        node_b_value: 'TuJ1: 3.39; cohort_pct 0.067'
+        alignment: CONSISTENT
+        notes: val=3.39; cohort percentile 0.067; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nestin
+        node_a_value: Nestin — defining marker
+        node_b_value: 'Nestin: 0.48; cohort_pct 0.964'
+        alignment: CONSISTENT
+        notes: val=0.48; cohort percentile 0.964; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_GFAP
+        node_a_value: GFAP — ABSENT (classical negative marker)
+        node_b_value: 'GFAP: 0.05; cohort_pct 0.547'
+        alignment: CONSISTENT
+        notes: val=0.05; below MIN_DETECTABLE (0.1); cohort percentile 0.547; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vimentin
+        node_a_value: vimentin — ABSENT (classical negative marker)
+        node_b_value: 'vimentin: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 7
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 7
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=GABAergic (terminal interneuron fate)
+      expression_detail:
+        - gene: DCX
+          val: 8.86466364866566
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.984
+        - gene: TuJ1
+          val: 3.39472360979876
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.067
+        - gene: Nestin
+          val: 0.47596389975213
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.964
+        - gene: -GFAP
+          val: 0.0508616202243919
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.547
+        - gene: -vimentin
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+  - id: edge_ob_neuroblast_to_CS20230722_CLUS_0569
+    lit_type: ob_neuroblast
+    taxonomy_type: CS20230722_CLUS_0569
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0569 OB-out Frmd7 Gaba_1.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic (terminal interneuron fate)"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: postnatal subventricular zone [UBERON:0004922]
+        node_b_value: Olfactory areas [MBA:698] count_100um=8350 [painted]; Main olfactory bulb [MBA:507] count_100um=8121 [painted]; Main olfactory bulb, outer plexiform layer [MBA:244] count_100um=6148 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 8.12; cohort_pct 0.973'
+        alignment: CONSISTENT
+        notes: val=8.12; cohort percentile 0.973; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_PSA-NCAM
+        node_a_value: PSA-NCAM — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_TuJ1
+        node_a_value: TuJ1 — defining marker
+        node_b_value: 'TuJ1: 3.83; cohort_pct 0.075'
+        alignment: CONSISTENT
+        notes: val=3.83; cohort percentile 0.075; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nestin
+        node_a_value: Nestin — defining marker
+        node_b_value: 'Nestin: 0.12; cohort_pct 0.935'
+        alignment: CONSISTENT
+        notes: val=0.12; cohort percentile 0.935; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_GFAP
+        node_a_value: GFAP — ABSENT (classical negative marker)
+        node_b_value: 'GFAP: 0.08; cohort_pct 0.653'
+        alignment: CONSISTENT
+        notes: val=0.08; below MIN_DETECTABLE (0.1); cohort percentile 0.653; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vimentin
+        node_a_value: vimentin — ABSENT (classical negative marker)
+        node_b_value: 'vimentin: 0.02; cohort_pct 0.394'
+        alignment: CONSISTENT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.394; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 7
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=GABAergic (terminal interneuron fate)
+      expression_detail:
+        - gene: DCX
+          val: 8.11816268025174
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.973
+        - gene: TuJ1
+          val: 3.83052481633689
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.075
+        - gene: Nestin
+          val: 0.122374604356372
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.935
+        - gene: -GFAP
+          val: 0.0781332696563581
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.653
+        - gene: -vimentin
+          val: 0.0239977329993539
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.394
+  - id: edge_ob_neuroblast_to_CS20230722_SUPT_0161
+    lit_type: ob_neuroblast
+    taxonomy_type: CS20230722_SUPT_0161
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0161 OB-mi Frmd7 Gaba_1.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic (terminal interneuron fate)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: postnatal subventricular zone [UBERON:0004922]
+        node_b_value: Olfactory areas [MBA:698] count_100um=4624 [painted]; Main olfactory bulb [MBA:507] count_100um=4502 [painted]; Main olfactory bulb, outer plexiform layer [MBA:244] count_100um=3923 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 8.64; cohort_pct 0.975; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.64; cohort percentile 0.975; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_PSA-NCAM
+        node_a_value: PSA-NCAM — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_TuJ1
+        node_a_value: TuJ1 — defining marker
+        node_b_value: 'TuJ1: 4.31; cohort_pct 0.108; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=4.31; cohort percentile 0.108; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nestin
+        node_a_value: Nestin — defining marker
+        node_b_value: 'Nestin: 1.25; cohort_pct 0.973; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=1.25; cohort percentile 0.973; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_GFAP
+        node_a_value: GFAP — ABSENT (classical negative marker)
+        node_b_value: 'GFAP: 0.08; cohort_pct 0.611'
+        alignment: CONSISTENT
+        notes: val=0.08; below MIN_DETECTABLE (0.1); cohort percentile 0.611; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vimentin
+        node_a_value: vimentin — ABSENT (classical negative marker)
+        node_b_value: 'vimentin: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 7
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=GABAergic (terminal interneuron fate)
+      expression_detail:
+        - gene: DCX
+          val: 8.63588665256922
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.975
+          coverage: 1.0
+        - gene: TuJ1
+          val: 4.312643339981217
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.108
+          coverage: 1.0
+        - gene: Nestin
+          val: 1.2450188655990282
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.973
+          coverage: 1.0
+        - gene: -GFAP
+          val: 0.07564141182738683
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.611
+        - gene: -vimentin
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+  - id: edge_ob_neuroblast_to_CS20230722_SUPT_0165
+    lit_type: ob_neuroblast
+    taxonomy_type: CS20230722_SUPT_0165
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0165 OB Dopa-Gaba_4.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic (terminal interneuron fate)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: postnatal subventricular zone [UBERON:0004922]
+        node_b_value: Olfactory areas [MBA:698] count_100um=418 [painted]; Main olfactory bulb [MBA:507] count_100um=346 [painted]; olfactory nerve [MBA:840] count_100um=211 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 10.47; cohort_pct 0.998; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=10.47; cohort percentile 0.998; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_PSA-NCAM
+        node_a_value: PSA-NCAM — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_TuJ1
+        node_a_value: TuJ1 — defining marker
+        node_b_value: 'TuJ1: 7.80; cohort_pct 0.975; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.80; cohort percentile 0.975; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nestin
+        node_a_value: Nestin — defining marker
+        node_b_value: 'Nestin: 0.68; cohort_pct 0.961; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.68; cohort percentile 0.961; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_GFAP
+        node_a_value: GFAP — ABSENT (classical negative marker)
+        node_b_value: 'GFAP: 0.08; cohort_pct 0.610'
+        alignment: CONSISTENT
+        notes: val=0.08; below MIN_DETECTABLE (0.1); cohort percentile 0.610; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vimentin
+        node_a_value: vimentin — ABSENT (classical negative marker)
+        node_b_value: 'vimentin: 0.16; cohort_pct 0.700'
+        alignment: DISCORDANT
+        notes: val=0.16; cohort percentile 0.700; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_vimentin. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 6
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=GABAergic (terminal interneuron fate)
+      expression_detail:
+        - gene: DCX
+          val: 10.4680530088396
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.998
+          coverage: 1.0
+        - gene: TuJ1
+          val: 7.79764456076394
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.975
+          coverage: 1.0
+        - gene: Nestin
+          val: 0.679043133491612
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.961
+          coverage: 1.0
+        - gene: -GFAP
+          val: 0.0754325420621463
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.61
+        - gene: -vimentin
+          val: 0.160428414843136
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.7
+  - id: edge_ob_neuroblast_to_CS20230722_SUPT_0196
+    lit_type: ob_neuroblast
+    taxonomy_type: CS20230722_SUPT_0196
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0196 RHP-COA Ndnf Gaba_4.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic (terminal interneuron fate)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: postnatal subventricular zone [UBERON:0004922]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=104 [painted]; Field CA3 [MBA:463] count_100um=88 [painted]; Field CA3, pyramidal layer [MBA:495] count_100um=69 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 6.88; cohort_pct 0.951; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=6.88; cohort percentile 0.951; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: marker_PSA-NCAM
+        node_a_value: PSA-NCAM — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_TuJ1
+        node_a_value: TuJ1 — defining marker
+        node_b_value: 'TuJ1: 6.89; cohort_pct 0.686; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.89; cohort percentile 0.686; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nestin
+        node_a_value: Nestin — defining marker
+        node_b_value: 'Nestin: 0.15; cohort_pct 0.926; child-coverage 0.500'
+        alignment: CONSISTENT
+        notes: 'val=0.15; cohort percentile 0.926; child-cluster coverage 0.500; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: negative_marker_GFAP
+        node_a_value: GFAP — ABSENT (classical negative marker)
+        node_b_value: 'GFAP: 0.10; cohort_pct 0.698'
+        alignment: CONSISTENT
+        notes: val=0.10; below MIN_DETECTABLE (0.1); cohort percentile 0.698; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vimentin
+        node_a_value: vimentin — ABSENT (classical negative marker)
+        node_b_value: 'vimentin: 0.04; cohort_pct 0.300'
+        alignment: CONSISTENT
+        notes: val=0.04; below MIN_DETECTABLE (0.1); cohort percentile 0.300; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=GABAergic (terminal interneuron fate)
+      expression_detail:
+        - gene: DCX
+          val: 6.879656906329725
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.951
+          coverage: 1.0
+        - gene: TuJ1
+          val: 6.8890474445535155
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.686
+          coverage: 1.0
+        - gene: Nestin
+          val: 0.1470088495235469
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.707
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.926
+          coverage: 0.5
+        - gene: -GFAP
+          val: 0.09903165939626385
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.698
+        - gene: -vimentin
+          val: 0.038493480985655
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.3
+  - id: edge_ob_neuroblast_to_CS20230722_SUPT_0169
+    lit_type: ob_neuroblast
+    taxonomy_type: CS20230722_SUPT_0169
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0169 OB-STR-CTX Inh IMN_4.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic (terminal interneuron fate)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: postnatal subventricular zone [UBERON:0004922]
+        node_b_value: Olfactory areas [MBA:698] count_100um=8639 [painted]; Main olfactory bulb [MBA:507] count_100um=7023 [painted]; Main olfactory bulb, granule layer [MBA:220] count_100um=6865 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 10.20; cohort_pct 0.996; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=10.20; cohort percentile 0.996; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.929)'
+      - property: marker_PSA-NCAM
+        node_a_value: PSA-NCAM — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_TuJ1
+        node_a_value: TuJ1 — defining marker
+        node_b_value: 'TuJ1: 7.62; cohort_pct 0.945; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.62; cohort percentile 0.945; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nestin
+        node_a_value: Nestin — defining marker
+        node_b_value: 'Nestin: 0.45; cohort_pct 0.951; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.45; cohort percentile 0.951; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_GFAP
+        node_a_value: GFAP — ABSENT (classical negative marker)
+        node_b_value: 'GFAP: 0.02; cohort_pct 0.228'
+        alignment: CONSISTENT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.228; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vimentin
+        node_a_value: vimentin — ABSENT (classical negative marker)
+        node_b_value: 'vimentin: 0.37; cohort_pct 0.848'
+        alignment: DISCORDANT
+        notes: val=0.37; cohort percentile 0.848; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_vimentin. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 5
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=GABAergic (terminal interneuron fate)
+      expression_detail:
+        - gene: DCX
+          val: 10.19728925234532
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.996
+          coverage: 1.0
+        - gene: TuJ1
+          val: 7.617510466878068
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.945
+          coverage: 1.0
+        - gene: Nestin
+          val: 0.44532189021490043
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.951
+          coverage: 1.0
+        - gene: -GFAP
+          val: 0.0231619465152706
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.228
+        - gene: -vimentin
+          val: 0.36516616727045215
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.848
+  - id: edge_ob_neuroblast_to_CS20230722_SUPT_1065
+    lit_type: ob_neuroblast
+    taxonomy_type: CS20230722_SUPT_1065
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1065 PDTg Otp Shroom3 Gaba_1.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic (terminal interneuron fate)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: postnatal subventricular zone [UBERON:0004922]
+        node_b_value: Pons [MBA:771] count_100um=63 [painted]; Pontine central gray [MBA:898] count_100um=54 [painted]; Posterodorsal tegmental nucleus [MBA:599626927] count_100um=27 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 5.14; cohort_pct 0.518; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.14; cohort percentile 0.518; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_PSA-NCAM
+        node_a_value: PSA-NCAM — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_TuJ1
+        node_a_value: TuJ1 — defining marker
+        node_b_value: 'TuJ1: 6.73; cohort_pct 0.604; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.73; cohort percentile 0.604; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nestin
+        node_a_value: Nestin — defining marker
+        node_b_value: 'Nestin: 0.14; cohort_pct 0.922; child-coverage 0.500'
+        alignment: CONSISTENT
+        notes: val=0.14; cohort percentile 0.922; child-cluster coverage 0.500; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_GFAP
+        node_a_value: GFAP — ABSENT (classical negative marker)
+        node_b_value: 'GFAP: 0.03; cohort_pct 0.346'
+        alignment: CONSISTENT
+        notes: val=0.03; below MIN_DETECTABLE (0.1); cohort percentile 0.346; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_vimentin
+        node_a_value: vimentin — ABSENT (classical negative marker)
+        node_b_value: 'vimentin: 0.05; cohort_pct 0.357'
+        alignment: CONSISTENT
+        notes: val=0.05; below MIN_DETECTABLE (0.1); cohort percentile 0.357; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=GABAergic (terminal interneuron fate)
+      expression_detail:
+        - gene: DCX
+          val: 5.142119186786315
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.518
+          coverage: 1.0
+        - gene: TuJ1
+          val: 6.731600447369106
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.604
+          coverage: 1.0
+        - gene: Nestin
+          val: 0.1367807559503736
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.707
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.922
+          coverage: 0.5
+        - gene: -GFAP
+          val: 0.0334316339329449
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.346
+        - gene: -vimentin
+          val: 0.0471146708003428
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.357

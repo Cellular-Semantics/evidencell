@@ -15,7 +15,7 @@ description: >
   (layer II immature neuron), striatum (SVZ-derived immature neuron), and
   cerebral cortex (layer II immature neuron). Classical cell types defined
   by marker expression, maturational stage, and anatomical location.
-target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+target_atlas: "WMBv1 (CCN20230722)"
 species:
 creation_date: "2026-04-22"
 nodes:
@@ -85,4 +85,589 @@ nodes:
 
   # ── Cerebral Cortex Layer II Immature Neuron ────────────────────
 
-edges: []
+  - id: CS20230722_CLUS_0609
+    name: 0609 OB-STR-CTX Inh IMN_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0609
+  - id: CS20230722_CLUS_0600
+    name: 0600 OB-STR-CTX Inh IMN_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0600
+  - id: CS20230722_CLUS_0618
+    name: 0618 OB-STR-CTX Inh IMN_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0618
+  - id: CS20230722_CLUS_0610
+    name: 0610 OB-STR-CTX Inh IMN_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0610
+  - id: CS20230722_CLUS_0616
+    name: 0616 OB-STR-CTX Inh IMN_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0616
+  - id: CS20230722_SUPT_0168
+    name: 0168 OB-STR-CTX Inh IMN_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0168
+  - id: CS20230722_SUPT_0171
+    name: 0171 OB-STR-CTX Inh IMN_6
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0171
+  - id: CS20230722_SUPT_1165
+    name: 1165 Astro-TE NN_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_1165
+  - id: CS20230722_SUPT_0258
+    name: 0258 GPe-SI Sox6 Cyp26b1 Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0258
+  - id: CS20230722_SUPT_0256
+    name: 0256 NDB-SI-MA-STRv Lhx8 Gaba_13
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0256
+edges:
+  - id: edge_str_immature_neuron_to_CS20230722_CLUS_0609
+    lit_type: str_immature_neuron
+    taxonomy_type: CS20230722_CLUS_0609
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0609 OB-STR-CTX Inh IMN_3; region_fraction_100um=0.534; strict region_fraction=0.085.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic (presumed, by analogy with OB SVZ lineage)"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: striatum [UBERON:0002435]
+        node_b_value: lateral forebrain bundle system [MBA:983] count_100um=1627 [painted]; corpus callosum [MBA:776] count_100um=1622 [painted]; Striatum [MBA:477] count_100um=1427 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.534; strict region_fraction: 0.085; region_evidence: SELF'
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 9.62; cohort_pct 0.984'
+        alignment: CONSISTENT
+        notes: val=9.62; cohort percentile 0.984; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:477
+            - nt_type=GABAergic (presumed, by analogy with OB SVZ lineage)
+      expression_detail:
+        - gene: DCX
+          val: 9.61558045670738
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.984
+      region_fraction: 0.085
+      region_fraction_100um: 0.534
+      region_evidence: SELF
+  - id: edge_str_immature_neuron_to_CS20230722_CLUS_0600
+    lit_type: str_immature_neuron
+    taxonomy_type: CS20230722_CLUS_0600
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0600 OB-STR-CTX Inh IMN_1; region_fraction_100um=0.637; strict region_fraction=0.279.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic (presumed, by analogy with OB SVZ lineage)"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: striatum [UBERON:0002435]
+        node_b_value: Striatum [MBA:477] count_100um=1148 [painted]; Caudoputamen [MBA:672] count_100um=994 [painted]; lateral forebrain bundle system [MBA:983] count_100um=970 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.637; strict region_fraction: 0.279; region_evidence: SELF'
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 9.13; cohort_pct 0.977'
+        alignment: CONSISTENT
+        notes: 'val=9.13; cohort percentile 0.977; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.938)'
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:477
+            - nt_type=GABAergic (presumed, by analogy with OB SVZ lineage)
+      expression_detail:
+        - gene: DCX
+          val: 9.13026250347659
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.977
+      region_fraction: 0.279
+      region_fraction_100um: 0.637
+      region_evidence: SELF
+  - id: edge_str_immature_neuron_to_CS20230722_CLUS_0618
+    lit_type: str_immature_neuron
+    taxonomy_type: CS20230722_CLUS_0618
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0618 OB-STR-CTX Inh IMN_5; region_fraction_100um=0.714; strict region_fraction=0.407.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic (presumed, by analogy with OB SVZ lineage)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: striatum [UBERON:0002435]
+        node_b_value: Olfactory areas [MBA:698] count_100um=67 [painted]; Striatum [MBA:477] count_100um=65 [painted]; lateral ventricle [MBA:81] count_100um=64 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.714; strict region_fraction: 0.407; region_evidence: SELF'
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 9.25; cohort_pct 0.979'
+        alignment: CONSISTENT
+        notes: val=9.25; cohort percentile 0.979; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:477
+            - nt_type=GABAergic (presumed, by analogy with OB SVZ lineage)
+      expression_detail:
+        - gene: DCX
+          val: 9.25490060480024
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.979
+      region_fraction: 0.407
+      region_fraction_100um: 0.714
+      region_evidence: SELF
+  - id: edge_str_immature_neuron_to_CS20230722_CLUS_0610
+    lit_type: str_immature_neuron
+    taxonomy_type: CS20230722_CLUS_0610
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0610 OB-STR-CTX Inh IMN_3; region_fraction_100um=0.667; strict region_fraction=0.144.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic (presumed, by analogy with OB SVZ lineage)"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: striatum [UBERON:0002435]
+        node_b_value: lateral ventricle [MBA:81] count_100um=96 [painted]; Striatum [MBA:477] count_100um=84 [painted]; Caudoputamen [MBA:672] count_100um=83 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.667; strict region_fraction: 0.144; region_evidence: SELF'
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 10.04; cohort_pct 0.993'
+        alignment: CONSISTENT
+        notes: val=10.04; cohort percentile 0.993; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:477
+            - nt_type=GABAergic (presumed, by analogy with OB SVZ lineage)
+      expression_detail:
+        - gene: DCX
+          val: 10.0362391503665
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.993
+      region_fraction: 0.144
+      region_fraction_100um: 0.667
+      region_evidence: SELF
+  - id: edge_str_immature_neuron_to_CS20230722_CLUS_0616
+    lit_type: str_immature_neuron
+    taxonomy_type: CS20230722_CLUS_0616
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0616 OB-STR-CTX Inh IMN_5; region_fraction_100um=0.877; strict region_fraction=0.632.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic (presumed, by analogy with OB SVZ lineage)"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: striatum [UBERON:0002435]
+        node_b_value: Striatum [MBA:477] count_100um=50 [painted]; lateral ventricle [MBA:81] count_100um=42 [painted]; Nucleus accumbens [MBA:56] count_100um=41 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.877; strict region_fraction: 0.632; region_evidence: SELF'
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 10.25; cohort_pct 0.996'
+        alignment: CONSISTENT
+        notes: val=10.25; cohort percentile 0.996; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:477
+            - nt_type=GABAergic (presumed, by analogy with OB SVZ lineage)
+      expression_detail:
+        - gene: DCX
+          val: 10.2499560083295
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.996
+      region_fraction: 0.632
+      region_fraction_100um: 0.877
+      region_evidence: SELF
+  - id: edge_str_immature_neuron_to_CS20230722_SUPT_0168
+    lit_type: str_immature_neuron
+    taxonomy_type: CS20230722_SUPT_0168
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0168 OB-STR-CTX Inh IMN_3; region_fraction_100um=0.533; strict region_fraction=0.081.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic (presumed, by analogy with OB SVZ lineage)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: striatum [UBERON:0002435]
+        node_b_value: lateral forebrain bundle system [MBA:983] count_100um=1752 [painted]; corpus callosum [MBA:776] count_100um=1743 [painted]; Striatum [MBA:477] count_100um=1567 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.533; strict region_fraction: 0.081; region_evidence: SELF'
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 10.05; cohort_pct 0.991; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=10.05; cohort percentile 0.991; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:477
+            - nt_type=GABAergic (presumed, by analogy with OB SVZ lineage)
+      expression_detail:
+        - gene: DCX
+          val: 10.052584772595127
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.991
+          coverage: 1.0
+      region_fraction: 0.081
+      region_fraction_100um: 0.533
+      region_evidence: SELF
+  - id: edge_str_immature_neuron_to_CS20230722_SUPT_0171
+    lit_type: str_immature_neuron
+    taxonomy_type: CS20230722_SUPT_0171
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0171 OB-STR-CTX Inh IMN_6; region_fraction_100um=0.507; strict region_fraction=0.331.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic (presumed, by analogy with OB SVZ lineage)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: striatum [UBERON:0002435]
+        node_b_value: Striatum [MBA:477] count_100um=68 [painted]; Olfactory areas [MBA:698] count_100um=63 [painted]; lateral ventricle [MBA:81] count_100um=54 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.507; strict region_fraction: 0.331; region_evidence: SELF'
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 8.73; cohort_pct 0.969; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.73; cohort percentile 0.969; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:477
+            - nt_type=GABAergic (presumed, by analogy with OB SVZ lineage)
+      expression_detail:
+        - gene: DCX
+          val: 8.73455396634863
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.969
+          coverage: 1.0
+      region_fraction: 0.331
+      region_fraction_100um: 0.507
+      region_evidence: SELF
+  - id: edge_str_immature_neuron_to_CS20230722_SUPT_1165
+    lit_type: str_immature_neuron
+    taxonomy_type: CS20230722_SUPT_1165
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1165 Astro-TE NN_5; region_fraction_100um=0.698; strict region_fraction=0.376.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic (presumed, by analogy with OB SVZ lineage)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: striatum [UBERON:0002435]
+        node_b_value: Striatum [MBA:477] count_100um=2897 [painted]; Caudoputamen [MBA:672] count_100um=2537 [painted]; lateral ventricle [MBA:81] count_100um=2500 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.698; strict region_fraction: 0.376; region_evidence: SELF'
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 0.29; cohort_pct 0.068; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.29; cohort percentile 0.068; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:477
+            - nt_type=GABAergic (presumed, by analogy with OB SVZ lineage)
+      expression_detail:
+        - gene: DCX
+          val: 0.285593829793308
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.068
+          coverage: 1.0
+      region_fraction: 0.376
+      region_fraction_100um: 0.698
+      region_evidence: SELF
+  - id: edge_str_immature_neuron_to_CS20230722_SUPT_0258
+    lit_type: str_immature_neuron
+    taxonomy_type: CS20230722_SUPT_0258
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0258 GPe-SI Sox6 Cyp26b1 Gaba_2; region_fraction_100um=0.544; strict region_fraction=0.213.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic (presumed, by analogy with OB SVZ lineage)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: striatum [UBERON:0002435]
+        node_b_value: Pallidum [MBA:803] count_100um=377 [painted]; Striatum [MBA:477] count_100um=255 [painted]; Substantia innominata [MBA:342] count_100um=250 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.544; strict region_fraction: 0.213; region_evidence: SELF'
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 5.44; cohort_pct 0.618; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.44; cohort percentile 0.618; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:477
+            - nt_type=GABAergic (presumed, by analogy with OB SVZ lineage)
+      expression_detail:
+        - gene: DCX
+          val: 5.440545371136064
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.618
+          coverage: 1.0
+      region_fraction: 0.213
+      region_fraction_100um: 0.544
+      region_evidence: SELF
+  - id: edge_str_immature_neuron_to_CS20230722_SUPT_0256
+    lit_type: str_immature_neuron
+    taxonomy_type: CS20230722_SUPT_0256
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0256 NDB-SI-MA-STRv Lhx8 Gaba_13; region_fraction_100um=0.593; strict region_fraction=0.352.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic (presumed, by analogy with OB SVZ lineage)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: striatum [UBERON:0002435]
+        node_b_value: Pallidum [MBA:803] count_100um=37 [painted]; Striatum [MBA:477] count_100um=32 [painted]; Substantia innominata [MBA:342] count_100um=27 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.593; strict region_fraction: 0.352; region_evidence: SELF'
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 5.39; cohort_pct 0.594; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=5.39; cohort percentile 0.594; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.962)'
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 5
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:477
+            - nt_type=GABAergic (presumed, by analogy with OB SVZ lineage)
+      expression_detail:
+        - gene: DCX
+          val: 5.38750925275716
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.594
+          coverage: 1.0
+      region_fraction: 0.352
+      region_fraction_100um: 0.593
+      region_evidence: SELF

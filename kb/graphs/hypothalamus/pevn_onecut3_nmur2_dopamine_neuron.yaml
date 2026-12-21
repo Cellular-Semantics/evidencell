@@ -14,7 +14,7 @@ brain_region:
   id: MBA:1097
   label: Hypothalamus
   name_in_source: "periventricular nucleus of the hypothalamus"
-target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+target_atlas: "WMBv1 (CCN20230722)"
 species:
   id: NCBITaxon:10090
   label: Mus musculus
@@ -374,4 +374,1035 @@ nodes:
       Afferents and circadian context. Afferent input and circadian function
       have no schema field and are not asserted here; they are recorded in
       research/hypothalamus/20261127_periventricular_dopamine_report_ingest/unplaced/pevn_onecut3_nmur2_dopamine_neuron.yaml.
-edges: []
+  - id: CS20230722_CLUS_5066
+    name: 5066 MV Nr4a2 Gly-Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_5066
+  - id: CS20230722_CLUS_1572
+    name: 1572 ARH-PVi Six6 Dopa-Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1572
+  - id: CS20230722_CLUS_3346
+    name: 3346 CUN-PPN Evx2 Meis2 Glut_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_3346
+  - id: CS20230722_CLUS_1729
+    name: 1729 ZI Pax6 Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1729
+  - id: CS20230722_CLUS_3353
+    name: 3353 PAG Tcf24 Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_3353
+  - id: CS20230722_SUPT_0428
+    name: 0428 ARH-PVi Six6 Dopa-Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0428
+  - id: CS20230722_SUPT_0782
+    name: 0782 PAG Tcf24 Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0782
+  - id: CS20230722_SUPT_1127
+    name: 1127 MV Nr4a2 Gly-Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_1127
+  - id: CS20230722_SUPT_1007
+    name: 1007 NTS Dbh Glut_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_1007
+  - id: CS20230722_SUPT_0427
+    name: 0427 ARH-PVi Six6 Dopa-Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0427
+edges:
+  - id: edge_pevn_onecut3_nmur2_dopamine_neuron_to_CS20230722_CLUS_5066
+    lit_type: pevn_onecut3_nmur2_dopamine_neuron
+    taxonomy_type: CS20230722_CLUS_5066
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 5066 MV Nr4a2 Gly-Gaba_1.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: Dopa
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]
+        node_b_value: Pons [MBA:771] count_100um=54 [painted]; Medulla [MBA:354] count_100um=25 [painted]; Medial vestibular nucleus [MBA:202] count_100um=14 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Onecut3
+        node_a_value: Onecut3 — defining marker
+        node_b_value: 'Onecut3: 0.18; cohort_pct 0.964'
+        alignment: CONSISTENT
+        notes: val=0.18; cohort percentile 0.964; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nmur2
+        node_a_value: Nmur2 — defining marker
+        node_b_value: 'Nmur2: 1.83; cohort_pct 0.954'
+        alignment: CONSISTENT
+        notes: val=1.83; cohort percentile 0.954; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc6a3
+        node_a_value: Slc6a3 — defining marker
+        node_b_value: 'Slc6a3: 0.43; cohort_pct 0.722'
+        alignment: CONSISTENT
+        notes: val=0.43; cohort percentile 0.722; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 6.36; cohort_pct 0.732; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=6.36; cohort percentile 0.732; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_enzymatically active TH phosphorylated at residue Ser40
+        node_a_value: enzymatically active TH phosphorylated at residue Ser40 — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=dopamine
+      expression_detail:
+        - gene: Onecut3
+          val: 0.183884928233519
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.964
+        - gene: Nmur2
+          val: 1.82936300635598
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.954
+        - gene: Slc6a3
+          val: 0.432204365931922
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.722
+        - gene: TH
+          val: 6.36417694104186
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.732
+  - id: edge_pevn_onecut3_nmur2_dopamine_neuron_to_CS20230722_CLUS_1572
+    lit_type: pevn_onecut3_nmur2_dopamine_neuron
+    taxonomy_type: CS20230722_CLUS_1572
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1572 ARH-PVi Six6 Dopa-Gaba_2.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: Dopa
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=58 [painted]; Subparaventricular zone [MBA:347] count_100um=36 [painted]; Periventricular hypothalamic nucleus, anterior part [MBA:30] count_100um=33 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Onecut3
+        node_a_value: Onecut3 — defining marker
+        node_b_value: 'Onecut3: 7.62; cohort_pct 0.995; atlas category: TF'
+        alignment: CONSISTENT
+        notes: val=7.62; cohort percentile 0.995; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nmur2
+        node_a_value: Nmur2 — defining marker
+        node_b_value: 'Nmur2: 7.04; cohort_pct 0.995'
+        alignment: CONSISTENT
+        notes: val=7.04; cohort percentile 0.995; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc6a3
+        node_a_value: Slc6a3 — defining marker
+        node_b_value: 'Slc6a3: 7.40; cohort_pct 0.851; atlas category: MERFISH'
+        alignment: CONSISTENT
+        notes: val=7.40; cohort percentile 0.851; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 7.78; cohort_pct 0.804; atlas category: MERFISH'
+        alignment: CONSISTENT
+        notes: val=7.78; cohort percentile 0.804; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_enzymatically active TH phosphorylated at residue Ser40
+        node_a_value: enzymatically active TH phosphorylated at residue Ser40 — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=dopamine
+      expression_detail:
+        - gene: Onecut3
+          val: 7.62296775314669
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.995
+        - gene: Nmur2
+          val: 7.04462493848872
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.995
+        - gene: Slc6a3
+          val: 7.39956929898582
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.851
+        - gene: TH
+          val: 7.7824343490869
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.804
+  - id: edge_pevn_onecut3_nmur2_dopamine_neuron_to_CS20230722_CLUS_3346
+    lit_type: pevn_onecut3_nmur2_dopamine_neuron
+    taxonomy_type: CS20230722_CLUS_3346
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 3346 CUN-PPN Evx2 Meis2 Glut_4.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: Dopa
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]
+        node_b_value: Pons [MBA:771] count_100um=84 [painted]; Midbrain [MBA:313] count_100um=73 [painted]; Parabrachial nucleus [MBA:867] count_100um=43 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Onecut3
+        node_a_value: Onecut3 — defining marker
+        node_b_value: 'Onecut3: 4.03; cohort_pct 0.985; atlas category: TF'
+        alignment: CONSISTENT
+        notes: val=4.03; cohort percentile 0.985; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nmur2
+        node_a_value: Nmur2 — defining marker
+        node_b_value: 'Nmur2: 2.21; cohort_pct 0.964'
+        alignment: CONSISTENT
+        notes: val=2.21; cohort percentile 0.964; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc6a3
+        node_a_value: Slc6a3 — defining marker
+        node_b_value: 'Slc6a3: 1.44; cohort_pct 0.763'
+        alignment: CONSISTENT
+        notes: val=1.44; cohort percentile 0.763; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 6.41; cohort_pct 0.737; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=6.41; cohort percentile 0.737; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_enzymatically active TH phosphorylated at residue Ser40
+        node_a_value: enzymatically active TH phosphorylated at residue Ser40 — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=dopamine
+      expression_detail:
+        - gene: Onecut3
+          val: 4.02685340506975
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.985
+        - gene: Nmur2
+          val: 2.21441366413021
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.964
+        - gene: Slc6a3
+          val: 1.44214196624715
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.763
+        - gene: TH
+          val: 6.40794084776022
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.737
+  - id: edge_pevn_onecut3_nmur2_dopamine_neuron_to_CS20230722_CLUS_1729
+    lit_type: pevn_onecut3_nmur2_dopamine_neuron
+    taxonomy_type: CS20230722_CLUS_1729
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1729 ZI Pax6 Gaba_2.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: Dopa
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=204 [painted]; Zona incerta [MBA:797] count_100um=121 [painted]; Paraventricular hypothalamic nucleus, descending division [MBA:63] count_100um=108 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Onecut3
+        node_a_value: Onecut3 — defining marker
+        node_b_value: 'Onecut3: 3.33; cohort_pct 0.979; atlas category: TF'
+        alignment: CONSISTENT
+        notes: val=3.33; cohort percentile 0.979; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nmur2
+        node_a_value: Nmur2 — defining marker
+        node_b_value: 'Nmur2: 0.76; cohort_pct 0.871'
+        alignment: CONSISTENT
+        notes: val=0.76; cohort percentile 0.871; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc6a3
+        node_a_value: Slc6a3 — defining marker
+        node_b_value: 'Slc6a3: 0.91; cohort_pct 0.747'
+        alignment: CONSISTENT
+        notes: val=0.91; cohort percentile 0.747; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 8.33; cohort_pct 0.845; atlas category: MERFISH'
+        alignment: CONSISTENT
+        notes: val=8.33; cohort percentile 0.845; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_enzymatically active TH phosphorylated at residue Ser40
+        node_a_value: enzymatically active TH phosphorylated at residue Ser40 — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=dopamine
+      expression_detail:
+        - gene: Onecut3
+          val: 3.3345511518086
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.979
+        - gene: Nmur2
+          val: 0.760672990738078
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.871
+        - gene: Slc6a3
+          val: 0.90734885469973
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.747
+        - gene: TH
+          val: 8.32998696909395
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.845
+  - id: edge_pevn_onecut3_nmur2_dopamine_neuron_to_CS20230722_CLUS_3353
+    lit_type: pevn_onecut3_nmur2_dopamine_neuron
+    taxonomy_type: CS20230722_CLUS_3353
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 3353 PAG Tcf24 Glut_1.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: Dopa
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]
+        node_b_value: Midbrain [MBA:313] count_100um=37 [painted]; Periaqueductal gray [MBA:795] count_100um=31 [painted]; Hypothalamus [MBA:1097] count_100um=24 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Onecut3
+        node_a_value: Onecut3 — defining marker
+        node_b_value: 'Onecut3: 5.02; cohort_pct 0.990; atlas category: TF'
+        alignment: CONSISTENT
+        notes: val=5.02; cohort percentile 0.990; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nmur2
+        node_a_value: Nmur2 — defining marker
+        node_b_value: 'Nmur2: 0.48; cohort_pct 0.820'
+        alignment: CONSISTENT
+        notes: val=0.48; cohort percentile 0.820; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc6a3
+        node_a_value: Slc6a3 — defining marker
+        node_b_value: 'Slc6a3: 0.19; cohort_pct 0.696'
+        alignment: CONSISTENT
+        notes: val=0.19; cohort percentile 0.696; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 8.52; cohort_pct 0.861'
+        alignment: CONSISTENT
+        notes: val=8.52; cohort percentile 0.861; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_enzymatically active TH phosphorylated at residue Ser40
+        node_a_value: enzymatically active TH phosphorylated at residue Ser40 — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=dopamine
+      expression_detail:
+        - gene: Onecut3
+          val: 5.01890895454463
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.99
+        - gene: Nmur2
+          val: 0.476687394401736
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.82
+        - gene: Slc6a3
+          val: 0.188884297727126
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.696
+        - gene: TH
+          val: 8.51716618070288
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.861
+  - id: edge_pevn_onecut3_nmur2_dopamine_neuron_to_CS20230722_SUPT_0428
+    lit_type: pevn_onecut3_nmur2_dopamine_neuron
+    taxonomy_type: CS20230722_SUPT_0428
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0428 ARH-PVi Six6 Dopa-Gaba_2.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=58 [painted]; Subparaventricular zone [MBA:347] count_100um=36 [painted]; Periventricular hypothalamic nucleus, anterior part [MBA:30] count_100um=33 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Onecut3
+        node_a_value: Onecut3 — defining marker
+        node_b_value: 'Onecut3: 7.62; cohort_pct 0.993; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.62; cohort percentile 0.993; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nmur2
+        node_a_value: Nmur2 — defining marker
+        node_b_value: 'Nmur2: 7.04; cohort_pct 0.993; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.04; cohort percentile 0.993; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc6a3
+        node_a_value: Slc6a3 — defining marker
+        node_b_value: 'Slc6a3: 7.40; cohort_pct 0.948; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.40; cohort percentile 0.948; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 7.78; cohort_pct 0.933; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.78; cohort percentile 0.933; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_enzymatically active TH phosphorylated at residue Ser40
+        node_a_value: enzymatically active TH phosphorylated at residue Ser40 — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=dopamine
+      expression_detail:
+        - gene: Onecut3
+          val: 7.62296775314669
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.993
+          coverage: 1.0
+        - gene: Nmur2
+          val: 7.04462493848872
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.993
+          coverage: 1.0
+        - gene: Slc6a3
+          val: 7.39956929898582
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.948
+          coverage: 1.0
+        - gene: TH
+          val: 7.7824343490869
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.933
+          coverage: 1.0
+  - id: edge_pevn_onecut3_nmur2_dopamine_neuron_to_CS20230722_SUPT_0782
+    lit_type: pevn_onecut3_nmur2_dopamine_neuron
+    taxonomy_type: CS20230722_SUPT_0782
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0782 PAG Tcf24 Glut_1.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]
+        node_b_value: Midbrain [MBA:313] count_100um=37 [painted]; Periaqueductal gray [MBA:795] count_100um=31 [painted]; Hypothalamus [MBA:1097] count_100um=24 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Onecut3
+        node_a_value: Onecut3 — defining marker
+        node_b_value: 'Onecut3: 5.02; cohort_pct 0.978; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.02; cohort percentile 0.978; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nmur2
+        node_a_value: Nmur2 — defining marker
+        node_b_value: 'Nmur2: 0.48; cohort_pct 0.637; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.48; cohort percentile 0.637; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc6a3
+        node_a_value: Slc6a3 — defining marker
+        node_b_value: 'Slc6a3: 0.19; cohort_pct 0.837; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.19; cohort percentile 0.837; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 8.52; cohort_pct 0.956; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.52; cohort percentile 0.956; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_enzymatically active TH phosphorylated at residue Ser40
+        node_a_value: enzymatically active TH phosphorylated at residue Ser40 — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=dopamine
+      expression_detail:
+        - gene: Onecut3
+          val: 5.01890895454463
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.978
+          coverage: 1.0
+        - gene: Nmur2
+          val: 0.476687394401736
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.637
+          coverage: 1.0
+        - gene: Slc6a3
+          val: 0.188884297727126
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.837
+          coverage: 1.0
+        - gene: TH
+          val: 8.51716618070288
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.956
+          coverage: 1.0
+  - id: edge_pevn_onecut3_nmur2_dopamine_neuron_to_CS20230722_SUPT_1127
+    lit_type: pevn_onecut3_nmur2_dopamine_neuron
+    taxonomy_type: CS20230722_SUPT_1127
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1127 MV Nr4a2 Gly-Gaba_1.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]
+        node_b_value: Pons [MBA:771] count_100um=54 [painted]; Medulla [MBA:354] count_100um=25 [painted]; Medial vestibular nucleus [MBA:202] count_100um=14 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Onecut3
+        node_a_value: Onecut3 — defining marker
+        node_b_value: 'Onecut3: 0.18; cohort_pct 0.807; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.18; cohort percentile 0.807; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nmur2
+        node_a_value: Nmur2 — defining marker
+        node_b_value: 'Nmur2: 1.83; cohort_pct 0.963; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=1.83; cohort percentile 0.963; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc6a3
+        node_a_value: Slc6a3 — defining marker
+        node_b_value: 'Slc6a3: 0.43; cohort_pct 0.867; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.43; cohort percentile 0.867; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 6.36; cohort_pct 0.919; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.36; cohort percentile 0.919; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_enzymatically active TH phosphorylated at residue Ser40
+        node_a_value: enzymatically active TH phosphorylated at residue Ser40 — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=dopamine
+      expression_detail:
+        - gene: Onecut3
+          val: 0.183884928233519
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.807
+          coverage: 1.0
+        - gene: Nmur2
+          val: 1.82936300635598
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.963
+          coverage: 1.0
+        - gene: Slc6a3
+          val: 0.432204365931922
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.867
+          coverage: 1.0
+        - gene: TH
+          val: 6.36417694104186
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.919
+          coverage: 1.0
+  - id: edge_pevn_onecut3_nmur2_dopamine_neuron_to_CS20230722_SUPT_1007
+    lit_type: pevn_onecut3_nmur2_dopamine_neuron
+    taxonomy_type: CS20230722_SUPT_1007
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1007 NTS Dbh Glut_4.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]
+        node_b_value: Pons [MBA:771] count_100um=565 [painted]; Pontine central gray [MBA:898] count_100um=320 [painted]; Parabrachial nucleus [MBA:867] count_100um=248 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Onecut3
+        node_a_value: Onecut3 — defining marker
+        node_b_value: 'Onecut3: 2.35; cohort_pct 0.948; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=2.35; cohort percentile 0.948; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: marker_Nmur2
+        node_a_value: Nmur2 — defining marker
+        node_b_value: 'Nmur2: 2.34; cohort_pct 0.978; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=2.34; cohort percentile 0.978; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: marker_Slc6a3
+        node_a_value: Slc6a3 — defining marker
+        node_b_value: 'Slc6a3: 0.12; cohort_pct 0.763; child-coverage 0.500'
+        alignment: CONSISTENT
+        notes: val=0.12; cohort percentile 0.763; child-cluster coverage 0.500; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 4.89; cohort_pct 0.896; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=4.89; cohort percentile 0.896; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_enzymatically active TH phosphorylated at residue Ser40
+        node_a_value: enzymatically active TH phosphorylated at residue Ser40 — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=dopamine
+      expression_detail:
+        - gene: Onecut3
+          val: 2.346025129616745
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.948
+          coverage: 1.0
+        - gene: Nmur2
+          val: 2.336602891224525
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.978
+          coverage: 1.0
+        - gene: Slc6a3
+          val: 0.117783738576195
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.707
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.763
+          coverage: 0.5
+        - gene: TH
+          val: 4.892667266780827
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.896
+          coverage: 1.0
+  - id: edge_pevn_onecut3_nmur2_dopamine_neuron_to_CS20230722_SUPT_0427
+    lit_type: pevn_onecut3_nmur2_dopamine_neuron
+    taxonomy_type: CS20230722_SUPT_0427
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0427 ARH-PVi Six6 Dopa-Gaba_1.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=143 [painted]; Arcuate hypothalamic nucleus [MBA:223] count_100um=106 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=79 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Onecut3
+        node_a_value: Onecut3 — defining marker
+        node_b_value: 'Onecut3: 0.03; cohort_pct 0.556'
+        alignment: DISCORDANT
+        notes: val=0.03; below MIN_DETECTABLE (0.1); cohort percentile 0.556; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Nmur2
+        node_a_value: Nmur2 — defining marker
+        node_b_value: 'Nmur2: 3.87; cohort_pct 0.985; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.87; cohort percentile 0.985; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc6a3
+        node_a_value: Slc6a3 — defining marker
+        node_b_value: 'Slc6a3: 7.49; cohort_pct 0.956; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=7.49; cohort percentile 0.956; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 7.65; cohort_pct 0.926; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.65; cohort percentile 0.926; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_enzymatically active TH phosphorylated at residue Ser40
+        node_a_value: enzymatically active TH phosphorylated at residue Ser40 — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_Onecut3. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 4
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=dopamine
+      expression_detail:
+        - gene: Onecut3
+          val: 0.026602959811328833
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.556
+        - gene: Nmur2
+          val: 3.8684060507971396
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.985
+          coverage: 1.0
+        - gene: Slc6a3
+          val: 7.4923959540375025
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.956
+          coverage: 1.0
+        - gene: TH
+          val: 7.646932199881913
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.926
+          coverage: 1.0

@@ -1,0 +1,413 @@
+{
+  "classical_node_id": "arc_tida_dopamine_neuron",
+  "classical_node_name": "Tuberoinfundibular dopaminergic (A12) neuron of the arcuate nucleus",
+  "taxonomy_id": "CCN20230722",
+  "rank": 0,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "TH": {
+      "method": "PINNED_ID",
+      "symbol": "Th",
+      "ncbi_gene_id": "NCBIGene:21823"
+    },
+    "AADC": {
+      "method": "PINNED_ID",
+      "symbol": "Ddc",
+      "ncbi_gene_id": "NCBIGene:13195"
+    },
+    "dopamine beta hydroxylase": {
+      "method": "PINNED_ID",
+      "symbol": "Dbh",
+      "ncbi_gene_id": "NCBIGene:13166"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_CLUS_5303",
+      "label": "5303 VLMC NN_4",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUPT_1190",
+      "male_female_ratio": 0.12,
+      "discovery_score": {
+        "score": 6,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 6,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:223,MBA:10671",
+              "nt_type=dopaminergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "TH",
+            "val": 0.334877311664318,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.25
+              }
+            ]
+          },
+          {
+            "gene": "AADC",
+            "val": 0.165973834724079,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.25
+              }
+            ]
+          },
+          {
+            "gene": "-dopamine beta hydroxylase",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.484,
+        "region_fraction_100um": 0.773,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_1569",
+      "label": "1569 ARH-PVi Six6 Dopa-Gaba_1",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Dopa",
+      "parent_id": "CS20230722_SUPT_0427",
+      "male_female_ratio": 0.96,
+      "discovery_score": {
+        "score": 6,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 6,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:223,MBA:10671",
+              "nt_type=dopaminergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "TH",
+            "val": 7.45134878638562,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.625
+              }
+            ]
+          },
+          {
+            "gene": "AADC",
+            "val": 8.25237174590159,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.875
+              }
+            ]
+          },
+          {
+            "gene": "-dopamine beta hydroxylase",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.526,
+        "region_fraction_100um": 0.789,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_1570",
+      "label": "1570 ARH-PVi Six6 Dopa-Gaba_1",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Dopa",
+      "parent_id": "CS20230722_SUPT_0427",
+      "male_female_ratio": 0.85,
+      "discovery_score": {
+        "score": 6,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 6,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:223,MBA:10671",
+              "nt_type=dopaminergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "TH",
+            "val": 8.26520596639413,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.875
+              }
+            ]
+          },
+          {
+            "gene": "AADC",
+            "val": 7.78304418896611,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.5
+              }
+            ]
+          },
+          {
+            "gene": "-dopamine beta hydroxylase",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.545,
+        "region_fraction_100um": 0.779,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_1571",
+      "label": "1571 ARH-PVi Six6 Dopa-Gaba_1",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Dopa",
+      "parent_id": "CS20230722_SUPT_0427",
+      "male_female_ratio": 5.25,
+      "discovery_score": {
+        "score": 6,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 6,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:223,MBA:10671",
+              "nt_type=dopaminergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "TH",
+            "val": 7.22424184686599,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.5
+              }
+            ]
+          },
+          {
+            "gene": "AADC",
+            "val": 7.87001782188424,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.625
+              }
+            ]
+          },
+          {
+            "gene": "-dopamine beta hydroxylase",
+            "val": 0.0829852718284196,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.875
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.338,
+        "region_fraction_100um": 0.69,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_1683",
+      "label": "1683 SBPV-PVa Six6 Satb2 Gaba_1",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Dopa",
+      "parent_id": "CS20230722_SUPT_0453",
+      "male_female_ratio": 1.86,
+      "discovery_score": {
+        "score": 6,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 6,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:223,MBA:10671",
+              "nt_type=dopaminergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "TH",
+            "val": 5.25814407229666,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.375
+              }
+            ]
+          },
+          {
+            "gene": "AADC",
+            "val": 7.56065941471624,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.375
+              }
+            ]
+          },
+          {
+            "gene": "-dopamine beta hydroxylase",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.346,
+        "region_fraction_100um": 0.506,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}

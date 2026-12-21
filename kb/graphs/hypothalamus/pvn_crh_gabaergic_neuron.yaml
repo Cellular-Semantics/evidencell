@@ -14,7 +14,7 @@ brain_region:
   id: MBA:1097
   label: Hypothalamus
   name_in_source: "hypothalamic paraventricular nucleus (PVN/PVH)"
-target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+target_atlas: "WMBv1 (CCN20230722)"
 species:
   id: NCBITaxon:10090
   label: Mus musculus
@@ -219,4 +219,1088 @@ nodes:
       accession is given for the GABAergic cluster in the sources available,
       so prior_dataset_accession and prior_cluster_label are left unset
       despite the population being cluster-defined.
-edges: []
+  - id: CS20230722_CLUS_1429
+    name: 1429 SI-MPO-LPO Lhx8 Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1429
+  - id: CS20230722_CLUS_1433
+    name: 1433 SI-MPO-LPO Lhx8 Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1433
+  - id: CS20230722_CLUS_1484
+    name: 1484 MPN-MPO-LPO Lhx6 Zfhx3 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1484
+  - id: CS20230722_CLUS_1431
+    name: 1431 SI-MPO-LPO Lhx8 Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1431
+  - id: CS20230722_CLUS_1434
+    name: 1434 SI-MPO-LPO Lhx8 Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1434
+  - id: CS20230722_SUPT_0397
+    name: 0397 SI-MPO-LPO Lhx8 Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0397
+  - id: CS20230722_SUPT_0586
+    name: 0586 PVH-SO-PVa Otp Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0586
+  - id: CS20230722_SUPT_0407
+    name: 0407 MPN-MPO-LPO Lhx6 Zfhx3 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0407
+  - id: CS20230722_SUPT_0574
+    name: 0574 LHA-AHN-PVH Otp Trh Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0574
+  - id: CS20230722_SUPT_0484
+    name: 0484 PVpo-VMPO-MPN Hmx2 Gaba_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0484
+edges:
+  - id: edge_pvn_crh_gabaergic_neuron_to_CS20230722_CLUS_1429
+    lit_type: pvn_crh_gabaergic_neuron
+    taxonomy_type: CS20230722_CLUS_1429
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1429 SI-MPO-LPO Lhx8 Gaba_2; region_fraction_100um=0.075; strict region_fraction=0.030.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: Paraventricular hypothalamic nucleus [MBA:38]
+        node_b_value: Striatum [MBA:477] count_100um=78 [painted]; Hypothalamus [MBA:1097] count_100um=70 [painted]; Lateral septal nucleus, ventral part [MBA:266] count_100um=48 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.075; strict region_fraction: 0.030; region_evidence: SELF'
+      - property: marker_Crh
+        node_a_value: Crh — defining marker
+        node_b_value: 'Crh: 8.27; cohort_pct 0.992; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=8.27; cohort percentile 0.992; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gad2
+        node_a_value: Gad2 — defining marker
+        node_b_value: 'Gad2: 9.99; cohort_pct 0.455'
+        alignment: APPROXIMATE
+        notes: val=9.99; cohort percentile 0.455; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_neurotensinergic
+        node_a_value: neurotensinergic — defining marker
+        node_b_value: 'neurotensinergic: 7.86; cohort_pct 0.984; atlas category: DEFINING_SCOPED'
+        alignment: CONSISTENT
+        notes: val=7.86; cohort percentile 0.984; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neurotensinergic
+        node_a_value: neurotensinergic — neuropeptide (classical)
+        node_b_value: 'neurotensinergic: 7.86; cohort_pct 0.984; atlas category: DEFINING_SCOPED'
+        alignment: CONSISTENT
+        notes: val=7.86; cohort percentile 0.984; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_CRH
+        node_a_value: CRH — neuropeptide (classical)
+        node_b_value: 'CRH: 8.27; cohort_pct 0.992; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=8.27; cohort percentile 0.992; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 8
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 8
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:38
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Crh
+          val: 8.27020033737163
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.992
+        - gene: Gad2
+          val: 9.99479494953701
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.455
+        - gene: neurotensinergic
+          val: 7.85939830720272
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.984
+        - gene: CRH
+          val: 8.27020033737163
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.992
+      region_fraction: 0.03
+      region_fraction_100um: 0.075
+      region_evidence: SELF
+  - id: edge_pvn_crh_gabaergic_neuron_to_CS20230722_CLUS_1433
+    lit_type: pvn_crh_gabaergic_neuron
+    taxonomy_type: CS20230722_CLUS_1433
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1433 SI-MPO-LPO Lhx8 Gaba_2; region_fraction_100um=0.028; strict region_fraction=0.007.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: Paraventricular hypothalamic nucleus [MBA:38]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=139 [painted]; Medial preoptic area [MBA:523] count_100um=103 [painted]; Medial preoptic nucleus [MBA:515] count_100um=78 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.028; strict region_fraction: 0.007; region_evidence: SELF'
+      - property: marker_Crh
+        node_a_value: Crh — defining marker
+        node_b_value: 'Crh: 6.34; cohort_pct 0.984; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=6.34; cohort percentile 0.984; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gad2
+        node_a_value: Gad2 — defining marker
+        node_b_value: 'Gad2: 9.76; cohort_pct 0.244'
+        alignment: APPROXIMATE
+        notes: val=9.76; cohort percentile 0.244; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_neurotensinergic
+        node_a_value: neurotensinergic — defining marker
+        node_b_value: 'neurotensinergic: 8.08; cohort_pct 0.992; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=8.08; cohort percentile 0.992; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neurotensinergic
+        node_a_value: neurotensinergic — neuropeptide (classical)
+        node_b_value: 'neurotensinergic: 8.08; cohort_pct 0.992; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=8.08; cohort percentile 0.992; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_CRH
+        node_a_value: CRH — neuropeptide (classical)
+        node_b_value: 'CRH: 6.34; cohort_pct 0.984; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=6.34; cohort percentile 0.984; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 8
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 8
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:38
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Crh
+          val: 6.34090433892278
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.984
+        - gene: Gad2
+          val: 9.76238300963224
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.244
+        - gene: neurotensinergic
+          val: 8.08276321446773
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.992
+        - gene: CRH
+          val: 6.34090433892278
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.984
+      region_fraction: 0.007
+      region_fraction_100um: 0.028
+      region_evidence: SELF
+  - id: edge_pvn_crh_gabaergic_neuron_to_CS20230722_CLUS_1484
+    lit_type: pvn_crh_gabaergic_neuron
+    taxonomy_type: CS20230722_CLUS_1484
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1484 MPN-MPO-LPO Lhx6 Zfhx3 Gaba_1; region_fraction_100um=0.106; strict region_fraction=0.091.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: Paraventricular hypothalamic nucleus [MBA:38]
+        node_b_value: Striatum [MBA:477] count_100um=25 [painted]; Pallidum [MBA:803] count_100um=19 [painted]; Bed nuclei of the stria terminalis [MBA:351] count_100um=18 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.106; strict region_fraction: 0.091; region_evidence: SELF'
+      - property: marker_Crh
+        node_a_value: Crh — defining marker
+        node_b_value: 'Crh: 1.67; cohort_pct 0.959'
+        alignment: CONSISTENT
+        notes: 'val=1.67; cohort percentile 0.959; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: marker_Gad2
+        node_a_value: Gad2 — defining marker
+        node_b_value: 'Gad2: 9.31; cohort_pct 0.065'
+        alignment: CONSISTENT
+        notes: val=9.31; cohort percentile 0.065; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_neurotensinergic
+        node_a_value: neurotensinergic — defining marker
+        node_b_value: 'neurotensinergic: 0.19; cohort_pct 0.431'
+        alignment: APPROXIMATE
+        notes: val=0.19; cohort percentile 0.431; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neurotensinergic
+        node_a_value: neurotensinergic — neuropeptide (classical)
+        node_b_value: 'neurotensinergic: 0.19; cohort_pct 0.431'
+        alignment: APPROXIMATE
+        notes: val=0.19; cohort percentile 0.431; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_CRH
+        node_a_value: CRH — neuropeptide (classical)
+        node_b_value: 'CRH: 1.67; cohort_pct 0.959'
+        alignment: CONSISTENT
+        notes: 'val=1.67; cohort percentile 0.959; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+    caveats: []
+    discovery_score:
+      score: 8
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 8
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:38
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Crh
+          val: 1.66594094256171
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.959
+        - gene: Gad2
+          val: 9.31351171875695
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.065
+        - gene: neurotensinergic
+          val: 0.187600508604562
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.431
+        - gene: CRH
+          val: 1.66594094256171
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.959
+      region_fraction: 0.091
+      region_fraction_100um: 0.106
+      region_evidence: SELF
+  - id: edge_pvn_crh_gabaergic_neuron_to_CS20230722_CLUS_1431
+    lit_type: pvn_crh_gabaergic_neuron
+    taxonomy_type: CS20230722_CLUS_1431
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1431 SI-MPO-LPO Lhx8 Gaba_2; region_fraction_100um=0.055; strict region_fraction=0.007.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: Paraventricular hypothalamic nucleus [MBA:38]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=125 [painted]; Medial preoptic area [MBA:523] count_100um=47 [painted]; Pallidum [MBA:803] count_100um=46 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.055; strict region_fraction: 0.007; region_evidence: SELF'
+      - property: marker_Crh
+        node_a_value: Crh — defining marker
+        node_b_value: 'Crh: 5.55; cohort_pct 0.967; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=5.55; cohort percentile 0.967; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gad2
+        node_a_value: Gad2 — defining marker
+        node_b_value: 'Gad2: 10.29; cohort_pct 0.772'
+        alignment: CONSISTENT
+        notes: val=10.29; cohort percentile 0.772; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_neurotensinergic
+        node_a_value: neurotensinergic — defining marker
+        node_b_value: 'neurotensinergic: 1.37; cohort_pct 0.927'
+        alignment: CONSISTENT
+        notes: val=1.37; cohort percentile 0.927; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neurotensinergic
+        node_a_value: neurotensinergic — neuropeptide (classical)
+        node_b_value: 'neurotensinergic: 1.37; cohort_pct 0.927'
+        alignment: CONSISTENT
+        notes: val=1.37; cohort percentile 0.927; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_CRH
+        node_a_value: CRH — neuropeptide (classical)
+        node_b_value: 'CRH: 5.55; cohort_pct 0.967; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=5.55; cohort percentile 0.967; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 7
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 8
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:38
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Crh
+          val: 5.54688777846324
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.967
+        - gene: Gad2
+          val: 10.2887687701223
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.772
+        - gene: neurotensinergic
+          val: 1.37071941620048
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.927
+        - gene: CRH
+          val: 5.54688777846324
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.967
+      region_fraction: 0.007
+      region_fraction_100um: 0.055
+      region_evidence: SELF
+  - id: edge_pvn_crh_gabaergic_neuron_to_CS20230722_CLUS_1434
+    lit_type: pvn_crh_gabaergic_neuron
+    taxonomy_type: CS20230722_CLUS_1434
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1434 SI-MPO-LPO Lhx8 Gaba_2; region_fraction_100um=0.011; strict region_fraction=0.000.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: Paraventricular hypothalamic nucleus [MBA:38]
+        node_b_value: Striatum [MBA:477] count_100um=53 [painted]; Pallidum [MBA:803] count_100um=45 [painted]; Hypothalamus [MBA:1097] count_100um=43 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.011; strict region_fraction: 0.000; region_evidence: SELF'
+      - property: marker_Crh
+        node_a_value: Crh — defining marker
+        node_b_value: 'Crh: 5.84; cohort_pct 0.976; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=5.84; cohort percentile 0.976; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gad2
+        node_a_value: Gad2 — defining marker
+        node_b_value: 'Gad2: 10.31; cohort_pct 0.789'
+        alignment: CONSISTENT
+        notes: val=10.31; cohort percentile 0.789; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_neurotensinergic
+        node_a_value: neurotensinergic — defining marker
+        node_b_value: 'neurotensinergic: 5.39; cohort_pct 0.967; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=5.39; cohort percentile 0.967; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neurotensinergic
+        node_a_value: neurotensinergic — neuropeptide (classical)
+        node_b_value: 'neurotensinergic: 5.39; cohort_pct 0.967; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=5.39; cohort percentile 0.967; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_CRH
+        node_a_value: CRH — neuropeptide (classical)
+        node_b_value: 'CRH: 5.84; cohort_pct 0.976; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=5.84; cohort percentile 0.976; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 7
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 8
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:38
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Crh
+          val: 5.84111107045594
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.976
+        - gene: Gad2
+          val: 10.3104245796486
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.789
+        - gene: neurotensinergic
+          val: 5.38747143770657
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.967
+        - gene: CRH
+          val: 5.84111107045594
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.976
+      region_fraction: 0.0
+      region_fraction_100um: 0.011
+      region_evidence: SELF
+  - id: edge_pvn_crh_gabaergic_neuron_to_CS20230722_SUPT_0397
+    lit_type: pvn_crh_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0397
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0397 SI-MPO-LPO Lhx8 Gaba_2; region_fraction_100um=0.025; strict region_fraction=0.008.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Paraventricular hypothalamic nucleus [MBA:38]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=708 [painted]; Pallidum [MBA:803] count_100um=395 [painted]; Medial preoptic area [MBA:523] count_100um=336 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.025; strict region_fraction: 0.008; region_evidence: SELF'
+      - property: marker_Crh
+        node_a_value: Crh — defining marker
+        node_b_value: 'Crh: 4.62; cohort_pct 0.985; child-coverage 0.900; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=4.62; cohort percentile 0.985; child-cluster coverage 0.900; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gad2
+        node_a_value: Gad2 — defining marker
+        node_b_value: 'Gad2: 10.14; cohort_pct 0.597; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=10.14; cohort percentile 0.597; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_neurotensinergic
+        node_a_value: neurotensinergic — defining marker
+        node_b_value: 'neurotensinergic: 5.38; cohort_pct 0.955; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.38; cohort percentile 0.955; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neurotensinergic
+        node_a_value: neurotensinergic — neuropeptide (classical)
+        node_b_value: 'neurotensinergic: 5.38; cohort_pct 0.955; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.38; cohort percentile 0.955; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_CRH
+        node_a_value: CRH — neuropeptide (classical)
+        node_b_value: 'CRH: 4.62; cohort_pct 0.985; child-coverage 0.900; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=4.62; cohort percentile 0.985; child-cluster coverage 0.900; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 8
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:38
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Crh
+          val: 4.62361209730445
+          reliable: true
+          raw_tier: 2
+          applied_score: 1.897
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.985
+          coverage: 0.9
+        - gene: Gad2
+          val: 10.140145920862661
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.597
+          coverage: 1.0
+        - gene: neurotensinergic
+          val: 5.379281262748643
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.955
+          coverage: 1.0
+        - gene: CRH
+          val: 4.62361209730445
+          reliable: true
+          raw_tier: 2
+          applied_score: 1.897
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.985
+          coverage: 0.9
+      region_fraction: 0.008
+      region_fraction_100um: 0.025
+      region_evidence: SELF
+  - id: edge_pvn_crh_gabaergic_neuron_to_CS20230722_SUPT_0586
+    lit_type: pvn_crh_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0586
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0586 PVH-SO-PVa Otp Glut_2; region_fraction_100um=0.610; strict region_fraction=0.361.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Paraventricular hypothalamic nucleus [MBA:38]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=373 [painted]; Paraventricular hypothalamic nucleus [MBA:38] count_100um=228 [painted]; Paraventricular hypothalamic nucleus, descending division [MBA:63] count_100um=197 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.610; strict region_fraction: 0.361; region_evidence: SELF'
+      - property: marker_Crh
+        node_a_value: Crh — defining marker
+        node_b_value: 'Crh: 0.80; cohort_pct 0.955; child-coverage 0.667'
+        alignment: CONSISTENT
+        notes: val=0.80; cohort percentile 0.955; child-cluster coverage 0.667; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gad2
+        node_a_value: Gad2 — defining marker
+        node_b_value: 'Gad2: 4.92; cohort_pct 0.045; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=4.92; cohort percentile 0.045; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: marker_neurotensinergic
+        node_a_value: neurotensinergic — defining marker
+        node_b_value: 'neurotensinergic: 0.50; cohort_pct 0.776; child-coverage 0.667'
+        alignment: CONSISTENT
+        notes: 'val=0.50; cohort percentile 0.776; child-cluster coverage 0.667; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: neuropeptide_neurotensinergic
+        node_a_value: neurotensinergic — neuropeptide (classical)
+        node_b_value: 'neurotensinergic: 0.50; cohort_pct 0.776; child-coverage 0.667'
+        alignment: CONSISTENT
+        notes: 'val=0.50; cohort percentile 0.776; child-cluster coverage 0.667; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: neuropeptide_CRH
+        node_a_value: CRH — neuropeptide (classical)
+        node_b_value: 'CRH: 0.80; cohort_pct 0.955; child-coverage 0.667'
+        alignment: CONSISTENT
+        notes: val=0.80; cohort percentile 0.955; child-cluster coverage 0.667; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 8
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:38
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Crh
+          val: 0.796489528666089
+          reliable: true
+          raw_tier: 2
+          applied_score: 1.633
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.955
+          coverage: 0.667
+        - gene: Gad2
+          val: 4.924220968666057
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.045
+          coverage: 1.0
+        - gene: neurotensinergic
+          val: 0.4980618098541734
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.816
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.776
+          coverage: 0.667
+        - gene: CRH
+          val: 0.796489528666089
+          reliable: true
+          raw_tier: 2
+          applied_score: 1.633
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.955
+          coverage: 0.667
+      region_fraction: 0.361
+      region_fraction_100um: 0.61
+      region_evidence: SELF
+  - id: edge_pvn_crh_gabaergic_neuron_to_CS20230722_SUPT_0407
+    lit_type: pvn_crh_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0407
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0407 MPN-MPO-LPO Lhx6 Zfhx3 Gaba_1; region_fraction_100um=0.056; strict region_fraction=0.030.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Paraventricular hypothalamic nucleus [MBA:38]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=363 [painted]; Medial preoptic nucleus [MBA:515] count_100um=153 [painted]; Pallidum [MBA:803] count_100um=136 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.056; strict region_fraction: 0.030; region_evidence: SELF'
+      - property: marker_Crh
+        node_a_value: Crh — defining marker
+        node_b_value: 'Crh: 0.98; cohort_pct 0.970; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.98; cohort percentile 0.970; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gad2
+        node_a_value: Gad2 — defining marker
+        node_b_value: 'Gad2: 10.09; cohort_pct 0.493; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=10.09; cohort percentile 0.493; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_neurotensinergic
+        node_a_value: neurotensinergic — defining marker
+        node_b_value: 'neurotensinergic: 0.23; cohort_pct 0.448; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=0.23; cohort percentile 0.448; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neurotensinergic
+        node_a_value: neurotensinergic — neuropeptide (classical)
+        node_b_value: 'neurotensinergic: 0.23; cohort_pct 0.448; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=0.23; cohort percentile 0.448; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_CRH
+        node_a_value: CRH — neuropeptide (classical)
+        node_b_value: 'CRH: 0.98; cohort_pct 0.970; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.98; cohort percentile 0.970; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 7
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:38
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Crh
+          val: 0.9844998371480917
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.97
+          coverage: 1.0
+        - gene: Gad2
+          val: 10.087887329643374
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.493
+          coverage: 1.0
+        - gene: neurotensinergic
+          val: 0.22813979326952785
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.448
+          coverage: 1.0
+        - gene: CRH
+          val: 0.9844998371480917
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.97
+          coverage: 1.0
+      region_fraction: 0.03
+      region_fraction_100um: 0.056
+      region_evidence: SELF
+  - id: edge_pvn_crh_gabaergic_neuron_to_CS20230722_SUPT_0574
+    lit_type: pvn_crh_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0574
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0574 LHA-AHN-PVH Otp Trh Glut_1; region_fraction_100um=0.078; strict region_fraction=0.027.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Paraventricular hypothalamic nucleus [MBA:38]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=353 [painted]; Anterior hypothalamic nucleus [MBA:88] count_100um=109 [painted]; Medial preoptic nucleus [MBA:515] count_100um=106 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.078; strict region_fraction: 0.027; region_evidence: SELF'
+      - property: marker_Crh
+        node_a_value: Crh — defining marker
+        node_b_value: 'Crh: 0.68; cohort_pct 0.925; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.68; cohort percentile 0.925; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gad2
+        node_a_value: Gad2 — defining marker
+        node_b_value: 'Gad2: 4.16; cohort_pct 0.030; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=4.16; cohort percentile 0.030; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_neurotensinergic
+        node_a_value: neurotensinergic — defining marker
+        node_b_value: 'neurotensinergic: 0.54; cohort_pct 0.791; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.54; cohort percentile 0.791; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neurotensinergic
+        node_a_value: neurotensinergic — neuropeptide (classical)
+        node_b_value: 'neurotensinergic: 0.54; cohort_pct 0.791; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.54; cohort percentile 0.791; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_CRH
+        node_a_value: CRH — neuropeptide (classical)
+        node_b_value: 'CRH: 0.68; cohort_pct 0.925; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.68; cohort percentile 0.925; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 5
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:38
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Crh
+          val: 0.6774700785543958
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.925
+          coverage: 1.0
+        - gene: Gad2
+          val: 4.160505820643008
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.03
+          coverage: 1.0
+        - gene: neurotensinergic
+          val: 0.5396827576644014
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.791
+          coverage: 1.0
+        - gene: CRH
+          val: 0.6774700785543958
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.925
+          coverage: 1.0
+      region_fraction: 0.027
+      region_fraction_100um: 0.078
+      region_evidence: SELF
+  - id: edge_pvn_crh_gabaergic_neuron_to_CS20230722_SUPT_0484
+    lit_type: pvn_crh_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0484
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0484 PVpo-VMPO-MPN Hmx2 Gaba_3; region_fraction_100um=0.134; strict region_fraction=0.088.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Paraventricular hypothalamic nucleus [MBA:38]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=382 [painted]; Periventricular hypothalamic nucleus, preoptic part [MBA:133] count_100um=288 [painted]; Medial preoptic nucleus [MBA:515] count_100um=232 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.134; strict region_fraction: 0.088; region_evidence: SELF'
+      - property: marker_Crh
+        node_a_value: Crh — defining marker
+        node_b_value: 'Crh: 0.13; cohort_pct 0.716; child-coverage 0.500'
+        alignment: CONSISTENT
+        notes: val=0.13; cohort percentile 0.716; child-cluster coverage 0.500; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Gad2
+        node_a_value: Gad2 — defining marker
+        node_b_value: 'Gad2: 10.05; cohort_pct 0.478; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=10.05; cohort percentile 0.478; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_neurotensinergic
+        node_a_value: neurotensinergic — defining marker
+        node_b_value: 'neurotensinergic: 0.86; cohort_pct 0.836; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.86; cohort percentile 0.836; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_neurotensinergic
+        node_a_value: neurotensinergic — neuropeptide (classical)
+        node_b_value: 'neurotensinergic: 0.86; cohort_pct 0.836; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.86; cohort percentile 0.836; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_CRH
+        node_a_value: CRH — neuropeptide (classical)
+        node_b_value: 'CRH: 0.13; cohort_pct 0.716; child-coverage 0.500'
+        alignment: CONSISTENT
+        notes: val=0.13; cohort percentile 0.716; child-cluster coverage 0.500; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 5
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 8
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:38
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Crh
+          val: 0.12801830473752535
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.707
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.716
+          coverage: 0.5
+        - gene: Gad2
+          val: 10.048925914531997
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.478
+          coverage: 1.0
+        - gene: neurotensinergic
+          val: 0.8611596623147739
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.836
+          coverage: 1.0
+        - gene: CRH
+          val: 0.12801830473752535
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.707
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.716
+          coverage: 0.5
+      region_fraction: 0.088
+      region_fraction_100um: 0.134
+      region_evidence: SELF

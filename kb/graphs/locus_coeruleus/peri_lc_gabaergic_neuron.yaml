@@ -15,7 +15,7 @@ brain_region:
   id: UBERON:0002148
   label: "locus ceruleus"
   name_in_source: "peri-locus coeruleus (pericoerulear zone)"
-target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+target_atlas: "WMBv1 (CCN20230722)"
 species:
 creation_date: "2026-10-28"
 nodes:
@@ -194,4 +194,879 @@ nodes:
       SPECIES: mouse: the cited sources are mouse studies. Set from the MeSH organisms of the cited
       primary papers (#216); to be confirmed from primary literature.
 
-edges: []
+  - id: CS20230722_CLUS_0660
+    name: 0660 Vip Gaba_11
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0660
+  - id: CS20230722_CLUS_0662
+    name: 0662 Vip Gaba_12
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0662
+  - id: CS20230722_CLUS_0663
+    name: 0663 Vip Gaba_12
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0663
+  - id: CS20230722_CLUS_0669
+    name: 0669 Sncg Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0669
+  - id: CS20230722_CLUS_0682
+    name: 0682 Sncg Gaba_6
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0682
+  - id: CS20230722_SUPT_0219
+    name: 0219 Sst Gaba_6
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0219
+  - id: CS20230722_SUPT_0215
+    name: 0215 Sst Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0215
+  - id: CS20230722_SUPT_0221
+    name: 0221 Sst Gaba_8
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0221
+  - id: CS20230722_SUPT_0220
+    name: 0220 Sst Gaba_7
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0220
+  - id: CS20230722_SUPT_0209
+    name: 0209 Pvalb Gaba_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0209
+edges:
+  - id: edge_peri_lc_gabaergic_neuron_to_CS20230722_CLUS_0660
+    lit_type: peri_lc_gabaergic_neuron
+    taxonomy_type: CS20230722_CLUS_0660
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0660 Vip Gaba_11.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: pontine tegmentum [UBERON:0003023]
+        node_b_value: Isocortex [MBA:315] count_100um=145 [painted]; Primary visual area, layer 2/3 [MBA:821] count_100um=25 [painted]; Primary visual area [MBA:385] count_100um=25 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Npy
+        node_a_value: Npy — defining marker
+        node_b_value: 'Npy: 7.88; cohort_pct 0.967; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=7.88; cohort percentile 0.967; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Th
+        node_a_value: Th — ABSENT (classical negative marker)
+        node_b_value: 'Th: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Dbh
+        node_a_value: Dbh — ABSENT (classical negative marker)
+        node_b_value: 'Dbh: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_Npy
+        node_a_value: Npy — neuropeptide (classical)
+        node_b_value: 'Npy: 7.88; cohort_pct 0.967; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=7.88; cohort percentile 0.967; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 4
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Npy
+          val: 7.88303335312582
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.967
+        - gene: -Th
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Dbh
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+  - id: edge_peri_lc_gabaergic_neuron_to_CS20230722_CLUS_0662
+    lit_type: peri_lc_gabaergic_neuron
+    taxonomy_type: CS20230722_CLUS_0662
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0662 Vip Gaba_12.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: pontine tegmentum [UBERON:0003023]
+        node_b_value: Isocortex [MBA:315] count_100um=640 [painted]; Supplemental somatosensory area [MBA:378] count_100um=94 [painted]; Primary motor area [MBA:985] count_100um=89 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Npy
+        node_a_value: Npy — defining marker
+        node_b_value: 'Npy: 9.60; cohort_pct 0.989; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=9.60; cohort percentile 0.989; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Th
+        node_a_value: Th — ABSENT (classical negative marker)
+        node_b_value: 'Th: 0.03; cohort_pct 0.558'
+        alignment: CONSISTENT
+        notes: val=0.03; below MIN_DETECTABLE (0.1); cohort percentile 0.558; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Dbh
+        node_a_value: Dbh — ABSENT (classical negative marker)
+        node_b_value: 'Dbh: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_Npy
+        node_a_value: Npy — neuropeptide (classical)
+        node_b_value: 'Npy: 9.60; cohort_pct 0.989; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=9.60; cohort percentile 0.989; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 4
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Npy
+          val: 9.5980760607283
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.989
+        - gene: -Th
+          val: 0.0329989086330603
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.558
+        - gene: -Dbh
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+  - id: edge_peri_lc_gabaergic_neuron_to_CS20230722_CLUS_0663
+    lit_type: peri_lc_gabaergic_neuron
+    taxonomy_type: CS20230722_CLUS_0663
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0663 Vip Gaba_12.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: pontine tegmentum [UBERON:0003023]
+        node_b_value: Isocortex [MBA:315] count_100um=1103 [painted]; Secondary motor area [MBA:993] count_100um=156 [painted]; Primary motor area [MBA:985] count_100um=141 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Npy
+        node_a_value: Npy — defining marker
+        node_b_value: 'Npy: 8.73; cohort_pct 0.978; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=8.73; cohort percentile 0.978; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Th
+        node_a_value: Th — ABSENT (classical negative marker)
+        node_b_value: 'Th: 0.02; cohort_pct 0.525'
+        alignment: CONSISTENT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.525; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Dbh
+        node_a_value: Dbh — ABSENT (classical negative marker)
+        node_b_value: 'Dbh: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_Npy
+        node_a_value: Npy — neuropeptide (classical)
+        node_b_value: 'Npy: 8.73; cohort_pct 0.978; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=8.73; cohort percentile 0.978; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 4
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Npy
+          val: 8.72645293312574
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.978
+        - gene: -Th
+          val: 0.0203762349345102
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.525
+        - gene: -Dbh
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+  - id: edge_peri_lc_gabaergic_neuron_to_CS20230722_CLUS_0669
+    lit_type: peri_lc_gabaergic_neuron
+    taxonomy_type: CS20230722_CLUS_0669
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0669 Sncg Gaba_2.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: pontine tegmentum [UBERON:0003023]
+        node_b_value: Isocortex [MBA:315] count_100um=156 [painted]; Primary motor area [MBA:985] count_100um=30 [painted]; Secondary motor area [MBA:993] count_100um=24 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Npy
+        node_a_value: Npy — defining marker
+        node_b_value: 'Npy: 10.52; cohort_pct 0.993; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=10.52; cohort percentile 0.993; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Th
+        node_a_value: Th — ABSENT (classical negative marker)
+        node_b_value: 'Th: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Dbh
+        node_a_value: Dbh — ABSENT (classical negative marker)
+        node_b_value: 'Dbh: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_Npy
+        node_a_value: Npy — neuropeptide (classical)
+        node_b_value: 'Npy: 10.52; cohort_pct 0.993; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=10.52; cohort percentile 0.993; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 4
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Npy
+          val: 10.518853621555
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.993
+        - gene: -Th
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Dbh
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+  - id: edge_peri_lc_gabaergic_neuron_to_CS20230722_CLUS_0682
+    lit_type: peri_lc_gabaergic_neuron
+    taxonomy_type: CS20230722_CLUS_0682
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0682 Sncg Gaba_6.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: GABA
+        alignment: CONSISTENT
+        notes: Both classical and atlas annotated GABAergic.
+      - property: location
+        node_a_value: pontine tegmentum [UBERON:0003023]
+        node_b_value: Isocortex [MBA:315] count_100um=734 [painted]; Olfactory areas [MBA:698] count_100um=148 [painted]; Hippocampal formation [MBA:1089] count_100um=135 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Npy
+        node_a_value: Npy — defining marker
+        node_b_value: 'Npy: 8.56; cohort_pct 0.975; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=8.56; cohort percentile 0.975; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Th
+        node_a_value: Th — ABSENT (classical negative marker)
+        node_b_value: 'Th: 0.06; cohort_pct 0.613'
+        alignment: CONSISTENT
+        notes: val=0.06; below MIN_DETECTABLE (0.1); cohort percentile 0.613; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Dbh
+        node_a_value: Dbh — ABSENT (classical negative marker)
+        node_b_value: 'Dbh: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_Npy
+        node_a_value: Npy — neuropeptide (classical)
+        node_b_value: 'Npy: 8.56; cohort_pct 0.975; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=8.56; cohort percentile 0.975; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 4
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Npy
+          val: 8.55556575350671
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.975
+        - gene: -Th
+          val: 0.0555673794746751
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.613
+        - gene: -Dbh
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+  - id: edge_peri_lc_gabaergic_neuron_to_CS20230722_SUPT_0219
+    lit_type: peri_lc_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0219
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0219 Sst Gaba_6.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: pontine tegmentum [UBERON:0003023]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=1350 [painted]; Field CA3 [MBA:463] count_100um=1068 [painted]; Field CA3, pyramidal layer [MBA:495] count_100um=799 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Npy
+        node_a_value: Npy — defining marker
+        node_b_value: 'Npy: 7.18; cohort_pct 0.968; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.18; cohort percentile 0.968; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Th
+        node_a_value: Th — ABSENT (classical negative marker)
+        node_b_value: 'Th: 0.02; cohort_pct 0.366'
+        alignment: CONSISTENT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.366; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Dbh
+        node_a_value: Dbh — ABSENT (classical negative marker)
+        node_b_value: 'Dbh: 0.01; cohort_pct 0.802'
+        alignment: CONSISTENT
+        notes: val=0.01; below MIN_DETECTABLE (0.1); cohort percentile 0.802; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_Npy
+        node_a_value: Npy — neuropeptide (classical)
+        node_b_value: 'Npy: 7.18; cohort_pct 0.968; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.18; cohort percentile 0.968; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Npy
+          val: 7.184470220551513
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.968
+          coverage: 1.0
+        - gene: -Th
+          val: 0.01867408999540443
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.366
+        - gene: -Dbh
+          val: 0.013169116087315485
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.802
+  - id: edge_peri_lc_gabaergic_neuron_to_CS20230722_SUPT_0215
+    lit_type: peri_lc_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0215
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0215 Sst Gaba_2.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: pontine tegmentum [UBERON:0003023]
+        node_b_value: Olfactory areas [MBA:698] count_100um=1270 [painted]; Cortical subplate [MBA:703] count_100um=1262 [painted]; Piriform area [MBA:961] count_100um=667 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Npy
+        node_a_value: Npy — defining marker
+        node_b_value: 'Npy: 8.74; cohort_pct 0.984; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.74; cohort percentile 0.984; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Th
+        node_a_value: Th — ABSENT (classical negative marker)
+        node_b_value: 'Th: 0.01; cohort_pct 0.260'
+        alignment: CONSISTENT
+        notes: val=0.01; below MIN_DETECTABLE (0.1); cohort percentile 0.260; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Dbh
+        node_a_value: Dbh — ABSENT (classical negative marker)
+        node_b_value: 'Dbh: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_Npy
+        node_a_value: Npy — neuropeptide (classical)
+        node_b_value: 'Npy: 8.74; cohort_pct 0.984; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.74; cohort percentile 0.984; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Npy
+          val: 8.735864458316211
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.984
+          coverage: 1.0
+        - gene: -Th
+          val: 0.00592317323201424
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.26
+        - gene: -Dbh
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+  - id: edge_peri_lc_gabaergic_neuron_to_CS20230722_SUPT_0221
+    lit_type: peri_lc_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0221
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0221 Sst Gaba_8.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: pontine tegmentum [UBERON:0003023]
+        node_b_value: Isocortex [MBA:315] count_100um=2551 [painted]; Primary motor area [MBA:985] count_100um=302 [painted]; Secondary motor area [MBA:993] count_100um=284 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Npy
+        node_a_value: Npy — defining marker
+        node_b_value: 'Npy: 8.00; cohort_pct 0.970; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.00; cohort percentile 0.970; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Th
+        node_a_value: Th — ABSENT (classical negative marker)
+        node_b_value: 'Th: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Dbh
+        node_a_value: Dbh — ABSENT (classical negative marker)
+        node_b_value: 'Dbh: 0.00; cohort_pct 0.675'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.675; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_Npy
+        node_a_value: Npy — neuropeptide (classical)
+        node_b_value: 'Npy: 8.00; cohort_pct 0.970; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.00; cohort percentile 0.970; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Npy
+          val: 8.004965836541873
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.97
+          coverage: 1.0
+        - gene: -Th
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Dbh
+          val: 0.0049148947317072
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.675
+  - id: edge_peri_lc_gabaergic_neuron_to_CS20230722_SUPT_0220
+    lit_type: peri_lc_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0220
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0220 Sst Gaba_7.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: pontine tegmentum [UBERON:0003023]
+        node_b_value: Isocortex [MBA:315] count_100um=3487 [painted]; Primary somatosensory area, mouth [MBA:345] count_100um=385 [painted]; Primary motor area [MBA:985] count_100um=378 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Npy
+        node_a_value: Npy — defining marker
+        node_b_value: 'Npy: 8.16; cohort_pct 0.973; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.16; cohort percentile 0.973; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Th
+        node_a_value: Th — ABSENT (classical negative marker)
+        node_b_value: 'Th: 0.01; cohort_pct 0.304'
+        alignment: CONSISTENT
+        notes: val=0.01; below MIN_DETECTABLE (0.1); cohort percentile 0.304; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Dbh
+        node_a_value: Dbh — ABSENT (classical negative marker)
+        node_b_value: 'Dbh: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_Npy
+        node_a_value: Npy — neuropeptide (classical)
+        node_b_value: 'Npy: 8.16; cohort_pct 0.973; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.16; cohort percentile 0.973; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Npy
+          val: 8.159663293746638
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.973
+          coverage: 1.0
+        - gene: -Th
+          val: 0.010441329928441732
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.304
+        - gene: -Dbh
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+  - id: edge_peri_lc_gabaergic_neuron_to_CS20230722_SUPT_0209
+    lit_type: peri_lc_gabaergic_neuron
+    taxonomy_type: CS20230722_SUPT_0209
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0209 Pvalb Gaba_5.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "GABAergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: pontine tegmentum [UBERON:0003023]
+        node_b_value: Olfactory areas [MBA:698] count_100um=2220 [painted]; Piriform area [MBA:961] count_100um=1147 [painted]; Hippocampal formation [MBA:1089] count_100um=1009 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_Npy
+        node_a_value: Npy — defining marker
+        node_b_value: 'Npy: 5.51; cohort_pct 0.952; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.51; cohort percentile 0.952; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Th
+        node_a_value: Th — ABSENT (classical negative marker)
+        node_b_value: 'Th: 0.01; cohort_pct 0.274'
+        alignment: CONSISTENT
+        notes: val=0.01; below MIN_DETECTABLE (0.1); cohort percentile 0.274; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Dbh
+        node_a_value: Dbh — ABSENT (classical negative marker)
+        node_b_value: 'Dbh: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_Npy
+        node_a_value: Npy — neuropeptide (classical)
+        node_b_value: 'Npy: 5.51; cohort_pct 0.952; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.51; cohort percentile 0.952; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=GABAergic
+      expression_detail:
+        - gene: Npy
+          val: 5.5114299982898
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.952
+          coverage: 1.0
+        - gene: -Th
+          val: 0.006838006927590733
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.274
+        - gene: -Dbh
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0

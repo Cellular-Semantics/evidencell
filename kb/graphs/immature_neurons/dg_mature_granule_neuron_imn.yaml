@@ -15,7 +15,7 @@ description: >
   (layer II immature neuron), striatum (SVZ-derived immature neuron), and
   cerebral cortex (layer II immature neuron). Classical cell types defined
   by marker expression, maturational stage, and anatomical location.
-target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+target_atlas: "WMBv1 (CCN20230722)"
 species:
 creation_date: "2026-04-22"
 nodes:
@@ -132,4 +132,1227 @@ nodes:
 
   # ── Piriform Cortex Layer II Immature Neuron ────────────────────
 
-edges: []
+  - id: CS20230722_CLUS_0508
+    name: 0508 DG Glut_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0508
+  - id: CS20230722_CLUS_0323
+    name: 0323 L2 IT PPP-APr Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0323
+  - id: CS20230722_CLUS_0505
+    name: 0505 DG Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0505
+  - id: CS20230722_CLUS_0510
+    name: 0510 DG Glut_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0510
+  - id: CS20230722_CLUS_0458
+    name: 0458 CT SUB Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0458
+  - id: CS20230722_SUPT_0139
+    name: 0139 DG Glut_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0139
+  - id: CS20230722_SUPT_1195
+    name: 1195 BAM NN_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_1195
+  - id: CS20230722_SUPT_0120
+    name: 0120 CT SUB Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0120
+  - id: CS20230722_SUPT_0085
+    name: 0085 L2/3 IT PPP Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0085
+  - id: CS20230722_SUPT_0079
+    name: 0079 CA3 Glut_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0079
+edges:
+  - id: edge_dg_mature_granule_neuron_imn_to_CS20230722_CLUS_0508
+    lit_type: dg_mature_granule_neuron_imn
+    taxonomy_type: CS20230722_CLUS_0508
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0508 DG Glut_3; region_fraction_100um=0.985; strict region_fraction=0.975.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: dentate gyrus of hippocampal formation [UBERON:0001885]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=398 [painted]; Dentate gyrus [MBA:726] count_100um=392 [painted]; Dentate gyrus, granule cell layer [MBA:632] count_100um=391 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.985; strict region_fraction: 0.975; region_evidence: SELF'
+      - property: marker_Calbindin
+        node_a_value: Calbindin — defining marker
+        node_b_value: 'Calbindin: 7.70; cohort_pct 0.870'
+        alignment: CONSISTENT
+        notes: val=7.70; cohort percentile 0.870; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_NeuN
+        node_a_value: NeuN — defining marker
+        node_b_value: 'NeuN: 8.63; cohort_pct 0.800'
+        alignment: CONSISTENT
+        notes: val=8.63; cohort percentile 0.800; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tbr1
+        node_a_value: Tbr1 — defining marker
+        node_b_value: 'Tbr1: 0.82; cohort_pct 0.665'
+        alignment: CONSISTENT
+        notes: val=0.82; cohort percentile 0.665; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_DCX
+        node_a_value: DCX — ABSENT (classical negative marker)
+        node_b_value: 'DCX: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nestin
+        node_a_value: Nestin — ABSENT (classical negative marker)
+        node_b_value: 'Nestin: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_PSA-NCAM
+        node_a_value: PSA-NCAM — ABSENT (classical negative marker)
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+    caveats: []
+    discovery_score:
+      score: 8
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 7
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:726
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Calbindin
+          val: 7.70302665614971
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.87
+        - gene: NeuN
+          val: 8.62614172751618
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.8
+        - gene: Tbr1
+          val: 0.823979825863
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.665
+        - gene: -DCX
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Nestin
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.975
+      region_fraction_100um: 0.985
+      region_evidence: SELF
+  - id: edge_dg_mature_granule_neuron_imn_to_CS20230722_CLUS_0323
+    lit_type: dg_mature_granule_neuron_imn
+    taxonomy_type: CS20230722_CLUS_0323
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0323 L2 IT PPP-APr Glut_2; region_fraction_100um=0.504; strict region_fraction=0.171.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: dentate gyrus of hippocampal formation [UBERON:0001885]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=596 [painted]; Presubiculum [MBA:1084] count_100um=561 [painted]; Dentate gyrus, molecular layer [MBA:10703] count_100um=301 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.504; strict region_fraction: 0.171; region_evidence: SELF'
+      - property: marker_Calbindin
+        node_a_value: Calbindin — defining marker
+        node_b_value: 'Calbindin: 1.00; cohort_pct 0.520'
+        alignment: CONSISTENT
+        notes: val=1.00; cohort percentile 0.520; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_NeuN
+        node_a_value: NeuN — defining marker
+        node_b_value: 'NeuN: 9.24; cohort_pct 0.950'
+        alignment: CONSISTENT
+        notes: val=9.24; cohort percentile 0.950; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tbr1
+        node_a_value: Tbr1 — defining marker
+        node_b_value: 'Tbr1: 5.47; cohort_pct 0.875'
+        alignment: CONSISTENT
+        notes: val=5.47; cohort percentile 0.875; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_DCX
+        node_a_value: DCX — ABSENT (classical negative marker)
+        node_b_value: 'DCX: 4.92; cohort_pct 0.675'
+        alignment: DISCORDANT
+        notes: val=4.92; cohort percentile 0.675; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nestin
+        node_a_value: Nestin — ABSENT (classical negative marker)
+        node_b_value: 'Nestin: 0.04; cohort_pct 0.680'
+        alignment: CONSISTENT
+        notes: val=0.04; below MIN_DETECTABLE (0.1); cohort percentile 0.680; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_PSA-NCAM
+        node_a_value: PSA-NCAM — ABSENT (classical negative marker)
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_DCX. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 7
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 7
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:726
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Calbindin
+          val: 0.99944525784267
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.52
+        - gene: NeuN
+          val: 9.24488336886001
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.95
+        - gene: Tbr1
+          val: 5.47135872849584
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.875
+        - gene: -DCX
+          val: 4.92261071276141
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.675
+        - gene: -Nestin
+          val: 0.0385028401322514
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.68
+      region_fraction: 0.171
+      region_fraction_100um: 0.504
+      region_evidence: SELF
+  - id: edge_dg_mature_granule_neuron_imn_to_CS20230722_CLUS_0505
+    lit_type: dg_mature_granule_neuron_imn
+    taxonomy_type: CS20230722_CLUS_0505
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0505 DG Glut_2; region_fraction_100um=0.996; strict region_fraction=0.978.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: dentate gyrus of hippocampal formation [UBERON:0001885]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=12352 [painted]; Dentate gyrus [MBA:726] count_100um=12326 [painted]; Dentate gyrus, granule cell layer [MBA:632] count_100um=12273 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.996; strict region_fraction: 0.978; region_evidence: SELF'
+      - property: marker_Calbindin
+        node_a_value: Calbindin — defining marker
+        node_b_value: 'Calbindin: 5.54; cohort_pct 0.735'
+        alignment: CONSISTENT
+        notes: val=5.54; cohort percentile 0.735; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_NeuN
+        node_a_value: NeuN — defining marker
+        node_b_value: 'NeuN: 9.27; cohort_pct 0.955'
+        alignment: CONSISTENT
+        notes: val=9.27; cohort percentile 0.955; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tbr1
+        node_a_value: Tbr1 — defining marker
+        node_b_value: 'Tbr1: 1.66; cohort_pct 0.720'
+        alignment: CONSISTENT
+        notes: val=1.66; cohort percentile 0.720; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_DCX
+        node_a_value: DCX — ABSENT (classical negative marker)
+        node_b_value: 'DCX: 1.43; cohort_pct 0.260'
+        alignment: DISCORDANT
+        notes: val=1.43; cohort percentile 0.260; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nestin
+        node_a_value: Nestin — ABSENT (classical negative marker)
+        node_b_value: 'Nestin: 0.02; cohort_pct 0.615'
+        alignment: CONSISTENT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.615; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_PSA-NCAM
+        node_a_value: PSA-NCAM — ABSENT (classical negative marker)
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_DCX. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 7
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 7
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:726
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Calbindin
+          val: 5.54052993009528
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.735
+        - gene: NeuN
+          val: 9.27088052614275
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.955
+        - gene: Tbr1
+          val: 1.66382466793236
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.72
+        - gene: -DCX
+          val: 1.43473227873617
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.26
+        - gene: -Nestin
+          val: 0.0192603804453144
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.615
+      region_fraction: 0.978
+      region_fraction_100um: 0.996
+      region_evidence: SELF
+  - id: edge_dg_mature_granule_neuron_imn_to_CS20230722_CLUS_0510
+    lit_type: dg_mature_granule_neuron_imn
+    taxonomy_type: CS20230722_CLUS_0510
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0510 DG Glut_4; region_fraction_100um=0.853; strict region_fraction=0.729.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: dentate gyrus of hippocampal formation [UBERON:0001885]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=9122 [painted]; Dentate gyrus [MBA:726] count_100um=7783 [painted]; Dentate gyrus, granule cell layer [MBA:632] count_100um=6998 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.853; strict region_fraction: 0.729; region_evidence: SELF'
+      - property: marker_Calbindin
+        node_a_value: Calbindin — defining marker
+        node_b_value: 'Calbindin: 8.21; cohort_pct 0.910'
+        alignment: CONSISTENT
+        notes: val=8.21; cohort percentile 0.910; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_NeuN
+        node_a_value: NeuN — defining marker
+        node_b_value: 'NeuN: 9.28; cohort_pct 0.965'
+        alignment: CONSISTENT
+        notes: val=9.28; cohort percentile 0.965; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tbr1
+        node_a_value: Tbr1 — defining marker
+        node_b_value: 'Tbr1: 2.73; cohort_pct 0.755'
+        alignment: CONSISTENT
+        notes: val=2.73; cohort percentile 0.755; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_DCX
+        node_a_value: DCX — ABSENT (classical negative marker)
+        node_b_value: 'DCX: 2.11; cohort_pct 0.300'
+        alignment: DISCORDANT
+        notes: val=2.11; cohort percentile 0.300; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nestin
+        node_a_value: Nestin — ABSENT (classical negative marker)
+        node_b_value: 'Nestin: 0.02; cohort_pct 0.600'
+        alignment: CONSISTENT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.600; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_PSA-NCAM
+        node_a_value: PSA-NCAM — ABSENT (classical negative marker)
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_DCX. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 7
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 7
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:726
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Calbindin
+          val: 8.20886262121125
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.91
+        - gene: NeuN
+          val: 9.27681986272391
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.965
+        - gene: Tbr1
+          val: 2.73485271824923
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.755
+        - gene: -DCX
+          val: 2.11095104238099
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.3
+        - gene: -Nestin
+          val: 0.016475802134364
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.6
+      region_fraction: 0.729
+      region_fraction_100um: 0.853
+      region_evidence: SELF
+  - id: edge_dg_mature_granule_neuron_imn_to_CS20230722_CLUS_0458
+    lit_type: dg_mature_granule_neuron_imn
+    taxonomy_type: CS20230722_CLUS_0458
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0458 CT SUB Glut_1; region_fraction_100um=0.024; strict region_fraction=0.001.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: dentate gyrus of hippocampal formation [UBERON:0001885]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=1429 [painted]; Subiculum [MBA:502] count_100um=1069 [painted]; Postsubiculum [MBA:1037] count_100um=668 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.024; strict region_fraction: 0.001; region_evidence: SELF'
+      - property: marker_Calbindin
+        node_a_value: Calbindin — defining marker
+        node_b_value: 'Calbindin: 0.44; cohort_pct 0.355'
+        alignment: APPROXIMATE
+        notes: val=0.44; cohort percentile 0.355; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_NeuN
+        node_a_value: NeuN — defining marker
+        node_b_value: 'NeuN: 9.49; cohort_pct 0.985'
+        alignment: CONSISTENT
+        notes: val=9.49; cohort percentile 0.985; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tbr1
+        node_a_value: Tbr1 — defining marker
+        node_b_value: 'Tbr1: 7.41; cohort_pct 0.990'
+        alignment: CONSISTENT
+        notes: val=7.41; cohort percentile 0.990; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_DCX
+        node_a_value: DCX — ABSENT (classical negative marker)
+        node_b_value: 'DCX: 3.33; cohort_pct 0.405'
+        alignment: DISCORDANT
+        notes: val=3.33; cohort percentile 0.405; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nestin
+        node_a_value: Nestin — ABSENT (classical negative marker)
+        node_b_value: 'Nestin: 0.02; cohort_pct 0.625'
+        alignment: CONSISTENT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.625; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_PSA-NCAM
+        node_a_value: PSA-NCAM — ABSENT (classical negative marker)
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location, negative_marker_DCX. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 6
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 7
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:726
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Calbindin
+          val: 0.435777010415459
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.355
+        - gene: NeuN
+          val: 9.49004112313146
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.985
+        - gene: Tbr1
+          val: 7.41463257606412
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.99
+        - gene: -DCX
+          val: 3.32619084881802
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.405
+        - gene: -Nestin
+          val: 0.0213185934382124
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.625
+      region_fraction: 0.001
+      region_fraction_100um: 0.024
+      region_evidence: SELF
+  - id: edge_dg_mature_granule_neuron_imn_to_CS20230722_SUPT_0139
+    lit_type: dg_mature_granule_neuron_imn
+    taxonomy_type: CS20230722_SUPT_0139
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0139 DG Glut_4; region_fraction_100um=0.853; strict region_fraction=0.729.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dentate gyrus of hippocampal formation [UBERON:0001885]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=9122 [painted]; Dentate gyrus [MBA:726] count_100um=7783 [painted]; Dentate gyrus, granule cell layer [MBA:632] count_100um=6998 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.853; strict region_fraction: 0.729; region_evidence: SELF'
+      - property: marker_Calbindin
+        node_a_value: Calbindin — defining marker
+        node_b_value: 'Calbindin: 8.21; cohort_pct 0.959; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.21; cohort percentile 0.959; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_NeuN
+        node_a_value: NeuN — defining marker
+        node_b_value: 'NeuN: 9.28; cohort_pct 0.979; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.28; cohort percentile 0.979; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tbr1
+        node_a_value: Tbr1 — defining marker
+        node_b_value: 'Tbr1: 2.73; cohort_pct 0.784; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.73; cohort percentile 0.784; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_DCX
+        node_a_value: DCX — ABSENT (classical negative marker)
+        node_b_value: 'DCX: 2.11; cohort_pct 0.320'
+        alignment: DISCORDANT
+        notes: val=2.11; cohort percentile 0.320; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nestin
+        node_a_value: Nestin — ABSENT (classical negative marker)
+        node_b_value: 'Nestin: 0.02; cohort_pct 0.526'
+        alignment: CONSISTENT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.526; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_PSA-NCAM
+        node_a_value: PSA-NCAM — ABSENT (classical negative marker)
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_DCX. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 8
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:726
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Calbindin
+          val: 8.20886262121125
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.959
+          coverage: 1.0
+        - gene: NeuN
+          val: 9.27681986272391
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.979
+          coverage: 1.0
+        - gene: Tbr1
+          val: 2.73485271824923
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.784
+          coverage: 1.0
+        - gene: -DCX
+          val: 2.11095104238099
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.32
+        - gene: -Nestin
+          val: 0.016475802134364
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.526
+      region_fraction: 0.729
+      region_fraction_100um: 0.853
+      region_evidence: SELF
+  - id: edge_dg_mature_granule_neuron_imn_to_CS20230722_SUPT_1195
+    lit_type: dg_mature_granule_neuron_imn
+    taxonomy_type: CS20230722_SUPT_1195
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1195 BAM NN_1; region_fraction_100um=0.063; strict region_fraction=0.033.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dentate gyrus of hippocampal formation [UBERON:0001885]
+        node_b_value: Isocortex [MBA:315] count_100um=3939 [painted]; Olfactory areas [MBA:698] count_100um=2662 [painted]; cranial nerves [MBA:967] count_100um=2488 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.063; strict region_fraction: 0.033; region_evidence: SELF'
+      - property: marker_Calbindin
+        node_a_value: Calbindin — defining marker
+        node_b_value: 'Calbindin: 0.30; cohort_pct 0.175; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=0.30; cohort percentile 0.175; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_NeuN
+        node_a_value: NeuN — defining marker
+        node_b_value: 'NeuN: 1.24; cohort_pct 0.206; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=1.24; cohort percentile 0.206; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tbr1
+        node_a_value: Tbr1 — defining marker
+        node_b_value: 'Tbr1: 0.17; cohort_pct 0.485; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=0.17; cohort percentile 0.485; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_DCX
+        node_a_value: DCX — ABSENT (classical negative marker)
+        node_b_value: 'DCX: 0.09; cohort_pct 0.093'
+        alignment: CONSISTENT
+        notes: val=0.09; below MIN_DETECTABLE (0.1); cohort percentile 0.093; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nestin
+        node_a_value: Nestin — ABSENT (classical negative marker)
+        node_b_value: 'Nestin: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_PSA-NCAM
+        node_a_value: PSA-NCAM — ABSENT (classical negative marker)
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 6
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:726
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Calbindin
+          val: 0.2985514737446905
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.175
+          coverage: 1.0
+        - gene: NeuN
+          val: 1.243430179906615
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.206
+          coverage: 1.0
+        - gene: Tbr1
+          val: 0.1690984687844195
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.485
+          coverage: 1.0
+        - gene: -DCX
+          val: 0.09377034725712455
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.093
+        - gene: -Nestin
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.033
+      region_fraction_100um: 0.063
+      region_evidence: SELF
+  - id: edge_dg_mature_granule_neuron_imn_to_CS20230722_SUPT_0120
+    lit_type: dg_mature_granule_neuron_imn
+    taxonomy_type: CS20230722_SUPT_0120
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0120 CT SUB Glut_1; region_fraction_100um=0.024; strict region_fraction=0.010.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dentate gyrus of hippocampal formation [UBERON:0001885]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=1429 [painted]; Subiculum [MBA:502] count_100um=1069 [painted]; Postsubiculum [MBA:1037] count_100um=668 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.024; strict region_fraction: 0.010; region_evidence: SELF'
+      - property: marker_Calbindin
+        node_a_value: Calbindin — defining marker
+        node_b_value: 'Calbindin: 0.44; cohort_pct 0.299; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=0.44; cohort percentile 0.299; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_NeuN
+        node_a_value: NeuN — defining marker
+        node_b_value: 'NeuN: 9.49; cohort_pct 0.990; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.49; cohort percentile 0.990; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tbr1
+        node_a_value: Tbr1 — defining marker
+        node_b_value: 'Tbr1: 7.41; cohort_pct 0.990; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.41; cohort percentile 0.990; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_DCX
+        node_a_value: DCX — ABSENT (classical negative marker)
+        node_b_value: 'DCX: 3.33; cohort_pct 0.443'
+        alignment: DISCORDANT
+        notes: val=3.33; cohort percentile 0.443; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nestin
+        node_a_value: Nestin — ABSENT (classical negative marker)
+        node_b_value: 'Nestin: 0.02; cohort_pct 0.557'
+        alignment: CONSISTENT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.557; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_PSA-NCAM
+        node_a_value: PSA-NCAM — ABSENT (classical negative marker)
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location, negative_marker_DCX. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 6
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:726
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Calbindin
+          val: 0.435777010415459
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.299
+          coverage: 1.0
+        - gene: NeuN
+          val: 9.49004112313146
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.99
+          coverage: 1.0
+        - gene: Tbr1
+          val: 7.41463257606412
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.99
+          coverage: 1.0
+        - gene: -DCX
+          val: 3.32619084881802
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.443
+        - gene: -Nestin
+          val: 0.0213185934382124
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.557
+      region_fraction: 0.01
+      region_fraction_100um: 0.024
+      region_evidence: SELF
+  - id: edge_dg_mature_granule_neuron_imn_to_CS20230722_SUPT_0085
+    lit_type: dg_mature_granule_neuron_imn
+    taxonomy_type: CS20230722_SUPT_0085
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0085 L2/3 IT PPP Glut_2; region_fraction_100um=0.225; strict region_fraction=0.113.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dentate gyrus of hippocampal formation [UBERON:0001885]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=10902 [painted]; Presubiculum [MBA:1084] count_100um=6646 [painted]; Postsubiculum [MBA:1037] count_100um=4106 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.225; strict region_fraction: 0.113; region_evidence: SELF'
+      - property: marker_Calbindin
+        node_a_value: Calbindin — defining marker
+        node_b_value: 'Calbindin: 0.52; cohort_pct 0.361; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=0.52; cohort percentile 0.361; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_NeuN
+        node_a_value: NeuN — defining marker
+        node_b_value: 'NeuN: 9.23; cohort_pct 0.969; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.23; cohort percentile 0.969; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tbr1
+        node_a_value: Tbr1 — defining marker
+        node_b_value: 'Tbr1: 3.11; cohort_pct 0.794; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.11; cohort percentile 0.794; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_DCX
+        node_a_value: DCX — ABSENT (classical negative marker)
+        node_b_value: 'DCX: 5.31; cohort_pct 0.866'
+        alignment: DISCORDANT
+        notes: val=5.31; cohort percentile 0.866; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nestin
+        node_a_value: Nestin — ABSENT (classical negative marker)
+        node_b_value: 'Nestin: 0.07; cohort_pct 0.763'
+        alignment: CONSISTENT
+        notes: val=0.07; below MIN_DETECTABLE (0.1); cohort percentile 0.763; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_PSA-NCAM
+        node_a_value: PSA-NCAM — ABSENT (classical negative marker)
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_DCX. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 6
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:726
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Calbindin
+          val: 0.5163962716959822
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.361
+          coverage: 1.0
+        - gene: NeuN
+          val: 9.228854722386794
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.969
+          coverage: 1.0
+        - gene: Tbr1
+          val: 3.106129585115308
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.794
+          coverage: 1.0
+        - gene: -DCX
+          val: 5.306078182893243
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.866
+        - gene: -Nestin
+          val: 0.06827671810197793
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.763
+      region_fraction: 0.113
+      region_fraction_100um: 0.225
+      region_evidence: SELF
+  - id: edge_dg_mature_granule_neuron_imn_to_CS20230722_SUPT_0079
+    lit_type: dg_mature_granule_neuron_imn
+    taxonomy_type: CS20230722_SUPT_0079
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0079 CA3 Glut_5; region_fraction_100um=0.953; strict region_fraction=0.711.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: dentate gyrus of hippocampal formation [UBERON:0001885]
+        node_b_value: Hippocampal formation [MBA:1089] count_100um=1619 [painted]; Dentate gyrus [MBA:726] count_100um=1552 [painted]; Dentate gyrus, polymorph layer [MBA:10704] count_100um=1524 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.953; strict region_fraction: 0.711; region_evidence: SELF'
+      - property: marker_Calbindin
+        node_a_value: Calbindin — defining marker
+        node_b_value: 'Calbindin: 0.51; cohort_pct 0.351; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=0.51; cohort percentile 0.351; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_NeuN
+        node_a_value: NeuN — defining marker
+        node_b_value: 'NeuN: 6.45; cohort_pct 0.309; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=6.45; cohort percentile 0.309; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Tbr1
+        node_a_value: Tbr1 — defining marker
+        node_b_value: 'Tbr1: 2.00; cohort_pct 0.742; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.00; cohort percentile 0.742; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_DCX
+        node_a_value: DCX — ABSENT (classical negative marker)
+        node_b_value: 'DCX: 3.99; cohort_pct 0.485'
+        alignment: DISCORDANT
+        notes: val=3.99; cohort percentile 0.485; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Nestin
+        node_a_value: Nestin — ABSENT (classical negative marker)
+        node_b_value: 'Nestin: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_PSA-NCAM
+        node_a_value: PSA-NCAM — ABSENT (classical negative marker)
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_DCX. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 6
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:726
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Calbindin
+          val: 0.5128800289841935
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.351
+          coverage: 1.0
+        - gene: NeuN
+          val: 6.449336538787965
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.309
+          coverage: 1.0
+        - gene: Tbr1
+          val: 1.99907152522758
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.742
+          coverage: 1.0
+        - gene: -DCX
+          val: 3.98573236755162
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.485
+        - gene: -Nestin
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.711
+      region_fraction_100um: 0.953
+      region_evidence: SELF

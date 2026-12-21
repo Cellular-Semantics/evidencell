@@ -14,7 +14,7 @@ brain_region:
   id: MBA:1097
   label: Hypothalamus
   name_in_source: "compact part of the dorsomedial hypothalamus (DMH)"
-target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+target_atlas: "WMBv1 (CCN20230722)"
 species:
   id: NCBITaxon:10090
   label: Mus musculus
@@ -183,4 +183,1167 @@ nodes:
       genes, validated against Allen Brain Atlas in situ hybridization data,
       which corroborates the anatomical plausibility of the marker set but
       says nothing about this population directly.
-edges: []
+  - id: CS20230722_CLUS_2225
+    name: 2225 DMH Nkx2-4 Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2225
+  - id: CS20230722_CLUS_2230
+    name: 2230 DMH Nkx2-4 Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2230
+  - id: CS20230722_CLUS_2226
+    name: 2226 DMH Nkx2-4 Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2226
+  - id: CS20230722_CLUS_2560
+    name: 2560 PH-SUM Foxa1 Glut_6
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2560
+  - id: CS20230722_CLUS_2227
+    name: 2227 DMH Nkx2-4 Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2227
+  - id: CS20230722_SUPT_0544
+    name: 0544 DMH Nkx2-4 Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0544
+  - id: CS20230722_SUPT_0545
+    name: 0545 DMH Nkx2-4 Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0545
+  - id: CS20230722_SUPT_0626
+    name: 0626 PH-SUM Foxa1 Glut_5
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0626
+  - id: CS20230722_SUPT_0562
+    name: 0562 DMH-LHA Vgll2 Glut_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0562
+  - id: CS20230722_SUPT_0609
+    name: 0609 PH-an Pitx2 Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0609
+edges:
+  - id: edge_dmh_compact_refeeding_neuron_to_CS20230722_CLUS_2225
+    lit_type: dmh_compact_refeeding_neuron
+    taxonomy_type: CS20230722_CLUS_2225
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2225 DMH Nkx2-4 Glut_1; region_fraction_100um=0.780; strict region_fraction=0.514.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: Glut
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsomedial nucleus of the hypothalamus [MBA:830]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=243 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=191 [painted]; Anterior hypothalamic nucleus [MBA:88] count_100um=51 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.780; strict region_fraction: 0.514; region_evidence: SELF'
+      - property: marker_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — defining marker
+        node_b_value: 'prodynorphin (pdyn): 7.62; cohort_pct 0.979; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=7.62; cohort percentile 0.979; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_gastrin-releasing peptide (GRP)
+        node_a_value: gastrin-releasing peptide (GRP) — defining marker
+        node_b_value: 'gastrin-releasing peptide (GRP): 6.66; cohort_pct 0.992; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=6.66; cohort percentile 0.992; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_cholecystokinin (CCK)
+        node_a_value: cholecystokinin (CCK) — defining marker
+        node_b_value: 'cholecystokinin (CCK): 6.10; cohort_pct 0.971; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=6.10; cohort percentile 0.971; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_thyrotropin-releasing hormone receptor (Trhr)
+        node_a_value: thyrotropin-releasing hormone receptor (Trhr) — defining marker
+        node_b_value: 'thyrotropin-releasing hormone receptor (Trhr): 1.52; cohort_pct 0.638'
+        alignment: CONSISTENT
+        notes: val=1.52; cohort percentile 0.638; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — neuropeptide (classical)
+        node_b_value: 'prodynorphin (pdyn): 7.62; cohort_pct 0.979; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=7.62; cohort percentile 0.979; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_gastrin-releasing peptide (GRP)
+        node_a_value: gastrin-releasing peptide (GRP) — neuropeptide (classical)
+        node_b_value: 'gastrin-releasing peptide (GRP): 6.66; cohort_pct 0.992; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=6.66; cohort percentile 0.992; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_cholecystokinin (CCK)
+        node_a_value: cholecystokinin (CCK) — neuropeptide (classical)
+        node_b_value: 'cholecystokinin (CCK): 6.10; cohort_pct 0.971; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=6.10; cohort percentile 0.971; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 10
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 10
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:830
+      expression_detail:
+        - gene: prodynorphin (pdyn)
+          val: 7.616584710755
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.979
+        - gene: gastrin-releasing peptide (GRP)
+          val: 6.66306532581937
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.992
+        - gene: cholecystokinin (CCK)
+          val: 6.10038814634497
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.971
+        - gene: thyrotropin-releasing hormone receptor (Trhr)
+          val: 1.51686522853256
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.638
+      region_fraction: 0.514
+      region_fraction_100um: 0.78
+      region_evidence: SELF
+  - id: edge_dmh_compact_refeeding_neuron_to_CS20230722_CLUS_2230
+    lit_type: dmh_compact_refeeding_neuron
+    taxonomy_type: CS20230722_CLUS_2230
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2230 DMH Nkx2-4 Glut_2; region_fraction_100um=1.000; strict region_fraction=0.829.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: Glut
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsomedial nucleus of the hypothalamus [MBA:830]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=41 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=41 [painted]; Periventricular hypothalamic nucleus, intermediate part [MBA:118] count_100um=25 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 1.000; strict region_fraction: 0.829; region_evidence: SELF'
+      - property: marker_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — defining marker
+        node_b_value: 'prodynorphin (pdyn): 10.49; cohort_pct 0.997; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=10.49; cohort percentile 0.997; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_gastrin-releasing peptide (GRP)
+        node_a_value: gastrin-releasing peptide (GRP) — defining marker
+        node_b_value: 'gastrin-releasing peptide (GRP): 1.77; cohort_pct 0.951'
+        alignment: CONSISTENT
+        notes: val=1.77; cohort percentile 0.951; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_cholecystokinin (CCK)
+        node_a_value: cholecystokinin (CCK) — defining marker
+        node_b_value: 'cholecystokinin (CCK): 7.21; cohort_pct 0.987; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=7.21; cohort percentile 0.987; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_thyrotropin-releasing hormone receptor (Trhr)
+        node_a_value: thyrotropin-releasing hormone receptor (Trhr) — defining marker
+        node_b_value: 'thyrotropin-releasing hormone receptor (Trhr): 4.19; cohort_pct 0.901'
+        alignment: CONSISTENT
+        notes: val=4.19; cohort percentile 0.901; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — neuropeptide (classical)
+        node_b_value: 'prodynorphin (pdyn): 10.49; cohort_pct 0.997; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=10.49; cohort percentile 0.997; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_gastrin-releasing peptide (GRP)
+        node_a_value: gastrin-releasing peptide (GRP) — neuropeptide (classical)
+        node_b_value: 'gastrin-releasing peptide (GRP): 1.77; cohort_pct 0.951'
+        alignment: CONSISTENT
+        notes: val=1.77; cohort percentile 0.951; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_cholecystokinin (CCK)
+        node_a_value: cholecystokinin (CCK) — neuropeptide (classical)
+        node_b_value: 'cholecystokinin (CCK): 7.21; cohort_pct 0.987; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=7.21; cohort percentile 0.987; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 10
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 10
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:830
+      expression_detail:
+        - gene: prodynorphin (pdyn)
+          val: 10.485707282065
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.997
+        - gene: gastrin-releasing peptide (GRP)
+          val: 1.76768179457113
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.951
+        - gene: cholecystokinin (CCK)
+          val: 7.20925138934387
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.987
+        - gene: thyrotropin-releasing hormone receptor (Trhr)
+          val: 4.18552330485193
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.901
+      region_fraction: 0.829
+      region_fraction_100um: 1.0
+      region_evidence: SELF
+  - id: edge_dmh_compact_refeeding_neuron_to_CS20230722_CLUS_2226
+    lit_type: dmh_compact_refeeding_neuron
+    taxonomy_type: CS20230722_CLUS_2226
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2226 DMH Nkx2-4 Glut_2; region_fraction_100um=0.750; strict region_fraction=0.667.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: Glut
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsomedial nucleus of the hypothalamus [MBA:830]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=23 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=18 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=10 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.750; strict region_fraction: 0.667; region_evidence: SELF'
+      - property: marker_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — defining marker
+        node_b_value: 'prodynorphin (pdyn): 7.36; cohort_pct 0.977; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=7.36; cohort percentile 0.977; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_gastrin-releasing peptide (GRP)
+        node_a_value: gastrin-releasing peptide (GRP) — defining marker
+        node_b_value: 'gastrin-releasing peptide (GRP): 5.94; cohort_pct 0.987; atlas category: MERFISH'
+        alignment: CONSISTENT
+        notes: val=5.94; cohort percentile 0.987; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_cholecystokinin (CCK)
+        node_a_value: cholecystokinin (CCK) — defining marker
+        node_b_value: 'cholecystokinin (CCK): 0.95; cohort_pct 0.836'
+        alignment: CONSISTENT
+        notes: val=0.95; cohort percentile 0.836; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_thyrotropin-releasing hormone receptor (Trhr)
+        node_a_value: thyrotropin-releasing hormone receptor (Trhr) — defining marker
+        node_b_value: 'thyrotropin-releasing hormone receptor (Trhr): 4.57; cohort_pct 0.927'
+        alignment: CONSISTENT
+        notes: val=4.57; cohort percentile 0.927; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — neuropeptide (classical)
+        node_b_value: 'prodynorphin (pdyn): 7.36; cohort_pct 0.977; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=7.36; cohort percentile 0.977; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_gastrin-releasing peptide (GRP)
+        node_a_value: gastrin-releasing peptide (GRP) — neuropeptide (classical)
+        node_b_value: 'gastrin-releasing peptide (GRP): 5.94; cohort_pct 0.987; atlas category: MERFISH'
+        alignment: CONSISTENT
+        notes: val=5.94; cohort percentile 0.987; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_cholecystokinin (CCK)
+        node_a_value: cholecystokinin (CCK) — neuropeptide (classical)
+        node_b_value: 'cholecystokinin (CCK): 0.95; cohort_pct 0.836'
+        alignment: CONSISTENT
+        notes: val=0.95; cohort percentile 0.836; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 9
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 10
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:830
+      expression_detail:
+        - gene: prodynorphin (pdyn)
+          val: 7.36185665243466
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.977
+        - gene: gastrin-releasing peptide (GRP)
+          val: 5.94220081069014
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.987
+        - gene: cholecystokinin (CCK)
+          val: 0.950820250097646
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.836
+        - gene: thyrotropin-releasing hormone receptor (Trhr)
+          val: 4.57460561521285
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.927
+      region_fraction: 0.667
+      region_fraction_100um: 0.75
+      region_evidence: SELF
+  - id: edge_dmh_compact_refeeding_neuron_to_CS20230722_CLUS_2560
+    lit_type: dmh_compact_refeeding_neuron
+    taxonomy_type: CS20230722_CLUS_2560
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2560 PH-SUM Foxa1 Glut_6; region_fraction_100um=0.630; strict region_fraction=0.481.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: Glut
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsomedial nucleus of the hypothalamus [MBA:830]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=27 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=17 [painted]; Posterior hypothalamic nucleus [MBA:946] count_100um=17 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.630; strict region_fraction: 0.481; region_evidence: SELF'
+      - property: marker_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — defining marker
+        node_b_value: 'prodynorphin (pdyn): 1.89; cohort_pct 0.781'
+        alignment: CONSISTENT
+        notes: val=1.89; cohort percentile 0.781; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_gastrin-releasing peptide (GRP)
+        node_a_value: gastrin-releasing peptide (GRP) — defining marker
+        node_b_value: 'gastrin-releasing peptide (GRP): 3.64; cohort_pct 0.974; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=3.64; cohort percentile 0.974; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_cholecystokinin (CCK)
+        node_a_value: cholecystokinin (CCK) — defining marker
+        node_b_value: 'cholecystokinin (CCK): 6.67; cohort_pct 0.979; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=6.67; cohort percentile 0.979; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_thyrotropin-releasing hormone receptor (Trhr)
+        node_a_value: thyrotropin-releasing hormone receptor (Trhr) — defining marker
+        node_b_value: 'thyrotropin-releasing hormone receptor (Trhr): 1.99; cohort_pct 0.695'
+        alignment: CONSISTENT
+        notes: val=1.99; cohort percentile 0.695; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — neuropeptide (classical)
+        node_b_value: 'prodynorphin (pdyn): 1.89; cohort_pct 0.781'
+        alignment: CONSISTENT
+        notes: val=1.89; cohort percentile 0.781; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_gastrin-releasing peptide (GRP)
+        node_a_value: gastrin-releasing peptide (GRP) — neuropeptide (classical)
+        node_b_value: 'gastrin-releasing peptide (GRP): 3.64; cohort_pct 0.974; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=3.64; cohort percentile 0.974; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_cholecystokinin (CCK)
+        node_a_value: cholecystokinin (CCK) — neuropeptide (classical)
+        node_b_value: 'cholecystokinin (CCK): 6.67; cohort_pct 0.979; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=6.67; cohort percentile 0.979; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 9
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 10
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:830
+      expression_detail:
+        - gene: prodynorphin (pdyn)
+          val: 1.89082436055975
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.781
+        - gene: gastrin-releasing peptide (GRP)
+          val: 3.64320802167899
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.974
+        - gene: cholecystokinin (CCK)
+          val: 6.66982294219484
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.979
+        - gene: thyrotropin-releasing hormone receptor (Trhr)
+          val: 1.99139715365972
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.695
+      region_fraction: 0.481
+      region_fraction_100um: 0.63
+      region_evidence: SELF
+  - id: edge_dmh_compact_refeeding_neuron_to_CS20230722_CLUS_2227
+    lit_type: dmh_compact_refeeding_neuron
+    taxonomy_type: CS20230722_CLUS_2227
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2227 DMH Nkx2-4 Glut_2; region_fraction_100um=1.000; strict region_fraction=0.889.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: Glut
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsomedial nucleus of the hypothalamus [MBA:830]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=18 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=18 [painted]; Periventricular hypothalamic nucleus, intermediate part [MBA:118] count_100um=14 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 1.000; strict region_fraction: 0.889; region_evidence: SELF'
+      - property: marker_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — defining marker
+        node_b_value: 'prodynorphin (pdyn): 8.48; cohort_pct 0.987; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=8.48; cohort percentile 0.987; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_gastrin-releasing peptide (GRP)
+        node_a_value: gastrin-releasing peptide (GRP) — defining marker
+        node_b_value: 'gastrin-releasing peptide (GRP): 0.10; cohort_pct 0.740'
+        alignment: CONSISTENT
+        notes: val=0.10; cohort percentile 0.740; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_cholecystokinin (CCK)
+        node_a_value: cholecystokinin (CCK) — defining marker
+        node_b_value: 'cholecystokinin (CCK): 0.51; cohort_pct 0.766'
+        alignment: CONSISTENT
+        notes: val=0.51; cohort percentile 0.766; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_thyrotropin-releasing hormone receptor (Trhr)
+        node_a_value: thyrotropin-releasing hormone receptor (Trhr) — defining marker
+        node_b_value: 'thyrotropin-releasing hormone receptor (Trhr): 0.28; cohort_pct 0.339'
+        alignment: APPROXIMATE
+        notes: val=0.28; cohort percentile 0.339; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — neuropeptide (classical)
+        node_b_value: 'prodynorphin (pdyn): 8.48; cohort_pct 0.987; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=8.48; cohort percentile 0.987; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_gastrin-releasing peptide (GRP)
+        node_a_value: gastrin-releasing peptide (GRP) — neuropeptide (classical)
+        node_b_value: 'gastrin-releasing peptide (GRP): 0.10; cohort_pct 0.740'
+        alignment: CONSISTENT
+        notes: val=0.10; cohort percentile 0.740; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_cholecystokinin (CCK)
+        node_a_value: cholecystokinin (CCK) — neuropeptide (classical)
+        node_b_value: 'cholecystokinin (CCK): 0.51; cohort_pct 0.766'
+        alignment: CONSISTENT
+        notes: val=0.51; cohort percentile 0.766; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 8
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 10
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:830
+      expression_detail:
+        - gene: prodynorphin (pdyn)
+          val: 8.48176474377364
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.987
+        - gene: gastrin-releasing peptide (GRP)
+          val: 0.103269087699755
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.74
+        - gene: cholecystokinin (CCK)
+          val: 0.509004789204684
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.766
+        - gene: thyrotropin-releasing hormone receptor (Trhr)
+          val: 0.282894194696889
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.339
+      region_fraction: 0.889
+      region_fraction_100um: 1.0
+      region_evidence: SELF
+  - id: edge_dmh_compact_refeeding_neuron_to_CS20230722_SUPT_0544
+    lit_type: dmh_compact_refeeding_neuron
+    taxonomy_type: CS20230722_SUPT_0544
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0544 DMH Nkx2-4 Glut_1; region_fraction_100um=0.780; strict region_fraction=0.514.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsomedial nucleus of the hypothalamus [MBA:830]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=243 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=191 [painted]; Anterior hypothalamic nucleus [MBA:88] count_100um=51 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.780; strict region_fraction: 0.514; region_evidence: SELF'
+      - property: marker_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — defining marker
+        node_b_value: 'prodynorphin (pdyn): 7.62; cohort_pct 0.968; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.62; cohort percentile 0.968; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_gastrin-releasing peptide (GRP)
+        node_a_value: gastrin-releasing peptide (GRP) — defining marker
+        node_b_value: 'gastrin-releasing peptide (GRP): 6.66; cohort_pct 0.992; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.66; cohort percentile 0.992; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_cholecystokinin (CCK)
+        node_a_value: cholecystokinin (CCK) — defining marker
+        node_b_value: 'cholecystokinin (CCK): 6.10; cohort_pct 0.976; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.10; cohort percentile 0.976; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_thyrotropin-releasing hormone receptor (Trhr)
+        node_a_value: thyrotropin-releasing hormone receptor (Trhr) — defining marker
+        node_b_value: 'thyrotropin-releasing hormone receptor (Trhr): 1.52; cohort_pct 0.584; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=1.52; cohort percentile 0.584; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — neuropeptide (classical)
+        node_b_value: 'prodynorphin (pdyn): 7.62; cohort_pct 0.968; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.62; cohort percentile 0.968; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_gastrin-releasing peptide (GRP)
+        node_a_value: gastrin-releasing peptide (GRP) — neuropeptide (classical)
+        node_b_value: 'gastrin-releasing peptide (GRP): 6.66; cohort_pct 0.992; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.66; cohort percentile 0.992; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_cholecystokinin (CCK)
+        node_a_value: cholecystokinin (CCK) — neuropeptide (classical)
+        node_b_value: 'cholecystokinin (CCK): 6.10; cohort_pct 0.976; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.10; cohort percentile 0.976; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 10
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 9
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:830
+      expression_detail:
+        - gene: prodynorphin (pdyn)
+          val: 7.616584710755
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.968
+          coverage: 1.0
+        - gene: gastrin-releasing peptide (GRP)
+          val: 6.66306532581937
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.992
+          coverage: 1.0
+        - gene: cholecystokinin (CCK)
+          val: 6.10038814634497
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.976
+          coverage: 1.0
+        - gene: thyrotropin-releasing hormone receptor (Trhr)
+          val: 1.51686522853256
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.584
+          coverage: 1.0
+      region_fraction: 0.514
+      region_fraction_100um: 0.78
+      region_evidence: SELF
+  - id: edge_dmh_compact_refeeding_neuron_to_CS20230722_SUPT_0545
+    lit_type: dmh_compact_refeeding_neuron
+    taxonomy_type: CS20230722_SUPT_0545
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0545 DMH Nkx2-4 Glut_2; region_fraction_100um=0.614; strict region_fraction=0.522.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsomedial nucleus of the hypothalamus [MBA:830]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=390 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=240 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=234 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.614; strict region_fraction: 0.522; region_evidence: SELF'
+      - property: marker_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — defining marker
+        node_b_value: 'prodynorphin (pdyn): 8.66; cohort_pct 0.984; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.66; cohort percentile 0.984; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_gastrin-releasing peptide (GRP)
+        node_a_value: gastrin-releasing peptide (GRP) — defining marker
+        node_b_value: 'gastrin-releasing peptide (GRP): 2.05; cohort_pct 0.952; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.05; cohort percentile 0.952; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_cholecystokinin (CCK)
+        node_a_value: cholecystokinin (CCK) — defining marker
+        node_b_value: 'cholecystokinin (CCK): 2.74; cohort_pct 0.936; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.74; cohort percentile 0.936; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_thyrotropin-releasing hormone receptor (Trhr)
+        node_a_value: thyrotropin-releasing hormone receptor (Trhr) — defining marker
+        node_b_value: 'thyrotropin-releasing hormone receptor (Trhr): 3.26; cohort_pct 0.896; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.26; cohort percentile 0.896; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — neuropeptide (classical)
+        node_b_value: 'prodynorphin (pdyn): 8.66; cohort_pct 0.984; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.66; cohort percentile 0.984; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_gastrin-releasing peptide (GRP)
+        node_a_value: gastrin-releasing peptide (GRP) — neuropeptide (classical)
+        node_b_value: 'gastrin-releasing peptide (GRP): 2.05; cohort_pct 0.952; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.05; cohort percentile 0.952; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_cholecystokinin (CCK)
+        node_a_value: cholecystokinin (CCK) — neuropeptide (classical)
+        node_b_value: 'cholecystokinin (CCK): 2.74; cohort_pct 0.936; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.74; cohort percentile 0.936; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 9
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 9
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:830
+      expression_detail:
+        - gene: prodynorphin (pdyn)
+          val: 8.660166314919556
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.984
+          coverage: 1.0
+        - gene: gastrin-releasing peptide (GRP)
+          val: 2.0515611867498684
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.952
+          coverage: 1.0
+        - gene: cholecystokinin (CCK)
+          val: 2.739734350652623
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.936
+          coverage: 1.0
+        - gene: thyrotropin-releasing hormone receptor (Trhr)
+          val: 3.2601645343785
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.896
+          coverage: 1.0
+      region_fraction: 0.522
+      region_fraction_100um: 0.614
+      region_evidence: SELF
+  - id: edge_dmh_compact_refeeding_neuron_to_CS20230722_SUPT_0626
+    lit_type: dmh_compact_refeeding_neuron
+    taxonomy_type: CS20230722_SUPT_0626
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0626 PH-SUM Foxa1 Glut_5; region_fraction_100um=0.069; strict region_fraction=0.031.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsomedial nucleus of the hypothalamus [MBA:830]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=692 [painted]; Supramammillary nucleus [MBA:525] count_100um=467 [painted]; Medial mammillary nucleus [MBA:491] count_100um=304 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.069; strict region_fraction: 0.031; region_evidence: SELF'
+      - property: marker_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — defining marker
+        node_b_value: 'prodynorphin (pdyn): 0.12; cohort_pct 0.088; child-coverage 0.667'
+        alignment: CONSISTENT
+        notes: val=0.12; cohort percentile 0.088; child-cluster coverage 0.667; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_gastrin-releasing peptide (GRP)
+        node_a_value: gastrin-releasing peptide (GRP) — defining marker
+        node_b_value: 'gastrin-releasing peptide (GRP): 2.54; cohort_pct 0.968; child-coverage 0.833'
+        alignment: CONSISTENT
+        notes: 'val=2.54; cohort percentile 0.968; child-cluster coverage 0.833; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: marker_cholecystokinin (CCK)
+        node_a_value: cholecystokinin (CCK) — defining marker
+        node_b_value: 'cholecystokinin (CCK): 3.43; cohort_pct 0.952; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.43; cohort percentile 0.952; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_thyrotropin-releasing hormone receptor (Trhr)
+        node_a_value: thyrotropin-releasing hormone receptor (Trhr) — defining marker
+        node_b_value: 'thyrotropin-releasing hormone receptor (Trhr): 0.51; cohort_pct 0.336; child-coverage 0.833'
+        alignment: APPROXIMATE
+        notes: val=0.51; cohort percentile 0.336; child-cluster coverage 0.833; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — neuropeptide (classical)
+        node_b_value: 'prodynorphin (pdyn): 0.12; cohort_pct 0.088; child-coverage 0.667'
+        alignment: CONSISTENT
+        notes: val=0.12; cohort percentile 0.088; child-cluster coverage 0.667; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_gastrin-releasing peptide (GRP)
+        node_a_value: gastrin-releasing peptide (GRP) — neuropeptide (classical)
+        node_b_value: 'gastrin-releasing peptide (GRP): 2.54; cohort_pct 0.968; child-coverage 0.833'
+        alignment: CONSISTENT
+        notes: 'val=2.54; cohort percentile 0.968; child-cluster coverage 0.833; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: neuropeptide_cholecystokinin (CCK)
+        node_a_value: cholecystokinin (CCK) — neuropeptide (classical)
+        node_b_value: 'cholecystokinin (CCK): 3.43; cohort_pct 0.952; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=3.43; cohort percentile 0.952; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 7
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 9
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:830
+      expression_detail:
+        - gene: prodynorphin (pdyn)
+          val: 0.12247191885756452
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.816
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.088
+          coverage: 0.667
+        - gene: gastrin-releasing peptide (GRP)
+          val: 2.5435211877465846
+          reliable: true
+          raw_tier: 2
+          applied_score: 1.826
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.968
+          coverage: 0.833
+        - gene: cholecystokinin (CCK)
+          val: 3.4338480696831155
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.952
+          coverage: 1.0
+        - gene: thyrotropin-releasing hormone receptor (Trhr)
+          val: 0.5107637364628089
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.913
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.336
+          coverage: 0.833
+      region_fraction: 0.031
+      region_fraction_100um: 0.069
+      region_evidence: SELF
+  - id: edge_dmh_compact_refeeding_neuron_to_CS20230722_SUPT_0562
+    lit_type: dmh_compact_refeeding_neuron
+    taxonomy_type: CS20230722_SUPT_0562
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0562 DMH-LHA Vgll2 Glut_4; region_fraction_100um=0.741; strict region_fraction=0.434.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsomedial nucleus of the hypothalamus [MBA:830]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=142 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=106 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=32 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.741; strict region_fraction: 0.434; region_evidence: SELF'
+      - property: marker_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — defining marker
+        node_b_value: 'prodynorphin (pdyn): 6.28; cohort_pct 0.952; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.28; cohort percentile 0.952; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_gastrin-releasing peptide (GRP)
+        node_a_value: gastrin-releasing peptide (GRP) — defining marker
+        node_b_value: 'gastrin-releasing peptide (GRP): 0.02; cohort_pct 0.264'
+        alignment: DISCORDANT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.264; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_cholecystokinin (CCK)
+        node_a_value: cholecystokinin (CCK) — defining marker
+        node_b_value: 'cholecystokinin (CCK): 1.04; cohort_pct 0.752; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=1.04; cohort percentile 0.752; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_thyrotropin-releasing hormone receptor (Trhr)
+        node_a_value: thyrotropin-releasing hormone receptor (Trhr) — defining marker
+        node_b_value: 'thyrotropin-releasing hormone receptor (Trhr): 5.75; cohort_pct 0.984; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.75; cohort percentile 0.984; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — neuropeptide (classical)
+        node_b_value: 'prodynorphin (pdyn): 6.28; cohort_pct 0.952; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.28; cohort percentile 0.952; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_gastrin-releasing peptide (GRP)
+        node_a_value: gastrin-releasing peptide (GRP) — neuropeptide (classical)
+        node_b_value: 'gastrin-releasing peptide (GRP): 0.02; cohort_pct 0.264'
+        alignment: DISCORDANT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.264; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_cholecystokinin (CCK)
+        node_a_value: cholecystokinin (CCK) — neuropeptide (classical)
+        node_b_value: 'cholecystokinin (CCK): 1.04; cohort_pct 0.752; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=1.04; cohort percentile 0.752; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): marker_gastrin-releasing peptide (GRP), neuropeptide_gastrin-releasing peptide (GRP). Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 7
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 9
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:830
+      expression_detail:
+        - gene: prodynorphin (pdyn)
+          val: 6.27832284213534
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.952
+          coverage: 1.0
+        - gene: gastrin-releasing peptide (GRP)
+          val: 0.0177087763590483
+          reliable: false
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.264
+        - gene: cholecystokinin (CCK)
+          val: 1.03923464549599
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.752
+          coverage: 1.0
+        - gene: thyrotropin-releasing hormone receptor (Trhr)
+          val: 5.74928081160922
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.984
+          coverage: 1.0
+      region_fraction: 0.434
+      region_fraction_100um: 0.741
+      region_evidence: SELF
+  - id: edge_dmh_compact_refeeding_neuron_to_CS20230722_SUPT_0609
+    lit_type: dmh_compact_refeeding_neuron
+    taxonomy_type: CS20230722_SUPT_0609
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0609 PH-an Pitx2 Glut_2; region_fraction_100um=0.570; strict region_fraction=0.383.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: not asserted
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Dorsomedial nucleus of the hypothalamus [MBA:830]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=118 [painted]; Posterior hypothalamic nucleus [MBA:946] count_100um=107 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=73 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.570; strict region_fraction: 0.383; region_evidence: SELF'
+      - property: marker_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — defining marker
+        node_b_value: 'prodynorphin (pdyn): 0.39; cohort_pct 0.296; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=0.39; cohort percentile 0.296; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_gastrin-releasing peptide (GRP)
+        node_a_value: gastrin-releasing peptide (GRP) — defining marker
+        node_b_value: 'gastrin-releasing peptide (GRP): 0.20; cohort_pct 0.768; child-coverage 0.600'
+        alignment: CONSISTENT
+        notes: val=0.20; cohort percentile 0.768; child-cluster coverage 0.600; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_cholecystokinin (CCK)
+        node_a_value: cholecystokinin (CCK) — defining marker
+        node_b_value: 'cholecystokinin (CCK): 0.15; cohort_pct 0.384; child-coverage 0.600'
+        alignment: APPROXIMATE
+        notes: val=0.15; cohort percentile 0.384; child-cluster coverage 0.600; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_thyrotropin-releasing hormone receptor (Trhr)
+        node_a_value: thyrotropin-releasing hormone receptor (Trhr) — defining marker
+        node_b_value: 'thyrotropin-releasing hormone receptor (Trhr): 1.42; cohort_pct 0.552; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=1.42; cohort percentile 0.552; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_prodynorphin (pdyn)
+        node_a_value: prodynorphin (pdyn) — neuropeptide (classical)
+        node_b_value: 'prodynorphin (pdyn): 0.39; cohort_pct 0.296; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=0.39; cohort percentile 0.296; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_gastrin-releasing peptide (GRP)
+        node_a_value: gastrin-releasing peptide (GRP) — neuropeptide (classical)
+        node_b_value: 'gastrin-releasing peptide (GRP): 0.20; cohort_pct 0.768; child-coverage 0.600'
+        alignment: CONSISTENT
+        notes: val=0.20; cohort percentile 0.768; child-cluster coverage 0.600; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_cholecystokinin (CCK)
+        node_a_value: cholecystokinin (CCK) — neuropeptide (classical)
+        node_b_value: 'cholecystokinin (CCK): 0.15; cohort_pct 0.384; child-coverage 0.600'
+        alignment: APPROXIMATE
+        notes: val=0.15; cohort percentile 0.384; child-cluster coverage 0.600; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 9
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:830
+      expression_detail:
+        - gene: prodynorphin (pdyn)
+          val: 0.3906798099724166
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.296
+          coverage: 1.0
+        - gene: gastrin-releasing peptide (GRP)
+          val: 0.1995985722811544
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.775
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.768
+          coverage: 0.6
+        - gene: cholecystokinin (CCK)
+          val: 0.14709161385699418
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.775
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.384
+          coverage: 0.6
+        - gene: thyrotropin-releasing hormone receptor (Trhr)
+          val: 1.416018098634417
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.552
+          coverage: 1.0
+      region_fraction: 0.383
+      region_fraction_100um: 0.57
+      region_evidence: SELF

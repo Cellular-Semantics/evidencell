@@ -1,0 +1,526 @@
+{
+  "classical_node_id": "lha_26rfa_orexin_neuron",
+  "classical_node_name": "26RFa/orexin neuron of the lateral hypothalamic area",
+  "taxonomy_id": "CCN20230722",
+  "rank": 0,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "26RFa": {
+      "method": "PINNED_ID",
+      "symbol": "Qrfp",
+      "ncbi_gene_id": "NCBIGene:227717"
+    },
+    "orexin": {
+      "method": "PINNED_ID",
+      "symbol": "Hcrt",
+      "ncbi_gene_id": "NCBIGene:15171"
+    },
+    "NeuN": {
+      "method": "PINNED_ID",
+      "symbol": "Rbfox3",
+      "ncbi_gene_id": "NCBIGene:52897"
+    },
+    "orexin A": {
+      "method": "PINNED_ID",
+      "symbol": "Hcrt",
+      "ncbi_gene_id": "NCBIGene:15171"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_CLUS_2269",
+      "label": "2269 DMH Hmx2 Glut_1",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0552",
+      "male_female_ratio": 0.61,
+      "discovery_score": {
+        "score": 10,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 10,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:194",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "26RFa",
+            "val": 0.162887539189044,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.977
+              }
+            ]
+          },
+          {
+            "gene": "orexin",
+            "val": 0.65628209887731,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.968
+              }
+            ]
+          },
+          {
+            "gene": "NeuN",
+            "val": 8.4198111171453,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.67
+              }
+            ]
+          },
+          {
+            "gene": "orexin A",
+            "val": 0.65628209887731,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.968
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.412,
+        "region_fraction_100um": 0.588,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "orexin",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 0.656,
+          "sibling_pct": 0.944
+        },
+        {
+          "gene": "NeuN",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 8.42,
+          "sibling_pct": 0.944
+        },
+        {
+          "gene": "orexin A",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 0.656,
+          "sibling_pct": 0.944
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_2286",
+      "label": "2286 DMH-LHA Vgll2 Glut_2",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0560",
+      "male_female_ratio": 0.45,
+      "discovery_score": {
+        "score": 10,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 10,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:194",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "26RFa",
+            "val": 0.726793232659596,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.991
+              }
+            ]
+          },
+          {
+            "gene": "orexin",
+            "val": 13.6025410357845,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.997
+              }
+            ]
+          },
+          {
+            "gene": "NeuN",
+            "val": 4.80839481427144,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.011
+              }
+            ]
+          },
+          {
+            "gene": "orexin A",
+            "val": 13.6025410357845,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.997
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.545,
+        "region_fraction_100um": 0.699,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_2288",
+      "label": "2288 DMH-LHA Vgll2 Glut_3",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0561",
+      "male_female_ratio": 1.13,
+      "discovery_score": {
+        "score": 9,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 10,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:194",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "26RFa",
+            "val": 8.8321728213596,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.997
+              }
+            ]
+          },
+          {
+            "gene": "orexin",
+            "val": 3.32799123322265,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.994
+              }
+            ]
+          },
+          {
+            "gene": "NeuN",
+            "val": 7.4625395661431,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.172
+              }
+            ]
+          },
+          {
+            "gene": "orexin A",
+            "val": 3.32799123322265,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.994
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.051,
+        "region_fraction_100um": 0.109,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_2287",
+      "label": "2287 DMH-LHA Vgll2 Glut_3",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0561",
+      "male_female_ratio": 3.35,
+      "discovery_score": {
+        "score": 8,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 10,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:194",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "26RFa",
+            "val": 8.34818435690118,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.994
+              }
+            ]
+          },
+          {
+            "gene": "orexin",
+            "val": 1.05571474340661,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.989
+              }
+            ]
+          },
+          {
+            "gene": "NeuN",
+            "val": 7.4376738061961,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.163
+              }
+            ]
+          },
+          {
+            "gene": "orexin A",
+            "val": 1.05571474340661,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.989
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.024,
+        "region_fraction_100um": 0.047,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_2512",
+      "label": "2512 PH-LHA Foxb1 Glut_3",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Glut",
+      "parent_id": "CS20230722_SUPT_0614",
+      "male_female_ratio": 0.92,
+      "discovery_score": {
+        "score": 8,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 10,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:194",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "26RFa",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          },
+          {
+            "gene": "orexin",
+            "val": 0.620038839632675,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.957
+              }
+            ]
+          },
+          {
+            "gene": "NeuN",
+            "val": 8.95681986544984,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.977
+              }
+            ]
+          },
+          {
+            "gene": "orexin A",
+            "val": 0.620038839632675,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.957
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.84,
+        "region_fraction_100um": 0.96,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "orexin",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 0.62,
+          "sibling_pct": 0.917
+        },
+        {
+          "gene": "NeuN",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 8.957,
+          "sibling_pct": 0.917
+        },
+        {
+          "gene": "orexin A",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 0.62,
+          "sibling_pct": 0.917
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}

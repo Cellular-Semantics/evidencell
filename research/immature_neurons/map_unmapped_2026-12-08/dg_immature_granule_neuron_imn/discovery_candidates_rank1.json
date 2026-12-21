@@ -1,0 +1,505 @@
+{
+  "classical_node_id": "dg_immature_granule_neuron_imn",
+  "classical_node_name": "Dentate Gyrus Immature Granule Neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 1,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {
+    "PSA-NCAM": "NO_GENE_ID"
+  },
+  "gene_resolution": {
+    "DCX": {
+      "method": "PINNED_ID",
+      "symbol": "Dcx",
+      "ncbi_gene_id": "NCBIGene:13193"
+    },
+    "NeuN": {
+      "method": "PINNED_ID",
+      "symbol": "Rbfox3",
+      "ncbi_gene_id": "NCBIGene:52897"
+    },
+    "PSA-NCAM": {
+      "method": "NO_GENE_ID",
+      "symbol": null,
+      "ncbi_gene_id": null
+    },
+    "Tis21": {
+      "method": "PINNED_ID",
+      "symbol": "Btg2",
+      "ncbi_gene_id": "NCBIGene:12227"
+    },
+    "Calbindin": {
+      "method": "PINNED_ID",
+      "symbol": "Calb1",
+      "ncbi_gene_id": "NCBIGene:12307"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_SUPT_0141",
+      "label": "0141 DG-PIR Ex IMN_2",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_038",
+      "discovery_score": {
+        "score": 7,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 5,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:726",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "DCX",
+            "val": 9.099932776784946,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.99
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "NeuN",
+            "val": 9.201856408849034,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.959
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Tis21",
+            "val": 2.484775911189815,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.722
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "-Calbindin",
+            "val": 0.509322563338503,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.34
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.941,
+        "region_fraction_100um": 0.983,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0085",
+      "label": "0085 L2/3 IT PPP Glut_2",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_019",
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 5,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:726",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "DCX",
+            "val": 5.306078182893243,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.866
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "NeuN",
+            "val": 9.228854722386794,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.969
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Tis21",
+            "val": 1.9789533552024676,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.598
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "-Calbindin",
+            "val": 0.5163962716959822,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.361
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.113,
+        "region_fraction_100um": 0.225,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0079",
+      "label": "0079 CA3 Glut_5",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_017",
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 5,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:726",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "DCX",
+            "val": 3.98573236755162,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.485
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "NeuN",
+            "val": 6.449336538787965,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.309
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Tis21",
+            "val": 2.413991605663925,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.691
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "-Calbindin",
+            "val": 0.5128800289841935,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.351
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.711,
+        "region_fraction_100um": 0.953,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0139",
+      "label": "0139 DG Glut_4",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_037",
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 5,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:726",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "DCX",
+            "val": 2.11095104238099,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.32
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "NeuN",
+            "val": 9.27681986272391,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.979
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Tis21",
+            "val": 3.22935757774893,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.794
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "-Calbindin",
+            "val": 8.20886262121125,
+            "reliable": true,
+            "raw_tier": -2,
+            "applied_score": -2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.959
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.729,
+        "region_fraction_100um": 0.853,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_SUPT_0137",
+      "label": "0137 DG Glut_2",
+      "taxonomy_level": "supertype",
+      "taxonomy_rank": 1,
+      "nt_type": null,
+      "parent_id": "CS20230722_SUBC_037",
+      "discovery_score": {
+        "score": 5,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 5,
+        "rank": 1,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 1,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:726",
+              "nt_type=glutamatergic"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "DCX",
+            "val": 1.1287047346845422,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.258
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "NeuN",
+            "val": 9.201545499019321,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.948
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "Tis21",
+            "val": 2.2917208821534465,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.66
+              }
+            ],
+            "coverage": 1.0
+          },
+          {
+            "gene": "-Calbindin",
+            "val": 5.763691020970796,
+            "reliable": true,
+            "raw_tier": -1,
+            "applied_score": -1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.773
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.974,
+        "region_fraction_100um": 0.996,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}

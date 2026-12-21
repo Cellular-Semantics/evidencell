@@ -1,0 +1,19 @@
+uv run python -m evidencell.taxonomy_db find-candidates kb/graphs/immature_neurons/dg_mature_granule_neuron_imn.yaml dg_mature_granule_neuron_imn CCN20230722 0 5
+  Loaded expression for 1 gene(s) from precomputed_stats_ABC_revision_230821.h5 into the taxonomy DB cache
+  Expression: 5/6 queried gene(s) measured in precomputed_stats_ABC_revision_230821.h5
+  NOT MEASURED (score 0): PSA-NCAM (NO_GENE_ID) — to give a marker its gene, see docs/marker_gene_ids.md; NO_GENE_ID markers that name no single gene (glycoform, PTM, gene family) stay unmeasured
+Classical node: dg_mature_granule_neuron_imn (Dentate Gyrus Mature Granule Neuron)
+  NT type: glutamatergic
+  Markers (defining + neuropeptides): ['Calbindin', 'NeuN', 'Tbr1']
+  Negative markers: ['DCX', 'Nestin', 'PSA-NCAM']
+  Soma locations: ['UBERON:0001885']
+  Resolved MBA IDs: ['MBA:726']
+  Query rank: 0
+  Taxonomy: CCN20230722
+  AT signal: no at_source_sets on node (proceeding without AT scoring)
+  Marker discrepancies (metadata lists vs expression; not scored):
+    CS20230722_CLUS_0508 (0508 DG Glut_3): no metadata/expression discrepancies
+    CS20230722_CLUS_0323 (0323 L2 IT PPP-APr Glut_2): no metadata/expression discrepancies
+    CS20230722_CLUS_0505 (0505 DG Glut_2): no metadata/expression discrepancies
+    CS20230722_CLUS_0510 (0510 DG Glut_4): no metadata/expression discrepancies
+    CS20230722_CLUS_0458 (0458 CT SUB Glut_1): no metadata/expression discrepancies

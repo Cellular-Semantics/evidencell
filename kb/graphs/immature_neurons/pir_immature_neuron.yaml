@@ -15,7 +15,7 @@ description: >
   (layer II immature neuron), striatum (SVZ-derived immature neuron), and
   cerebral cortex (layer II immature neuron). Classical cell types defined
   by marker expression, maturational stage, and anatomical location.
-target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+target_atlas: "WMBv1 (CCN20230722)"
 species:
 creation_date: "2026-04-22"
 nodes:
@@ -185,4 +185,1759 @@ nodes:
 
   # ── Olfactory Bulb Neuroblast / Immature Interneuron ────────────
 
-edges: []
+  - id: CS20230722_CLUS_2131
+    name: 2131 ADP-MPO Trp73 Glut_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2131
+  - id: CS20230722_CLUS_0517
+    name: 0517 DG-PIR Ex IMN_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0517
+  - id: CS20230722_CLUS_4578
+    name: 4578 SPVC Ccdc172 Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_4578
+  - id: CS20230722_CLUS_0622
+    name: 0622 OB-STR-CTX Inh IMN_7
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_0622
+  - id: CS20230722_CLUS_4488
+    name: 4488 MV-SPIV Phox2b Ebf3 Lbx1 Glut_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_4488
+  - id: CS20230722_SUPT_0142
+    name: 0142 DG-PIR Ex IMN_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0142
+  - id: CS20230722_SUPT_0172
+    name: 0172 OB-STR-CTX Inh IMN_7
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0172
+  - id: CS20230722_SUPT_0995
+    name: 0995 MV-SPIV Phox2b Ebf3 Lbx1 Glut_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0995
+  - id: CS20230722_SUPT_0924
+    name: 0924 B-PB Nr4a2 Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0924
+  - id: CS20230722_SUPT_0609
+    name: 0609 PH-an Pitx2 Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0609
+edges:
+  - id: edge_pir_immature_neuron_to_CS20230722_CLUS_2131
+    lit_type: pir_immature_neuron
+    taxonomy_type: CS20230722_CLUS_2131
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2131 ADP-MPO Trp73 Glut_3.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic (upon maturation)"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: piriform cortex [UBERON:0004725]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=20 [painted]; medial forebrain bundle system [MBA:991] count_100um=10 [painted]; cerebrum related [MBA:768] count_100um=10 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 6.73; cohort_pct 0.990'
+        alignment: CONSISTENT
+        notes: val=6.73; cohort percentile 0.990; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_PSA-NCAM
+        node_a_value: PSA-NCAM — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_TBR1
+        node_a_value: TBR1 — defining marker
+        node_b_value: 'TBR1: 7.47; cohort_pct 0.991'
+        alignment: CONSISTENT
+        notes: val=7.47; cohort percentile 0.991; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_CaMKII
+        node_a_value: CaMKII — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_CRMP-4
+        node_a_value: CRMP-4 — defining marker
+        node_b_value: 'CRMP-4: 6.84; cohort_pct 0.935'
+        alignment: CONSISTENT
+        notes: val=6.84; cohort percentile 0.935; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_phospho-CREB
+        node_a_value: phospho-CREB — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_NeuN
+        node_a_value: NeuN — ABSENT (classical negative marker)
+        node_b_value: 'NeuN: 7.84; cohort_pct 0.401'
+        alignment: DISCORDANT
+        notes: val=7.84; cohort percentile 0.401; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_c-Fos
+        node_a_value: c-Fos — ABSENT (classical negative marker)
+        node_b_value: 'c-Fos: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Arc
+        node_a_value: Arc — ABSENT (classical negative marker)
+        node_b_value: 'Arc: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_NMDA-receptor
+        node_a_value: NMDA-receptor — ABSENT (classical negative marker)
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_glucocorticoid-receptor
+        node_a_value: glucocorticoid-receptor — ABSENT (classical negative marker)
+        node_b_value: 'glucocorticoid-receptor: 5.03; cohort_pct 0.445'
+        alignment: DISCORDANT
+        notes: val=5.03; cohort percentile 0.445; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_GFAP
+        node_a_value: GFAP — ABSENT (classical negative marker)
+        node_b_value: 'GFAP: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_NeuN, negative_marker_glucocorticoid-receptor. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 6
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=glutamatergic (upon maturation)
+      expression_detail:
+        - gene: DCX
+          val: 6.73404396902024
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.99
+        - gene: TBR1
+          val: 7.46600434370979
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.991
+        - gene: CRMP-4
+          val: 6.84130897229412
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.935
+        - gene: -NeuN
+          val: 7.84216812858513
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.401
+        - gene: -c-Fos
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Arc
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -glucocorticoid-receptor
+          val: 5.0332452321993
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.445
+        - gene: -GFAP
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+  - id: edge_pir_immature_neuron_to_CS20230722_CLUS_0517
+    lit_type: pir_immature_neuron
+    taxonomy_type: CS20230722_CLUS_0517
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0517 DG-PIR Ex IMN_3.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic (upon maturation)"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: piriform cortex [UBERON:0004725]
+        node_b_value: Cortical subplate [MBA:703] count_100um=39 [painted]; Striatum [MBA:477] count_100um=36 [painted]; Caudoputamen [MBA:672] count_100um=32 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 8.30; cohort_pct 0.996'
+        alignment: CONSISTENT
+        notes: val=8.30; cohort percentile 0.996; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_PSA-NCAM
+        node_a_value: PSA-NCAM — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_TBR1
+        node_a_value: TBR1 — defining marker
+        node_b_value: 'TBR1: 8.36; cohort_pct 1.000; atlas category: TF'
+        alignment: CONSISTENT
+        notes: val=8.36; cohort percentile 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_CaMKII
+        node_a_value: CaMKII — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_CRMP-4
+        node_a_value: CRMP-4 — defining marker
+        node_b_value: 'CRMP-4: 8.34; cohort_pct 0.996'
+        alignment: CONSISTENT
+        notes: val=8.34; cohort percentile 0.996; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_phospho-CREB
+        node_a_value: phospho-CREB — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_NeuN
+        node_a_value: NeuN — ABSENT (classical negative marker)
+        node_b_value: 'NeuN: 7.73; cohort_pct 0.355'
+        alignment: DISCORDANT
+        notes: val=7.73; cohort percentile 0.355; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_c-Fos
+        node_a_value: c-Fos — ABSENT (classical negative marker)
+        node_b_value: 'c-Fos: 2.02; cohort_pct 0.692'
+        alignment: DISCORDANT
+        notes: val=2.02; cohort percentile 0.692; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Arc
+        node_a_value: Arc — ABSENT (classical negative marker)
+        node_b_value: 'Arc: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_NMDA-receptor
+        node_a_value: NMDA-receptor — ABSENT (classical negative marker)
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_glucocorticoid-receptor
+        node_a_value: glucocorticoid-receptor — ABSENT (classical negative marker)
+        node_b_value: 'glucocorticoid-receptor: 2.78; cohort_pct 0.122'
+        alignment: DISCORDANT
+        notes: val=2.78; cohort percentile 0.122; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_GFAP
+        node_a_value: GFAP — ABSENT (classical negative marker)
+        node_b_value: 'GFAP: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_NeuN, negative_marker_c-Fos, negative_marker_glucocorticoid-receptor. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 5
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=glutamatergic (upon maturation)
+      expression_detail:
+        - gene: DCX
+          val: 8.3037326794611
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.996
+        - gene: TBR1
+          val: 8.35720392254782
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 1.0
+        - gene: CRMP-4
+          val: 8.34413631710736
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.996
+        - gene: -NeuN
+          val: 7.7326039336978
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.355
+        - gene: -c-Fos
+          val: 2.01537017738402
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.692
+        - gene: -Arc
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -glucocorticoid-receptor
+          val: 2.78406128082264
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.122
+        - gene: -GFAP
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+  - id: edge_pir_immature_neuron_to_CS20230722_CLUS_4578
+    lit_type: pir_immature_neuron
+    taxonomy_type: CS20230722_CLUS_4578
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 4578 SPVC Ccdc172 Glut_1.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic (upon maturation)"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: piriform cortex [UBERON:0004725]
+        node_b_value: Medulla [MBA:354] count_100um=3 [painted]; Medullary reticular nucleus, dorsal part [MBA:1098] count_100um=2 [painted]; trigeminal nerve [MBA:901] count_100um=2 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 3.87; cohort_pct 0.163'
+        alignment: APPROXIMATE
+        notes: val=3.87; cohort percentile 0.163; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_PSA-NCAM
+        node_a_value: PSA-NCAM — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_TBR1
+        node_a_value: TBR1 — defining marker
+        node_b_value: 'TBR1: 0.48; cohort_pct 0.719'
+        alignment: CONSISTENT
+        notes: 'val=0.48; cohort percentile 0.719; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.944)'
+      - property: marker_CaMKII
+        node_a_value: CaMKII — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_CRMP-4
+        node_a_value: CRMP-4 — defining marker
+        node_b_value: 'CRMP-4: 8.37; cohort_pct 0.997'
+        alignment: CONSISTENT
+        notes: 'val=8.37; cohort percentile 0.997; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.944)'
+      - property: marker_phospho-CREB
+        node_a_value: phospho-CREB — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_NeuN
+        node_a_value: NeuN — ABSENT (classical negative marker)
+        node_b_value: 'NeuN: 8.07; cohort_pct 0.500'
+        alignment: DISCORDANT
+        notes: val=8.07; cohort percentile 0.500; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_c-Fos
+        node_a_value: c-Fos — ABSENT (classical negative marker)
+        node_b_value: 'c-Fos: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Arc
+        node_a_value: Arc — ABSENT (classical negative marker)
+        node_b_value: 'Arc: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_NMDA-receptor
+        node_a_value: NMDA-receptor — ABSENT (classical negative marker)
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_glucocorticoid-receptor
+        node_a_value: glucocorticoid-receptor — ABSENT (classical negative marker)
+        node_b_value: 'glucocorticoid-receptor: 2.69; cohort_pct 0.116'
+        alignment: DISCORDANT
+        notes: val=2.69; cohort percentile 0.116; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_GFAP
+        node_a_value: GFAP — ABSENT (classical negative marker)
+        node_b_value: 'GFAP: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_NeuN, negative_marker_glucocorticoid-receptor. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 5
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=glutamatergic (upon maturation)
+      expression_detail:
+        - gene: DCX
+          val: 3.87335607289524
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.163
+        - gene: TBR1
+          val: 0.483705025537947
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.719
+        - gene: CRMP-4
+          val: 8.37365517274914
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.997
+        - gene: -NeuN
+          val: 8.07426603010242
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.5
+        - gene: -c-Fos
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Arc
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -glucocorticoid-receptor
+          val: 2.68885831056189
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.116
+        - gene: -GFAP
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+  - id: edge_pir_immature_neuron_to_CS20230722_CLUS_0622
+    lit_type: pir_immature_neuron
+    taxonomy_type: CS20230722_CLUS_0622
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0622 OB-STR-CTX Inh IMN_7.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic (upon maturation)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: piriform cortex [UBERON:0004725]
+        node_b_value: lateral forebrain bundle system [MBA:983] count_100um=85 [painted]; corpus callosum [MBA:776] count_100um=84 [painted]; medial forebrain bundle system [MBA:991] count_100um=74 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 9.40; cohort_pct 0.999'
+        alignment: CONSISTENT
+        notes: val=9.40; cohort percentile 0.999; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_PSA-NCAM
+        node_a_value: PSA-NCAM — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_TBR1
+        node_a_value: TBR1 — defining marker
+        node_b_value: 'TBR1: 0.23; cohort_pct 0.651'
+        alignment: CONSISTENT
+        notes: val=0.23; cohort percentile 0.651; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_CaMKII
+        node_a_value: CaMKII — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_CRMP-4
+        node_a_value: CRMP-4 — defining marker
+        node_b_value: 'CRMP-4: 9.01; cohort_pct 0.999'
+        alignment: CONSISTENT
+        notes: val=9.01; cohort percentile 0.999; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_phospho-CREB
+        node_a_value: phospho-CREB — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_NeuN
+        node_a_value: NeuN — ABSENT (classical negative marker)
+        node_b_value: 'NeuN: 4.75; cohort_pct 0.072'
+        alignment: DISCORDANT
+        notes: val=4.75; cohort percentile 0.072; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_c-Fos
+        node_a_value: c-Fos — ABSENT (classical negative marker)
+        node_b_value: 'c-Fos: 3.54; cohort_pct 0.881'
+        alignment: DISCORDANT
+        notes: val=3.54; cohort percentile 0.881; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Arc
+        node_a_value: Arc — ABSENT (classical negative marker)
+        node_b_value: 'Arc: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_NMDA-receptor
+        node_a_value: NMDA-receptor — ABSENT (classical negative marker)
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_glucocorticoid-receptor
+        node_a_value: glucocorticoid-receptor — ABSENT (classical negative marker)
+        node_b_value: 'glucocorticoid-receptor: 2.31; cohort_pct 0.081'
+        alignment: DISCORDANT
+        notes: val=2.31; cohort percentile 0.081; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_GFAP
+        node_a_value: GFAP — ABSENT (classical negative marker)
+        node_b_value: 'GFAP: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_NeuN, negative_marker_c-Fos, negative_marker_glucocorticoid-receptor. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 4
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=glutamatergic (upon maturation)
+      expression_detail:
+        - gene: DCX
+          val: 9.3980375274776
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.999
+        - gene: TBR1
+          val: 0.228416723371618
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.651
+        - gene: CRMP-4
+          val: 9.01273755843934
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.999
+        - gene: -NeuN
+          val: 4.751098731362
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.072
+        - gene: -c-Fos
+          val: 3.54142567530535
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.881
+        - gene: -Arc
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -glucocorticoid-receptor
+          val: 2.30939474613847
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.081
+        - gene: -GFAP
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+  - id: edge_pir_immature_neuron_to_CS20230722_CLUS_4488
+    lit_type: pir_immature_neuron
+    taxonomy_type: CS20230722_CLUS_4488
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 4488 MV-SPIV Phox2b Ebf3 Lbx1 Glut_4.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic (upon maturation)"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: piriform cortex [UBERON:0004725]
+        node_b_value: Medulla [MBA:354] count_100um=34 [painted]; Medial vestibular nucleus [MBA:202] count_100um=23 [painted]; cranial nerves [MBA:967] count_100um=11 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 4.36; cohort_pct 0.240'
+        alignment: APPROXIMATE
+        notes: val=4.36; cohort percentile 0.240; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_PSA-NCAM
+        node_a_value: PSA-NCAM — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_TBR1
+        node_a_value: TBR1 — defining marker
+        node_b_value: 'TBR1: 0.11; cohort_pct 0.525'
+        alignment: CONSISTENT
+        notes: val=0.11; cohort percentile 0.525; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_CaMKII
+        node_a_value: CaMKII — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_CRMP-4
+        node_a_value: CRMP-4 — defining marker
+        node_b_value: 'CRMP-4: 6.22; cohort_pct 0.716'
+        alignment: CONSISTENT
+        notes: val=6.22; cohort percentile 0.716; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_phospho-CREB
+        node_a_value: phospho-CREB — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_NeuN
+        node_a_value: NeuN — ABSENT (classical negative marker)
+        node_b_value: 'NeuN: 3.29; cohort_pct 0.059'
+        alignment: DISCORDANT
+        notes: val=3.29; cohort percentile 0.059; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_c-Fos
+        node_a_value: c-Fos — ABSENT (classical negative marker)
+        node_b_value: 'c-Fos: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Arc
+        node_a_value: Arc — ABSENT (classical negative marker)
+        node_b_value: 'Arc: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_NMDA-receptor
+        node_a_value: NMDA-receptor — ABSENT (classical negative marker)
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_glucocorticoid-receptor
+        node_a_value: glucocorticoid-receptor — ABSENT (classical negative marker)
+        node_b_value: 'glucocorticoid-receptor: 2.26; cohort_pct 0.077'
+        alignment: DISCORDANT
+        notes: val=2.26; cohort percentile 0.077; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_GFAP
+        node_a_value: GFAP — ABSENT (classical negative marker)
+        node_b_value: 'GFAP: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_NeuN, negative_marker_glucocorticoid-receptor. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 4
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 5
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - nt_type=glutamatergic (upon maturation)
+      expression_detail:
+        - gene: DCX
+          val: 4.35848239728465
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.24
+        - gene: TBR1
+          val: 0.109445477953827
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.525
+        - gene: CRMP-4
+          val: 6.21551437898251
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.716
+        - gene: -NeuN
+          val: 3.28933354243352
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.059
+        - gene: -c-Fos
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Arc
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -glucocorticoid-receptor
+          val: 2.26459454757364
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.077
+        - gene: -GFAP
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+  - id: edge_pir_immature_neuron_to_CS20230722_SUPT_0142
+    lit_type: pir_immature_neuron
+    taxonomy_type: CS20230722_SUPT_0142
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0142 DG-PIR Ex IMN_3.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic (upon maturation)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: piriform cortex [UBERON:0004725]
+        node_b_value: Olfactory areas [MBA:698] count_100um=786 [painted]; Piriform area [MBA:961] count_100um=758 [painted]; Cortical subplate [MBA:703] count_100um=270 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 7.94; cohort_pct 0.992; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.94; cohort percentile 0.992; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_PSA-NCAM
+        node_a_value: PSA-NCAM — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_TBR1
+        node_a_value: TBR1 — defining marker
+        node_b_value: 'TBR1: 7.23; cohort_pct 0.977; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.23; cohort percentile 0.977; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_CaMKII
+        node_a_value: CaMKII — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_CRMP-4
+        node_a_value: CRMP-4 — defining marker
+        node_b_value: 'CRMP-4: 7.66; cohort_pct 0.991; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.66; cohort percentile 0.991; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_phospho-CREB
+        node_a_value: phospho-CREB — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_NeuN
+        node_a_value: NeuN — ABSENT (classical negative marker)
+        node_b_value: 'NeuN: 6.66; cohort_pct 0.190'
+        alignment: DISCORDANT
+        notes: val=6.66; cohort percentile 0.190; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_c-Fos
+        node_a_value: c-Fos — ABSENT (classical negative marker)
+        node_b_value: 'c-Fos: 1.12; cohort_pct 0.312'
+        alignment: DISCORDANT
+        notes: val=1.12; cohort percentile 0.312; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Arc
+        node_a_value: Arc — ABSENT (classical negative marker)
+        node_b_value: 'Arc: 0.07; cohort_pct 0.049'
+        alignment: CONSISTENT
+        notes: val=0.07; below MIN_DETECTABLE (0.1); cohort percentile 0.049; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_NMDA-receptor
+        node_a_value: NMDA-receptor — ABSENT (classical negative marker)
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_glucocorticoid-receptor
+        node_a_value: glucocorticoid-receptor — ABSENT (classical negative marker)
+        node_b_value: 'glucocorticoid-receptor: 1.80; cohort_pct 0.036'
+        alignment: DISCORDANT
+        notes: val=1.80; cohort percentile 0.036; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_GFAP
+        node_a_value: GFAP — ABSENT (classical negative marker)
+        node_b_value: 'GFAP: 0.08; cohort_pct 0.611'
+        alignment: CONSISTENT
+        notes: val=0.08; below MIN_DETECTABLE (0.1); cohort percentile 0.611; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_NeuN, negative_marker_c-Fos, negative_marker_glucocorticoid-receptor. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 5
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=glutamatergic (upon maturation)
+      expression_detail:
+        - gene: DCX
+          val: 7.938264825655851
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.992
+          coverage: 1.0
+        - gene: TBR1
+          val: 7.2267660695966605
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.977
+          coverage: 1.0
+        - gene: CRMP-4
+          val: 7.65990070917258
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.991
+          coverage: 1.0
+        - gene: -NeuN
+          val: 6.657884135776195
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.19
+        - gene: -c-Fos
+          val: 1.1185264100692514
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.312
+        - gene: -Arc
+          val: 0.068602854296008
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.049
+        - gene: -glucocorticoid-receptor
+          val: 1.8026550431871435
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.036
+        - gene: -GFAP
+          val: 0.0818643413372195
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.611
+  - id: edge_pir_immature_neuron_to_CS20230722_SUPT_0172
+    lit_type: pir_immature_neuron
+    taxonomy_type: CS20230722_SUPT_0172
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0172 OB-STR-CTX Inh IMN_7.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic (upon maturation)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: piriform cortex [UBERON:0004725]
+        node_b_value: lateral forebrain bundle system [MBA:983] count_100um=85 [painted]; corpus callosum [MBA:776] count_100um=84 [painted]; cerebrum related [MBA:768] count_100um=74 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 9.40; cohort_pct 0.998; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.40; cohort percentile 0.998; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_PSA-NCAM
+        node_a_value: PSA-NCAM — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_TBR1
+        node_a_value: TBR1 — defining marker
+        node_b_value: 'TBR1: 0.23; cohort_pct 0.664; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.23; cohort percentile 0.664; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_CaMKII
+        node_a_value: CaMKII — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_CRMP-4
+        node_a_value: CRMP-4 — defining marker
+        node_b_value: 'CRMP-4: 9.01; cohort_pct 0.998; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.01; cohort percentile 0.998; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_phospho-CREB
+        node_a_value: phospho-CREB — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_NeuN
+        node_a_value: NeuN — ABSENT (classical negative marker)
+        node_b_value: 'NeuN: 4.75; cohort_pct 0.100'
+        alignment: DISCORDANT
+        notes: val=4.75; cohort percentile 0.100; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_c-Fos
+        node_a_value: c-Fos — ABSENT (classical negative marker)
+        node_b_value: 'c-Fos: 3.54; cohort_pct 0.881'
+        alignment: DISCORDANT
+        notes: 'val=3.54; cohort percentile 0.881; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.929)'
+      - property: negative_marker_Arc
+        node_a_value: Arc — ABSENT (classical negative marker)
+        node_b_value: 'Arc: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_NMDA-receptor
+        node_a_value: NMDA-receptor — ABSENT (classical negative marker)
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_glucocorticoid-receptor
+        node_a_value: glucocorticoid-receptor — ABSENT (classical negative marker)
+        node_b_value: 'glucocorticoid-receptor: 2.31; cohort_pct 0.068'
+        alignment: DISCORDANT
+        notes: val=2.31; cohort percentile 0.068; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_GFAP
+        node_a_value: GFAP — ABSENT (classical negative marker)
+        node_b_value: 'GFAP: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_NeuN, negative_marker_c-Fos, negative_marker_glucocorticoid-receptor. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 4
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=glutamatergic (upon maturation)
+      expression_detail:
+        - gene: DCX
+          val: 9.3980375274776
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.998
+          coverage: 1.0
+        - gene: TBR1
+          val: 0.228416723371618
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.664
+          coverage: 1.0
+        - gene: CRMP-4
+          val: 9.01273755843934
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.998
+          coverage: 1.0
+        - gene: -NeuN
+          val: 4.751098731362
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.1
+        - gene: -c-Fos
+          val: 3.54142567530535
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.881
+        - gene: -Arc
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -glucocorticoid-receptor
+          val: 2.30939474613847
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.068
+        - gene: -GFAP
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+  - id: edge_pir_immature_neuron_to_CS20230722_SUPT_0995
+    lit_type: pir_immature_neuron
+    taxonomy_type: CS20230722_SUPT_0995
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0995 MV-SPIV Phox2b Ebf3 Lbx1 Glut_4.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic (upon maturation)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: piriform cortex [UBERON:0004725]
+        node_b_value: Medulla [MBA:354] count_100um=34 [painted]; Medial vestibular nucleus [MBA:202] count_100um=23 [painted]; cranial nerves [MBA:967] count_100um=11 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 4.36; cohort_pct 0.263; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=4.36; cohort percentile 0.263; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_PSA-NCAM
+        node_a_value: PSA-NCAM — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_TBR1
+        node_a_value: TBR1 — defining marker
+        node_b_value: 'TBR1: 0.11; cohort_pct 0.526; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.11; cohort percentile 0.526; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_CaMKII
+        node_a_value: CaMKII — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_CRMP-4
+        node_a_value: CRMP-4 — defining marker
+        node_b_value: 'CRMP-4: 6.22; cohort_pct 0.783; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.22; cohort percentile 0.783; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_phospho-CREB
+        node_a_value: phospho-CREB — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_NeuN
+        node_a_value: NeuN — ABSENT (classical negative marker)
+        node_b_value: 'NeuN: 3.29; cohort_pct 0.091'
+        alignment: DISCORDANT
+        notes: val=3.29; cohort percentile 0.091; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_c-Fos
+        node_a_value: c-Fos — ABSENT (classical negative marker)
+        node_b_value: 'c-Fos: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Arc
+        node_a_value: Arc — ABSENT (classical negative marker)
+        node_b_value: 'Arc: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_NMDA-receptor
+        node_a_value: NMDA-receptor — ABSENT (classical negative marker)
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_glucocorticoid-receptor
+        node_a_value: glucocorticoid-receptor — ABSENT (classical negative marker)
+        node_b_value: 'glucocorticoid-receptor: 2.26; cohort_pct 0.065'
+        alignment: DISCORDANT
+        notes: val=2.26; cohort percentile 0.065; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_GFAP
+        node_a_value: GFAP — ABSENT (classical negative marker)
+        node_b_value: 'GFAP: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_NeuN, negative_marker_glucocorticoid-receptor. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 4
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=glutamatergic (upon maturation)
+      expression_detail:
+        - gene: DCX
+          val: 4.35848239728465
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.263
+          coverage: 1.0
+        - gene: TBR1
+          val: 0.109445477953827
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.526
+          coverage: 1.0
+        - gene: CRMP-4
+          val: 6.21551437898251
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.783
+          coverage: 1.0
+        - gene: -NeuN
+          val: 3.28933354243352
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.091
+        - gene: -c-Fos
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -Arc
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -glucocorticoid-receptor
+          val: 2.26459454757364
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.065
+        - gene: -GFAP
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+  - id: edge_pir_immature_neuron_to_CS20230722_SUPT_0924
+    lit_type: pir_immature_neuron
+    taxonomy_type: CS20230722_SUPT_0924
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0924 B-PB Nr4a2 Glut_2.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic (upon maturation)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: piriform cortex [UBERON:0004725]
+        node_b_value: Pons [MBA:771] count_100um=25 [painted]; lateral lemniscus [MBA:658] count_100um=19 [painted]; cranial nerves [MBA:967] count_100um=19 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 5.64; cohort_pct 0.848; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=5.64; cohort percentile 0.848; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_PSA-NCAM
+        node_a_value: PSA-NCAM — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_TBR1
+        node_a_value: TBR1 — defining marker
+        node_b_value: 'TBR1: 0.45; cohort_pct 0.711; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.45; cohort percentile 0.711; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_CaMKII
+        node_a_value: CaMKII — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_CRMP-4
+        node_a_value: CRMP-4 — defining marker
+        node_b_value: 'CRMP-4: 6.94; cohort_pct 0.970; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.94; cohort percentile 0.970; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_phospho-CREB
+        node_a_value: phospho-CREB — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_NeuN
+        node_a_value: NeuN — ABSENT (classical negative marker)
+        node_b_value: 'NeuN: 7.43; cohort_pct 0.322'
+        alignment: DISCORDANT
+        notes: val=7.43; cohort percentile 0.322; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_c-Fos
+        node_a_value: c-Fos — ABSENT (classical negative marker)
+        node_b_value: 'c-Fos: 1.21; cohort_pct 0.374'
+        alignment: DISCORDANT
+        notes: val=1.21; cohort percentile 0.374; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Arc
+        node_a_value: Arc — ABSENT (classical negative marker)
+        node_b_value: 'Arc: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_NMDA-receptor
+        node_a_value: NMDA-receptor — ABSENT (classical negative marker)
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_glucocorticoid-receptor
+        node_a_value: glucocorticoid-receptor — ABSENT (classical negative marker)
+        node_b_value: 'glucocorticoid-receptor: 6.70; cohort_pct 0.796'
+        alignment: DISCORDANT
+        notes: val=6.70; cohort percentile 0.796; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_GFAP
+        node_a_value: GFAP — ABSENT (classical negative marker)
+        node_b_value: 'GFAP: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_NeuN, negative_marker_c-Fos, negative_marker_glucocorticoid-receptor. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 3
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=glutamatergic (upon maturation)
+      expression_detail:
+        - gene: DCX
+          val: 5.64238371084862
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.848
+          coverage: 1.0
+        - gene: TBR1
+          val: 0.450779395872787
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.711
+          coverage: 1.0
+        - gene: CRMP-4
+          val: 6.94417394058333
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.97
+          coverage: 1.0
+        - gene: -NeuN
+          val: 7.43121718710472
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.322
+        - gene: -c-Fos
+          val: 1.21292100450157
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.374
+        - gene: -Arc
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+        - gene: -glucocorticoid-receptor
+          val: 6.70056867923401
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.796
+        - gene: -GFAP
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+  - id: edge_pir_immature_neuron_to_CS20230722_SUPT_0609
+    lit_type: pir_immature_neuron
+    taxonomy_type: CS20230722_SUPT_0609
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0609 PH-an Pitx2 Glut_2.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic (upon maturation)"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: piriform cortex [UBERON:0004725]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=118 [painted]; Posterior hypothalamic nucleus [MBA:946] count_100um=107 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=73 [painted]
+        alignment: NOT_ASSESSED
+        notes: no region data on candidate
+      - property: marker_DCX
+        node_a_value: DCX — defining marker
+        node_b_value: 'DCX: 6.66; cohort_pct 0.989; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=6.66; cohort percentile 0.989; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_PSA-NCAM
+        node_a_value: PSA-NCAM — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_TBR1
+        node_a_value: TBR1 — defining marker
+        node_b_value: 'TBR1: 0.10; cohort_pct 0.514; child-coverage 0.600'
+        alignment: CONSISTENT
+        notes: val=0.10; cohort percentile 0.514; child-cluster coverage 0.600; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_CaMKII
+        node_a_value: CaMKII — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: marker_CRMP-4
+        node_a_value: CRMP-4 — defining marker
+        node_b_value: 'CRMP-4: 5.37; cohort_pct 0.388; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=5.37; cohort percentile 0.388; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_phospho-CREB
+        node_a_value: phospho-CREB — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_NeuN
+        node_a_value: NeuN — ABSENT (classical negative marker)
+        node_b_value: 'NeuN: 8.05; cohort_pct 0.556'
+        alignment: DISCORDANT
+        notes: val=8.05; cohort percentile 0.556; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_c-Fos
+        node_a_value: c-Fos — ABSENT (classical negative marker)
+        node_b_value: 'c-Fos: 0.87; cohort_pct 0.210'
+        alignment: DISCORDANT
+        notes: val=0.87; cohort percentile 0.210; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Arc
+        node_a_value: Arc — ABSENT (classical negative marker)
+        node_b_value: 'Arc: 0.05; cohort_pct 0.030'
+        alignment: CONSISTENT
+        notes: val=0.05; below MIN_DETECTABLE (0.1); cohort percentile 0.030; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_NMDA-receptor
+        node_a_value: NMDA-receptor — ABSENT (classical negative marker)
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: negative_marker_glucocorticoid-receptor
+        node_a_value: glucocorticoid-receptor — ABSENT (classical negative marker)
+        node_b_value: 'glucocorticoid-receptor: 5.87; cohort_pct 0.625'
+        alignment: DISCORDANT
+        notes: val=5.87; cohort percentile 0.625; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_GFAP
+        node_a_value: GFAP — ABSENT (classical negative marker)
+        node_b_value: 'GFAP: 0.05; cohort_pct 0.384'
+        alignment: CONSISTENT
+        notes: val=0.05; below MIN_DETECTABLE (0.1); cohort percentile 0.384; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_NeuN, negative_marker_c-Fos, negative_marker_glucocorticoid-receptor. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 2
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 4
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - nt_type=glutamatergic (upon maturation)
+      expression_detail:
+        - gene: DCX
+          val: 6.655018658254598
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.989
+          coverage: 1.0
+        - gene: TBR1
+          val: 0.1046928955140682
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.775
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.514
+          coverage: 0.6
+        - gene: CRMP-4
+          val: 5.372963937016224
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.388
+          coverage: 1.0
+        - gene: -NeuN
+          val: 8.050944545522867
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.556
+        - gene: -c-Fos
+          val: 0.8687504690503989
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.21
+        - gene: -Arc
+          val: 0.04675526696324546
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.03
+        - gene: -glucocorticoid-receptor
+          val: 5.865000672881605
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.625
+        - gene: -GFAP
+          val: 0.046072952468870595
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.384

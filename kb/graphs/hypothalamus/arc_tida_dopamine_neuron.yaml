@@ -14,7 +14,7 @@ brain_region:
   id: MBA:1097
   label: Hypothalamus
   name_in_source: "arcuate nucleus and median eminence"
-target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+target_atlas: "WMBv1 (CCN20230722)"
 species:
   id: NCBITaxon:10090
   label: Mus musculus
@@ -192,4 +192,878 @@ nodes:
       says exist; no marker unique to TIDA neurons is reported here. No
       sex-bias, electrophysiology or morphology assertion is made by either
       source, so those fields are left absent rather than inferred.
-edges: []
+  - id: CS20230722_CLUS_5303
+    name: 5303 VLMC NN_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_5303
+  - id: CS20230722_CLUS_1569
+    name: 1569 ARH-PVi Six6 Dopa-Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1569
+  - id: CS20230722_CLUS_1570
+    name: 1570 ARH-PVi Six6 Dopa-Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1570
+  - id: CS20230722_CLUS_1571
+    name: 1571 ARH-PVi Six6 Dopa-Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1571
+  - id: CS20230722_CLUS_1683
+    name: 1683 SBPV-PVa Six6 Satb2 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1683
+  - id: CS20230722_SUPT_1190
+    name: 1190 VLMC NN_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_1190
+  - id: CS20230722_SUPT_0427
+    name: 0427 ARH-PVi Six6 Dopa-Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0427
+  - id: CS20230722_SUPT_0453
+    name: 0453 SBPV-PVa Six6 Satb2 Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0453
+  - id: CS20230722_SUPT_0428
+    name: 0428 ARH-PVi Six6 Dopa-Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0428
+  - id: CS20230722_SUPT_0552
+    name: 0552 DMH Hmx2 Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0552
+edges:
+  - id: edge_arc_tida_dopamine_neuron_to_CS20230722_CLUS_5303
+    lit_type: arc_tida_dopamine_neuron
+    taxonomy_type: CS20230722_CLUS_5303
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 5303 VLMC NN_4; region_fraction_100um=0.773; strict region_fraction=0.484.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopaminergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Arcuate hypothalamic nucleus [MBA:223]; Median eminence [MBA:10671]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=150 [painted]; Median eminence [MBA:10671] count_100um=133 [painted]; Arcuate hypothalamic nucleus [MBA:223] count_100um=119 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.773; strict region_fraction: 0.484; region_evidence: SELF'
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 0.33; cohort_pct 0.250'
+        alignment: APPROXIMATE
+        notes: val=0.33; cohort percentile 0.250; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_AADC
+        node_a_value: AADC — defining marker
+        node_b_value: 'AADC: 0.17; cohort_pct 0.250'
+        alignment: APPROXIMATE
+        notes: val=0.17; cohort percentile 0.250; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_dopamine beta hydroxylase
+        node_a_value: dopamine beta hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'dopamine beta hydroxylase: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:223,MBA:10671
+            - nt_type=dopaminergic
+      expression_detail:
+        - gene: TH
+          val: 0.334877311664318
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.25
+        - gene: AADC
+          val: 0.165973834724079
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.25
+        - gene: -dopamine beta hydroxylase
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.484
+      region_fraction_100um: 0.773
+      region_evidence: SELF
+  - id: edge_arc_tida_dopamine_neuron_to_CS20230722_CLUS_1569
+    lit_type: arc_tida_dopamine_neuron
+    taxonomy_type: CS20230722_CLUS_1569
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1569 ARH-PVi Six6 Dopa-Gaba_1; region_fraction_100um=0.789; strict region_fraction=0.526.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopaminergic"
+        node_b_value: Dopa
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Arcuate hypothalamic nucleus [MBA:223]; Median eminence [MBA:10671]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=19 [painted]; Arcuate hypothalamic nucleus [MBA:223] count_100um=15 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=11 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.789; strict region_fraction: 0.526; region_evidence: SELF'
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 7.45; cohort_pct 0.625'
+        alignment: CONSISTENT
+        notes: val=7.45; cohort percentile 0.625; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_AADC
+        node_a_value: AADC — defining marker
+        node_b_value: 'AADC: 8.25; cohort_pct 0.875'
+        alignment: CONSISTENT
+        notes: val=8.25; cohort percentile 0.875; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_dopamine beta hydroxylase
+        node_a_value: dopamine beta hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'dopamine beta hydroxylase: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:223,MBA:10671
+            - nt_type=dopaminergic
+      expression_detail:
+        - gene: TH
+          val: 7.45134878638562
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.625
+        - gene: AADC
+          val: 8.25237174590159
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.875
+        - gene: -dopamine beta hydroxylase
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.526
+      region_fraction_100um: 0.789
+      region_evidence: SELF
+  - id: edge_arc_tida_dopamine_neuron_to_CS20230722_CLUS_1570
+    lit_type: arc_tida_dopamine_neuron
+    taxonomy_type: CS20230722_CLUS_1570
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1570 ARH-PVi Six6 Dopa-Gaba_1; region_fraction_100um=0.779; strict region_fraction=0.545.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopaminergic"
+        node_b_value: Dopa
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Arcuate hypothalamic nucleus [MBA:223]; Median eminence [MBA:10671]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=76 [painted]; Arcuate hypothalamic nucleus [MBA:223] count_100um=60 [painted]; third ventricle [MBA:129] count_100um=41 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.779; strict region_fraction: 0.545; region_evidence: SELF'
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 8.27; cohort_pct 0.875'
+        alignment: CONSISTENT
+        notes: val=8.27; cohort percentile 0.875; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_AADC
+        node_a_value: AADC — defining marker
+        node_b_value: 'AADC: 7.78; cohort_pct 0.500'
+        alignment: CONSISTENT
+        notes: val=7.78; cohort percentile 0.500; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_dopamine beta hydroxylase
+        node_a_value: dopamine beta hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'dopamine beta hydroxylase: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:223,MBA:10671
+            - nt_type=dopaminergic
+      expression_detail:
+        - gene: TH
+          val: 8.26520596639413
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.875
+        - gene: AADC
+          val: 7.78304418896611
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.5
+        - gene: -dopamine beta hydroxylase
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.545
+      region_fraction_100um: 0.779
+      region_evidence: SELF
+  - id: edge_arc_tida_dopamine_neuron_to_CS20230722_CLUS_1571
+    lit_type: arc_tida_dopamine_neuron
+    taxonomy_type: CS20230722_CLUS_1571
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1571 ARH-PVi Six6 Dopa-Gaba_1; region_fraction_100um=0.690; strict region_fraction=0.338.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopaminergic"
+        node_b_value: Dopa
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Arcuate hypothalamic nucleus [MBA:223]; Median eminence [MBA:10671]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=71 [painted]; Arcuate hypothalamic nucleus [MBA:223] count_100um=49 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=39 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.690; strict region_fraction: 0.338; region_evidence: SELF'
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 7.22; cohort_pct 0.500'
+        alignment: CONSISTENT
+        notes: val=7.22; cohort percentile 0.500; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_AADC
+        node_a_value: AADC — defining marker
+        node_b_value: 'AADC: 7.87; cohort_pct 0.625'
+        alignment: CONSISTENT
+        notes: val=7.87; cohort percentile 0.625; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_dopamine beta hydroxylase
+        node_a_value: dopamine beta hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'dopamine beta hydroxylase: 0.08; cohort_pct 0.875'
+        alignment: CONSISTENT
+        notes: val=0.08; below MIN_DETECTABLE (0.1); cohort percentile 0.875; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:223,MBA:10671
+            - nt_type=dopaminergic
+      expression_detail:
+        - gene: TH
+          val: 7.22424184686599
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.5
+        - gene: AADC
+          val: 7.87001782188424
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.625
+        - gene: -dopamine beta hydroxylase
+          val: 0.0829852718284196
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.875
+      region_fraction: 0.338
+      region_fraction_100um: 0.69
+      region_evidence: SELF
+  - id: edge_arc_tida_dopamine_neuron_to_CS20230722_CLUS_1683
+    lit_type: arc_tida_dopamine_neuron
+    taxonomy_type: CS20230722_CLUS_1683
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1683 SBPV-PVa Six6 Satb2 Gaba_1; region_fraction_100um=0.506; strict region_fraction=0.346.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopaminergic"
+        node_b_value: Dopa
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Arcuate hypothalamic nucleus [MBA:223]; Median eminence [MBA:10671]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=81 [painted]; Arcuate hypothalamic nucleus [MBA:223] count_100um=41 [painted]; Medial preoptic nucleus [MBA:515] count_100um=30 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.506; strict region_fraction: 0.346; region_evidence: SELF'
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 5.26; cohort_pct 0.375; atlas category: MERFISH'
+        alignment: APPROXIMATE
+        notes: val=5.26; cohort percentile 0.375; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_AADC
+        node_a_value: AADC — defining marker
+        node_b_value: 'AADC: 7.56; cohort_pct 0.375'
+        alignment: APPROXIMATE
+        notes: val=7.56; cohort percentile 0.375; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_dopamine beta hydroxylase
+        node_a_value: dopamine beta hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'dopamine beta hydroxylase: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:223,MBA:10671
+            - nt_type=dopaminergic
+      expression_detail:
+        - gene: TH
+          val: 5.25814407229666
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.375
+        - gene: AADC
+          val: 7.56065941471624
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.375
+        - gene: -dopamine beta hydroxylase
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.346
+      region_fraction_100um: 0.506
+      region_evidence: SELF
+  - id: edge_arc_tida_dopamine_neuron_to_CS20230722_SUPT_1190
+    lit_type: arc_tida_dopamine_neuron
+    taxonomy_type: CS20230722_SUPT_1190
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1190 VLMC NN_4; region_fraction_100um=0.773; strict region_fraction=0.484.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopaminergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Arcuate hypothalamic nucleus [MBA:223]; Median eminence [MBA:10671]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=150 [painted]; Median eminence [MBA:10671] count_100um=133 [painted]; Arcuate hypothalamic nucleus [MBA:223] count_100um=119 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.773; strict region_fraction: 0.484; region_evidence: SELF'
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 0.33; cohort_pct 0.500; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.33; cohort percentile 0.500; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_AADC
+        node_a_value: AADC — defining marker
+        node_b_value: 'AADC: 0.17; cohort_pct 0.300; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=0.17; cohort percentile 0.300; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_dopamine beta hydroxylase
+        node_a_value: dopamine beta hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'dopamine beta hydroxylase: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:223,MBA:10671
+            - nt_type=dopaminergic
+      expression_detail:
+        - gene: TH
+          val: 0.334877311664318
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.5
+          coverage: 1.0
+        - gene: AADC
+          val: 0.165973834724079
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.3
+          coverage: 1.0
+        - gene: -dopamine beta hydroxylase
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.484
+      region_fraction_100um: 0.773
+      region_evidence: SELF
+  - id: edge_arc_tida_dopamine_neuron_to_CS20230722_SUPT_0427
+    lit_type: arc_tida_dopamine_neuron
+    taxonomy_type: CS20230722_SUPT_0427
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0427 ARH-PVi Six6 Dopa-Gaba_1; region_fraction_100um=0.741; strict region_fraction=0.427.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopaminergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Arcuate hypothalamic nucleus [MBA:223]; Median eminence [MBA:10671]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=143 [painted]; Arcuate hypothalamic nucleus [MBA:223] count_100um=106 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=79 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.741; strict region_fraction: 0.427; region_evidence: SELF'
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 7.65; cohort_pct 0.800; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.65; cohort percentile 0.800; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_AADC
+        node_a_value: AADC — defining marker
+        node_b_value: 'AADC: 7.97; cohort_pct 0.800; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.97; cohort percentile 0.800; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_dopamine beta hydroxylase
+        node_a_value: dopamine beta hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'dopamine beta hydroxylase: 0.03; cohort_pct 0.700'
+        alignment: CONSISTENT
+        notes: val=0.03; below MIN_DETECTABLE (0.1); cohort percentile 0.700; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:223,MBA:10671
+            - nt_type=dopaminergic
+      expression_detail:
+        - gene: TH
+          val: 7.646932199881913
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.8
+          coverage: 1.0
+        - gene: AADC
+          val: 7.968477918917313
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.8
+          coverage: 1.0
+        - gene: -dopamine beta hydroxylase
+          val: 0.027661757276139867
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.7
+      region_fraction: 0.427
+      region_fraction_100um: 0.741
+      region_evidence: SELF
+  - id: edge_arc_tida_dopamine_neuron_to_CS20230722_SUPT_0453
+    lit_type: arc_tida_dopamine_neuron
+    taxonomy_type: CS20230722_SUPT_0453
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0453 SBPV-PVa Six6 Satb2 Gaba_1; region_fraction_100um=0.287; strict region_fraction=0.171.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopaminergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Arcuate hypothalamic nucleus [MBA:223]; Median eminence [MBA:10671]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=281 [painted]; Medial preoptic nucleus [MBA:515] count_100um=129 [painted]; Arcuate hypothalamic nucleus [MBA:223] count_100um=81 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.287; strict region_fraction: 0.171; region_evidence: SELF'
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 1.58; cohort_pct 0.600; child-coverage 0.600'
+        alignment: CONSISTENT
+        notes: val=1.58; cohort percentile 0.600; child-cluster coverage 0.600; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_AADC
+        node_a_value: AADC — defining marker
+        node_b_value: 'AADC: 4.98; cohort_pct 0.700; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=4.98; cohort percentile 0.700; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_dopamine beta hydroxylase
+        node_a_value: dopamine beta hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'dopamine beta hydroxylase: 0.04; cohort_pct 0.800'
+        alignment: CONSISTENT
+        notes: val=0.04; below MIN_DETECTABLE (0.1); cohort percentile 0.800; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 4
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:223,MBA:10671
+            - nt_type=dopaminergic
+      expression_detail:
+        - gene: TH
+          val: 1.583846444462683
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.775
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.6
+          coverage: 0.6
+        - gene: AADC
+          val: 4.979980025541683
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.7
+          coverage: 1.0
+        - gene: -dopamine beta hydroxylase
+          val: 0.036569878073670806
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.8
+      region_fraction: 0.171
+      region_fraction_100um: 0.287
+      region_evidence: SELF
+  - id: edge_arc_tida_dopamine_neuron_to_CS20230722_SUPT_0428
+    lit_type: arc_tida_dopamine_neuron
+    taxonomy_type: CS20230722_SUPT_0428
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0428 ARH-PVi Six6 Dopa-Gaba_2; region_fraction_100um=0.050; strict region_fraction=0.053.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopaminergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Arcuate hypothalamic nucleus [MBA:223]; Median eminence [MBA:10671]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=58 [painted]; Subparaventricular zone [MBA:347] count_100um=36 [painted]; Periventricular hypothalamic nucleus, anterior part [MBA:30] count_100um=33 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.050; strict region_fraction: 0.053; region_evidence: SELF'
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 7.78; cohort_pct 0.900; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.78; cohort percentile 0.900; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_AADC
+        node_a_value: AADC — defining marker
+        node_b_value: 'AADC: 8.06; cohort_pct 0.900; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.06; cohort percentile 0.900; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_dopamine beta hydroxylase
+        node_a_value: dopamine beta hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'dopamine beta hydroxylase: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 4
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:223,MBA:10671
+            - nt_type=dopaminergic
+      expression_detail:
+        - gene: TH
+          val: 7.7824343490869
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.9
+          coverage: 1.0
+        - gene: AADC
+          val: 8.05845536844165
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.9
+          coverage: 1.0
+        - gene: -dopamine beta hydroxylase
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.053
+      region_fraction_100um: 0.05
+      region_evidence: SELF
+  - id: edge_arc_tida_dopamine_neuron_to_CS20230722_SUPT_0552
+    lit_type: arc_tida_dopamine_neuron
+    taxonomy_type: CS20230722_SUPT_0552
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0552 DMH Hmx2 Glut_1; region_fraction_100um=0.054; strict region_fraction=0.005.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopaminergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Arcuate hypothalamic nucleus [MBA:223]; Median eminence [MBA:10671]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=572 [painted]; Dorsomedial nucleus of the hypothalamus [MBA:830] count_100um=415 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=159 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.054; strict region_fraction: 0.005; region_evidence: SELF'
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 0.33; cohort_pct 0.400; child-coverage 0.444'
+        alignment: APPROXIMATE
+        notes: val=0.33; cohort percentile 0.400; child-cluster coverage 0.444; HIDDEN-1:1 signal — concentrated in a subset of children; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_AADC
+        node_a_value: AADC — defining marker
+        node_b_value: 'AADC: 4.72; cohort_pct 0.600; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=4.72; cohort percentile 0.600; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_dopamine beta hydroxylase
+        node_a_value: dopamine beta hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'dopamine beta hydroxylase: 0.02; cohort_pct 0.600'
+        alignment: CONSISTENT
+        notes: val=0.02; below MIN_DETECTABLE (0.1); cohort percentile 0.600; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 4
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 6
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:223,MBA:10671
+            - nt_type=dopaminergic
+      expression_detail:
+        - gene: TH
+          val: 0.3298435927231626
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.667
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.4
+          coverage: 0.444
+        - gene: AADC
+          val: 4.719849187896001
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.6
+          coverage: 1.0
+        - gene: -dopamine beta hydroxylase
+          val: 0.022621067293179555
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.6
+      region_fraction: 0.005
+      region_fraction_100um: 0.054
+      region_evidence: SELF

@@ -1,0 +1,19 @@
+uv run python -m evidencell.taxonomy_db find-candidates kb/graphs/immature_neurons/ob_neuroblast.yaml ob_neuroblast CCN20230722 1 5
+  Expression: 5/6 queried gene(s) measured in precomputed_stats_ABC_revision_230821.h5
+  NOT MEASURED (score 0): PSA-NCAM (NO_GENE_ID) — to give a marker its gene, see docs/marker_gene_ids.md; NO_GENE_ID markers that name no single gene (glycoform, PTM, gene family) stay unmeasured
+  WARNING: UBERON:0004922 (subventricular zone (SVZ) / rostral migratory stream (RMS) / olfactory bulb) has no MBA mapping — skipped
+Classical node: ob_neuroblast (Olfactory Bulb Neuroblast / Immature Interneuron)
+  NT type: GABAergic (terminal interneuron fate)
+  Markers (defining + neuropeptides): ['DCX', 'PSA-NCAM', 'TuJ1', 'Nestin']
+  Negative markers: ['GFAP', 'vimentin']
+  Soma locations: ['UBERON:0004922']
+  Resolved MBA IDs: []
+  Query rank: 1
+  Taxonomy: CCN20230722
+  AT signal: no at_source_sets on node (proceeding without AT scoring)
+  Marker discrepancies (metadata lists vs expression; not scored):
+    CS20230722_SUPT_0161 (0161 OB-mi Frmd7 Gaba_1): no metadata/expression discrepancies
+    CS20230722_SUPT_0165 (0165 OB Dopa-Gaba_4): no metadata/expression discrepancies
+    CS20230722_SUPT_0196 (0196 RHP-COA Ndnf Gaba_4): expressed-not-listed: DCX, Nestin
+    CS20230722_SUPT_0169 (0169 OB-STR-CTX Inh IMN_4): expressed-not-listed: DCX
+    CS20230722_SUPT_1065 (1065 PDTg Otp Shroom3 Gaba_1): no metadata/expression discrepancies

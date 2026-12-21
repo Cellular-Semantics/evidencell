@@ -14,7 +14,7 @@ brain_region:
   id: MBA:1097
   label: Hypothalamus
   name_in_source: "hypothalamic paraventricular nucleus (PVN/PVH)"
-target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+target_atlas: "WMBv1 (CCN20230722)"
 species:
   id: NCBITaxon:10090
   label: Mus musculus
@@ -220,4 +220,1219 @@ nodes:
       than scored on the Avp-expressing cells in isolation: the quoted
       passage establishes them for the glutamatergic Crh+ class and then
       subdivides that class by Avp versus Ntng1.
-edges: []
+  - id: CS20230722_CLUS_2377
+    name: 2377 PVH-SO-PVa Otp Glut_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2377
+  - id: CS20230722_CLUS_2376
+    name: 2376 PVH-SO-PVa Otp Glut_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2376
+  - id: CS20230722_CLUS_2364
+    name: 2364 PVH-SO-PVa Otp Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2364
+  - id: CS20230722_CLUS_2365
+    name: 2365 PVH-SO-PVa Otp Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2365
+  - id: CS20230722_CLUS_2373
+    name: 2373 PVH-SO-PVa Otp Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2373
+  - id: CS20230722_SUPT_0587
+    name: 0587 PVH-SO-PVa Otp Glut_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0587
+  - id: CS20230722_SUPT_0585
+    name: 0585 PVH-SO-PVa Otp Glut_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0585
+  - id: CS20230722_SUPT_0586
+    name: 0586 PVH-SO-PVa Otp Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0586
+  - id: CS20230722_SUPT_0525
+    name: 0525 LHA Barhl2 Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0525
+  - id: CS20230722_SUPT_0549
+    name: 0549 MPN-MPO-PVpo Hmx2 Glut_4
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0549
+edges:
+  - id: edge_pvn_crh_avp_neuron_to_CS20230722_CLUS_2377
+    lit_type: pvn_crh_avp_neuron
+    taxonomy_type: CS20230722_CLUS_2377
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2377 PVH-SO-PVa Otp Glut_3; region_fraction_100um=0.970; strict region_fraction=0.821.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Paraventricular hypothalamic nucleus [MBA:38]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=199 [painted]; Paraventricular hypothalamic nucleus [MBA:38] count_100um=195 [painted]; Paraventricular hypothalamic nucleus, descending division [MBA:63] count_100um=56 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.970; strict region_fraction: 0.821; region_evidence: SELF'
+      - property: marker_Avp
+        node_a_value: Avp — defining marker
+        node_b_value: 'Avp: 4.37; cohort_pct 0.967; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=4.37; cohort percentile 0.967; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Crh
+        node_a_value: Crh — defining marker
+        node_b_value: 'Crh: 7.97; cohort_pct 0.992; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=7.97; cohort percentile 0.992; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 7.30; cohort_pct 0.138'
+        alignment: APPROXIMATE
+        notes: val=7.30; cohort percentile 0.138; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_steroid hormone receptors
+        node_a_value: steroid hormone receptors — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: neuropeptide_arginine vasopressin (AVP)
+        node_a_value: arginine vasopressin (AVP) — neuropeptide (classical)
+        node_b_value: 'arginine vasopressin (AVP): 4.37; cohort_pct 0.967; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=4.37; cohort percentile 0.967; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_CRH
+        node_a_value: CRH — neuropeptide (classical)
+        node_b_value: 'CRH: 7.97; cohort_pct 0.992; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=7.97; cohort percentile 0.992; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 12
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 12
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:38
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Avp
+          val: 4.36682166412316
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.967
+        - gene: Crh
+          val: 7.96645768050257
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.992
+        - gene: Slc17a6
+          val: 7.29828196360424
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.138
+        - gene: arginine vasopressin (AVP)
+          val: 4.36682166412316
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.967
+        - gene: CRH
+          val: 7.96645768050257
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.992
+      region_fraction: 0.821
+      region_fraction_100um: 0.97
+      region_evidence: SELF
+  - id: edge_pvn_crh_avp_neuron_to_CS20230722_CLUS_2376
+    lit_type: pvn_crh_avp_neuron
+    taxonomy_type: CS20230722_CLUS_2376
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2376 PVH-SO-PVa Otp Glut_3; region_fraction_100um=0.915; strict region_fraction=0.701.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Paraventricular hypothalamic nucleus [MBA:38]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=176 [painted]; Paraventricular hypothalamic nucleus [MBA:38] count_100um=162 [painted]; Subparaventricular zone [MBA:347] count_100um=41 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.915; strict region_fraction: 0.701; region_evidence: SELF'
+      - property: marker_Avp
+        node_a_value: Avp — defining marker
+        node_b_value: 'Avp: 3.50; cohort_pct 0.951; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=3.50; cohort percentile 0.951; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Crh
+        node_a_value: Crh — defining marker
+        node_b_value: 'Crh: 6.17; cohort_pct 0.984; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=6.17; cohort percentile 0.984; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 7.54; cohort_pct 0.195'
+        alignment: APPROXIMATE
+        notes: val=7.54; cohort percentile 0.195; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_steroid hormone receptors
+        node_a_value: steroid hormone receptors — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: neuropeptide_arginine vasopressin (AVP)
+        node_a_value: arginine vasopressin (AVP) — neuropeptide (classical)
+        node_b_value: 'arginine vasopressin (AVP): 3.50; cohort_pct 0.951; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=3.50; cohort percentile 0.951; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_CRH
+        node_a_value: CRH — neuropeptide (classical)
+        node_b_value: 'CRH: 6.17; cohort_pct 0.984; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=6.17; cohort percentile 0.984; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 12
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 12
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:38
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Avp
+          val: 3.501341601647
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.951
+        - gene: Crh
+          val: 6.17148764695875
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.984
+        - gene: Slc17a6
+          val: 7.54421740959887
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.195
+        - gene: arginine vasopressin (AVP)
+          val: 3.501341601647
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.951
+        - gene: CRH
+          val: 6.17148764695875
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.984
+      region_fraction: 0.701
+      region_fraction_100um: 0.915
+      region_evidence: SELF
+  - id: edge_pvn_crh_avp_neuron_to_CS20230722_CLUS_2364
+    lit_type: pvn_crh_avp_neuron
+    taxonomy_type: CS20230722_CLUS_2364
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2364 PVH-SO-PVa Otp Glut_1; region_fraction_100um=0.900; strict region_fraction=0.667.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Paraventricular hypothalamic nucleus [MBA:38]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=60 [painted]; Paraventricular hypothalamic nucleus [MBA:38] count_100um=54 [painted]; third ventricle [MBA:129] count_100um=20 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.900; strict region_fraction: 0.667; region_evidence: SELF'
+      - property: marker_Avp
+        node_a_value: Avp — defining marker
+        node_b_value: 'Avp: 0.58; cohort_pct 0.650'
+        alignment: CONSISTENT
+        notes: val=0.58; cohort percentile 0.650; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Crh
+        node_a_value: Crh — defining marker
+        node_b_value: 'Crh: 3.45; cohort_pct 0.959; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=3.45; cohort percentile 0.959; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 8.31; cohort_pct 0.561'
+        alignment: CONSISTENT
+        notes: val=8.31; cohort percentile 0.561; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_steroid hormone receptors
+        node_a_value: steroid hormone receptors — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: neuropeptide_arginine vasopressin (AVP)
+        node_a_value: arginine vasopressin (AVP) — neuropeptide (classical)
+        node_b_value: 'arginine vasopressin (AVP): 0.58; cohort_pct 0.650'
+        alignment: CONSISTENT
+        notes: val=0.58; cohort percentile 0.650; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_CRH
+        node_a_value: CRH — neuropeptide (classical)
+        node_b_value: 'CRH: 3.45; cohort_pct 0.959; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=3.45; cohort percentile 0.959; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 10
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 12
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:38
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Avp
+          val: 0.584957941657294
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.65
+        - gene: Crh
+          val: 3.45405287217544
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.959
+        - gene: Slc17a6
+          val: 8.31165799807108
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.561
+        - gene: arginine vasopressin (AVP)
+          val: 0.584957941657294
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.65
+        - gene: CRH
+          val: 3.45405287217544
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.959
+      region_fraction: 0.667
+      region_fraction_100um: 0.9
+      region_evidence: SELF
+  - id: edge_pvn_crh_avp_neuron_to_CS20230722_CLUS_2365
+    lit_type: pvn_crh_avp_neuron
+    taxonomy_type: CS20230722_CLUS_2365
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2365 PVH-SO-PVa Otp Glut_1; region_fraction_100um=0.602; strict region_fraction=0.391.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Paraventricular hypothalamic nucleus [MBA:38]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=85 [painted]; Paraventricular hypothalamic nucleus [MBA:38] count_100um=53 [painted]; Anterior hypothalamic nucleus [MBA:88] count_100um=28 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.602; strict region_fraction: 0.391; region_evidence: SELF'
+      - property: marker_Avp
+        node_a_value: Avp — defining marker
+        node_b_value: 'Avp: 0.83; cohort_pct 0.805'
+        alignment: CONSISTENT
+        notes: val=0.83; cohort percentile 0.805; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Crh
+        node_a_value: Crh — defining marker
+        node_b_value: 'Crh: 4.99; cohort_pct 0.976; atlas category: DEFINING_SCOPED'
+        alignment: CONSISTENT
+        notes: val=4.99; cohort percentile 0.976; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 8.16; cohort_pct 0.423'
+        alignment: APPROXIMATE
+        notes: val=8.16; cohort percentile 0.423; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_steroid hormone receptors
+        node_a_value: steroid hormone receptors — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: neuropeptide_arginine vasopressin (AVP)
+        node_a_value: arginine vasopressin (AVP) — neuropeptide (classical)
+        node_b_value: 'arginine vasopressin (AVP): 0.83; cohort_pct 0.805'
+        alignment: CONSISTENT
+        notes: val=0.83; cohort percentile 0.805; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_CRH
+        node_a_value: CRH — neuropeptide (classical)
+        node_b_value: 'CRH: 4.99; cohort_pct 0.976; atlas category: DEFINING_SCOPED'
+        alignment: CONSISTENT
+        notes: val=4.99; cohort percentile 0.976; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 10
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 12
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:38
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Avp
+          val: 0.826030500282135
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.805
+        - gene: Crh
+          val: 4.99463642784838
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.976
+        - gene: Slc17a6
+          val: 8.15653596119191
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.423
+        - gene: arginine vasopressin (AVP)
+          val: 0.826030500282135
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.805
+        - gene: CRH
+          val: 4.99463642784838
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.976
+      region_fraction: 0.391
+      region_fraction_100um: 0.602
+      region_evidence: SELF
+  - id: edge_pvn_crh_avp_neuron_to_CS20230722_CLUS_2373
+    lit_type: pvn_crh_avp_neuron
+    taxonomy_type: CS20230722_CLUS_2373
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2373 PVH-SO-PVa Otp Glut_2; region_fraction_100um=0.752; strict region_fraction=0.426.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Paraventricular hypothalamic nucleus [MBA:38]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=101 [painted]; Paraventricular hypothalamic nucleus [MBA:38] count_100um=76 [painted]; Paraventricular hypothalamic nucleus, descending division [MBA:63] count_100um=64 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.752; strict region_fraction: 0.426; region_evidence: SELF'
+      - property: marker_Avp
+        node_a_value: Avp — defining marker
+        node_b_value: 'Avp: 3.87; cohort_pct 0.959; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=3.87; cohort percentile 0.959; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Crh
+        node_a_value: Crh — defining marker
+        node_b_value: 'Crh: 2.42; cohort_pct 0.927'
+        alignment: CONSISTENT
+        notes: 'val=2.42; cohort percentile 0.927; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 8.00; cohort_pct 0.317'
+        alignment: APPROXIMATE
+        notes: val=8.00; cohort percentile 0.317; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_steroid hormone receptors
+        node_a_value: steroid hormone receptors — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: neuropeptide_arginine vasopressin (AVP)
+        node_a_value: arginine vasopressin (AVP) — neuropeptide (classical)
+        node_b_value: 'arginine vasopressin (AVP): 3.87; cohort_pct 0.959; atlas category: NEUROPEPTIDE'
+        alignment: CONSISTENT
+        notes: val=3.87; cohort percentile 0.959; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_CRH
+        node_a_value: CRH — neuropeptide (classical)
+        node_b_value: 'CRH: 2.42; cohort_pct 0.927'
+        alignment: CONSISTENT
+        notes: 'val=2.42; cohort percentile 0.927; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+    caveats: []
+    discovery_score:
+      score: 10
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 12
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:38
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Avp
+          val: 3.87376078899887
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.959
+        - gene: Crh
+          val: 2.42269948473767
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.927
+        - gene: Slc17a6
+          val: 7.99650533337598
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.317
+        - gene: arginine vasopressin (AVP)
+          val: 3.87376078899887
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.959
+        - gene: CRH
+          val: 2.42269948473767
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.927
+      region_fraction: 0.426
+      region_fraction_100um: 0.752
+      region_evidence: SELF
+  - id: edge_pvn_crh_avp_neuron_to_CS20230722_SUPT_0587
+    lit_type: pvn_crh_avp_neuron
+    taxonomy_type: CS20230722_SUPT_0587
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0587 PVH-SO-PVa Otp Glut_3; region_fraction_100um=0.975; strict region_fraction=0.833.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Paraventricular hypothalamic nucleus [MBA:38]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=482 [painted]; Paraventricular hypothalamic nucleus [MBA:38] count_100um=472 [painted]; Paraventricular hypothalamic nucleus, descending division [MBA:63] count_100um=139 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.975; strict region_fraction: 0.833; region_evidence: SELF'
+      - property: marker_Avp
+        node_a_value: Avp — defining marker
+        node_b_value: 'Avp: 2.45; cohort_pct 0.967; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.45; cohort percentile 0.967; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Crh
+        node_a_value: Crh — defining marker
+        node_b_value: 'Crh: 4.18; cohort_pct 0.984; child-coverage 0.750'
+        alignment: CONSISTENT
+        notes: 'val=4.18; cohort percentile 0.984; child-cluster coverage 0.750; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 7.49; cohort_pct 0.279; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=7.49; cohort percentile 0.279; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_steroid hormone receptors
+        node_a_value: steroid hormone receptors — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: neuropeptide_arginine vasopressin (AVP)
+        node_a_value: arginine vasopressin (AVP) — neuropeptide (classical)
+        node_b_value: 'arginine vasopressin (AVP): 2.45; cohort_pct 0.967; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.45; cohort percentile 0.967; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_CRH
+        node_a_value: CRH — neuropeptide (classical)
+        node_b_value: 'CRH: 4.18; cohort_pct 0.984; child-coverage 0.750'
+        alignment: CONSISTENT
+        notes: 'val=4.18; cohort percentile 0.984; child-cluster coverage 0.750; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+    caveats: []
+    discovery_score:
+      score: 11
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 10
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:38
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Avp
+          val: 2.445976550428564
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.967
+          coverage: 1.0
+        - gene: Crh
+          val: 4.175170658553213
+          reliable: true
+          raw_tier: 2
+          applied_score: 1.732
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.984
+          coverage: 0.75
+        - gene: Slc17a6
+          val: 7.487905142640925
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.279
+          coverage: 1.0
+        - gene: arginine vasopressin (AVP)
+          val: 2.445976550428564
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.967
+          coverage: 1.0
+        - gene: CRH
+          val: 4.175170658553213
+          reliable: true
+          raw_tier: 2
+          applied_score: 1.732
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.984
+          coverage: 0.75
+      region_fraction: 0.833
+      region_fraction_100um: 0.975
+      region_evidence: SELF
+  - id: edge_pvn_crh_avp_neuron_to_CS20230722_SUPT_0585
+    lit_type: pvn_crh_avp_neuron
+    taxonomy_type: CS20230722_SUPT_0585
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0585 PVH-SO-PVa Otp Glut_1; region_fraction_100um=0.665; strict region_fraction=0.383.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Paraventricular hypothalamic nucleus [MBA:38]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=260 [painted]; Paraventricular hypothalamic nucleus [MBA:38] count_100um=175 [painted]; Anterior hypothalamic nucleus [MBA:88] count_100um=74 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.665; strict region_fraction: 0.383; region_evidence: SELF'
+      - property: marker_Avp
+        node_a_value: Avp — defining marker
+        node_b_value: 'Avp: 0.86; cohort_pct 0.918; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.86; cohort percentile 0.918; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Crh
+        node_a_value: Crh — defining marker
+        node_b_value: 'Crh: 2.50; cohort_pct 0.967; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.50; cohort percentile 0.967; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 8.38; cohort_pct 0.623; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=8.38; cohort percentile 0.623; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: marker_steroid hormone receptors
+        node_a_value: steroid hormone receptors — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: neuropeptide_arginine vasopressin (AVP)
+        node_a_value: arginine vasopressin (AVP) — neuropeptide (classical)
+        node_b_value: 'arginine vasopressin (AVP): 0.86; cohort_pct 0.918; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=0.86; cohort percentile 0.918; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_CRH
+        node_a_value: CRH — neuropeptide (classical)
+        node_b_value: 'CRH: 2.50; cohort_pct 0.967; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=2.50; cohort percentile 0.967; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 10
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 10
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:38
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Avp
+          val: 0.8567407944529843
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.918
+          coverage: 1.0
+        - gene: Crh
+          val: 2.49967490984604
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.967
+          coverage: 1.0
+        - gene: Slc17a6
+          val: 8.38235639853196
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.623
+          coverage: 1.0
+        - gene: arginine vasopressin (AVP)
+          val: 0.8567407944529843
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.918
+          coverage: 1.0
+        - gene: CRH
+          val: 2.49967490984604
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.967
+          coverage: 1.0
+      region_fraction: 0.383
+      region_fraction_100um: 0.665
+      region_evidence: SELF
+  - id: edge_pvn_crh_avp_neuron_to_CS20230722_SUPT_0586
+    lit_type: pvn_crh_avp_neuron
+    taxonomy_type: CS20230722_SUPT_0586
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0586 PVH-SO-PVa Otp Glut_2; region_fraction_100um=0.610; strict region_fraction=0.361.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Paraventricular hypothalamic nucleus [MBA:38]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=373 [painted]; Paraventricular hypothalamic nucleus [MBA:38] count_100um=228 [painted]; Paraventricular hypothalamic nucleus, descending division [MBA:63] count_100um=197 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.610; strict region_fraction: 0.361; region_evidence: SELF'
+      - property: marker_Avp
+        node_a_value: Avp — defining marker
+        node_b_value: 'Avp: 1.38; cohort_pct 0.951; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=1.38; cohort percentile 0.951; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Crh
+        node_a_value: Crh — defining marker
+        node_b_value: 'Crh: 0.80; cohort_pct 0.885; child-coverage 0.667'
+        alignment: CONSISTENT
+        notes: val=0.80; cohort percentile 0.885; child-cluster coverage 0.667; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 7.81; cohort_pct 0.311; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=7.81; cohort percentile 0.311; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_steroid hormone receptors
+        node_a_value: steroid hormone receptors — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: neuropeptide_arginine vasopressin (AVP)
+        node_a_value: arginine vasopressin (AVP) — neuropeptide (classical)
+        node_b_value: 'arginine vasopressin (AVP): 1.38; cohort_pct 0.951; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=1.38; cohort percentile 0.951; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_CRH
+        node_a_value: CRH — neuropeptide (classical)
+        node_b_value: 'CRH: 0.80; cohort_pct 0.885; child-coverage 0.667'
+        alignment: CONSISTENT
+        notes: val=0.80; cohort percentile 0.885; child-cluster coverage 0.667; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 9
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 10
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:38
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Avp
+          val: 1.3781839074413818
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.951
+          coverage: 1.0
+        - gene: Crh
+          val: 0.796489528666089
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.816
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.885
+          coverage: 0.667
+        - gene: Slc17a6
+          val: 7.8059556208474525
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.311
+          coverage: 1.0
+        - gene: arginine vasopressin (AVP)
+          val: 1.3781839074413818
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.951
+          coverage: 1.0
+        - gene: CRH
+          val: 0.796489528666089
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.816
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.885
+          coverage: 0.667
+      region_fraction: 0.361
+      region_fraction_100um: 0.61
+      region_evidence: SELF
+  - id: edge_pvn_crh_avp_neuron_to_CS20230722_SUPT_0525
+    lit_type: pvn_crh_avp_neuron
+    taxonomy_type: CS20230722_SUPT_0525
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0525 LHA Barhl2 Glut_2; region_fraction_100um=0.161; strict region_fraction=0.051.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Paraventricular hypothalamic nucleus [MBA:38]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=605 [painted]; medial forebrain bundle system [MBA:991] count_100um=274 [painted]; Zona incerta [MBA:797] count_100um=267 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.161; strict region_fraction: 0.051; region_evidence: SELF'
+      - property: marker_Avp
+        node_a_value: Avp — defining marker
+        node_b_value: 'Avp: 1.21; cohort_pct 0.934; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=1.21; cohort percentile 0.934; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Crh
+        node_a_value: Crh — defining marker
+        node_b_value: 'Crh: 0.63; cohort_pct 0.836; child-coverage 0.833'
+        alignment: CONSISTENT
+        notes: val=0.63; cohort percentile 0.836; child-cluster coverage 0.833; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 8.64; cohort_pct 0.770; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.64; cohort percentile 0.770; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_steroid hormone receptors
+        node_a_value: steroid hormone receptors — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: neuropeptide_arginine vasopressin (AVP)
+        node_a_value: arginine vasopressin (AVP) — neuropeptide (classical)
+        node_b_value: 'arginine vasopressin (AVP): 1.21; cohort_pct 0.934; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=1.21; cohort percentile 0.934; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: neuropeptide_CRH
+        node_a_value: CRH — neuropeptide (classical)
+        node_b_value: 'CRH: 0.63; cohort_pct 0.836; child-coverage 0.833'
+        alignment: CONSISTENT
+        notes: val=0.63; cohort percentile 0.836; child-cluster coverage 0.833; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 6
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 10
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:38
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Avp
+          val: 1.2130005836946847
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.934
+          coverage: 1.0
+        - gene: Crh
+          val: 0.6346042071977416
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.913
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.836
+          coverage: 0.833
+        - gene: Slc17a6
+          val: 8.64250153158877
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.77
+          coverage: 1.0
+        - gene: arginine vasopressin (AVP)
+          val: 1.2130005836946847
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.934
+          coverage: 1.0
+        - gene: CRH
+          val: 0.6346042071977416
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.913
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.836
+          coverage: 0.833
+      region_fraction: 0.051
+      region_fraction_100um: 0.161
+      region_evidence: SELF
+  - id: edge_pvn_crh_avp_neuron_to_CS20230722_SUPT_0549
+    lit_type: pvn_crh_avp_neuron
+    taxonomy_type: CS20230722_SUPT_0549
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0549 MPN-MPO-PVpo Hmx2 Glut_4.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: Paraventricular hypothalamic nucleus [MBA:38]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=284 [painted]; Medial preoptic nucleus [MBA:515] count_100um=202 [painted]; Medial preoptic area [MBA:523] count_100um=123 [painted]
+        alignment: DISCORDANT
+        notes: 'region_evidence: DESCENDANT_ONLY'
+      - property: marker_Avp
+        node_a_value: Avp — defining marker
+        node_b_value: 'Avp: 0.61; cohort_pct 0.672; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=0.61; cohort percentile 0.672; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: marker_Crh
+        node_a_value: Crh — defining marker
+        node_b_value: 'Crh: 1.92; cohort_pct 0.951; child-coverage 0.800'
+        alignment: CONSISTENT
+        notes: 'val=1.92; cohort percentile 0.951; child-cluster coverage 0.800; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 7.98; cohort_pct 0.361; child-coverage 1.000'
+        alignment: APPROXIMATE
+        notes: val=7.98; cohort percentile 0.361; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_steroid hormone receptors
+        node_a_value: steroid hormone receptors — defining marker
+        node_b_value: not measured
+        alignment: NOT_ASSESSED
+        notes: Gene not measured in precomputed_stats_ABC_revision_230821.h5 (NO_GENE_ID).
+      - property: neuropeptide_arginine vasopressin (AVP)
+        node_a_value: arginine vasopressin (AVP) — neuropeptide (classical)
+        node_b_value: 'arginine vasopressin (AVP): 0.61; cohort_pct 0.672; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=0.61; cohort percentile 0.672; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+      - property: neuropeptide_CRH
+        node_a_value: CRH — neuropeptide (classical)
+        node_b_value: 'CRH: 1.92; cohort_pct 0.951; child-coverage 0.800'
+        alignment: CONSISTENT
+        notes: 'val=1.92; cohort percentile 0.951; child-cluster coverage 0.800; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.917)'
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 6
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 10
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:38
+            - nt_type=glutamatergic
+      expression_detail:
+        - gene: Avp
+          val: 0.6125272450187088
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.672
+          coverage: 1.0
+        - gene: Crh
+          val: 1.9175333453788972
+          reliable: true
+          raw_tier: 2
+          applied_score: 1.789
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.951
+          coverage: 0.8
+        - gene: Slc17a6
+          val: 7.978173722993207
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.361
+          coverage: 1.0
+        - gene: arginine vasopressin (AVP)
+          val: 0.6125272450187088
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.672
+          coverage: 1.0
+        - gene: CRH
+          val: 1.9175333453788972
+          reliable: true
+          raw_tier: 2
+          applied_score: 1.789
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.951
+          coverage: 0.8
+      region_evidence: DESCENDANT_ONLY

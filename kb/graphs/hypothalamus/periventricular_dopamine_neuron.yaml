@@ -15,7 +15,7 @@ brain_region:
   id: MBA:1097
   label: Hypothalamus
   name_in_source: "periventricular hypothalamus"
-target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+target_atlas: "WMBv1 (CCN20230722)"
 species:
   id: NCBITaxon:10090
   label: Mus musculus
@@ -422,4 +422,1168 @@ nodes:
       periventricular dopamine neurons (quote 218528429_bc262f2b). Ascl1 and
       Isl1 are lineage markers, not mature cell-type markers, so they are
       deliberately not in defining_markers.
-edges: []
+  - id: CS20230722_CLUS_3849
+    name: 3849 SNc-VTA-RAmb Foxa1 Dopa_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_3849
+  - id: CS20230722_CLUS_1571
+    name: 1571 ARH-PVi Six6 Dopa-Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1571
+  - id: CS20230722_CLUS_2489
+    name: 2489 PH Pitx2 Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2489
+  - id: CS20230722_CLUS_3874
+    name: 3874 SNc-VTA-RAmb Foxa1 Dopa_6
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_3874
+  - id: CS20230722_CLUS_1569
+    name: 1569 ARH-PVi Six6 Dopa-Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_1569
+  - id: CS20230722_SUPT_0611
+    name: 0611 PH Pitx2 Glut_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0611
+  - id: CS20230722_SUPT_0428
+    name: 0428 ARH-PVi Six6 Dopa-Gaba_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0428
+  - id: CS20230722_SUPT_0427
+    name: 0427 ARH-PVi Six6 Dopa-Gaba_1
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0427
+  - id: CS20230722_SUPT_0885
+    name: 0885 SNc-VTA-RAmb Foxa1 Dopa_6
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0885
+  - id: CS20230722_SUPT_0881
+    name: 0881 SNc-VTA-RAmb Foxa1 Dopa_2
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_SUPT_0881
+edges:
+  - id: edge_periventricular_dopamine_neuron_to_CS20230722_CLUS_3849
+    lit_type: periventricular_dopamine_neuron
+    taxonomy_type: CS20230722_CLUS_3849
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 3849 SNc-VTA-RAmb Foxa1 Dopa_2; region_fraction_100um=0.025; strict region_fraction=0.000.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: Dopa
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]; Periventricular hypothalamic nucleus, preoptic part [MBA:133]; Periventricular hypothalamic nucleus, intermediate part [MBA:118]; Posterior hypothalamic nucleus [MBA:946]
+        node_b_value: Midbrain [MBA:313] count_100um=119 [painted]; Interfascicular nucleus raphe [MBA:12] count_100um=63 [painted]; Interpeduncular nucleus [MBA:100] count_100um=35 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.025; strict region_fraction: 0.000; region_evidence: SELF'
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 9.32; cohort_pct 0.974'
+        alignment: CONSISTENT
+        notes: val=9.32; cohort percentile 0.974; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Dat1
+        node_a_value: Dat1 — defining marker
+        node_b_value: 'Dat1: 10.54; cohort_pct 0.974; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=10.54; cohort percentile 0.974; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_dopa decarboxylase (Ddc)
+        node_a_value: dopa decarboxylase (Ddc) — defining marker
+        node_b_value: 'dopa decarboxylase (Ddc): 9.76; cohort_pct 0.947'
+        alignment: CONSISTENT
+        notes: val=9.76; cohort percentile 0.947; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_vesicular monoamine transporter 2 (Slc18a2)
+        node_a_value: vesicular monoamine transporter 2 (Slc18a2) — defining marker
+        node_b_value: 'vesicular monoamine transporter 2 (Slc18a2): 10.43; cohort_pct 0.974'
+        alignment: CONSISTENT
+        notes: val=10.43; cohort percentile 0.974; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_dopamine beta-hydroxylase
+        node_a_value: dopamine beta-hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'dopamine beta-hydroxylase: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 8
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 8
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:133,MBA:118,MBA:946
+            - nt_type=dopamine
+      expression_detail:
+        - gene: TH
+          val: 9.31807903752352
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.974
+        - gene: Dat1
+          val: 10.5361376845475
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.974
+        - gene: dopa decarboxylase (Ddc)
+          val: 9.76039607079805
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.947
+        - gene: vesicular monoamine transporter 2 (Slc18a2)
+          val: 10.4344223081202
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.974
+        - gene: -dopamine beta-hydroxylase
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.0
+      region_fraction_100um: 0.025
+      region_evidence: SELF
+  - id: edge_periventricular_dopamine_neuron_to_CS20230722_CLUS_1571
+    lit_type: periventricular_dopamine_neuron
+    taxonomy_type: CS20230722_CLUS_1571
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1571 ARH-PVi Six6 Dopa-Gaba_1; region_fraction_100um=0.507; strict region_fraction=0.254.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: Dopa
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]; Periventricular hypothalamic nucleus, preoptic part [MBA:133]; Periventricular hypothalamic nucleus, intermediate part [MBA:118]; Posterior hypothalamic nucleus [MBA:946]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=71 [painted]; Arcuate hypothalamic nucleus [MBA:223] count_100um=49 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=39 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.507; strict region_fraction: 0.254; region_evidence: SELF'
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 7.22; cohort_pct 0.763'
+        alignment: CONSISTENT
+        notes: val=7.22; cohort percentile 0.763; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Dat1
+        node_a_value: Dat1 — defining marker
+        node_b_value: 'Dat1: 8.13; cohort_pct 0.895; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=8.13; cohort percentile 0.895; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_dopa decarboxylase (Ddc)
+        node_a_value: dopa decarboxylase (Ddc) — defining marker
+        node_b_value: 'dopa decarboxylase (Ddc): 7.87; cohort_pct 0.737'
+        alignment: CONSISTENT
+        notes: val=7.87; cohort percentile 0.737; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_vesicular monoamine transporter 2 (Slc18a2)
+        node_a_value: vesicular monoamine transporter 2 (Slc18a2) — defining marker
+        node_b_value: 'vesicular monoamine transporter 2 (Slc18a2): 8.44; cohort_pct 0.763'
+        alignment: CONSISTENT
+        notes: val=8.44; cohort percentile 0.763; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_dopamine beta-hydroxylase
+        node_a_value: dopamine beta-hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'dopamine beta-hydroxylase: 0.08; cohort_pct 0.921'
+        alignment: CONSISTENT
+        notes: val=0.08; below MIN_DETECTABLE (0.1); cohort percentile 0.921; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 8
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 8
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:133,MBA:118,MBA:946
+            - nt_type=dopamine
+      expression_detail:
+        - gene: TH
+          val: 7.22424184686599
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.763
+        - gene: Dat1
+          val: 8.12891064613257
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.895
+        - gene: dopa decarboxylase (Ddc)
+          val: 7.87001782188424
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.737
+        - gene: vesicular monoamine transporter 2 (Slc18a2)
+          val: 8.43881728376278
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.763
+        - gene: -dopamine beta-hydroxylase
+          val: 0.0829852718284196
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.921
+      region_fraction: 0.254
+      region_fraction_100um: 0.507
+      region_evidence: SELF
+  - id: edge_periventricular_dopamine_neuron_to_CS20230722_CLUS_2489
+    lit_type: periventricular_dopamine_neuron
+    taxonomy_type: CS20230722_CLUS_2489
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2489 PH Pitx2 Glut_2; region_fraction_100um=0.621; strict region_fraction=0.379.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: Dopa
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]; Periventricular hypothalamic nucleus, preoptic part [MBA:133]; Periventricular hypothalamic nucleus, intermediate part [MBA:118]; Posterior hypothalamic nucleus [MBA:946]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=114 [painted]; Posterior hypothalamic nucleus [MBA:946] count_100um=90 [painted]; Midbrain [MBA:313] count_100um=77 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.621; strict region_fraction: 0.379; region_evidence: SELF'
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 4.31; cohort_pct 0.289'
+        alignment: APPROXIMATE
+        notes: 'val=4.31; cohort percentile 0.289; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.962)'
+      - property: marker_Dat1
+        node_a_value: Dat1 — defining marker
+        node_b_value: 'Dat1: 0.46; cohort_pct 0.526'
+        alignment: CONSISTENT
+        notes: val=0.46; cohort percentile 0.526; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_dopa decarboxylase (Ddc)
+        node_a_value: dopa decarboxylase (Ddc) — defining marker
+        node_b_value: 'dopa decarboxylase (Ddc): 4.51; cohort_pct 0.316'
+        alignment: APPROXIMATE
+        notes: val=4.51; cohort percentile 0.316; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_vesicular monoamine transporter 2 (Slc18a2)
+        node_a_value: vesicular monoamine transporter 2 (Slc18a2) — defining marker
+        node_b_value: 'vesicular monoamine transporter 2 (Slc18a2): 3.37; cohort_pct 0.237'
+        alignment: APPROXIMATE
+        notes: val=3.37; cohort percentile 0.237; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_dopamine beta-hydroxylase
+        node_a_value: dopamine beta-hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'dopamine beta-hydroxylase: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 8
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 8
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:133,MBA:118,MBA:946
+            - nt_type=dopamine
+      expression_detail:
+        - gene: TH
+          val: 4.30891326520005
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.289
+        - gene: Dat1
+          val: 0.460407331916569
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.526
+        - gene: dopa decarboxylase (Ddc)
+          val: 4.51390602566096
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.316
+        - gene: vesicular monoamine transporter 2 (Slc18a2)
+          val: 3.37435079227316
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.237
+        - gene: -dopamine beta-hydroxylase
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.379
+      region_fraction_100um: 0.621
+      region_evidence: SELF
+  - id: edge_periventricular_dopamine_neuron_to_CS20230722_CLUS_3874
+    lit_type: periventricular_dopamine_neuron
+    taxonomy_type: CS20230722_CLUS_3874
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 3874 SNc-VTA-RAmb Foxa1 Dopa_6; region_fraction_100um=0.036; strict region_fraction=0.036.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: Dopa
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]; Periventricular hypothalamic nucleus, preoptic part [MBA:133]; Periventricular hypothalamic nucleus, intermediate part [MBA:118]; Posterior hypothalamic nucleus [MBA:946]
+        node_b_value: Midbrain [MBA:313] count_100um=51 [painted]; Substantia nigra, reticular part [MBA:381] count_100um=17 [painted]; Ventral tegmental area [MBA:749] count_100um=17 [painted]
+        alignment: DISCORDANT
+        notes: 'region_fraction_100um: 0.036; strict region_fraction: 0.036; region_evidence: SELF'
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 5.71; cohort_pct 0.447'
+        alignment: APPROXIMATE
+        notes: val=5.71; cohort percentile 0.447; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Dat1
+        node_a_value: Dat1 — defining marker
+        node_b_value: 'Dat1: 9.59; cohort_pct 0.947; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=9.59; cohort percentile 0.947; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_dopa decarboxylase (Ddc)
+        node_a_value: dopa decarboxylase (Ddc) — defining marker
+        node_b_value: 'dopa decarboxylase (Ddc): 9.95; cohort_pct 0.974'
+        alignment: CONSISTENT
+        notes: val=9.95; cohort percentile 0.974; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_vesicular monoamine transporter 2 (Slc18a2)
+        node_a_value: vesicular monoamine transporter 2 (Slc18a2) — defining marker
+        node_b_value: 'vesicular monoamine transporter 2 (Slc18a2): 9.96; cohort_pct 0.947'
+        alignment: CONSISTENT
+        notes: val=9.96; cohort percentile 0.947; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_dopamine beta-hydroxylase
+        node_a_value: dopamine beta-hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'dopamine beta-hydroxylase: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 7
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 8
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:133,MBA:118,MBA:946
+            - nt_type=dopamine
+      expression_detail:
+        - gene: TH
+          val: 5.71285873465858
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.447
+        - gene: Dat1
+          val: 9.59403265222517
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.947
+        - gene: dopa decarboxylase (Ddc)
+          val: 9.95234532633344
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.974
+        - gene: vesicular monoamine transporter 2 (Slc18a2)
+          val: 9.95839151619504
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.947
+        - gene: -dopamine beta-hydroxylase
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.036
+      region_fraction_100um: 0.036
+      region_evidence: SELF
+  - id: edge_periventricular_dopamine_neuron_to_CS20230722_CLUS_1569
+    lit_type: periventricular_dopamine_neuron
+    taxonomy_type: CS20230722_CLUS_1569
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 1569 ARH-PVi Six6 Dopa-Gaba_1; region_fraction_100um=0.263; strict region_fraction=0.053.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: Dopa
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]; Periventricular hypothalamic nucleus, preoptic part [MBA:133]; Periventricular hypothalamic nucleus, intermediate part [MBA:118]; Posterior hypothalamic nucleus [MBA:946]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=19 [painted]; Arcuate hypothalamic nucleus [MBA:223] count_100um=15 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=11 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.263; strict region_fraction: 0.053; region_evidence: SELF'
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 7.45; cohort_pct 0.789'
+        alignment: CONSISTENT
+        notes: val=7.45; cohort percentile 0.789; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Dat1
+        node_a_value: Dat1 — defining marker
+        node_b_value: 'Dat1: 7.36; cohort_pct 0.842; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=7.36; cohort percentile 0.842; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_dopa decarboxylase (Ddc)
+        node_a_value: dopa decarboxylase (Ddc) — defining marker
+        node_b_value: 'dopa decarboxylase (Ddc): 8.25; cohort_pct 0.816'
+        alignment: CONSISTENT
+        notes: val=8.25; cohort percentile 0.816; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_vesicular monoamine transporter 2 (Slc18a2)
+        node_a_value: vesicular monoamine transporter 2 (Slc18a2) — defining marker
+        node_b_value: 'vesicular monoamine transporter 2 (Slc18a2): 9.17; cohort_pct 0.868'
+        alignment: CONSISTENT
+        notes: val=9.17; cohort percentile 0.868; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_dopamine beta-hydroxylase
+        node_a_value: dopamine beta-hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'dopamine beta-hydroxylase: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 7
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 8
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 5
+          filters:
+            - region=MBA:133,MBA:118,MBA:946
+            - nt_type=dopamine
+      expression_detail:
+        - gene: TH
+          val: 7.45134878638562
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.789
+        - gene: Dat1
+          val: 7.35924924698905
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.842
+        - gene: dopa decarboxylase (Ddc)
+          val: 8.25237174590159
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.816
+        - gene: vesicular monoamine transporter 2 (Slc18a2)
+          val: 9.16793425097743
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.868
+        - gene: -dopamine beta-hydroxylase
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.053
+      region_fraction_100um: 0.263
+      region_evidence: SELF
+  - id: edge_periventricular_dopamine_neuron_to_CS20230722_SUPT_0611
+    lit_type: periventricular_dopamine_neuron
+    taxonomy_type: CS20230722_SUPT_0611
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0611 PH Pitx2 Glut_2; region_fraction_100um=0.748; strict region_fraction=0.602.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]; Periventricular hypothalamic nucleus, preoptic part [MBA:133]; Periventricular hypothalamic nucleus, intermediate part [MBA:118]; Posterior hypothalamic nucleus [MBA:946]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=1190 [painted]; Posterior hypothalamic nucleus [MBA:946] count_100um=992 [painted]; Midbrain [MBA:313] count_100um=399 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.748; strict region_fraction: 0.602; region_evidence: SELF'
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 1.19; cohort_pct 0.474; child-coverage 0.769'
+        alignment: APPROXIMATE
+        notes: val=1.19; cohort percentile 0.474; child-cluster coverage 0.769; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Dat1
+        node_a_value: Dat1 — defining marker
+        node_b_value: 'Dat1: 0.72; cohort_pct 0.763; child-coverage 0.769'
+        alignment: CONSISTENT
+        notes: val=0.72; cohort percentile 0.763; child-cluster coverage 0.769; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_dopa decarboxylase (Ddc)
+        node_a_value: dopa decarboxylase (Ddc) — defining marker
+        node_b_value: 'dopa decarboxylase (Ddc): 1.77; cohort_pct 0.316; child-coverage 0.769'
+        alignment: APPROXIMATE
+        notes: val=1.77; cohort percentile 0.316; child-cluster coverage 0.769; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_vesicular monoamine transporter 2 (Slc18a2)
+        node_a_value: vesicular monoamine transporter 2 (Slc18a2) — defining marker
+        node_b_value: 'vesicular monoamine transporter 2 (Slc18a2): 2.08; cohort_pct 0.342; child-coverage 1.000; atlas category: DEFINING_SCOPED'
+        alignment: APPROXIMATE
+        notes: val=2.08; cohort percentile 0.342; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_dopamine beta-hydroxylase
+        node_a_value: dopamine beta-hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'dopamine beta-hydroxylase: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 7
+      rank_in_cohort: 1
+      cohort_size: 5
+      next_best_score: 7
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:133,MBA:118,MBA:946
+            - nt_type=dopamine
+      expression_detail:
+        - gene: TH
+          val: 1.1872754447835825
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.877
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.474
+          coverage: 0.769
+        - gene: Dat1
+          val: 0.7239747190357453
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.877
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.763
+          coverage: 0.769
+        - gene: dopa decarboxylase (Ddc)
+          val: 1.7697113772555046
+          reliable: true
+          raw_tier: 1
+          applied_score: 0.877
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.316
+          coverage: 0.769
+        - gene: vesicular monoamine transporter 2 (Slc18a2)
+          val: 2.077847430926473
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.342
+          coverage: 1.0
+        - gene: -dopamine beta-hydroxylase
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.602
+      region_fraction_100um: 0.748
+      region_evidence: SELF
+  - id: edge_periventricular_dopamine_neuron_to_CS20230722_SUPT_0428
+    lit_type: periventricular_dopamine_neuron
+    taxonomy_type: CS20230722_SUPT_0428
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0428 ARH-PVi Six6 Dopa-Gaba_2; region_fraction_100um=0.383; strict region_fraction=0.140.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]; Periventricular hypothalamic nucleus, preoptic part [MBA:133]; Periventricular hypothalamic nucleus, intermediate part [MBA:118]; Posterior hypothalamic nucleus [MBA:946]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=58 [painted]; Subparaventricular zone [MBA:347] count_100um=36 [painted]; Periventricular hypothalamic nucleus, anterior part [MBA:30] count_100um=33 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.383; strict region_fraction: 0.140; region_evidence: SELF'
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 7.78; cohort_pct 0.842; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.78; cohort percentile 0.842; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Dat1
+        node_a_value: Dat1 — defining marker
+        node_b_value: 'Dat1: 7.40; cohort_pct 0.868; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.40; cohort percentile 0.868; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_dopa decarboxylase (Ddc)
+        node_a_value: dopa decarboxylase (Ddc) — defining marker
+        node_b_value: 'dopa decarboxylase (Ddc): 8.06; cohort_pct 0.868; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.06; cohort percentile 0.868; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_vesicular monoamine transporter 2 (Slc18a2)
+        node_a_value: vesicular monoamine transporter 2 (Slc18a2) — defining marker
+        node_b_value: 'vesicular monoamine transporter 2 (Slc18a2): 8.33; cohort_pct 0.842; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.33; cohort percentile 0.842; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_dopamine beta-hydroxylase
+        node_a_value: dopamine beta-hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'dopamine beta-hydroxylase: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 7
+      rank_in_cohort: 2
+      cohort_size: 5
+      next_best_score: 7
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:133,MBA:118,MBA:946
+            - nt_type=dopamine
+      expression_detail:
+        - gene: TH
+          val: 7.7824343490869
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.842
+          coverage: 1.0
+        - gene: Dat1
+          val: 7.39956929898582
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.868
+          coverage: 1.0
+        - gene: dopa decarboxylase (Ddc)
+          val: 8.05845536844165
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.868
+          coverage: 1.0
+        - gene: vesicular monoamine transporter 2 (Slc18a2)
+          val: 8.32683545404782
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.842
+          coverage: 1.0
+        - gene: -dopamine beta-hydroxylase
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_fraction: 0.14
+      region_fraction_100um: 0.383
+      region_evidence: SELF
+  - id: edge_periventricular_dopamine_neuron_to_CS20230722_SUPT_0427
+    lit_type: periventricular_dopamine_neuron
+    taxonomy_type: CS20230722_SUPT_0427
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0427 ARH-PVi Six6 Dopa-Gaba_1; region_fraction_100um=0.497; strict region_fraction=0.196.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]; Periventricular hypothalamic nucleus, preoptic part [MBA:133]; Periventricular hypothalamic nucleus, intermediate part [MBA:118]; Posterior hypothalamic nucleus [MBA:946]
+        node_b_value: Hypothalamus [MBA:1097] count_100um=143 [painted]; Arcuate hypothalamic nucleus [MBA:223] count_100um=106 [painted]; Ventromedial hypothalamic nucleus [MBA:693] count_100um=79 [painted]
+        alignment: APPROXIMATE
+        notes: 'region_fraction_100um: 0.497; strict region_fraction: 0.196; region_evidence: SELF'
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 7.65; cohort_pct 0.816; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.65; cohort percentile 0.816; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Dat1
+        node_a_value: Dat1 — defining marker
+        node_b_value: 'Dat1: 7.49; cohort_pct 0.895; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=7.49; cohort percentile 0.895; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_dopa decarboxylase (Ddc)
+        node_a_value: dopa decarboxylase (Ddc) — defining marker
+        node_b_value: 'dopa decarboxylase (Ddc): 7.97; cohort_pct 0.816; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=7.97; cohort percentile 0.816; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_vesicular monoamine transporter 2 (Slc18a2)
+        node_a_value: vesicular monoamine transporter 2 (Slc18a2) — defining marker
+        node_b_value: 'vesicular monoamine transporter 2 (Slc18a2): 8.98; cohort_pct 0.895; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.98; cohort percentile 0.895; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_dopamine beta-hydroxylase
+        node_a_value: dopamine beta-hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'dopamine beta-hydroxylase: 0.03; cohort_pct 0.868'
+        alignment: CONSISTENT
+        notes: val=0.03; below MIN_DETECTABLE (0.1); cohort percentile 0.868; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats: []
+    discovery_score:
+      score: 7
+      rank_in_cohort: 3
+      cohort_size: 5
+      next_best_score: 7
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:133,MBA:118,MBA:946
+            - nt_type=dopamine
+      expression_detail:
+        - gene: TH
+          val: 7.646932199881913
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.816
+          coverage: 1.0
+        - gene: Dat1
+          val: 7.4923959540375025
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.895
+          coverage: 1.0
+        - gene: dopa decarboxylase (Ddc)
+          val: 7.968477918917313
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.816
+          coverage: 1.0
+        - gene: vesicular monoamine transporter 2 (Slc18a2)
+          val: 8.981749199844762
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.895
+          coverage: 1.0
+        - gene: -dopamine beta-hydroxylase
+          val: 0.027661757276139867
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.868
+      region_fraction: 0.196
+      region_fraction_100um: 0.497
+      region_evidence: SELF
+  - id: edge_periventricular_dopamine_neuron_to_CS20230722_SUPT_0885
+    lit_type: periventricular_dopamine_neuron
+    taxonomy_type: CS20230722_SUPT_0885
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0885 SNc-VTA-RAmb Foxa1 Dopa_6.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]; Periventricular hypothalamic nucleus, preoptic part [MBA:133]; Periventricular hypothalamic nucleus, intermediate part [MBA:118]; Posterior hypothalamic nucleus [MBA:946]
+        node_b_value: Midbrain [MBA:313] count_100um=291 [painted]; Ventral tegmental area [MBA:749] count_100um=169 [painted]; medial forebrain bundle system [MBA:991] count_100um=57 [painted]
+        alignment: DISCORDANT
+        notes: 'region_evidence: DESCENDANT_ONLY'
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 8.52; cohort_pct 0.921; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=8.52; cohort percentile 0.921; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_Dat1
+        node_a_value: Dat1 — defining marker
+        node_b_value: 'Dat1: 10.89; cohort_pct 0.974; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=10.89; cohort percentile 0.974; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_dopa decarboxylase (Ddc)
+        node_a_value: dopa decarboxylase (Ddc) — defining marker
+        node_b_value: 'dopa decarboxylase (Ddc): 10.13; cohort_pct 0.974; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=10.13; cohort percentile 0.974; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_vesicular monoamine transporter 2 (Slc18a2)
+        node_a_value: vesicular monoamine transporter 2 (Slc18a2) — defining marker
+        node_b_value: 'vesicular monoamine transporter 2 (Slc18a2): 10.30; cohort_pct 0.947; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=10.30; cohort percentile 0.947; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_dopamine beta-hydroxylase
+        node_a_value: dopamine beta-hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'dopamine beta-hydroxylase: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 7
+      rank_in_cohort: 4
+      cohort_size: 5
+      next_best_score: 7
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:133,MBA:118,MBA:946
+            - nt_type=dopamine
+      expression_detail:
+        - gene: TH
+          val: 8.521000413843185
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.921
+          coverage: 1.0
+        - gene: Dat1
+          val: 10.887453164580418
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.974
+          coverage: 1.0
+        - gene: dopa decarboxylase (Ddc)
+          val: 10.13323790727026
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.974
+          coverage: 1.0
+        - gene: vesicular monoamine transporter 2 (Slc18a2)
+          val: 10.298221164032709
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.947
+          coverage: 1.0
+        - gene: -dopamine beta-hydroxylase
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_evidence: DESCENDANT_ONLY
+  - id: edge_periventricular_dopamine_neuron_to_CS20230722_SUPT_0881
+    lit_type: periventricular_dopamine_neuron
+    taxonomy_type: CS20230722_SUPT_0881
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 0881 SNc-VTA-RAmb Foxa1 Dopa_2.
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "dopamine"
+        node_b_value: not asserted
+        alignment: NOT_ASSESSED
+        notes: NT data missing on one side.
+      - property: location
+        node_a_value: periventricular nucleus of hypothalamus [UBERON:0014667]; Periventricular hypothalamic nucleus, preoptic part [MBA:133]; Periventricular hypothalamic nucleus, intermediate part [MBA:118]; Posterior hypothalamic nucleus [MBA:946]
+        node_b_value: Midbrain [MBA:313] count_100um=666 [painted]; Ventral tegmental area [MBA:749] count_100um=312 [painted]; Interfascicular nucleus raphe [MBA:12] count_100um=165 [painted]
+        alignment: DISCORDANT
+        notes: 'region_evidence: DESCENDANT_ONLY'
+      - property: marker_TH
+        node_a_value: TH — defining marker
+        node_b_value: 'TH: 9.46; cohort_pct 0.974; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: 'val=9.46; cohort percentile 0.974; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5; METADATA DISCREPANCY EXPRESSED_NOT_LISTED: highly expressed among siblings but not in the atlas metadata marker lists (sibling percentile 0.938)'
+      - property: marker_Dat1
+        node_a_value: Dat1 — defining marker
+        node_b_value: 'Dat1: 10.75; cohort_pct 0.947; child-coverage 1.000; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=10.75; cohort percentile 0.947; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_dopa decarboxylase (Ddc)
+        node_a_value: dopa decarboxylase (Ddc) — defining marker
+        node_b_value: 'dopa decarboxylase (Ddc): 9.86; cohort_pct 0.947; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=9.86; cohort percentile 0.947; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: marker_vesicular monoamine transporter 2 (Slc18a2)
+        node_a_value: vesicular monoamine transporter 2 (Slc18a2) — defining marker
+        node_b_value: 'vesicular monoamine transporter 2 (Slc18a2): 10.51; cohort_pct 0.974; child-coverage 1.000'
+        alignment: CONSISTENT
+        notes: val=10.51; cohort percentile 0.974; child-cluster coverage 1.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_dopamine beta-hydroxylase
+        node_a_value: dopamine beta-hydroxylase — ABSENT (classical negative marker)
+        node_b_value: 'dopamine beta-hydroxylase: 0.00; cohort_pct 0.000'
+        alignment: CONSISTENT
+        notes: val=0.00; below MIN_DETECTABLE (0.1); cohort percentile 0.000; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): location. Mapping has unresolved counter-evidence.'
+    discovery_score:
+      score: 7
+      rank_in_cohort: 5
+      cohort_size: 5
+      next_best_score: 7
+      rank: 1
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 1
+          n_members: 5
+          filters:
+            - region=MBA:133,MBA:118,MBA:946
+            - nt_type=dopamine
+      expression_detail:
+        - gene: TH
+          val: 9.462541661730882
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.974
+          coverage: 1.0
+        - gene: Dat1
+          val: 10.7536367576131
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.947
+          coverage: 1.0
+        - gene: dopa decarboxylase (Ddc)
+          val: 9.8616291700195
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.947
+          coverage: 1.0
+        - gene: vesicular monoamine transporter 2 (Slc18a2)
+          val: 10.509251936104722
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.974
+          coverage: 1.0
+        - gene: -dopamine beta-hydroxylase
+          val: 0.0
+          reliable: false
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.0
+      region_evidence: DESCENDANT_ONLY

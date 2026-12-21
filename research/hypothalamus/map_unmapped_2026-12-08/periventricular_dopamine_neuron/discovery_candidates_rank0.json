@@ -1,0 +1,570 @@
+{
+  "classical_node_id": "periventricular_dopamine_neuron",
+  "classical_node_name": "Periventricular hypothalamic dopamine neuron",
+  "taxonomy_id": "CCN20230722",
+  "rank": 0,
+  "n_candidates": 5,
+  "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+  "not_measured_genes": {},
+  "gene_resolution": {
+    "TH": {
+      "method": "PINNED_ID",
+      "symbol": "Th",
+      "ncbi_gene_id": "NCBIGene:21823"
+    },
+    "Dat1": {
+      "method": "PINNED_ID",
+      "symbol": "Slc6a3",
+      "ncbi_gene_id": "NCBIGene:13162"
+    },
+    "dopa decarboxylase (Ddc)": {
+      "method": "PINNED_ID",
+      "symbol": "Ddc",
+      "ncbi_gene_id": "NCBIGene:13195"
+    },
+    "vesicular monoamine transporter 2 (Slc18a2)": {
+      "method": "PINNED_ID",
+      "symbol": "Slc18a2",
+      "ncbi_gene_id": "NCBIGene:214084"
+    },
+    "dopamine beta-hydroxylase": {
+      "method": "PINNED_ID",
+      "symbol": "Dbh",
+      "ncbi_gene_id": "NCBIGene:13166"
+    }
+  },
+  "candidates": [
+    {
+      "node_id": "CS20230722_CLUS_3849",
+      "label": "3849 SNc-VTA-RAmb Foxa1 Dopa_2",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Dopa",
+      "parent_id": "CS20230722_SUPT_0881",
+      "male_female_ratio": 0.52,
+      "discovery_score": {
+        "score": 8,
+        "rank_in_cohort": 1,
+        "cohort_size": 5,
+        "next_best_score": 8,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:133,MBA:118,MBA:946",
+              "nt_type=dopamine"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "TH",
+            "val": 9.31807903752352,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.974
+              }
+            ]
+          },
+          {
+            "gene": "Dat1",
+            "val": 10.5361376845475,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.974
+              }
+            ]
+          },
+          {
+            "gene": "dopa decarboxylase (Ddc)",
+            "val": 9.76039607079805,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.947
+              }
+            ]
+          },
+          {
+            "gene": "vesicular monoamine transporter 2 (Slc18a2)",
+            "val": 10.4344223081202,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.974
+              }
+            ]
+          },
+          {
+            "gene": "-dopamine beta-hydroxylase",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.0,
+        "region_fraction_100um": 0.025,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_1571",
+      "label": "1571 ARH-PVi Six6 Dopa-Gaba_1",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Dopa",
+      "parent_id": "CS20230722_SUPT_0427",
+      "male_female_ratio": 5.25,
+      "discovery_score": {
+        "score": 8,
+        "rank_in_cohort": 2,
+        "cohort_size": 5,
+        "next_best_score": 8,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:133,MBA:118,MBA:946",
+              "nt_type=dopamine"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "TH",
+            "val": 7.22424184686599,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.763
+              }
+            ]
+          },
+          {
+            "gene": "Dat1",
+            "val": 8.12891064613257,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.895
+              }
+            ]
+          },
+          {
+            "gene": "dopa decarboxylase (Ddc)",
+            "val": 7.87001782188424,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.737
+              }
+            ]
+          },
+          {
+            "gene": "vesicular monoamine transporter 2 (Slc18a2)",
+            "val": 8.43881728376278,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.763
+              }
+            ]
+          },
+          {
+            "gene": "-dopamine beta-hydroxylase",
+            "val": 0.0829852718284196,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.921
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.254,
+        "region_fraction_100um": 0.507,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_2489",
+      "label": "2489 PH Pitx2 Glut_2",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Dopa",
+      "parent_id": "CS20230722_SUPT_0611",
+      "male_female_ratio": 3.0,
+      "discovery_score": {
+        "score": 8,
+        "rank_in_cohort": 3,
+        "cohort_size": 5,
+        "next_best_score": 8,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:133,MBA:118,MBA:946",
+              "nt_type=dopamine"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "TH",
+            "val": 4.30891326520005,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.289
+              }
+            ]
+          },
+          {
+            "gene": "Dat1",
+            "val": 0.460407331916569,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.526
+              }
+            ]
+          },
+          {
+            "gene": "dopa decarboxylase (Ddc)",
+            "val": 4.51390602566096,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.316
+              }
+            ]
+          },
+          {
+            "gene": "vesicular monoamine transporter 2 (Slc18a2)",
+            "val": 3.37435079227316,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.237
+              }
+            ]
+          },
+          {
+            "gene": "-dopamine beta-hydroxylase",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.379,
+        "region_fraction_100um": 0.621,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [
+        {
+          "gene": "TH",
+          "kind": "EXPRESSED_NOT_LISTED",
+          "val": 4.309,
+          "sibling_pct": 0.962
+        }
+      ],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_3874",
+      "label": "3874 SNc-VTA-RAmb Foxa1 Dopa_6",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Dopa",
+      "parent_id": "CS20230722_SUPT_0885",
+      "male_female_ratio": 1.22,
+      "discovery_score": {
+        "score": 7,
+        "rank_in_cohort": 4,
+        "cohort_size": 5,
+        "next_best_score": 8,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:133,MBA:118,MBA:946",
+              "nt_type=dopamine"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "TH",
+            "val": 5.71285873465858,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.447
+              }
+            ]
+          },
+          {
+            "gene": "Dat1",
+            "val": 9.59403265222517,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.947
+              }
+            ]
+          },
+          {
+            "gene": "dopa decarboxylase (Ddc)",
+            "val": 9.95234532633344,
+            "reliable": true,
+            "raw_tier": 2,
+            "applied_score": 2.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.974
+              }
+            ]
+          },
+          {
+            "gene": "vesicular monoamine transporter 2 (Slc18a2)",
+            "val": 9.95839151619504,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.947
+              }
+            ]
+          },
+          {
+            "gene": "-dopamine beta-hydroxylase",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.036,
+        "region_fraction_100um": 0.036,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    },
+    {
+      "node_id": "CS20230722_CLUS_1569",
+      "label": "1569 ARH-PVi Six6 Dopa-Gaba_1",
+      "taxonomy_level": "cluster",
+      "taxonomy_rank": 0,
+      "nt_type": "Dopa",
+      "parent_id": "CS20230722_SUPT_0427",
+      "male_female_ratio": 0.96,
+      "discovery_score": {
+        "score": 7,
+        "rank_in_cohort": 5,
+        "cohort_size": 5,
+        "next_best_score": 8,
+        "rank": 0,
+        "contexts": [
+          {
+            "id": "cohort",
+            "kind": "SURVIVAL_COHORT",
+            "rank": 0,
+            "n_members": 5,
+            "filters": [
+              "region=MBA:133,MBA:118,MBA:946",
+              "nt_type=dopamine"
+            ]
+          }
+        ],
+        "expression_detail": [
+          {
+            "gene": "TH",
+            "val": 7.45134878638562,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.789
+              }
+            ]
+          },
+          {
+            "gene": "Dat1",
+            "val": 7.35924924698905,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.842
+              }
+            ]
+          },
+          {
+            "gene": "dopa decarboxylase (Ddc)",
+            "val": 8.25237174590159,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.816
+              }
+            ]
+          },
+          {
+            "gene": "vesicular monoamine transporter 2 (Slc18a2)",
+            "val": 9.16793425097743,
+            "reliable": true,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.868
+              }
+            ]
+          },
+          {
+            "gene": "-dopamine beta-hydroxylase",
+            "val": 0.0,
+            "reliable": false,
+            "raw_tier": 1,
+            "applied_score": 1.0,
+            "source": "EXPRESSION",
+            "percentiles": [
+              {
+                "context_id": "cohort",
+                "pct": 0.0
+              }
+            ]
+          }
+        ],
+        "region_fraction": 0.053,
+        "region_fraction_100um": 0.263,
+        "region_evidence": "SELF"
+      },
+      "marker_discrepancies": [],
+      "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+    }
+  ]
+}
