@@ -14,7 +14,12 @@ Additive only, and safe to re-run:
   `recovery_notes`) as they are.
 
 Runs it cannot resolve (no run directory, or no `pdf_file`) are reported,
-not guessed.
+not guessed. So are run configs that cannot be read, and run names that two
+run directories share with different reports: their quotes are left
+unlinked, and the command exits non-zero.
+
+`migrate_refs.build_source_documents` is this function; there is one copy of
+the run-to-report resolution.
 """
 
 from __future__ import annotations
@@ -26,24 +31,34 @@ from pathlib import Path
 
 from evidencell._refs_models import SourceMethod
 from evidencell.paths import repo_root
+from evidencell.quote_vocab import normalise_source_method
 from evidencell.references import _write_json, source_document_id
 
 
-def _run_pdfs(root: Path) -> dict[str, str]:
-    """run id -> pdf path, from every run_config.json naming one."""
-    out: dict[str, str] = {}
+def _run_pdfs(root: Path) -> tuple[dict[str, str], list[str], dict[str, list[str]]]:
+    """run id -> pdf path, from every run_config.json naming one.
+
+    Also returns the run configs that could not be read, and the run ids
+    whose directories name different reports (left out: which report such a
+    run's quotes came from cannot be told).
+    """
+    found: dict[str, set[str]] = {}
+    unreadable: list[str] = []
     for rc in sorted((root / "research").rglob("run_config.json")):
         try:
             cfg = json.loads(rc.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
+        except (json.JSONDecodeError, OSError) as exc:
+            unreadable.append(f"{rc.relative_to(root)}: {exc}")
             continue
         if isinstance(cfg, dict) and cfg.get("pdf_file"):
-            out.setdefault(rc.parent.name, cfg["pdf_file"])
-    return out
+            found.setdefault(rc.parent.name, set()).add(cfg["pdf_file"])
+    runs = {r: next(iter(p)) for r, p in found.items() if len(p) == 1}
+    ambiguous = {r: sorted(p) for r, p in found.items() if len(p) > 1}
+    return runs, unreadable, ambiguous
 
 
 def link(root: Path, *, region: str | None = None, dry_run: bool = False) -> dict:
-    runs = _run_pdfs(root)
+    runs, unreadable, ambiguous = _run_pdfs(root)
     linked: Counter = Counter()
     unresolved: Counter = Counter()
     docs: dict[tuple[str, str], dict] = {}
@@ -54,7 +69,8 @@ def link(root: Path, *, region: str | None = None, dry_run: bool = False) -> dic
         quotes = json.loads(qfile.read_text(encoding="utf-8"))
         changed = False
         for q in quotes.values():
-            if q.get("source_method") != SourceMethod.DEEPSEARCH_REPORT.value:
+            if (normalise_source_method(q.get("source_method"))
+                    is not SourceMethod.DEEPSEARCH_REPORT):
                 continue
             run = q.get("added_by") or ""
             pdf = runs.get(run)
@@ -88,7 +104,8 @@ def link(root: Path, *, region: str | None = None, dry_run: bool = False) -> dic
                    "region": reg, "runs": sorted(doc["runs"])}
         if not dry_run:
             _write_json(path, rec)
-    return {"linked": linked, "unresolved": unresolved, "created": created}
+    return {"linked": linked, "unresolved": unresolved, "created": created,
+            "unreadable": unreadable, "ambiguous": ambiguous}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -109,7 +126,20 @@ def main(argv: list[str] | None = None) -> int:
               f"names no report.")
         for run, n in r["unresolved"].most_common():
             print(f"  {n:5}  {run or '(no added_by)'}")
-    return 0
+    rc = 0
+    if r["unreadable"]:
+        rc = 1
+        print(f"\nERROR: {len(r['unreadable'])} run_config.json file(s) unreadable; "
+              f"their runs' quotes were not linked:")
+        for line in r["unreadable"]:
+            print(f"  {line}")
+    if r["ambiguous"]:
+        rc = 1
+        print(f"\nERROR: {len(r['ambiguous'])} run name(s) name different reports in "
+              f"different directories; their quotes were not linked:")
+        for run, pdfs in sorted(r["ambiguous"].items()):
+            print(f"  {run}: {', '.join(pdfs)}")
+    return rc
 
 
 if __name__ == "__main__":

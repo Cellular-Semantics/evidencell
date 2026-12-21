@@ -15,9 +15,9 @@ Citations. In-text citations are removed from both sides first: a report
 writes "(Hoover et al., 2007)" where the paper's JATS has a number or a
 differently joined list, and a citation carries no claim of its own.
 
-Scoring. Text is reduced to lowercase word tokens (punctuation dropped,
-ligatures and line-break hyphenation undone, so PDF-extracted text compares
-fairly with JATS). A sentence's score is the fraction of its words matched,
+Scoring. Text is reduced to lowercase word tokens (punctuation and control
+characters dropped, ligatures undone, and words joined across a hyphen, so
+PDF-extracted text compares fairly with JATS). A sentence's score is the fraction of its words matched,
 in order, within the best-aligned window of the source: one changed or
 missing word costs one word, not the rest of the sentence. 1.0 is verbatim.
 """
@@ -44,6 +44,16 @@ PARTIAL = "PARTIAL"
 NOT_FOUND = "NOT_FOUND"
 
 _LIGATURES = {"ﬀ": "ff", "ﬁ": "fi", "ﬂ": "fl", "ﬃ": "ffi", "ﬄ": "ffl"}
+# Control characters, \x00 above all: report extraction turns glyphs it
+# cannot map ("∼", "−", "→", "+") into them. They carry nothing and must not
+# reach a snippet query.
+_CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+# A hyphen or dash between word characters, with any space after it. Joined
+# on both sides of every comparison: a line break leaves "neu- rons" (with a
+# space, once whitespace is collapsed) or "cell-\ntype", and whether to join
+# cannot be told from the text, but joining always gives one token stream for
+# "neurons", "neu- rons", "cell-type" and "cell- type" alike.
+_HYPHEN_JOIN = re.compile(r"(\w)[-\u00ad\u2010\u2011\u2013\u2212]\s*(?=\w)")
 # Abbreviations after which ". " does not end a sentence.
 _ABBREV = re.compile(
     r"(?:\b(?:et al|e\.g|i\.e|cf|vs|ca|approx|fig|figs|ref|refs|no|sp|spp|"
@@ -59,12 +69,19 @@ _CITATION = re.compile(
     r"|\[\s*\d+(?:\s*[-–,]\s*\d+)*\s*\]")
 
 
+def clean(text: str) -> str:
+    """Replace control characters with a space."""
+    return _CONTROL.sub(" ", text)
+
+
 def normalise(text: str) -> str:
-    """Lowercase, undo ligatures and line-break hyphenation, collapse space."""
+    """Lowercase, drop control characters, undo ligatures, join words across
+    a hyphen, collapse space."""
+    text = clean(text)
     for lig, rep in _LIGATURES.items():
         text = text.replace(lig, rep)
-    text = re.sub(r"(\w)[-­‐]\s*\n\s*(\w)", r"\1\2", text)
-    text = text.replace("­", "")
+    text = _HYPHEN_JOIN.sub(r"\1", text)
+    text = text.replace("\u00ad", "")
     return " ".join(text.lower().split())
 
 
@@ -98,7 +115,7 @@ def split_sentences(quote: str, min_chars: int = MIN_SENTENCE_CHARS) -> list[str
     `min_chars` are dropped, unless that would leave nothing, in which case
     the whole quote is one sentence.
     """
-    quote = " ".join(strip_citations(quote).split())
+    quote = " ".join(strip_citations(clean(quote)).split())
     parts: list[str] = []
     buf = ""
     for piece in _SPLIT.split(quote):
@@ -122,28 +139,46 @@ class Passage:
     `offset` is the character position of `text` in the source document, so
     sentences matched in different passages can be placed relative to each
     other. `source` names the document (a corpus ID, say) so a match in a
-    different paper is never mistaken for an adjacent one.
+    different paper is never mistaken for an adjacent one. `frame` names what
+    `offset` counts in: offsets in different frames of one document (snippet
+    offsets and positions in extracted full text, say) cannot be compared.
+    `label` is the section, `kind` the sort of passage (body, abstract, ...).
     """
     text: str
     offset: int = 0
     source: str = ""
     label: str = ""
+    kind: str = ""
+    frame: str = ""
 
 
 @dataclass
-class _Indexed:
+class Indexed:
+    """A passage tokenised once, for matching any number of sentences."""
     passage: Passage
     tokens: list[str]
     starts: list[int]        # char offset (in normalised text) of each token
+    _matcher: SequenceMatcher | None = field(default=None, repr=False)
+
+    def matcher(self) -> SequenceMatcher:
+        """One matcher per passage: the passage side is indexed once."""
+        if self._matcher is None:
+            self._matcher = SequenceMatcher(None, [], self.tokens, autojunk=False)
+        return self._matcher
 
 
-def _index(p: Passage) -> _Indexed:
+def _index(p: Passage) -> Indexed:
     norm = normalise(strip_citations(p.text))
     toks, starts = [], []
     for m in _WORD.finditer(norm):
         toks.append(m.group())
         starts.append(m.start())
-    return _Indexed(p, toks, starts)
+    return Indexed(p, toks, starts)
+
+
+def index_passages(passages: Iterable[Passage | Indexed]) -> list[Indexed]:
+    """Index passages once, to match many quotes against them."""
+    return [p if isinstance(p, Indexed) else _index(p) for p in passages]
 
 
 @dataclass
@@ -154,17 +189,20 @@ class SentenceMatch:
     label: str = ""
     position: int | None = None      # char position in the source document
     matched_text: str = ""
+    kind: str = ""
+    frame: str = ""
 
     @property
     def found(self) -> bool:
         return self.score >= PASS_SCORE
 
 
-def _best_in(sent: list[str], ix: _Indexed) -> tuple[float, int]:
+def _best_in(sent: list[str], ix: Indexed) -> tuple[float, int]:
     """Best score of `sent` in one passage, and the token index it starts at."""
     if not sent or not ix.tokens:
         return 0.0, 0
-    sm = SequenceMatcher(None, sent, ix.tokens, autojunk=False)
+    sm = ix.matcher()
+    sm.set_seq1(sent)
     anchor = sm.find_longest_match(0, len(sent), 0, len(ix.tokens))
     if anchor.size == 0:
         return 0.0, 0
@@ -178,7 +216,7 @@ def _best_in(sent: list[str], ix: _Indexed) -> tuple[float, int]:
     return matched / len(sent), lo + first
 
 
-def match_sentence(sentence: str, passages: Sequence[_Indexed]) -> SentenceMatch:
+def match_sentence(sentence: str, passages: Sequence[Indexed]) -> SentenceMatch:
     sent = words(sentence)
     best = SentenceMatch(sentence, 0.0)
     for ix in passages:
@@ -190,6 +228,7 @@ def match_sentence(sentence: str, passages: Sequence[_Indexed]) -> SentenceMatch
                 sentence, round(score, 3), ix.passage.source, ix.passage.label,
                 ix.passage.offset + pos,
                 " ".join(ix.tokens[tok:end_tok]),
+                ix.passage.kind, ix.passage.frame,
             )
     return best
 
@@ -211,12 +250,16 @@ class QuoteMatch:
         """Found sentences sit in separate passages of the source.
 
         Separate means another document, out of order, or more than
-        `SPLICE_GAP_CHARS` after the previous found sentence.
+        `SPLICE_GAP_CHARS` after the previous found sentence. Two sentences
+        placed in different frames of one document cannot be compared, and
+        do not count either way.
         """
         hits = [s for s in self.sentences if s.found and s.position is not None]
         for prev, cur in zip(hits, hits[1:], strict=False):
             if cur.source != prev.source:
                 return True
+            if cur.frame != prev.frame:
+                continue
             gap = cur.position - prev.position  # type: ignore[operator]
             if gap < 0 or gap - len(prev.matched_text) > SPLICE_GAP_CHARS:
                 return True
@@ -227,9 +270,13 @@ class QuoteMatch:
         return [s.sentence for s in self.sentences if not s.found]
 
 
-def match_quote(quote: str, passages: Iterable[Passage]) -> QuoteMatch:
-    """Match each sentence of `quote` against `passages`, best passage wins."""
-    indexed = [_index(p) for p in passages]
+def match_quote(quote: str, passages: Iterable[Passage | Indexed]) -> QuoteMatch:
+    """Match each sentence of `quote` against `passages`, best passage wins.
+
+    Pass passages from `index_passages` to match many quotes against the
+    same text without re-indexing it.
+    """
+    indexed = index_passages(passages)
     return QuoteMatch([match_sentence(s, indexed) for s in split_sentences(quote)])
 
 
@@ -237,10 +284,52 @@ def merge(*results: QuoteMatch) -> QuoteMatch:
     """Per sentence, keep the best match across several checks of one quote.
 
     For combining a snippet check with a full-text check of the same paper:
-    a sentence found by either is found. All results must come from the same
-    quote (same sentence split).
+    a sentence found by either is found. Give the two checks different
+    passage frames, so `spliced` never compares their positions. All results
+    must come from the same quote (same sentence split).
     """
     out = []
     for group in zip(*(r.sentences for r in results), strict=True):
         out.append(max(group, key=lambda s: s.score))
     return QuoteMatch(out)
+
+
+# ── author-year citations ────────────────────────────────────────────────────
+
+# Name particles: lower-case words before a surname ("van Groen", "de la
+# Torre"). Never a surname on their own.
+PARTICLES = frozenset({"van", "von", "de", "del", "della", "der", "den", "da",
+                       "das", "di", "dos", "du", "la", "le", "y"})
+_SURNAME = (r"(?:(?:" + "|".join(sorted(PARTICLES)) + r")\s+)*"
+            r"[A-Z][A-Za-zÀ-ÖØ-öø-ÿ'’\-]+")
+_AUTHORS = rf"{_SURNAME}(?:\s+(?:et\s+al\.?|(?:and|&)\s+{_SURNAME}))?"
+_CITE_YEAR = r"(?:18|19|20)\d{2}[a-z]?"
+_AUTHOR_YEAR = re.compile(
+    rf"(?P<authors>{_AUTHORS})\s*,?\s*\(?\s*(?P<years>{_CITE_YEAR}"
+    rf"(?:\s*[,;]\s*{_CITE_YEAR})*)\)?")
+# Capitalised words that precede a year without being authors.
+_NOT_AUTHORS = frozenset({
+    "Figure", "Fig", "Figs", "Table", "Tables", "Supplementary", "Movie", "Video",
+    "In", "Since", "By", "From", "Until", "Before", "After", "During", "Between",
+    "January", "February", "March", "April", "May", "June", "July", "August",
+    "September", "October", "November", "December", "Spring", "Summer", "Autumn",
+    "Winter", "Version", "Release", "Atlas", "Ensembl", "GRCm", "GRCh", "Windows",
+    "The", "This", "Our", "Its", "As", "At", "On", "Of", "To", "And", "Or",
+})
+
+
+def author_year_citations(text: str) -> list[tuple[str, int]]:
+    """(authors, year) for each author-year citation in `text`: "Jones and
+    Hendry, 1989", "Jones, 1998, 2001" (two), "Phillips et al. (2019)".
+
+    From the thalamus quote rechecks' anachronism check
+    (research/thalamus/quote_provenance_20261203/clasca/).
+    """
+    out: list[tuple[str, int]] = []
+    for m in _AUTHOR_YEAR.finditer(clean(text)):
+        authors = m.group("authors").strip()
+        first = [w for w in authors.split() if w not in PARTICLES][0].strip("'’-")
+        if first in _NOT_AUTHORS or len(first) < 2:
+            continue
+        out.extend((authors, int(y)) for y in re.findall(r"(?:18|19|20)\d{2}", m.group("years")))
+    return out

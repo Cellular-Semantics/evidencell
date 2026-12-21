@@ -19,11 +19,8 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-from evidencell._refs_models import SourceMethod
 from evidencell.paths import repo_root
-from evidencell.quote_vocab import normalise_source_method
 from evidencell.references import (
-    source_document_id,
     _PAPERS_DIR,
     _QUOTES_DIR,
     _load_split,
@@ -274,78 +271,15 @@ def normalise_store(root: Path | None = None, *, dry_run: bool = False) -> dict:
 
 # ── SourceDocument records + quote backfill ──────────────────────────────────
 
-_SOURCES_DIR = "sources"
-
-
-def _source_id(pdf_path: str) -> str:
-    return source_document_id(pdf_path)
-
-
 def build_source_documents(root: Path | None = None, *, dry_run: bool = False) -> dict:
     """Create SourceDocument records and link quotes to them.
 
-    The link from a quote to the document it came from currently exists only as
-    a naming convention: quote.added_by names a directory under research/ whose
-    run_config.json may name a pdf_file. Nothing validates that chain and it is
-    broken for most runs. This materialises the link that *can* be recovered as
-    first-class records, and leaves the rest visibly absent rather than
-    pretending the provenance exists.
-
-    A document whose PDF was never committed is still recorded, with
-    ``available: false`` — the quotes drawn from it remain attributed even
-    though the document cannot be re-read.
+    The link from a quote to the document it came from is recovered from a
+    naming convention: quote.added_by names a directory under research/ whose
+    run_config.json may name a pdf_file. `source_links.link` is the one
+    implementation; see it for what is linked, what is left unlinked and how
+    failures are reported.
     """
-    root = root or repo_root()
+    from evidencell.source_links import link
 
-    # run_id -> pdf path, from the run configs that name one
-    runs: dict[str, str] = {}
-    for rc in sorted((root / "research").rglob("run_config.json")):
-        try:
-            cfg = json.loads(rc.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
-            continue
-        if cfg.get("pdf_file"):
-            runs[rc.parent.name] = cfg["pdf_file"]
-
-    # Which regions' quotes reference each run
-    docs: dict[tuple[str, str], dict] = {}
-    linked = unlinked = 0
-    for qfile in sorted((root / "references").rglob("quotes/*.json")):
-        region = qfile.parent.parent.name
-        quotes = json.loads(qfile.read_text(encoding="utf-8"))
-        changed = False
-        for q in quotes.values():
-            run = q.get("added_by")
-            pdf = runs.get(run) if run else None
-            if not pdf:
-                if normalise_source_method(q.get("source_method")) is SourceMethod.DEEPSEARCH_REPORT:
-                    unlinked += 1
-                continue
-            sid = _source_id(pdf)
-            doc = docs.setdefault((region, sid), {
-                "source_id": sid,
-                "path": pdf,
-                "available": (root / pdf).exists(),
-                "region": region,
-                "runs": [],
-            })
-            if run not in doc["runs"]:
-                doc["runs"].append(run)
-            if q.get("source_document") != sid:
-                q["source_document"] = sid
-                changed = True
-            linked += 1
-        if changed and not dry_run:
-            _write_json(qfile, quotes)
-
-    if not dry_run:
-        for (region, sid), doc in docs.items():
-            doc["runs"] = sorted(doc["runs"])
-            _write_json(root / "references" / region / _SOURCES_DIR / f"{sid}.json", doc)
-
-    return {
-        "documents": len(docs),
-        "available": sum(1 for d in docs.values() if d["available"]),
-        "quotes_linked": linked,
-        "asta_report_quotes_unlinked": unlinked,
-    }
+    return link(root or repo_root(), dry_run=dry_run)

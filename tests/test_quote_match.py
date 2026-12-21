@@ -122,3 +122,67 @@ def test_merge_keeps_the_best_score_per_sentence():
 
 def test_no_passages_is_not_found_not_an_error():
     assert match_quote("Anything at all of reasonable length here.", []).status == NOT_FOUND
+
+
+# ── regressions: review of #337 (4 Dec) ──────────────────────────────────────
+
+@pytest.mark.parametrize("pdf", ["neu- rons", "neu-\nrons", "neu-  rons"])
+def test_line_break_hyphenation_after_whitespace_collapse(pdf):
+    assert words(f"relay {pdf} fire") == words("relay neurons fire")
+
+
+def test_hyphenated_compounds_match_across_line_breaks():
+    assert words("cell-\ntype markers") == words("cell-type markers")
+    assert words("cell- type markers") == words("cell-type markers")
+
+
+def test_pdf_hyphenation_does_not_cost_the_sentence():
+    pdf = Passage("Thalamic relay neu- rons in the dorsal lateral genic- ulate nucleus "
+                  "fire bursts of action poten- tials.", source="1")
+    assert _m("Thalamic relay neurons in the dorsal lateral geniculate nucleus fire "
+              "bursts of action potentials.", pdf).status == VERIFIED
+
+
+def test_control_characters_are_dropped():
+    assert normalise("about \x0010% of\x07 cells") == "about 10% of cells"
+    assert all("\x00" not in s for s in split_sentences(
+        "Interneurons make up \x0010% of all neurons in the nucleus. They are \x00GABAergic "
+        "and local in their projections."))
+
+
+def test_quote_with_lost_glyphs_verifies():
+    src = Passage("Interneurons make up ∼10% of neurons and are Gad1+ in the adult.")
+    assert _m("Interneurons make up \x0010% of neurons and are Gad1\x00 in the adult.",
+              src).status == VERIFIED
+
+
+def test_indexed_passages_are_reused(monkeypatch):
+    from evidencell import quote_match as qm
+    ix = qm.index_passages([Passage(SRC, source="1")])
+    calls = []
+    real = qm._index
+    monkeypatch.setattr(qm, "_index", lambda p: calls.append(p) or real(p))
+    for _ in range(3):
+        assert match_quote("They release GABA onto relay cells via dendritic triads.",
+                           ix).status == VERIFIED
+    assert calls == []
+    assert ix[0].matcher() is ix[0].matcher()
+
+
+def test_positions_in_different_frames_are_not_compared():
+    q = ("Interneurons in the dLGN make up about 10% of neurons. "
+         "They release GABA onto relay cells via dendritic triads.")
+    snip = match_quote(q, [Passage("Interneurons in the dLGN make up about 10% of neurons.",
+                                   offset=12000, source="1", frame="snippet")])
+    full = match_quote(q, [Passage("They release GABA onto relay cells via dendritic triads.",
+                                   offset=3000, source="1", frame="fulltext")])
+    merged = merge(snip, full)
+    assert merged.status == VERIFIED and not merged.spliced
+
+
+def test_author_year_citations():
+    from evidencell.quote_match import author_year_citations
+    assert author_year_citations(
+        "as shown (Jones and Hendry, 1989; van Groen et al., 2003a) and Phillips "
+        "et al. (2019), not in Figure 2019") == [
+        ("Jones and Hendry", 1989), ("van Groen et al.", 2003), ("Phillips et al.", 2019)]
