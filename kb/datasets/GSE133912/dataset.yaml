@@ -1,0 +1,132 @@
+id: GSE133912
+record_type: Dataset
+accessions:
+- GEO:GSE133912
+describing_paper: PMID:31527803
+authors:
+- James W. Phillips
+- Anton Schulmann
+- Erina Hara
+- et al.
+year: 2019
+title: A repeated molecular architecture across thalamic pathways
+assay: plate-based 3' single-cell RNA-seq with UMIs (Smart-Seq2 lysis, Nextera XT), manually picked cells
+species: NCBITaxon:10090
+n_cells: 1972
+labelsets:
+- name: Projection
+  kind: OBSERVATION
+  origin: AUTHOR
+  meaning: 'The cortical system the cell was retrogradely labelled from: Motor, Somatosensory, Visual,
+    Auditory, Prefrontal.'
+  sources:
+  - ref: PMID:31527803
+    method: 'Methods: retrograde viral or tracer injection into the projection field'
+    scope: adult mouse thalamus, retrogradely labelled single cells (manual picking, 3' UMI)
+    quote_key: 202579938_fb2109fd
+  - ref: PMID:31527803
+    method: 'Methods: retrogradely labelled cells isolated and collected individually'
+    scope: adult mouse thalamus, retrogradely labelled single cells (manual picking, 3' UMI)
+    quote_key: 202579938_717ed27e
+  - ref: PMID:31527803
+    method: 'Methods: only the major projection complex collected; midline avoided'
+    scope: adult mouse thalamus, retrogradely labelled single cells (manual picking, 3' UMI)
+    quote_key: 202579938_9ec9148a
+  - ref: PMID:31527803
+    method: 'Methods: single-cell dissections not matched to pooled; motor midline not dissected'
+    scope: adult mouse thalamus, retrogradely labelled single cells (manual picking, 3' UMI)
+    quote_key: 202579938_1e301e96
+  - ref: PMID:31527803
+    method: 'Supplementary Table 3: injection coordinates (motor, somatosensory, visual)'
+    scope: single-cell injections
+    quote_key: '202579938_39565068'
+  - ref: PMID:31527803
+    method: 'Supplementary Table 3: injection coordinates (auditory, prefrontal)'
+    scope: single-cell injections
+    quote_key: 202579938_9d6b0fd6
+  notes: 'Which tracer (rAAV2-retro, DiI or retrobeads) each system used, and the named cortical areas,
+    are not stated (coordinates only). The thalamic nuclei dissected per system are shown only in figures.
+    Confounded with library batch: Somatosensory all 2017-10-06; Visual all 2/21/2018 or NA.'
+- name: cluster
+  kind: CLUSTER
+  origin: AUTHOR
+  taxonomy_id: GSE133912
+  within_labelset: Projection
+  meaning: Clusters made within each projection system (Seurat 2.1, SNN on 10 PCs, Louvain, resolution
+    0.6).
+  sources:
+  - ref: PMID:31527803
+    method: each projection system clustered separately, irrespective of nuclear boundaries
+    scope: adult mouse thalamus, retrogradely labelled single cells (manual picking, 3' UMI)
+    quote_key: 202579938_2e3b89e8
+  - ref: PMID:31527803
+    method: SNN clustering on the top 10 PCs
+    scope: adult mouse thalamus, retrogradely labelled single cells (manual picking, 3' UMI)
+    quote_key: 202579938_811094b0
+  - ref: PMID:31527803
+    method: Louvain, resolution 0.6
+    scope: adult mouse thalamus, retrogradely labelled single cells (manual picking, 3' UMI)
+    quote_key: 202579938_a0d1e535
+  notes: NA for the 20 is_ODC cells.
+- name: joint_cluster
+  kind: CLUSTER
+  origin: AUTHOR
+  meaning: Clusters of all projection systems together (Fig. 5), values 1-9.
+  sources:
+  - ref: PMID:31527803
+    method: joint clustering of all systems
+    scope: adult mouse thalamus, retrogradely labelled single cells (manual picking, 3' UMI)
+    quote_key: 202579938_2add614a
+  - ref: PMID:31527803
+    method: joint clusters mix projections; only cluster 9 is projection-specific
+    scope: adult mouse thalamus, retrogradely labelled single cells (manual picking, 3' UMI)
+    quote_key: 202579938_d7b56fc6
+  notes: 'Deposited as floats (1.0 ... 9.0). No small taxonomy built: not needed for the current questions.'
+- name: date_lib
+  kind: TECHNICAL
+  meaning: Library preparation date (2017-06-12, 2017-10-06, 2/21/2018; 51 NA).
+  sources:
+  - ref: PMID:31527803
+    method: replicates distributed across batches, not randomised
+    scope: adult mouse thalamus, retrogradely labelled single cells (manual picking, 3' UMI)
+    quote_key: 202579938_2176c10a
+  notes: Hold fixed in any contrast between projection systems. Meaning of the batch columns is not described
+    in the paper.
+- name: date_sort
+  kind: TECHNICAL
+  meaning: Sort date (13 values, mixed date formats).
+- name: plate
+  kind: TECHNICAL
+  meaning: Plate (26).
+- name: animal_id
+  kind: TECHNICAL
+  meaning: 'Animal (20 ids; the paper: n=20 mice).'
+  sources:
+  - ref: PMID:31527803
+    method: 20 mice for single-cell RNA-seq
+    scope: adult mouse thalamus, retrogradely labelled single cells (manual picking, 3' UMI)
+    quote_key: 202579938_ee29a91b
+- name: is_ODC
+  kind: TECHNICAL
+  meaning: 1 for the 20 cells the authors flag as oligodendroglia-contaminated.
+  sources:
+  - ref: PMID:31527803
+    method: 20 contaminated cells removed, leaving 1,952
+    scope: adult mouse thalamus, retrogradely labelled single cells (manual picking, 3' UMI)
+    quote_key: 202579938_96fa6605
+data_files:
+- relpath: inputs/datasets/GSE133912_phillips2019/GSE133912_thal_singlecell_counts.csv.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE133nnn/GSE133912/suppl/GSE133912_thal_singlecell_counts.csv.gz
+  keyed_by: gene_symbol
+  normalisation: UMI counts
+- relpath: inputs/datasets/GSE133912_phillips2019/GSE133912_thal_singlecell_metadata.csv.gz
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE133nnn/GSE133912/suppl/GSE133912_thal_singlecell_metadata.csv.gz
+  keyed_by: cell
+scope_note: 'Observation: Projection (retrograde label). Clusters: cluster, made within Projection (small
+  taxonomy GSE133912); joint_cluster recorded, no taxonomy. Cell-set nodes: the five projection sets and
+  their union. The companion series GEO:GSE133911 is pooled-cell RNA-seq of 22 dissected nuclei (120 samples,
+  quote 202579938_1a083ad0), not single nuclei; it has no cell sets and is used here only as a nucleus-level
+  expression reference.'
+notes: 1,972 cells; 1,952 after removing is_ODC, matching the paper's per-system counts (477, 282, 429,
+  376, 388; quote 202579938_6ba440d2). All animals male in the metadata; the paper does not state sex.
+  The paper names the journal Nature Neuroscience 22:1925.
