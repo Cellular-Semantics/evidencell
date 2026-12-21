@@ -1,0 +1,205 @@
+run_id: 20261124_thalamus_report_ingest
+types:
+  - node_id: pvt_glutamatergic_neuron
+    action: ENRICH
+    file: kb/graphs/thalamus/pvt_glutamatergic_neuron.yaml
+    report_sections:
+      - Introduction
+      - Structure, location, and cytoarchitecture of PVT glutamatergic projection neurons
+      - "Connectivity: afferents, efferents, and pathway organization"
+      - Neurotransmitters, neuropeptides, and markers of PVT glutamatergic projection neurons
+      - Transcriptomics and heterogeneity of PVT glutamatergic projection neurons
+    reconciliation_note: >
+      The report's subject ("PVT glutamatergic projection neuron") is the same
+      population as pvt_glutamatergic_neuron (same nucleus, transmitter and
+      projection-neuron framing; names interchangeable). The report adds
+      substantial new evidence (connectivity, markers, transcriptomic
+      heterogeneity) for Step 5. Identity change: added subtype_of
+      thalamic_glutamatergic_projection_neuron (DEFINITIONAL, LOW), whose
+      notes already name PVT as a nucleus-specific split of that family. No
+      synonym added: the run's quotes use only "PVT"/"PVT neurons", which is
+      not a type name distinct from the canonical one. Species left unset:
+      evidence pools mouse, rat (and human in the existing node).
+      thalamic_glutamatergic_projection_neuron itself was considered and
+      rejected as a match (it is the broader thalamus-proper family).
+    identity_conflicts: []
+    unplaced:
+      - finding: >
+          Shima et al. 2022 classify mouse PVT neurons into four continuous
+          scRNA-seq types along the anterior-posterior axis; anterior and
+          posterior subpopulations have nearly non-overlapping projections and
+          opposing effects on food intake. Types are unnamed in the quoted
+          passage and described as a continuum, so not proposed as nodes.
+        quote_keys: [264359607_d839d41e]
+      - finding: >
+          CR+ (calretinin-positive) core of PVT, densely packed CR+ neurons
+          receiving convergent subcortical input, versus a PVT-MD transition
+          zone with more layer 6 input. Report treats CR as marking a spatial
+          compartment, not a single neuron type; not proposed.
+        quote_keys: [281243341_d0491f90]
+      - finding: >
+          Target-defined PVT projection classes (vmNAcSh-, dmNAcSh-, BSTDL-,
+          CeL-projecting; DMH-projecting VGLUT+ PVT neurons) are intermixed
+          and mostly collateralize to a common set of forebrain targets, so
+          they overlap rather than nest; not proposed as separate types.
+          dmNAcSh-projecting neurons give the most divergent projections and
+          express cFos after an aversive event.
+        quote_keys: [235203924_e162d4d9, 247109407_f5b6e106, 17237721_87fea274]
+      - finding: >
+          CeL-projecting PVT neurons are required for fear conditioning and
+          preferentially innervate SOM+ CeL neurons via BDNF-TrkB; overlap
+          with ppvt_cea_projection_neuron (posterior, CeA) is undetermined.
+          Mentioned in connectivity section only; not proposed.
+        quote_keys: ["4471456_71209129"]
+      - finding: >
+          Human-mouse integration: MD and PVT excitatory neurons form a
+          conserved gradient, PVT at the tertiary end (cross-species identity
+          context, no field in identity phase).
+        quote_keys: [272427114_60413ccc, 272427114_ef30d7d7]
+
+  - node_id: pvt1_gao
+    action: NEW
+    file: kb/graphs/thalamus/pvt1_gao.yaml
+    report_sections:
+      - Neurotransmitters, neuropeptides, and markers of PVT glutamatergic projection neurons
+      - Transcriptomics and heterogeneity of PVT glutamatergic projection neurons
+      - Subtype-specific profiles of characterized PVT glutamatergic projection neurons
+    reconciliation_note: >
+      snRNA-seq cluster PVT1 (Gao et al., 2023; Esr1/Col12a1/Npffr1,
+      posterior PVT). Narrower than pvt_glutamatergic_neuron, so NEW with
+      subtype_of that node. No existing node describes a PVT subcluster.
+    identity_conflicts: []
+    unplaced:
+      - finding: >
+          PVT1 is "strongly represented" in posterior PVT and overlaps the
+          posterior-PVT population of ppvt_cea_projection_neuron in position
+          only; no containment either way.
+        quote_keys: [251021326_3d4954d5]
+      - finding: >
+          PVT1 and PVT3 share Npffr1 and a cortical projection-pattern
+          correlation (temporal association, perirhinal, auditory, entorhinal).
+        quote_keys: [251021326_6e3c6191, 251021326_6820b736]
+
+  - node_id: pvt2_gao
+    action: NEW
+    file: kb/graphs/thalamus/pvt2_gao.yaml
+    report_sections:
+      - Neurotransmitters, neuropeptides, and markers of PVT glutamatergic projection neurons
+      - Transcriptomics and heterogeneity of PVT glutamatergic projection neurons
+      - Subtype-specific profiles of characterized PVT glutamatergic projection neurons
+    reconciliation_note: >
+      snRNA-seq cluster PVT2 (Gao et al., 2023; Hcrtr1/Drd3/Cxcl14, anterior
+      PVT). Narrower than pvt_glutamatergic_neuron; NEW with subtype_of.
+    identity_conflicts: []
+    unplaced:
+      - finding: >
+          PVT2 is anterior-enriched; possible overlap with gck_apvt_neuron and
+          apvt_crf_neuron (both anterior PVT) is untested; not containment.
+        quote_keys: [251021326_3d4954d5]
+
+  - node_id: pvt3_gao
+    action: NEW
+    file: kb/graphs/thalamus/pvt3_gao.yaml
+    report_sections:
+      - Neurotransmitters, neuropeptides, and markers of PVT glutamatergic projection neurons
+      - Transcriptomics and heterogeneity of PVT glutamatergic projection neurons
+      - Subtype-specific profiles of characterized PVT glutamatergic projection neurons
+    reconciliation_note: >
+      snRNA-seq cluster PVT3 (Gao et al., 2023; Npffr1/Hs6st3/Rxfp1, middle
+      PVT). Narrower than pvt_glutamatergic_neuron; NEW with subtype_of.
+    identity_conflicts: []
+    unplaced:
+      - finding: >
+          The report likens PVT3 to the intermediate population of Shima et
+          al. 2022 (an interpretive link by the report, not stated by either
+          source).
+        quote_keys: [264359607_d839d41e]
+
+  - node_id: pvt4_gao
+    action: NEW
+    file: kb/graphs/thalamus/pvt4_gao.yaml
+    report_sections:
+      - Neurotransmitters, neuropeptides, and markers of PVT glutamatergic projection neurons
+      - Transcriptomics and heterogeneity of PVT glutamatergic projection neurons
+      - Subtype-specific profiles of characterized PVT glutamatergic projection neurons
+    reconciliation_note: >
+      snRNA-seq cluster PVT4 (Gao et al., 2023; Drd3/Cbln2/Tesc, anterior
+      PVT). Narrower than pvt_glutamatergic_neuron; NEW with subtype_of.
+    identity_conflicts: []
+    unplaced:
+      - finding: >
+          PVT4 is anterior-enriched; possible overlap with gck_apvt_neuron and
+          apvt_crf_neuron is untested; not containment.
+        quote_keys: [251021326_3d4954d5]
+
+  - node_id: pvt5_gao
+    action: NEW
+    file: kb/graphs/thalamus/pvt5_gao.yaml
+    report_sections:
+      - Neurotransmitters, neuropeptides, and markers of PVT glutamatergic projection neurons
+      - Transcriptomics and heterogeneity of PVT glutamatergic projection neurons
+      - Subtype-specific profiles of characterized PVT glutamatergic projection neurons
+    reconciliation_note: >
+      snRNA-seq cluster PVT5 (Gao et al., 2023; Thy1 only, anterior PVT).
+      Narrower than pvt_glutamatergic_neuron; NEW with subtype_of. Least
+      characterised of the five (one selective marker).
+    identity_conflicts: []
+    unplaced: []
+
+  - node_id: gck_apvt_neuron
+    action: NEW
+    file: kb/graphs/thalamus/gck_apvt_neuron.yaml
+    report_sections:
+      - "Connectivity: afferents, efferents, and pathway organization"
+      - Neurotransmitters, neuropeptides, and markers of PVT glutamatergic projection neurons
+      - Subtype-specific profiles of characterized PVT glutamatergic projection neurons
+    reconciliation_note: >
+      Gck-defined anterior PVT subpopulation (Gaspari et al., 2022). No
+      existing node is Gck-defined; narrower than pvt_glutamatergic_neuron,
+      so NEW. subtype_of is LOW because glutamatergic identity is inferred,
+      not stated in the cited passage.
+    identity_conflicts: []
+    unplaced:
+      - finding: >
+          Relation to the Gao et al. anterior clusters (PVT2/PVT4/PVT5) and to
+          apvt_crf_neuron is unknown.
+        quote_keys: [247548117_93d5fc5f]
+
+  - node_id: apvt_crf_neuron
+    action: NEW
+    file: kb/graphs/thalamus/apvt_crf_neuron.yaml
+    report_sections:
+      - "Connectivity: afferents, efferents, and pathway organization"
+    reconciliation_note: >
+      CRF-expressing anterior PVT neurons (Engelke et al., 2021, rat),
+      characterised by marker, position, NAc projection and VMH input.
+      Considered against cea_crf_neuron, bnst_crf_neuron and pvn_crfr1_neuron
+      (other regions; different nuclei) and pvt_glutamatergic_neuron (broader
+      parent). NEW with subtype_of pvt_glutamatergic_neuron (LOW; transmitter
+      inferred). Not listed in the report's subtype section, but given a
+      name and several defining properties in the connectivity section.
+    identity_conflicts: []
+    unplaced:
+      - finding: >
+          aPVT CRF neurons project densely to NAc; overlap with NAc-projecting
+          PVT classes and with anterior transcriptomic clusters undetermined.
+        quote_keys: [233741825_efb846f2]
+
+  - node_id: ppvt_cea_projection_neuron
+    action: NEW
+    file: kb/graphs/thalamus/ppvt_cea_projection_neuron.yaml
+    report_sections:
+      - "Connectivity: afferents, efferents, and pathway organization"
+      - Subtype-specific profiles of characterized PVT glutamatergic projection neurons
+    reconciliation_note: >
+      Projection-defined glutamatergic posterior PVT neurons targeting CeA
+      (Liang et al., 2020, rat). No existing node is projection-defined
+      within PVT. NEW with subtype_of pvt_glutamatergic_neuron (DEFINITIONAL,
+      MODERATE).
+    identity_conflicts: []
+    unplaced:
+      - finding: >
+          Stress recruits a pPVT-to-central amygdala pathway promoting passive
+          coping (Pliota et al., 2018, mouse); whether these are the same
+          neurons as Liang's pPVT-CeA population (rat) is not established.
+        quote_keys: [49208529_0485207c]
