@@ -26,8 +26,19 @@ from pathlib import Path
 
 import yaml
 
-from evidencell.gene_identity import marker_display, marker_name
+from evidencell.gene_identity import marker_name
+from evidencell.rationale_writeback import verdicts_path
 from evidencell.references import load_store, store_exists
+from evidencell.report_facts import (
+    MARKER_SLOTS,
+    MODALITY_SLOTS,
+    available_data,
+    de_matrix,
+    evidence_matrix,
+    marker_facts,
+    modality_facts,
+    node_property_sources,
+)
 
 
 # ── Constants ─────────────────────────────────────────────────────────────────
@@ -1002,25 +1013,9 @@ def build_reference_index(
 
     # Scan classical node property sources (appear before edge evidence in document)
     if node_id and node_id in nodes_by_id:
-        node = nodes_by_id[node_id]
-        for loc in node.get("anatomical_location", []):
-            for src in loc.get("sources", []):
-                if src.get("ref"):
-                    _add_lit(src["ref"], "soma location")
-        nt = node.get("nt_type") or {}
-        for src in nt.get("sources", []):
+        for used_for, src in node_property_sources(nodes_by_id[node_id]):
             if src.get("ref"):
-                _add_lit(src["ref"], "neurotransmitter type")
-        for marker in node.get("defining_markers", []):
-            sym = marker_display(marker)
-            for src in marker.get("sources", []):
-                if src.get("ref"):
-                    _add_lit(src["ref"], f"{sym} marker")
-        for marker in node.get("neuropeptides", []):
-            sym = marker_display(marker)
-            for src in marker.get("sources", []):
-                if src.get("ref"):
-                    _add_lit(src["ref"], f"{sym} neuropeptide")
+                _add_lit(src["ref"], used_for)
 
     # Scan edge evidence items
     for edge in edges:
@@ -1359,20 +1354,16 @@ def _collect_quotes(graph: dict, refs: dict, node_id: str) -> dict:
             "text": quote_obj["text"],
             "section": quote_obj.get("section", ""),
             "claims": quote_obj.get("claims", []),
+            # Curation state and how the text was obtained, so the report
+            # can say which quotes are still unverified (e.g. `pending`
+            # ASTA_REPORT text).
+            "status": quote_obj.get("status", ""),
+            "source_method": quote_obj.get("source_method", ""),
         }
 
     # Node property sources
-    for loc in node.get("anatomical_location", []):
-        for src in loc.get("sources", []):
-            _add_quote(src.get("quote_key", ""))
-    for src in (node.get("nt_type") or {}).get("sources", []):
+    for _used_for, src in node_property_sources(node):
         _add_quote(src.get("quote_key", ""))
-    for marker in node.get("defining_markers", []):
-        for src in marker.get("sources", []):
-            _add_quote(src.get("quote_key", ""))
-    for marker in node.get("neuropeptides", []):
-        for src in marker.get("sources", []):
-            _add_quote(src.get("quote_key", ""))
 
     # Edge evidence
     for edge in graph.get("edges", []):
@@ -1391,11 +1382,17 @@ def extract_node_facts(
     refs: dict,
     node_id: str,
     graph_file: Path,
+    *,
+    de_runs_root: Path | None = None,
+    at_runs_root: Path | None = None,
 ) -> dict:
     """
     Build report_facts dict for one classical node.
     This is the structured intermediate representation passed to the synthesis subagent.
     All fields trace directly to YAML source — no inference, no LLM.
+
+    ``de_runs_root`` / ``at_runs_root`` override the run stores read for
+    ``de_matrix`` and ``available_data`` (tests); default is the repo's.
     """
     nodes_by_id = {n["id"]: n for n in graph.get("nodes", [])}
     node = nodes_by_id.get(node_id)
@@ -1433,9 +1430,6 @@ def extract_node_facts(
     nt_obj = node.get("nt_type") or {}
     nt_sources_labels = [_ref_label(s["ref"]) for s in nt_obj.get("sources", []) if s.get("ref")]
 
-    def _marker_refs(marker: dict) -> list[str]:
-        return [_ref_label(s["ref"]) for s in marker.get("sources", []) if s.get("ref")]
-
     soma_locations = []
     for loc in node.get("anatomical_location", []):
         soma_locations.append({
@@ -1456,8 +1450,16 @@ def extract_node_facts(
     # b_info from the canonical taxonomy reference DB.
     edge_facts = []
     db_cache: dict = {}
+    b_infos = {edge["id"]: _node_b_info(edge, nodes_by_id, db_cache=db_cache)
+               for edge in node_edges}
+    # Stored DE comparisons with a candidate as foreground, with each of the
+    # node's markers' rows: the report's marker table reads this.
+    de_rows = de_matrix(
+        node, [b["accession"] for b in b_infos.values() if b.get("accession")],
+        runs_root=de_runs_root,
+    )
     for edge in node_edges:
-        b_info = _node_b_info(edge, nodes_by_id, db_cache=db_cache)
+        b_info = b_infos[edge["id"]]
         verdict = _candidate_verdict(edge, nodes_by_id)
 
         # Evidence items — generic extraction.
@@ -1608,6 +1610,13 @@ def extract_node_facts(
             # comparisons, AT metrics, and literature. See
             # workflows/gen-report.md "How to read discovery_score".
             "discovery_score": edge.get("discovery_score"),
+            # #310: the lines of evidence for this candidate and their
+            # mechanical reading. The Abstract's at-a-glance row for a
+            # survivor is written from this and checked against it.
+            "evidence_matrix": evidence_matrix(
+                edge, b_info["accession"],
+                [r for r in de_rows if r["foreground"]["accession"] == b_info["accession"]],
+            ),
         })
 
     # Quotes: collect all quote_keys referenced in node + edges
@@ -1662,28 +1671,26 @@ def extract_node_facts(
             "proposed_cl_term": node.get("proposed_cl_term") or None,
             "nt": nt_obj.get("name_in_source", ""),
             "nt_refs": nt_sources_labels,
-            "defining_markers": [
-                {
-                    "marker": marker_display(m),
-                    "refs": _marker_refs(m),
-                }
-                for m in node.get("defining_markers", [])
-            ],
-            "negative_markers": [marker_display(m) for m in node.get("negative_markers", [])],
-            "neuropeptides": [
-                {
-                    "marker": marker_display(m),
-                    "refs": _marker_refs(m),
-                }
-                for m in node.get("neuropeptides", [])
-            ],
+            # Each marker carries its sources (marker_type, method, scope,
+            # DE fields) and a reliability summary (#310).
+            **{
+                slot: [marker_facts(m, _ref_label) for m in node.get(slot) or []]
+                for slot, _role in MARKER_SLOTS
+            },
             "soma_locations": soma_locations,
             "location_refs": location_refs,
-            "morphology_notes": node.get("morphology_notes", ""),
-            "electrophysiology_class": node.get("electrophysiology_class", ""),
+            **{slot: modality_facts(node.get(slot), _ref_label) for slot in MODALITY_SLOTS},
             "notes": node.get("notes", ""),
         }],
         "edges": edge_facts,
+        # Stored DE comparisons touching a candidate (#310).
+        "de_matrix": de_rows,
+        # What the KB holds for this type, by kind, and the gaps (#310).
+        "available_data": available_data(
+            node, _ref_label,
+            sorted({e["node_b_taxonomy_id"] for e in edge_facts if e.get("node_b_taxonomy_id")}),
+            de_rows, node_edges, at_runs_root=at_runs_root,
+        ),
         "quotes": quotes,
     }
 
@@ -1732,7 +1739,7 @@ def render_summary(
         f"{m['marker']}+"
         for m in cn["defining_markers"]
     )
-    neg_str = ", ".join(f"{s}−" for s in cn["negative_markers"])
+    neg_str = ", ".join(f"{m['marker']}−" for m in cn["negative_markers"])
     np_str = ", ".join(m["marker"] for m in cn["neuropeptides"])
     def _loc_label(loc: dict) -> str:
         name = loc.get("name_in_source") or loc.get("label") or loc.get("id", "")
@@ -2370,7 +2377,8 @@ def main() -> None:
         help=(
             "Override the paper-style-content guard. Required to overwrite "
             "any report file that already contains `## Introduction`, an "
-            "embedded figure, or a `<!-- verdict-block-start -->` marker."
+            "embedded figure, or a `<!-- verdict-block-start -->` marker, "
+            "or that has a verdict sidecar ({node}_verdicts.yaml)."
         ),
     )
 
@@ -2425,6 +2433,8 @@ def main() -> None:
                     paper_markers.append("`## Introduction`")
                 if "<!-- verdict-block-start" in existing:
                     paper_markers.append("verdict block(s)")
+                if verdicts_path(out_path).is_file():
+                    paper_markers.append(f"a verdict sidecar ({verdicts_path(out_path).name})")
                 if "\n![" in existing:
                     paper_markers.append("figure embed(s)")
                 if "<!-- quote_key:" in existing:
