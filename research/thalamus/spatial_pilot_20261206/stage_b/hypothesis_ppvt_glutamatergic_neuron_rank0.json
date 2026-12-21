@@ -1,0 +1,131 @@
+{
+ "classical_node_id": "ppvt_glutamatergic_neuron",
+ "classical_node_name": "Posterior PVT (pPVT) glutamatergic neuron",
+ "taxonomy_id": "CCN20230722",
+ "rank": 0,
+ "n_candidates": 1,
+ "expression_source": "precomputed_stats_ABC_revision_230821.h5",
+ "not_measured_genes": {},
+ "gene_resolution": {
+  "Esr1": {
+   "method": "PINNED_ID",
+   "symbol": "Esr1",
+   "ncbi_gene_id": "NCBIGene:13982"
+  },
+  "Col12a1": {
+   "method": "PINNED_ID",
+   "symbol": "Col12a1",
+   "ncbi_gene_id": "NCBIGene:12816"
+  },
+  "Slc17a6": {
+   "method": "PINNED_ID",
+   "symbol": "Slc17a6",
+   "ncbi_gene_id": "NCBIGene:140919"
+  },
+  "Gad1": {
+   "method": "PINNED_ID",
+   "symbol": "Gad1",
+   "ncbi_gene_id": "NCBIGene:14415"
+  }
+ },
+ "candidates": [
+  {
+   "node_id": "CS20230722_CLUS_2621",
+   "label": "2621 PVT-PT Ntrk1 Glut_2",
+   "taxonomy_level": "cluster",
+   "taxonomy_rank": 0,
+   "nt_type": "Glut",
+   "parent_id": "CS20230722_SUPT_0644",
+   "male_female_ratio": 1.56,
+   "discovery_score": {
+    "score": 8,
+    "rank_in_cohort": 1,
+    "cohort_size": 135,
+    "next_best_score": 8,
+    "rank": 0,
+    "contexts": [
+     {
+      "id": "cohort",
+      "kind": "SURVIVAL_COHORT",
+      "rank": 0,
+      "n_members": 135,
+      "filters": [
+       "region=MBA:149",
+       "nt_type=glutamatergic (pPVTGlu+)"
+      ]
+     }
+    ],
+    "expression_detail": [
+     {
+      "gene": "Esr1",
+      "val": 2.55577944676972,
+      "reliable": true,
+      "raw_tier": 1,
+      "applied_score": 1.0,
+      "source": "EXPRESSION",
+      "percentiles": [
+       {
+        "context_id": "cohort",
+        "pct": 0.866
+       }
+      ]
+     },
+     {
+      "gene": "Col12a1",
+      "val": 3.06593163102023,
+      "reliable": true,
+      "raw_tier": 1,
+      "applied_score": 1.0,
+      "source": "EXPRESSION",
+      "percentiles": [
+       {
+        "context_id": "cohort",
+        "pct": 0.908
+       }
+      ]
+     },
+     {
+      "gene": "Slc17a6",
+      "val": 9.68341954708833,
+      "reliable": true,
+      "raw_tier": 1,
+      "applied_score": 1.0,
+      "source": "EXPRESSION",
+      "percentiles": [
+       {
+        "context_id": "cohort",
+        "pct": 0.901
+       }
+      ]
+     },
+     {
+      "gene": "-Gad1",
+      "val": 0.40437851294301,
+      "reliable": true,
+      "raw_tier": -1,
+      "applied_score": -1.0,
+      "source": "EXPRESSION",
+      "percentiles": [
+       {
+        "context_id": "cohort",
+        "pct": 0.542
+       }
+      ]
+     }
+    ],
+    "region_fraction": 0.686,
+    "region_fraction_100um": 0.841,
+    "region_evidence": "SELF",
+    "at_signal": {
+     "f1": 0.5523481258078414,
+     "n_cells": 641,
+     "target_level": "cluster",
+     "target_name": "2621 PVT-PT Ntrk1 Glut_2",
+     "score": 3
+    }
+   },
+   "marker_discrepancies": [],
+   "expression_source": "precomputed_stats_ABC_revision_230821.h5"
+  }
+ ]
+}

@@ -130,6 +130,26 @@ nodes:
             method: "MERFISH + Thalamoseq RNA-seq re-analysis, confirmed by RNAScope FISH"
             scope: "adult mouse — AD expresses Htr2a more highly than all other thalamic nuclei"
             quote_key: "281327532_1964f7ee"
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365); cluster 2614 is the best AT target of Kapustina 2024 AD cells (F1 0.97)"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2614 AD Serpinb7 Glut_1, accession: CS20230722_CLUS_2614}
+            comparator_set: {kind: REST, dataset_accession: https://celltype.info/project/803/dataset/2365}
+            comparator: "all other cells of the WMBv1 thalamic excitatory neurons partition (CAP dataset 2365)"
+            de_ranking: LOG_FOLD_CHANGE
+            notes: "Rank 7 by logFC (8.0); the six above it include the ~27 logFC low-expression block. Run de_run_20261206_wmb_th_atn_clusters_2613_2614_2615_2616. Does not separate 2614 from the other AD cluster 2613."
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365); AD cluster 2614 against AV cluster 2615"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2614 AD Serpinb7 Glut_1, accession: CS20230722_CLUS_2614}
+            comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2615 AV Col27a1 Glut_1, accession: CS20230722_CLUS_2615}
+            comparator: "cells of cluster [2615 AV Col27a1 Glut_1](CS20230722_CLUS_2615)"
+            de_ranking: LOG_FOLD_CHANGE
+            notes: "Rank 13 by logFC (9.8). Against AV 2616: rank 20 (7.3). Run de_run_20261206_wmb_th_atn_clusters_2613_2614_2615_2616."
       - name_in_source: C1ql2
         symbol: C1ql2
         ncbi_gene_id: "NCBIGene:226359"
@@ -145,6 +165,26 @@ nodes:
               2026-12-04 (thalamus cleanup): C1ql2 was removed from AV in #315
               and the literature places it in AD (#341 contradictions list).
             added_by: "thalamus_cleanup_20261204"
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365); cluster 2614 is the best AT target of Kapustina 2024 AD cells (F1 0.97)"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2614 AD Serpinb7 Glut_1, accession: CS20230722_CLUS_2614}
+            comparator_set: {kind: REST, dataset_accession: https://celltype.info/project/803/dataset/2365}
+            comparator: "all other cells of the WMBv1 thalamic excitatory neurons partition (CAP dataset 2365)"
+            de_ranking: SCORE
+            notes: "Rank 1 by score (logFC 9.9). Run de_run_20261206_wmb_th_atn_clusters_2613_2614_2615_2616. Does not separate 2614 from the other AD cluster 2613 (rank 56 by score, logFC 0.7)."
+          - ref: https://doi.org/10.1038/s41586-023-06812-z
+            marker_type: TRANSCRIPT
+            evidence_type: DIFFERENTIAL_EXPRESSION
+            method: "differential expression, CAP on-demand (cap degs, cap-client 0.4.0)"
+            scope: "adult mouse, WMBv1 thalamic excitatory neurons partition (CAP dataset 2365); AD cluster 2614 against AV cluster 2616"
+            cell_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2614 AD Serpinb7 Glut_1, accession: CS20230722_CLUS_2614}
+            comparator_set: {kind: LABEL, dataset_accession: https://celltype.info/project/803/dataset/2365, labelset: cluster, label: 2616 AV Col27a1 Glut_1, accession: CS20230722_CLUS_2616}
+            comparator: "cells of cluster [2616 AV Col27a1 Glut_1](CS20230722_CLUS_2616)"
+            de_ranking: SCORE
+            notes: "Rank 2 by score (logFC 5.9). Against AV 2615: rank 5. Run de_run_20261206_wmb_th_atn_clusters_2613_2614_2615_2616."
           - ref: "PMID:35537049"
             marker_type: TRANSGENE_REPORTER
             method: "C1QL2-Cre knock-in line; Cre expression in adult AD thalamus, matching Allen ISH"
@@ -394,7 +434,9 @@ edges:
         node_b_value: 'C1ql2: 9.09'
         alignment: CONSISTENT
         notes: val=9.09; atlas expression from precomputed_stats_ABC_revision_230821.h5
-    caveats: []
+    caveats:
+      - caveat_type: OTHER
+        description: "[pilot:spatial-location] Location-first candidate: discrete domain in AD, gate pass (report 5: Yao aligned, purity 0.9126; ABCA-1 registration_corrected, purity 0.6975). AT (AD): F1 0.97, coverage 0.95, purity 1.00. Marker-based discovery rank 1. Spatial pilot 2026-12-06 (research/thalamus/spatial_pilot_20261206/); location also feeds this edge's location comparison, so it is not independent of it."
     discovery_score:
       score: 5
       rank_in_cohort: 1

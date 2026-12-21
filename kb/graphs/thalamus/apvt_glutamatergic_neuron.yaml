@@ -319,4 +319,266 @@ nodes:
         thalamic neuron satisfies CL thalamic excitatory neuron in full; the
         node would need a CL term for anterior paraventricular thalamic
         neuron to be EXACT.
-edges: []
+  - id: CS20230722_CLUS_2624
+    name: 2624 PVT-PT Ntrk1 Glut_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2624
+  - id: CS20230722_CLUS_2626
+    name: 2626 PVT-PT Ntrk1 Glut_3
+    definition_basis: ATLAS_TRANSCRIPTOMIC
+    taxonomy_id: CCN20230722
+    cell_set_accession: CS20230722_CLUS_2626
+edges:
+  - id: edge_apvt_glutamatergic_neuron_to_CS20230722_CLUS_2624
+    lit_type: apvt_glutamatergic_neuron
+    taxonomy_type: CS20230722_CLUS_2624
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2624 PVT-PT Ntrk1 Glut_3; region_fraction_100um=0.783; strict region_fraction=0.618.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE208707
+        source_cluster_label: aPVT-biased (PVT3+PVT4)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of aPVT-biased (PVT3+PVT4) to CS20230722_CLUS_2624 — best F1 0.750 at supertype level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: PARTIAL
+        run_ref: at_run_20261126_gao2023_pvt_ap_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.999482936918304
+            purity: 0.2263201030324318
+            f1_score: 0.3690692124105012
+            n_cells_mapped: 1933
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 149 PVT-PT Ntrk1 Glut
+            best_target_accession: CS20230722_SUBC_149
+            coverage: 0.9938239835306227
+            purity: 0.4444188722669735
+            f1_score: 0.6141857506361323
+            n_cells_mapped: 1931
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0645 PVT-PT Ntrk1 Glut_3
+            best_target_accession: CS20230722_SUPT_0645
+            coverage: 0.6120319214241866
+            purity: 0.9689018464528668
+            f1_score: 0.7501881113619263
+            n_cells_mapped: 997
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 2624 PVT-PT Ntrk1 Glut_3
+            best_target_accession: CS20230722_CLUS_2624
+            coverage: 0.33135313531353133
+            purity: 0.9980119284294234
+            f1_score: 0.49752229930624375
+            n_cells_mapped: 502
+            median_bootstrap: 1.0
+        best_mapping_rank: 1
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic (inferred)"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Paraventricular nucleus of the thalamus [MBA:149]
+        node_b_value: Thalamus [MBA:549] count_100um=667 [painted]; Paraventricular nucleus of the thalamus [MBA:149] count_100um=531 [painted]; third ventricle [MBA:129] count_100um=273 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.783; strict region_fraction: 0.618; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.98; cohort_pct 0.986; atlas category: DEFINING'
+        alignment: CONSISTENT
+        notes: val=9.98; cohort percentile 0.986; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Gad1
+        node_a_value: Gad1 — ABSENT (classical negative marker)
+        node_b_value: 'Gad1: 0.14; cohort_pct 0.282'
+        alignment: DISCORDANT
+        notes: val=0.14; cohort percentile 0.282; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Gad1. Mapping has unresolved counter-evidence.'
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: AT cluster-level F1 = 0.498 is below the 0.5 threshold — source cells are scattered across multiple atlas clusters rather than concentrated here. Cleaner AT signal may live at a coarser taxonomy level.
+      - caveat_type: OTHER
+        description: "[pilot:spatial-location] Location-first candidate: discrete domain in PVT, gate pending (report 5: Yao aligned, purity 0.7528; ABCA-1 across_boundary, purity 0.4543). AT (aPVT-biased (PVT3+PVT4)): F1 0.50, coverage 0.33, purity 1.00. Median CCF AP: Yao 5836.0 µm, ABCA-1 5786.0 µm. Marker-based discovery rank 3. Spatial pilot 2026-12-06 (research/thalamus/spatial_pilot_20261206/); location also feeds this edge's location comparison, so it is not independent of it."
+    discovery_score:
+      score: 6
+      rank_in_cohort: 3
+      cohort_size: 140
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 140
+          filters:
+            - region=MBA:149
+            - nt_type=glutamatergic (inferred)
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.9754409214936
+          reliable: true
+          raw_tier: 2
+          applied_score: 2.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.986
+        - gene: -Gad1
+          val: 0.144213219776393
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.282
+      region_fraction: 0.618
+      region_fraction_100um: 0.783
+      region_evidence: SELF
+      at_signal:
+        f1: 0.49752229930624375
+        n_cells: 502
+        target_level: cluster
+        target_name: 2624 PVT-PT Ntrk1 Glut_3
+        score: 2
+  - id: edge_apvt_glutamatergic_neuron_to_CS20230722_CLUS_2626
+    lit_type: apvt_glutamatergic_neuron
+    taxonomy_type: CS20230722_CLUS_2626
+    relationship: evidencell:UncertainRelationship
+    mapping_justification: semapv:UnreviewedManualMapping
+    evidence:
+      - evidence_type: ATLAS_METADATA
+        supports: PARTIAL
+        explanation: Atlas node 2626 PVT-PT Ntrk1 Glut_3; region_fraction_100um=0.601; strict region_fraction=0.396.
+      - evidence_type: ANNOTATION_TRANSFER
+        supports: PARTIAL
+        source_dataset_accession: GEO:GSE208707
+        source_cluster_label: aPVT-biased (PVT3+PVT4)
+        target_atlas: WMBv1
+        method: MapMyCells (via at_metrics.compute_edge_metrics)
+        explanation: AT transfer of aPVT-biased (PVT3+PVT4) to CS20230722_CLUS_2626 — best F1 0.750 at supertype level; per-level metrics populated programmatically from at_results.yaml.
+        correspondence: PARTIAL
+        run_ref: at_run_20261126_gao2023_pvt_ap_mmc_wmbv1
+        metrics_by_level:
+          - taxonomy_level: CLASS
+            taxonomy_rank: 3
+            best_target_name: 18 TH Glut
+            best_target_accession: CS20230722_CLAS_18
+            coverage: 0.999482936918304
+            purity: 0.2263201030324318
+            f1_score: 0.3690692124105012
+            n_cells_mapped: 1933
+            median_bootstrap: 1.0
+          - taxonomy_level: SUBCLASS
+            taxonomy_rank: 2
+            best_target_name: 149 PVT-PT Ntrk1 Glut
+            best_target_accession: CS20230722_SUBC_149
+            coverage: 0.9938239835306227
+            purity: 0.4444188722669735
+            f1_score: 0.6141857506361323
+            n_cells_mapped: 1931
+            median_bootstrap: 1.0
+          - taxonomy_level: SUPERTYPE
+            taxonomy_rank: 1
+            best_target_name: 0645 PVT-PT Ntrk1 Glut_3
+            best_target_accession: CS20230722_SUPT_0645
+            coverage: 0.6120319214241866
+            purity: 0.9689018464528668
+            f1_score: 0.7501881113619263
+            n_cells_mapped: 997
+            median_bootstrap: 1.0
+          - taxonomy_level: CLUSTER
+            taxonomy_rank: 0
+            best_target_name: 2626 PVT-PT Ntrk1 Glut_3
+            best_target_accession: CS20230722_CLUS_2626
+            coverage: 0.27986798679867986
+            purity: 0.9359823399558499
+            f1_score: 0.4308943089430894
+            n_cells_mapped: 424
+            median_bootstrap: 1.0
+        best_mapping_rank: 1
+    property_comparisons:
+      - property: nt_type
+        node_a_value: "glutamatergic (inferred)"
+        node_b_value: Glut
+        alignment: CONSISTENT
+        notes: Stage A NT prefix-match passed.
+      - property: location
+        node_a_value: Paraventricular nucleus of the thalamus [MBA:149]
+        node_b_value: Thalamus [MBA:549] count_100um=543 [painted]; Paraventricular nucleus of the thalamus [MBA:149] count_100um=358 [painted]; third ventricle [MBA:129] count_100um=204 [painted]
+        alignment: CONSISTENT
+        notes: 'region_fraction_100um: 0.601; strict region_fraction: 0.396; region_evidence: SELF'
+      - property: marker_Slc17a6
+        node_a_value: Slc17a6 — defining marker
+        node_b_value: 'Slc17a6: 9.34; cohort_pct 0.782'
+        alignment: CONSISTENT
+        notes: val=9.34; cohort percentile 0.782; atlas expression from precomputed_stats_ABC_revision_230821.h5
+      - property: negative_marker_Gad1
+        node_a_value: Gad1 — ABSENT (classical negative marker)
+        node_b_value: 'Gad1: 0.15; cohort_pct 0.303'
+        alignment: DISCORDANT
+        notes: val=0.15; cohort percentile 0.303; atlas expression from precomputed_stats_ABC_revision_230821.h5
+    caveats:
+      - caveat_type: AMBIGUOUS_MAPPING
+        description: 'DISCORDANT property comparison(s): negative_marker_Gad1. Mapping has unresolved counter-evidence.'
+      - caveat_type: DISTRIBUTED_ACROSS_CLUSTERS
+        description: AT cluster-level F1 = 0.431 is below the 0.5 threshold — source cells are scattered across multiple atlas clusters rather than concentrated here. Cleaner AT signal may live at a coarser taxonomy level.
+      - caveat_type: OTHER
+        description: "[pilot:spatial-location] Location-first candidate: discrete domain in PVT, gate fail (report 5: Yao across_boundary, purity 0.4743; ABCA-1 across_boundary, purity 0.4093). AT (aPVT-biased (PVT3+PVT4)): F1 0.43, coverage 0.28, purity 0.94. Median CCF AP: Yao 5831.0 µm, ABCA-1 5742.0 µm. Marker-based discovery rank 7. Spatial pilot 2026-12-06 (research/thalamus/spatial_pilot_20261206/); location also feeds this edge's location comparison, so it is not independent of it."
+    discovery_score:
+      score: 5
+      rank_in_cohort: 7
+      cohort_size: 140
+      next_best_score: 6
+      rank: 0
+      contexts:
+        - id: cohort
+          kind: SURVIVAL_COHORT
+          rank: 0
+          n_members: 140
+          filters:
+            - region=MBA:149
+            - nt_type=glutamatergic (inferred)
+      expression_detail:
+        - gene: Slc17a6
+          val: 9.33519966758152
+          reliable: true
+          raw_tier: 1
+          applied_score: 1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.782
+        - gene: -Gad1
+          val: 0.149716520615915
+          reliable: true
+          raw_tier: -1
+          applied_score: -1.0
+          source: EXPRESSION
+          percentiles:
+            - context_id: cohort
+              pct: 0.303
+      region_fraction: 0.396
+      region_fraction_100um: 0.601
+      region_evidence: SELF
+      at_signal:
+        f1: 0.4308943089430894
+        n_cells: 424
+        target_level: cluster
+        target_name: 2626 PVT-PT Ntrk1 Glut_3
+        score: 2
