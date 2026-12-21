@@ -1,0 +1,25 @@
+# Findings for ppvt_cea_projection_neuron that fit no CellTypeNode property field.
+# Written by node characterisation, run 20261124_thalamus_report_ingest.
+
+- finding: >
+    Stress recruits a pPVT-to-central amygdala pathway promoting passive
+    coping via local CRH mechanisms in the amygdala (Pliota et al., 2018,
+    mouse); whether these are the same neurons as Liang's pPVT-CeA
+    population (rat) is not established.
+  quote_keys: ["49208529_0485207c"]
+  closest_field: null
+
+- finding: >
+    Glutamatergic neurons of the ventrolateral periaqueductal gray are the
+    downstream target of the pPVT-CeA descending facilitation pathway — a
+    disynaptic circuit target, not an axonal projection of this cell type,
+    so it does not belong in anatomical_location.
+  quote_keys: ["221841412_69081b2d"]
+  closest_field: anatomical_location
+
+- finding: >
+    Selective optogenetic activation of the pPVT-CeA pathway induces
+    mechanical hypersensitivity in naive rats (causal functional role; no
+    functional-role field exists on CellTypeNode).
+  quote_keys: ["221841412_ee9020be"]
+  closest_field: null

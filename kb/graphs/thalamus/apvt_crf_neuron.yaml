@@ -1,0 +1,141 @@
+# Anterior PVT CRF-expressing neuron — thalamus
+# Source: ASTA deep research report — inputs/deepsearch/PVT_Glut.pdf
+# Ingestion date: 2026-11-24
+# Status: DRAFT — node metadata from ASTA report, pending primary verification
+# Property assertions reference quotes in references/thalamus/
+# Proposed by: asta-report-ingest
+
+name: "Anterior PVT CRF-expressing Neuron"
+description: >
+  Evidence graph component for corticotrophin-releasing factor (CRF)-expressing
+  neurons of the anterior paraventricular thalamic nucleus, proposed from the
+  ASTA deep research report PVT_Glut.pdf.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+  id: NCBITaxon:10116
+  label: "Rattus norvegicus"
+  name_in_source: "rats"
+creation_date: "2026-11-24"
+nodes:
+  - id: apvt_crf_neuron
+    name: "Anterior PVT CRF-expressing neuron"
+    definition_basis: CLASSICAL_NEUROCHEMICAL
+    species:
+      id: NCBITaxon:10116
+      label: "Rattus norvegicus"
+      name_in_source: "rats"
+    synonyms:
+      - term: "aPVTCRF"
+        synonym_type: ABBREVIATION
+        sources:
+          - ref: "PMID:33947849"
+            method: "primary label throughout abstract (aPVTCRF neurons)"
+            scope: "adult rat anterior PVT"
+            quote_key: "233741825_efb846f2"
+    subtype_of:
+      - parent: pvt_glutamatergic_neuron
+        kind: EMPIRICAL
+        confidence: LOW
+        sources:
+          - ref: "PMID:33947849"
+            method: "approach-avoidance conflict test + circuit manipulation"
+            scope: "adult rat — CRF-expressing subpopulation of aPVT neurons projecting densely to NAc"
+            quote_key: "233741825_efb846f2"
+          - ref: "PMID:33584216"
+            method: "review"
+            scope: "rodent PVT — composed of glutamatergic projection neurons"
+            quote_key: "231597608_cf2b3bf6"
+        notes: >
+          Inferred. Engelke et al. describe a CRF-expressing subpopulation of
+          anterior PVT neurons that project densely to the nucleus accumbens;
+          the cited passage does not state their classical transmitter, so
+          glutamatergic identity is inferred from the parent's defining
+          criterion.
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: "thalamic excitatory neuron"
+        name_in_source: "Anterior PVT CRF-expressing neuron"
+      mapping_type: BROAD
+      mapping_notes: >
+        Searched CL (local OAK cl.db) for PVT, paraventricular, thalamic, CRF
+        and corticotropin terms. CL:4072021 corticotropin-releasing neuron was
+        rejected: its definition is an interneuron located primarily in the
+        hypothalamic paraventricular nucleus, which does not fit a rat thalamic
+        projection neuron. CL:4023068 is the most specific term the node
+        satisfies, with excitatory identity inferred from the parent PVT type
+        (see subtype_of, confidence LOW); CL:0000679 glutamatergic neuron is
+        broader. Not EXACT: defined by CRF expression and anterior position.
+    anatomical_location:
+      - id: UBERON:0000434
+        label: "anterior paraventricular nucleus of thalamus"
+        name_in_source: "anterior portion of the paraventricular thalamic nucleus (aPVT)"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:33947849"
+            method: "identification of CRF-expressing aPVT subpopulation in approach-avoidance conflict test"
+            scope: "adult rat anterior PVT"
+            quote_key: "233741825_efb846f2"
+      - id: UBERON:0001882
+        label: "nucleus accumbens"
+        name_in_source: "nucleus accumbens (NAc)"
+        compartment: AXON_TARGET
+        sources:
+          - ref: "PMID:33947849"
+            method: "projection mapping + pathway manipulation (aPVTCRF-to-NAc)"
+            scope: "adult rat — aPVTCRF neurons project densely to NAc"
+            quote_key: "233741825_efb846f2"
+    defining_markers:
+      - symbol: Crh
+        ncbi_gene_id: null
+        sources:
+          - ref: "PMID:33947849"
+            marker_type: NOT_STATED
+            method: "CRF expression defines the subpopulation (assay not named in quote; source label CRF)"
+            scope: "adult rat anterior PVT"
+            quote_key: "233741825_efb846f2"
+    neuropeptides:
+      - symbol: Crh
+        ncbi_gene_id: null
+        sources:
+          - ref: "PMID:33947849"
+            marker_type: NOT_STATED
+            method: "corticotrophin-releasing factor (CRF) expression; release not shown in quote"
+            scope: "adult rat anterior PVT"
+            quote_key: "233741825_efb846f2"
+    nt_type:
+      name_in_source: "glutamate"
+      cl_terms:
+        - id: CL:0000679
+          label: "glutamatergic neuron"
+          name_in_source: "glutamate"
+      sources:
+        - ref: "PMID:33584216"
+          method: "inferred — review statement that PVT is composed of glutamatergic projection neurons; transmitter not stated for CRF-expressing aPVT neurons"
+          scope: "rodent PVT (whole nucleus)"
+          quote_key: "231597608_cf2b3bf6"
+        - ref: "PMID:34220458"
+          method: "inferred — review statement that vGLUT2 mRNA is highly expressed in PVT and GABAergic neurons seem lacking; not shown for CRF-expressing neurons"
+          scope: "rodent PVT (whole nucleus)"
+          quote_key: "235466185_0d1595b7"
+    morphology:
+      description: >
+        Long-range projection neuron with dense axonal projection to the
+        nucleus accumbens (aPVTCRF-to-NAc pathway).
+      sources:
+        - ref: "PMID:33947849"
+          method: "projection mapping + pathway manipulation"
+          scope: "adult rat anterior PVT"
+          quote_key: "233741825_efb846f2"
+    definition_references:
+      - "PMID:33947849"
+    notes: >
+      Glutamatergic identity is inferred from whole-PVT statements, not shown
+      for CRF-expressing aPVT neurons in the cited sources. Single primary
+      source (Engelke et al., 2021, rat); the quoted abstract does not name the
+      assay used to detect CRF, and CRF is assumed to be encoded by Crh.
+edges: []

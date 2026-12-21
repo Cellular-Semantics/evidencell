@@ -1,0 +1,162 @@
+# PVT1 (Gao et al., 2023 PVT glutamatergic transcriptomic subtype) — thalamus
+# Source: ASTA deep research report — inputs/deepsearch/PVT_Glut.pdf
+# Ingestion date: 2026-11-24
+# Status: DRAFT — node metadata from ASTA report, pending primary verification
+# Property assertions reference quotes in references/thalamus/
+# Proposed by: asta-report-ingest
+
+name: "PVT1"
+description: >
+  Evidence graph component for PVT1, a snRNA-seq-defined glutamatergic
+  subtype of the mouse paraventricular thalamic nucleus (Gao et al., 2023),
+  proposed from the ASTA deep research report PVT_Glut.pdf.
+brain_region:
+  id: UBERON:0001897
+  label: "dorsal plus ventral thalamus"
+  name_in_source: "thalamus"
+target_atlas: "NOT_APPLICABLE_CLASSICAL_ONLY"
+species:
+  id: NCBITaxon:10090
+  label: "Mus musculus"
+  name_in_source: "mouse"
+creation_date: "2026-11-24"
+nodes:
+  - id: pvt1_gao
+    name: "PVT1"
+    definition_basis: PRIOR_TRANSCRIPTOMIC
+    species:
+      id: NCBITaxon:10090
+      label: "Mus musculus"
+      name_in_source: "mouse"
+    subtype_of:
+      - parent: pvt_glutamatergic_neuron
+        kind: EMPIRICAL
+        confidence: MODERATE
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq clustering"
+            scope: "adult mouse PVT — clustering restricted to Slc17a6/Slc17a7+, Gad1/Gad2- neurons"
+            quote_key: "251021326_815dcc71"
+          - ref: "PMID:36867023"
+            method: "snRNA-seq clustering"
+            scope: "adult mouse PVT — five PVT clusters PVT1-PVT5"
+            quote_key: "251021326_17100715"
+        notes: >
+          Single study. Cluster defined by snRNA-seq clustering of neurons
+          pre-selected as glutamatergic (Slc17a6/Slc17a7+, Gad1/Gad2-) PVT
+          neurons. Sibling clusters PVT1-PVT5 are not claimed to be disjoint
+          from, or exhaustive of, the parent in any other dataset.
+    cl_mapping:
+      cl_term:
+        id: CL:4023068
+        label: "thalamic excitatory neuron"
+        name_in_source: "PVT1"
+      mapping_type: BROAD
+      mapping_notes: >
+        Searched CL (local OAK cl.db) for PVT, paraventricular, thalamic, midline
+        thalamus and glutamatergic projection terms. CL has no PVT-specific or
+        PVT-subcluster term. CL:4023068 (an excitatory neuron with soma in the
+        thalamic complex) is the most specific term whose definition this
+        cluster of glutamatergic PVT neurons satisfies; CL:0000679 glutamatergic
+        neuron is broader. Not EXACT: a single snRNA-seq cluster (Gao et al.,
+        2023) is narrower than the CL term.
+    anatomical_location:
+      - id: MBA:149
+        label: "Paraventricular nucleus of the thalamus"
+        name_in_source: "posterior levels [of the PVT]"
+        compartment: SOMA
+        sources:
+          - ref: "PMID:36867023"
+            method: "multiplex fluorescent ISH (Esr1) across antero-posterior levels"
+            scope: "adult mouse PVT — PVT1 strongly represented at posterior levels"
+            quote_key: "251021326_3d4954d5"
+          - ref: "PMID:36867023"
+            method: "multiplex fluorescent ISH (Col12a1)"
+            scope: "adult mouse PVT — Col12a1-enriched cells medial, at middle and posterior AP levels"
+            quote_key: "251021326_5ed06f40"
+          - ref: "PMID:36867023"
+            method: "snRNA-seq integration with ThalamoSeq (RPCA)"
+            scope: "adult mouse PVT — cluster labelled 'PVT1 P' (posterior)"
+            quote_key: "251021326_867de772"
+    nt_type:
+      name_in_source: "Slc17a6/Slc17a7-expressing, Gad1/Gad2-negative (glutamatergic)"
+      cl_terms:
+        - id: CL:0000679
+          label: "glutamatergic neuron"
+          name_in_source: "glutamatergic"
+      sources:
+        - ref: "PMID:36867023"
+          method: "snRNA-seq — clustering restricted to Slc17a6/Slc17a7+, Gad1/Gad2- nuclei (transmitter inferred from vesicular glutamate transporter expression)"
+          scope: "adult mouse PVT — all five clusters PVT1-PVT5"
+          quote_key: "251021326_815dcc71"
+        - ref: "PMID:33584216"
+          method: "review (class-level statement)"
+          scope: "rodent PVT — projection neurons primarily use glutamate"
+          quote_key: "231597608_cf2b3bf6"
+        - ref: "PMID:34220458"
+          method: "review (class-level statement; vGLUT2 mRNA)"
+          scope: "rodent PVT — glutamatergic markers highly expressed"
+          quote_key: "235466185_0d1595b7"
+    defining_markers:
+      - symbol: Esr1
+        ncbi_gene_id: null
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq + multiplex fluorescent ISH"
+            scope: "adult mouse PVT — one of three ISH-validated PVT1-enriched genes"
+            quote_key: "251021326_6e3c6191"
+            marker_type: TRANSCRIPT
+          - ref: "PMID:36867023"
+            method: "multiplex fluorescent ISH"
+            scope: "adult mouse PVT — Esr1 marks PVT1 at posterior levels"
+            quote_key: "251021326_3d4954d5"
+            marker_type: TRANSCRIPT
+      - symbol: Col12a1
+        ncbi_gene_id: null
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq + multiplex fluorescent ISH"
+            scope: "adult mouse PVT — one of three ISH-validated PVT1-enriched genes"
+            quote_key: "251021326_6e3c6191"
+            marker_type: TRANSCRIPT
+          - ref: "PMID:36867023"
+            method: "multiplex fluorescent ISH"
+            scope: "adult mouse PVT — Col12a1-enriched cells medial, middle and posterior PVT"
+            quote_key: "251021326_5ed06f40"
+            marker_type: TRANSCRIPT
+      - symbol: Npffr1
+        ncbi_gene_id: null
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq + multiplex fluorescent ISH"
+            scope: "adult mouse PVT — enriched in PVT1 and also in PVT3"
+            quote_key: "251021326_6e3c6191"
+            marker_type: TRANSCRIPT
+    negative_markers:
+      - symbol: Gad1
+        ncbi_gene_id: null
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq — Gad1/Gad2-expressing nuclei excluded before clustering"
+            scope: "adult mouse PVT — all five clusters PVT1-PVT5"
+            quote_key: "251021326_815dcc71"
+            marker_type: TRANSCRIPT
+      - symbol: Gad2
+        ncbi_gene_id: null
+        sources:
+          - ref: "PMID:36867023"
+            method: "snRNA-seq — Gad1/Gad2-expressing nuclei excluded before clustering"
+            scope: "adult mouse PVT — all five clusters PVT1-PVT5"
+            quote_key: "251021326_815dcc71"
+            marker_type: TRANSCRIPT
+    definition_references:
+      - "PMID:36867023"
+    notes: >
+      Single study (Gao et al., 2023); markers are transcript-level, chosen from
+      a 29-gene multiplex ISH panel. Npffr1 is shared with PVT3, so it is not
+      specific to PVT1 alone. PVT subtypes are described as organised along
+      molecular gradients, so the posterior and medial position is an enrichment
+      rather than a sharp boundary. Gad1/Gad2 absence and glutamatergic identity
+      follow from the pre-clustering selection applied to every PVT cluster, not
+      from a PVT1-specific test.
+edges: []
