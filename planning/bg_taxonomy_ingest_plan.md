@@ -1,11 +1,22 @@
 # HMBA Basal Ganglia Consensus Taxonomy — ingest plan
 
-**Status:** **On hold** — design settled, implementation deferred until the
-brain_cell_KG refactoring lands (curator decision, 2026-10-22). The refactor is
-not expected to change taxonomy representation, but implementing against a
-moving target would mean re-probing and re-confirming the Cypher and field
-mapping twice. The probe findings below are the design input; re-run the probe
-to confirm them once the refactor is in.
+**Status:** **Unblocked — dev request filed** ([#180](https://github.com/Cellular-Semantics/evidencell/issues/180), 2026-11-12).
+The brain_cell_KG changes this plan waited on landed 2026-10-27 (BG Group soma
+locations transferred onto `BG:` taxonomy nodes; DHBA/CLM CURIE prefixes fixed).
+Re-probe 2026-11-11: the WMBv1 Cypher pattern with `WMB:`→`BG:` and
+`MBA:`→`DHBA:` returns `rows=113, with_parent=109, with_cl=87, anat_entries=86,
+levels=4`. **The two-hop `exemplar_data_of` anatomy path, the `ns3:` prefix
+workaround and the Group-level gate below are obsolete** — anatomy is now on
+the node via `obsolete_some_soma_located_in` / `obsolete_cell_ratio`, exactly as
+WMBv1. Still absent in the KG: `nt_type` (no property on any BG node) and a
+computed marker panel.
+
+**NT decision (curator, 2026-11-12):** bring NT in for all BG nodes, derived
+from the cluster **label** (not the CL target's neo4j labels, which lose
+dopamine and add a spurious `hist`), with a qualified `nt_type.sources` entry
+carrying method, scope, `support` and a caveat; cholinergic groups are a
+Chol / Chol+GABA mix and need the caveat most. See #180 for the surface.
+
 **Date:** 2026-10-22
 **Taxonomy:** `CCN20250428` (HMBA Basal Ganglia Consensus; accessions `CS20250428_*`)
 **KG:** live and queryable on `bolt://localhost:7687` — see probe sections below
