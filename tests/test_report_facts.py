@@ -214,7 +214,7 @@ def test_extract_node_facts_carries_new_blocks(one_de_run, monkeypatch):
     for e in facts["edges"]:
         assert "evidence_matrix" in e
     # Quotes say whether they are verified.
-    assert facts["quotes"]["222222_def67890"]["status"] == "verified"
+    assert facts["quotes"]["222222_def67890"]["status"] == "VERIFIED"
 
 
 # ── available data ────────────────────────────────────────────────────────────

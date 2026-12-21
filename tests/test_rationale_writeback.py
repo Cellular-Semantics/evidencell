@@ -1065,7 +1065,7 @@ def _refs_store(root: Path) -> Path:
         '{"corpus_id": "111111", "pmid": "12345678", "doi": "10.1/x"}')
     (refs / "quotes" / "111111.json").write_text(
         '{"111111_abcdef12": {"text": "t", "section": "", "claims": [], '
-        '"source_method": "PRIMARY", "status": "verified", "added_by": "t"}}')
+        '"source_method": "PRIMARY", "status": "VERIFIED", "added_by": "t"}}')
     return refs
 
 
