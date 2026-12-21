@@ -1,6 +1,16 @@
 # External cell sets as nodes — phase 1 design (#317)
 
-Status: **design for review**. No schema or code changes until this is agreed.
+Status: Phase 1 implemented (#346). Decisions recorded 2026-12-04.
+**Superseded where it conflicts with the content model (#363):**
+- Unions are nodes only with `SOURCE_STATES_EQUIVALENT`; `FROM_RESULTS` /
+  `CURATOR_JUDGEMENT` pools belong to analysis runs (§1, §3.3, §4.3, decision 6).
+- No taxonomy of labels we derived from expression (§1, §2 Gao, Kapustina);
+  `DERIVED_FROM_EXPRESSION` applies only if the authors deposited the labels.
+- Data-suggested correspondence is a finding or an edge, not `at_source_sets`
+  on the node; node-level `CANDIDATE` is interim until phase 2 §3.7 (decision 7, §6).
+- Skills (§6) are written from #363's rules, not from the thalamus backfill log.
+- §4.5 marker conclusions are findings, not node edits.
+
 Spec: #317. Phase 5 (within-dataset marker checks): #318.
 Background: `planning/at_linking_proposal.md` §2, §4;
 `planning/mapping_synthesis_and_evidence_quality.md` §3, §4.
