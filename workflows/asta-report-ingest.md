@@ -329,7 +329,7 @@ TASK:
 
    ```python
    from pathlib import Path
-   from evidencell.references import write_quote_to_refs
+   from evidencell.references import source_document_id, write_quote_to_refs
 
    quote_key = write_quote_to_refs(
        Path("references/{region}"),
@@ -339,6 +339,7 @@ TASK:
        source_method="DEEPSEARCH_REPORT",  # SourceMethod enum, not free text
        added_by="{run_id}",
        paper_meta=meta,                  # used only when the paper is new
+       source_document=source_document_id(pdf_file),  # the report, so verify-quotes can re-read it
    )
    ```
 
